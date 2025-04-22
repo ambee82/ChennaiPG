@@ -1,0 +1,2 @@
+D:/official_project_insakal/whowe/android/app/.cxx/RelWithDebInfo/4l445o3k/x86/CMakeFiles/edit_cache.dir
+D:/official_project_insakal/whowe/android/app/.cxx/RelWithDebInfo/4l445o3k/x86/CMakeFiles/rebuild_cache.dir

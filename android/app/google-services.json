@@ -1,0 +1,62 @@
+{
+  "project_info": {
+    "project_number": "370743326679",
+    "project_id": "hoveerent-1ad82",
+    "storage_bucket": "hoveerent-1ad82.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:370743326679:android:eccf5b3a731a34b1fc7d92",
+        "android_client_info": {
+          "package_name": "com.shersi.hoveerent"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "370743326679-a0qmrp0f6ruipcol04vo194d11po0tmj.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shersi.hoveerent",
+            "certificate_hash": "fce389eb10689ffa90a09f93cdefeff04e896dc2"
+          }
+        },
+        {
+          "client_id": "370743326679-dds2dek44if6o3onghe0p1hjamcgiphg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shersi.hoveerent",
+            "certificate_hash": "8b5aec85a55d4c7ac03aedaed61fc3a17d7de943"
+          }
+        },
+        {
+          "client_id": "370743326679-bvm9oqcqja0o9k635d77ahaokipg1em5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCW1PT4p2DYv2KSOputrUA6hpLFc1h14o4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "370743326679-bvm9oqcqja0o9k635d77ahaokipg1em5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "370743326679-2aoel2muel4h8v3cmtq1fcmssa7vkl26.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.whoWe"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

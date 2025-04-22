@@ -1,0 +1,690 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/addEnrollResponseModal.dart';
+import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
+import 'package:who_we/utils/buttonUtils.dart';
+import 'package:who_we/utils/new_preview_field.dart';
+import 'package:who_we/utils/textFieldUtils.dart';
+import 'package:who_we/view/bottom_modals/submittedModel.dart';
+import 'package:who_we/view/preview.dart';
+
+class NewEnrollmentPreview extends StatefulWidget {
+  final TenantEnrollResponse previewDetails;
+  final int userType;
+  final bool isHome;
+  final String tenantProfile;
+  final bool? qrFlow;
+  final bool? isResubmit;
+  final String category;
+  final String? selectedRoomCatyegory;
+
+  NewEnrollmentPreview(
+      {super.key,
+      required this.previewDetails,
+      required this.userType,
+      required this.isHome,
+      required this.tenantProfile,
+      this.qrFlow,
+      this.isResubmit,
+      required this.category,
+      this.selectedRoomCatyegory});
+
+  @override
+  State<NewEnrollmentPreview> createState() => _NewEnrollmentPreviewState();
+}
+
+class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
+  late TabController _tabCont;
+  static String? birthDateValidator(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Date of Birth is required';
+    }
+
+    final DateTime now = DateTime.now();
+    final DateFormat formatter = DateFormat('yyyy');
+    final String formatted = formatter.format(now);
+    String str1 = value;
+    List<String> str2 = str1.split('|');
+    if (str2.length != 3) {
+      return 'Invalid Date of Birth format';
+    }
+    String month = str2[1].trim();
+    String day = str2[0].trim();
+    String year = str2[2].trim();
+    if (int.tryParse(month) == null ||
+        int.tryParse(day) == null ||
+        int.tryParse(year) == null) {
+      return 'Invalid Date of Birth format';
+    }
+
+    if (int.parse(month) > 12) {
+      return 'Month is invalid';
+    } else if (int.parse(day) > 31) {
+      return 'Day is invalid';
+    } else if ((int.parse(year) > int.parse(formatted))) {
+      return 'Year is invalid';
+    } else if ((int.parse(year) < 1920)) {
+      return 'Year is invalid';
+    }
+    return null;
+  }
+
+  Data? enrollmentPreview;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    setState(() {
+      enrollmentPreview = widget.previewDetails.data;
+    });
+  }
+  // void _showBottomSheet(Pending previewValue) {
+  //   showModalBottomSheet(
+  //     isDismissible: false,
+  //     context: context,
+  //     isScrollControlled: true,
+  //     backgroundColor: Colors.transparent,
+  //     // builder: (context) => DraggableScrollableSheet(
+  //     //   initialChildSize: 0.8,
+  //     //   minChildSize: 0.6,
+  //     //   maxChildSize: 0.8,
+  //       builder: (context) {
+  //         return PreViewSheet(pendingValue: pendingValue)
+  //       },
+  //     );
+
+  // }
+  // Widget buildDetailRow(String label, String value) {
+  //   return Column(
+  //     crossAxisAlignment: CrossAxisAlignment.start,
+  //     mainAxisSize: MainAxisSize.min,
+  //     children: [
+  //       Padding(
+  //         padding: const EdgeInsets.symmetric(horizontal: 15.0, vertical: 5.0),
+  //         child: Text(
+  //           label,
+  //           style: GoogleFonts.nunito(
+  //               fontSize: 14.px,
+  //               fontWeight: FontWeight.w600,
+  //               color: Colors.black.withOpacity(0.5)),
+  //         ),
+  //       ),
+  //       Container(
+  //         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+  //         width: MediaQuery.sizeOf(context).width,
+  //         decoration: BoxDecoration(
+  //           borderRadius: BorderRadius.circular(12),
+  //           color: Color(0xffD9D9D9).withOpacity(0.3),
+  //         ),
+  //         child: Text(
+  //           value,
+  //           style: GoogleFonts.nunito(
+  //               fontSize: 14.px,
+  //               fontWeight: FontWeight.w400,
+  //               color: Colors.black.withOpacity(0.7)),
+  //         ),
+  //       )
+  //     ],
+  //   );
+  // }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
+        child: Stack(children: [
+          Container(
+            height: MediaQuery.sizeOf(context).height * 0.8,
+            margin:
+                EdgeInsets.only(top: MediaQuery.sizeOf(context).height * 0.05),
+            padding: EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.all(
+                Radius.circular(8),
+              ),
+            ),
+            child: ListView(
+              // controller: scrollController,
+              children: [
+                Align(
+                  alignment: Alignment.topRight,
+                  child: CloseButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                  ),
+                ),
+                Align(
+                  alignment: Alignment.topCenter,
+                  child: Text(
+                    'Enrollment Preview',
+                   style: AppTextStyles.heading18,
+                  ),
+                ),
+
+                NewPreviewField(
+                  title: "Name",
+                  value:
+                      "${widget.previewDetails.data!.tenantdetails!.firstName} ${widget.previewDetails.data!.tenantdetails!.lastName}",
+                ),
+                NewPreviewField(
+                  title: "Email ID",
+                  value: "${widget.previewDetails.data!.tenantdetails!.email}",
+                ),
+                NewPreviewField(
+                  title: "Phone number",
+                  value:
+                      "${widget.previewDetails.data!.tenantdetails!.mobileNo}",
+                ),
+                ////home
+                if (widget.isHome || widget.category == "PG")
+                  NewPreviewField(
+                    title: "Employment status",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.jobStatus}",
+                  ),
+                if (widget.isHome && !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Occupant type",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.occupantType}",
+                  ),
+                if (widget.isHome && !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "No of adults",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsAdults}",
+                  ),
+
+                if (widget.isHome &&
+                    widget.previewDetails.data!.verificationdetails!
+                        .noOfOccupantsKids!
+                        .toString()
+                        .isNotEmpty &&
+                    !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "No of kids",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsKids}",
+                  ),
+                if (widget.isHome && !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Are there any individuals with disabilities?",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.hasDisabledPerson != 0 ? "Yes" : "No"}",
+                  ),
+                if (widget.isHome && !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Food preference",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.dietaryPreference}",
+                  ),
+                if (widget.isHome &&
+                    widget.previewDetails.data!.verificationdetails!
+                        .typesOfVehicle
+                        .join(', ')
+                        .isNotEmpty &&
+                    !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Vechicle type ",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.typesOfVehicle.join(', ')}",
+                  ),
+                if (!widget.isHome && !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Business name",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.companyName}",
+                  ),
+                if (!widget.isHome && !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Business type",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.companyType}",
+                  ),
+                if (!widget.isHome &&
+                    widget.previewDetails.data!.verificationdetails!
+                        .officeRegistrationNumber
+                        .toString()
+                        .isNotEmpty &&
+                    !(widget.category == "PG"))
+                  NewPreviewField(
+                    title: "Business Registration Number",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.officeRegistrationNumber}",
+                  ),
+                if (widget.category == "PG")
+                  NewPreviewField(
+                    title: "Room type",
+                    value: widget.selectedRoomCatyegory != null &&
+                            widget.selectedRoomCatyegory!.isNotEmpty
+                        ? widget.selectedRoomCatyegory!
+                        : "${widget.previewDetails.data!.verificationdetails!.roomcategory!.join(", ")}",
+                  ),
+                if (widget.category == "PG")
+                  NewPreviewField(
+                    title: "Gender",
+                    value:
+                        "${widget.previewDetails.data!.verificationdetails!.gender}",
+                  ),
+
+                NewPreviewField(
+                  title: "Address",
+                  value:
+                      "${widget.previewDetails.data!.tenantdetails!.address1},\n${widget.previewDetails.data!.tenantdetails!.address2}, ${widget.previewDetails.data!.tenantdetails!.city},\n${widget.previewDetails.data!.tenantdetails!.state} - ${widget.previewDetails.data!.tenantdetails!.pincode}",
+                ),
+                NewPreviewField(
+                  title: "Enrollment start date",
+                  value:
+                      "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.startDate!)}", //formatDateString(originalDate)  widget.previewDetails.data!.enrollmentdetails!.startDate
+                ),
+                NewPreviewField(
+                  title: "Enrollment end date",
+                  value:
+                      "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.endDate!)}",
+                ),
+
+                SizedBox(height: 70),
+              ],
+            ),
+          ),
+          Positioned(
+            bottom: 0,
+            child: Container(
+              height: 60,
+              width: MediaQuery.of(context).size.width * 0.92,
+              // color: Colors.black,
+
+              decoration: BoxDecoration(
+                  color: AppColors.primary_color,
+                  borderRadius: BorderRadius.circular(8)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  InkWell(
+                    onTap: () async {
+                      if (widget.userType == 0) {
+                        int gettedValue =
+                            await WebService.submitOwnerEnrollment(
+                                context,
+                                enrollmentPreview!.enrollmentdetails!.id!,
+                                widget.isResubmit != null
+                                    ? widget.isResubmit
+                                    : false);
+                        if (gettedValue == 200) {
+                          await WebService.onGenerateCodeOwner(
+                                  context,
+                                  enrollmentPreview!.enrollmentdetails!.id!,
+                                  false,
+                                  true)
+                              .then((value) {
+                            if (value == 200) {
+                              showModalBottomSheet(
+                                  // useRootNavigator: true,
+                                  barrierColor: Colors.black.withOpacity(.8),
+                                  context: context,
+                                  enableDrag: false,
+                                  isDismissible: false,
+                                  // showDragHandle: false,
+
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(
+                                            8.0)), // Set border radius
+                                  ),
+                                  builder: (context) {
+                                    // ignore: deprecated_member_use
+                                    return WillPopScope(
+                                      onWillPop: () async {
+                                        // Returning false to prevent the bottom sheet from closing
+                                        return false;
+                                      },
+                                      child: SubmittedModel(
+                                        isVerify: false,
+                                        userType: 0,
+                                      ),
+                                    );
+                                  });
+                            }
+                          });
+                        }
+                      } else {
+                        await WebService.submitEnrollment(
+                                context,
+                                enrollmentPreview!.enrollmentdetails!.id!,
+                                widget.isResubmit != null
+                                    ? widget.isResubmit
+                                    : false)
+                            .then((value) async {
+                          SharedPreferences prefs =
+                              await SharedPreferences.getInstance();
+                          if (value == 200) {
+                            if (widget.qrFlow != null && widget.qrFlow!) {
+                              //  print("enrollmentId===>${ enrollmentPreview!.enrollmentdetails!.id!}");
+                              String? dummyCode =
+                                  prefs.getString("acceptance_code");
+                              int statuscode =
+                                  await WebService.submitAcceptanceCode(
+                                      context,
+                                      enrollmentPreview!.enrollmentdetails!.id!,
+                                      dummyCode!);
+                              if (statuscode == 200) {
+                                Navigator.pop(context);
+
+                                showModalBottomSheet(
+                                    // useRootNavigator: true,
+                                    barrierColor: Colors.black.withOpacity(0.8),
+                                    context: context,
+                                    isScrollControlled: true,
+                                    isDismissible: false,
+                                    enableDrag: false,
+                                    shape: const RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.vertical(
+                                          top: Radius.circular(
+                                              0.0)), // Set border radius
+                                    ),
+                                    builder: (BuildContext context) {
+                                      return EnrollSuccessPopUp(
+                                        userType: 1,
+                                        isQR: true,
+                                      );
+                                    });
+                              }
+                              // showModalBottomSheet(
+                              //     // useRootNavigator: true,
+                              //     barrierColor:
+                              //         Colors.black.withOpacity(0.8),
+                              //     context: context,
+                              //     isScrollControlled: true,
+                              //     shape: const RoundedRectangleBorder(
+                              //       borderRadius: BorderRadius.vertical(
+                              //           top: Radius.circular(
+                              //               0.0)), // Set border radius
+                              //     ),
+                              //     builder: (BuildContext context) {
+                              //       return AcceptanceCode(
+                              //           onSubmitCode: (value) async {
+                              //         int statuscode = await WebService
+                              //             .submitAcceptanceCode(
+                              //                 context,
+                              //                 enrollmentPreview!
+                              //                     .enrollmentdetails!.id!,
+                              //                 value);
+                              //         print(
+                              //             "getting status code after getting the ====>$statuscode");
+                              //         if (statuscode == 200) {
+                              //           Navigator.pop(context);
+
+                              //           showModalBottomSheet(
+                              //               // useRootNavigator: true,
+                              //               barrierColor: Colors.black
+                              //                   .withOpacity(0.8),
+                              //               context: context,
+                              //               isScrollControlled: true,
+                              //               isDismissible: false,
+                              //               enableDrag: false,
+                              //               shape:
+                              //                   const RoundedRectangleBorder(
+                              //                 borderRadius:
+                              //                     BorderRadius.vertical(
+                              //                         top: Radius.circular(
+                              //                             0.0)), // Set border radius
+                              //               ),
+                              //               builder:
+                              //                   (BuildContext context) {
+                              //                 return EnrollSuccessPopUp(
+                              //                   userType: 1,
+                              //                   isQR: true,
+                              //                 );
+                              //               });
+                              //         }
+                              //       });
+                              //     });
+                            } else
+                              showModalBottomSheet(
+                                  // useRootNavigator: true,
+                                  barrierColor: Colors.black.withOpacity(.8),
+                                  context: context,
+                                  enableDrag: false,
+                                  isDismissible: false,
+                                  // showDragHandle: false,
+
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(
+                                            8.0)), // Set border radius
+                                  ),
+                                  builder: (context) {
+                                    return SubmittedModel(
+                                      userType: 1,
+                                      isVerify: false,
+                                      // isOwner: true,
+                                    );
+                                  });
+                            // Navigator.pop(context);
+                          }
+                        });
+                      }
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: MediaQuery.sizeOf(context).width * 0.12,
+                          vertical: MediaQuery.sizeOf(context).height * 0.015),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: AppColors.primary_color),
+                      // height: 48,
+                      // width: 111,
+                      // decoration: BoxDecoration(
+                      //     border: Border.all(color: AppColors.secondary_color),
+                      //     color: AppColors.secondary_color,
+                      //     borderRadius: BorderRadius.circular(12.0)),
+                      child: Center(
+                        child: Text(
+                          widget.userType == 0 ? "Submit" : 'Submit',
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 20.px,
+                              color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Container(
+                    height: 40,
+                    width: 2.0,
+                    color: Colors.white,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: MediaQuery.sizeOf(context).width * 0.12,
+                          vertical: MediaQuery.sizeOf(context).height * 0.015),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: AppColors.primary_color)),
+                      child: Center(
+                        child: Text(
+                          'Cancel',
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 20.px,
+                              color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+              top: 5,
+              left: MediaQuery.sizeOf(context).width * 0.35,
+              child: CircleAvatar(
+                radius: 40,
+                backgroundColor: Colors.grey.withOpacity(0.75),//
+                child: CircleAvatar(
+                  radius: 35,
+                  backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                  // backgroundImage: CachedNetworkImageProvider(url),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30),
+                    child: CachedNetworkImage(
+                      imageUrl: "${widget.tenantProfile}",
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) =>
+                          CircularProgressIndicator(),
+                      errorWidget: (context, url, error) =>
+                          Icon(Icons.person_4,color: Colors.white,),
+                    ),
+                  ),
+                ),
+              )),
+        ]));
+  }
+
+  String formatDateString(String dateString) {
+    DateTime parsedDate = DateTime.parse(dateString);
+    DateFormat formatter = DateFormat('dd-MM-yyyy');
+    return formatter.format(parsedDate);
+  }
+
+  Widget _enroll3() {
+    return Padding(
+      padding: const EdgeInsets.all(20.0),
+      child: Container(
+        height: 450,
+        child: Column(
+          children: [
+            CustomTextField(
+              placeholder: 'Enter start date',
+              title: 'Enrollment start date',
+              showSurfix: false,
+              validator: birthDateValidator,
+              texttype: TextInputType.datetime,
+              isMobile: false,
+              textEditingController: TextEditingController(),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            CustomTextField(
+              placeholder: 'Enter end date',
+              title: 'Enrollment end date',
+              showSurfix: false,
+              validator: birthDateValidator,
+              texttype: TextInputType.datetime,
+              isMobile: false,
+              textEditingController: TextEditingController(),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            CustomTextField(
+              placeholder: 'Bronze',
+              title: 'Enrollment plan',
+              showSurfix: false,
+              validator: (value) {
+                return '';
+              },
+              texttype: TextInputType.datetime,
+              isMobile: false,
+              textEditingController: TextEditingController(),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Expanded(child: SizedBox()),
+            CustomButtons(
+                title: 'Requst Enrollments',
+                buttonTypeOutline: false,
+                borderPriColor: false,
+                onPress: () {
+                  showAgreeAlert();
+                },
+                buttonfullwidth: true)
+          ],
+        ),
+      ),
+    );
+  }
+
+  void showAgreeAlert() {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return AlertDialog(
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.white,
+            content: AlertBox(),
+          );
+        });
+  }
+}
+
+class AlertBox extends StatelessWidget {
+  AlertBox({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(),
+      height: 200,
+      width: 300,
+      child: Column(
+        children: [
+          Align(
+            alignment: Alignment.topRight,
+            child: CloseButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+            ),
+          ),
+          Text(
+            'Do you agree to share your\ndetails with the owner?',
+           style: AppTextStyles.heading16,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(
+            height: 20,
+          ),
+          GestureDetector(
+            onTap: () {
+              Navigator.push(context,
+                  MaterialPageRoute(builder: (context) => PreviewDetails()));
+            },
+            child: Container(
+              height: 50,
+              width: 90,
+              decoration: BoxDecoration(
+                  color: AppColors.primary_color,
+                  borderRadius: BorderRadius.circular(12.0)),
+              child: Center(
+                  child: Text(
+                'Yes',
+                style: GoogleFonts.nunito(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16.px,
+                    color: Colors.white),
+              )),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

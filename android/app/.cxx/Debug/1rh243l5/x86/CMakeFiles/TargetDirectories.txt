@@ -1,0 +1,2 @@
+D:/official_project_insakal/whowe/android/app/.cxx/Debug/1rh243l5/x86/CMakeFiles/edit_cache.dir
+D:/official_project_insakal/whowe/android/app/.cxx/Debug/1rh243l5/x86/CMakeFiles/rebuild_cache.dir

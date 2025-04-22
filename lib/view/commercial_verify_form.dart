@@ -1,0 +1,459 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/savedVerificationDetailsModal.dart';
+import 'package:who_we/modal/viewProfileModal.dart';
+import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/buttonUtils.dart';
+import 'package:who_we/utils/updatedToastUtils.dart';
+import 'package:who_we/view/bottom_modals/agreeBottomModel.dart';
+import 'package:who_we/view/bottom_modals/submittedModel.dart';
+import 'package:who_we/view/newDashBoard.dart';
+import 'package:who_we/widgets/customLoader.dart';
+
+class CommercialVerifyForm extends StatefulWidget {
+  final int propertyId;
+  final int userId;
+  final VerificationlistS? savedVerification;
+  final bool? isResubmit;
+  final int resubmitCount;
+  final VoidCallback? onReSubmitCalculation;
+  const CommercialVerifyForm(
+      {super.key,
+      required this.propertyId,
+      required this.userId,
+      this.savedVerification,
+      this.isResubmit,
+      this.onReSubmitCalculation,
+      required this.resubmitCount});
+
+  @override
+  State<CommercialVerifyForm> createState() => _CommercialVerifyFormState();
+}
+
+class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
+  TextEditingController bnameController = TextEditingController();
+  TextEditingController btypeController = TextEditingController();
+  TextEditingController bnumberController = TextEditingController();
+  TextEditingController binfoController = TextEditingController();
+  String rejectReason = "";
+  bool saveLater = false;
+  bool isLoading = false;
+
+  ViewProfileResponse? viewProf;
+  @override
+  void initState() {
+    super.initState();
+    getViewProfileData();
+    if (widget.savedVerification != null) setData();
+  }
+
+  Future<void> setData() async {
+    setState(() {
+      bnameController.text = widget.savedVerification!.companyName ?? "";
+      btypeController.text = widget.savedVerification!.companyType ?? "";
+      bnumberController.text =
+          widget.savedVerification!.officeRegistrationNumber ?? "";
+      binfoController.text =
+          widget.savedVerification!.additionalInformation ?? "";
+    });
+  }
+
+  Future<void> getViewProfileData() async {
+    setState(() {
+      isLoading = true;
+    });
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await WebService.viewProfile(context).then((value) {
+      setState(() {
+        viewProf = value;
+        isLoading = false;
+      });
+    });
+  }
+
+  String _getResubmitMessage(int resubmitCount) {
+    switch (resubmitCount) {
+      case 1:
+        return "This is your second attempt. Ensure all details are correct. You have two attempts remaining.";
+      case 2:
+        return "This is your third attempt. Ensure all details are correct. You have one attempt remaining.";
+      case 3:
+        return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
+      default:
+        return ""; // Default message if resubmitCount is not 2, 3, or 4.
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    void someFunction(context) {
+      if (bnameController.text.isEmpty) {
+        SnackBarUtils.showErrorSnackBar(
+            context, "Please enter the business name");
+      } else if (btypeController.text.isEmpty) {
+        SnackBarUtils.showErrorSnackBar(
+            context, "Please enter the business type");
+      } else {
+        _agreeBottomModel(context);
+      }
+    }
+
+    return   Stack(
+            children: [
+              Container(
+                height: MediaQuery.sizeOf(context).height * 0.8,
+                width: MediaQuery.sizeOf(context).width * 0.90,
+                margin: EdgeInsets.only(
+                    top: MediaQuery.sizeOf(context).height * 0.05),
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(8),
+                  ),
+                ),
+                child:
+                
+                isLoading
+              ? Center(
+                  child: CustomLoader(),
+                )
+              :
+                 Padding(
+                  padding: EdgeInsets.only(
+                      bottom: MediaQuery.of(context).viewInsets.bottom),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: CloseButton(
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                          ),
+                        ),
+                        Center(
+                          child: Text(
+                            'Tenant Business Information',
+                            style: GoogleFonts.nunito(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 12),
+                        VerifyTextField(
+                          title: 'Business name',
+                          hintText: 'Enter here...',
+                          controller: bnameController,
+                          keyPadType: TextInputType.name,
+                          isMandatory: true,
+                        ),
+                        SizedBox(height: 12),
+                        VerifyTextField(
+                          title: 'Business type',
+                          hintText: 'Enter here...',
+                          controller: btypeController,
+                          keyPadType: TextInputType.name,
+                          isMandatory: true,
+                        ),
+                        SizedBox(height: 12),
+                        VerifyTextField(
+                          title: 'Business registration number',
+                          hintText: 'Enter here...',
+                          controller: bnumberController,
+                          keyPadType: TextInputType.streetAddress,
+                          isMandatory: false,
+                        ),
+                        SizedBox(height: 12),
+                        VerifyTextField(
+                          title: 'Additional information (if any)',
+                          hintText: 'Enter here...',
+                          controller: binfoController,
+                          keyPadType: TextInputType.text,
+                          maxlines: 2,
+                          isMandatory: false,
+                        ),
+                        if (widget.isResubmit != null && widget.isResubmit!)
+                          SizedBox(
+                            height: 10,
+                          ),
+                        if (widget.isResubmit != null && widget.isResubmit!)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text('Resubmit reason (if any)',
+                                style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                )),
+                          ),
+                        if (widget.isResubmit != null && widget.isResubmit!)
+                          SizedBox(
+                            height: 10,
+                          ),
+                        if (widget.isResubmit != null && widget.isResubmit!)
+                          Column(
+                            children: [
+                              SizedBox(
+                                // height: 50,
+                                child: TextFormField(
+                                  textInputAction: TextInputAction.done,
+                                  // enabled: widget.isFreeze,
+                                  maxLines: 3,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      rejectReason = value;
+                                    });
+                                  },
+                                  inputFormatters: [
+                                    FilteringTextInputFormatter.allow(
+                                        RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                                  ],
+                                  decoration: InputDecoration(
+                                    fillColor:
+                                        Color.fromRGBO(217, 217, 217, 0.2),
+                                    filled: true,
+                                    hintText: "Enter here...",
+                                    enabledBorder: OutlineInputBorder(
+                                      borderSide: BorderSide.none,
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        if (widget.isResubmit != null && widget.isResubmit!)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Text(
+                              "Note : ${_getResubmitMessage(widget.resubmitCount)}",
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                          child: SingleButton(
+                              title: 'Submit',
+                              onPress: () {
+                                someFunction(context);
+                              }),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 5,
+                left: MediaQuery.sizeOf(context).width * 0.35,
+                child: CircleAvatar(
+                  radius: 40,
+                  backgroundColor:Colors.grey.withOpacity(0.75),
+                  child: CircleAvatar(
+                    radius: 35,
+                    backgroundColor:AppColors.secondary_color.withOpacity(0.8) ,
+                    // backgroundImage: CachedNetworkImageProvider(url),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(45),
+                      child:
+                      isLoading
+              ? Center(
+                  child: SizedBox.shrink(),
+                )
+              :
+                       CachedNetworkImage(
+                        imageUrl:
+                            "${viewProf!.data!.userdetails!.profileImages!}",
+                        fit: BoxFit.fitWidth,
+                        errorWidget: (context, url, error) =>
+                            Icon(Icons.person,color: Colors.white,),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              // Positioned(
+              //   top: 5,
+              //   left: MediaQuery.sizeOf(context).width * 0.35,
+              //   child: CircleAvatar(
+              //     radius: 40,
+              //     backgroundColor: Colors.white.withOpacity(0.5),
+              //     child: CircleAvatar(
+              //       radius: 35,
+              //       child: ClipRRect(
+              //         borderRadius: BorderRadius.circular(45),
+              //         child: CachedNetworkImage(
+              //           imageUrl:
+              //               "${viewProf!.data!.userdetails!.profileImages!}",
+              //           fit: BoxFit.fitWidth,
+              //           errorWidget: (context, url, error) =>
+              //               Icon(Icons.person),
+              //         ),
+              //       ),
+              //     ),
+              //   ),
+              // ),
+            ],
+          );
+  }
+
+  void _agreeBottomModel(BuildContext context) {
+    showModalBottomSheet(
+        barrierColor: Colors.black.withOpacity(.8),
+        context: context,
+        isScrollControlled: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(0.0)),
+        ),
+        builder: (BuildContext context) {
+          return AgreeBottomModel(
+            postVerification: () {
+              addVerification();
+            },
+          );
+        });
+  }
+
+  void _submittedBottomModel(BuildContext context) {
+    showModalBottomSheet(
+        barrierColor: Colors.black.withOpacity(.8),
+        context: context,
+        isScrollControlled: false,
+        isDismissible: false,
+        enableDrag: false,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(0.0)),
+        ),
+        builder: (BuildContext context) {
+          return SubmittedModel(
+            userType: 1,
+            isVerify: true,
+          );
+        });
+  }
+
+  Future<void> addVerification() async {
+    await WebService.postCommercialVerification(
+            widget.userId,
+            widget.propertyId,
+            bnameController.text,
+            btypeController.text,
+            bnumberController.text,
+            binfoController.text,
+            saveLater,
+            context,
+            widget.isResubmit! ? rejectReason : "",
+            widget.isResubmit)
+        .then((value) {
+      if (value == 200) {
+        _submittedBottomModel(context);
+      }
+      else if(value == 400){
+        widget.isResubmit == true && widget.resubmitCount >= 4 ? widget.onReSubmitCalculation!() : null;
+      }
+       else {
+        Navigator.pop(context);
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+                builder: (context) => NewDashBoard(
+                    isRegistered: true, isTenant: true, isOwner: false)));
+      }
+    });
+  }
+}
+
+class VerifyTextField extends StatefulWidget {
+  VerifyTextField(
+      {super.key,
+      required this.title,
+      required this.hintText,
+      required this.controller,
+      required this.keyPadType,
+      this.maxlines,
+      this.isMandatory});
+  final String title;
+  final String hintText;
+  final int? maxlines;
+  final bool? isMandatory;
+  final TextEditingController controller;
+  final TextInputType keyPadType;
+
+  @override
+  State<VerifyTextField> createState() => _VerifyTextFieldState();
+}
+
+class _VerifyTextFieldState extends State<VerifyTextField> {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Text(
+              widget.title,
+              style: GoogleFonts.nunito(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: Colors.black,
+              ),
+            ),
+            if (widget.isMandatory!)
+              Text(
+                "*",
+                style: GoogleFonts.nunito(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.red,
+                ),
+              ),
+          ],
+        ),
+        SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.01,
+        ),
+        TextFormField(
+          textInputAction: TextInputAction.done,
+          maxLines: widget.maxlines == null ? 1 : widget.maxlines!,
+          controller: widget.controller,
+          keyboardType: widget.keyPadType,
+          inputFormatters: [
+            FilteringTextInputFormatter.allow(
+              RegExp(r"[a-zA-Z0-9\s@&_,-\.']"),
+            ),
+          ],
+          decoration: InputDecoration(
+            contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+            hintText: widget.hintText,
+            hintStyle: GoogleFonts.nunito(
+              fontWeight: FontWeight.w500,
+              color: Colors.black.withOpacity(.5),
+            ),
+            fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+            filled: true,
+            border: OutlineInputBorder(
+              borderSide: BorderSide.none,
+              borderRadius: BorderRadius.circular(8.0),
+            ),
+          ),
+        ),
+        SizedBox(
+          height: MediaQuery.sizeOf(context).height * 0.01,
+        ),
+      ],
+    );
+  }
+}

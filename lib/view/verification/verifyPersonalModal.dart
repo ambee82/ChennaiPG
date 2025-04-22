@@ -1,0 +1,343 @@
+// ignore_for_file: must_be_immutable
+
+import 'dart:convert';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/otpModal.dart';
+import 'package:who_we/modal/savedVerificationDetailsModal.dart';
+import 'package:who_we/modal/viewProfileModal.dart';
+import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
+import 'package:who_we/utils/buttonUtils.dart';
+import 'package:who_we/utils/new_preview_field.dart';
+import 'package:who_we/view/commercial_verify_form.dart';
+import 'package:who_we/view/verification/verifyPreview.dart';
+import 'package:who_we/widgets/customLoader.dart';
+
+class VerifyPersonalModal extends StatefulWidget {
+  int propertyId;
+  final String propertyCatyegory;
+  final int? verificationId;
+  final bool? isResubmit;
+  List<String>? propertyRoomcategory;
+  final int resubmitCount;
+  final VoidCallback? onResubmitCalculation;
+  VerifyPersonalModal(
+      {super.key,
+      required this.propertyId,
+      required this.propertyCatyegory,
+      this.verificationId,
+      this.propertyRoomcategory,
+      this.isResubmit,
+      this.onResubmitCalculation,
+      required this.resubmitCount});
+
+  @override
+  State<VerifyPersonalModal> createState() => _VerifyPersonalModalState();
+}
+
+class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
+  // TextEditingController nameController = TextEditingController();
+  // TextEditingController emailController = TextEditingController();
+  // TextEditingController phoneController = TextEditingController();
+  // TextEditingController doorController = TextEditingController();
+  // TextEditingController streetController = TextEditingController();
+  // TextEditingController cityController = TextEditingController();
+  // TextEditingController stateController = TextEditingController();
+  // TextEditingController zipCodeController = TextEditingController();
+
+  //  Data? userDetails;
+  UserData? userDetails;
+  ViewProfileResponse? viewprofile;
+  bool isLoading = false;
+  VerificationlistS? savedverification;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    getViewProfileData();
+  }
+
+  Future<void> getViewProfileData() async {
+    setState(() {
+      isLoading = true;
+    });
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    String? user_details = await prefs.getString('user_details');
+    await WebService.viewProfile(context).then((value) {
+      setState(() {
+        viewprofile = value;
+
+        if (widget.verificationId != null && widget.verificationId != 0) {
+          gettenantVerificationList();
+        } else {
+          isLoading = false;
+        }
+      });
+    });
+
+    if (user_details != null) {
+      setState(() {
+        userDetails = UserData.fromJson(jsonDecode(user_details));
+
+        // userDetails = Data.fromJson(jsonMap);
+      });
+    }
+  }
+
+  Future<void> gettenantVerificationList() async {
+    try {
+      await WebService.getSavedVerificationDetail(
+              context, widget.verificationId!)
+          .then((value) {
+        setState(() {
+          savedverification = value;
+          isLoading = false;
+        });
+      });
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+      print(e);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Container(
+          height: MediaQuery.of(context).size.height * 0.8,
+          width: MediaQuery.of(context).size.width * 0.90,
+          margin: EdgeInsets.only(
+            top: MediaQuery.of(context).size.height * 0.05,
+          ),
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(
+              Radius.circular(8),
+            ),
+          ),
+          child: isLoading
+              ? Center(
+                  child: CustomLoader(),
+                )
+              : Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: CloseButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        "Personal details",
+                        style: AppTextStyles.inputForm
+                      ),
+                    ),
+                    Expanded(
+                      // flex: 1,
+                      child: ListView(
+                        // shrinkWrap: true,
+                        children: [
+                          NewPreviewField(
+                            title: 'Name',
+                            value:
+                                '${userDetails!.userDetails.firstName ?? ""} ${userDetails!.userDetails.lastName}',
+                          ),
+                          NewPreviewField(
+                            title: 'Email ID',
+                            value: '${userDetails!.userDetails.email}',
+                          ),
+                          NewPreviewField(
+                            title: 'Phone number',
+                            value: '${userDetails!.userDetails.mobileNo}',
+                          ),
+                          NewPreviewField(
+                            title: 'Door no',
+                            value: '${userDetails!.address.address1}',
+                          ),
+                          NewPreviewField(
+                            title: 'Street',
+                            value: '${userDetails!.address.address2}',
+                          ),
+                          NewPreviewField(
+                            title: 'City / Town',
+                            value: '${userDetails!.address.city}',
+                          ),
+                          NewPreviewField(
+                            title: 'State',
+                            value: '${userDetails!.address.state}',
+                          ),
+                          NewPreviewField(
+                            title: 'Pincode',
+                            value: '${userDetails!.userDetails.pincode}',
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                        ],
+                      ),
+                    ),
+                    SingleButton(
+                        title: "Next",
+                        onPress: () {
+                          if (widget.propertyCatyegory == "Commercial") {
+                            showModalBottomSheet(
+                              backgroundColor: Colors.transparent,
+                              context: context,
+                              isScrollControlled: true,
+                              isDismissible: false,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(0.0)),
+                              ),
+                              builder: (BuildContext context) {
+                                return CommercialVerifyForm(
+                                  propertyId: widget.propertyId,
+                                  isResubmit: widget.isResubmit,
+                                  userId: userDetails!.userDetails.id!,
+                                  savedVerification: savedverification != null
+                                      ? savedverification
+                                      : null,
+                                  resubmitCount: widget.resubmitCount,
+                                  onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+                                );
+                              },
+                            );
+                            //CommercialVerifyForm()
+                          } else {
+                            showModalBottomSheet(
+                              backgroundColor: Colors.transparent,
+                              context: context,
+                              isScrollControlled: true,
+                              isDismissible: false,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius: BorderRadius.vertical(
+                                    top: Radius.circular(0.0)),
+                              ),
+                              builder: (BuildContext context) {
+                                return VerifyPreview(
+                                  category: widget.propertyCatyegory,
+                                  isResubmit: widget.isResubmit,
+                                  ishandleShow: false,
+                                  isFreeze: false,
+                                  isHighlight: true,
+                                  propertyroomCategry:
+                                      widget.propertyRoomcategory ?? null,
+                                  // onPress: () {
+                                  //   _agreeBottomModel(context);
+                                  // },
+                                  propertyId: widget.propertyId,
+                                  userId: userDetails!.userDetails.id!,
+                                  savedVerification: savedverification != null
+                                      ? savedverification
+                                      : null,
+                                  resubmitCount: widget.resubmitCount,
+                                  onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+                                );
+                              },
+                            );
+                          }
+                        })
+                  ],
+                ),
+        ),
+        Positioned(
+          top: 5,
+          left: MediaQuery.of(context).size.width * 0.35,
+          child: CircleAvatar(
+            radius: 40,
+            backgroundColor: Colors.grey.withOpacity(0.75),
+            child: CircleAvatar(
+              radius: 35,
+              backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+              // backgroundImage: CachedNetworkImageProvider(url),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(45),
+                child: isLoading
+                    ? Center(
+                        child: SizedBox.shrink()
+                      )
+                    : CachedNetworkImage(
+                        imageUrl:
+                            "${viewprofile!.data!.userdetails!.profileImages ?? ""}",
+                        fit: BoxFit.fitWidth,
+                        errorWidget: (context, url, error) => Icon(
+                          Icons.person,
+                          color: Colors.white,
+                        ),
+                      ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class CustomNewAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final String title;
+  final double percentValue;
+  final String loaderText;
+
+  const CustomNewAppBar(
+      {super.key,
+      required this.title,
+      required this.percentValue,
+      required this.loaderText});
+  @override
+  Widget build(BuildContext context) {
+    return AppBar(
+      leading: InkWell(
+        onTap: () {
+          Navigator.pop(context);
+        },
+        child: Icon(
+          Icons.arrow_back,
+          color: Colors.white,
+        ),
+      ),
+      actions: [
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: CircularPercentIndicator(
+            radius: 20.0,
+            lineWidth: 4.0,
+            percent: percentValue, // 1/2 screens completed
+            center: Text(loaderText, style: TextStyle(color: Colors.white)),
+            progressColor: Colors.white,
+
+            backgroundColor: Colors.black.withOpacity(0.2),
+            circularStrokeCap: CircularStrokeCap.round,
+          ),
+        ),
+      ],
+      backgroundColor: AppColors.secondary_color,
+      title: Text(
+        title,
+        style: GoogleFonts.nunito(
+            fontSize: 20,
+            fontWeight: FontWeight.w500,
+            color: Color.fromRGBO(255, 255, 255, 1)),
+      ),
+    );
+  }
+
+  @override
+  Size get preferredSize => Size.fromHeight(70);
+}

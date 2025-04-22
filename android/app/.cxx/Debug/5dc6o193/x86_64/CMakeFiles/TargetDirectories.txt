@@ -1,0 +1,2 @@
+C:/shersi_official_1.0/hovee_rent/android/app/.cxx/Debug/5dc6o193/x86_64/CMakeFiles/edit_cache.dir
+C:/shersi_official_1.0/hovee_rent/android/app/.cxx/Debug/5dc6o193/x86_64/CMakeFiles/rebuild_cache.dir

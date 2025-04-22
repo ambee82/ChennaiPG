@@ -1,0 +1,2 @@
+D:/shersi_offical/whowe/android/app/.cxx/RelWithDebInfo/71676n3i/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/shersi_offical/whowe/android/app/.cxx/RelWithDebInfo/71676n3i/armeabi-v7a/CMakeFiles/rebuild_cache.dir

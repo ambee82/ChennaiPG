@@ -1,0 +1,1283 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
+import 'package:get/route_manager.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:google_sign_in/google_sign_in.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/logoutModal.dart';
+import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/updatedToastUtils.dart';
+import 'package:who_we/utils/webviewUtils.dart';
+import 'package:who_we/view/UserRatings/myRatingsOwner.dart';
+import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
+import 'package:who_we/view/bottom_modals/switchTenantorOwner.dart';
+import 'package:who_we/view/chat_screen/user_chat_list_screen.dart' show ChatListScreen;
+import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
+import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
+import 'package:who_we/view/my_properties.dart';
+import 'package:who_we/view/newAddProp/addPropHome.dart';
+import 'package:who_we/view/newDashBoard.dart';
+import 'package:who_we/view/notification_screen.dart';
+import 'package:who_we/view/owner_verification_list.dart';
+import 'package:who_we/view/payment_screen.dart';
+import 'package:who_we/view/profile.dart';
+import 'package:who_we/view/property_listing.dart';
+import 'package:who_we/view/subscription/mypaymentsList.dart';
+import 'package:who_we/view/tenantVerificationList.dart';
+
+class SideMenu extends StatefulWidget {
+  final VoidCallback openLoginModal;
+
+  bool isTenant;
+  bool isOwner;
+  final String profileName;
+  final String profileImage;
+  final String currentLocation;
+  SideMenu(
+      {super.key,
+      required this.openLoginModal,
+      required this.isOwner,
+      required this.isTenant,
+      required this.profileName,
+      required this.profileImage,
+      required this.currentLocation});
+
+  @override
+  State<SideMenu> createState() => _SideMenuState();
+}
+
+class _SideMenuState extends State<SideMenu> {
+  String _aboutUsURL = "";
+  String _termsURL = "";
+  String _privacyURL = "";
+  String profileImage = "";
+  String profileName = "";
+  String howitworks = "";
+    String helpsupport = "";
+  String wowId = "";
+  bool notification = true;
+  String userId= "";
+  @override
+  void initState() {
+    super.initState();
+    print("profileImge=====>${widget.profileImage}");
+    _fetchAppconfig();
+  }
+
+  void _fetchAppconfig() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+       
+    setState(() {
+      _aboutUsURL = prefs.getString("AboutUs")! ?? "";
+      _termsURL =
+          prefs.getString("TermsAndConditions")! ?? ""; //TermsAndConditions
+      _privacyURL = prefs.getString("PrivacyPolicy")! ?? "";
+      howitworks =  prefs.getString("how-it-works")! ?? "";
+      helpsupport =  prefs.getString("help-and-support")! ?? "";
+      userId = prefs.getString("userId")! ?? "";
+    });
+    print('_a boiuts======>$_aboutUsURL');
+  }
+
+  String _getGreeting() {
+    if (!widget.isOwner && !widget.isTenant) {
+      return "Welcome to Hovee Rent!";
+    } else {
+      return "Hi ${widget.profileName} !";
+    }
+  }
+
+  void _switchTenantOrOwner(BuildContext context) {
+    showDialog(
+        // useRootNavigator: true,
+        context: context,
+        barrierColor: Colors.black.withOpacity(0.9),
+        barrierDismissible: false,
+        builder: (BuildContext context) {
+          return SwitchTo(
+            isRegister: false,
+          );
+        });
+  }
+
+  _logoutPopup(BuildContext context) async {
+    showDialog(
+        context: context,
+        builder: (context) {
+          return AlertDialog(
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.white,
+            content: Container(
+              height: 250,
+              // width: 324,
+              child: Column(
+                children: [
+                  Image.asset(
+                    'assets/decorationImage/2891492.png',
+                    height: 120,
+                    width: 200,
+                  ),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Text('Are You Sure, You want to logout?',
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20,
+                          color: Colors.black)),
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          Navigator.of(context).pop();
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          height: 52,
+                          width: 120,
+                          decoration: BoxDecoration(
+                              border:
+                                  Border.all(color: AppColors.primary_color),
+                              // color: AppColors.primary_color,
+                              borderRadius: BorderRadius.circular(12.0)),
+                          child: Center(
+                            child: Text(
+                              'No',
+                              style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 20,
+                                  color: AppColors.primary_color),
+                            ),
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 10,
+                      ),
+                      InkWell(
+                        onTap: () {
+                          _logout(context);
+                        },
+                        child: Container(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          height: 52,
+                          width: 120,
+                          decoration: BoxDecoration(
+                              border:
+                                  Border.all(color: AppColors.secondary_color),
+                              // color: AppColors.secondary_color,
+                              borderRadius: BorderRadius.circular(12.0)),
+                          child: Center(
+                            child: Text(
+                              'Yes',
+                              style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 20,
+                                  color: AppColors.secondary_color),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
+  }
+
+  Widget _buildCheckmarkRow(String text) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        CircleAvatar(
+          backgroundColor: AppColors.primary_color,
+          radius: 5,
+        ),
+        SizedBox(width: 5),
+        Container(
+          //color: Colors.amber,
+          width: MediaQuery.of(context).size.width * 0.34,
+          child: Text(
+            text,
+            softWrap: true,
+            overflow: TextOverflow.clip,
+            maxLines: 4,
+            style: GoogleFonts.nunito(
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  _logout(BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await WebService.logout().then((value) async {
+      LogoutResponse result = value;
+      if (result.statusCode == 200) {
+        prefs.setBool("isLoggedIn", false);
+        prefs.remove("user_token");
+        // try {
+          await GoogleSignIn().signOut();
+        // } catch (e) {
+        //   print("1234567890====${e}");
+        // }
+
+        Navigator.pop(context);
+        //  Navigator.of(context, rootNavigator: true).pushReplacement(MaterialPageRoute(builder: (context) => new         NewDashBoard(
+        //                                                 isTenant: false,
+        //                                                 isRegistered: true,
+        //                                                 isOwner: false,
+        //                                               )));
+
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => NewDashBoard(
+              isRegistered: false,
+              isTenant: false,
+              isOwner: false,
+            ),
+          ),
+        );
+      } else {
+        Navigator.pop(context);
+        SnackBarUtils.showErrorSnackBar(context, "${result.message}");
+        // ToastUtil.show(result.message, 0);
+      }
+    });
+  }
+
+  int _adjustedIndex(int index) {
+    if (index > 13) return index - 3;
+    if (index > 8) return index - 2;
+    if (index > 3) return index - 1;
+    return index;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final List<Map<String, dynamic>> guest = [
+      {
+        'name': "Browse Properties",
+        'icon': 'assets/sidemenu/User manual.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: howitworks,
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => WebViewLoader(
+          //       loadUrl: "https://web.hoveerent.com/how-works",
+          //       isBottomMenu: false,
+          //     ),
+          //   ),
+          // );
+        }
+      },
+  
+      {
+        'name': "About us",
+        'icon': 'assets/sidemenu/About_us.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: "$_aboutUsURL",
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => WebViewLoader(
+          //       loadUrl: "$_aboutUsURL",
+          //       isBottomMenu: false,
+          //     ),
+          //   ),
+          // );
+        }
+      },
+      // {
+      //   'name': "Our offers",
+      //   'icon': 'assets/sidemenu/operations-icon.svg',
+      //   'onTap': () {
+      //     Get.to(
+      //       WebViewLoader(
+      //         loadUrl: "https://web.hoveerent.com/service",
+      //         isBottomMenu: false,
+      //       ),
+      //       transition: Transition
+      //           .rightToLeft, // Choose from various transition options
+      //       duration: Duration(milliseconds: 500),
+      //     );
+      //     // Navigator.push(
+      //     //   context,
+      //     //   MaterialPageRoute(
+      //     //     builder: (context) => WebViewLoader(
+      //     //       loadUrl: "https://web.hoveerent.com/service",
+      //     //       isBottomMenu: false,
+      //     //     ),
+      //     //   ),
+      //     // );
+      //     // Navigator.push(
+      //     //   context,
+      //     //   MaterialPageRoute(
+      //     //       builder: (context) => ServicesHome(
+      //     //             isBottomMenu: false,
+      //     //           )),
+      //     // );
+      //   }
+      // },
+      {
+        'name': "Need Assistance? or help?",
+        'icon': 'assets/sidemenu/Help and support.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: helpsupport,
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => WebViewLoader(
+          //       loadUrl: "https://web.hoveerent.com/help-and-support",
+          //       isBottomMenu: false,
+          //     ),
+          //   ),
+          // );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => HelpSupport()),
+          // );
+        }
+      },
+      {
+        'name': "Privacy policy",
+        'icon': 'assets/sidemenu/Privacy.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: "$_privacyURL",
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => WebViewLoader(
+          //       loadUrl: "$_privacyURL",
+          //       isBottomMenu: false,
+          //     ),
+          //   ),
+          // );
+        }
+      },
+    ];
+
+    final List<Map<String, dynamic>> tenant = [
+      {
+        'name': "Profile",
+        'icon': 'assets/sidemenu/My Profile.svg',
+        'onTap': () => Get.to(
+              Profile(role: 'Tenant'),
+              transition: Transition
+                  .rightToLeft, // Choose from various transition options
+              duration: Duration(milliseconds: 500),
+            )
+        // Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) => Profile(role: 'Tenant'),
+        //       ),
+        //     ),
+      },
+      {
+        'name': "Notifications",
+        'icon': 'assets/sidemenu/icons8-notification.svg',
+        'onTap': () => Get.to(
+              NotificationScreeng(),
+              transition: Transition
+                  .rightToLeft, // Choose from various transition options
+              duration: Duration(milliseconds: 500),
+            )
+
+        //  Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) => NotificationScreeng(),
+        //       ),
+        //     ),
+      },
+      {'name': "Divider"},
+      {
+        'name': "Enrollments",
+        'icon': 'assets/bottommenu/Enrollment_Icon_after_Hover copy.svg',
+        'onTap': () => Get.to(
+              MyEnrollments(
+                currentindex: 1,
+                homeFilterIndex: 4,
+                isBottomMenu: false,
+              ),
+              transition: Transition
+                  .rightToLeft, // Choose from various transition options
+              duration: Duration(milliseconds: 500),
+            )
+
+        // Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) => MyEnrollments(
+        //           currentindex: 1,
+        //           homeFilterIndex: 4,
+        //           isBottomMenu: false,
+        //         ),
+        //       ),
+        //     ),
+      },
+      {
+        'name': "Verifications",
+        'icon': 'assets/bottommenu/Verification_Icon_before_Hover.svg',
+        'onTap': () => Get.to(
+              VerificationTenantListScreen(
+                isBottomMenu: false,
+                homeFilterIndex: 4,
+                tabIndex: 1,
+              ),
+              transition: Transition
+                  .rightToLeft, // Choose from various transition options
+              duration: Duration(milliseconds: 500),
+            )
+
+        // Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) => VerificationTenantListScreen(
+        //           isBottomMenu: false,
+        //           homeFilterIndex: 4,
+        //           tabIndex: 1,
+        //         ),
+        //       ),
+        //     ),
+      },
+      {
+        'name': "Ratings",
+        'icon': 'assets/bottommenu/Star_Icon_before_Hover.svg',
+        'onTap': () => Get.to(
+              MyRatingsTenant(
+                isBottomMenu: false,
+              ),
+              transition: Transition
+                  .rightToLeft, // Choose from various transition options
+              duration: Duration(milliseconds: 500),
+            )
+
+        // Navigator.push(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (context) => MyRatingsTenant(
+        //           isBottomMenu: false,
+        //         ),
+        //       ),
+        //     ),
+      },
+      // {
+      //   'name': "Favourites",
+      //   'icon': 'assets/sidemenu/wishlist.svg',
+      //   'onTap': () => Navigator.push(
+      //         context,
+      //         MaterialPageRoute(builder: (context) => MyWishlists()),
+      //       ),
+      // },
+ 
+            {
+        'name': "My payments",
+        'icon': 'assets/sidemenu/mobile-payment.svg',
+        'onTap': () {
+          Get.to(
+            MyPayments(
+           
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+     
+        }
+      },
+         {
+        'name': "Chat history",
+        'icon': 'assets/sidemenu/mobile-payment.svg',
+        'onTap': () {
+          Get.to(
+            ChatListScreen(myWowId: userId,
+           
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+     
+        }
+      },
+      {'name': "Divider"},
+      {
+        'name': "How it works",
+        'icon': 'assets/sidemenu/User manual.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: howitworks,
+                isBottomMenu: false,
+              ),
+            ),
+          );
+        }
+      },
+      {
+        'name': "About us",
+        'icon': 'assets/sidemenu/About_us.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: "$_aboutUsURL",
+                isBottomMenu: false,
+              ),
+            ),
+          );
+        }
+      },
+      // {
+      //   'name': "Our offers",
+      //   'icon': 'assets/sidemenu/operations-icon.svg',
+      //   'onTap': () {
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(
+      //         builder: (context) => WebViewLoader(
+      //           loadUrl: "https://web.hoveerent.com/service",
+      //           isBottomMenu: false,
+      //         ),
+      //       ),
+      //     );
+      //     // Navigator.push(
+      //     //   context,
+      //     //   MaterialPageRoute(
+      //     //       builder: (context) => ServicesHome(
+      //     //             isBottomMenu: false,
+      //     //           )),
+      //     // );
+      //   }
+      // },
+      {
+        'name': "Need Assistance? or help?",
+        'icon': 'assets/sidemenu/Help and support.svg',
+        'onTap': () {
+          //http://hovee.in/beta/public/help-and-support
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl:helpsupport,
+                isBottomMenu: false,
+              ),
+            ),
+          );
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => HelpSupport()),
+          // );
+        }
+      },
+      {
+        'name': "Privacy policy",
+        'icon': 'assets/sidemenu/Privacy.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: "$_privacyURL",
+                isBottomMenu: false,
+              ),
+            ),
+          );
+        }
+      },
+    ];
+
+    final List<Map<String, dynamic>> owner = [
+      {
+        'name': "Profile",
+        'icon': 'assets/sidemenu/My Profile.svg',
+        'onTap': () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => Profile(role: 'Owner'),
+              ),
+            ),
+      },
+      {
+        'name': "Notifications",
+        'icon': 'assets/sidemenu/icons8-notification.svg',
+        'onTap': () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => NotificationScreeng()),
+            ),
+      },
+      {
+        'name': "Add property",
+        'icon': 'assets/sidemenu/add-property.svg',
+        'onTap': () {
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => AddPropHome(
+                        draftStep: 1,
+                      )));
+        }
+      },
+      {'name': "Divider"},
+      {
+        'name': "My properties",
+        'icon': 'assets/sidemenu/my property.svg',
+        'onTap': () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => MyProperties(tabs: 0),
+              ),
+            ),
+      },
+      {
+        'name': "Verifications",
+        'icon': 'assets/bottommenu/Verification_Icon_before_Hover.svg',
+        'onTap': () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => OwnerVerficationList(
+                  homeFilterIndex: 4,
+                  tabIndex: 1,
+                  isBottomMenu: false,
+                ),
+              ),
+            ),
+      },
+      {
+        'name': "Enrollments",
+        'icon': 'assets/bottommenu/Enrollment_Icon_after_Hover copy.svg',
+        'onTap': () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => OwnerMyEnrollments(
+                  isBottomMenu: false,
+                  homeFilterIndex: 4,
+                ),
+              ),
+            ),
+      },
+      {
+        'name': "Ratings",
+        'icon': 'assets/bottommenu/Star_Icon_before_Hover.svg',
+        'onTap': () => Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => OwnerMyRatings(isBottomMenu: false),
+              ),
+            ),
+      },
+         {
+        'name': "My payments",
+        'icon': 'assets/sidemenu/mobile-payment.svg',
+        'onTap': () {
+          Get.to(
+            MyPayments(
+           
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+     
+        }
+      },
+       {
+        'name': "Chat history",
+        'icon': 'assets/sidemenu/mobile-payment.svg',
+        'onTap': () {
+          Get.to(
+            ChatListScreen(myWowId: userId,
+           
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+     
+        }
+      },
+      {'name': "Divider"},
+      {
+        'name': "How it works",
+        'icon': 'assets/sidemenu/User manual.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: howitworks,
+                isBottomMenu: false,
+              ),
+            ),
+          );
+
+          //http://hovee.in/beta/public/how-works
+        }
+      },
+      {
+        'name': "About us",
+        'icon': 'assets/sidemenu/About_us.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: "$_aboutUsURL",
+                isBottomMenu: false,
+              ),
+            ),
+          );
+        }
+      },
+      // {
+      //   'name': "Our offers",
+      //   'icon': 'assets/sidemenu/operations-icon.svg',
+      //   'onTap': () {
+      //     //http://hovee.in/beta/public/service
+      //     // Navigator.push(
+      //     //   context,
+      //     //   MaterialPageRoute(
+      //     //       builder: (context) => ServicesHome(
+      //     //             isBottomMenu: false,
+      //     //           )),
+      //     // );
+      //     Navigator.push(
+      //       context,
+      //       MaterialPageRoute(
+      //         builder: (context) => WebViewLoader(
+      //           loadUrl: "https://web.hoveerent.com/service",
+      //           isBottomMenu: false,
+      //         ),
+      //       ),
+      //     );
+      //   }
+      // },
+      {
+        'name': "Need Assistance? or help?",
+        'icon': 'assets/sidemenu/Help and support.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl:helpsupport,
+                isBottomMenu: false,
+              ),
+            ),
+          );
+
+          // Navigator.push(
+          //   context,
+          //   MaterialPageRoute(builder: (context) => HelpSupport()),
+          // );
+        }
+      },
+      {
+        'name': "Privacy policy",
+        'icon': 'assets/sidemenu/Privacy.svg',
+        'onTap': () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: "$_privacyURL",
+                isBottomMenu: false,
+              ),
+            ),
+          );
+        }
+      },
+    ];
+
+    final List<Map<String, dynamic>> menuList = widget.isOwner
+        ? owner
+        : widget.isTenant
+            ? tenant
+            : guest;
+
+    return SizedBox(
+      width: MediaQuery.of(context).size.width * 0.9,
+      child: Scaffold(
+          body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Card(
+                color: Colors.white,
+                surfaceTintColor: Colors.white,
+                elevation: 10.0,
+                child: Container(
+                  height: MediaQuery.of(context).size.height * 0.17,
+                  width: MediaQuery.of(context).size.width * 0.9,
+                  decoration: BoxDecoration(
+                      color: AppColors.secondary_color,
+                      // image: DecorationImage(
+                      //     fit: BoxFit.cover,
+                      //     image: AssetImage(
+                      //       'assets/decorationImage/Login background.png',
+                      //     )),
+                      boxShadow: [
+                        BoxShadow(
+                          color:
+                              Color(0x0024A51A), // Adjust the color as needed
+                          offset: Offset(-2, 4),
+                          blurRadius: 24,
+                          spreadRadius: 0,
+                        ),
+                      ],
+                      border: BorderDirectional(
+                          bottom: BorderSide(color: AppColors.secondary_color),
+                          top: BorderSide(
+                              width: 5.0,
+                              color: Colors.white.withOpacity(0.1)))),
+                  padding: EdgeInsets.only(left: 12, right: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                       Container(
+                                  //color: Colors.amber,
+                                  width: MediaQuery.of(context).size.width ,
+                                  child: Text(
+                                    _getGreeting(),
+                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(height: 10),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CircleAvatar(
+                            radius: MediaQuery.sizeOf(context).height * 0.045,
+                            backgroundColor:
+                                Colors.white.withOpacity(0.3),
+                            backgroundImage: widget.profileImage != ""
+                                ? CachedNetworkImageProvider(widget.profileImage)
+                                : null,
+                            child: Center(
+                              child: widget.profileImage == ''
+                                  ? Icon(Icons.person,color: Colors.white,)
+                                  : null,
+                            ),
+                          ),
+                          SizedBox(
+                            width: 10,
+                          ),
+                          Column(
+                            mainAxisSize: MainAxisSize.max,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                             
+                              _buildCheckmarkRow(!widget.isOwner &&
+                                      !widget.isTenant
+                                  ? "Your perfect home, PG, or commercial space is just a tap away."
+                                  : "Your perfect home, PG, or commercial space is just a tap away."),
+                              SizedBox(height: 10),
+                              _buildCheckmarkRow(
+                                  !widget.isOwner && !widget.isTenant
+                                      ? "Sign in for a personalized experience!"
+                                      : "Sign in for a personalized experience!"),
+                            ],
+                          ),
+                           SizedBox(width: 5),
+                          if (!widget.isOwner && !widget.isTenant)
+                            InkWell(
+                              onTap: () {
+                                widget.openLoginModal();
+                              },
+                              child: Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 0.0),
+                                child: Container(
+                                  child: Center(
+                                      child: Text('Login',
+                                          style: GoogleFonts.nunito(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w700,
+                                              color: Colors.white))),
+                                  height: 40,
+                                  width: 68,
+                                  decoration: BoxDecoration(
+                                      color: AppColors.primary_color,
+                                      borderRadius:
+                                          BorderRadius.all(Radius.circular(12))),
+                                ),
+                              ),
+                            )
+                          // else
+                          //   IconButton(
+                          //       onPressed: () {
+                          //         _logoutPopup(context);
+                          //       },
+                          // icon: Icon(
+                          //   Icons.logout_rounded,
+                          //   size: 30,
+                          //   color: Colors.white,
+                          // ))
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              if (widget.isOwner || widget.isTenant)
+                Card(
+                  color: Colors.white,
+                  surfaceTintColor: Colors.white,
+                  elevation: 10.0,
+                  child: Container(
+                    width: MediaQuery.of(context).size.width * 0.8,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 6.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Text('Change Role',
+                              style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  color: Colors.black)),
+                          InkWell(
+                            // hoverColor: Col,
+                            onTap: () => _switchTenantOrOwner(context),
+                            child: Container(
+                              padding: EdgeInsets.all(8.0),
+                              decoration: BoxDecoration(
+                                  gradient: widget.isTenant
+                                      ? LinearGradient(
+                                          colors: [
+                                            Color.fromRGBO(68, 96, 197, 1),
+                                            Color.fromRGBO(161, 216, 255, 1),
+                                          ], // Define the colors for the gradient
+                                          begin: Alignment
+                                              .topLeft, // Starting point of the gradient
+                                          end: Alignment
+                                              .bottomRight, // Ending point of the gradient
+                                        )
+                                      : LinearGradient(
+                                          colors: [
+                                            AppColors.primary_color,
+                                            AppColors.primary_color
+                                                .withOpacity(0.5),
+                                          ], // Define the colors for the gradient
+                                          begin: Alignment
+                                              .topLeft, // Starting point of the gradient
+                                          end: Alignment
+                                              .bottomRight, // Ending point of the gradient
+                                        ),
+                                  // border: Border.all(color: AppColors.primary_color),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                  boxShadow: [
+                                    BoxShadow(
+                                        offset: Offset(2, 1),
+                                        color: Colors.white,
+                                        blurRadius: 10,
+                                        spreadRadius: 1),
+                                    BoxShadow(
+                                        offset: Offset(-2, -1),
+                                        color: Colors.grey.shade300,
+                                        blurRadius: 10,
+                                        spreadRadius: 1)
+                                  ]),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Image.asset(
+                                    "assets/icons/lender.png",
+                                    height: 18,
+                                    width: 18,
+                                  ),
+                                  SizedBox(
+                                    width: 5,
+                                  ),
+                                  if (widget.isTenant)
+                                    Text(
+                                      'Tenant',
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.white),
+                                    )
+                                  else
+                                    Text(
+                                      'Owner',
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.white),
+                                    ),
+                                  //
+                                  SizedBox(
+                                    width: 20,
+                                  ),
+                                  Image.asset(
+                                    "assets/icons/droparrow.png",
+                                    height: 25,
+                                    width: 25,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.all(0),
+                itemCount: menuList.length,
+                itemBuilder: (context, index) {
+                  if (menuList[index]['name'] == "Divider") {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Divider(
+                        thickness: 1,
+                        color: Color(0xFF000000).withOpacity(0.3),
+                      ),
+                    );
+                  } else {
+                    return SizedBox(
+                      height: 50,
+                      child: ListTile(
+                        minVerticalPadding: 0,
+                        leading: SvgPicture.asset(
+                          menuList[index]['icon'],
+                          height: menuList[index]['name'] == "My ratings"
+                              ? 17
+                              : menuList[index]['name'] == "My favourites"
+                                  ? 18
+                                  : menuList[index]['name'] == "About us"
+                                      ? 18
+                                      : menuList[index]['name'] == "My payments"
+                                          ? 18
+                                          : 20,
+                          width: menuList[index]['name'] == "My ratings"
+                              ? 17
+                              : menuList[index]['name'] == "My favourites"
+                                  ? 18
+                                  : menuList[index]['name'] == "About us"
+                                      ? 18
+                                      : menuList[index]['name'] == "My payments"
+                                          ? 18
+                                          : 20,
+                        ),
+                        title: Text(
+                          menuList[index]['name'],
+                          style: GoogleFonts.nunito(
+                              fontSize: 16, fontWeight: FontWeight.w600),
+                        ),
+                        onTap: menuList[index]['onTap'],
+                        trailing: Icon(
+                          Icons.arrow_forward_ios,
+                          size: 16,
+                          weight: 80,
+                        ),
+                      ),
+                    );
+                  }
+                },
+              ),
+              if (widget.isOwner || widget.isTenant)
+                Divider(
+                  thickness: 1,
+                ),
+              if (widget.isOwner || widget.isTenant)
+                ListTile(
+                  onTap: () {
+                    _logoutPopup(context);
+                  },
+                  leading: SvgPicture.asset(
+                    'assets/sidemenu/Logout icon.svg', // Replace with your SVG icon path
+                    width: 20,
+                    height: 20,
+                    color: Colors.black, // Apply color if needed
+                  ),
+                  title: Text(
+                    'Logout',
+                    style: GoogleFonts.nunito(
+                        fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+                  // trailing: Switch(
+                  //     activeTrackColor: AppColors.primary_color,
+                  //     value: notification,
+                  //     onChanged: (bool value) {
+                  //       setState(() {
+                  //         notification = value;
+                  //       });
+                  //     }),
+                ),
+              Divider(
+                thickness: 1,
+              ),
+              // if (widget.isOwner || widget.isTenant)
+              //   ListTile(
+              //       leading: SvgPicture.asset(
+              //         'assets/sidemenu/icons8-notification.svg',
+              //         width: 20,
+              //         height: 20,
+              //         color: Colors
+              //             .black, // You can use this to color the SVG, if needed
+              //       ),
+              //       title: Text(
+              //         'Notifications',
+              //         style: GoogleFonts.nunito(
+              //             fontSize: 16, fontWeight: FontWeight.w600),
+              //       ),
+              //       trailing: Transform.scale(
+              //         scale:
+              //             0.75, // Adjust the scale value to make the switch smaller
+              //         child: Switch(
+              //           activeTrackColor: AppColors.primary_color,
+              //           value: notification,
+              //           onChanged: (bool value) {
+              //             setState(() {
+              //               notification = value;
+              //             });
+              //           },
+              //         ),
+              //       )),
+              // if (widget.isOwner || widget.isTenant)
+              //   const Divider(
+              //     height: 3,
+              //     thickness: 1,
+              //   ),
+
+              if (!widget.isOwner && !widget.isTenant)
+                Column(children: [
+                  InkWell(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => PropertyListing(
+                                    userType: 0,
+                                    currentlocation: widget.currentLocation,
+                                  )));
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 15),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: AppColors.secondary_color,
+                          border: Border.all(
+                              color: AppColors.secondary_color, width: 2.0),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            vertical: 10,
+                            //horizontal: MediaQuery.sizeOf(context).width * 0.2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.secondary_color,
+                            border: Border.all(color: Colors.white, width: 2.0),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Center(
+                            child: Text(
+                              'Search Rentals Now',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Image.asset(
+                    "assets/bottommenu/sidemenuDecoration.png",
+                    height: 200,
+                    width: 200,
+                  ),
+                ])
+              // if (widget.isOwner || widget.isTenant)
+              //   Align(
+              //     alignment: Alignment.bottomCenter,
+              //     child: Padding(
+              //       padding: const EdgeInsets.symmetric(vertical: 10.0),
+              //       child: TextButton(
+              //           onPressed: () {
+              //             _logoutPopup(context);
+              //           },
+              //           child: Text(
+              //             'LOGOUT',
+              //             style: GoogleFonts.nunito(
+              //                 color: AppColors.secondary_color,
+              //                 fontSize: 20,
+              //                 fontWeight: FontWeight.w800),
+              //           )),
+              //     ),
+              //   )
+            ],
+          ),
+        ),
+      )),
+    );
+  }
+}

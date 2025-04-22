@@ -1,0 +1,2258 @@
+import 'dart:async';
+import 'dart:convert';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/verificationModal.dart';
+import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/appbarUtils.dart';
+import 'package:who_we/utils/buttonUtils.dart';
+import 'package:who_we/utils/custom_dialog_box.dart';
+import 'package:who_we/utils/dialogUtils.dart';
+import 'package:who_we/utils/enrollmentForm.dart';
+import 'package:who_we/utils/newVerifyContainer.dart';
+import 'package:who_we/utils/tabBarNewUtils.dart';
+import 'package:who_we/utils/updatedToastUtils.dart';
+import 'package:who_we/view/new_enrollment_preview.dart';
+import 'package:who_we/view/new_verify_formpreview.dart';
+import 'package:who_we/widgets/customLoader.dart';
+
+class OwnerVerficationList extends StatefulWidget {
+  final int homeFilterIndex;
+  final int tabIndex;
+  final bool isBottomMenu;
+  final VoidCallback? onDashBoardBack;
+  const OwnerVerficationList(
+      {super.key,
+      required this.homeFilterIndex,
+      required this.tabIndex,
+      required this.isBottomMenu,
+      this.onDashBoardBack});
+
+  @override
+  State<OwnerVerficationList> createState() => _OwnerVerficationListState();
+}
+
+class _OwnerVerficationListState extends State<OwnerVerficationList>
+    with TickerProviderStateMixin {
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
+  // int currentindex = 1;
+
+  // int previewIndex = 1;
+  int tabIndex = 1;
+  late int homeFilterIndex;
+  late int commercialFilterIndex;
+  int selectedIndex = 4;
+
+  late Commercial homeVerificationList;
+  late Commercial commercialVerificationList;
+  Commercial? pgVerificationList;
+  late int pgFilterIndex;
+  bool isLoading = false;
+  late TabController _tabController;
+  // TextEditingController controller = TextEditingController();
+  // Completer<String?> completer = Completer();
+  late TextEditingController _startDate;
+  late TextEditingController _endDate;
+  late TextEditingController _planType;
+  late TextEditingController _selectedRoomCategoryType;
+  bool _isChecked = false;
+  void _handleCheckboxChanged(bool value) {
+    setState(() {
+      _isChecked = value;
+    });
+  }
+
+  bool _isLoading = true;
+
+  List<Map<String, dynamic>> options = [
+    {
+      'icon': 'assets/updatedIcons/hovee_rent_app_pending.svg',
+      'title': 'Pending'
+    },
+    {
+      'icon': 'assets/updatedIcons/hovee_rent_app_accepted.svg',
+      'title': 'Accepted'
+    },
+    {'icon': 'assets/updatedIcons/hovee_rent_app_query.svg', 'title': 'Query'},
+    {
+      'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
+      'title': 'Rejected'
+    },
+    {'icon': '', 'title': 'All'}
+  ];
+  Future<Verificationlist>? _verificationFuture;
+   Map<String, dynamic> verificationCount = {};
+  Map<String, dynamic> postPropertyCount = {};
+
+  @override
+  void initState() {
+    super.initState();
+    print("gettimg indec value==>${widget.tabIndex}");
+    print("gettimg hokjefileter value==>${widget.homeFilterIndex}");
+
+    tabIndex = widget.tabIndex;
+    homeFilterIndex = widget.homeFilterIndex;
+    commercialFilterIndex = widget.homeFilterIndex;
+    pgFilterIndex = widget.homeFilterIndex;
+    _startDate = TextEditingController();
+    _endDate = TextEditingController();
+    _planType = TextEditingController();
+    _selectedRoomCategoryType = TextEditingController();
+    // getVerificationLists(homeFilterIndex, widget.tabIndex);
+    // setState(() {
+    //   homeFilterIndex = widget.homeFilterIndex;
+    // });
+    _tabController = TabController(length: 3, vsync: this);
+    _verificationFuture = getVerificationLists(homeFilterIndex, tabIndex);
+    _isLoading = false;
+    loadLimits();
+  }
+
+  final _dateFormatter = MaskTextInputFormatter(
+    mask: '## | ## | ####',
+    type: MaskAutoCompletionType.eager,
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+
+  @override
+  void dispose() {
+    // controller.dispose();
+    _startDate.dispose();
+    _endDate.dispose();
+    _planType.dispose();
+
+    super.dispose();
+  }
+
+  static String? birthDateValidator(String? value) {
+    print("value getting====>${value}");
+    if (value == null || value.isEmpty) {
+      return 'Date is required';
+    }
+
+    final DateTime now = DateTime.now();
+    final DateFormat formatter = DateFormat('yyyy');
+    final String formatted = formatter.format(now);
+    String str1 = value;
+    List<String> str2 = str1.split('|');
+    if (str2.length != 3) {
+      return 'Invalid Date format';
+    }
+    String month = str2[1].trim();
+    String day = str2[0].trim();
+    String year = str2[2].trim();
+    if (int.tryParse(month) == null ||
+        int.tryParse(day) == null ||
+        int.tryParse(year) == null) {
+      return 'Invalid Date format';
+    }
+    print("year===>${int.parse(year)} > ${int.parse(formatted)})");
+
+    if (int.parse(month) > 12) {
+      return 'Month is invalid';
+    } else if (int.parse(day) > 31) {
+      return 'Day is invalid';
+    } else if ((int.parse(formatted) > int.parse(year))) {
+      return 'Year is invalid';
+    }
+    return null;
+  }
+
+
+ _getProfileData() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String? latitute = prefs.getString("Lat");
+    String? longitute = prefs.getString("Long");
+    // setState(() {
+    //   latitudeL = double.parse(latitute!);
+    //   longitudeL = double.parse(longitute!);
+    // });
+
+    await WebService.viewProfile(context).then((value) async {
+      // Map<String, dynamic> userDetails =
+      print(
+          "usercounrt===>${value.data!.userdetails!.userCount}====>${value.data!.userdetails!.profileImages!}");
+      setState(() {
+        // viewprofile = value;
+        // profileImage = value.data!.userdetails!.profileImages!;
+        // name = value.data!.userdetails!.firstName! +
+        //     " " +
+        //     value.data!.userdetails!.lastName!;
+        // wowId = value.data!.userdetails!.whoweId!;
+        // firstName = value.data!.userdetails!.firstName!;
+        // lastname = value.data!.userdetails!.lastName!;
+        // userCount = value.data!.userdetails!.userCount;
+        // overallRatings = value.data!.userdetails!.overallRating;
+        verificationCount = {
+          "verificationTotalCount" : value.data!.limits!.verification!.totalAllowed,
+          "verificationUsedCount" : value.data!.limits!.verification!.used,
+          "verificationRemainingCount" : value.data!.limits!.verification!.remaining
+        };
+          postPropertyCount = {
+          "postPropertyTotalCount" : value.data!.limits!.post!.totalAllowed,
+          "postPropertyUsedCount" : value.data!.limits!.post!.used,
+          "postPropertyRemainingCount" : value.data!.limits!.post!.remaining
+        };
+        prefs.setInt(
+            "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
+        prefs.setString("userId", value.data!.userdetails!.id.toString());
+      });
+      String jsonData = jsonEncode(value.data!.toJson());
+      //  var userDetails = value.data!;
+      await prefs.setString('userdetails', jsonData);
+      //await prefs.setString('user_details', jsonEncode(userDetails.toJson()));
+    //   Subname = value.data!.subscribedPlans!.name;
+    //   image = value.data!.subscribedPlans!.image;
+    //   colorCode = value.data!.subscribedPlans!.colorCode;
+    //      await FirebaseFirestore.instance.collection('appuser').doc(value.data!.userdetails!.id.toString()).set({
+    //   'wowId': value.data!.userdetails!.id.toString(),
+    //   'firstName': value.data!.userdetails!.firstName,
+    //   'lastName': value.data!.userdetails!.lastName,
+    //   'profilePhotoUrl': value.data!.userdetails!.profileImages,
+    //   'role' : "tenant"
+      
+    // });
+    });
+    await prefs.setString("verificationCount", jsonEncode(verificationCount));
+  await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+    
+  }
+  // Future<void> getVerificationLists(int navigatevalue, int tabvalue) async {
+  //   setState(() {
+  //     isLoading = true;
+  //   });
+  //   await WebService.getVerificationListOwner().then((value) {
+  //     print("getting valuedbihsbihb $navigatevalue");
+  //     setState(() {
+  //       tabIndex = tabvalue;
+  //       homeFilterIndex = navigatevalue;
+  //       commercialFilterIndex = navigatevalue;
+  //       pgFilterIndex =navigatevalue;
+
+  //       homeVerificationList = value.home!;
+  //       commercialVerificationList = value.commercial!;
+  //          pgVerificationList = value.pg!;
+  //       isLoading = false;
+
+  //       print("qqqqqqqqqqqq homeFilterIndex ${homeVerificationList.pending.length}");
+  //        print("qqqqqqqqqqqq homeFilterIndex ${commercialVerificationList.pending.length}");
+  //         print("qqqqqqqqqqqq homeFilterIndex ${pgVerificationList!.pending.length}");
+
+  //     });
+  //   });
+  //   // if (navigatevalue == 1) {
+  //   //   await showBottomSheet(
+  //   //       context: context,
+  //   //       builder: (context) => SubmittedModel(
+  //   //             type: 0,
+  //   //           ));
+  //   // }
+  //   setState(() {}); // Refresh UI after fetching data
+  // }
+
+  Future<Verificationlist> getVerificationLists(
+      int navigatevalue, int tabvalue) async {
+    // setState(() {
+    //   tabIndex = tabvalue;
+    //   homeFilterIndex = navigatevalue;
+    //   commercialFilterIndex = navigatevalue;
+    //   pgFilterIndex = navigatevalue;
+    // });
+
+    // return await WebService.getVerificationListOwner();
+
+    var result = await getEnrollmentListWithRetry();
+
+    // Update state once the result is available
+    setState(() {
+      tabIndex = tabvalue;
+      homeFilterIndex = navigatevalue;
+      commercialFilterIndex = navigatevalue;
+      pgFilterIndex = navigatevalue;
+    });
+    await _getProfileData();
+    return result;
+  }
+
+  Future<Verificationlist> getEnrollmentListWithRetry(
+      {int retryCount = 3,
+      Duration retryDelay = const Duration(seconds: 2)}) async {
+    for (int attempt = 0; attempt < retryCount; attempt++) {
+      try {
+        return await WebService.getVerificationListOwner();
+      } catch (e) {
+        if (attempt == retryCount - 1) {
+          throw Exception("Max retry attempts reached");
+        }
+        await Future.delayed(retryDelay);
+      }
+    }
+    throw Exception("Failed after retrying");
+  }
+
+  List<Pending> getFilteredVerificationList(
+      Commercial verificationList, int filterIndex) {
+    switch (filterIndex) {
+      case 0: // Pending
+        print("pending count==>${verificationList.pending.length}");
+        return verificationList.pending;
+      case 1: // Accepted
+        print("Accepted count==>${verificationList.accepted.length}");
+        return verificationList.accepted;
+      case 2: // Rejected
+        print("Rejected count==>${verificationList.rejected.length}");
+        return verificationList.rejected;
+
+      case 3: // No-Action
+        print("Action count==>${verificationList.noaction.length}");
+        return verificationList.noaction;
+      case 4: // All
+        print("alll count==>${verificationList.all.length}");
+        return verificationList.all;
+      default:
+        return [];
+    }
+  }
+
+  void filterDialog(BuildContext context) {
+    showModalBottomSheet(
+      isDismissible: false,
+      enableDrag: false,
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          padding: EdgeInsets.only(top: 30),
+          width: MediaQuery.of(context).size.width,
+          child: Dialog(
+            backgroundColor: Colors.transparent,
+            surfaceTintColor: Colors.transparent,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.topCenter,
+              children: [
+                Container(
+                  padding: EdgeInsets.only(top: 60),
+                  color: Colors.transparent,
+                  child: Container(
+                    padding: EdgeInsets.all(15),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          height: 260,
+                          child: Stack(
+                            alignment: Alignment.bottomCenter,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 36),
+                                child: _buildGridOptions(),
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  onFilterTapped(4);
+                                },
+                                child: Container(
+                                  width: double.infinity,
+                                  height: 50,
+                                  margin: EdgeInsets.symmetric(horizontal: 9),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color: selectedIndex == 4
+                                        ? AppColors.primary_color
+                                            .withOpacity(0.3)
+                                        : AppColors.secondary_color
+                                            .withOpacity(0.25),
+                                  ),
+                                  child:
+                                      Center(child: Text(options[4]['title'])),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 15,
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Material(
+                      color: Colors.transparent,
+                      child: Card(
+                        shape: StadiumBorder(),
+                        elevation: 10.0,
+                        child: CircleAvatar(
+                          radius: 40,
+                          backgroundColor: Colors.white,
+                          child: CircleAvatar(
+                            radius: 30,
+                            backgroundColor:
+                                AppColors.secondary_color.withOpacity(0.5),
+                            child: Icon(
+                              Icons.close,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildGridOptions() {
+    return GridView.builder(
+      padding: EdgeInsets.symmetric(horizontal: 10),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 15,
+        crossAxisSpacing: 10,
+        childAspectRatio: 1.8, // Adjust the aspect ratio as needed
+      ),
+      itemCount: options.length - 1,
+      itemBuilder: (context, index) {
+        return InkWell(
+          onTap: () {
+            onFilterTapped(index);
+          },
+          child: Container(
+            padding: EdgeInsets.symmetric(
+              vertical: 8,
+            ),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              color: index == selectedIndex
+                  ? AppColors.primary_color.withOpacity(0.3)
+                  : AppColors.secondary_color.withOpacity(0.25),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                SvgPicture.asset(options[index]['icon']),
+                // Image.asset(options[index]['icon'], color: Colors.black),
+                Text(options[index]['title']),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+    void loadLimits() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    String? verificationString = prefs.getString("verificationCount");
+    String? postPropertyString = prefs.getString("postPropertyCount");
+
+    if (verificationString != null) {
+      verificationCount = jsonDecode(verificationString);
+    }
+
+    if (postPropertyString != null) {
+      postPropertyCount = jsonDecode(postPropertyString);
+    }
+
+    setState(() {}); // Refresh UI
+     
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBarHeader(
+        isBottomMenu: widget.isBottomMenu,
+        onDashBoardBack: widget.onDashBoardBack,
+      ),
+      body: _isLoading // Show loader if data is still being fetched
+          ? CustomLoader()
+          : SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                          vertical: MediaQuery.sizeOf(context).height * 0.01),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'My verifications',
+                            style: GoogleFonts.nunito(
+                                fontSize: 20, fontWeight: FontWeight.w600),
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              // Show dropdown menu for filter options
+                              // showFilterDropdown(context);
+                              filterDialog(context);
+                            },
+                            child: Icon(Icons.filter_list),
+                          )
+                        ],
+                      ),
+                    ),
+                    TabBarUtils(
+                      onTabSelected: (int index) {
+                        setState(() {
+                          tabIndex = index;
+                        });
+                      },
+                      title_01: "Home",
+                      title_02: "Commercial",
+                      title_03: "PG",
+                      currentIndex: tabIndex,
+                    ),
+                    SizedBox(
+                      height: MediaQuery.sizeOf(context).height * 0.01,
+                    ),
+                     Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
+                  style: GoogleFonts.nunito(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: Colors.black.withOpacity(.50),
+                  ),
+                ),
+                // Text(
+                //   "Post property limit: ${postPropertyCount['postPropertyRemainingCount']} / ${postPropertyCount['postPropertyTotalCount'] ?? '0'}",
+                //   style: GoogleFonts.nunito(
+                //     fontWeight: FontWeight.w500,
+                //     fontSize: 14,
+                //     color: Colors.black.withOpacity(.50),
+                //   ),
+                // ),
+              ],
+            ),
+            SizedBox(height: 5,),
+                    FutureBuilder<Verificationlist>(
+                        future: _verificationFuture,
+                        builder: (context, snapshot) {
+                          if (snapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return Container(
+                              margin: EdgeInsets.symmetric(vertical: 120),
+                              child: Center(
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(12.0),
+                                  child: Image.asset(
+                                    'assets/updatedIcons/Whowe_curvededge.png',
+                                    height: 70,
+                                  ),
+                                ),
+                                // child: SizedBox(
+                                //     height: 120,
+                                //     width: 120,
+                                //     child: LogoGifSs())
+                              ),
+                            );
+                          } else if (snapshot.hasError) {
+                            return Center(
+                                child: Text('Error: ${snapshot.error}'));
+                          } else if (!snapshot.hasData ||
+                              snapshot.data == null) {
+                            return Center(child: Text(''));
+                          }
+
+                          final homeVerificationList = snapshot.data!.home!;
+                          final commercialVerificationList =
+                              snapshot.data!.commercial!;
+                          final pgVerificationList = snapshot.data!.pg!;
+                          // print("pgverificationList==>?${pgVerificationList.pending.length}");
+
+                          List<Pending> currentList;
+                          switch (tabIndex) {
+                            case 1:
+                              currentList = getFilteredVerificationList(
+                                  homeVerificationList, homeFilterIndex);
+                              ;
+                              break;
+                            case 2:
+                              currentList = getFilteredVerificationList(
+                                  commercialVerificationList,
+                                  commercialFilterIndex);
+                              break;
+                            case 3:
+                              currentList = getFilteredVerificationList(
+                                  pgVerificationList, pgFilterIndex);
+                              break;
+                            default:
+                              currentList = [];
+                          }
+
+                          if (currentList.isEmpty) {
+                            return buildNoListingFoundView();
+                          }
+
+                          return Column(
+                            children: [
+                              
+                              ListView.separated(
+                                  physics:
+                                      NeverScrollableScrollPhysics(), // Prevent inner scrolling
+                                  shrinkWrap: true,
+                                  itemBuilder: (context, index) {
+                                    var verificationItem = currentList[index];
+                                    return VerifyContainer(
+                                      title: "",
+                                      verification: verificationItem,
+                                      tenant: false,
+                                      isResubmit: verificationItem
+                                          .verification!.rejectReason.isNotEmpty,
+                                      onAccept: () {
+                                        if (verificationItem.verification!.property!
+                                                .view_status ==
+                                            true) {
+                                          // Show snackbar or toast if button should be hidden
+                                          // modals.showCustomBottomSheet(
+                                          //   title: verificationItem.verification!
+                                          //           .property!.message ??
+                                          //       '',
+                                          //   message: '',
+                                          //   imagePath:
+                                          //       "assets/sampleUse/sucess_tick.png",
+                                          //   onConfirm: () {
+                                          
+                              
+                                          //   },
+                                          // );
+                                            SnackBarUtils.showErrorSnackBar(context, verificationItem.verification!
+                                                    .property!.message ?? '');
+                                          return; // Exit early
+                                        } else {
+                                          showDialog(
+                                              barrierDismissible: false,
+                                              context: context,
+                                              builder: (context) {
+                                                return CustomDialogBox(
+                                                    title1:
+                                                        'Do you want to accept this request?',
+                                                    title2: "",
+                                                    subtitle:
+                                                        "Note: Manual punching can be available only for tutor",
+                                                    btnName: "Yes",
+                                                    onTap: () async {
+                                                      Navigator.pop(context);
+                              
+                                                      final value =
+                                                          await onAcceptVerification(
+                                                        verificationItem
+                                                            .verification!.id!,
+                                                        context,
+                                                        tabIndex,
+                                                      );
+                              
+                                                      if (value == 200) {
+                                                        _showBottomSheet(tabIndex);
+                              
+                                                        _verificationFuture =
+                                                            getVerificationLists(
+                                                                1, tabIndex);
+                                                      }
+                                                    },
+                                                    icon: const Icon(
+                                                      Icons.info,
+                                                      color: Colors.white,
+                                                    ),
+                                                    btnName2: 'No',
+                                                    onTap2: () {
+                                                      print("qqqqqqqqqqqqqqqq3");
+                                                      Navigator.pop(context);
+                                                    },
+                                                    color:
+                                                        AppColors.secondary_color,
+                                                    singleBtn: false);
+                                              });
+                                        }
+                                      },
+                                      onReject: () {
+                                        if (verificationItem.verification!.property!
+                                                .view_status ==
+                                            true) {
+                                          // Show snackbar or toast if button should be hidden
+                                          // modals.showCustomBottomSheet(
+                                          //   title: verificationItem.verification!
+                                          //           .property!.message ??
+                                          //       '',
+                                          //   message: '',
+                                          //   imagePath:
+                                          //       "assets/sampleUse/sucess_tick.png",
+                                          //   onConfirm: () {
+                                              
+                                          //   },
+                                          // );
+                                            SnackBarUtils.showErrorSnackBar(context, verificationItem.verification!
+                                                    .property!.message ?? '');
+                                          return; // Exit early
+                                        } else {
+                                          showModalBottomSheet(
+                                              // useRootNavigator: true,
+                                              barrierColor:
+                                                  Colors.black.withOpacity(0.8),
+                                              context: context,
+                                              isScrollControlled: true,
+                                              shape: const RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                    0.0,
+                                                  ),
+                                                ), // Set border radius
+                                              ),
+                                              builder: (BuildContext context) {
+                                                return RejectConfirmationModal(
+                                                  onReject: () async {
+                                                    var status;
+                                                    String? reason =
+                                                        await _showRejectionReasonDialog(
+                                                            context, 1);
+                                                    if (reason != null &&
+                                                        reason.isNotEmpty) {
+                                                      status =
+                                                          await onRejectVerification(
+                                                        verificationItem
+                                                            .verification!.id!,
+                                                        context,
+                                                        reason,
+                                                        tabIndex,
+                                                      );
+                                                      if (status == 200) {
+                                                        showModalBottomSheet(
+                                                          enableDrag: false,
+                                                          context: context,
+                                                          builder: (context) =>
+                                                              SubmittedModel(
+                                                            type: 1,
+                                                            tabIndex: tabIndex,
+                                                          ),
+                                                        );
+                                                      }
+                                                    }
+                                                  },
+                                                  onRejectPermanently: () async {
+                                                    var status;
+                                                    String? reason =
+                                                        await _showRejectionReasonDialog(
+                                                            context, 2);
+                                                    if (reason != null &&
+                                                        reason.isNotEmpty) {
+                                                      status =
+                                                          await onRejectPermanentVerification(
+                                                        verificationItem
+                                                            .verification!.id!,
+                                                        context,
+                                                        reason,
+                                                        tabIndex,
+                                                      );
+                                                      if (status == 200) {
+                                                        showModalBottomSheet(
+                                                          enableDrag: false,
+                                                          context: context,
+                                                          builder: (context) =>
+                                                              SubmittedModel(
+                                                            type: 1,
+                                                            tabIndex: tabIndex,
+                                                          ),
+                                                        );
+                                                      }
+                                                    }
+                                                  },
+                                                );
+                                              });
+                                        }
+                                      },
+                                      onEnroll: () {
+                              
+                                      if (verificationItem.verification!.property!
+                                                .view_status ==
+                                            true) {
+                                          // Show snackbar or toast if button should be hidden
+                                          // modals.showCustomBottomSheet(
+                                          //   title: verificationItem.verification!
+                                          //           .property!.message ??
+                                          //       '',
+                                          //   message: '',
+                                          //   imagePath:
+                                          //       "assets/sampleUse/sucess_tick.png",
+                                          //   onConfirm: () {
+                                              
+                                          //   },
+                                          // );
+                                            SnackBarUtils.showErrorSnackBar(context, verificationItem.verification!
+                                                    .property!.message ?? '');
+                                          return; // Exit early
+                                        } else {
+                              
+                              
+                              
+                              
+                              
+                                      showModalBottomSheet(
+                                        isDismissible: false,
+                                        context: context,
+                                        isScrollControlled: true,
+                                        backgroundColor: Colors.transparent,
+                                        builder: (context) {
+                                          return PreViewSheet(
+                                            next: true,
+                                            varification: verificationItem,
+                                            onAccept: () async {
+                                              showDialog(
+                                                  barrierDismissible: false,
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return CustomDialogBox(
+                                                        title1:
+                                                            ' Are you sure you want to ',
+                                                        title2: "accept ?",
+                                                        subtitle:
+                                                            "Note: Manual punching can be available only for tutor",
+                                                        btnName: "Yes",
+                                                        onTap: () async {
+                                                          Navigator.pop(context);
+                              
+                                                          final value =
+                                                              await onAcceptVerification(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            context,
+                                                            tabIndex,
+                                                          );
+                              
+                                                          if (value == 200) {
+                                                            _showBottomSheet(
+                                                                tabIndex);
+                              
+                                                            _verificationFuture =
+                                                                getVerificationLists(
+                                                                    1, tabIndex);
+                                                          }
+                                                        },
+                                                        icon: const Icon(
+                                                          Icons.info,
+                                                          color: Colors.white,
+                                                        ),
+                                                        btnName2: 'No',
+                                                        onTap2: () {
+                                                          print(
+                                                              "qqqqqqqqqqqqqqqq3");
+                                                          Navigator.pop(context);
+                                                        },
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        singleBtn: false);
+                                                  });
+                                            },
+                                            onReject: () {
+                                              showModalBottomSheet(
+                                                  // useRootNavigator: true,
+                                                  barrierColor:
+                                                      Colors.black.withOpacity(0.8),
+                                                  context: context,
+                                                  isScrollControlled: true,
+                                                  shape:
+                                                      const RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.vertical(
+                                                      top: Radius.circular(0.0),
+                                                    ), // Set border radius
+                                                  ),
+                                                  builder: (BuildContext context) {
+                                                    return RejectConfirmationModal(
+                                                      onReject: () async {
+                                                        var status;
+                                                        String? reason =
+                                                            await _showRejectionReasonDialog(
+                                                                context, 1);
+                                                        if (reason != null &&
+                                                            reason.isNotEmpty) {
+                                                          status =
+                                                              await onRejectVerification(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            context,
+                                                            reason,
+                                                            tabIndex,
+                                                          );
+                                                          if (status == 200) {
+                                                            showModalBottomSheet(
+                                                              enableDrag: false,
+                                                              context: context,
+                                                              builder: (context) =>
+                                                                  SubmittedModel(
+                                                                type: 1,
+                                                                tabIndex: tabIndex,
+                                                              ),
+                                                            );
+                                                          }
+                                                        }
+                                                      },
+                                                      onRejectPermanently:
+                                                          () async {
+                                                        var status;
+                                                        String? reason =
+                                                            await _showRejectionReasonDialog(
+                                                                context, 2);
+                                                        if (reason != null &&
+                                                            reason.isNotEmpty) {
+                                                          status =
+                                                              await onRejectPermanentVerification(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            context,
+                                                            reason,
+                                                            tabIndex,
+                                                          );
+                                                          if (status == 200) {
+                                                            showModalBottomSheet(
+                                                              enableDrag: false,
+                                                              context: context,
+                                                              builder: (context) =>
+                                                                  SubmittedModel(
+                                                                type: 1,
+                                                                tabIndex: tabIndex,
+                                                              ),
+                                                            );
+                                                          }
+                                                        }
+                                                      },
+                                                    );
+                                                  });
+                                            },
+                                            tabIndex: tabIndex,
+                                            getVerificationLists:
+                                                getVerificationLists, onRefrence: () { 
+                                                _verificationFuture = getVerificationLists(homeFilterIndex, tabIndex);
+                                                 },
+                                          );
+                                        },
+                                      );
+                                        }
+                                      },
+                                      onTap: () async {
+                                         if (verificationItem.verification!.property!
+                                                .view_status ==
+                                            true) {
+                                          // Show snackbar or toast if button should be hidden
+                                          // modals.showCustomBottomSheet(
+                                            // title: verificationItem.verification!
+                                            //         .property!.message ??
+                                          //       '',
+                                          //   message: '',
+                                          //   imagePath:
+                                          //       "assets/sampleUse/sucess_tick.png",
+                                          //   onConfirm: () {
+                                          
+                              
+                                          //   },
+                                          // );
+                                           SnackBarUtils.showErrorSnackBar(context, verificationItem.verification!
+                                                    .property!.message ?? '');
+                                          return; // Exit early
+                                        } else {
+                                          final value =
+                                                              await onMarkedView(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            verificationItem.verification!.propertyId,
+                                                            context
+                                                          );
+                                                           if (value == 200) {
+                                      showModalBottomSheet(
+                                        isDismissible: false,
+                                        context: context,
+                                        isScrollControlled: true,
+                                        backgroundColor: Colors.transparent,
+                                        builder: (context) {
+                                          return PreViewSheet(
+                                            varification: verificationItem,
+                                            onAccept: () async {
+                                              showDialog(
+                                                  barrierDismissible: false,
+                                                  context: context,
+                                                  builder: (context) {
+                                                    return CustomDialogBox(
+                                                        title1:
+                                                            'Do you want to accept this request?',
+                                                        title2: "",
+                                                        subtitle:
+                                                            "Note: Manual punching can be available only for tutor",
+                                                        btnName: "Yes",
+                                                        onTap: () async {
+                                                          Navigator.pop(context);
+                              
+                                                          final value =
+                                                              await onAcceptVerification(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            context,
+                                                            tabIndex,
+                                                          );
+                              
+                                                          if (value == 200) {
+                                                            _showBottomSheet(
+                                                                tabIndex);
+                              
+                                                            _verificationFuture =
+                                                                getVerificationLists(
+                                                                    1, tabIndex);
+                                                          }
+                                                        },
+                                                        icon: const Icon(
+                                                          Icons.info,
+                                                          color: Colors.white,
+                                                        ),
+                                                        btnName2: 'No',
+                                                        onTap2: () {
+                                                          print(
+                                                              "qqqqqqqqqqqqqqqq3");
+                                                          Navigator.pop(context);
+                                                        },
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        singleBtn: false);
+                                                  });
+                                            },
+                                            onReject: () {
+                                              showModalBottomSheet(
+                                                  // useRootNavigator: true,
+                                                  barrierColor:
+                                                      Colors.black.withOpacity(0.8),
+                                                  context: context,
+                                                  isScrollControlled: true,
+                                                  shape:
+                                                      const RoundedRectangleBorder(
+                                                    borderRadius:
+                                                        BorderRadius.vertical(
+                                                      top: Radius.circular(0.0),
+                                                    ), // Set border radius
+                                                  ),
+                                                  builder: (BuildContext context) {
+                                                    return RejectConfirmationModal(
+                                                      onReject: () async {
+                                                        var status;
+                                                        String? reason =
+                                                            await _showRejectionReasonDialog(
+                                                                context, 1);
+                                                        if (reason != null &&
+                                                            reason.isNotEmpty) {
+                                                          status =
+                                                              await onRejectVerification(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            context,
+                                                            reason,
+                                                            tabIndex,
+                                                          );
+                                                          if (status == 200) {
+                                                            showModalBottomSheet(
+                                                              enableDrag: false,
+                                                              context: context,
+                                                              builder: (context) =>
+                                                                  SubmittedModel(
+                                                                type: 1,
+                                                                tabIndex: tabIndex,
+                                                              ),
+                                                            );
+                                                          }
+                                                        }
+                                                      },
+                                                      onRejectPermanently:
+                                                          () async {
+                                                        var status;
+                                                        String? reason =
+                                                            await _showRejectionReasonDialog(
+                                                                context, 2);
+                                                        if (reason != null &&
+                                                            reason.isNotEmpty) {
+                                                          status =
+                                                              await onRejectPermanentVerification(
+                                                            verificationItem
+                                                                .verification!.id!,
+                                                            context,
+                                                            reason,
+                                                            tabIndex,
+                                                          );
+                                                          if (status == 200) {
+                                                            showModalBottomSheet(
+                                                              enableDrag: false,
+                                                              context: context,
+                                                              builder: (context) =>
+                                                                  SubmittedModel(
+                                                                type: 1,
+                                                                tabIndex: tabIndex,
+                                                              ),
+                                                            );
+                                                          }
+                                                        }
+                                                      },
+                                                    );
+                                                  });
+                                            },
+                                            tabIndex: tabIndex,
+                                            getVerificationLists:
+                                                getVerificationLists, onRefrence: () { 
+                                                   _verificationFuture = getVerificationLists(homeFilterIndex, tabIndex);
+                                                 },
+                                          );
+                                        },
+                                      );
+                                       }
+                                      }
+                                      },
+                                      onViewReson: () => _showMessage(
+                                          verificationItem.verification!.status ==
+                                                      2 ||
+                                                  verificationItem
+                                                          .verification!.status ==
+                                                      0
+                                              ? "Detail query"
+                                              : "Rejected reason",
+                                          verificationItem
+                                              .verification!.rejectReason),
+                                      reSubmitInfo: verificationItem
+                                          .verification!.resubmitInfoList,
+                                      onDelete: () {
+                                        modals.showDeleteConfirmationDialog(
+                                          context: context,
+                                          title: 'Confirm Delete',
+                                          content:
+                                              'Are you sure you want to delete this item?',
+                                          onDelete: () async {
+                                            // Your delete logic here
+                                            deleteVerification(
+                                                verificationItem.verificationId!,
+                                                tabIndex,
+                                                homeFilterIndex);
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                              SnackBar(
+                                                  content: Text('Item deleted')),
+                                            );
+                                          },
+                                        );
+                                      }, viewIcon: verificationItem.verification!.property!
+                                                .view_status ?? false,
+                                    );
+                                  },
+                                  separatorBuilder: (context, index) =>
+                                      SizedBox(height: 10),
+                                  itemCount: currentList.length),
+                            ],
+                          );
+                        })
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+
+  void deleteVerification(
+      int verificationId, int tabValue, int filterIndex) async {
+    try {
+      setState(() {
+        isLoading = true;
+      });
+
+      await WebService.deleteVerification(verificationId, context)
+          .then((value) {
+        if (value == 200) {
+          _verificationFuture = getVerificationLists(filterIndex, tabValue);
+
+          setState(() {
+            isLoading = false;
+          });
+        } else {
+          setState(() {
+            isLoading = false;
+          });
+        }
+      });
+    } catch (e) {
+      print(e);
+    }
+  }
+
+  void onEnroll(int verificationId, String tenantImg, String category,
+      List<String> selectedRoomCategory) async {
+    _planType.clear();
+    _startDate.clear();
+    _endDate.clear();
+
+    showModalBottomSheet(
+        barrierColor: Colors.black.withOpacity(0.8),
+        // useRootNavigator: true,
+        isDismissible: false,
+        context: context,
+        isScrollControlled: true,
+        backgroundColor: Colors.transparent,
+
+        // backgroundColor: Colors.white,
+        // context: context,
+        // showDragHandle: true,
+        // isScrollControlled: true,
+        // useSafeArea: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+              top: Radius.circular(0.0)), // Set border radius
+        ),
+        builder: (BuildContext context) {
+          return EnrollmentForm(
+            startDateController: _startDate,
+            endDateController: _endDate,
+            planTypeController: _planType,
+            dateFormatter: _dateFormatter,
+            dateValidator: birthDateValidator,
+            onCheckboxChanged: _handleCheckboxChanged,
+            onSubmit: () {
+              if (_startDate.text == "" || _endDate.text == "") {
+                SnackBarUtils.showErrorSnackBar(
+                    context, "Please fill the required fields");
+              } else {
+                postEnrollment(
+                    context,
+                    _startDate.text,
+                    _endDate.text,
+                    verificationId,
+                    1,
+                    tenantImg,
+                    category,
+                    _selectedRoomCategoryType.text);
+              }
+            },
+            isChecked: _isChecked,
+            verificationId: verificationId,
+            profileImage: '',
+            profileName: '',
+            wowId: '',
+            ratings: 0.0,
+            userRated: '',
+            roomCategory: selectedRoomCategory,
+            selectedRoomCategory: _selectedRoomCategoryType,
+            propertyCategory: category,
+            resubmitCount: 0,
+          );
+        });
+  }
+
+  static String convertDateString(String inputDate) {
+    DateFormat inputFormat = DateFormat('dd | MM | yyyy');
+    DateFormat outputFormat = DateFormat('yyyy-MM-dd');
+
+    DateTime dateTime = inputFormat.parse(inputDate);
+
+    String outputDate = outputFormat.format(dateTime);
+
+    return outputDate;
+  }
+
+  void postEnrollment(
+      BuildContext context,
+      String startDate,
+      endDate,
+      int verificationId,
+      int accepted,
+      String img,
+      String category,
+      String selectedRoomCaqtegoryType) async {
+    await WebService.addEnrollmentOwner(
+            context,
+            convertDateString(startDate),
+            convertDateString(endDate),
+            verificationId,
+            accepted,
+            "",
+            category,
+            selectedRoomCaqtegoryType)
+        .then((value) {
+      try {
+        if (value.statuscode == 200) {
+          // Navigator.pop(context);
+          print("getting===tab endex ==${widget.tabIndex}");
+          showModalBottomSheet(
+            isDismissible: false,
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (context) {
+              return NewEnrollmentPreview(
+                  previewDetails: value,
+                  userType: 0,
+                  isHome: tabIndex == 1 ? true : false,
+                  tenantProfile: img.isNotEmpty ? img : "",
+                  category: category
+
+                  // isResubmit: true,
+                  );
+            },
+          );
+          //  Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //       builder: (context) => Enrollments(
+          //             previewDetails: value,
+          //             userType: 0,
+          //             isHome:
+          //                widget.tabIndex == 1 ? true : false,
+          //           )));
+          // Navigator.pushReplacement(
+          //     context,
+          //     MaterialPageRoute(
+          //         builder: (context) => NewDashBoard(isRegistered: true, isTenant: false, isOwner: true)));
+        } else {
+          print("unexpectedError");
+        }
+      } catch (e) {
+        print(e);
+      }
+    });
+  }
+
+  Future<int> onAcceptVerification(int verificationId, BuildContext context,
+      /*int navigateValue,*/ int tabValue) async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      print("wwwwwwwwwwwwwwwwwwww1 $verificationId");
+      int finalValue = await WebService.acceptVerification(verificationId);
+      print("wwwwwwwwwwwwwwwwwwww2 ${finalValue.toString()}");
+      setState(() {
+        isLoading = false;
+      });
+
+      // Future.delayed(Duration.zero, () {
+      //   showDialog(
+      //     context: context,
+      //     builder: (BuildContext context) {
+      //       return AlertDialog(
+      //         surfaceTintColor: Colors.white,
+      //         backgroundColor: Colors.white,
+      //         title: Text("Your action have been"),
+      //         content:
+      //             Text("You have rejected the tenants verification request"),
+      //         actions: <Widget>[
+      //           CustomButtons(
+      //               title: "Done",
+      //               buttonTypeOutline: false,
+      //               borderPriColor: false,
+      //               onPress: () {
+      //                 Navigator.of(context).pop();
+      //                 Navigator.pushReplacement(
+      //                     context,
+      //                     MaterialPageRoute(
+      //                         builder: (context) => OwnerVerficationList(
+      //                               homeFilterIndex: 2,
+      //                             )));
+      //               },
+      //               buttonfullwidth: false),
+      //         ],
+      //       );
+      //     },
+      //   );
+      // });
+
+      return finalValue;
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+
+      // Handle error if necessary
+      print("Error occurred: $error");
+      return 0; // Or any default value
+    }
+  }
+
+   Future<int> onMarkedView(int verificationId,propertyId, BuildContext context,
+     ) async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      print("wwwwwwwwwwwwwwwwwwww1 $verificationId");
+       print("wwwwwwwwwwwwwwwwwwww1 $propertyId");
+      int finalValue = await WebService.onMarkedView(verificationId,propertyId,context);
+      print("wwwwwwwwwwwwwwwwwwww2 ${finalValue.toString()}");
+      setState(() {
+        isLoading = false;
+      });
+      return finalValue;
+    } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
+
+      // Handle error if necessary
+      print("Error occurred: $error");
+      return 0; // Or any default value
+    }
+  }
+
+  Future<int> onRejectPermanentVerification(
+      int verificationId,
+      BuildContext scaffoldContext,
+      String reasonValue,
+      // int navigateValue,
+      int tabValue) async {
+    int finalvalue = 0;
+
+    print("value===getting as payload===>$verificationId====>  $reasonValue");
+
+    try {
+      setState(() {
+        isLoading = true;
+      });
+      await WebService.rejectPermanentVerification(verificationId, reasonValue)
+          .then((value) {
+        setState(() {
+          isLoading = false;
+        });
+        if (value == 200) {
+          _verificationFuture = getVerificationLists(3, tabValue);
+          setState(() {
+            finalvalue = 200;
+          });
+          return value;
+        } else {
+          setState(() {
+            finalvalue = 0;
+          });
+          return 0;
+        }
+
+        // getVerificationLists();
+      });
+    } catch (e) {
+      // Handle any exceptions that might occur during navigation
+      print("Error during navigation: $e");
+      throw Exception("$e");
+    }
+    return finalvalue;
+  }
+
+  Future<int> onRejectVerification(int verificationId,
+      BuildContext scaffoldContext, String reasonValue, int tabValue) async {
+    int finalValue = 0;
+
+    print("Payload received ===> $verificationId | Reason: $reasonValue");
+
+    try {
+      setState(() {
+        isLoading = true;
+      });
+
+      // Await the result from WebService.rejectVerification directly
+      int response =
+          await WebService.rejectVerification(verificationId, reasonValue);
+
+      setState(() {
+        isLoading = false;
+      });
+
+      if (response == 200) {
+        _verificationFuture = getVerificationLists(
+            2, tabValue); // Ensure you await this call if it's async
+        finalValue = 200;
+      } else {
+        finalValue = 0;
+      }
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+      print("Error during API call: $e");
+      finalValue = 0;
+    }
+
+    return finalValue;
+  }
+
+  // Future<int> onRejectVerification(int verificationId,
+  //     BuildContext scaffoldContext, String reasonValue, int tabValue) async {
+  //   int finalvalue = 0;
+
+  //   print("value===getting as payload===>$verificationId====>  $reasonValue");
+
+  //   try {
+  //     setState(() {
+  //       isLoading = true;
+  //     });
+  //     await WebService.rejectVerification(verificationId, reasonValue)
+  //         .then((value) {
+  //       setState(() {
+  //         isLoading = false;
+  //       });
+  //       if (value == 200) {
+  //         getVerificationLists(2, tabValue);
+  //         setState(() {
+  //           finalvalue = 200;
+  //         });
+  //         return value;
+  //       } else {
+  //         setState(() {
+  //           finalvalue = 0;
+  //         });
+  //         return 0;
+  //       }
+
+  //       // getVerificationLists();
+  //     });
+  //   } catch (e) {
+  //     // Handle any exceptions that might occur during navigation
+  //     print("Error during navigation: $e");
+  //     throw Exception("$e");
+  //   }
+  //   return finalvalue;
+  // }
+
+  Future<String?> _showRejectionReasonDialog(BuildContext context, int type) {
+    String? errorMessage;
+    TextEditingController dialogController = TextEditingController();
+    Completer<String?> completer = Completer<String?>();
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(builder: (a, d) {
+          return AlertDialog(
+            surfaceTintColor: Colors.white,
+            backgroundColor: Colors.white,
+            title: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: type == 1
+                      ? Text("What would you like to know?",
+                          style: GoogleFonts.nunito(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600))
+                      : Text("Please provide a reason for rejection?",
+                          style: GoogleFonts.nunito(
+                              color: Colors.black,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w600)),
+                ),
+                IconButton(
+                  icon: Icon(Icons.close),
+                  onPressed: () {
+                    //  if(controller.text.isEmpty){
+                    //   SnackBarUtils.showErrorSnackBar(context, "Please fill the reason");
+                    // }else
+                    Navigator.of(context).pop();
+                  },
+                ),
+              ],
+            ),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextField(
+                  controller: dialogController,
+                  decoration: InputDecoration(
+                      errorText: errorMessage,
+                      hintText: type != 1
+                          ? "Enter your reason here..."
+                          : "Describe your query"),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                if (type != 1)
+                  Text(
+                    'Note : Once rejected, the tenant will not be able to resubmit their verification.',
+                    style: GoogleFonts.nunito(
+                        color: Colors.grey,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600),
+                  )
+              ],
+            ),
+            actions: <Widget>[
+              CustomButtons(
+                title: type == 1 ? "Send query" : "Submit",
+                buttonTypeOutline: false,
+                borderPriColor: false,
+                onPress: () {
+                  FocusScope.of(context).unfocus();
+                  if (dialogController.text.trim().length <= 3) {
+                    setState(() {
+                      errorMessage = 'Please enter some text';
+                    });
+                  } else {
+                    Navigator.of(context).pop();
+                    completer.complete(dialogController.text);
+                  }
+                },
+                buttonfullwidth: false,
+              ),
+            ],
+          );
+        });
+      },
+    );
+
+    return completer.future;
+  }
+
+  _showMessage(String title, String msg) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        // return AlertDialog(
+        //   surfaceTintColor: Colors.white,
+        //   backgroundColor: Colors.white,
+        //   title: Center(
+        //     child: Text("${title}"),
+        //   ),
+        //   actions: <Widget>[
+        //     TextButton(
+        //       onPressed: () {
+        //         Navigator.of(context).pop();
+        //         // completer.complete(controller.text);
+        //       },
+        //       child: Text('Ok'),
+        //     ),
+        //   ],
+        // )
+
+        return AlertDialog(
+          surfaceTintColor: Colors.white,
+          backgroundColor: Colors.white,
+          actionsAlignment: MainAxisAlignment.center,
+          title: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Text("$title",
+                    style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
+              ),
+              // IconButton(
+              //   icon: Icon(Icons.close),
+              //   onPressed: () {
+              //     //  if(controller.text.isEmpty){
+              //     //   SnackBarUtils.showErrorSnackBar(context, "Please fill the reason");
+              //     // }else
+              //     Navigator.of(context).pop();
+              //   },
+              // ),
+            ],
+          ),
+          content: Container(
+            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(4.0),
+              color: Colors.grey.withOpacity(0.2),
+            ),
+            child: SingleChildScrollView(
+              child: Text(
+                "$msg",
+                style: GoogleFonts.nunito(
+                  color: Colors.black,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ),
+          actions: <Widget>[
+            Container(
+              width: 120,
+              height: 48,
+              child: CustomButtons(
+                title: "Close",
+                buttonTypeOutline: false,
+                borderPriColor: false,
+                onPress: () {
+                  Navigator.pop(context);
+                },
+                buttonfullwidth: true,
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void onFilterTapped(index) {
+    setState(() {
+      selectedIndex = index;
+      homeFilterIndex = index;
+      commercialFilterIndex = index;
+      pgFilterIndex = index;
+    });
+    Navigator.pop(context);
+  }
+
+  void _showBottomSheet(tabIndex) {
+    showModalBottomSheet(
+      enableDrag: false,
+      context: context,
+      builder: (context) {
+        return SubmittedModel(
+          type: 0,
+          tabIndex: tabIndex,
+        );
+      },
+    );
+  }
+
+  //no list
+  Widget buildNoListingFoundView() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Column(
+        children: [
+          SizedBox(height: 30),
+          Image.asset(
+            'assets/logo/No_Verification_Found_Image_app.png',
+            height: 200,
+          ),
+          SizedBox(height: 30),
+          Center(
+            child: Text(
+              "No listing found",
+              style: GoogleFonts.nunito(
+                color: Colors.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+//
+  Future<void> _showDeleteConfirmationDialog(BuildContext context) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Confirm Delete'),
+          content: Text('Are you sure you want to delete this item?'),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+              },
+            ),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.red, // Red color for the delete button
+              ),
+              child: Text('Delete'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog
+                // Perform the delete action
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text('Item deleted')),
+                );
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class VerificationContainer extends StatefulWidget {
+  final Pending verification;
+  // final int currentIdex;
+  final Function() onAccept;
+  final Function() onReject;
+  final Function() onTap;
+  final VoidCallback onViewReson;
+  VerificationContainer({
+    super.key,
+    required this.verification,
+    // required this.currentIdex,
+    required this.onAccept,
+    required this.onReject,
+    required this.onTap,
+    required this.onViewReson,
+  });
+
+  @override
+  State<VerificationContainer> createState() => _VerificationContainerState();
+}
+
+class _VerificationContainerState extends State<VerificationContainer> {
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: widget.onTap,
+      child: SizedBox(
+        width: MediaQuery.of(context).size.width,
+        child: Card(
+          elevation: 3.0,
+          // height: 243,
+          // width: MediaQuery.of(context).size.width,
+          // color: Colors.amber,
+          surfaceTintColor: Colors.white,
+          color: Colors.white,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 133.px,
+                      height: MediaQuery.sizeOf(context).width * 0.32,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8.0),
+                        child: CachedNetworkImage(
+                          imageUrl: widget.verification.verification!.property!
+                              .media[0].filePath!,
+                          // height: 286.0,
+                          // width: 365.0,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) =>
+                              CircularProgressIndicator(),
+                          errorWidget: (context, url, error) =>
+                              Icon(Icons.error),
+                        ),
+                      ),
+                    ),
+                    SizedBox(
+                      width: MediaQuery.sizeOf(context).width * 0.02,
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${widget.verification.verification!.property!.propertyName}',
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.px,
+                              color: Colors.black),
+                        ),
+                        SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                            '${widget.verification.verification!.property!.location!.city}.',
+                            textAlign: TextAlign.left,
+                            style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 12.px,
+                                color: Colors.black)),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              vertical:
+                                  MediaQuery.sizeOf(context).height * 0.01),
+                          child: Row(
+                            children: [
+                              CircleAvatar(
+                                radius: 5,
+                                backgroundColor: widget.verification
+                                            .verification!.status ==
+                                        0
+                                    ? Colors.orange
+                                    : widget.verification.verification!
+                                                .status ==
+                                            1
+                                        ? Colors.green
+                                        : widget.verification.verification!
+                                                    .status ==
+                                                2
+                                            ? Color.fromARGB(255, 241, 95, 85)
+                                            : widget.verification.verification!
+                                                        .status ==
+                                                    3
+                                                ? Color.fromARGB(
+                                                    255, 241, 51, 37)
+                                                : null,
+                              ),
+                              SizedBox(
+                                width: 10,
+                              ),
+                              Text(
+                                '${getStatus(widget.verification.verification!.status!)}',
+                                style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 16.px,
+                                    color: AppColors.secondary_color),
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                if (widget.verification.verification!.status! == 0)
+                  SizedBox(height: MediaQuery.sizeOf(context).height * 0.01),
+                if (widget.verification.verification!.status! == 0)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      InkWell(
+                          onTap: () {
+                            widget.onAccept();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    MediaQuery.sizeOf(context).width * 0.12,
+                                vertical:
+                                    MediaQuery.sizeOf(context).height * 0.015),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: AppColors.primary_color),
+                            child: Center(
+                              child: Text(
+                                'Accept',
+                                style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          )),
+                      InkWell(
+                          onTap: () {
+                            widget.onReject();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    MediaQuery.sizeOf(context).width * 0.12,
+                                vertical:
+                                    MediaQuery.sizeOf(context).height * 0.015),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                border:
+                                    Border.all(color: AppColors.primary_color)),
+                            child: Center(
+                              child: Text(
+                                'Query',
+                                style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: AppColors.primary_color),
+                              ),
+                            ),
+                          )),
+                    ],
+                  ),
+                if (widget.verification.verification!.status! == 2)
+                  SizedBox(height: MediaQuery.sizeOf(context).height * 0.01),
+                if (widget.verification.verification!.status! == 2)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      InkWell(
+                          onTap: () {
+                            widget.onViewReson();
+                          },
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    MediaQuery.sizeOf(context).width * 0.12,
+                                vertical:
+                                    MediaQuery.sizeOf(context).height * 0.015),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: AppColors.primary_color),
+                            child: Center(
+                              child: Text(
+                                'Reason',
+                                style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.white),
+                              ),
+                            ),
+                          )),
+                    ],
+                  ),
+                SizedBox(height: MediaQuery.sizeOf(context).height * 0.01),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  String getStatus(int index) {
+    switch (index) {
+      case 0:
+        return "Pending";
+      case 1:
+        return "Accepted";
+      case 2:
+        return "Query";
+      case 3:
+        return "Rejected";
+
+      default:
+        return "Pending";
+    }
+  }
+}
+
+class SubmittedModel extends StatefulWidget {
+  final int type;
+  final int tabIndex;
+
+  const SubmittedModel({
+    super.key,
+    required this.type,
+    required this.tabIndex,
+  });
+
+  @override
+  State<SubmittedModel> createState() => _SubmittedModelState();
+}
+
+class _SubmittedModelState extends State<SubmittedModel> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    print('typessssssss=>${widget.type}');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.white,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 5.59,
+            ),
+            Container(
+              width: 54,
+              height: 10,
+              decoration: BoxDecoration(
+                  color: AppColors.textfield_color,
+                  border: Border(),
+                  borderRadius: BorderRadius.circular(25)),
+            ),
+            SizedBox(
+              height: 30,
+            ),
+            Image.asset(
+              'assets/sampleUse/submit.png',
+              height: 200,
+              width: 200,
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Text(
+              widget.type == 0
+                  ? 'Request Accepted.'
+                  : 'Verification request rejected.',
+              style: GoogleFonts.nunito(
+                fontWeight: FontWeight.w500,
+                fontSize: 20.px,
+                color: Colors.black,
+              ),
+            ),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Text('Note :',
+                //     style: GoogleFonts.nunito(
+                //         fontWeight: FontWeight.w400,
+                //         fontSize: 14.px,
+                //         color: Colors.red)),
+                Container(
+                  width: MediaQuery.of(context).size.width * 0.75,
+                  child: Text(
+                      widget.type == 0
+                          ? "Note : Tenants can now view your contact details!"
+                          : "Check 'My Verifications' to manage pending verifications.",
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 14.px,
+                          color: Colors.black)),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 15,
+            ),
+            CustomButtons(
+                title: "Got it",
+                buttonTypeOutline: false,
+                borderPriColor: false,
+                onPress: () {
+                  Navigator.pop(context);
+                },
+                buttonfullwidth: false),
+            SizedBox(
+              height: 25,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class RejectConfirmationModal extends StatelessWidget {
+  final VoidCallback onReject;
+  final VoidCallback onRejectPermanently;
+  const RejectConfirmationModal(
+      {super.key, required this.onReject, required this.onRejectPermanently});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      color: Colors.white,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          Container(
+            height: 12,
+            width: 60,
+            decoration: BoxDecoration(
+              color: Colors.grey.shade400,
+              borderRadius: BorderRadius.circular(12),
+            ),
+          ),
+          SizedBox(
+            height: 15,
+          ),
+          // Text(
+          //   'Verification Query confirmation',
+          //   style: GoogleFonts.nunito(
+          //       fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
+          // ),
+          // SizedBox(
+          //   height: 10,
+          // ),
+          Text(
+            'Do you want to ask a question or reject the verification request?',
+            textAlign: TextAlign.center,
+            style: GoogleFonts.nunito(
+                fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
+          ),
+          SizedBox(
+            height: 15,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(10.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      onReject();
+                    },
+                    child: Container(
+                      // width: ,
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 15),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: AppColors.primary_color)),
+                      child: Center(
+                        child: Text(
+                          "Ask a Question",
+                          style: GoogleFonts.nunito(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.primary_color),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 5,),
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      // onAccept();
+                  
+                      onRejectPermanently();
+                    },
+                    child: Container(
+                      // height: 70,
+                      // width: ,
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 15),
+                      decoration: BoxDecoration(
+                          color: AppColors.primary_color,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: AppColors.primary_color)),
+                      child: Center(
+                        child: Text(
+                          "Reject Request",
+                          style: GoogleFonts.nunito(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}

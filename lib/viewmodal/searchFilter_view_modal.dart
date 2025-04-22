@@ -1,0 +1,412 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class FilterProvider with ChangeNotifier {
+  int _selectedTab = 1;
+
+  int? _propertyType;
+  int? _bhkType;
+  int? _propertFurnishing;
+  int? _propertTenantType;
+  int? _selectedAvailability;
+  String? _selectedRange;
+  String? _category;
+  String? _selectedDisables;
+  int? _rating;
+  int? _minPrice;
+  int? _maxPrice;
+  String? _minArea;
+  String? _maxArea;
+  String? _selectedFaceType;
+  int? _ageCurrentIndex;
+  String? _selectedCommunity;
+  String? _selectedFoodProvider;
+  String? _selectedGender;
+  String? _pgMinPrice;
+  String? _pgMaxPrice;
+  String? _selectedUnit = 'sqft';
+  List<String>? _selectedRoomcategoriesTypes;
+  RangeValues? _currentRangeValues = RangeValues(0.0, 1000000.0);
+  Map<int, bool> _selectedAmenities = {};
+  Map<String, bool>? _rentRanges = {
+    'Under 7k': false,
+    'From 7k - 12k': false,
+    'From 12k - 20k': false,
+  };
+  final ScrollController _scrollController = ScrollController();
+  TextEditingController minAreaController = TextEditingController();
+  TextEditingController maxAreaController = TextEditingController();
+  TextEditingController minPGPriceController = TextEditingController();
+  TextEditingController maxPGPriceController = TextEditingController();
+  FocusNode minPGfocusNode = FocusNode();
+  FocusNode maxPGfocusNode = FocusNode();
+  bool _isExpanded = false;
+  final List<String> units = ['sqft', 'sqm', 'acre', "cent", "ground"];
+
+  int? get selectedTab => _selectedTab;
+  int? get propertyType => _propertyType;
+  int? get bhkType => _bhkType;
+  int? get propertFurnishing => _propertFurnishing;
+  int? get propertTenantType => _propertTenantType;
+  int? get selectedAvailability => _selectedAvailability;
+  String? get selectedRange => _selectedRange;
+  String? get category => _category;
+  String? get selectedDisables => _selectedDisables;
+  int? get rating => _rating;
+  int? get minPrice => _minPrice;
+  int? get maxPrice => _maxPrice;
+  String? get minArea => _minArea;
+  String? get maxArea => _maxArea;
+  String? get selectedFaceType => _selectedFaceType;
+  int? get ageCurrentIndex => _ageCurrentIndex;
+  String? get selectedCommunity => _selectedCommunity;
+  String? get selectedFoodProvider => _selectedFoodProvider;
+  String? get selectedGender => _selectedGender;
+  String? get pgMinPrice => _pgMinPrice;
+  String? get pgMaxPrice => _pgMaxPrice;
+  String? get selectedUnit => _selectedUnit;
+  List<String>? get selectedRoomcategoriesTypes => _selectedRoomcategoriesTypes;
+  RangeValues? get currentRangeValues => _currentRangeValues;
+  Map<String, bool>? get rentRanges => _rentRanges;
+  bool get isExpanded => _isExpanded;
+  ScrollController? get scrollController => _scrollController;
+  Map<int, bool> get selectedAmenities => _selectedAmenities;
+
+  Future<void> init() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    _propertyType = prefs.getInt('selectedPropertyType');
+    _bhkType = prefs.getInt('selectedBhkType');
+    _propertFurnishing = prefs.getInt('selectedFurnishing');
+    _propertTenantType = prefs.getInt('selectedTenantType');
+    _selectedAvailability = prefs.getInt('selectedAvailability');
+    _minPrice = prefs.getInt('selectedMinPrice');
+    _maxPrice = prefs.getInt('selectedMaxPrice');
+    _category = prefs.getString('selectedCategory');
+    _selectedRange = prefs.getString('selectedRange') ?? "";
+    _rating = prefs.getInt('selectedRating') ?? 0;
+    _selectedDisables = prefs.getString('selectedDisabled') ?? "";
+
+    _selectedTab = _category == "Home"
+        ? 1
+        : _category == "Commercial"
+            ? 2
+            : _category == "PG"
+                ? 3
+                : 1;
+
+    String? minAreaString = prefs.getString("selectedMinArea");
+    String? maxAreaString = prefs.getString("selectedMaxArea");
+    if (minAreaString != null) {
+      final RegExp regex = RegExp(r'(\d+)\s*(\w+)');
+      final match = regex.firstMatch(minAreaString);
+      if (match != null) {
+        // setState(() {
+        minAreaController.text = match.group(1)!;
+        // });
+
+        _minArea = match.group(1); // The number part
+        String? extractedUnit = match.group(2); // The unit part
+        // Ensure the extracted unit is valid
+        if (units.contains(extractedUnit)) {
+          _selectedUnit = extractedUnit;
+          notifyListeners();
+        } else {
+          _selectedUnit = units.first;
+
+          notifyListeners();
+          // Set a default unit if invalid
+        }
+      }
+    }
+
+    if (maxAreaString != null) {
+      final RegExp regex = RegExp(r'(\d+)\s*(\w+)');
+      final match = regex.firstMatch(maxAreaString);
+      if (match != null) {
+        // setState(() {
+        maxAreaController.text = match.group(1)!;
+        // });
+
+        _maxArea = match.group(1); // The number part
+        String? extractedUnit = match.group(2); // The unit part
+        // Ensure the extracted unit is valid
+        if (units.contains(extractedUnit)) {
+          _selectedUnit = extractedUnit;
+          notifyListeners();
+        } else {
+          _selectedUnit = units.first;
+
+          notifyListeners();
+          // Set a default unit if invalid
+        }
+      }
+    }
+
+    _selectedFaceType = prefs.getString("selectedFacing");
+
+    _ageCurrentIndex = prefs.getInt('selectedPropertyAge');
+    _selectedCommunity = prefs.getString("selectedCommunity");
+
+    _selectedRoomcategoriesTypes =
+        prefs.getStringList("selectedRoomcategoriesTypes") ?? [];
+    _pgMaxPrice = prefs.getString("selectedPGMiaxPrice");
+    _pgMinPrice = prefs.getString("selectedPGMinPrice");
+    minPGPriceController.text = prefs.getString("selectedPGMinPrice") ?? "";
+    maxPGPriceController.text = prefs.getString("selectedPGMiaxPrice") ?? "";
+
+    _selectedGender = prefs.getString("selectedGender");
+    _selectedFoodProvider = prefs.getString("selectedFoodProvider");
+    // });
+
+    _currentRangeValues = RangeValues(
+      _minPrice?.toDouble() ?? 0.0,
+      _maxPrice?.toDouble() ?? 1000000.0,
+    );
+  }
+
+  void setSelectedTab(int tab) {
+    _selectedTab = tab;
+    notifyListeners();
+    _category = tab == 1
+        ? "Home"
+        : tab == 2
+            ? "Commercial"
+            : tab == 3
+                ? "PG"
+                : "";
+    // clearFilters(); // Clear filters when switching tabs
+    notifyListeners();
+  }
+
+  void setPropertyType(int? type) {
+    _propertyType = type;
+    notifyListeners();
+  }
+
+  void setBhkType(int? type) {
+    _bhkType = type;
+    notifyListeners();
+  }
+
+  void setCurrentRangeValues(RangeValues values) {
+    _currentRangeValues = values;
+    _minPrice = values.start.round();
+    _maxPrice = values.end.round() == 1000000 ? 1000000 : values.end.round();
+    notifyListeners();
+  }
+
+  void setPriceRange(int min, int max) {
+    _minPrice = min;
+    _maxPrice = max;
+    notifyListeners();
+  }
+
+  void setSelectedRange(String range) {
+    _selectedRange = range;
+    notifyListeners();
+  }
+
+  void setAvailability(int? type) {
+    _selectedAvailability = type;
+    notifyListeners();
+  }
+
+  void setPropertyTenantType(int? type) {
+    _propertTenantType = type;
+    notifyListeners();
+  }
+
+  void setPropertyFurnishing(int? type) {
+    _propertFurnishing = type;
+    notifyListeners();
+  }
+
+  void roomcategoryHandle(bool? isSelected, String? propertyTypeItem) {
+    if (isSelected!) {
+      _selectedRoomcategoriesTypes!.remove(propertyTypeItem);
+    } else {
+      _selectedRoomcategoriesTypes!.add(propertyTypeItem!);
+    }
+    notifyListeners();
+  }
+
+  void selectGenderType(String? name) {
+    _selectedGender = name;
+    notifyListeners();
+  }
+
+  void selectFoodProvider(String? name) {
+    _selectedFoodProvider = name;
+    notifyListeners();
+  }
+
+  void setPgminPrice(String price) {
+    _pgMinPrice = price;
+    notifyListeners();
+  }
+
+  void setPgmaxPrice(String price) {
+    _pgMaxPrice = price;
+    notifyListeners();
+  }
+
+  void setDisables(String? type) {
+    _selectedDisables = type;
+    notifyListeners();
+  }
+
+  void setRating(int ratings) {
+    _rating = ratings;
+    notifyListeners();
+  }
+
+  void setExpanded(bool expanded) {
+    _isExpanded = expanded;
+    notifyListeners();
+  }
+
+  void scrollToBottom() {
+    // Use different scroll physics for iOS and Android
+    final scrollDuration = Platform.isIOS
+        ? Duration(milliseconds: 300) // Slightly faster for iOS
+        : Duration(milliseconds: 500); // Standard for Android
+
+    // Add a delay to ensure the ExpansionTile has completed expanding
+    Future.delayed(Duration(milliseconds: 200), () {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent, // Scroll to the bottom
+          duration: scrollDuration,
+          curve: Curves.easeInOut,
+        );
+      }
+    });
+    notifyListeners();
+  }
+
+  void setMinArea(String value) {
+    _minArea = value;
+    notifyListeners();
+  }
+
+  void setMaxArea(String value) {
+    _maxArea = value;
+    notifyListeners();
+  }
+
+  void setSelectedUnit(String? newUnit) {
+    _selectedUnit = newUnit;
+    notifyListeners();
+  }
+
+  void setSelectedFace(String? type) {
+    _selectedFaceType = type;
+    notifyListeners();
+  }
+
+  void setPropertyAge(int? id) {
+    _ageCurrentIndex = id;
+    notifyListeners();
+  }
+
+  void setPropertyCommunity(String? community) {
+    _selectedCommunity = community;
+    notifyListeners();
+  }
+
+  void toggleAmenity(int amenityId, bool value) {
+    _selectedAmenities[amenityId] = value;
+    notifyListeners();
+  }
+
+  Map<String, dynamic> constructAmenitiesSection() {
+    Map<String, dynamic> amenitiesSection = {};
+    _selectedAmenities.forEach((amenityId, isSelected) {
+      amenitiesSection[amenityId.toString()] = isSelected;
+    });
+    return amenitiesSection;
+  }
+
+  Future<void> clearAllFilter() async {
+    _propertyType = null;
+ 
+    _bhkType = null;
+    _propertFurnishing = null;
+    _propertTenantType = null;
+    _selectedAvailability = null;
+    _selectedRange = "";
+    _category = "";
+    _selectedDisables = "";
+    _rating = 0;
+    _minPrice = 0;
+    _maxPrice = 1000000;
+    _minArea = "";
+    _maxArea = "";
+    maxAreaController.clear();
+    minAreaController.clear();
+    _selectedFaceType = "";
+    _selectedCommunity = "";
+    _ageCurrentIndex = null;
+    _selectedFoodProvider = "";
+    _selectedGender = "";
+    _selectedRoomcategoriesTypes!=null?
+    _selectedRoomcategoriesTypes!.clear():'';
+    _pgMinPrice = "";
+    _pgMaxPrice = "";
+   maxPGPriceController.clear();
+    minPGPriceController.clear();
+    notifyListeners();
+
+    await saveFilter();
+  }
+
+  Future<void> saveFilter() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map<String, dynamic> amenitiesSection = constructAmenitiesSection();
+    String amenitiesJson = jsonEncode(amenitiesSection);
+    await prefs.setInt('selectedPropertyType', _propertyType ?? -1);
+    await prefs.setInt('selectedBhkType', _bhkType ?? -1);
+    await prefs.setInt('selectedFurnishing', _propertFurnishing ?? -1);
+    await prefs.setInt('selectedTenantType', _propertTenantType ?? -1);
+    await prefs.setInt('selectedAvailability', _selectedAvailability ?? -1);
+    await prefs.setInt('selectedMinPrice', _minPrice ?? 0);
+    await prefs.setInt('selectedMaxPrice', _maxPrice ?? 1000000);
+    await prefs.setString('selectedCategory', _category ?? "");
+    await prefs.setString('selectedRange', _selectedRange!);
+    await prefs.setString('selectedDisabled', _selectedDisables ?? "");
+    await prefs.setInt('selectedRating', _rating ?? 0);
+    await prefs.setString(
+      'selectedMinArea',
+      _minArea != null && _minArea!.isNotEmpty
+          ? "$_minArea $_selectedUnit"
+          : "", // Fallback to "0" if empty or null
+    );
+    await prefs.setString(
+      'selectedMaxArea',
+      _maxArea != null && _maxArea!.isNotEmpty
+          ? "$maxArea $_selectedUnit"
+          : "", // Fallback to "10000000" if empty or null
+    );
+    await prefs.setString('selectedFacing', _selectedFaceType ?? "");
+    await prefs.setString('amenities', amenitiesJson);
+    await prefs.setInt('selectedPropertyAge', _ageCurrentIndex ?? -1);
+    await prefs.setString('selectedCommunity', _selectedCommunity ?? "");
+    await prefs.setString('selectedFoodProvider', _selectedFoodProvider ?? "");
+    await prefs.setString('selectedGender', _selectedGender ?? "");
+    await prefs.setString('selectedPGMinPrice', _pgMinPrice ?? "");
+    await prefs.setString('selectedPGMiaxPrice', _pgMaxPrice ?? "");
+    await prefs.setStringList(
+        "selectedRoomcategoriesTypes", _selectedRoomcategoriesTypes ?? []);
+    // await Future.delayed(Duration(milliseconds: 100));
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    _scrollController.dispose();
+    super.dispose();
+  }
+}

@@ -1,0 +1,2 @@
+D:/official_project_insakal/whowe/android/app/.cxx/RelWithDebInfo/4l445o3k/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/official_project_insakal/whowe/android/app/.cxx/RelWithDebInfo/4l445o3k/armeabi-v7a/CMakeFiles/rebuild_cache.dir
