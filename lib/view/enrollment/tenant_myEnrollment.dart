@@ -10,12 +10,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/otpModal.dart' show UserData;
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
-import 'package:who_we/service/firestore_service.dart' show FireStoreService;
+
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';

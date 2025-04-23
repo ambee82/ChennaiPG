@@ -143,12 +143,12 @@ flutter:
     - assets/
     - assets/sampleUse/
     - assets/sidemenu/
-    - assets/sidemenu/aboutUs_icon.png
+    # - assets/sidemenu/aboutUs_icon.png
     - assets/icons/service_categories/
     - assets/icons/
     - assets/property 1.png
     - assets/
-    - assets/icons/calendar.png
+    # - assets/icons/calendar.png
     - assets/decorationImage/
     - assets/svg/
     - assets/svg/back.svg

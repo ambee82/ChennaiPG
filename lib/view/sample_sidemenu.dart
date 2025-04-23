@@ -22,7 +22,7 @@ import 'package:who_we/view/newAddProp/addPropHome.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/notification_screen.dart';
 import 'package:who_we/view/owner_verification_list.dart';
-import 'package:who_we/view/payment_screen.dart';
+
 import 'package:who_we/view/profile.dart';
 import 'package:who_we/view/property_listing.dart';
 import 'package:who_we/view/subscription/mypaymentsList.dart';
@@ -432,12 +432,6 @@ class _SideMenuState extends State<SideMenu> {
               duration: Duration(milliseconds: 500),
             )
 
-        //  Navigator.push(
-        //       context,
-        //       MaterialPageRoute(
-        //         builder: (context) => NotificationScreeng(),
-        //       ),
-        //     ),
       },
       {'name': "Divider"},
       {
@@ -454,16 +448,6 @@ class _SideMenuState extends State<SideMenu> {
               duration: Duration(milliseconds: 500),
             )
 
-        // Navigator.push(
-        //       context,
-        //       MaterialPageRoute(
-        //         builder: (context) => MyEnrollments(
-        //           currentindex: 1,
-        //           homeFilterIndex: 4,
-        //           isBottomMenu: false,
-        //         ),
-        //       ),
-        //     ),
       },
       {
         'name': "Verifications",

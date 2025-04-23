@@ -20,8 +20,7 @@ import 'package:who_we/view/splash_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/viewmodal/addAddress_view_modal.dart';
 import 'package:who_we/viewmodal/authProvider.dart';
-import 'package:who_we/viewmodal/auth_view_modal.dart';
-import 'package:who_we/viewmodal/chat_view_modal.dart';
+
 import 'package:who_we/viewmodal/login_view_modal.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
@@ -88,8 +87,8 @@ void main() async {
         ChangeNotifierProvider(create: (context) => PropertyProvider()),
 
         ///new for chat
-        ChangeNotifierProvider(create: (_) => AuthViewModel()),
-        ChangeNotifierProvider(create: (_) => ChatViewModel()),
+      
+      
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
         ChangeNotifierProvider(create: (_) => FoodSelection()),//UserProvider
          ChangeNotifierProvider(create: (_) => UserProvider()), //FilterProvider()

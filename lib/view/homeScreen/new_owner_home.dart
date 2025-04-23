@@ -283,11 +283,11 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
         });
   }
 
-  List<String> images = [
-    'assets/sampleUse/banner.jpg',
-    'assets/sampleUse/910.jpg',
-    'assets/sampleUse/3464.jpg',
-  ];
+  // List<String> images = [
+  //   'assets/sampleUse/banner.jpg',
+  //   'assets/sampleUse/910.jpg',
+  //   'assets/sampleUse/3464.jpg',
+  // ];
   List<String> title = [
     'Registration',
     'Verification',
@@ -679,9 +679,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                     width: MediaQuery.of(context).size.width,
                   ),
                 )
-                // SvgPicture.asset("assets/bottommenu/App-Bottom-Design_final.svg"),
-           
-                // Image.asset("assets/bottommenu/App-Bottom-Design.png")
+       
               ],
             ),
     );
