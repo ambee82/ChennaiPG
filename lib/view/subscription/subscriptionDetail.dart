@@ -50,6 +50,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
   Map<int, bool> loadingStates = {};
   late int currentIndex;
   List<Plan> userplanlist = [];
+  int? role;
 
   @override
   void initState() {
@@ -127,6 +128,8 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
     } else {
       subscribedId = 0; // Default if no data
     }
+
+    role = await getUserRole();
   }
 
   Future<int?> getUserRole() async {
@@ -189,7 +192,9 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
               ),
               SizedBox(height: 10),
               Text(
-                'Ideal for individual property owners or agents looking to list a limited number of properties.',
+                role == 2 ?
+                'Perfect for tenants looking for verified properties and additional rental benefits.'
+                :'Choose a plan that fits your listing needs. Ideal for property owners and agents.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.nunito(
                   fontWeight: FontWeight.w500,
@@ -304,8 +309,8 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                             vertical: 10),
                                         child: Row(
                                           children: [
-                                            Image.asset(AppImages().checked),
-                                            SizedBox(width: 10),
+                                            // Image.asset(AppImages().checked),
+                                            // SizedBox(width: 10),
                                             SizedBox(
                                               width: MediaQuery.of(context)
                                                       .size
@@ -338,94 +343,98 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                     : MainAxisAlignment.center,
                             children: [
                               if(isActive  && isLogggedin)
-                              InkWell(
-                                onTap:()=>   Get.to(
-                                      AddOnScreen(),
-                                      transition: Transition
-                                          .rightToLeft, // Choose from various transition options
-                                      duration: Duration(milliseconds: 500),
-                                    ) ,
-                                child: Container(
+                              Expanded(
+                                child: InkWell(
+                                  onTap:()=>   Get.to(
+                                        AddOnScreen(),
+                                        transition: Transition
+                                            .rightToLeft, // Choose from various transition options
+                                        duration: Duration(milliseconds: 500),
+                                      ) ,
+                                  child: Container(
+                                      height: 50,
+                                      width: 150,
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 15, vertical: 12),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primary_color,
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
+                                      child: Center(
+                                          child:Text(
+                                                  'Add-ons',
+                                                  style: GoogleFonts.nunito(
+                                                      color: Colors.white,
+                                                      fontSize: 16),
+                                                )),
+                                    ),
+                                ),
+                              ),
+                             SizedBox(width: 10,),
+                              Expanded(
+                                child: InkWell(
+                                  onTap: isClickable
+                                      ? () {
+                                          if (isLogggedin) {
+                                            setState(() {
+                                              isLoading = true;
+                                            });
+                                            var options = {
+                                              'key':
+                                                  'rzp_test_ZkLOvWs7XmF5xN', // Replace with your Razorpay Key ID
+                                              'amount': int.parse(
+                                                      "${planList[index].price}") *
+                                                  100, // Convert to paisa
+                                              'currency': 'INR',
+                                              'name': userDetails!
+                                                      .userDetails.firstName +
+                                                  " " +
+                                                  userDetails!
+                                                      .userDetails.lastName,
+                                              'description':
+                                                  'Subscription Payment for ${planList[index].name}',
+                                              'prefill': {
+                                                'contact': userDetails!
+                                                    .userDetails.mobileNo,
+                                                'email':
+                                                    userDetails!.userDetails.email
+                                              },
+                                            };
+                                            lastSelectedPlanName =
+                                                planList[index].id;
+                                            _razorpay.open(options);
+                                          } else {
+                                            Get.to(
+                                              LoginSignup(),
+                                              transition: Transition
+                                                  .rightToLeft, // Choose from various transition options
+                                              duration:
+                                                  Duration(milliseconds: 500),
+                                            );
+                                          }
+                                          // SnackBarUtils.showSuccessSnackBar(
+                                          //     context, "New purchase has been done!");
+                                        }
+                                      : null,
+                                  child: Container(
                                     height: 50,
                                     width: 150,
                                     padding: EdgeInsets.symmetric(
                                         horizontal: 15, vertical: 12),
                                     decoration: BoxDecoration(
-                                      color: AppColors.primary_color,
+                                      color: buttonColor,
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Center(
-                                        child:Text(
-                                                'Add-ons',
+                                        child: isLoading
+                                            ? CircularProgressIndicator()
+                                            : Text(
+                                                buttonText,
                                                 style: GoogleFonts.nunito(
                                                     color: Colors.white,
                                                     fontSize: 16),
                                               )),
                                   ),
-                              ),
-                           
-                              InkWell(
-                                onTap: isClickable
-                                    ? () {
-                                        if (isLogggedin) {
-                                          setState(() {
-                                            isLoading = true;
-                                          });
-                                          var options = {
-                                            'key':
-                                                'rzp_test_ZkLOvWs7XmF5xN', // Replace with your Razorpay Key ID
-                                            'amount': int.parse(
-                                                    "${planList[index].price}") *
-                                                100, // Convert to paisa
-                                            'currency': 'INR',
-                                            'name': userDetails!
-                                                    .userDetails.firstName +
-                                                " " +
-                                                userDetails!
-                                                    .userDetails.lastName,
-                                            'description':
-                                                'Subscription Payment for ${planList[index].name}',
-                                            'prefill': {
-                                              'contact': userDetails!
-                                                  .userDetails.mobileNo,
-                                              'email':
-                                                  userDetails!.userDetails.email
-                                            },
-                                          };
-                                          lastSelectedPlanName =
-                                              planList[index].id;
-                                          _razorpay.open(options);
-                                        } else {
-                                          Get.to(
-                                            LoginSignup(),
-                                            transition: Transition
-                                                .rightToLeft, // Choose from various transition options
-                                            duration:
-                                                Duration(milliseconds: 500),
-                                          );
-                                        }
-                                        // SnackBarUtils.showSuccessSnackBar(
-                                        //     context, "New purchase has been done!");
-                                      }
-                                    : null,
-                                child: Container(
-                                  height: 50,
-                                  width: 150,
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 15, vertical: 12),
-                                  decoration: BoxDecoration(
-                                    color: buttonColor,
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                  child: Center(
-                                      child: isLoading
-                                          ? CircularProgressIndicator()
-                                          : Text(
-                                              buttonText,
-                                              style: GoogleFonts.nunito(
-                                                  color: Colors.white,
-                                                  fontSize: 16),
-                                            )),
                                 ),
                               ),
                             ],
@@ -623,7 +632,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
     Logger().d(
       "Payment successful: $paymentId, Plan: $planName, Duration: $duration, Duration Type: $durationType",
     );
-    int? role = await getUserRole();
+     role = await getUserRole();
     var result = await WebService.postPayment(
         paymentId, durationType, duration, planName, context);
     Logger().d(result);

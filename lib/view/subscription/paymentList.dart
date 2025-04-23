@@ -395,11 +395,11 @@ class _PaymentListState extends State<PaymentList> {
                                           children: [
                                             Row(
                                               children: [
-                                                Image.asset(
-                                                    AppImages().checked),
-                                                SizedBox(
-                                                  width: 10,
-                                                ),
+                                                // Image.asset(
+                                                //     AppImages().checked),
+                                                // SizedBox(
+                                                //   width: 10,
+                                                // ),
                                                 Text(
                                                     "${planList[index].features!.first}",
                                                     style: GoogleFonts.nunito(
@@ -412,11 +412,11 @@ class _PaymentListState extends State<PaymentList> {
                                             ),
                                             Row(
                                               children: [
-                                                Image.asset(
-                                                    AppImages().checked),
-                                                SizedBox(
-                                                  width: 10,
-                                                ),
+                                                // Image.asset(
+                                                //     AppImages().checked),
+                                                // SizedBox(
+                                                //   width: 10,
+                                                // ),
                                                 SizedBox(
                                                   width: MediaQuery.of(context)
                                                           .size
