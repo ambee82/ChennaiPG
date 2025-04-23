@@ -398,11 +398,16 @@ class _NotificationScreengState extends State<NotificationScreeng>
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(notification.message ?? 'No Message',style: AppTextStyles.noteGrey14,),
-                      Text(
-                        timeAgo(notification.createdAt!),
-                        // formatDateTime(notification.createdAt!),
-                        style: GoogleFonts.nunito(
-                            fontSize: 12, color: Colors.grey),
+                      Row(
+                        children: [
+                          Icon(Icons.timer_outlined,size: 16,color: Colors.grey,),
+                          Text(
+                            timeAgo(notification.createdAt!),
+                            // formatDateTime(notification.createdAt!),
+                            style: GoogleFonts.nunito(
+                                fontSize: 12, color: Colors.grey),
+                          ),
+                        ],
                       ),
                     ],
                   ),
