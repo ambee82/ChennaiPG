@@ -422,51 +422,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
     }
   }
 
-  // static Future<void> postEnrollment(BuildContext context, String startDate,
-  //     endDate, int verificationId, bool isQR, String acceptanceCode,String propertryCategory) async {
-  //   print("valuesssgetting===>${propertryCategory}");
-  //   SharedPreferences prefs = await SharedPreferences.getInstance();
-
-  //   await WebService.addEnrollment(context, convertDateString(startDate),
-  //           convertDateString(endDate), verificationId, acceptanceCode, isQR,propertryCategory)
-  //       .then((value) async {
-  //     try {
-  //       if (value.statuscode == 200) {
-  //         await prefs
-  //             .setStringList("EnrollmentStartandEnddate", [startDate, endDate]);
-
-  //         // Navigator.pop(context);
-  //         showModalBottomSheet(
-  //           isDismissible: false,
-  //           context: context,
-  //           isScrollControlled: true,
-  //           backgroundColor: Colors.transparent,
-  //           builder: (context) {
-  //             return NewEnrollmentPreview(
-  //               qrFlow: false,
-  //               previewDetails: value,
-  //               userType: 1,
-  //               isHome: propertyDetail!.category == "Home" ? true : false,
-  //               tenantProfile: "",
-  //             );
-  //           },
-  //         );
-  //       }
-  //       else if(value == 202){
-  //         bool? isAddressUpdated = await Navigator.push(context, MaterialPageRoute(builder: (context)=>Profile(role: "Tenant" ,tabValue: 2,)));
-  //         if(isAddressUpdated!){
-  //           postEnrollment(context, startDate, endDate, verificationId, isQR, acceptanceCode, propertryCategory);
-  //         }
-  //       }
-  //        else {
-  //         print("unexpectedError");
-  //       }
-  //     } catch (e) {
-  //       print(e);
-  //     }
-  //   });
-  // }
-
   void _showQrCodeBottomSheet(
       BuildContext context, String qrCodeUrl, String propertyName) {
     showModalBottomSheet(
@@ -1105,9 +1060,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         controller: MobileScannerController(
                             detectionSpeed: DetectionSpeed.noDuplicates,
                             facing: CameraFacing.back),
-                        onDetect: (p0) {
+                        onDetect: (p0)async {
                           print("1234567890===>${p0.barcodes.first.rawValue}");
-                          onscan(p0.barcodes.first.rawValue!, context);
+                      await    onscan(p0.barcodes.first.rawValue!, context);
+                      Navigator.pop(context);
                           Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -1133,61 +1089,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
             : null,
         backgroundColor: Colors.white,
         bottomNavigationBar: buildBottomNavigationBar(),
-        // bottomNavigationBar: _isLoading == true
-        //     ? SizedBox()
-        //     : widget.userType == 1 &&
-        //             propertyDetail!.propertyVerifications.isEmpty
-        //         ? ElevatedButton(
-        //             style: ElevatedButton.styleFrom(
-        //                 fixedSize: const Size(350, 70),
-        //                 shape: const BeveledRectangleBorder(),
-        //                 backgroundColor: const Color(0xff0024A5)),
-        //             onPressed: () {
-        //               print("entered");
-        //               _verificationBottomModal(context, propertyDetail!.id,
-        //                   propertyDetail!.category!);
-        //               // _verifyBottomModal(context);
-        //             },
-        //             child: Text(
-        //               'Show contacts',
-        //               style: GoogleFonts.nunito(
-        //                   color: Colors.white,
-        //                   fontWeight: FontWeight.w600,
-        //                   fontSize: 18),
-        //             ),
-        //           )
-        //         : widget.userType == 1 &&
-        //                 propertyDetail!.propertyVerifications.isNotEmpty &&
-        //                 propertyDetail!.propertyVerifications.first.status ==
-        //                     1 &&
-        //                 propertyDetail!.status != 6 &&
-        //                 !checkEnrolled(
-        //                   propertyDetail!.enrollmentList,
-        //                   propertyDetail!.propertyVerifications.first.id,
-        //                 )
-        //             ? ElevatedButton(
-        //                 style: ElevatedButton.styleFrom(
-        //                   fixedSize: const Size(350, 70),
-        //                   shape: const BeveledRectangleBorder(),
-        //                   backgroundColor: const Color(0xff0024A5),
-        //                 ),
-        //                 onPressed: () {
-        //                   _verifyBottomModal(context);
-        //                 },
-        //                 child: Text(
-        //                   widget.next != null && widget.next!
-        //                       ? 'Next'
-        //                       : 'Enroll now',
-        //                   style: GoogleFonts.nunito(
-        //                     color: Colors.white,
-        //                     fontWeight: FontWeight.w600,
-        //                     fontSize: 18,
-        //                   ),
-        //                 ),
-        //               )
-        //             : null,
-
-        body: _isLoading!
+       body: _isLoading!
             ? Center(
                 child: CustomLoader(),
               )
@@ -1213,9 +1115,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         ? NeverScrollableScrollPhysics()
                         : AlwaysScrollableScrollPhysics(),
                     children: [
-                      // Stack(
-                      //   children: [],
-                      // ),
+                     
                       Padding(
                         padding: EdgeInsets.symmetric(
                             horizontal:
@@ -1294,27 +1194,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                   },
                                 ),
                               ),
-                            // Card(
-                            //   color: Colors.white,
-                            //   surfaceTintColor: Colors.white,
-                            //   elevation: 10.0,
-                            //   child: ClipRRect(
-                            //     borderRadius:
-                            //         const BorderRadius.all(Radius.circular(12.0)),
-                            //     child: CachedNetworkImage(
-                            //       imageUrl: propertyDetail!.media.first.filePath,
-                            //       height: 250,
-                            //       width: MediaQuery.sizeOf(context).width,
-                            //       fit: BoxFit.fill,
-                            //       placeholder: (context, url) =>
-                            //           CircularProgressIndicator(),
-                            //       errorWidget: (context, url, error) =>
-                            //           Icon(Icons.error),
-                            //     ),
-                            //   ),
-                            // ),
+                           
                             Visibility(
-                              visible: widget.userType == 1,
+                              visible: widget.userType == 1  ,
                               child: Positioned(
                                 top: 20.0,
                                 right: 20,
@@ -1362,7 +1244,14 @@ class _PropertyDetailsState extends State<PropertyDetails>
                             ),
 
                             Visibility(
-                                visible: widget.userType != 1,
+                                visible: widget.userType != 1  &&
+        propertyDetail!.propertyVerifications.isNotEmpty &&
+        propertyDetail!.propertyVerifications.first.status == 1 &&
+        propertyDetail!.status != 6 &&
+        !checkEnrolled(
+          propertyDetail!.enrollmentList,
+          propertyDetail!.propertyVerifications.first.id,
+        ) ,
                                 child: Positioned(
                                     top: 20.0,
                                     right: 20,
