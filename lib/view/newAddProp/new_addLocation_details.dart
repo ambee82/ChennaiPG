@@ -1282,7 +1282,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -1329,7 +1328,7 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
   double _mapHeight = 250.0;
   bool _isLoading = false;
   FocusNode _focusNode = FocusNode();
-  PointAnnotationManager? _annotationManager;
+  
 
   RememberPropertyDetail2? rememberPropertyDetail;
 

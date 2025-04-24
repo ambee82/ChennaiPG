@@ -15,6 +15,7 @@ import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/otpModal.dart';
 import 'package:who_we/modal/userPlanList.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
@@ -173,19 +174,11 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
               RichText(
                 text: TextSpan(
                   text: 'Subscription',
-                  style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 20.px,
-                    color: AppColors.secondary_color,
-                  ),
+                  style: AppTextStyles.subscriptionTitle,
                   children: [
                     TextSpan(
                       text: ' Plans',
-                      style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.px,
-                        color: Colors.black,
-                      ),
+                      style:AppTextStyles.subscriptionTitle1,
                     ),
                   ],
                 ),
@@ -196,11 +189,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                 'Perfect for tenants looking for verified properties and additional rental benefits.'
                 :'Choose a plan that fits your listing needs. Ideal for property owners and agents.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.nunito(
-                  fontWeight: FontWeight.w500,
-                  fontSize: 14.px,
-                  color: Colors.black.withOpacity(.50),
-                ),
+                style: AppTextStyles.subscriptionHeading
               ),
               // SizedBox(
               //   height: 10,
@@ -268,10 +257,8 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                               SizedBox(width: 10),
                               Text(
                                 "${planList[index].name}",
-                                style: GoogleFonts.nunito(
-                                  color: Colors.black,
-                                  fontSize: 20,
-                                ),
+                                style: AppTextStyles
+                                                  .planName,
                               ),
                             ],
                           ),
@@ -279,11 +266,8 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                           Text(
                             '${planList[index].description}',
                             textAlign: TextAlign.center,
-                            style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 14.px,
-                              color: Colors.black.withOpacity(.50),
-                            ),
+                            style:AppTextStyles
+                                                  .subscriptionHeading,
                           ),
                           SizedBox(height: 5),
                           //SizedBox(height: 10),
@@ -319,12 +303,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                               child: Text(
                                                 feature,
                                                 overflow: TextOverflow.clip,
-                                                style: GoogleFonts.nunito(
-                                                  fontWeight: FontWeight.w600,
-                                                  color: Colors.black
-                                                      .withOpacity(0.8),
-                                                  fontSize: 15,
-                                                ),
+                                                style: AppTextStyles.features
                                               ),
                                             ),
                                           ],

@@ -17,6 +17,7 @@ import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/otpModal.dart';
 import 'package:who_we/modal/userPlanList.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
@@ -213,17 +214,11 @@ class _PaymentListState extends State<PaymentList> {
             RichText(
                 text: TextSpan(
                     text: 'Subscription',
-                    style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.px,
-                        color: AppColors.secondary_color),
+                    style: AppTextStyles.subscriptionTitle,
                     children: [
                   TextSpan(
                       text: ' Plans',
-                      style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 20.px,
-                          color: Colors.black))
+                      style: AppTextStyles.subscriptionTitle1)
                 ])),
             SizedBox(
               height: 10,
@@ -235,10 +230,7 @@ class _PaymentListState extends State<PaymentList> {
                 'Perfect for tenants looking for verified properties and additional rental benefits.'
                 :'Choose a plan that fits your listing needs. Ideal for property owners and agents.',
                 textAlign: TextAlign.center,
-                style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14.px,
-                    color: Colors.black.withOpacity(.50))),
+                style: AppTextStyles.subscriptionHeading),
             SizedBox(
               height: 10,
             ),
@@ -247,20 +239,12 @@ class _PaymentListState extends State<PaymentList> {
               children: [
                 Text(
                   "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
-                  style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    color: Colors.black.withOpacity(.50),
-                  ),
+                  style: AppTextStyles.subscriptionHeading
                 ),
                 role == 1 ?
                 Text(
                   "Post property limit: ${postPropertyCount['postPropertyRemainingCount']} / ${postPropertyCount['postPropertyTotalCount'] ?? '0'}",
-                  style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    color: Colors.black.withOpacity(.50),
-                  ),
+                  style: AppTextStyles.subscriptionHeading
                 ):SizedBox.shrink(),
               ],
             ),
@@ -366,18 +350,13 @@ class _PaymentListState extends State<PaymentList> {
                                             ),
                                             Text(
                                               "${planList[index].name}",
-                                              style: GoogleFonts.nunito(
-                                                  color: Colors.black
-                                                      .withOpacity(0.5),
-                                                  fontSize: 20),
+                                              style: AppTextStyles
+                                                  .planName,
                                             )
                                           ]),
                                           Text(
                                             "₹ ${planList[index].price}",
-                                            style: GoogleFonts.nunito(
-                                                color: Colors.black
-                                                    .withOpacity(0.8),
-                                                fontSize: 20),
+                                            style: AppTextStyles.planPrice,
                                           )
                                         ],
                                       ),
@@ -402,12 +381,7 @@ class _PaymentListState extends State<PaymentList> {
                                                 // ),
                                                 Text(
                                                     "${planList[index].features!.first}",
-                                                    style: GoogleFonts.nunito(
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        color: Colors.black
-                                                            .withOpacity(0.6),
-                                                        fontSize: 15))
+                                                    style: AppTextStyles.features)
                                               ],
                                             ),
                                             Row(
@@ -424,13 +398,7 @@ class _PaymentListState extends State<PaymentList> {
                                                       0.7,
                                                   child: Text(
                                                       "${planList[index].features!.last}",
-                                                      style: GoogleFonts.nunito(
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: Colors.black
-                                                              // ignore: deprecated_member_use
-                                                              .withOpacity(0.6),
-                                                          fontSize: 15)),
+                                                      style: AppTextStyles.features),
                                                 )
                                               ],
                                             )

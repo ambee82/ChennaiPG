@@ -7,6 +7,7 @@ import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/savedVerificationDetailsModal.dart';
 import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/bottom_modals/agreeBottomModel.dart';
@@ -140,11 +141,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         Center(
                           child: Text(
                             'Tenant Business Information',
-                            style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
-                            ),
+                            style: AppTextStyles.heading16,
                           ),
                         ),
                         SizedBox(height: 12),
@@ -188,11 +185,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                           Align(
                             alignment: Alignment.centerLeft,
                             child: Text('Resubmit reason (if any)',
-                                style: GoogleFonts.nunito(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black,
-                                )),
+                                style: AppTextStyles.stepTitle),
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)
                           SizedBox(
@@ -235,11 +228,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             child: Text(
                               "Note : ${_getResubmitMessage(widget.resubmitCount)}",
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.black,
-                              ),
+                              style: AppTextStyles.stepTitle,
                             ),
                           ),
                         Padding(
@@ -405,20 +394,12 @@ class _VerifyTextFieldState extends State<VerifyTextField> {
           children: [
             Text(
               widget.title,
-              style: GoogleFonts.nunito(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: Colors.black,
-              ),
+              style: AppTextStyles.heading16,
             ),
             if (widget.isMandatory!)
               Text(
                 "*",
-                style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.red,
-                ),
+                style: AppTextStyles.isMandatory
               ),
           ],
         ),

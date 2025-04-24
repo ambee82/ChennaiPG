@@ -19,10 +19,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:open_file/open_file.dart';
-import 'package:flutter_file_downloader/flutter_file_downloader.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:mime/mime.dart';
 
 // void main() {
 //   WidgetsFlutterBinding.ensureInitialized();

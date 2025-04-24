@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/utils/app_theme.dart';
 
 class CustomDialogBox extends StatefulWidget {
   const CustomDialogBox(
@@ -69,10 +70,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                         children: [
                           TextSpan(
                             text: "${widget.title1}",
-                            style: GoogleFonts.nunito(
-                                color: Colors.black,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w400),
+                            style: AppTextStyles.dialogTitle,
                           ),
                           TextSpan(
                             text: " ${widget.title2}",
@@ -115,10 +113,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                             child: Center(
                               child: Text(
                                 widget.btnName,
-                                style: GoogleFonts.nunito(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 20),
+                                style: AppTextStyles.dialogBtnName,
                               ),
                             ),
                           ),
@@ -136,10 +131,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                   child: Center(
                                     child: Text(
                                       widget.btnName2!,
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 20),
+                                      style:  AppTextStyles.dialogBtnName,
                                     ),
                                   ),
                                 ),

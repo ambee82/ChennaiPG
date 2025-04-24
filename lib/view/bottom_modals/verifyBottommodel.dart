@@ -78,7 +78,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
               SizedBox(
                 height: 10,
               ),
-              Text('To view owner contanct details, please complete the verification form.',
+              Text('To view owner contact details, please complete the verification form.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w400,

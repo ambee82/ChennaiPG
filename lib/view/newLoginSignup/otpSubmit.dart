@@ -274,15 +274,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(left: 20),
-                                          child: Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text(
-                                              "Enter the OTP to continue",
-                                              style: GoogleFonts.nunito(
-                                                  fontSize: 16.0,
-                                                  color: Color(0xFF000000),
-                                                  fontWeight: FontWeight.w600),
-                                            ),
+                                          child: Text(
+                                            "Enter your OTP to continue",
+                                            textAlign: TextAlign.center,
+                                            style: GoogleFonts.nunito(
+                                                fontSize: 16.0,
+                                                color: Color(0xFF000000),
+                                                fontWeight: FontWeight.w600),
                                           ),
                                         ),
                                         // Padding(

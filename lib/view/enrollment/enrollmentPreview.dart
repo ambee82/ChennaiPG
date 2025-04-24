@@ -10,6 +10,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/new_preview_field.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
@@ -106,11 +107,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                     ? Text("Enter query reason")
                     : Text(
                         "Note: If you block, the tenant cannot resubmit their enrollments.",
-                        style: GoogleFonts.nunito(
-                          color: Colors.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        style:AppTextStyles.heading16,
                         softWrap: true,
                       ),
               ),
@@ -323,10 +320,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                     Center(
                       child: Text(
                         "Enrollment preview",
-                        style: GoogleFonts.nunito(
-                            fontSize:20.px,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black),
+                        style: AppTextStyles.subscriptionTitle1,
                       ),
                     ),
                     SizedBox(height: 10),
@@ -362,24 +356,15 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               children: [
                           Text(
                             "${widget.enrollmentData.property!.propertyName ?? ""}",
-                            style: GoogleFonts.nunito(
-                                fontSize: 18.px,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black),
+                            style: AppTextStyles.heading18,
                           ),
                           Text(
                             "${widget.enrollmentData.property!.category ?? ""}",
-                            style: GoogleFonts.nunito(
-                                fontSize: 14.px,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black.withOpacity(0.5)),
+                            style: AppTextStyles.features,
                           ),
                           Text(
                             "${widget.enrollmentData.property!.size ?? ""}",
-                            style: GoogleFonts.nunito(
-                                fontSize: 14.px,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black.withOpacity(0.5)),
+                            style: AppTextStyles.features,
                           ),
                           Container(
                       
@@ -389,11 +374,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               child: Text(
                                 "${widget.enrollmentData.property!.location!.street ?? ""},${widget.enrollmentData.property!.location!.city ?? ""},${widget.enrollmentData.property!.location!.state ?? ""}",
                                 
-                                style: GoogleFonts.nunito(
-                                    fontSize: 14.px,
-                                    fontWeight: FontWeight.w600,
-                                   
-                                    color: Colors.black.withOpacity(0.5)),
+                                style: AppTextStyles.features,
                               ),
                             ),
                           ),
@@ -593,10 +574,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Accept',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -625,10 +603,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Submit',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -657,10 +632,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Submit',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -697,10 +669,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Re-request',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -726,10 +695,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Re-request',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -756,10 +722,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Re-request',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -787,10 +750,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Query',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -813,10 +773,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Query',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -843,10 +800,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Resubmit',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -873,10 +827,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Resubmit',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -900,10 +851,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Close',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -928,10 +876,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 child: Center(
                                   child: Text(
                                     'Reason',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 20.px,
-                                        color: Colors.white),
+                                    style: AppTextStyles.btnColor,
                                   ),
                                 ),
                               ),
@@ -1104,8 +1049,7 @@ class RejectConfirmationModal extends StatelessWidget {
           ),
           Text(
             'Enrollment rejection confirmation',
-            style: GoogleFonts.nunito(
-                fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
+            style: AppTextStyles.heading18,
           ),
           SizedBox(
             height: 10,
@@ -1113,8 +1057,7 @@ class RejectConfirmationModal extends StatelessWidget {
           Text(
             'Do you want to query or reject the enrollment request?',
             textAlign: TextAlign.center,
-            style: GoogleFonts.nunito(
-                fontSize: 16, fontWeight: FontWeight.w400, color: Colors.black),
+            style:AppTextStyles.heading16,
           ),
           SizedBox(
             height: 15,
@@ -1139,10 +1082,7 @@ class RejectConfirmationModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         "Query",
-                        style: GoogleFonts.nunito(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black),
+                        style: AppTextStyles.heading16,
                       ),
                     ),
                   ),

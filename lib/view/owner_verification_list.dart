@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/verificationModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/custom_dialog_box.dart';
@@ -507,8 +508,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                         children: [
                           Text(
                             'My verifications',
-                            style: GoogleFonts.nunito(
-                                fontSize: 20, fontWeight: FontWeight.w600),
+                            style: AppTextStyles.heading18,
                           ),
                           GestureDetector(
                             onTap: () {
@@ -540,11 +540,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
               children: [
                 Text(
                   "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
-                  style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    color: Colors.black.withOpacity(.50),
-                  ),
+                  style: AppTextStyles.subscriptionHeading
                 ),
                 // Text(
                 //   "Post property limit: ${postPropertyCount['postPropertyRemainingCount']} / ${postPropertyCount['postPropertyTotalCount'] ?? '0'}",
@@ -1155,11 +1151,11 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                 verificationItem.verificationId!,
                                                 tabIndex,
                                                 homeFilterIndex);
-                                            ScaffoldMessenger.of(context)
-                                                .showSnackBar(
-                                              SnackBar(
-                                                  content: Text('Item deleted')),
-                                            );
+                                            // ScaffoldMessenger.of(context)
+                                            //     .showSnackBar(
+                                            //   SnackBar(
+                                            //       content: Text('Item deleted')),
+                                            // );
                                           },
                                         );
                                       }, viewIcon: verificationItem.verification!.property!
@@ -1557,15 +1553,9 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                 Expanded(
                   child: type == 1
                       ? Text("What would you like to know?",
-                          style: GoogleFonts.nunito(
-                              color: Colors.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600))
+                          style: AppTextStyles.heading16)
                       : Text("Please provide a reason for rejection?",
-                          style: GoogleFonts.nunito(
-                              color: Colors.black,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600)),
+                          style: AppTextStyles.heading16),
                 ),
                 IconButton(
                   icon: Icon(Icons.close),
@@ -1595,10 +1585,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                 if (type != 1)
                   Text(
                     'Note : Once rejected, the tenant will not be able to resubmit their verification.',
-                    style: GoogleFonts.nunito(
-                        color: Colors.grey,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600),
+                    style: AppTextStyles.resubmitText,
                   )
               ],
             ),
@@ -1659,10 +1646,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
             children: [
               Expanded(
                 child: Text("$title",
-                    style: GoogleFonts.nunito(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600)),
+                    style: AppTextStyles.heading16),
               ),
               // IconButton(
               //   icon: Icon(Icons.close),
@@ -1684,11 +1668,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
             child: SingleChildScrollView(
               child: Text(
                 "$msg",
-                style: GoogleFonts.nunito(
-                  color: Colors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: AppTextStyles.heading16
               ),
             ),
           ),
@@ -1750,11 +1730,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
           Center(
             child: Text(
               "No listing found",
-              style: GoogleFonts.nunito(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style:  AppTextStyles.heading16
             ),
           ),
         ],
@@ -1865,10 +1841,7 @@ class _VerificationContainerState extends State<VerificationContainer> {
                       children: [
                         Text(
                           '${widget.verification.verification!.property!.propertyName}',
-                          style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 14.px,
-                              color: Colors.black),
+                          style:  AppTextStyles.perMonth,
                         ),
                         SizedBox(
                           height: 10,
@@ -1876,10 +1849,7 @@ class _VerificationContainerState extends State<VerificationContainer> {
                         Text(
                             '${widget.verification.verification!.property!.location!.city}.',
                             textAlign: TextAlign.left,
-                            style: GoogleFonts.nunito(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 12.px,
-                                color: Colors.black)),
+                            style: AppTextStyles.perMonth),
                         SizedBox(
                           height: 5,
                         ),
@@ -1915,10 +1885,7 @@ class _VerificationContainerState extends State<VerificationContainer> {
                               ),
                               Text(
                                 '${getStatus(widget.verification.verification!.status!)}',
-                                style: GoogleFonts.nunito(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 16.px,
-                                    color: AppColors.secondary_color),
+                                style: AppTextStyles.status,
                               )
                             ],
                           ),
@@ -1949,10 +1916,7 @@ class _VerificationContainerState extends State<VerificationContainer> {
                             child: Center(
                               child: Text(
                                 'Accept',
-                                style: GoogleFonts.nunito(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white),
+                                style: AppTextStyles.buttonWhite16Bold,
                               ),
                             ),
                           )),
@@ -2004,10 +1968,7 @@ class _VerificationContainerState extends State<VerificationContainer> {
                             child: Center(
                               child: Text(
                                 'Reason',
-                                style: GoogleFonts.nunito(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white),
+                                style:AppTextStyles.buttonWhite16Bold,
                               ),
                             ),
                           )),
@@ -2095,11 +2056,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
               widget.type == 0
                   ? 'Request Accepted.'
                   : 'Verification request rejected.',
-              style: GoogleFonts.nunito(
-                fontWeight: FontWeight.w500,
-                fontSize: 20.px,
-                color: Colors.black,
-              ),
+              style: AppTextStyles.submissionMessage
             ),
             SizedBox(
               height: 10,
@@ -2119,10 +2076,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                           ? "Note : Tenants can now view your contact details!"
                           : "Check 'My Verifications' to manage pending verifications.",
                       textAlign: TextAlign.center,
-                      style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w400,
-                          fontSize: 14.px,
-                          color: Colors.black)),
+                      style: AppTextStyles.paragraph14Black),
                 ),
               ],
             ),
@@ -2184,8 +2138,7 @@ class RejectConfirmationModal extends StatelessWidget {
           Text(
             'Do you want to ask a question or reject the verification request?',
             textAlign: TextAlign.center,
-            style: GoogleFonts.nunito(
-                fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
+            style: AppTextStyles.heading18,
           ),
           SizedBox(
             height: 15,
@@ -2239,10 +2192,7 @@ class RejectConfirmationModal extends StatelessWidget {
                       child: Center(
                         child: Text(
                           "Reject Request",
-                          style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.white),
+                          style: AppTextStyles.buttonWhite16Bold,
                         ),
                       ),
                     ),

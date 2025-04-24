@@ -646,14 +646,14 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                 SizedBox(
                   height: 10,
                 ),
-                Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12.0, vertical: 0),
-                  child: Text(
-                    'How hovee renting works',
-                    style: AppTextStyles.homeHeading,
-                  ),
-                ),
+                // Padding(
+                //   padding:
+                //       const EdgeInsets.symmetric(horizontal: 12.0, vertical: 0),
+                //   child: Text(
+                //     'How hovee renting works',
+                //     style: AppTextStyles.homeHeading,
+                //   ),
+                // ),
                 Container(
                     padding: EdgeInsets.symmetric(horizontal: 15),
                     //height: MediaQuery.of(context).size.height * 0.12,

@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/modal/verificationModal.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/timeUtils.dart';
 
 class VerifyContainer extends StatefulWidget {
@@ -140,12 +141,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                     padding: const EdgeInsets.only(bottom: 10),
                                     child: Text(
                                       "Query log",
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w800,
-                                        color:
-                                            Colors.black, // Sender label color
-                                      ),
+                                      style:AppTextStyles.userName()
                                     ),
                                   ),
                                   Column(
@@ -184,26 +180,13 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                         text:
                                                             "${data.senderName}: ",
                                                         style:
-                                                            GoogleFonts.nunito(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: Colors
-                                                              .black, // Sender label color
-                                                        ),
+                                                           AppTextStyles.heading16
                                                       ),
                                                       TextSpan(
                                                         text:
                                                             "${data.rejectReason}",
                                                         style:
-                                                            GoogleFonts.nunito(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: Colors.black
-                                                              .withOpacity(
-                                                                  0.5), // Sender value color
-                                                        ),
+                                                             AppTextStyles.rejectReasonText
                                                       ),
                                                     ],
                                                   ),
@@ -215,9 +198,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                     Alignment.centerRight,
                                                 child: Text(
                                                     "${formatDateTime(data.senderdate!)}",
-                                                    style: GoogleFonts.nunito(
-                                                        color: Colors.grey,
-                                                        fontSize: 12))),
+                                                    style: AppTextStyles.senderdateText)),
                                             if (data.answer!.isNotEmpty)
                                               SizedBox(height: 10),
                                             if (data.answer!.isNotEmpty)
@@ -248,27 +229,12 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                         TextSpan(
                                                           text:
                                                               "${data.receiverName}: ",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: Colors
-                                                                .black, // Receiver label color
-                                                          ),
+                                                          style: AppTextStyles.heading16
                                                         ),
                                                         TextSpan(
                                                           text:
                                                               "${data.answer}",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: Colors.black
-                                                                .withOpacity(
-                                                                    0.5), // Receiver value color
-                                                          ),
+                                                          style: AppTextStyles.rejectReasonText
                                                         ),
                                                       ],
                                                     ),
@@ -278,9 +244,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                             if (data.answer!.isNotEmpty)
                                               Text(
                                                   "${formatDateTime(data.receiverdate!)}",
-                                                  style: GoogleFonts.nunito(
-                                                      color: Colors.grey,
-                                                      fontSize: 12)),
+                                                  style:  AppTextStyles.senderdateText),
                                             if (data.answer!.isNotEmpty)
                                               Divider(),
                                           ],
@@ -391,10 +355,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                         ),
                         Text(
                           '${getStatus(widget.verification.verification!.status!)}',
-                          style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w500),
+                          style: AppTextStyles.buttonWhite16Bold,
                         ),
                       ],
                     ),
@@ -438,19 +399,13 @@ class _VerifyContainerState extends State<VerifyContainer> {
                       children: [
                         Text(
                           '${widget.verification.verification!.property!.propertyName}',
-                          style: GoogleFonts.nunito(
-                              fontSize: 18,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w700),
+                          style: AppTextStyles.quoteMark,
                         ),
                         if (widget.verification.verification!.property!.size!
                             .isNotEmpty)
                           Text(
                             '${widget.verification.verification!.property!.size}',
-                            style: GoogleFonts.nunito(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w400),
+                            style: AppTextStyles.noteWhite14
                           ),
                         //    if(widget.verification.verification!.property!.pgbedrooms!.isNotEmpty)
                         // Text(
@@ -470,11 +425,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                         'Tenant name: ${widget.verification.verification!.user!.firstName!} ${widget.verification.verification!.user!.lastName!}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.nunito(
-                          fontSize: 13,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: AppTextStyles.tenate
                       ),
                     if (!widget.tenant)
                       SizedBox(
@@ -486,34 +437,25 @@ class _VerifyContainerState extends State<VerifyContainer> {
                         SizedBox(
                           width: MediaQuery.of(context).size.width *0.5,
                           child: Text(
-                            '${widget.verification.verification!.property!.location!.area},${widget.verification.verification!.property!.location!.city}',
+                            '${widget.verification.verification!.property!.location!.area}, ${widget.verification.verification!.property!.location!.city}',
                             softWrap: true,
                              overflow: TextOverflow.visible,
                              maxLines: 2,
-                            style: GoogleFonts.nunito(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500),
+                            style:AppTextStyles.buttonText,
                           ),
                         ),
                         if (widget.verification.verification!.property!
                             .expectedRent!.isNotEmpty)
                           Text(
                             '₹${widget.verification.verification!.property!.expectedRent} /Month',
-                            style: GoogleFonts.nunito(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500),
+                            style: AppTextStyles.buttonText,
                           ),
                         if (widget.verification.verification!.property!
                                 .category ==
                             "PG")
                           Text(
                             '₹${widget.verification.verification!.property!.pgRent!.split(',').first.split('--').first} /Month',
-                            style: GoogleFonts.nunito(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500),
+                            style: AppTextStyles.buttonText,
                           ),
                       ],
                     ),
@@ -541,10 +483,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                   ),
                                   child: Text(
                                     'Re-request',
-                                    style: GoogleFonts.nunito(
-                                        fontSize: 16,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w700),
+                                    style: AppTextStyles.buttonWhite16Bold
                                   ),
                                 ),
                               ),
@@ -593,10 +532,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       color: AppColors.secondary_color),
                                   child: Text(
                                     'Reason',
-                                    style: GoogleFonts.nunito(
-                                        fontSize: 16,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w700),
+                                    style: AppTextStyles.buttonWhite16Bold
                                   ),
                                 ),
                               ),
@@ -619,10 +555,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                         color: AppColors.secondary_color),
                                     child: Text(
                                       'Resubmit',
-                                      style: GoogleFonts.nunito(
-                                          fontSize: 16,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w700),
+                                      style: AppTextStyles.buttonWhite16Bold
                                     )),
                               ),
                             ),
@@ -663,10 +596,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       child: Center(
                                         child: Text(
                                           'Enroll now',
-                                          style: GoogleFonts.nunito(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
-                                              color: Colors.white),
+                                          style: AppTextStyles.buttonWhite16Bold
                                         ),
                                       ),
                                     ),
@@ -737,10 +667,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       child: Center(
                                         child: Text(
                                           'Accept',
-                                          style: GoogleFonts.nunito(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
-                                              color: Colors.white),
+                                          style: AppTextStyles.buttonWhite16Bold
                                         ),
                                       ),
                                     ),
@@ -826,10 +753,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       child: Center(
                                         child: Text(
                                           'Reason',
-                                          style: GoogleFonts.nunito(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
-                                              color: Colors.white),
+                                          style: AppTextStyles.buttonWhite16Bold
                                         ),
                                       ),
                                     ),
@@ -876,10 +800,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       child: Center(
                                         child: Text(
                                           'Enroll now',
-                                          style: GoogleFonts.nunito(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.w700,
-                                              color: Colors.white),
+                                          style: AppTextStyles.buttonWhite16Bold
                                         ),
                                       ),
                                     ),

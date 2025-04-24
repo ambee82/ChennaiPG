@@ -15,6 +15,7 @@ import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/otpModal.dart' show UserData;
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
@@ -358,11 +359,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
           Center(
             child: Text(
               "No listing found",
-              style: GoogleFonts.nunito(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
+              style: AppTextStyles.heading16
             ),
           ),
         ],
@@ -391,8 +388,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                       children: [
                         Text(
                           'My enrollments',
-                          style: GoogleFonts.nunito(
-                              fontSize: 20, fontWeight: FontWeight.w600),
+                          style: AppTextStyles.homeHeading,
                         ),
                         GestureDetector(
                           onTap: () {
@@ -516,12 +512,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                       child: Text(
                                                         "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
                                                         style:
-                                                            GoogleFonts.nunito(
-                                                          color: Colors.black,
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                        ),
+                                                            AppTextStyles.heading16
                                                       ),
                                                     ),
                                                   ],
@@ -540,12 +531,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   child: SingleChildScrollView(
                                                     child: Text(
                                                       "$rejectMsg",
-                                                      style: GoogleFonts.nunito(
-                                                        color: Colors.black,
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
+                                                      style: AppTextStyles.heading16
                                                     ),
                                                   ),
                                                 ),
@@ -1302,26 +1288,17 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                 child: type == 1
                     ? Text(
                         "What information are you seeking?",
-                        style: GoogleFonts.nunito(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.black),
+                        style: AppTextStyles.heading16,
                       )
                     : type == 2
                         ? Text(
                             "Can you specify the reason for close?",
-                            style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black),
+                            style: AppTextStyles.heading16,
                             softWrap: true,
                           )
                         : Text(
                             "Can you specify the reason for rejection?",
-                            style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black),
+                            style: AppTextStyles.heading16,
                             softWrap: true,
                           ),
               ),
@@ -1353,10 +1330,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
               if (type != 1 && type != 2)
                 Text(
                   'Note : If you reject, the tenant cannot resubmit.',
-                  style: GoogleFonts.nunito(
-                      color: Colors.grey,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600),
+                  style:AppTextStyles.resubmitText
                 )
             ],
           ),
@@ -1708,10 +1682,7 @@ class RemoveVerificationModal extends StatelessWidget {
             visible: isResend,
             child: Text(
               'Enrollment generation confirmation',
-              style: GoogleFonts.nunito(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black),
+              style: AppTextStyles.heading18,
             ),
           ),
           Visibility(
@@ -1725,8 +1696,7 @@ class RemoveVerificationModal extends StatelessWidget {
                 ? "Note : Do you want to resend the acceptance code ?"
                 : 'Note : If accept, all verification requests for this property can be rejected.',
             textAlign: TextAlign.center,
-            style: GoogleFonts.nunito(
-                fontSize: 14, fontWeight: FontWeight.w400, color: Colors.grey),
+            style: AppTextStyles.noteGrey14
           ),
           SizedBox(
             height: 15,
@@ -1750,10 +1720,7 @@ class RemoveVerificationModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         isResend ? "No" : "Cancel",
-                        style: GoogleFonts.nunito(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary_color),
+                        style: AppTextStyles.buttonWhite16Bold,
                       ),
                     ),
                   ),
@@ -1774,10 +1741,7 @@ class RemoveVerificationModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         isResend ? "Yes" : "Accept",
-                        style: GoogleFonts.nunito(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white),
+                        style:  AppTextStyles.buttonWhite16Bold,
                       ),
                     ),
                   ),

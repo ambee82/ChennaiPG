@@ -1458,15 +1458,15 @@ class _PropertyListingState extends State<PropertyListing>
         setState(() {
           selectedPopularAreas.clear();
 
-          if (place.locality != null && place.locality!.isNotEmpty) {
-            selectedPopularAreas.add(place.locality!);
-          }
           if (place.subLocality != null && place.subLocality!.isNotEmpty) {
             selectedPopularAreas.add(place.subLocality!);
           }
+          if (place.locality != null && place.locality!.isNotEmpty) {
+            selectedPopularAreas.add(place.locality!);
+          }
         });
       }
-
+      selectedPopularAreas;
       propertyListData = widget.userType == 1 && isLogggedin
           ? getSearchedProperty()
           : getSearchedPropertyGuest();

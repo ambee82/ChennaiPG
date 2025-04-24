@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/verificationModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/newVerifyContainer.dart';
@@ -358,10 +359,7 @@ class _VerificationTenantListScreenState
                           children: [
                             Text(
                               'My verifications',
-                              style: GoogleFonts.nunito(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              style: AppTextStyles.heading18,
                             ),
                             GestureDetector(
                               onTap: () {
@@ -544,11 +542,11 @@ class _VerificationTenantListScreenState
                                               tabIndex,
                                               homeFilterIndex);
                                           // Your delete logic here
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                            SnackBar(
-                                                content: Text('Item deleted')),
-                                          );
+                                          // ScaffoldMessenger.of(context)
+                                          //     .showSnackBar(
+                                          //   SnackBar(
+                                          //       content: Text('Item deleted')),
+                                          // );
                                         },
                                       );
                                     }, viewIcon: verificationItem.verification!.property!
@@ -957,11 +955,7 @@ class _VerificationTenantListScreenState
               Expanded(
                 child: Text(
                   "$title",
-                  style: GoogleFonts.nunito(
-                    color: Colors.black,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  style:AppTextStyles.heading16,
                 ),
               ),
               // IconButton(
@@ -984,11 +978,7 @@ class _VerificationTenantListScreenState
             child: SingleChildScrollView(
               child: Text(
                 "$msg",
-                style: GoogleFonts.nunito(
-                  color: Colors.black,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
+                style:AppTextStyles.heading16,
               ),
             ),
           ),

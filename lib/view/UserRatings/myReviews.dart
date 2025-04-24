@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/utils/app_theme.dart';
 
 import 'package:who_we/utils/myRatingsModal.dart';
 import 'package:super_tooltip/super_tooltip.dart';
@@ -55,11 +56,7 @@ class _MyReviewsState extends State<MyReviews> {
               RichText(
                 text: TextSpan(
                   text: 'My Reviews',
-                  style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16.px,
-                    color: Colors.black,
-                  ),
+                  style: AppTextStyles.properptyName
                 ),
               ),
               SizedBox(width: 0),

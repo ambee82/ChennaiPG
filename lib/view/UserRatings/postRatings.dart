@@ -7,6 +7,7 @@ import 'package:who_we/constants/imageconstants.dart';
 import 'package:who_we/modal/ratingsCategoryModal.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
@@ -251,8 +252,7 @@ class _PostRatingsState extends State<PostRatings> {
                   Text(
                     'Ratings & Reviews',
                     textScaler: TextScaler.linear(1.2),
-                    style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w700, color: Colors.black),
+                    style: AppTextStyles.properptyName,
                   ),
                   SizedBox(
                     height: heightPadding * 0.02,
@@ -300,14 +300,10 @@ class _PostRatingsState extends State<PostRatings> {
                                   children: [
                                     Text('${userdetail!.property!.propertyName}',
                                     textScaler: TextScaler.linear(1.10),
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.white)),  
+                                    style: AppTextStyles.buttonWhite16Bold),  
                                           Text('${widget.size}',
                                     textScaler: TextScaler.linear(1.10),
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white.withOpacity(.75))),
+                                    style: AppTextStyles.rentWhite),
                                     
 
                                   ],
@@ -321,14 +317,10 @@ class _PostRatingsState extends State<PostRatings> {
                                     textScaler: TextScaler.linear(1.0),
                                     maxLines: 3,
                                     overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white.withOpacity(.75))), 
+                                    style: AppTextStyles.rentWhite), 
                                           Text('${widget.propertyType}',
                                     textScaler: TextScaler.linear(1.10),
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.white.withOpacity(.75))),
+                                    style: AppTextStyles.rentWhite),
                                     
 
                                   ],
@@ -360,9 +352,7 @@ class _PostRatingsState extends State<PostRatings> {
                       padding: const EdgeInsets.only(bottom: 10),
                       child: Text(
                           widget.userType == 0 ? "Tenant info" : "Owner info",
-                          style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black)),
+                          style: AppTextStyles.properptyName),
                     ),
                   ),
                   Row(
@@ -408,26 +398,18 @@ class _PostRatingsState extends State<PostRatings> {
                         children: [
                           Text(
                               "${userdetail!.owner!.firstName} ${userdetail!.owner!.lastName}",
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.black.withOpacity(.5))),
+                              style: AppTextStyles.userDetails),
                           Text("${userdetail!.owner!.email}",
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.black.withOpacity(.5))),
+                              style: AppTextStyles.userDetails),
                           Text("${userdetail!.owner!.mobileNo}",
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.black.withOpacity(.5))),
+                              style: AppTextStyles.userDetails),
                               //          Text("${userdetail!.owner!.id}",
                               // style: GoogleFonts.nunito(
                               //     fontWeight: FontWeight.w800,
                               //     color: Colors.black.withOpacity(.5))),
                           Text(
                               "${userdetail!.owner!.city}, ${userdetail!.owner!.state}",
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w800,
-                                  color: Colors.black.withOpacity(.5)))
+                              style: AppTextStyles.userDetails)
                         ],
                       )
                     ],
@@ -444,9 +426,7 @@ class _PostRatingsState extends State<PostRatings> {
                         Center(
                           child: Text(' Please Rate Your Experience!!!',
                               textScaler: TextScaler.linear(1.30),
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black)),
+                              style: AppTextStyles.paragraph14Black),
                         ),
                         SizedBox(
                           height: 60,
@@ -537,10 +517,7 @@ class _PostRatingsState extends State<PostRatings> {
                                 alignment: Alignment.center,
                                 child: Text(
                                   categoryName,
-                                  style: GoogleFonts.nunito(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.black),
+                                  style: AppTextStyles.heading18BlackBold,
                                 ),
                               ),
                             ),
@@ -629,10 +606,7 @@ class _PostRatingsState extends State<PostRatings> {
                     child: Align(
                       alignment: Alignment.centerLeft,
                       child: Text(' Comments (if any)',
-                          style: GoogleFonts.nunito(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black)),
+                          style: AppTextStyles.heading18BlackBold),
                     ),
                   ),
                   Visibility(
@@ -720,10 +694,7 @@ class _PostRatingsState extends State<PostRatings> {
                                 color: AppColors.primary_color,
                                 borderRadius: BorderRadius.circular(8)),
                             child: Text('Submit',
-                                style: GoogleFonts.nunito(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white)),
+                                style: AppTextStyles.quoteMark),
                           ),
                         ),
                       ),
@@ -763,8 +734,7 @@ class RemoveVerificationModal extends StatelessWidget {
           ),
           Text(
             'Post rating confirmation',
-            style: GoogleFonts.nunito(
-                fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
+            style: AppTextStyles.heading18,
           ),
           SizedBox(
             height: 10,
@@ -772,8 +742,7 @@ class RemoveVerificationModal extends StatelessWidget {
           Text(
             'Are you sure you want to post this rating?',
             textAlign: TextAlign.center,
-            style: GoogleFonts.nunito(
-                fontSize: 16, fontWeight: FontWeight.w400, color: Colors.black),
+            style: AppTextStyles.heading16,
           ),
           SizedBox(
             height: 15,
@@ -797,10 +766,7 @@ class RemoveVerificationModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         "Cancel",
-                        style: GoogleFonts.nunito(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.primary_color),
+                        style: AppTextStyles.subPlanName(size: 16),
                       ),
                     ),
                   ),
@@ -821,10 +787,7 @@ class RemoveVerificationModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         okBtnText ?? "Submit",
-                        style: GoogleFonts.nunito(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white),
+                        style: AppTextStyles.quoteMark,
                       ),
                     ),
                   ),

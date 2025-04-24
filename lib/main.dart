@@ -3,7 +3,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_downloader/flutter_downloader.dart';
-import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/config/appConfig.dart';
@@ -20,7 +19,6 @@ import 'package:who_we/view/splash_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/viewmodal/addAddress_view_modal.dart';
 import 'package:who_we/viewmodal/authProvider.dart';
-
 import 'package:who_we/viewmodal/login_view_modal.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
@@ -40,7 +38,6 @@ void main() async {
 
   // Ensure that plugin services are initialized before calling `initializeApp`.
   WidgetsFlutterBinding.ensureInitialized();
-  MapboxOptions.setAccessToken(AppConstants().mapboxAccessToken);
   //   if(Platform.isAndroid) {
   //   AndroidGoogleMapsFlutter.useAndroidViewSurface = true;
   // }

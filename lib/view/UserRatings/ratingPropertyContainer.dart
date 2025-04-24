@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:who_we/utils/app_theme.dart';
 
 class RatingPropertyConatiner extends StatefulWidget {
   final String propertyImage;
@@ -70,84 +71,83 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      Column(
-                        children: [
-                          Stack(
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: Container(
-                                  width: widthPadding * 0.40,
-                                  height: heightPadding * 0.15,
-                                  // padding: EdgeInsets.all(5),
-                                  child: CachedNetworkImage(
-                                    imageUrl: "${widget.propertyImage}",
-                                    fit: BoxFit.cover,
-                                    placeholder: (context, url) =>
-                                        CircularProgressIndicator(),
-                                    errorWidget: (context, url, error) =>
-                                        Icon(Icons.error),
-                                  ),
-                                ),
-                              ),
-                              if (widget.isEnrolled != null &&
-                                  widget.isEnrolled!)
-                                Positioned(
-                                  left: 10,
-                                  top: 10,
+                      Expanded(
+                        child: Column(
+                          children: [
+                            Stack(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
                                   child: Container(
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 6),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8),
-                                      color: Colors.white.withOpacity(0.7),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        CircleAvatar(
-                                          backgroundColor: Colors.green,
-                                          radius: 5,
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          "Active",
-                                          style: GoogleFonts.nunito(
-                                              fontSize: 12,
-                                              color: Colors.black,
-                                              fontWeight: FontWeight.w700),
-                                        )
-                                      ],
+                                    width: widthPadding * 0.40,
+                                    height: heightPadding * 0.15,
+                                    // padding: EdgeInsets.all(5),
+                                    child: CachedNetworkImage(
+                                      imageUrl: "${widget.propertyImage}",
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
                                     ),
                                   ),
                                 ),
-                            ],
-                          ),
-
-                          // RichText(
-                          //   textScaleFactor: 1.2,
-                          //   text: TextSpan(
-                          //     style: GoogleFonts.nunito(
-                          //       color: Colors.black,
-                          //     ),
-                          //     children: <TextSpan>[
-                          //       TextSpan(
-                          //         text: '₹${widget.expectedRent}/',
-                          //         style: GoogleFonts.nunito(
-                          //             fontWeight: FontWeight.w600,
-                          //             color: AppColors.secondary_color),
-                          //       ),
-                          //       TextSpan(
-                          //         text: 'month',
-                          //         style: GoogleFonts.nunito(
-                          //             fontWeight: FontWeight.w500,
-                          //             color: Colors.black.withOpacity(0.5)),
-                          //       ),
-                          //     ],
-                          //   ),
-                          // ),
-                        ],
+                                if (widget.isEnrolled != null &&
+                                    widget.isEnrolled!)
+                                  Positioned(
+                                    left: 10,
+                                    top: 10,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Colors.white.withOpacity(0.7),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          CircleAvatar(
+                                            backgroundColor: Colors.green,
+                                            radius: 5,
+                                          ),
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text(
+                                            "Active",
+                                            style: AppTextStyles.optionLabel,
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                        
+                            // RichText(
+                            //   textScaleFactor: 1.2,
+                            //   text: TextSpan(
+                            //     style: GoogleFonts.nunito(
+                            //       color: Colors.black,
+                            //     ),
+                            //     children: <TextSpan>[
+                            //       TextSpan(
+                            //         text: '₹${widget.expectedRent}/',
+                            //         style: GoogleFonts.nunito(
+                            //             fontWeight: FontWeight.w600,
+                            //             color: AppColors.secondary_color),
+                            //       ),
+                            //       TextSpan(
+                            //         text: 'month',
+                            //         style: GoogleFonts.nunito(
+                            //             fontWeight: FontWeight.w500,
+                            //             color: Colors.black.withOpacity(0.5)),
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
+                          ],
+                        ),
                       ),
                       SizedBox(
                         width: widthPadding * .03,
@@ -158,19 +158,14 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                         children: [
                           Text('${widget.propertyShortName}',
                               textScaleFactor: 1.10,
-                              style: GoogleFonts.nunito(
-                                fontSize: 18,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.black)),
+                              style: AppTextStyles.heading18),
                           SizedBox(
                             width: 160,
                             child: Text('${widget.propertyAddress}.',
                                 overflow: TextOverflow.clip,
                                 softWrap: true,
                                 textScaleFactor: 1.0,
-                                style: GoogleFonts.nunito(
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black.withOpacity(.5))),
+                                style: AppTextStyles.regWith),
                           ),
                           // Text('${widget.city}',
                           //     textScaleFactor: 1.0,
@@ -206,11 +201,7 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                           Text(
                             '${widget.userRatedCount} Rated',
                             textScaleFactor: 1.2,
-                            style: GoogleFonts.nunito(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.black.withOpacity(.5),
-                            ),
+                            style: AppTextStyles.regWith
                           ),
 
                           // SizedBox(

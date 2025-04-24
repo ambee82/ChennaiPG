@@ -3,6 +3,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/myRatingsModal.dart';
 import 'package:who_we/view/UserRatings/myPropertyreviewScreen.dart';
@@ -90,8 +91,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                       ),
                       child: Text(
                         'My ratings',
-                        style: GoogleFonts.nunito(
-                            fontSize: 20, fontWeight: FontWeight.w600),
+                        style: AppTextStyles.subscriptionTitle1,
                       ),
                     ),
                     Expanded(
@@ -162,11 +162,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                           children: [
                             Text(
                               ' My Properties',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
-                              ),
+                              style: AppTextStyles.properptyName
                             ),
                             SizedBox(
                               width: 10,

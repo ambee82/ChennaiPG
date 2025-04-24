@@ -423,32 +423,32 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                   ),
                 ),
                 SizedBox(height: 10),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10.0,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text(
-                        'How hovee renting works',
-                        style: AppTextStyles.homeHeading,
-                      ),
-                      GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => LoginSignup()));
-                        },
-                        child: Text(
-                          'View all',
-                          style: AppTextStyles.rentAmount,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                // Padding(
+                //   padding: const EdgeInsets.symmetric(
+                //     horizontal: 10.0,
+                //   ),
+                //   child: Row(
+                //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //     children: [
+                //       Text(
+                //         'How hovee renting works',
+                //         style: AppTextStyles.homeHeading,
+                //       ),
+                //       GestureDetector(
+                //         onTap: () {
+                //           Navigator.push(
+                //               context,
+                //               MaterialPageRoute(
+                //                   builder: (context) => LoginSignup()));
+                //         },
+                //         child: Text(
+                //           'View all',
+                //           style: AppTextStyles.rentAmount,
+                //         ),
+                //       ),
+                //     ],
+                //   ),
+                // ),
                 Container(
                     padding: EdgeInsets.symmetric(horizontal: 15),
                     //height: MediaQuery.of(context).size.height * 0.12,

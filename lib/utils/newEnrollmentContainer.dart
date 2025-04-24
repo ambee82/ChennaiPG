@@ -6,6 +6,7 @@ import 'package:logger/web.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/modal/verificationModal.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/timeUtils.dart';
 
 class EnrollmentContainer extends StatefulWidget {
@@ -115,11 +116,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                       Text(
                         //_getStatusText(widget.enrollData.status!),
                         _getStatusText(widget.enrollData.status!),
-                        style: GoogleFonts.nunito(
-                          fontSize: 16,
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: AppTextStyles.buttonWhite16Bold
                       ),
                     ],
                   ),
@@ -151,10 +148,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 ? '${widget.enrollData.property!.propertyName}'
                                 : '${widget.enrollData.property!.propertyName} ${widget.enrollData.property!.propertyType!.type}',
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.nunito(
-                                fontSize: 18,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w700),
+                            style: AppTextStyles.quoteMark,
                           ),
                         ),
                         if (widget.enrollData.property!.category != "PG")
@@ -164,10 +158,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                               '${widget.enrollData.property!.size} ',
                               textAlign: TextAlign.right,
                               overflow: TextOverflow.ellipsis,
-                              style: GoogleFonts.nunito(
-                                  fontSize: 16,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w400),
+                              style: AppTextStyles.white16Regular,
                             ),
                           ),
                       ],
@@ -180,14 +171,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           SizedBox(
                             width: MediaQuery.of(context).size.width * 0.4,
                             child: Text(
-                              '${widget.enrollData.property!.location!.area},${widget.enrollData.property!.location!.city} ',
+                              '${widget.enrollData.property!.location!.area}, ${widget.enrollData.property!.location!.city} ',
                               overflow: TextOverflow.ellipsis,
                               maxLines: 2,
-                              style: GoogleFonts.nunito(
-                                fontSize: 14,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500,
-                              ),
+                              style: AppTextStyles.buttonText
                             ),
                           ),
                           if (widget.enrollData.property!.category != "PG")
@@ -197,11 +184,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 '${widget.enrollData.property!.propertyType!.type}',
                                  textAlign: TextAlign.right,
                                 overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.nunito(
-                                  fontSize: 14,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
-                                ),
+                                style: AppTextStyles.buttonText
                               ),
                             ),
                         ],
@@ -215,10 +198,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           child: Text(
                             '${getFormattedCategory(widget.enrollData.room_category!)} ',
                             overflow: TextOverflow.ellipsis,
-                            style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w400),
+                            style: AppTextStyles.white16Regular
                           ),
                         ),
                       ),
@@ -396,12 +376,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     padding: const EdgeInsets.only(bottom: 10),
                                     child: Text(
                                       "Query log",
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 20,
-                                        fontWeight: FontWeight.w800,
-                                        color:
-                                            Colors.black, // Sender label color
-                                      ),
+                                      style: AppTextStyles.queryText(),
                                     ),
                                   ),
                                   Column(
@@ -442,26 +417,13 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                         text:
                                                             "${data.senderName}: ",
                                                         style:
-                                                            GoogleFonts.nunito(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: Colors
-                                                              .black, // Sender label color
-                                                        ),
+                                                            AppTextStyles.heading16
                                                       ),
                                                       TextSpan(
                                                         text:
                                                             "${data.rejectReason}",
                                                         style:
-                                                            GoogleFonts.nunito(
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: Colors.black
-                                                              .withOpacity(
-                                                                  0.5), // Sender value color
-                                                        ),
+                                                            AppTextStyles.rejectReasonText
                                                       ),
                                                     ],
                                                   ),
@@ -473,9 +435,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                     Alignment.centerRight,
                                                 child: Text(
                                                     "${formatDateTime(data.senderdate!)}",
-                                                    style: GoogleFonts.nunito(
-                                                        color: Colors.grey,
-                                                        fontSize: 12))),
+                                                    style: AppTextStyles.senderdateText)),
                                             if (data.answer!.isNotEmpty)
                                               SizedBox(height: 10),
                                             if (data.answer!.isNotEmpty)
@@ -506,27 +466,12 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                         TextSpan(
                                                           text:
                                                               "${data.receiverName}: ",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: Colors
-                                                                .black, // Receiver label color
-                                                          ),
+                                                          style: AppTextStyles.heading16
                                                         ),
                                                         TextSpan(
                                                           text:
                                                               "${data.answer}",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                            fontSize: 16,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: Colors.black
-                                                                .withOpacity(
-                                                                    0.5), // Receiver value color
-                                                          ),
+                                                          style: AppTextStyles.rejectReasonText
                                                         ),
                                                       ],
                                                     ),
@@ -536,9 +481,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                             if (data.answer!.isNotEmpty)
                                               Text(
                                                   "${formatDateTime(data.receiverdate!)}",
-                                                  style: GoogleFonts.nunito(
-                                                      color: Colors.grey,
-                                                      fontSize: 12)),
+                                                  style: AppTextStyles.senderdateText),
                                             if (data.answer!.isNotEmpty)
                                               Divider(),
                                             SizedBox(
@@ -721,11 +664,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
             child: Center(
               child: Text(
                 text,
-                style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  color: Colors.white,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: AppTextStyles.buttonWhite16Bold
               ),
             ),
           ),

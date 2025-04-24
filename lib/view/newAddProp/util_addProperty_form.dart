@@ -78,11 +78,7 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
                 ),
                 Text(
                   '*',
-                  style: GoogleFonts.nunito(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.red,
-                  ),
+                  style: AppTextStyles.isMandatory
                 )
               ],
             ),
@@ -325,11 +321,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                 ),
                 Text(
                   '*',
-                  style: GoogleFonts.nunito(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.red,
-                  ),
+                  style: AppTextStyles.isMandatory
                 ),
               ],
             ),
@@ -400,11 +392,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                               ),
                                               title: Text(
                                                 widget.displayValue(item),
-                                                style: GoogleFonts.nunito(
-                                                  fontSize: 18,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.black,
-                                                ),
+                                                style: AppTextStyles.dropDownValue()
                                               ),
                                               value:
                                                   selectedValues.contains(item),
@@ -502,11 +490,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                         ? [
                             Text(
                               "--- Select ---",
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.black45,
-                              ),
+                              style:AppTextStyles.dropDownValue()
                             ),
                             SizedBox(
                                 width:
@@ -839,11 +823,7 @@ class _NewverifyFormFieldState extends State<NewverifyFormField> {
                 if (widget.isMandatory)
                   Text(
                     '*',
-                    style: GoogleFonts.nunito(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.red,
-                    ),
+                    style: AppTextStyles.isMandatory
                   ),
               ],
             ),
@@ -1031,11 +1011,7 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                 if (widget.isMandatory)
                   Text(
                     '*',
-                    style: GoogleFonts.nunito(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.red,
-                    ),
+                    style: AppTextStyles.isMandatory
                   ),
               ],
             ),
@@ -1108,11 +1084,7 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                                                       .platform,
                                               title: Text(
                                                 item.name,
-                                                style: GoogleFonts.nunito(
-                                                  fontSize: 18,
-                                                  fontWeight: FontWeight.w500,
-                                                  color: Colors.black,
-                                                ),
+                                                style: AppTextStyles.dropDownValue()
                                               ),
                                               value: item,
                                               groupValue: widget.selectedValue,

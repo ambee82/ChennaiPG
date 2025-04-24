@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/modal/propertyRateReview.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 
@@ -112,22 +113,14 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen> {
     Widget _buildHeader() {
     return Text(
       'My Properties | Reviews',
-      style: GoogleFonts.nunito(
-        fontSize: 18,
-        fontWeight: FontWeight.w700,
-        color: Colors.black,
-      ),
+      style: AppTextStyles.heading18BlackBold
     );
   }
 
  Widget _buildUserTypeSection() {
     return Text(
       widget.userType == 1 ? 'Tenants list' : 'Owner',
-      style: GoogleFonts.nunito(
-        fontSize: 16,
-        fontWeight: FontWeight.w700,
-        color: Colors.black,
-      ),
+      style: AppTextStyles.heading18BlackBold
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
 
 import 'package:who_we/constants/imageconstants.dart';
+import 'package:who_we/utils/app_theme.dart';
 
 class RatingProfile extends StatefulWidget {
   final String profileImage;
@@ -68,21 +69,11 @@ class _RatingProfileState extends State<RatingProfile> {
                             children: [
                               TextSpan(
                                 text: "ID : ",
-                                style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight
-                                      .bold, // Make this part bold
-                                  fontSize: 14,
-                                  color: Colors.black,
-                                ),
+                                style: AppTextStyles.wowId()
                               ),
                               TextSpan(
                                 text: "${widget.wowId}",
-                                style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight
-                                      .w500, // Regular weight for this part
-                                  fontSize: 14,
-                                  color: Colors.black,
-                                ),
+                                style:AppTextStyles.wowId()
                               ),
                             ],
                           ),
