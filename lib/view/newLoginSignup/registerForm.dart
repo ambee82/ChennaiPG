@@ -544,7 +544,7 @@ class _RegisterFormState extends State<RegisterForm>
                                   width:
                                       MediaQuery.of(context).size.width * 0.65,
                                   child: Text(
-                                    'I agree to share my ID for my profile verification',
+                                    'I agree to share my ID for profile verification',
                                     overflow: TextOverflow.clip,
                                    style: AppTextStyles.loginWith,
                                   ),

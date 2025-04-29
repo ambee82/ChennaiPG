@@ -44,7 +44,6 @@ dependencies:
   smooth_page_indicator: ^1.1.0
   flutter_svg: ^2.0.10+1
   responsive_sizer: ^3.3.0+1
-  # chips_choice: ^3.0.1
   dotted_border: ^2.1.0
   fluttertoast: ^8.2.4
   provider: ^6.1.2
@@ -58,7 +57,6 @@ dependencies:
   flutter_rating_bar: ^4.0.1
   file_picker: ^9.0.2
   flutter_image_compress: ^2.2.0
-  # image_cropper: ^1.5.1
   cached_network_image: ^3.3.1
   geolocator: ^13.0.2
   google_maps_flutter: ^2.2.8
@@ -78,20 +76,16 @@ dependencies:
   url_launcher: ^6.3.0
   country_code_picker: ^3.0.0 
   share_plus: ^10.1.4
-  # qr_code_scanner: ^1.0.1
   permission_handler: ^11.3.1
   flutter_local_notifications: ^18.0.1
   keyboard_actions: ^4.2.0
   dialog_flowtter: ^0.2.0-nullsafety.0
   cloud_firestore: ^5.6.5
   get: ^4.6.6
-  # skeletonizer: ^1.4.2
   logger: ^2.4.0
   widget_to_marker: ^1.0.6
-  # google_sign_in: 6.2.2
   google_sign_in: ^6.2.2
   razorpay_flutter: ^1.3.7
-  # flutter_pdfview: ^1.4.0
   dio: ^5.8.0+1
   connectivity_plus: ^6.1.3
   firebase_storage: ^12.4.4
@@ -100,9 +94,7 @@ dependencies:
   audioplayers: ^6.4.0
   record: ^6.0.0
   open_file: ^3.5.10
-  # flutter_file_downloader: ^2.1.0
   flutter_downloader: ^1.12.0
-  # google_maps_place_picker_mb: ^3.1.2
 
 dev_dependencies:
   flutter_test:

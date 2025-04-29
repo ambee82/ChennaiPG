@@ -1554,7 +1554,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                   child: type == 1
                       ? Text("What would you like to know?",
                           style: AppTextStyles.heading16)
-                      : Text("Please provide a reason for rejection?",
+                      : Text("Please provide a reason for rejection",
                           style: AppTextStyles.heading16),
                 ),
                 IconButton(

@@ -1526,7 +1526,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                "Preferred Tenant: ${propertyDetail!.tenantType!.name}",
+                                "Preferred Tenants: ${propertyDetail!.tenantType!.name}",
                                 style: AppTextStyles.rentLabel,
                               ),
                             ],

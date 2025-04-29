@@ -546,7 +546,17 @@ class _PropertyListingState extends State<PropertyListing>
     final filterProvider = Provider.of<FilterProvider>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CustomAppBarHeader(),
+      appBar: CustomAppBarHeader(showLocation: true,onLocation: () {
+                  if (propertyLocations.isNotEmpty) {
+                        Get.delete<
+                            PropertyMapController>(); // Remove the old controller
+                        Get.to(() =>
+                            PropertyMapScreen(properties: propertyLocations));
+                      } else {
+                        SnackBarUtils.showErrorSnackBar(
+                            context, "No properties available");
+                      }
+      },),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
         child: Column(
@@ -554,7 +564,7 @@ class _PropertyListingState extends State<PropertyListing>
           children: [
             const SizedBox(height: 12),
             Row(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 TabBarUtils(
                   onTabSelected: (int index) {
@@ -568,22 +578,24 @@ class _PropertyListingState extends State<PropertyListing>
                   title_03: "PG",
                   currentIndex: _selectedTab,
                 ),
-                IconButton(
-                    onPressed: () async {
-                      await filterProvider.clearAllFilter();
-                      //searchContainerKey.currentState?.clearSearch();
-                      similarLocalities.clear();
-                      selectedPopularAreas.clear();
-                      setState(() {
-                        propertyListData = widget.userType == 1
-                            ? getSearchedProperty()
-                            : getSearchedPropertyGuest();
-                      });
-                    },
-                    icon: Icon(
-                      Icons.refresh_outlined,
-                      color: AppColors.secondary_color,
-                    ))
+                Expanded(
+                  child: IconButton(
+                      onPressed: () async {
+                        await filterProvider.clearAllFilter();
+                        //searchContainerKey.currentState?.clearSearch();
+                        similarLocalities.clear();
+                        selectedPopularAreas.clear();
+                        setState(() {
+                          propertyListData = widget.userType == 1
+                              ? getSearchedProperty()
+                              : getSearchedPropertyGuest();
+                        });
+                      },
+                      icon: Icon(
+                        Icons.refresh_outlined,
+                        color: AppColors.secondary_color,
+                      )),
+                )
               ],
             ),
             const SizedBox(height: 12),
@@ -594,7 +606,7 @@ class _PropertyListingState extends State<PropertyListing>
                   SearchContainer(
                     key: searchContainerKey,
                     controller: controller,
-                    width: MediaQuery.of(context).size.width * 0.65,
+                    width: MediaQuery.of(context).size.width * 0.73,
                     onLocationLatLng: (p0, p1) {
                       _updateSelectedPopularArea(p0, p1);
                       _updateSimilarLocalities(p0, p1);
@@ -791,7 +803,7 @@ class _PropertyListingState extends State<PropertyListing>
                 // )
                 else
                   Container(
-                    width: MediaQuery.of(context).size.width * 0.65,
+                    width: MediaQuery.of(context).size.width * 0.73,
                     height: ScreenUtils.calculateHeightPercentage(context, 380),
                     padding: EdgeInsets.symmetric(horizontal: 5),
                     child: TextFormField(
@@ -858,30 +870,43 @@ class _PropertyListingState extends State<PropertyListing>
                     //   ),
                     // );
                   },
-                  child: Image.asset(
-                    AppImages().filterIcon,
-                    height: 30,
-                    width: 30,
+                  child: Container(
+                    padding: EdgeInsets.all(5),
+                    width: 50,
+                    height: ScreenUtils.calculateHeightPercentage(context, 380),
+                    decoration: BoxDecoration(
+       //color:  AppColors.secondary_color,
+        borderRadius: BorderRadius.circular(10),
+             border: Border.all(
+        color: AppColors.secondary_color.withOpacity(.5),
+        width: 1,
+      ),
+      ),
+                    child: Image.asset(
+                      AppImages().filterIcon,
+                      height: 30,
+                      width: 30,
+                    ),
                   ),
                 ),
-                GestureDetector(
-                    onTap: () {
+                // GestureDetector(
+                //     onTap: () {
                     
-                      if (propertyLocations.isNotEmpty) {
-                        Get.delete<
-                            PropertyMapController>(); // Remove the old controller
-                        Get.to(() =>
-                            PropertyMapScreen(properties: propertyLocations));
-                      } else {
-                        SnackBarUtils.showErrorSnackBar(
-                            context, "No properties available");
-                      }
-                    },
-                    child: Icon(
-                      Icons.location_pin,
-                      color: AppColors.primary_color,
-                      size: 30,
-                    )),
+                      // if (propertyLocations.isNotEmpty) {
+                      //   Get.delete<
+                      //       PropertyMapController>(); // Remove the old controller
+                      //   Get.to(() =>
+                      //       PropertyMapScreen(properties: propertyLocations));
+                      // } else {
+                      //   SnackBarUtils.showErrorSnackBar(
+                      //       context, "No properties available");
+                      // }
+                //     },
+                //     child: Icon(
+                //       Icons.location_pin,
+                //       color: AppColors.primary_color,
+                //       size: 30,
+                //     )),
                 Container(
                   // color: Colors.amber,
                   width: 25,
@@ -1371,7 +1396,8 @@ class _PropertyListingState extends State<PropertyListing>
                                             '${property.overallrating}',
                                         userrCount: property.userCount ?? 0,
                                         selectedTab: _selectedTab,
-                                        propertyName: name ?? '',
+                                        propertyName: name ?? '', bedrooms: property.bedrooms!.toString(), bathrooms: property.bathrooms ?? '', rating: int.tryParse(property.overallrating ?? '0') ?? 0,
+
                                       ),
                                     );
                                   },

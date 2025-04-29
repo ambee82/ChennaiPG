@@ -554,7 +554,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
   Widget build(BuildContext context) {
     print("Building ParentWidget");
     return Scaffold(
-      resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: true,
       body: isLoading
           ?CustomLoader()
           : Consumer<PropertyProvider>(

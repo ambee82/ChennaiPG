@@ -350,7 +350,7 @@ class MyNewTextField extends StatefulWidget {
   final Color? fillcolor;
   final double? borderRadius;
   final TextInputType? logintype;
-
+   final int? maxlines;
   MyNewTextField({
     super.key,
     required this.isMobile,
@@ -368,7 +368,7 @@ class MyNewTextField extends StatefulWidget {
     this.focusNode,
     this.fillcolor,
     this.borderRadius,
-    this.logintype,
+    this.logintype, this.maxlines,
   });
 
   @override
@@ -405,102 +405,87 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      //  height: MediaQuery.of(context).size.height * 0.05,
-      decoration: BoxDecoration(
-        color: AppColors.textfield_color.withOpacity(0.2),
-        borderRadius: widget.borderRadius != null
-            ? BorderRadius.circular(widget.borderRadius!)
-            : BorderRadius.circular(12), // Set the border radius to 12
-      ),
-      child: KeyboardActions(
-        disableScroll: true,
-        config: KeyboardActionsUtils.getKeyboardActionsConfig(_focusNode,
-            widget.logintype != null ? widget.logintype! : widget.texttype),
-        child: TextFormField(
-          textInputAction: TextInputAction.done,
-          focusNode: _focusNode,
-          controller: widget.textEditingController,
-          inputFormatters: [
-            // if (widget.isMobile)
-            // MaskTextInputFormatter(
-            //   // mask: '##########',
-            //   mask: '+91 | ##########',
-            //   type: MaskAutoCompletionType.eager,
-            //   filter: {"#": RegExp(r'[0-9]')},
-            // ),
-            if (widget.isMobile) FilteringTextInputFormatter.digitsOnly,
-            if (widget.showSurfix)
-              MaskTextInputFormatter(
-                mask: '## | ## | ####',
-                type: MaskAutoCompletionType.eager,
-                filter: {"#": RegExp(r'[0-9]')},
-              ),
-            if (widget.doNotAllowSpecialChars ?? false)
-              FilteringTextInputFormatter.allow(
-                  RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
-            // if (widget.allowSpace ?? true)
-            //   FilteringTextInputFormatter.allow(RegExp(r'[\s]')),
-          ],
-          maxLength: widget.maxLength != null ? widget.maxLength : null,
-          keyboardType: widget.texttype,
-          readOnly: widget.readOnly ?? false,
-          decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 15),
-            isCollapsed: false,
-            filled: true,
-            fillColor: widget.fillcolor != null
-                ? widget.fillcolor
-                : AppColors.textfield_color.withOpacity(0.2),
-            hintText: widget.placeholder,
-            errorText: _isValid ? null : _errorMessage,
-            suffixIcon: widget.showSurfix
-                ? IconButton(
-                    icon: const Icon(Icons.calendar_month_rounded),
-                    onPressed: () async {
-                      final pickedDate = await showDatePicker(
-                        context: context,
-                        initialDate: DateTime.now(),
-                        firstDate: DateTime(1900),
-                        lastDate: DateTime.now(),
-                      );
-                      if (pickedDate != null) {
-                        setState(() {
-                          widget.textEditingController.text =
-                              DateFormat('dd | MM | yyyy').format(pickedDate);
-                        });
-                      }
-                      if (widget.toChanged != null) {
-                        widget.toChanged!(widget.textEditingController.text);
-                      }
-                      if (widget.validator != null) {
-                        _errorMessage = widget
-                            .validator!(widget.textEditingController.text);
-                        _isValid = _errorMessage == null;
-                      }
-                    },
-                  )
-                : null,
-            hintStyle: GoogleFonts.nunito(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: Colors.black.withOpacity(0.6)),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none),
-            counterText: '',
-          ),
-          onChanged: (value) {
-            setState(() {
-              if (widget.validator != null) {
-                _errorMessage = widget.validator!(value);
-                _isValid = _errorMessage == null;
-              }
-              // _isValid =
-              //     widget.validator == null || widget.validator!(value) == null;
-            });
-          },
+    return KeyboardActions(
+      disableScroll: true,
+      config: KeyboardActionsUtils.getKeyboardActionsConfig(_focusNode,
+          widget.logintype != null ? widget.logintype! : widget.texttype),
+      child: TextFormField(
+         maxLines: widget.maxlines,
+        textInputAction: TextInputAction.done,
+        focusNode: _focusNode,
+        controller: widget.textEditingController,
+        inputFormatters: [
+          if (widget.isMobile) FilteringTextInputFormatter.digitsOnly,
+          if (widget.showSurfix)
+            MaskTextInputFormatter(
+              mask: '## | ## | ####',
+              type: MaskAutoCompletionType.eager,
+              filter: {"#": RegExp(r'[0-9]')},
+            ),
+          if (widget.doNotAllowSpecialChars ?? false)
+            FilteringTextInputFormatter.allow(
+                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+          // if (widget.allowSpace ?? true)
+          //   FilteringTextInputFormatter.allow(RegExp(r'[\s]')),
+        ],
+        maxLength: widget.maxLength != null ? widget.maxLength : null,
+        keyboardType: widget.texttype,
+        readOnly: widget.readOnly ?? false,
+        decoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+          isCollapsed: false,
+          filled: true,
+          fillColor: widget.fillcolor != null
+              ? widget.fillcolor
+              : AppColors.textfield_color.withOpacity(0.2),
+          hintText: widget.placeholder,
+          errorText: _isValid ? null : _errorMessage,
+          suffixIcon: widget.showSurfix
+              ? IconButton(
+                  icon: const Icon(Icons.calendar_month_rounded),
+                  onPressed: () async {
+                    final pickedDate = await showDatePicker(
+                      context: context,
+                      initialDate: DateTime.now(),
+                      firstDate: DateTime(1900),
+                      lastDate: DateTime.now(),
+                    );
+                    if (pickedDate != null) {
+                      setState(() {
+                        widget.textEditingController.text =
+                            DateFormat('dd | MM | yyyy').format(pickedDate);
+                      });
+                    }
+                    if (widget.toChanged != null) {
+                      widget.toChanged!(widget.textEditingController.text);
+                    }
+                    if (widget.validator != null) {
+                      _errorMessage = widget
+                          .validator!(widget.textEditingController.text);
+                      _isValid = _errorMessage == null;
+                    }
+                  },
+                )
+              : null,
+          hintStyle: GoogleFonts.nunito(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Colors.black.withOpacity(0.6)),
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(12),
+              borderSide: BorderSide.none),
+          counterText: '',
         ),
+        onChanged: (value) {
+          setState(() {
+            if (widget.validator != null) {
+              _errorMessage = widget.validator!(value);
+              _isValid = _errorMessage == null;
+            }
+            // _isValid =
+            //     widget.validator == null || widget.validator!(value) == null;
+          });
+        },
       ),
     );
   }

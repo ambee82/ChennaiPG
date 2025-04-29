@@ -611,7 +611,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                           });
                         },
                         title_01: "Profile info",
-                        title_02: "Address info",
+                        title_02: "Address details",
                         icon_01: 'assets/icons/hovee_rent_profile_info.svg',
                         icon_02: 'assets/icons/hovee_rent_address.svg',
                         currentIndex: _selectedTab!,

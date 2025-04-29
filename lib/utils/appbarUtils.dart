@@ -16,7 +16,11 @@ class CustomAppBarHeader extends StatefulWidget implements PreferredSizeWidget {
    final VoidCallback? onClearFilter;
     final bool? showDownload;
    final VoidCallback? onDownload;
-
+    final bool? showLocation;
+   final VoidCallback? onLocation;
+  final bool? showFavourite;
+   final VoidCallback? onFavourite;
+ 
   const CustomAppBarHeader(
       {Key? key,
       this.showQR,
@@ -27,7 +31,7 @@ class CustomAppBarHeader extends StatefulWidget implements PreferredSizeWidget {
       // this.isOwnerHome,
       // this.isTenantHome,
       this.isBottomMenu,
-      this.onDashBoardBack, this.onClearFilter,this.onDownload,this.showDownload})
+      this.onDashBoardBack, this.onClearFilter,this.onDownload,this.showDownload, this.showLocation, this.onLocation, this.showFavourite, this.onFavourite})
       : super(key: key);
 
   @override
@@ -102,7 +106,11 @@ class _CustomAppBarHeaderState extends State<CustomAppBarHeader> {
                 if(widget.onClearFilter != null)
                 IconButton(onPressed: () => widget.onClearFilter!(), icon: Icon(Icons.refresh_outlined,color: AppColors.secondary_color,)),
                 if(widget.showDownload != null && widget.showDownload!)
-                  IconButton(onPressed: () => widget.onDownload!(), icon: Icon(Icons.download_outlined,color: AppColors.secondary_color,))
+                  IconButton(onPressed: () => widget.onDownload!(), icon: Icon(Icons.download_outlined,color: AppColors.secondary_color,)),
+                   if(widget.showLocation != null && widget.showLocation!)
+                  IconButton(onPressed: () => widget.onLocation!(), icon: Icon(Icons.location_pin,color: AppColors.primary_color,)),
+                   if(widget.showFavourite != null && widget.showFavourite!)
+                  IconButton(onPressed: () => widget.onFavourite!(), icon: Icon(Icons.favorite,color: AppColors.secondary_color,))
         ],
       ),
     );

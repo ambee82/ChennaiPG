@@ -403,7 +403,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                           ),
                         ),
                          Text(
-                                '(Maximum 5 images: .jpeg, .jpg, .png - 5MB limit each)',style: TextStyle(fontSize: 12) ,
+                                '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)',style: TextStyle(fontSize: 12) ,
                               )
                       ],
                     ),
@@ -427,7 +427,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.78,
                     child: Text(
-                        "360-degree photos help attract more tenant interest High-quality images increase visibility and trust. ",
+                        "360° photos help attract more tenant interest. High-quality images increase visibility and trust.",
                         // overflow: TextOverflow.clip,
                          style: AppTextStyles.properptyType),
                   ),

@@ -32,170 +32,256 @@ class TabBarUtils extends StatefulWidget {
   State<TabBarUtils> createState() => _TabBarUtilsState();
 }
 
+// class _TabBarUtilsState extends State<TabBarUtils> {
+//   // late int _currentIndex; // Track current index
+
+//   @override
+//   void initState() {
+//     super.initState();
+
+//     print("getting selected index===>${widget.currentIndex}");
+//     // _currentIndex =
+//     //     widget.currentIndex; // Initialize with provided current index
+//   }
+
+//   // Method to update selected tab externally
+//   void updateSelectedTab(int index) {
+//     if (mounted) {
+//       setState(() {
+//         widget.currentIndex = index;
+//       });
+//     }
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Center(
+//       child: CustomSlidingSegmentedControl<int>(
+//         initialValue: widget.currentIndex,
+//         padding: 10, // Smaller padding for narrower tabs
+//         innerPadding: EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+//         fromMax: false, // Ensuring the control doesn't stretch
+//         children: {
+//           1: Container(
+//             width: widget.title_03 == null ? 120 : 70, //120
+//             padding: EdgeInsets.symmetric(
+//                 horizontal: 2), // Ensure some padding within each tab
+//             child: Row(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               mainAxisSize: MainAxisSize.min,
+//               children: [
+//                 widget.icon_01 != null && widget.icon_01 != ""
+//                     ? SvgPicture.asset(
+//                         widget.icon_01!,
+//                         height: 20,
+//                        color: widget.currentIndex == 1 ? Colors.white :AppColors.secondary_color,
+//                       )
+//                     : Image.asset(
+//                         'assets/icons/home_2413074.png',
+//                         height: 20,
+//                         color: widget.currentIndex == 1 ? Colors.white :AppColors.secondary_color,
+//                       ),
+//                 SizedBox(
+//                   width: 5,
+//                 ),
+//                 Expanded(
+//                   child: Text(
+//                     widget.title_01,
+//                     overflow: TextOverflow.ellipsis,
+//                     style: GoogleFonts.nunito(
+//                       fontWeight: FontWeight.w500,
+//                       fontSize: 14,
+//                      color: widget.currentIndex == 1 ? Colors.white :AppColors.secondary_color,
+//                     ),
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//           2: Container(
+//             width: widget.title_03 == null ? 120 : 110,
+//             padding: EdgeInsets.symmetric(horizontal: 2),
+//             child: Row(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 widget.icon_02 != null && widget.icon_02 != ""
+//                     ? SvgPicture.asset(
+//                         widget.icon_02!,
+//                         height: 20,
+//                        color: widget.currentIndex == 2 ? Colors.white :AppColors.secondary_color,
+//                       )
+//                     : Image.asset(
+//                         widget.icon_02 ?? 'assets/icons/skyline_269947.png',
+//                         height: 20,
+//                         color: widget.currentIndex == 2 ? Colors.white :AppColors.secondary_color,
+//                       ),
+//                 SizedBox(
+//                   width: 5,
+//                 ),
+//                 Expanded(
+//                   child: Text(
+//                     widget.title_02,
+//                     overflow: TextOverflow.ellipsis,
+//                     style: GoogleFonts.nunito(
+//                       fontWeight: FontWeight.w500,
+//                       fontSize: 14,
+//                       color: widget.currentIndex == 2 ? Colors.white :AppColors.secondary_color,
+//                     ),
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           ),
+//           if (widget.title_03 != null)
+//             3: Container(
+//               width: 50,
+//               padding: EdgeInsets.symmetric(
+//                   horizontal: 2), // Ensure some padding within each tab
+//               child: Row(
+//                 mainAxisAlignment: MainAxisAlignment.center,
+//                 mainAxisSize: MainAxisSize.min,
+//                 children: [
+//                   widget.icon_01 != null && widget.icon_01 != ""
+//                       ? SvgPicture.asset(
+//                           widget.icon_01!,
+//                           height: 20,
+//                            color: widget.currentIndex == 3 ? Colors.white :AppColors.secondary_color,
+//                         )
+//                       : Image.asset(
+//                           'assets/icons/home_2413074.png',
+//                           height: 20,
+//                          color: widget.currentIndex == 3 ? Colors.white :AppColors.secondary_color,
+//                         ),
+//                   SizedBox(
+//                     width: 5,
+//                   ),
+//                   Expanded(
+//                     child: Text(
+//                       widget.title_03!,
+//                       overflow: TextOverflow.ellipsis,
+//                       style: GoogleFonts.nunito(
+//                         fontWeight: FontWeight.w500,
+//                         fontSize: 14,
+//                         color: widget.currentIndex == 3 ? Colors.white :AppColors.secondary_color,
+//                       ),
+//                     ),
+//                   ),
+//                 ],
+//               ),
+//             ),
+//         },
+//         decoration: BoxDecoration(
+//           color: Colors.black.withOpacity(0.2),
+//           borderRadius: BorderRadius.circular(12),
+//         ),
+//         thumbDecoration: BoxDecoration(
+//           color: AppColors.secondary_color,
+//           borderRadius: BorderRadius.circular(8),
+//           boxShadow: [
+//             BoxShadow(
+//               color: Colors.black.withOpacity(.3),
+//               blurRadius: 4.0,
+//               spreadRadius: 1.0,
+//               offset: const Offset(0.0, 2.0),
+//             ),
+//           ],
+//         ),
+//         onValueChanged: (int value) {
+//           if (mounted)
+//             setState(() {
+//               widget.currentIndex = value;
+//             });
+//           widget.onTabSelected(value);
+//           if (widget.updateProfileData != null) {
+//             widget.updateProfileData!(value);
+//           }
+//         },
+//       ),
+//     );
+//   }
+// }
+
+
+
 class _TabBarUtilsState extends State<TabBarUtils> {
-  // late int _currentIndex; // Track current index
-
-  @override
-  void initState() {
-    super.initState();
-
-    print("getting selected index===>${widget.currentIndex}");
-    // _currentIndex =
-    //     widget.currentIndex; // Initialize with provided current index
-  }
-
-  // Method to update selected tab externally
-  void updateSelectedTab(int index) {
-    if (mounted) {
-      setState(() {
-        widget.currentIndex = index;
-      });
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Center(
       child: CustomSlidingSegmentedControl<int>(
         initialValue: widget.currentIndex,
-        padding: 10, // Smaller padding for narrower tabs
+        padding: 4,
         innerPadding: EdgeInsets.symmetric(horizontal: 2, vertical: 2),
-        fromMax: false, // Ensuring the control doesn't stretch
+        fromMax: false,
         children: {
-          1: Container(
-            width: widget.title_03 == null ? 120 : 70, //120
-            padding: EdgeInsets.symmetric(
-                horizontal: 2), // Ensure some padding within each tab
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                widget.icon_01 != null && widget.icon_01 != ""
-                    ? SvgPicture.asset(
-                        widget.icon_01!,
-                        height: 20,
-                       color: widget.currentIndex == 1 ? Colors.white :AppColors.secondary_color,
-                      )
-                    : Image.asset(
-                        'assets/icons/home_2413074.png',
-                        height: 20,
-                        color: widget.currentIndex == 1 ? Colors.white :AppColors.secondary_color,
-                      ),
-                SizedBox(
-                  width: 5,
-                ),
-                Expanded(
-                  child: Text(
-                    widget.title_01,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                     color: widget.currentIndex == 1 ? Colors.white :AppColors.secondary_color,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          1: _buildTabItem(
+            title: widget.title_01,
+            iconPath: 'assets/icons/home_2413074.png',
+            isSelected: widget.currentIndex == 1,
           ),
-          2: Container(
-            width: widget.title_03 == null ? 120 : 110,
-            padding: EdgeInsets.symmetric(horizontal: 2),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                widget.icon_02 != null && widget.icon_02 != ""
-                    ? SvgPicture.asset(
-                        widget.icon_02!,
-                        height: 20,
-                       color: widget.currentIndex == 2 ? Colors.white :AppColors.secondary_color,
-                      )
-                    : Image.asset(
-                        widget.icon_02 ?? 'assets/icons/skyline_269947.png',
-                        height: 20,
-                        color: widget.currentIndex == 2 ? Colors.white :AppColors.secondary_color,
-                      ),
-                SizedBox(
-                  width: 5,
-                ),
-                Expanded(
-                  child: Text(
-                    widget.title_02,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14,
-                      color: widget.currentIndex == 2 ? Colors.white :AppColors.secondary_color,
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          2: _buildTabItem(
+            title: widget.title_02,
+            iconPath: 'assets/icons/skyline_269947.png',
+            isSelected: widget.currentIndex == 2,
           ),
           if (widget.title_03 != null)
-            3: Container(
-              width: 50,
-              padding: EdgeInsets.symmetric(
-                  horizontal: 2), // Ensure some padding within each tab
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  widget.icon_01 != null && widget.icon_01 != ""
-                      ? SvgPicture.asset(
-                          widget.icon_01!,
-                          height: 20,
-                           color: widget.currentIndex == 3 ? Colors.white :AppColors.secondary_color,
-                        )
-                      : Image.asset(
-                          'assets/icons/home_2413074.png',
-                          height: 20,
-                         color: widget.currentIndex == 3 ? Colors.white :AppColors.secondary_color,
-                        ),
-                  SizedBox(
-                    width: 5,
-                  ),
-                  Expanded(
-                    child: Text(
-                      widget.title_03!,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 14,
-                        color: widget.currentIndex == 3 ? Colors.white :AppColors.secondary_color,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            3: _buildTabItem(
+              title: widget.title_03!,
+              iconPath: 'assets/icons/home_2413074.png', // or you can add icon_03 separately if needed
+              isSelected: widget.currentIndex == 3,
             ),
         },
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.2),
+          color: Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
         thumbDecoration: BoxDecoration(
-          color: AppColors.secondary_color,
-          borderRadius: BorderRadius.circular(8),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(.3),
-              blurRadius: 4.0,
-              spreadRadius: 1.0,
-              offset: const Offset(0.0, 2.0),
-            ),
-          ],
+          color: Colors.transparent,
         ),
         onValueChanged: (int value) {
-          if (mounted)
+          if (mounted) {
             setState(() {
               widget.currentIndex = value;
             });
+          }
           widget.onTabSelected(value);
           if (widget.updateProfileData != null) {
             widget.updateProfileData!(value);
           }
         },
+      ),
+    );
+  }
+
+  Widget _buildTabItem({required String title, String? iconPath, required bool isSelected}) {
+    return Container(
+      height: 40,
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+       color: isSelected ? AppColors.secondary_color : Colors.transparent,
+        borderRadius: BorderRadius.circular(10),
+             border: Border.all(
+        color: AppColors.secondary_color,
+        width: 1.5,
+      ),
+      ),
+      child: Row(
+        children: [
+               iconPath != null
+            ? Image.asset(
+                iconPath,
+                height: 24,
+                color: isSelected ? Colors.white : AppColors.secondary_color,
+              )
+            : Icon(Icons.home, size: 24, color: isSelected ? Colors.white : AppColors.secondary_color),
+          const SizedBox(width: 6),
+          Text(
+            title,
+            style: TextStyle(
+              color: isSelected ? Colors.white : AppColors.secondary_color,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }

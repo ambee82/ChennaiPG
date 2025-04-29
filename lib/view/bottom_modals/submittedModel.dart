@@ -47,92 +47,90 @@ class SubmittedModel extends StatelessWidget {
         // height: MediaQuery.of(context).size.height * .60,
         // width: MediaQuery.of(context).size.width,
         color: Colors.white,
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-               // color: Colors.amber,
-                height: 130,
-                width: 150,
-                child: Lottie.network(
-                    'https://lottie.host/92277dc8-2264-40cc-a4c3-3ebb5dab0aff/EHaXD5T2JY.json'),
-              ),
-              Text(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+             // color: Colors.amber,
+              height: 130,
+              width: 150,
+              child: Lottie.network(
+                  'https://lottie.host/92277dc8-2264-40cc-a4c3-3ebb5dab0aff/EHaXD5T2JY.json'),
+            ),
+            Text(
+              !isVerify
+                    ? ""
+            :  'Submitted!',
+                textAlign: TextAlign.center,
+               style: AppTextStyles.headingLarge,),
+            !isVerify
+                    ? SizedBox.shrink()
+           : SizedBox(
+              height: 5,
+            ),
+            Text(
                 !isVerify
-                      ? ""
-              :  'Submitted!',
-                  textAlign: TextAlign.center,
-                 style: AppTextStyles.headingLarge,),
-              !isVerify
-                      ? SizedBox.shrink()
-             : SizedBox(
-                height: 5,
-              ),
-              Text(
-                  !isVerify
-                      ? "Enrollment Submitted"
-                      : "",
-                  textAlign: TextAlign.center,
-                style: AppTextStyles.headingMedium,),
-             
-              !isVerify
-                      ?  SizedBox(
-                height: 20,
-              ) :SizedBox.shrink(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    width: MediaQuery.of(context).size.width * .8,
-                    child: Text(
-                        userType == 1
-                            ? " Note : We'll notify you once the owner reviews your request."
-                            : " Note : You'll be notified upon \ntenant's acceptance.",
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.ellipsis,
-                        maxLines: 2,
-                       style: AppTextStyles.noteGrey16,),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 15,
-              ),
-              CustomButtons(
-                  title: "DONE",
-                  buttonTypeOutline: false,
-                  borderPriColor: false,
-                  onPress: () {
-                    Navigator.pop(context);
-                    // _verifyFormBottomModel(context);
-
-                    if (userType == 0) {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => NewDashBoard(
-                                    isOwner: true,
-                                    isRegistered: true,
-                                    isTenant: false,
-                                  )));
-                    } else
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => NewDashBoard(
-                                    isOwner: false,
-                                    isRegistered: true,
-                                    isTenant: true,
-                                  )));
-                  },
-                  buttonfullwidth: false),
-              SizedBox(
-                height: 20,
-              ),
-            ],
-          ),
+                    ? "Enrollment Submitted"
+                    : "",
+                textAlign: TextAlign.center,
+              style: AppTextStyles.headingMedium,),
+           
+            !isVerify
+                    ?  SizedBox(
+              height: 20,
+            ) :SizedBox.shrink(),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: MediaQuery.of(context).size.width * .8,
+                  child: Text(
+                      userType == 1
+                          ? " Note : We'll notify you once the owner reviews your request."
+                          : " Note : You'll be notified when the tenant accepts.",
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 2,
+                     style: AppTextStyles.noteGrey16,),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 15,
+            ),
+            CustomButtons(
+                title: "DONE",
+                buttonTypeOutline: false,
+                borderPriColor: false,
+                onPress: () {
+                  Navigator.pop(context);
+                  // _verifyFormBottomModel(context);
+        
+                  if (userType == 0) {
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => NewDashBoard(
+                                  isOwner: true,
+                                  isRegistered: true,
+                                  isTenant: false,
+                                )));
+                  } else
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => NewDashBoard(
+                                  isOwner: false,
+                                  isRegistered: true,
+                                  isTenant: true,
+                                )));
+                },
+                buttonfullwidth: false),
+            SizedBox(
+              height: 20,
+            ),
+          ],
         ),
       ),
     );

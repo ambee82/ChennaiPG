@@ -142,7 +142,7 @@ class _AddPropHomeState extends State<AddPropHome> {
         return shouldPop;
       },
       child: Scaffold(
-        resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: true,
         bottomNavigationBar: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: SingleButton(

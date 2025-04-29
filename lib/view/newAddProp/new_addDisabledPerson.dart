@@ -248,7 +248,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                                 ),
                               ),
                               Text(
-                                '(Maximum 5 images: .jpeg, .jpg, .png - 5MB limit each)', style: TextStyle(fontSize: 12),
+                                '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)', style: TextStyle(fontSize: 12),
                               )
                             ],
                           ),
@@ -274,7 +274,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.78,
                     child: Text(
-                        "Note: Upload photos of amenities like elevators, entrance ramps, or doorbells to help tenant access accessibility optons.",
+                        "Note: Upload photos of amenities like elevators, entrance ramps, or doorbells to help tenants assess accessibility options.",
                         overflow: TextOverflow.clip,
                         style: AppTextStyles.properptyType),
                   ),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -405,7 +406,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
                             timeAgo(notification.createdAt!),
                             // formatDateTime(notification.createdAt!),
                             style: GoogleFonts.nunito(
-                                fontSize: 12, color: Colors.grey),
+                                fontSize: 12, color: Colors.grey,fontStyle: FontStyle.italic),
                           ),
                         ],
                       ),

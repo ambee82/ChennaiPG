@@ -1114,7 +1114,7 @@ class FilterScreenState extends State<FilterScreen> {
                           ),
                         if (widget.userType == 1)
                           Text(
-                            'Search property by rating?',
+                            'Search property by rating',
                              style: AppTextStyles.wowId(),
                           ),
                         if (widget.userType == 1)
