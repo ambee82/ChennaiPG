@@ -932,7 +932,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       String rejectMsg =
                                           enrollmentItem.rejectReason!;
                                       String cancelMsg =
-                                          enrollmentItem.rejectReason!;
+                                          enrollmentItem.cancelReason!;
                                       showDialog(
                                         context: context,
                                         builder: (context) {
@@ -979,10 +979,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     // ),
                                                     // ),
                                                     Text(
-                                                  (rejectMsg != null &&
-                                                          rejectMsg
+                                                  (rejectMsg
                                                               .trim()
-                                                              .isNotEmpty)
+                                                              .isNotEmpty || rejectMsg!="")
                                                       ? rejectMsg
                                                       : cancelMsg,
                                                   style: GoogleFonts.nunito(
@@ -1182,11 +1181,11 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                           // Your delete logic here
                                           deleteEnrollment(
                                               enrollmentItem.id!, currentindex);
-                                          ScaffoldMessenger.of(context)
-                                              .showSnackBar(
-                                            SnackBar(
-                                                content: Text('Item deleted')),
-                                          );
+                                          // ScaffoldMessenger.of(context)
+                                          //     .showSnackBar(
+                                          //   SnackBar(
+                                          //       content: Text('Item deleted')),
+                                          // );
                                         },
                                       );
                                     },
@@ -1720,7 +1719,10 @@ class RemoveVerificationModal extends StatelessWidget {
                     child: Center(
                       child: Text(
                         isResend ? "No" : "Cancel",
-                        style: AppTextStyles.buttonWhite16Bold,
+                        style: GoogleFonts.nunito(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary_color),
                       ),
                     ),
                   ),

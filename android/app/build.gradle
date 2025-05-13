@@ -81,7 +81,7 @@ android {
          release {
         keyAlias 'upload'
         keyPassword '123456'
-        storeFile file('C:\\shersi_official_1.0\\upload-keystore.jks')
+        storeFile file('D:\\shersi_project_insakal\\shersi_hoveerent\\upload-keystore.jks')
         storePassword '123456'
     }
    }
@@ -94,7 +94,7 @@ android {
             signingConfig signingConfigs.release
              minifyEnabled false
             shrinkResources false
-          
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }

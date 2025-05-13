@@ -8,7 +8,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/myPropertyModal.dart';
-import 'package:who_we/modal/nearByfacilityModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
@@ -301,7 +300,7 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: home.id!,
-                                  userType: 0,
+                                  userType: 0, rating: 0.toString()
                                 )));
                 },
                 child: NewMyPropConatiner(
@@ -574,7 +573,7 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: commercial.id!,
-                                  userType: 0,
+                                  userType: 0, rating: 0.toString()
                                 )));
                 },
                 child: NewMyPropConatiner(
@@ -843,7 +842,7 @@ class _MyPropertiesState extends State<MyProperties>
                   if (payingGuest.draftstep! >= 4)
                     Get.to(() => PropertyDetails(
                           propertyId: payingGuest.id!,
-                          userType: 0,
+                          userType: 0, rating: 0.toString()
                         ));
                   // Navigator.push(
                   //     context,

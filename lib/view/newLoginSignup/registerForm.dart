@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -17,7 +16,6 @@ import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/viewmodal/register_view_modal.dart';
 import 'package:who_we/widgets/loginGifController.dart';
 
-import '../../utils/custom_country_codes.dart';
 
 // ignore: must_be_immutable
 class RegisterForm extends StatefulWidget {

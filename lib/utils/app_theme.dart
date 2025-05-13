@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/modal/appconfigModal.dart';
 
 class AppTextStyles {
   static TextStyle heading18 = GoogleFonts.nunito(
@@ -48,7 +47,7 @@ class AppTextStyles {
   );
 
   static TextStyle properptyName = GoogleFonts.nunito(
-    fontSize: 16,
+    fontSize: 13,
     fontWeight: FontWeight.w700,
     color: Colors.black,
   );
@@ -110,7 +109,7 @@ class AppTextStyles {
 
   static TextStyle wowId({
     Color color = Colors.black,
-    double size = 14,
+    double size = 12,
     FontWeight weight = FontWeight.w500,
   }) =>
       GoogleFonts.nunito(

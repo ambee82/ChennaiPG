@@ -467,7 +467,7 @@ class _VerificationTenantListScreenState
                                       PropertyDetails(
                                         propertyId: verificationItem
                                             .verification!.propertyId!,
-                                        userType: 1,
+                                        userType: 1, rating: 0.toString()
                                       ),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
@@ -488,7 +488,7 @@ class _VerificationTenantListScreenState
                                         next: true,
                                         propertyId: verificationItem
                                             .verification!.propertyId!,
-                                        userType: 1,
+                                        userType: 1, rating: 0.toString()
                                       ),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options

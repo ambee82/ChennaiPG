@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -9,11 +11,11 @@ import 'package:who_we/utils/myRatingsModal.dart';
 import 'package:super_tooltip/super_tooltip.dart';
 
 import 'package:who_we/utils/responsiveUtils.dart';
-import 'package:flutter/rendering.dart';
 
 class MyReviews extends StatefulWidget {
   final List<LatestReview> review;
-  const MyReviews({super.key, required this.review});
+  final double starRating;
+  const MyReviews({super.key, required this.review, required this.starRating});
 
   @override
   State<MyReviews> createState() => _MyReviewsState();
@@ -51,71 +53,122 @@ class _MyReviewsState extends State<MyReviews> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            children: [
-              RichText(
-                text: TextSpan(
-                  text: 'My Reviews',
-                  style: AppTextStyles.properptyName
-                ),
-              ),
-              SizedBox(width: 0),
-              SuperTooltip(
-                showBarrier: true,
-                controller: _controller,
-                showDropBoxFilter: false,
-                popupDirection: TooltipDirection.down,
-                content: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildTooltipText(
-                        "Explore our rating system!",
-                        AppColors.secondary_color,
-                        FontWeight.w600,
-                      ),
-                      SizedBox(height: 10),
-                      _buildTooltipText(
-                        "1. Authentic Reviews",
-                        AppColors.secondary_color,
-                        FontWeight.w600,
-                      ),
-                      _buildTooltipText(
-                        "Our platform encourages genuine feedback from current and former residents. Users can submit reviews quarterly, which allows them to really get to know their collaborator.",
-                      ),
-                      SizedBox(height: 10),
-                      _buildTooltipText(
-                        "2. Thorough Review Screening",
-                        AppColors.secondary_color,
-                        FontWeight.w600,
-                      ),
-                      _buildTooltipText(
-                        "We ensure the quality of our reviews through manual screening. Our team meticulously checks each review to maintain the highest standards of authenticity.",
-                      ),
-                      SizedBox(height: 10),
-                      _buildTooltipText(
-                        "3. Scoring-Based Rating Calculation",
-                        AppColors.secondary_color,
-                        FontWeight.w600,
-                      ),
-                      _buildTooltipText(
-                        "Our ratings are based on a scoring system where users rate their experiences on a scale of 1 to 5. Additionally, users rate specific aspects of the property or locality. This detailed approach ensures a nuanced overall rating.",
-                      ),
-                    ],
-                  ),
-                ),
-                child: IconButton(
-                  icon: Icon(
-                    Icons.info,
-                    color: AppColors.secondary_color,
-                  ),
-                  onPressed: () async {
-                    await _controller.showTooltip();
-                  },
-                ),
-              ),
-            ],
+         Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  children: [
+    Text(
+      'My rating & reviews',
+      style: AppTextStyles.properptyName
+    ),
+    //Spacer(),
+    Row(
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: Color(0xFF002D9C), // Deep blue background
+            borderRadius: BorderRadius.circular(4),
           ),
+          child: Text(
+            'Q1',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+         // SizedBox(width: 6),
+    ...List.generate(
+      3,
+      (index) => Padding(
+        padding: const EdgeInsets.only(left: 6.0),
+        child: Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: Colors.grey.shade300,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Icon(
+            Icons.lock,
+            size: 16,
+            color: Colors.black54,
+          ),
+        ),
+      ),
+    ),
+      ],
+    ),
+  
+  ],
+),
+
+
+          // Row(
+          //   children: [
+          //     RichText(
+          //       text: TextSpan(
+          //         text: 'My rating & reviews',
+          //         style: AppTextStyles.properptyName
+          //       ),
+          //     ),
+          //     SizedBox(width: 0),
+              // SuperTooltip(
+              //   showBarrier: true,
+              //   controller: _controller,
+              //   showDropBoxFilter: false,
+              //   popupDirection: TooltipDirection.down,
+              //   content: SingleChildScrollView(
+              //     child: Column(
+              //       crossAxisAlignment: CrossAxisAlignment.start,
+              //       children: [
+              //         _buildTooltipText(
+              //           "Explore our rating system!",
+              //           AppColors.secondary_color,
+              //           FontWeight.w600,
+              //         ),
+              //         SizedBox(height: 10),
+              //         _buildTooltipText(
+              //           "1. Authentic Reviews",
+              //           AppColors.secondary_color,
+              //           FontWeight.w600,
+              //         ),
+              //         _buildTooltipText(
+              //           "Our platform encourages genuine feedback from current and former residents. Users can submit reviews quarterly, which allows them to really get to know their collaborator.",
+              //         ),
+              //         SizedBox(height: 10),
+              //         _buildTooltipText(
+              //           "2. Thorough Review Screening",
+              //           AppColors.secondary_color,
+              //           FontWeight.w600,
+              //         ),
+              //         _buildTooltipText(
+              //           "We ensure the quality of our reviews through manual screening. Our team meticulously checks each review to maintain the highest standards of authenticity.",
+              //         ),
+              //         SizedBox(height: 10),
+              //         _buildTooltipText(
+              //           "3. Scoring-Based Rating Calculation",
+              //           AppColors.secondary_color,
+              //           FontWeight.w600,
+              //         ),
+              //         _buildTooltipText(
+              //           "Our ratings are based on a scoring system where users rate their experiences on a scale of 1 to 5. Additionally, users rate specific aspects of the property or locality. This detailed approach ensures a nuanced overall rating.",
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              //   child: IconButton(
+              //     icon: Icon(
+              //       Icons.info,
+              //       color: AppColors.secondary_color,
+              //     ),
+              //     onPressed: () async {
+              //       await _controller.showTooltip();
+              //     },
+              //   ),
+              // ),
+          //   ],
+          // ),
            GestureDetector(
             onHorizontalDragUpdate: (details) {
               // Detect swipe left or right and update the current index
@@ -157,19 +210,19 @@ class _MyReviewsState extends State<MyReviews> {
 
 
 
-          SizedBox(
-            height: 15.px,
-            child: SmoothPageIndicator(
-              controller: controller,
-              count: widget.review.length,
-              effect: ExpandingDotsEffect(
-                dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
-                dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
-                dotColor: Color.fromRGBO(237, 181, 46, 0.4),
-                activeDotColor: AppColors.primary_color,
-              ),
-            ),
-          ),
+          // SizedBox(
+          //   height: 15.px,
+          //   child: SmoothPageIndicator(
+          //     controller: controller,
+          //     count: widget.review.length,
+          //     effect: ExpandingDotsEffect(
+          //       dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
+          //       dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
+          //       dotColor: Color.fromRGBO(237, 181, 46, 0.4),
+          //       activeDotColor: AppColors.secondary_color,
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );
@@ -195,10 +248,25 @@ class _MyReviewsState extends State<MyReviews> {
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 4.0),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+            RatingBarIndicator(
+                rating: widget.starRating,
+                itemBuilder: (context, index) => Icon(
+                  Icons.star,
+                  color: Colors.amber,
+                ),
+                itemCount: 5,
+                itemSize: 55.0,
+                direction: Axis.horizontal,
+              ),
+
+              SizedBox(height: 8),
             Container(
               padding: EdgeInsets.all(3),
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.primary_color),
+                border: Border.all(color: Color(0XFFADADAD)
+              //  AppColors.primary_color
+                ),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Text(
@@ -206,15 +274,29 @@ class _MyReviewsState extends State<MyReviews> {
                 textScaleFactor: 1.0,
                 style: GoogleFonts.nunito(
                   fontWeight: FontWeight.bold,
-                  color: AppColors.primary_color,
+                  color: Colors.black
+                 // AppColors.primary_color,
                 ),
               ),
             ),
             SizedBox(height: 15),
-            ..._buildSubcategoryList(
-              latestReview.subcategory ?? [],
-              context,
-            ),
+            // ..._buildSubcategoryList(
+            //   latestReview.subcategory ?? [],
+            //   context,
+            // ),
+            Container(
+  padding: EdgeInsets.all(12),
+  decoration: BoxDecoration(
+    color: Color(0xffF8F8F8),
+   // border: Border.all(color: Colors.grey.shade300),
+    borderRadius: BorderRadius.circular(8),
+  ),
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: _buildSubcategoryList(latestReview.subcategory ?? [], context),
+  ),
+),
+
           ]),
         ),
       ),
@@ -225,20 +307,23 @@ class _MyReviewsState extends State<MyReviews> {
     List<String> subcategories,
     BuildContext context,
   ) {
-    return List.generate(
+    return 
+    List.generate(
       subcategories.length,
       (index) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4.0),
+        padding: const EdgeInsets.symmetric(vertical: 2.0),
         child: Column(
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(
-                  Icons.check_circle,
-                  color: AppColors.secondary_color,
-                  size: 20,
-                ),
+                // Icon(
+                //   Icons.check_circle,
+                //   color: AppColors.secondary_color,
+                //   size: 20,
+                // ),
+                 SvgPicture.asset(
+                  'assets/comments.svg',),
                 SizedBox(width: 6),
                 SizedBox(
                   width: MediaQuery.of(context).size.width * 0.70,
@@ -247,7 +332,8 @@ class _MyReviewsState extends State<MyReviews> {
                     textScaleFactor: 1.1,
                     style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
-                      color: Colors.black.withOpacity(.5),
+                      color: Color(0XFF2E2E2E)
+                      //Colors.black.withOpacity(.5),
                     ),
                   ),
                 ),

@@ -1,9 +1,7 @@
 import 'dart:convert' show jsonDecode;
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/route_manager.dart' show Get;
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:logger/logger.dart' show Logger;
@@ -14,9 +12,7 @@ import 'package:who_we/modal/addonModal.dart';
 import 'package:who_we/modal/otpModal.dart' show UserData;
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/appbarUtils.dart';
-import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart' show modals;
-import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/widgets/customLoader.dart';

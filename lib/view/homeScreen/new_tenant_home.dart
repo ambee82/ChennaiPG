@@ -11,6 +11,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
+import 'package:logger/logger.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -78,12 +79,16 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   List<Testimonials> testimonials = [];
   int notificationCount = 0;
   int favouritesCount = 0;
-  Map<String, dynamic>? verificationCount ;
+  Map<String, dynamic>? verificationCount;
 
   final PageController _pageController = PageController();
   int _currentPage = 0;
   String? Subname, colorCode, image;
-   Map<String, dynamic>? postPropertyCount ;
+  Map<String, dynamic>? postPropertyCount;
+
+  int currentNearbyIndex = 0;
+    final ScrollController _scrollController = ScrollController();
+  double _scrollProgress = 0.0;
 
   Future<int> fetchPostFav(int propertyId) async {
     final value = await WebService.postFavourite(propertyId);
@@ -97,6 +102,15 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
       setState(() {
         _currentPage = _pageController.page!.round();
       });
+    });
+      _scrollController.addListener(() {
+      if (_scrollController.hasClients) {
+        double maxScroll = _scrollController.position.maxScrollExtent;
+        double currentScroll = _scrollController.position.pixels;
+        setState(() {
+          _scrollProgress = maxScroll > 0 ? currentScroll / maxScroll : 0.0;
+        });
+      }
     });
     _initializeData();
     // _getLocation();
@@ -123,62 +137,69 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   }
 
   _getProfileData() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? latitute = prefs.getString("Lat");
-    String? longitute = prefs.getString("Long");
-    setState(() {
-      latitudeL = double.parse(latitute!);
-      longitudeL = double.parse(longitute!);
-    });
-
-    await WebService.viewProfile(context).then((value) async {
-      // Map<String, dynamic> userDetails =
-      print(
-          "usercounrt===>${value.data!.userdetails!.userCount}====>${value.data!.userdetails!.profileImages!}");
+    try {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+      String? latitute = prefs.getString("Lat");
+      String? longitute = prefs.getString("Long");
       setState(() {
-        viewprofile = value;
-        profileImage = value.data!.userdetails!.profileImages!;
-        name = value.data!.userdetails!.firstName! +
-            " " +
-            value.data!.userdetails!.lastName!;
-        wowId = value.data!.userdetails!.whoweId!;
-        firstName = value.data!.userdetails!.firstName!;
-        lastname = value.data!.userdetails!.lastName!;
-        userCount = value.data!.userdetails!.userCount;
-        overallRatings = value.data!.userdetails!.overallRating;
-        verificationCount = {
-          "verificationTotalCount" : value.data!.limits!.verification!.totalAllowed,
-          "verificationUsedCount" : value.data!.limits!.verification!.used,
-          "verificationRemainingCount" : value.data!.limits!.verification!.remaining
-        };
-          postPropertyCount = {
-          "postPropertyTotalCount" : value.data!.limits!.post!.totalAllowed,
-          "postPropertyUsedCount" : value.data!.limits!.post!.used,
-          "postPropertyRemainingCount" : value.data!.limits!.post!.remaining
-        };
-        prefs.setInt(
-            "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
-        prefs.setString("userId", value.data!.userdetails!.id.toString());
+        latitudeL = double.parse(latitute!);
+        longitudeL = double.parse(longitute!);
       });
-      String jsonData = jsonEncode(value.data!.toJson());
-      //  var userDetails = value.data!;
-      await prefs.setString('userdetails', jsonData);
-      //await prefs.setString('user_details', jsonEncode(userDetails.toJson()));
-      Subname = value.data!.subscribedPlans!.name;
-      image = value.data!.subscribedPlans!.image;
-      colorCode = value.data!.subscribedPlans!.colorCode;
-         await FirebaseFirestore.instance.collection('appuser').doc(value.data!.userdetails!.id.toString()).set({
-      'wowId': value.data!.userdetails!.id.toString(),
-      'firstName': value.data!.userdetails!.firstName,
-      'lastName': value.data!.userdetails!.lastName,
-      'profilePhotoUrl': value.data!.userdetails!.profileImages,
-      'role' : "tenant"
-      
-    });
-    });
-    await prefs.setString("verificationCount", jsonEncode(verificationCount));
-  await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
-    
+
+      await WebService.viewProfile(context).then((value) async {
+        // Map<String, dynamic> userDetails =
+        print(
+            "usercounrt===>${value.data!.userdetails!.userCount}====>${value.data!.userdetails!.profileImages!}");
+        setState(() {
+          viewprofile = value;
+          profileImage = value.data!.userdetails!.profileImages!;
+          name = value.data!.userdetails!.firstName! +
+              " " +
+              value.data!.userdetails!.lastName!;
+          wowId = value.data!.userdetails!.whoweId!;
+          firstName = value.data!.userdetails!.firstName!;
+          lastname = value.data!.userdetails!.lastName!;
+          userCount = value.data!.userdetails!.userCount;
+          overallRatings = value.data!.userdetails!.overallRating;
+          verificationCount = {
+            "verificationTotalCount":
+                value.data!.limits!.verification!.totalAllowed,
+            "verificationUsedCount": value.data!.limits!.verification!.used,
+            "verificationRemainingCount":
+                value.data!.limits!.verification!.remaining
+          };
+          postPropertyCount = {
+            "postPropertyTotalCount": value.data!.limits!.post!.totalAllowed,
+            "postPropertyUsedCount": value.data!.limits!.post!.used,
+            "postPropertyRemainingCount": value.data!.limits!.post!.remaining
+          };
+          prefs.setInt("subcription_id",
+              value.data!.userdetails!.subscriptionPlanId ?? 0);
+          prefs.setString("userId", value.data!.userdetails!.id.toString());
+        });
+        String jsonData = jsonEncode(value.data!.toJson());
+        //  var userDetails = value.data!;
+        await prefs.setString('userdetails', jsonData);
+        //await prefs.setString('user_details', jsonEncode(userDetails.toJson()));
+        Subname = value.data!.subscribedPlans!.name;
+        image = value.data!.subscribedPlans!.image;
+        colorCode = value.data!.subscribedPlans!.colorCode;
+        await FirebaseFirestore.instance
+            .collection('appuser')
+            .doc(value.data!.userdetails!.id.toString())
+            .set({
+          'wowId': value.data!.userdetails!.id.toString(),
+          'firstName': value.data!.userdetails!.firstName,
+          'lastName': value.data!.userdetails!.lastName,
+          'profilePhotoUrl': value.data!.userdetails!.profileImages,
+          'role': "tenant"
+        });
+      });
+      await prefs.setString("verificationCount", jsonEncode(verificationCount));
+      await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+    } catch (e) {
+      Logger().e("=====€test==>${e}");
+    }
   }
 
   Future<void> _getHomeData() async {
@@ -311,6 +332,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   void dispose() {
     // Ensure you dispose the video controller when the widget is disposed
     routeOwnerObserver.unsubscribe(this);
+     _scrollController.dispose();
     super.dispose();
   }
 
@@ -353,6 +375,20 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
     'assets/property 1.png',
     'assets/Vector (6).png'
   ];
+
+  String selectedTab = "Home";
+
+  void _onTabTap(String label) {
+    if (label != "Home") {
+      // Navigator.push(
+      //     context,
+      //     MaterialPageRoute(
+      //         builder: (context) => LoginSignup())); // Navigate to Login page
+    }
+    setState(() {
+      selectedTab = label;
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -483,7 +519,9 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final activeBanners = homeBanners.where((banner) => banner.isActive == 1 && banner.category == "app").toList();
+    final activeBanners = homeBanners
+        .where((banner) => banner.isActive == 1 && banner.category == "app")
+        .toList();
     return Scaffold(
       key: _scaffoldKey,
       floatingActionButton: FloatingActionButton(
@@ -522,7 +560,6 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                   phone: viewprofile!.data!.userdetails!.mobileNo,
                   pincode: viewprofile!.data!.userdetails!.pincode,
                   dob: viewprofile!.data!.userdetails!.dob,
-                  
                   searchOnTap: () {
                     Navigator.push(
                       context,
@@ -577,12 +614,14 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                     );
                   },
                   favouritesCount: favouritesCount,
+                  selectedTab: selectedTab,
+                  onTabTap: _onTabTap,
                 ),
                 SizedBox(
                   height: 12,
                 ),
                 Container(
-                  height: 220,
+                  height: 116,
                   color: Colors.transparent,
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   // decoration: BoxDecoration(
@@ -655,10 +694,12 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
 
                 if (nearByProperties.length != 0)
                   Card(
+                    color: Colors.white,
+                    shadowColor: Colors.white,
                     // elevation: 10,
-                    surfaceTintColor: Color(0xFFF7F7F7),
+                    surfaceTintColor: Colors.white,
                     child: Container(
-                      color: Color(0xFFF7F7F7),
+                      color: Colors.white,
                       child: Column(
                         children: [
                           Padding(
@@ -693,15 +734,17 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                             ),
                           ),
                           Container(
-                            color: Color(0xFFF7F7F7),
+                            color: Colors.white,
                             height: MediaQuery.sizeOf(context).height * 0.27,
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
                                 shrinkWrap: true,
+                                 controller: _scrollController,
                                 itemBuilder: (context, index) {
                                   final property = nearByProperties[index];
+                                  currentNearbyIndex = index;
                                   //bool isFav = intToBool(property.property!.isFavorite);
                                   var category = nearByProperties[index]
                                       .property!
@@ -722,25 +765,29 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                       if (isLogggedin) {
                                         Get.to(
                                           PropertyDetails(
-                                            propertyId: property.property!.id!,
-                                            userType: 1,
-                                            verificationId: property
-                                                    .property!
-                                                    .propertyVerifications
-                                                    .isNotEmpty
-                                                ? property
-                                                    .property!
-                                                    .propertyVerifications
-                                                    .first
-                                                    .id
-                                                : 0,
-                                            // verificationId: property
-                                            //         .propertyVerifications
-                                            //         .isNotEmpty
-                                            //     ? property.propertyVerifications
-                                            //         .first.id
-                                            //     : 0,
-                                          ),
+                                              propertyId:
+                                                  property.property!.id!,
+                                              userType: 1,
+                                              verificationId: property
+                                                      .property!
+                                                      .propertyVerifications
+                                                      .isNotEmpty
+                                                  ? property
+                                                      .property!
+                                                      .propertyVerifications
+                                                      .first
+                                                      .id
+                                                  : 0,
+                                              rating: property
+                                                  .property!.overallRating
+                                                  .toString()
+                                              // verificationId: property
+                                              //         .propertyVerifications
+                                              //         .isNotEmpty
+                                              //     ? property.propertyVerifications
+                                              //         .first.id
+                                              //     : 0,
+                                              ),
                                           transition: Transition
                                               .rightToLeft, // Choose from various transition options
                                           duration: Duration(milliseconds: 500),
@@ -857,28 +904,30 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                           Navigator.push(
                                             context,
                                             MaterialPageRoute(
-                                              builder: (context) =>
-                                                  PropertyDetails(
-                                                propertyId:
-                                                    property.property!.id!,
-                                                userType: 1,
-                                                verificationId: property
-                                                        .property!
-                                                        .propertyVerifications
-                                                        .isNotEmpty
-                                                    ? property
-                                                        .property!
-                                                        .propertyVerifications
-                                                        .first
-                                                        .id
-                                                    : 0,
-                                                // verificationId: property
-                                                //         .propertyVerifications
-                                                //         .isNotEmpty
-                                                //     ? property.propertyVerifications
-                                                //         .first.id
-                                                //     : 0,
-                                              ),
+                                              builder: (context) => PropertyDetails(
+                                                  propertyId:
+                                                      property.property!.id!,
+                                                  userType: 1,
+                                                  verificationId: property
+                                                          .property!
+                                                          .propertyVerifications
+                                                          .isNotEmpty
+                                                      ? property
+                                                          .property!
+                                                          .propertyVerifications
+                                                          .first
+                                                          .id
+                                                      : 0,
+                                                  rating: property
+                                                      .property!.overallRating
+                                                      .toString()
+                                                  // verificationId: property
+                                                  //         .propertyVerifications
+                                                  //         .isNotEmpty
+                                                  //     ? property.propertyVerifications
+                                                  //         .first.id
+                                                  //     : 0,
+                                                  ),
                                             ),
                                           );
                                         },
@@ -907,7 +956,13 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                                 .propertyVerifications
                                                 .first
                                                 .status!,
-                                        propertyType: category!, area: '${property.area!}.', category:property.property!.preferredgender!, index: index,
+                                        propertyType: category!,
+                                        area: '${property.area!}.',
+                                        category:
+                                            property.property!.preferredgender!,
+                                        index: index,
+                                        overallRating:
+                                            property.property!.overallRating,
                                       ),
                                     ),
                                   );
@@ -916,6 +971,20 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                               ),
                             ),
                           ),
+                          SizedBox(height: 10),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 19.0,
+                            ),
+                            child: LoaderIndicator(
+                              controller: PageController(),
+                              itemCount: nearByProperties.length,
+                              currentPage: currentNearbyIndex,
+                              userType: 2,
+                                    progresss: _scrollProgress,
+                            ),
+                          ),
+                          SizedBox(height: 10),
                         ],
                       ),
                     ),
@@ -976,15 +1045,20 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                   ),
                 ),
                 SizedBox(
-                    height: MediaQuery.of(context).size.height * 0.18,
+                    height: MediaQuery.of(context).size.height * 0.20,
                     child: TestimonialsWideget(
                       testimonialList: testimonials,
                     )),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                  child: SvgPicture.asset(
-                    "assets/bottommenu/App-Bottom-Design_final.svg",
-                    width: MediaQuery.of(context).size.width,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30),
+                    child: SvgPicture.asset(
+                      "assets/bottommenu/App-Bottom-Design_final.svg",
+                      width: MediaQuery.of(context).size.width,
+                      fit: BoxFit.fill,
+                    ),
                   ),
                 )
                 // Image.asset("assets/bottommenu/App-Bottom-Design.png"),
@@ -1055,35 +1129,36 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
 }
 
 class SampleHeader extends StatelessWidget {
-  const SampleHeader({
-    super.key,
-    required this.userShortName,
-    required this.searchOnTap,
-    required this.notifyOnTap,
-    required this.guest,
-    required this.tenant,
-    required this.sidemenuOnTap,
-    required this.name,
-    required this.wowId,
-    required this.userRating,
-    required this.userCount,
-    required this.profileImage,
-    required this.onRoleChange,
-    required this.currentCity,
-    this.firstName,
-    this.lastName,
-    this.phone,
-    this.dob,
-    required this.hoveeId,
-    this.pincode,
-    required this.notificationCount,
-    required this.viewFav,
-    required this.favouritesCount,
-    required this.Subname,
-    required this.colorCode,
-    this.image,
-    this.verificationCount
-  });
+  const SampleHeader(
+      {super.key,
+      required this.userShortName,
+      required this.searchOnTap,
+      required this.notifyOnTap,
+      required this.guest,
+      required this.tenant,
+      required this.sidemenuOnTap,
+      required this.name,
+      required this.wowId,
+      required this.userRating,
+      required this.userCount,
+      required this.profileImage,
+      required this.onRoleChange,
+      required this.currentCity,
+      this.firstName,
+      this.lastName,
+      this.phone,
+      this.dob,
+      required this.hoveeId,
+      this.pincode,
+      required this.notificationCount,
+      required this.viewFav,
+      required this.favouritesCount,
+      required this.Subname,
+      required this.colorCode,
+      this.image,
+      this.verificationCount,
+      required this.selectedTab,
+      required this.onTabTap});
   final String userShortName;
   final String name;
   final String wowId;
@@ -1109,7 +1184,8 @@ class SampleHeader extends StatelessWidget {
   final VoidCallback viewFav;
   final String? Subname, colorCode, image;
   final Map<String, dynamic>? verificationCount;
-
+  final String selectedTab;
+  final Function(String) onTabTap;
   @override
   Widget build(BuildContext context) {
     double roundedValue;
@@ -1193,23 +1269,60 @@ class SampleHeader extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.location_on_rounded,
-                      color: AppColors.primary_color,
-                    ),
-                    SizedBox(
-                      width: 5,
-                    ),
                     Text(
-                      '$currentCity',
-                     style: AppTextStyles.locationHome,
+                      "Hi, Looking for rentals in ",
+                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.location_on_rounded,
+                          color: AppColors.primary_color,
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Text('$currentCity',
+                            style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: AppColors.secondary_color,
+                            )),
+                      ],
                     ),
                   ],
                 ),
               ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 10),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  _buildTab(
+                    icon: Icons.home_rounded,
+                    label: "Home",
+                    selected: selectedTab == "Home",
+                    onTap: () => onTabTap("Home"),
+                  ),
+                  _buildTab(
+                    icon: Icons.apartment,
+                    label: "Commercial",
+                    selected: selectedTab == "Commercial",
+                    onTap: () => onTabTap("Commercial"),
+                  ),
+                  _buildTab(
+                    icon: Icons.business,
+                    label: "PG",
+                    selected: selectedTab == "PG",
+                    onTap: () => onTabTap("PG"),
+                  ),
+                ],
+              ),
             ),
             SizedBox(
               height: 10,
@@ -1222,14 +1335,26 @@ class SampleHeader extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.grey.withOpacity(0.5),
-                      spreadRadius: 5,
-                      blurRadius: 7,
-                      offset: Offset(0, 3), // changes position of shadow
+                  border: Border(
+                    top: BorderSide(color: AppColors.primary_color),
+                    left: BorderSide(
+                      color: AppColors.primary_color,
+                      width: 1.0,
                     ),
-                  ],
+                    bottom: BorderSide(
+                      color: AppColors.primary_color,
+                      width: 1.0,
+                    ),
+                    right: BorderSide.none, // No bottom border
+                  ),
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //     color: Colors.grey.withOpacity(0.5),
+                  //     spreadRadius: 5,
+                  //     blurRadius: 7,
+                  //     offset: Offset(0, 3), // changes position of shadow
+                  //   ),
+                  // ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1251,7 +1376,7 @@ class SampleHeader extends StatelessWidget {
                     Container(
                       //
                       decoration: BoxDecoration(
-                        color: AppColors.primary_color,
+                        color: AppColors.secondary_color,
                         borderRadius: BorderRadius.circular(4),
                       ),
                       padding: EdgeInsets.all(5),
@@ -1274,9 +1399,9 @@ class SampleHeader extends StatelessWidget {
                 ),
               ),
             ),
-            // SizedBox(
-            //   height: 15,
-            // ),
+            SizedBox(
+              height: 15,
+            ),
             UserProfileCard(
               firstname: firstName,
               lastName: lastName,
@@ -1297,56 +1422,106 @@ class SampleHeader extends StatelessWidget {
               verificationCount: verificationCount ?? null,
             ),
 
-            
-
-
             SizedBox(
               height: 6,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Our offers',
-                  style: AppTextStyles.homeHeading,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 0, top: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _buildOption(
-                      iconPath: "assets/sampleUse/Whatweoffer_rent.svg",
-                      text: 'rent',
-                      color: AppColors.secondary_color,
-                      backgroundColor1: Colors.white,
-                      backgroundColor2: Colors.white),
-                  _buildOption(
-                      iconPath: "assets/sampleUse/Whatweoffer_attendance.svg",
-                      text: 'attendance',
-                      color: Color.fromRGBO(186, 1, 97, 1),
-                      borderColor: AppColors.secondary_color,
-                      textColor: Colors.white,
-                      backgroundColor1: Colors.white,
-                      backgroundColor2: Colors.white),
-                  _buildOption(
-                      iconPath: "assets/sampleUse/Whatweoffer_ride.svg",
-                      text: 'ride',
-                      color: Colors.black,
-                      borderColor: AppColors.secondary_color,
-                      textColor: Colors.white,
-                      backgroundColor1: Colors.white,
-                      backgroundColor2: Colors.white),
-                ],
-              ),
-            )
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
+            //   child: Align(
+            //     alignment: Alignment.centerLeft,
+            //     child: Text(
+            //       'Our offers',
+            //       style: AppTextStyles.homeHeading,
+            //     ),
+            //   ),
+            // ),
+            // Padding(
+            //   padding: const EdgeInsets.only(bottom: 0, top: 10),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceAround,
+            //     children: [
+            //       _buildOption(
+            //           iconPath: "assets/sampleUse/Whatweoffer_rent.svg",
+            //           text: 'rent',
+            //           color: AppColors.secondary_color,
+            //           backgroundColor1: Colors.white,
+            //           backgroundColor2: Colors.white),
+            //       _buildOption(
+            //           iconPath: "assets/sampleUse/Whatweoffer_attendance.svg",
+            //           text: 'attendance',
+            //           color: Color.fromRGBO(186, 1, 97, 1),
+            //           borderColor: AppColors.secondary_color,
+            //           textColor: Colors.white,
+            //           backgroundColor1: Colors.white,
+            //           backgroundColor2: Colors.white),
+            //       _buildOption(
+            //           iconPath: "assets/sampleUse/Whatweoffer_ride.svg",
+            //           text: 'ride',
+            //           color: Colors.black,
+            //           borderColor: AppColors.secondary_color,
+            //           textColor: Colors.white,
+            //           backgroundColor1: Colors.white,
+            //           backgroundColor2: Colors.white),
+            //     ],
+            //   ),
+            // )
           ],
         ),
       ),
     ]);
+  }
+
+  Widget _buildTab({
+    required IconData icon,
+    required String label,
+    required bool selected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        height: 40,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: selected ? AppColors.secondary_color : Colors.white,
+          borderRadius: BorderRadius.circular(10),
+          border: selected
+              ? Border.all(color: AppColors.secondary_color)
+              : const Border(
+                  top: BorderSide(color: AppColors.secondary_color),
+                  left: BorderSide(color: AppColors.secondary_color),
+                  right: BorderSide(
+                      color: AppColors.secondary_color), // Top border only
+                ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                      color: Colors.orange.withOpacity(0.3), blurRadius: 6)
+                ]
+              : [],
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              color: selected
+                  ? Colors.white
+                  : AppColors
+                      .secondary_color, // Use AppColors.secondary_color if needed
+              size: 20,
+            ),
+            const SizedBox(width: 6),
+            Text(
+              label,
+              style: TextStyle(
+                color: selected ? Colors.white : AppColors.secondary_color,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildOption({
@@ -1403,7 +1578,7 @@ class SampleHeader extends StatelessWidget {
               Text(
                 text,
                 textAlign: TextAlign.center,
-               style: AppTextStyles.optionLabel,
+                style: AppTextStyles.optionLabel,
               ),
             ],
           ),

@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/utils/buttonUtils.dart';
-import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newAddProp/new_addDisabledPerson.dart';
 import 'package:who_we/view/newAddProp/new_addImage_details.dart';
 import 'package:who_we/view/newAddProp/new_addLocation_details.dart';

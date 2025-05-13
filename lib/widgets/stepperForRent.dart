@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:timelines_plus/timelines_plus.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/stepModal.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -18,7 +18,7 @@ class _HorizontalTimelineState extends State<HorizontalTimeline> {
       stepvalue: 'Step 1',
     ),
     StepModal(
-      title: 'Search /\nAdd Property',
+      title: 'Post Property',
       description: 'List your property or find your ideal rental.',
       icon: 'assets/property 1.png', //assets/Vector (6).png
       stepvalue: 'Step 2',
@@ -83,159 +83,307 @@ class _HorizontalTimelineState extends State<HorizontalTimeline> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      controller: _scrollController,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        key: _listKey,
-        children: List.generate(stepsRent.length, (index) {
-          return Row(
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (expandedIndex == index)
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // SizedBox(
-                        //   height: 8.0,
-                        // ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              CircleAvatar(
-                                radius: 20,
-                                backgroundColor: expandedIndex == index
-                                    ? AppColors.secondary_color
-                                    : Colors.white,
-                                child: Center(
-                                  child: Image.asset(
-                                    stepsRent[index].icon,
-                                    color: expandedIndex == index
-                                        ? Colors.white
-                                        : AppColors.secondary_color,
-                                    height: 20,
-                                    width: 20,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 10),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    stepsRent[index].title,
-                                   style: AppTextStyles.stepTitle,
-                                  ),
-                                  // SizedBox(height: 4),
-                                  // Container(
-                                  //   // color: Colors.amber,
-                                  //   width: 120,
-                                  //   child: Text(
-                                  //     stepsRent[index].description,
-                                  //     style: TextStyle(fontSize: 10.0),
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
-                            ],
+  // Widget build(BuildContext context) {
+  //   return SingleChildScrollView(
+  //     scrollDirection: Axis.horizontal,
+  //     controller: _scrollController,
+  //     child: Row(
+  //       crossAxisAlignment: CrossAxisAlignment.end,
+  //       key: _listKey,
+  //       children: List.generate(stepsRent.length, (index) {
+  //         return Row(
+  //           children: [
+  //             Column(
+  //               mainAxisAlignment: MainAxisAlignment.end,
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 if (expandedIndex == index)
+  //                   Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       // SizedBox(
+  //                       //   height: 8.0,
+  //                       // ),
+  //                       Padding(
+  //                         padding: const EdgeInsets.symmetric(vertical: 10),
+  //                         child: Row(
+  //                           mainAxisAlignment: MainAxisAlignment.start,
+  //                           children: [
+  //                             CircleAvatar(
+  //                               radius: 20,
+  //                               backgroundColor: expandedIndex == index
+  //                                   ? AppColors.secondary_color
+  //                                   : Colors.white,
+  //                               child: Center(
+  //                                 child: Image.asset(
+  //                                   stepsRent[index].icon,
+  //                                   color: expandedIndex == index
+  //                                       ? Colors.white
+  //                                       : AppColors.secondary_color,
+  //                                   height: 20,
+  //                                   width: 20,
+  //                                 ),
+  //                               ),
+  //                             ),
+  //                             SizedBox(width: 10),
+  //                             // Column(
+  //                             //   crossAxisAlignment: CrossAxisAlignment.center,
+  //                             //   mainAxisAlignment: MainAxisAlignment.center,
+  //                             //   mainAxisSize: MainAxisSize.min,
+  //                             //   children: [
+  //                             //     Text(
+  //                             //       stepsRent[index].title,
+  //                             //      style: AppTextStyles.stepTitle,
+  //                             //     ),
+  //                             //     // SizedBox(height: 4),
+  //                             //     // Container(
+  //                             //     //   // color: Colors.amber,
+  //                             //     //   width: 120,
+  //                             //     //   child: Text(
+  //                             //     //     stepsRent[index].description,
+  //                             //     //     style: TextStyle(fontSize: 10.0),
+  //                             //     //   ),
+  //                             //     // ),
+  //                             //   ],
+  //                             // ),
+  //                           ],
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   )
+  //                 else
+  //                   Column(
+  //                     crossAxisAlignment: CrossAxisAlignment.start,
+  //                     children: [
+  //                       // SizedBox(
+  //                       //   height: 8.0,
+  //                       // ),
+  //                       Padding(
+  //                         padding: const EdgeInsets.symmetric(vertical: 10),
+  //                         child: GestureDetector(
+  //                           onTap: () {
+  //                             setState(() {
+  //                               expandedIndex =
+  //                                   expandedIndex == index ? -1 : index;
+  //                               // Scroll to the expandedIndex
+  //                               _scrollToIndex(expandedIndex);
+  //                             });
+  //                           },
+  //                           child: CircleAvatar(
+  //                             radius: 20,
+  //                             backgroundColor: AppColors.secondary_color,
+  //                             child: Center(
+  //                               child: Image.asset(
+  //                                 stepsRent[index].icon,
+  //                                 color: Colors.white,
+  //                                 height: 20,
+  //                                 width: 20,
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ),
+  //                     ],
+  //                   ),
+          //         Row(
+          //           crossAxisAlignment: CrossAxisAlignment.center,
+          //           children: [
+          //             Column(
+          //               children: [
+          //                 Container(
+          //                   width: 15.0,
+          //                   height: 15.0,
+          //                   decoration: BoxDecoration(
+          //                     shape: BoxShape.circle,
+          //                     color: Color(0xFF000000).withOpacity(0.2),
+          //                   ),
+          //                   child: Center(
+          //                     child: Container(
+          //                       width: 08.0,
+          //                       height: 08.0,
+          //                       decoration: BoxDecoration(
+          //                         shape: BoxShape.circle,
+          //                         color:
+          //                         //  expandedIndex == index
+          //                         //     ? AppColors.secondary_color:
+          //                              Color(0xFF000000).withOpacity(0.2),
+          //                       ),
+          //                     ),
+          //                   ),
+          //                 ),
+          //                 Center(
+          //                   child: Text(
+          //                    // stepsRent[index].stepvalue,
+          //                     stepsRent[index].title,
+          //                     textAlign: TextAlign.center,
+          //                     style: AppTextStyles.stepValue,
+          //                   ),
+          //                 ),
+          //               ],
+          //             ),
+          //             if (index < stepsRent.length - 1)
+          //               Container(
+          //                 width: expandedIndex == index
+          //                     ? MediaQuery.of(context).size.width * 0.3
+          //                     : 50.0,
+          //                 height: 1.0,
+          //                 color: Colors.black,
+          //                 margin: EdgeInsets.symmetric(horizontal: 8.0),
+          //               ),
+          //           ],
+          //         ),
+          //       ],
+          //     ),
+          //   ],
+          // );
+  //       }),
+  //     ),
+  //   );
+  // }
+
+  @override
+Widget build(BuildContext context) {
+  return
+  
+  //  SingleChildScrollView(
+  //   scrollDirection: Axis.horizontal,
+  //   controller: _scrollController,
+  //   child: Padding(
+  //     padding: const EdgeInsets.symmetric(vertical: 20),
+  //     child: Row(
+  //       crossAxisAlignment: CrossAxisAlignment.center,
+  //       children: List.generate(stepsRent.length, (index) {
+  //         return Row(
+  //           children: [
+  //             Column(
+  //               crossAxisAlignment: CrossAxisAlignment.start,
+  //               children: [
+  //                 Stack(
+  //                   alignment: Alignment.center,
+  //                   children: [
+  //                     // Step Icon
+                      // CircleAvatar(
+                      //   radius: 30,
+                      //   backgroundColor: AppColors.secondary_color,
+                      //   child: Padding(
+                      //     padding: const EdgeInsets.all(10),
+                      //     child: Image.asset(
+                      //       stepsRent[index].icon,
+                      //       height: 25,
+                      //       width: 25,
+                      //       color: Colors.white,
+                      //     ),
+                      //   ),
+                      // ),
+  //                   ],
+  //                 ),
+  //                 SizedBox(height: 8),
+  //                Row(
+  //                   crossAxisAlignment: CrossAxisAlignment.center,
+  //                   mainAxisAlignment: MainAxisAlignment.start,
+  //                   children: [
+  //                     Column(
+  //                       crossAxisAlignment: CrossAxisAlignment.center,
+  //                       children: [
+  //                         Container(
+  //                           width: 15.0,
+  //                           height: 15.0,
+  //                           decoration: BoxDecoration(
+  //                             shape: BoxShape.circle,
+  //                             color: Color(0xFF000000).withOpacity(0.2),
+  //                           ),
+  //                           child: Center(
+  //                             child: Container(
+  //                               width: 08.0,
+  //                               height: 08.0,
+  //                               decoration: BoxDecoration(
+  //                                 shape: BoxShape.circle,
+  //                                 color:
+  //                                      Color(0xFF000000).withOpacity(0.2),
+  //                               ),
+  //                             ),
+  //                           ),
+  //                         ),
+  //                         Center(
+  //                           child: Text(
+  //                            // stepsRent[index].stepvalue,
+  //                             stepsRent[index].title,
+  //                             textAlign: TextAlign.start,
+  //                             style: AppTextStyles.stepValue,
+  //                           ),
+  //                         ),
+  //                       ],
+  //                     ),
+  //                     //if (index < stepsRent.length)
+  //                       Container(
+  //                         width: 
+  //                              50.0,
+  //                         height: 1.0,
+  //                         color: Colors.black,
+  //                         margin: EdgeInsets.symmetric(horizontal: 8.0),
+  //                       ),
+  //                   ],
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         );
+  //       }),
+  //     ),
+  //   ),
+  // );
+
+  Container(
+   //color: Colors.amber,
+    height: 135,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: FixedTimeline.tileBuilder(
+                  direction: Axis.horizontal,
+                  builder: TimelineTileBuilder.connected(
+                    connectionDirection: ConnectionDirection.before,
+                    itemExtentBuilder: (_, __) => 108,
+                    contentsAlign: ContentsAlign.basic,
+                    oppositeContentsBuilder: (context, index) => CircleAvatar(
+                        radius: 30,
+                        backgroundColor: AppColors.secondary_color,
+                        child: Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: Image.asset(
+                            stepsRent[index].icon,
+                            height: 25,
+                            width: 25,
+                            color: Colors.white,
                           ),
                         ),
-                      ],
-                    )
-                  else
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // SizedBox(
-                        //   height: 8.0,
-                        // ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: GestureDetector(
-                            onTap: () {
-                              setState(() {
-                                expandedIndex =
-                                    expandedIndex == index ? -1 : index;
-                                // Scroll to the expandedIndex
-                                _scrollToIndex(expandedIndex);
-                              });
-                            },
-                            child: CircleAvatar(
-                              radius: 20,
-                              backgroundColor: AppColors.secondary_color,
-                              child: Center(
-                                child: Image.asset(
-                                  stepsRent[index].icon,
-                                  color: Colors.white,
-                                  height: 20,
-                                  width: 20,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Column(
-                        children: [
-                          Container(
-                            width: 15.0,
-                            height: 15.0,
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Color(0xFF000000).withOpacity(0.2),
-                            ),
-                            child: Center(
-                              child: Container(
-                                width: 08.0,
-                                height: 08.0,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: expandedIndex == index
-                                      ? AppColors.secondary_color
-                                      : Color(0xFF000000).withOpacity(0.2),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Center(
-                            child: Text(
-                              stepsRent[index].stepvalue,
-                              textAlign: TextAlign.center,
-                              style: AppTextStyles.stepValue,
-                            ),
-                          ),
-                        ],
                       ),
-                      if (index < stepsRent.length - 1)
-                        Container(
-                          width: expandedIndex == index
-                              ? MediaQuery.of(context).size.width * 0.3
-                              : 50.0,
-                          height: 1.0,
+                    contentsBuilder: (context, index) =>   Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        stepsRent[index].title,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+
                           color: Colors.black,
-                          margin: EdgeInsets.symmetric(horizontal: 8.0),
                         ),
-                    ],
+                      ),
+                    ),                    
+                    connectorBuilder: (_, __, ___) =>
+                        const SolidLineConnector(color: Color(0xffbB1B9D2),),
+                    indicatorBuilder: (_, __) => Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                      child: const DotIndicator(
+                        color: Color(0xffbB1B9D2),
+                      ),
+                    ),
+                    itemCount: stepsRent.length,
                   ),
-                ],
-              ),
-            ],
-          );
-        }),
-      ),
-    );
-  }
+                ),
+              )
+            );
+            
+}
+
 }

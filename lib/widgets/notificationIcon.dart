@@ -43,7 +43,7 @@ class _NotificationBellIconState extends State<NotificationBellIcon> {
           icon: Icon(
             Icons.notifications_active_outlined,
             size: 30,
-            color: widget.isOwner ? Colors.black : Colors.white,
+            color: widget.isOwner ? Colors.white : Colors.white,
           ),
           // icon: SvgPicture.asset(
           //   'assets/sidemenu/icons8-notification.svg',

@@ -408,8 +408,10 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                       backgroundColor: Colors.transparent,
                                       builder: (context) => EnrollmentPreview(
                                             onReasonView: () {
-                                              String rejectMsg =
-                                                  enrollmentItem.rejectReason!;
+                                               String rejectMsg =
+                                          enrollmentItem.rejectReason!;
+                                      String cancelMsg =
+                                          enrollmentItem.cancelReason!;
 
                                               showDialog(
                                                 context: context,
@@ -451,7 +453,11 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       child:
                                                           SingleChildScrollView(
                                                         child: Text(
-                                                          "$rejectMsg",
+                                                         (rejectMsg
+                                                              .trim()
+                                                              .isNotEmpty || rejectMsg!="")
+                                                      ? rejectMsg
+                                                      : cancelMsg,
                                                           style: AppTextStyles
                                                               .heading16,
                                                         ),
@@ -1137,7 +1143,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             children: [
                                               Expanded(
                                                 child: Text(
-                                                  "${enrollmentItem.status == 1 || enrollmentItem.status == 3 || enrollmentItem.status == 0 ? "Detail query" : "Rejected reason"}",
+                                                  "${enrollmentItem.status == 1 || enrollmentItem.status == 3 || enrollmentItem.status == 0 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
                                                   style:
                                                       AppTextStyles.heading16,
                                                 ),
@@ -1155,8 +1161,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             ),
                                             child: SingleChildScrollView(
                                               child: Text(
-                                                (rejectMsg != null &&
-                                                        rejectMsg
+                                                (rejectMsg
                                                             .trim()
                                                             .isNotEmpty)
                                                     ? rejectMsg
@@ -1348,11 +1353,11 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                         // Your delete logic here
                                         deleteEnrollment(
                                             enrollmentItem.id!, currentindex);
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                              content: Text('Item deleted')),
-                                        );
+                                        // ScaffoldMessenger.of(context)
+                                        //     .showSnackBar(
+                                        //   SnackBar(
+                                        //       content: Text('Item deleted')),
+                                        // );
                                       },
                                     );
                                   },

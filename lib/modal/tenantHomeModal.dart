@@ -431,6 +431,7 @@ class Property {
     this.pgdeposit,
     this.pgbedrooms,
     this.foodcategory,
+    required this.overallRating,
   });
 
   final int? id;
@@ -468,9 +469,15 @@ class Property {
   // final DateTime? updatedAt;
   final List<Media> media;
   final List<PropertyVerification> propertyVerifications;
+  final double  overallRating;
+
 
   factory Property.fromJson(Map<String, dynamic> json) {
+     final rating = json["rating"];
     return Property(
+      overallRating: rating is int
+        ? json["rating"].toDouble()
+        : (rating is double ? rating : 0.0),
       id: json["id"],
       userId: json["user_id"],
       propertyType: json["property_type"],

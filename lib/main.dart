@@ -11,7 +11,6 @@ import 'package:who_we/controllers/UserController.dart';
 import 'package:who_we/controllers/internet_controller.dart';
 import 'package:who_we/firebase_options.dart';
 import 'package:who_we/service/notificationservice.dart';
-import 'package:who_we/utils/app_constance.dart';
 import 'package:who_we/view/homeScreen/new_owner_home.dart';
 import 'package:who_we/view/homeScreen/new_tenant_home.dart';
 import 'package:who_we/view/newAddProp/addPropHome.dart';

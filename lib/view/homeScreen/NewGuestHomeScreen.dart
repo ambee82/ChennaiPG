@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:animated_text_kit/animated_text_kit.dart'
     show AnimatedTextKit, TypewriterAnimatedText;
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
@@ -75,6 +76,9 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
   bool _welcomeModalShown = false;
   final PageController _stepsController = PageController();
   int notificationCount = 0;
+  int currentNearbyIndex = 0;
+  final ScrollController _scrollController = ScrollController();
+  double _scrollProgress = 0.0;
 
   // final List<StepModal> stepsRent = [
   //   StepModal(
@@ -125,6 +129,15 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
       setState(() {
         _currentPage = _pageController.page!.round();
       });
+    });
+    _scrollController.addListener(() {
+      if (_scrollController.hasClients) {
+        double maxScroll = _scrollController.position.maxScrollExtent;
+        double currentScroll = _scrollController.position.pixels;
+        setState(() {
+          _scrollProgress = maxScroll > 0 ? currentScroll / maxScroll : 0.0;
+        });
+      }
     });
     // _getLocation();
     _initializeData();
@@ -313,8 +326,11 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
   @override
   void dispose() {
     _pageController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
+
+   final TapGestureRecognizer _tapRecognizer = TapGestureRecognizer();
 
   @override
   Widget build(BuildContext context) {
@@ -373,7 +389,7 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                   onTabTap: _onTabTap,
                 ),
                 Container(
-                  height: 220,
+                  height: 116,
                   // color: Colors.amber,
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   // decoration: BoxDecoration(
@@ -450,10 +466,60 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                 //   ),
                 // ),
                 Container(
-                    padding: EdgeInsets.symmetric(horizontal: 15),
+                    padding: EdgeInsets.symmetric(horizontal:10),
                     //height: MediaQuery.of(context).size.height * 0.12,
                     child: HorizontalTimeline()),
-                SizedBox(height: 12),
+                 //zedBox(height: 5),
+
+               Container(
+                width: MediaQuery.of(context).size.width,
+      color: Color(0xFFFFE8C9),
+      padding: const EdgeInsets.symmetric( vertical: 5,horizontal: 14),
+      child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+         RichText(
+      text: TextSpan(
+        style: const TextStyle(
+          fontWeight: FontWeight.w600,
+          fontSize: 14,
+          color: Color(0xff50350E),
+        ),
+        children: [
+          const TextSpan(text: "List Your Property. "),
+          TextSpan(
+            text: "Welcome your next tenant",
+            style: const TextStyle(
+              fontWeight: FontWeight.w400,
+              fontSize: 14,
+              color: Color(0xff50350E),
+              decoration: TextDecoration.underline,
+            ),
+            recognizer: TapGestureRecognizer()
+              ..onTap = () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => LoginSignup()));
+            }
+          ),
+        ],
+      ),
+    ),
+          const SizedBox(width: 10),
+          Image.asset(
+                  'assets/guest_phone.png', // <-- your house image asset
+                  fit: BoxFit.cover,
+                  height  : 35
+                ),
+          // Image.asset(
+          //   'assets/clipboard_icon.png', // Add your image to assets and set path in pubspec.yaml
+          //   height: 40,
+          //   width: 40,
+          // ),
+        ],
+      ),
+    ),
                 if (nearByProperties.length != 0)
                   Container(
                     color: Color(0xFFF7F7F7),
@@ -496,11 +562,13 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                             child: ListView.builder(
                               scrollDirection: Axis.horizontal,
                               shrinkWrap: true,
+                              controller: _scrollController,
                               itemBuilder: (context, index) {
                                 final property = nearByProperties[index];
                                 var category =
                                     nearByProperties[index].property!.category;
                                 bool isFav = false;
+                                currentNearbyIndex = index;
                                 return Container(
                                   width: MediaQuery.sizeOf(context).width * 0.7,
                                   child: InkWell(
@@ -548,7 +616,7 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                                       area: '${property.area!}',
                                       category:
                                           property.property!.preferredgender!,
-                                      index: index,
+                                      index: index, overallRating: property.property!.overallRating,
                                     ),
                                   ),
                                 );
@@ -557,6 +625,21 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                             ),
                           ),
                         ),
+                         SizedBox(height: 10),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 19.0,
+                            ),
+                            child: LoaderIndicator(
+                              controller: PageController(),
+                              itemCount: nearByProperties.length,
+                              currentPage: currentNearbyIndex,
+                              userType: 2,
+                              progresss: _scrollProgress,
+                              // progress: _scrollProgress
+                            ),
+                          ),
+                          SizedBox(height: 10),
                       ],
                     ),
                   ),
@@ -568,21 +651,22 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                   ),
                 ),
                 SizedBox(
-                    height: MediaQuery.of(context).size.height * 0.16,
+                    height: MediaQuery.of(context).size.height * 0.20,
                     child: TestimonialsWideget(
                       testimonialList: testimonials,
                     )),
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
+                    borderRadius: BorderRadius.circular(30),
                     child: SvgPicture.asset(
                       "assets/bottommenu/App-Bottom-Design_final.svg",
-                      // fit: BoxFit.cover,
+                      fit: BoxFit.fill,
                     ),
                   ),
                 )
-
+                
+                
                 // Image.asset("assets/bottommenu/App-Bottom-Design.png")
               ],
             ),
@@ -774,14 +858,32 @@ class SampleHeader extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.grey.withOpacity(0.5),
-                        spreadRadius: 5,
-                        blurRadius: 7,
-                        offset: Offset(0, 3), // changes position of shadow
-                      ),
-                    ],
+                     border: Border(
+                top: BorderSide(
+                  color:
+                       AppColors.primary_color
+                      
+                ),
+                left: BorderSide(
+                  color:  AppColors.primary_color
+                      ,
+                  width: 1.0,
+                ),
+                bottom: BorderSide(
+                  color:  AppColors.primary_color
+                      ,
+                  width: 1.0,
+                ),
+                right: BorderSide.none, // No bottom border
+              ),
+                    // boxShadow: [
+                    //   BoxShadow(
+                    //     color: Colors.grey.withOpacity(0.5),
+                    //     spreadRadius: 5,
+                    //     blurRadius: 7,
+                    //     offset: Offset(0, 3), // changes position of shadow
+                    //   ),
+                    // ],
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -803,7 +905,7 @@ class SampleHeader extends StatelessWidget {
                       Container(
                         //
                         decoration: BoxDecoration(
-                            color: AppColors.primary_color,
+                            color: AppColors.secondary_color,
                             borderRadius: BorderRadius.circular(4)),
                         padding: EdgeInsets.all(4),
                         child: SvgPicture.asset(
@@ -890,22 +992,22 @@ class SampleHeader extends StatelessWidget {
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? Colors.orange : Colors.white,
+          color: selected ? AppColors.secondary_color : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: selected
-              ? Border.all(color: Colors.orange)
+              ? Border.all(color: AppColors.secondary_color)
               : const Border(
                   top: BorderSide(color: AppColors.secondary_color),
                   left: BorderSide(color: AppColors.secondary_color),
                   right: BorderSide(
                       color: AppColors.secondary_color), // Top border only
                 ),
-          boxShadow: selected
-              ? [
-                  BoxShadow(
-                      color: Colors.orange.withOpacity(0.3), blurRadius: 6)
-                ]
-              : [],
+          // boxShadow: selected
+          //     ? [
+          //         BoxShadow(
+          //             color: Colors.orange.withOpacity(0.3), blurRadius: 6)
+          //       ]
+          //     : [],
         ),
         child: Row(
           children: [

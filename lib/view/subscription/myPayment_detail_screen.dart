@@ -1,20 +1,15 @@
-import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/mypaymentModal.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/widgets/pdf_viewer.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class MyPaymentDetailScreen extends StatefulWidget {

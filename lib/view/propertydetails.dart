@@ -24,6 +24,7 @@ import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
+import 'package:who_we/utils/newListPropContainer.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -41,12 +42,14 @@ class PropertyDetails extends StatefulWidget {
   final int userType;
   final int? verificationId;
   final bool? next;
+  final String rating;
   PropertyDetails(
       {super.key,
       required this.propertyId,
       required this.userType,
       this.verificationId,
-      this.next});
+      this.next,
+      required this.rating});
 
   @override
   State<PropertyDetails> createState() => _PropertyDetailsState();
@@ -62,8 +65,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
 
   bool? _isLoading;
   static PropertyDetail? propertyDetail;
-  List<OverviewItem>? overviewItems = [];
+  List<List<Availabilities>>? overviewItems = [];
   List<Amenity> amenities = [];
+  List<Availabilities> propertyInfo = [];
 
   Widget? loadingWidget;
 
@@ -79,7 +83,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
   List<String> panorama_urlList = [];
   List<String> phisically_challenged__urlList = [];
   bool _isMapInteracting = false;
-
+  static PropertyAge? propertyAge;
+  static Availability? availability;
   final _dateFormatter = MaskTextInputFormatter(
     mask: '## | ## | ####',
     type: MaskAutoCompletionType.eager,
@@ -166,29 +171,30 @@ class _PropertyDetailsState extends State<PropertyDetails>
   }
 
   Future<void> _fetchNearbyPlaces(double lat, double long) async {
-  final key = "${lat.toStringAsFixed(6)},${long.toStringAsFixed(6)}";
+    final key = "${lat.toStringAsFixed(6)},${long.toStringAsFixed(6)}";
 
-  if (_placesCache.containsKey(key)) {
-    print("Using cached nearby places for: $key");
-    setState(() {
-      nearbyPlaces = _placesCache[key]!;
-    });
-    return;
-  }
-  Logger().e("Fetching new nearby places for: $key");
-  try {
-    List<PlaceInfo> places = await WebService.fetchNearbyPlaces(lat, long);
-    setState(() {
-      print("Fetched new nearby places for $key, first: ${places.first.name}");
-      nearbyPlaces = places;
-    });
+    if (_placesCache.containsKey(key)) {
+      print("Using cached nearby places for: $key");
+      setState(() {
+        nearbyPlaces = _placesCache[key]!;
+      });
+      return;
+    }
+    Logger().e("Fetching new nearby places for: $key");
+    try {
+      List<PlaceInfo> places = await WebService.fetchNearbyPlaces(lat, long);
+      setState(() {
+        print(
+            "Fetched new nearby places for $key, first: ${places.first.name}");
+        nearbyPlaces = places;
+      });
 
-    // Save to cache
-    _placesCache[key] = places;
-  } catch (e) {
-    print('Error fetching nearby places: $e');
+      // Save to cache
+      _placesCache[key] = places;
+    } catch (e) {
+      print('Error fetching nearby places: $e');
+    }
   }
-}
 
   void _onMapCreated(GoogleMapController controller) {
     setState(() {
@@ -209,10 +215,12 @@ class _PropertyDetailsState extends State<PropertyDetails>
       print("getting values==>getting values");
       setState(() {
         propertyDetail = value;
-        overviewItems = value.overview;
+        overviewItems = value.propertyAmenity;
         amenities = value.amenities;
+        propertyInfo = value.propertyInfo;
         urlList = value.media.map((media) => media.filePath).toList();
-
+        propertyAge = value.propertyAge;
+        availability = value.availabilities;
         panorama_urlList =
             value.image360.map((image360) => image360.filePath360).toList();
 
@@ -336,7 +344,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                 children: [
                   Text(
                     "This address is already associated with an existing 'home' property. Please provide a new address for this enrollment.",
-                   style: AppTextStyles.heading14BlackMedium,
+                    style: AppTextStyles.heading14BlackMedium,
                   ),
                   SizedBox(
                     height: 20,
@@ -400,7 +408,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               child: Center(
                                 child: Text(
                                   'Cancel',
-                                style: AppTextStyles.buttonText,
+                                  style: AppTextStyles.buttonText,
                                 ),
                               ),
                             ),
@@ -436,7 +444,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
               SizedBox(height: 16),
               Text(
                 "${propertyName}",
-               style: AppTextStyles.submissionMessage,
+                style: AppTextStyles.submissionMessage,
               ),
               CachedNetworkImage(
                 imageUrl: qrCodeUrl,
@@ -538,9 +546,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     height: 20,
                   ),
                   Text(
-                      'Do not continue with enrollment without verifying the property.',
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.stepTitle,),
+                    'Do not continue with enrollment without verifying the property.',
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.stepTitle,
+                  ),
                   SizedBox(
                     height: 10,
                   ),
@@ -549,9 +558,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text("Scammers will ask for:",
-                            textAlign: TextAlign.left,
-                           style: AppTextStyles.heading16,),
+                        Text(
+                          "Scammers will ask for:",
+                          textAlign: TextAlign.left,
+                          style: AppTextStyles.heading16,
+                        ),
                         Padding(
                           padding: const EdgeInsets.only(left: 12),
                           child: Row(
@@ -563,9 +574,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               SizedBox(
                                 width: 5,
                               ),
-                              Text("Enrollment charges",
-                                  textAlign: TextAlign.left,
-                                 style: AppTextStyles.wowId(),),
+                              Text(
+                                "Enrollment charges",
+                                textAlign: TextAlign.left,
+                                style: AppTextStyles.wowId(),
+                              ),
                             ],
                           ),
                         ),
@@ -580,9 +593,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               SizedBox(
                                 width: 5,
                               ),
-                              Text("Property visit charges",
-                                  textAlign: TextAlign.left,
-                                 style: AppTextStyles.heading16,),
+                              Text(
+                                "Property visit charges",
+                                textAlign: TextAlign.left,
+                                style: AppTextStyles.heading16,
+                              ),
                             ],
                           ),
                         ),
@@ -597,9 +612,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               SizedBox(
                                 width: 5,
                               ),
-                              Text("Refundable enrollment charges",
-                                  textAlign: TextAlign.left,
-                                style: AppTextStyles.heading16,),
+                              Text(
+                                "Refundable enrollment charges",
+                                textAlign: TextAlign.left,
+                                style: AppTextStyles.heading16,
+                              ),
                             ],
                           ),
                         ),
@@ -896,7 +913,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
         style: ElevatedButton.styleFrom(
           fixedSize: const Size(350, 70),
           shape: const BeveledRectangleBorder(),
-          backgroundColor: const Color(0xff0024A5),
+          backgroundColor: const Color(0xffFF9E14),
         ),
         onPressed: () {
           if (propertyDetail!.verificationLimit!.limitReached! == false) {
@@ -933,7 +950,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
         style: ElevatedButton.styleFrom(
           fixedSize: const Size(350, 70),
           shape: const BeveledRectangleBorder(),
-          backgroundColor: const Color(0xff0024A5),
+          backgroundColor: const Color(0xffFF9E14),
         ),
         onPressed: () {
           _verifyBottomModal(context);
@@ -1060,10 +1077,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         controller: MobileScannerController(
                             detectionSpeed: DetectionSpeed.noDuplicates,
                             facing: CameraFacing.back),
-                        onDetect: (p0)async {
+                        onDetect: (p0) async {
                           print("1234567890===>${p0.barcodes.first.rawValue}");
-                      await    onscan(p0.barcodes.first.rawValue!, context);
-                      Navigator.pop(context);
+                          await onscan(p0.barcodes.first.rawValue!, context);
+                          Navigator.pop(context);
                           Navigator.push(
                               context,
                               MaterialPageRoute(
@@ -1089,618 +1106,1158 @@ class _PropertyDetailsState extends State<PropertyDetails>
             : null,
         backgroundColor: Colors.white,
         bottomNavigationBar: buildBottomNavigationBar(),
-       body: _isLoading!
+        body: _isLoading!
             ? Center(
                 child: CustomLoader(),
               )
-            : GestureDetector(
-                onVerticalDragUpdate: (details) {
-                  // Detect dragging on the map
+            : Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5.0),
+                child: GestureDetector(
+                  onVerticalDragUpdate: (details) {
+                    // Detect dragging on the map
 
-                  if (details.localPosition.dy <= _mapHeight) {
+                    if (details.localPosition.dy <= _mapHeight) {
+                      setState(() {
+                        _isMapInteracting = true;
+                      });
+                    }
+                  },
+                  onVerticalDragEnd: (details) {
+                    // Reset the interaction flag when the drag ends
                     setState(() {
-                      _isMapInteracting = true;
+                      _isMapInteracting = false;
                     });
-                  }
-                },
-                onVerticalDragEnd: (details) {
-                  // Reset the interaction flag when the drag ends
-                  setState(() {
-                    _isMapInteracting = false;
-                  });
-                },
-                child: Container(
-                  child: ListView(
-                    physics: _isMapInteracting
-                        ? NeverScrollableScrollPhysics()
-                        : AlwaysScrollableScrollPhysics(),
-                    children: [
-                     
-                      Padding(
-                        padding: EdgeInsets.symmetric(
+                  },
+                  child: Container(
+                    child: ListView(
+                      physics: _isMapInteracting
+                          ? NeverScrollableScrollPhysics()
+                          : AlwaysScrollableScrollPhysics(),
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.symmetric(
                             horizontal:
-                                MediaQuery.of(context).size.width * 0.02),
-                        child: Stack(
-                          children: [
-                            SizedBox(
-                              height: 250,
-                              child: PageView.builder(
-                                controller: _pageController,
-                                itemCount: propertyDetail!.media.length,
-                                onPageChanged: (index) {
-                                  setState(() {
-                                    _currentPage = index;
-                                  });
-                                },
-                                itemBuilder: (context, index) {
-                                  //print("getting images===>${propertyDetail!.media[index].toString()}");
-                                  return Card(
-                                    color: Colors.white,
-                                    surfaceTintColor: Colors.white,
-                                    elevation: 10.0,
-                                    child: ClipRRect(
-                                      borderRadius: const BorderRadius.all(
-                                          Radius.circular(12.0)),
-                                      child: CachedNetworkImage(
-                                        imageUrl: propertyDetail!
-                                            .media[index].filePath,
-                                        height: 250,
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        fit: BoxFit.fill,
-                                        placeholder: (context, url) =>
-                                            CircularProgressIndicator(),
-                                        errorWidget: (context, url, error) =>
-                                            Icon(Icons.error),
+                                MediaQuery.of(context).size.width * 0.02,
+                          ),
+                          child: Stack(
+                            children: [
+                              SizedBox(
+                                height: 220,
+                                child: propertyDetail!.media.length == 1
+                                    ? Card(
+                                        color: Colors.white,
+                                        surfaceTintColor: Colors.white,
+                                        elevation: 10.0,
+                                        child: ClipRRect(
+                                          borderRadius: const BorderRadius.all(
+                                              Radius.circular(12.0)),
+                                          child: CachedNetworkImage(
+                                            imageUrl: propertyDetail!
+                                                .media[0].filePath,
+                                            height: 220,
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            fit: BoxFit.fill,
+                                            placeholder: (context, url) =>
+                                                CircularProgressIndicator(),
+                                            errorWidget:
+                                                (context, url, error) =>
+                                                    Icon(Icons.error),
+                                          ),
+                                        ),
+                                      )
+                                    : PageView.builder(
+                                        controller: _pageController,
+                                        itemCount: propertyDetail!.media.length,
+                                        onPageChanged: (index) {
+                                          setState(() {
+                                            _currentPage = index;
+                                          });
+                                        },
+                                        itemBuilder: (context, index) {
+                                          return Card(
+                                            color: Colors.white,
+                                            surfaceTintColor: Colors.white,
+                                            elevation: 10.0,
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  const BorderRadius.all(
+                                                      Radius.circular(12.0)),
+                                              child: CachedNetworkImage(
+                                                imageUrl: propertyDetail!
+                                                    .media[index].filePath,
+                                                height: 250,
+                                                width: MediaQuery.of(context)
+                                                    .size
+                                                    .width,
+                                                fit: BoxFit.fill,
+                                                placeholder: (context, url) =>
+                                                    CircularProgressIndicator(),
+                                                errorWidget:
+                                                    (context, url, error) =>
+                                                        Icon(Icons.error),
+                                              ),
+                                            ),
+                                          );
+                                        },
                                       ),
+                              ),
+
+                              // Left Arrow
+                              // if (propertyDetail!.media.length > 1 && _currentPage > 0)
+                              //   Positioned(
+                              //     left: 16.0,
+                              //     bottom: 100,
+                              //     child: IconButton(
+                              //       icon: Icon(
+                              //         Icons.arrow_back_ios,
+                              //         size: 40,
+                              //         color: AppColors.secondary_color,
+                              //       ),
+                              //       onPressed: () {
+                              //         _pageController.previousPage(
+                              //           duration: Duration(milliseconds: 300),
+                              //           curve: Curves.easeInOut,
+                              //         );
+                              //       },
+                              //     ),
+                              //   ),
+
+                              // // Right Arrow
+                              // if (propertyDetail!.media.length > 1 &&
+                              //     _currentPage < propertyDetail!.media.length - 1)
+                              //   Positioned(
+                              //     right: 16.0,
+                              //     bottom: 100,
+                              //     child: IconButton(
+                              //       icon: Icon(
+                              //         Icons.arrow_forward_ios,
+                              //         size: 40,
+                              //         color: AppColors.secondary_color,
+                              //       ),
+                              //       onPressed: () {
+                              //         _pageController.nextPage(
+                              //           duration: Duration(milliseconds: 300),
+                              //           curve: Curves.easeInOut,
+                              //         );
+                              //       },
+                              //     ),
+                              //   ),
+
+                              // Dot Indicators (for multiple images)
+                              if (propertyDetail!.media.length > 1)
+                                Positioned(
+                                  bottom: 10,
+                                  left: 0,
+                                  right: 0,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: List.generate(
+                                        propertyDetail!.media.length, (index) {
+                                      return Container(
+                                        margin: const EdgeInsets.symmetric(
+                                            horizontal: 3),
+                                        width: 8,
+                                        height: 8,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: _currentPage == index
+                                              ? Color(0XffFF9C55)
+                                              : Colors.white,
+                                        ),
+                                      );
+                                    }),
+                                  ),
+                                ),
+
+                              // Favorite Icon
+                              if (widget.userType == 1)
+                                Positioned(
+                                  top: 20.0,
+                                  right: 20,
+                                  child: Container(
+                                    padding: EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(30),
+                                      color: Color(0XFFFFF2E5),
+                                    ),
+                                    child: InkWell(
+                                      onTap: () {
+                                        setState(() {
+                                          isFav = !isFav!;
+                                        });
+                                        fetchPostFav(propertyDetail!.id);
+                                      },
+                                      child: Icon(
+                                        isFav!
+                                            ? Icons.favorite
+                                            : Icons.favorite_outline_rounded,
+                                        size: 35,
+                                        color: isFav!
+                                            ? AppColors.primary_color
+                                            : Color(0XFFF3751C),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+
+                              // QR Code Icon
+                              if (widget.userType != 1 &&
+                                  propertyDetail!
+                                      .propertyVerifications.isNotEmpty &&
+                                  propertyDetail!
+                                          .propertyVerifications.first.status ==
+                                      1 &&
+                                  propertyDetail!.status != 6 &&
+                                  !checkEnrolled(
+                                    propertyDetail!.enrollmentList,
+                                    propertyDetail!
+                                        .propertyVerifications.first.id,
+                                  ))
+                                Positioned(
+                                  top: 20.0,
+                                  right: 20,
+                                  child: InkWell(
+                                    onTap: () {
+                                      _showQrCodeBottomSheet(
+                                        context,
+                                        propertyDetail!.qrImageList.isNotEmpty
+                                            ? "${propertyDetail!.qrImageList.first.qrImage}"
+                                            : "",
+                                        propertyDetail!.propertyName,
+                                      );
+                                    },
+                                    child: Container(
+                                      padding: EdgeInsets.all(5),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Colors.white.withOpacity(0.4),
+                                      ),
+                                      child: Icon(
+                                        Icons.qr_code,
+                                        color: AppColors.secondary_color,
+                                        size: 40,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              if (propertyDetail!.disabled_person == "true")
+                                Positioned(
+                                  bottom: 20.0,
+                                  right: 20,
+                                  child: SvgPicture.asset(
+                                    "assets/wheel.svg",
+                                    height: 50,
+                                    width: 50,
+                                    // color: Color(0XFFF3751C),
+                                  ),
+                                )
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(
+                          height: 5.0,
+                        ),
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(
+                        //       horizontal: 12.0, vertical: 5),
+                        //   child: GalleryImage(
+                        //     closeWhenSwipeDown: true,
+                        //     closeWhenSwipeUp: true,
+                        //     titleGallery: "",
+                        //     imageUrls: urlList,
+                        //     numOfShowImages:
+                        //         urlList.length >= 4 ? 4 : urlList.length,
+                        //     showListInGalley: true,
+                        //     textStyleOfNumberWidget: GoogleFonts.nunito(
+                        //         fontSize: 20,
+                        //         fontWeight: FontWeight.w600,
+                        //         color: Colors.white),
+                        //     showAppBar: true,
+                        //     crossAxisCount: 4,
+                        //   ),
+                        // ),
+                        if (panorama_urlList.length > 0)
+                          const SizedBox(
+                            height: 5.0,
+                          ),
+
+                        if (panorama_urlList.length > 0)
+                          Container(
+                            height: 100,
+                            // color: Colors.amber,
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8, horizontal: 10),
+                            child: SizedBox(
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                padding: EdgeInsets.zero,
+                                itemCount: panorama_urlList
+                                    .length, // Number of items in your list
+                                itemBuilder: (BuildContext context, int index) {
+                                  // itemBuilder builds each item in the list
+                                  return GestureDetector(
+                                    onTap: () async {
+                                      if (panorama_urlList[index]
+                                              .toString()
+                                              .trim() !=
+                                          "")
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => Image360View(
+                                              imageFile:
+                                                  panorama_urlList[index],
+                                            ),
+                                          ),
+                                        );
+                                    },
+                                    child: Stack(
+                                      alignment: Alignment.center,
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                          child: CachedNetworkImage(
+                                            height: 90,
+                                            width: 90,
+
+                                            imageUrl: panorama_urlList[index],
+                                            placeholder: (context, url) =>
+                                                CircularProgressIndicator(), // Placeholder widget while loading
+                                            errorWidget: (context, url,
+                                                    error) =>
+                                                Icon(Icons
+                                                    .error), // Error widget if unable to load
+                                            fit: BoxFit.cover, // Image fit
+                                          ),
+                                        ),
+                                        if (panorama_urlList[index].trim() !=
+                                            "")
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 2),
+                                            child: Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 12),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white
+                                                    .withOpacity(0.5),
+                                                borderRadius:
+                                                    BorderRadius.circular(30),
+                                              ),
+                                              child: Container(
+                                                height: 50,
+                                                width: 60,
+                                                child: Image.asset(
+                                                  'assets/icons/360_overlay_icon.png',
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
                                     ),
                                   );
                                 },
                               ),
                             ),
-                            if (_currentPage > 0)
-                              Positioned(
-                                left: 16.0,
-                                bottom: 100,
-                                child: IconButton(
-                                  icon: Icon(
-                                    Icons.arrow_back_ios,
-                                    size: 40,
-                                    color: AppColors.secondary_color,
-                                  ),
-                                  onPressed: () {
-                                    _pageController.previousPage(
-                                      duration: Duration(milliseconds: 300),
-                                      curve: Curves.easeInOut,
-                                    );
-                                  },
-                                ),
-                              ),
-                            if (_currentPage < propertyDetail!.media.length - 1)
-                              Positioned(
-                                right: 16.0,
-                                bottom: 100,
-                                child: IconButton(
-                                  icon: Icon(
-                                    Icons.arrow_forward_ios,
-                                    size: 40,
-                                    color: AppColors.secondary_color,
-                                  ),
-                                  onPressed: () {
-                                    _pageController.nextPage(
-                                      duration: Duration(milliseconds: 300),
-                                      curve: Curves.easeInOut,
-                                    );
-                                  },
-                                ),
-                              ),
-                           
-                            Visibility(
-                              visible: widget.userType == 1  ,
-                              child: Positioned(
-                                top: 20.0,
-                                right: 20,
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                      horizontal: 5, vertical: 5),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8),
-                                      color: Colors.black.withOpacity(0.4)),
-                                  child: !isFav!
-                                      ? InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              isFav = !isFav!;
-                                            });
+                          ),
 
-                                            fetchPostFav(propertyDetail!.id);
-                                            print(
-                                                'id=====>>>>${propertyDetail!.id}');
-                                          },
-                                          child: Icon(
-                                            Icons.favorite_outline_rounded,
-                                            size: 35,
-                                            color: Colors.white,
-                                          ),
-                                        )
-                                      : InkWell(
-                                          onTap: () {
-                                            setState(() {
-                                              isFav = !isFav!;
-                                            });
-
-                                            fetchPostFav(propertyDetail!.id);
-                                            print(
-                                                'id=====>>>>${propertyDetail!.id}');
-                                          },
-                                          child: Icon(
-                                            Icons.favorite,
-                                            size: 35,
-                                            color: AppColors.primary_color,
-                                          ),
-                                        ),
-                                ),
-                              ),
-                            ),
-
-                            Visibility(
-                                visible: widget.userType != 1  &&
-        propertyDetail!.propertyVerifications.isNotEmpty &&
-        propertyDetail!.propertyVerifications.first.status == 1 &&
-        propertyDetail!.status != 6 &&
-        !checkEnrolled(
-          propertyDetail!.enrollmentList,
-          propertyDetail!.propertyVerifications.first.id,
-        ) ,
-                                child: Positioned(
-                                    top: 20.0,
-                                    right: 20,
-                                    child: InkWell(
-                                      onTap: () {
-                                        _showQrCodeBottomSheet(
-                                            context,
-                                            propertyDetail!
-                                                    .qrImageList.isNotEmpty
-                                                ? "${propertyDetail!.qrImageList.first.qrImage}"
-                                                : "",
-                                            propertyDetail!.propertyName);
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 5, vertical: 5),
-                                        decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                            color:
-                                                Colors.white.withOpacity(0.4)),
-                                        child: Icon(
-                                          Icons.qr_code,
-                                          color: AppColors.secondary_color,
-                                          size: 40,
-                                        ),
-                                      ),
-                                    )))
-                          ],
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 5.0,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12.0, vertical: 5),
-                        child: GalleryImage(
-                          closeWhenSwipeDown: true,
-                          closeWhenSwipeUp: true,
-                          titleGallery: "",
-                          imageUrls: urlList,
-                          numOfShowImages:
-                              urlList.length >= 4 ? 4 : urlList.length,
-                          showListInGalley: true,
-                          textStyleOfNumberWidget: GoogleFonts.nunito(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white),
-                          showAppBar: true,
-                          crossAxisCount: 4,
-                        ),
-                      ),
-                      if (panorama_urlList.length > 0)
-                        const SizedBox(
-                          height: 5.0,
-                        ),
-
-                      if (panorama_urlList.length > 0)
-                        Container(
-                          height: 100,
-                          // color: Colors.amber,
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 8, horizontal: 10),
-                          child: SizedBox(
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.zero,
-                              itemCount: panorama_urlList
-                                  .length, // Number of items in your list
-                              itemBuilder: (BuildContext context, int index) {
-                                // itemBuilder builds each item in the list
-                                return GestureDetector(
-                                  onTap: () async {
-                                    if (panorama_urlList[index]
-                                            .toString()
-                                            .trim() !=
-                                        "")
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) => Image360View(
-                                            imageFile: panorama_urlList[index],
-                                          ),
-                                        ),
-                                      );
-                                  },
-                                  child: Stack(
-                                    alignment: Alignment.center,
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
                                     children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: CachedNetworkImage(
-                                          height: 90,
-                                          width: 90,
-
-                                          imageUrl: panorama_urlList[index],
-                                          placeholder: (context, url) =>
-                                              CircularProgressIndicator(), // Placeholder widget while loading
-                                          errorWidget: (context, url, error) =>
-                                              Icon(Icons
-                                                  .error), // Error widget if unable to load
-                                          fit: BoxFit.cover, // Image fit
-                                        ),
+                                      Text(
+                                        '${propertyDetail!.propertyName}',
+                                        style: AppTextStyles.heading18BlackBold,
                                       ),
-                                      if (panorama_urlList[index].trim() != "")
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 2),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 12),
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  Colors.white.withOpacity(0.5),
-                                              borderRadius:
-                                                  BorderRadius.circular(30),
+                                      SizedBox(width: 4),
+                                      propertyDetail!.category == "Home" ||
+                                              propertyDetail!.category == "PG"
+                                          ? SvgPicture.asset(
+                                              'assets/home.svg',
+                                              height: 20,
+                                              width: 20,
+                                            )
+                                          : Image.asset(
+                                              'assets/icons/skyline_269947.png',
+                                              height: 20,
+                                              width: 20,
+                                              color: AppColors.secondary_color,
                                             ),
-                                            child: Container(
-                                              height: 50,
-                                              width: 60,
-                                              child: Image.asset(
-                                                'assets/icons/360_overlay_icon.png',
-                                              ),
-                                            ),
-                                          ),
-                                        ),
                                     ],
                                   ),
-                                );
-                              },
-                            ),
+                                  propertyDetail!.propertyType != null
+                                      ? Text(
+                                          "- an ${propertyDetail!.propertyType!.type}",
+                                          style: TextStyle(color: Colors.black))
+                                      : SizedBox.shrink(),
+                                ],
+                              ),
+                              Column(
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: List.generate(5, (index) {
+                                      double rating = 0.0;
+
+                                      if (widget.rating != null) {
+                                        try {
+                                          rating = double.parse(
+                                              widget.rating.toString());
+                                        } catch (e) {
+                                          rating =
+                                              0.0; // fallback if parsing fails
+                                        }
+                                      }
+
+                                      if (rating == 0) {
+                                        return Icon(
+                                          Icons.star_border,
+                                          color: Colors.orange,
+                                          size: 20,
+                                        );
+                                      } else if (index < rating.floor()) {
+                                        return Icon(
+                                          Icons.star,
+                                          color: Colors.orange,
+                                          size: 20,
+                                        );
+                                      } else if (index == rating.floor() &&
+                                          rating % 1 != 0) {
+                                        return Icon(
+                                          Icons.star_half,
+                                          color: Colors.orange,
+                                          size: 20,
+                                        );
+                                      } else {
+                                        return Icon(
+                                          Icons.star_border,
+                                          color: Colors.orange,
+                                          size: 20,
+                                        );
+                                      }
+                                    }),
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'Rated by ',
+                                          style: TextStyle(
+                                              fontSize: 12, color: Colors.grey),
+                                        ),
+                                        TextSpan(
+                                          text:
+                                              '${propertyDetail!.reviews.length} people',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                              // Container(
+                              //   // padding: const EdgeInsets.all(8.0),
+                              //   decoration: const BoxDecoration(
+                              //       borderRadius:
+                              //           BorderRadius.all(Radius.circular(6.0))),
+                              //   child: Column(
+                              //     crossAxisAlignment: CrossAxisAlignment.start,
+                              //     children: [
+                              //       Text(
+                              //         '${propertyDetail!.propertyName}',
+                              //         textAlign: TextAlign.left,
+                              //         style: AppTextStyles.heading18BlackBold,
+                              //       ),
+                              //       if (propertyDetail!.bedroom != null &&
+                              //           propertyDetail!.propertyType != null)
+                              //         Text(
+                              //           "${propertyDetail!.category == "Home" ? propertyDetail!.bedroom!.name + " " : ""}${propertyDetail!.propertyType!.type} ",
+                              //           style: AppTextStyles.rentLabel,
+                              //         ),
+                              // if (propertyDetail!.community != null &&
+                              //     propertyDetail!.community
+                              //             .toString()
+                              //             .trim() !=
+                              //         "")
+                              //         Text(
+                              //           "${propertyDetail!.community} community ",
+                              //           style: AppTextStyles.rentLabel,
+                              //         ),
+
+                              //       // Text(
+                              //       //   '${propertyDetail!.category} for Rent',
+                              //       //   textAlign: TextAlign.left,
+                              //       //   style: GoogleFonts.nunito(
+                              //       //     fontSize: 18.0,
+                              //       //     fontWeight: FontWeight.w400,
+                              //       //   ),
+                              //       // ),
+                              //     ],
+                              //   ),
+                              // ),
+                              // Column(
+                              //   mainAxisSize: MainAxisSize.min,
+                              //   crossAxisAlignment: CrossAxisAlignment.end,
+                              //   children: [
+                              //     if (propertyDetail!.size != null)
+                              //       Text(
+                              //         "${propertyDetail!.size}",
+                              //         style: AppTextStyles.heading14BlackMedium,
+                              //       ),
+                              //     SizedBox(
+                              //       height: 5,
+                              //     ),
+                              //     Container(
+                              //       padding: const EdgeInsets.symmetric(
+                              //           horizontal: 12.0, vertical: 1.0),
+                              //       decoration: const BoxDecoration(
+                              //         color: Color(0xff1CA141),
+                              //         borderRadius: BorderRadius.all(
+                              //           Radius.circular(30.0),
+                              //         ),
+                              //       ),
+                              //       child: Center(
+                              //         child: Row(
+                              //           children: [
+                              //             Text(
+                              //               '${propertyDetail!.overallRating}',
+                              //               style: AppTextStyles.buttonText,
+                              //             ),
+                              //             SizedBox(
+                              //               width: 5,
+                              //             ),
+                              //             Image.asset('assets/sampleUse/star.png')
+                              //           ],
+                              //         ),
+                              //       ),
+                              //     ),
+                              //   ],
+                              // ),
+                            ],
                           ),
                         ),
 
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            Container(
-                              // padding: const EdgeInsets.all(8.0),
-                              decoration: const BoxDecoration(
-                                  borderRadius:
-                                      BorderRadius.all(Radius.circular(6.0))),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${propertyDetail!.propertyName}',
-                                    textAlign: TextAlign.left,
-                                    style: AppTextStyles.heading18BlackBold,
-                                  ),
-                                  if (propertyDetail!.bedroom != null &&
-                                      propertyDetail!.propertyType != null)
-                                    Text(
-                                      "${propertyDetail!.category == "Home" ? propertyDetail!.bedroom!.name + " " : ""}${propertyDetail!.propertyType!.type} ",
-                                      style: AppTextStyles.rentLabel,
-                                    ),
-                                  if (propertyDetail!.community != null &&
-                                      propertyDetail!.community
-                                              .toString()
-                                              .trim() !=
-                                          "")
-                                    Text(
-                                      "${propertyDetail!.community} community ",
-                                      style: AppTextStyles.rentLabel,
-                                    ),
-
-                                  // Text(
-                                  //   '${propertyDetail!.category} for Rent',
-                                  //   textAlign: TextAlign.left,
-                                  //   style: GoogleFonts.nunito(
-                                  //     fontSize: 18.0,
-                                  //     fontWeight: FontWeight.w400,
-                                  //   ),
-                                  // ),
-                                ],
-                              ),
-                            ),
-                            Column(
+                        // SizedBox(height: 10,),
+                        if (propertyDetail!.expectedRent != null &&
+                            propertyDetail!.expectedDeposit != null &&
+                            propertyDetail!.maintenance != null)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 5),
+                            child: Row(
                               mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (propertyDetail!.size != null)
-                                  Text(
-                                    "${propertyDetail!.size}",
-                                    style: AppTextStyles.heading14BlackMedium,
-                                  ),
-                                SizedBox(
-                                  height: 5,
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 12.0, vertical: 1.0),
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xff1CA141),
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(30.0),
+                                // Text(
+                                //   "Rent : ₹${propertyDetail!.expectedRent}/month ",
+                                //   style: AppTextStyles.rentLabel,
+                                // ),
+                                // Text(
+                                //   "Deposit : ₹${propertyDetail!.expectedDeposit}/-",
+                                //   style: AppTextStyles.rentLabel,
+                                // ),
+                                Expanded(
+                                  child: Container(
+                                    //height: 99,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 5, vertical: 14),
+                                    //width: MediaQuery.of(context).size.width * 0.45,
+                                    decoration: BoxDecoration(
+                                        //border: Border.all(color: Colors.orange),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black12,
+                                            blurRadius: 4,
+                                            offset: Offset(0, 2),
+                                          ),
+                                        ],
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Color(0xFFFFFAF5)),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceAround,
+                                      children: [
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.end,
+                                              children: [
+                                                SvgPicture.asset(
+                                                    'assets/rent_.svg',
+                                                    height: 30,
+                                                    width: 25),
+                                                SizedBox(width: 4),
+                                                Text("Rent",
+                                                    style: TextStyle(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.black,
+                                                        fontSize: 16)),
+                                              ],
+                                            ),
+                                            SizedBox(height: 8),
+                                            RichText(
+                                              text: TextSpan(
+                                                children: [
+                                                  TextSpan(
+                                                    text:
+                                                        "₹${propertyDetail!.expectedRent}",
+                                                    style: TextStyle(
+                                                        color: Colors.orange,
+                                                        fontSize: 13.px,
+                                                        fontWeight:
+                                                            FontWeight.bold),
+                                                  ),
+                                                  TextSpan(
+                                                    text: '/M',
+                                                    style: TextStyle(
+                                                        fontSize: 13.px,
+                                                        fontWeight:
+                                                            FontWeight.normal,
+                                                        color: Colors.black),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                            //Text("₹${propertyDetail!.expectedRent}/M", style: TextStyle(fontSize: 13.px, fontWeight: FontWeight.bold, color: Colors.black)),
+                                          ],
+                                        ),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            Container(
+                                              width: 77,
+                                              decoration: BoxDecoration(
+                                                color: Colors.orange
+                                                    .withOpacity(0.1),
+                                                //border: Border.all(color: Colors.orange),
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                              ),
+                                              child: Column(
+                                                children: [
+                                                  Text("Maintenance",
+                                                      style: TextStyle(
+                                                          fontSize: 11.px,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Color(
+                                                              0XFFC36420))),
+                                                  Text(
+                                                      "₹${propertyDetail!.maintenance}/M",
+                                                      style: TextStyle(
+                                                          fontSize: 11.px,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Colors.black)),
+                                                ],
+                                              ),
+                                            ),
+                                            SizedBox(height: 8),
+                                            Container(
+                                              width: 77,
+                                              decoration: BoxDecoration(
+                                                color: Colors.orange
+                                                    .withOpacity(0.1),
+                                                //border: Border.all(color: Colors.orange),
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                              ),
+                                              child: Column(
+                                                children: [
+                                                  Text("Deposit",
+                                                      style: TextStyle(
+                                                          fontSize: 11.px,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Color(
+                                                              0XFFC36420))),
+                                                  Text(
+                                                      "₹${propertyDetail!.expectedDeposit}",
+                                                      style: TextStyle(
+                                                          fontSize: 11.px,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Colors.black)),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        )
+                                      ],
                                     ),
                                   ),
-                                  child: Center(
-                                    child: Row(
+                                ),
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    height: 99,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 5, vertical: 10),
+                                    //width: MediaQuery.of(context).size.width * 0.47,
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: Color(0xFFEBF0FF)),
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Color(0xFFEBF0FF)),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          '${propertyDetail!.overallRating}',
-                                          style: AppTextStyles.buttonText,
+                                        propertyDetail!.bedroom != null
+                                            ? Text(
+                                                "BHK Type : ${propertyDetail!.category == "Home" ? propertyDetail!.bedroom!.name + " " : ""}",
+                                                style: TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colors.black,
+                                                    fontSize: 11))
+                                            : SizedBox.shrink(),
+                                        if (propertyDetail!.size != null)
+                                          Text(
+                                              "Built-up Area : ${propertyDetail!.size!.replaceAll("sqft", "Sq.ft")}",
+                                              style: TextStyle(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.black,
+                                                  fontSize: 11)),
+                                        SizedBox(height: 4),
+                                        Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                            propertyDetail!.bedrooms != null
+                                                ? FeatureCard1(
+                                                    icon: 'assets/bed.svg',
+                                                    label: propertyDetail!
+                                                                .bedrooms !=
+                                                            null
+                                                        ? propertyDetail!
+                                                            .bedrooms
+                                                            .toString()
+                                                        : '0',
+                                                    type: 'Bedroom',
+                                                  )
+                                                : FeatureCard1(
+                                                    icon: propertyAge!.icon,
+                                                    label: '',
+                                                    type: propertyAge!.name,
+                                                  ),
+                                            SizedBox(width: 4),
+
+                                            // FeatureCard1(
+                                            //     icon: 'assets/bath.svg',
+                                            //     label: propertyDetail!.bathrooms!=null?
+                                            //     propertyDetail!.bathrooms.toString():'0', type: 'Bathroom',),
+                                            // SizedBox(
+                                            //   width: 2
+                                            // ),
+                                            FeatureCard1(
+                                              icon: 'assets/furniching.svg',
+                                              label:
+                                                  propertyDetail!.furnishing ==
+                                                          1
+                                                      ? 'Fully'
+                                                      : propertyDetail!
+                                                                  .furnishing ==
+                                                              2
+                                                          ? 'Semi'
+                                                          : 'Un',
+                                              type: 'Furnishing',
+                                            ),
+                                            SizedBox(
+                                              width: 4,
+                                            ),
+                                            //  FeatureCard1(
+                                            //                                            icon: overviewItems!.last.icon!,
+                                            //                                            label: overviewItems!.last.name, type: '',),
+                                          ],
                                         ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Image.asset('assets/sampleUse/star.png')
                                       ],
                                     ),
                                   ),
                                 ),
                               ],
                             ),
-                          ],
-                        ),
-                      ),
-                      // SizedBox(height: 10,),
-                      if (propertyDetail!.expectedRent != null &&
-                          propertyDetail!.expectedDeposit != null)
+                          ),
+
                         Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12.0, vertical: 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Rent : ₹${propertyDetail!.expectedRent}/month ",
-                                style: AppTextStyles.rentLabel,
-                              ),
-                              Text(
-                                "Deposit : ₹${propertyDetail!.expectedDeposit}/-",
-                                style: AppTextStyles.rentLabel,
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (propertyDetail!.maintenance != null &&
-                          propertyDetail!.facing != null)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12.0,
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (propertyDetail!.maintenance!.isNotEmpty)
-                                Text(
-                                  "Maintenance : ₹${propertyDetail!.maintenance}/month",
-                                  style: AppTextStyles.rentLabel,
-                                ),
-                              Text(
-                                "Facing : ${propertyDetail!.facing}",
-                                style: AppTextStyles.rentLabel,
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (propertyDetail!.category == "Home")
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12.0, vertical: 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "Preferred Tenants: ${propertyDetail!.tenantType!.name}",
-                                style: AppTextStyles.rentLabel,
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (propertyDetail!.category == "PG")
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12.0, vertical: 5),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                "PG type : ${propertyDetail!.preferredGender}",
-                                style: AppTextStyles.rentLabel,
-                              ),
-                            ],
-                          ),
-                        ),
-                      if (propertyDetail!.category == "PG") Divider(),
-                      if (propertyDetail!.category == "PG")
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 5),
+                              horizontal: 8, vertical: 8),
                           child: Container(
-                            height: 255, // Adjust based on your design
-                            // color: AppColors.secondary_color.withOpacity(0.3),
-                            child: Column(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFEBF0FF),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Wrap(
+                              spacing: 16, // space between items horizontally
+                              runSpacing: 8, // space between lines
                               children: [
-                                Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    'Available Room types',
-                                    style: AppTextStyles.rentLabel,
-                                  ),
-                                ),
-                                Expanded(
-                                  child: ListView.builder(
-                                    // shrinkWrap: true,
-                                    scrollDirection: Axis.horizontal,
-                                    itemCount:
-                                        propertyDetail!.roomCategory!.length,
-                                    itemBuilder: (context, index) {
-                                      String category =
-                                          propertyDetail!.roomCategory![index];
-                                      String rent = propertyDetail!
-                                          .pgRent![index]
-                                          .split('-')[0];
-                                      String deposit = propertyDetail!
-                                          .pgDeposit![index]
-                                          .split('-')[0];
-                                      String lastNumberInRent = propertyDetail!
-                                          .pgDeposit![index]
-                                          .split('-')
-                                          .last;
-                                      bool isOthers = propertyDetail!
-                                          .roomCategory![index]
-                                          .contains('Others');
-                                      String rentLabel;
-                                      if (category == "Single") {
-                                        rentLabel = "Rent";
-                                      } else if (category == "Double" ||
-                                          category == "Triple" ||
-                                          category == "Others") {
-                                        rentLabel = "Rent per bed";
-                                      } else {
-                                        rentLabel =
-                                            "Rent"; // Default label in case of unexpected category
-                                      }
-
-                                      String getCategoryImage(String category) {
-                                        switch (category) {
-                                          case 'Single':
-                                            return 'assets/pg/single.png'; // Example asset image for Single category
-                                          case 'Double':
-                                            return 'assets/pg/double.png'; // Example asset image for Double category
-                                          case 'Triple':
-                                            return 'assets/pg/triple.png'; // Example asset image for Triple category
-                                          case 'Others':
-                                            return 'assets/pg/others.png'; // Example asset image for Others category
-                                          default:
-                                            return 'assets/pg/single.png'; // Default image
-                                        }
-                                      }
-
-                                      return Card(
-                                        borderOnForeground: false,
-                                        //  color: AppColors.secondary_color.withOpacity(0.5),
-                                        //  surfaceTintColor: AppColors.secondary_color,
-                                        color: Colors.white,
-                                        elevation: 15,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(15),
+                                // Gated Community
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    SvgPicture.asset('assets/gated.svg',
+                                        height: 20,
+                                        width: 20,
+                                        color: Colors.indigo),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                        "${propertyDetail!.community} Community",
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          color: Color(
+                                            0XFF0A053F,
+                                          ),
+                                        )
+                                        //nst TextStyle(fontSize: 12, color: Color(0XFF0A053F)),
                                         ),
-                                        child: Container(
-                                          width: 300,
-                                          // padding: const EdgeInsets.all(12.0),
-                                          decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              // border: Border.all(
-                                              //     color: Colors.black),
-                                              borderRadius:
-                                                  BorderRadius.circular(15)),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Container(
-                                                height: 150,
-                                                child: Stack(
-                                                  children: [
-                                                    ClipRRect(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              10),
-                                                      child: Image.asset(
-                                                        getCategoryImage(
-                                                            category), // Use the category-based asset image
-                                                        height: 200,
-                                                        width: MediaQuery.of(
-                                                                context)
-                                                            .size
-                                                            .width,
-                                                        fit: BoxFit.fill,
+                                  ],
+                                ),
+
+                                // Family Preferred
+                                if (propertyDetail!.category == "Home")
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.asset('assets/prefred.svg',
+                                          height: 18,
+                                          width: 18,
+                                          color: Colors.indigo),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                          "${propertyDetail!.tenantType!.name}",
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(
+                                              0XFF0A053F,
+                                            ),
+                                          )),
+                                    ],
+                                  ),
+                                if (propertyDetail!.category == "PG")
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.asset('assets/prefred.svg',
+                                          height: 20,
+                                          width: 20,
+                                          color: Colors.indigo),
+                                      const SizedBox(width: 6),
+                                      Text("${propertyDetail!.preferredGender}",
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(
+                                              0XFF0A053F,
+                                            ),
+                                          )),
+                                    ],
+                                  ),
+
+                                // Immediately Occupied
+                                availability != null
+                                    ? Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          SvgPicture.asset(
+                                              'assets/occupied.svg',
+                                              height: 20,
+                                              width: 20,
+                                              color: Colors.indigo),
+                                          const SizedBox(width: 6),
+                                          Text(availability!.name,
+                                              style: GoogleFonts.nunito(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w500,
+                                                color: Color(
+                                                  0XFF0A053F,
+                                                ),
+                                              ))
+                                        ],
+                                      )
+                                    : SizedBox.shrink(),
+
+                                // East Facing
+                                if (propertyDetail!.facing != null)
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.asset('assets/facing.svg',
+                                          height: 20,
+                                          width: 20,
+                                          color: Colors.indigo),
+                                      const SizedBox(width: 6),
+                                      Text("${propertyDetail!.facing}",
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(
+                                              0XFF0A053F,
+                                            ),
+                                          )),
+                                    ],
+                                  ),
+
+                                //assets/bed.svg
+                                if (propertyDetail!.category == "Home" ||
+                                    propertyDetail!.category == "PG")
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      SvgPicture.network(propertyAge!.icon,
+                                          height: 20,
+                                          width: 20,
+                                          color: Colors.indigo),
+                                      const SizedBox(width: 6),
+                                      Text("${propertyAge!.name}",
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(
+                                              0XFF0A053F,
+                                            ),
+                                          )),
+                                    ],
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        //                 Wrap(
+                        //   spacing: 12,
+                        //   runSpacing: 12,
+                        //   children: const [
+                        //     _featureChip(Icons.security, 'Gated Community'),
+                        //     _featureChip(Icons.family_restroom, 'Family preferred'),
+                        //     _featureChip(Icons.event_available, 'Immediately Occupied'),
+                        //     _featureChip(Icons.explore, 'East facing'),
+                        //   ],
+                        // ),
+                        // if ( propertyDetail!.facing != null)
+                        //   Padding(
+                        //     padding: const EdgeInsets.symmetric(
+                        //       horizontal: 12.0,
+                        //     ),
+                        //     child: Row(
+                        //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        //       crossAxisAlignment: CrossAxisAlignment.start,
+                        //       children: [
+                        //         if (propertyDetail!.maintenance!.isNotEmpty)
+                        //           Text(
+                        //             "Maintenance : ₹${propertyDetail!.maintenance}/month",
+                        //             style: AppTextStyles.rentLabel,
+                        //           ),
+                        //         Text(
+                        //           "Facing : ${propertyDetail!.facing}",
+                        //           style: AppTextStyles.rentLabel,
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // if (propertyDetail!.category == "Home")
+                        //   Padding(
+                        //     padding: const EdgeInsets.symmetric(
+                        //         horizontal: 12.0, vertical: 5),
+                        //     child: Row(
+                        //       mainAxisAlignment: MainAxisAlignment.start,
+                        //       crossAxisAlignment: CrossAxisAlignment.start,
+                        //       children: [
+                        //         Text(
+                        //           "Preferred Tenants: ${propertyDetail!.tenantType!.name}",
+                        //           style: AppTextStyles.rentLabel,
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // if (propertyDetail!.category == "PG")
+                        //   Padding(
+                        //     padding: const EdgeInsets.symmetric(
+                        //         horizontal: 12.0, vertical: 5),
+                        //     child: Row(
+                        //       mainAxisAlignment: MainAxisAlignment.start,
+                        //       crossAxisAlignment: CrossAxisAlignment.start,
+                        //       children: [
+                        //         Text(
+                        //           "PG type : ${propertyDetail!.preferredGender
+
+                        //           }",
+                        //           style: AppTextStyles.rentLabel,
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // if (propertyDetail!.category == "PG") Divider(),
+                        if (propertyDetail!.category == "PG")
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 5),
+                            child: Container(
+                              height: 255, // Adjust based on your design
+                              // color: AppColors.secondary_color.withOpacity(0.3),
+                              child: Column(
+                                children: [
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      'Available Room types',
+                                      style: AppTextStyles.rentLabel,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: ListView.builder(
+                                      // shrinkWrap: true,
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount:
+                                          propertyDetail!.roomCategory!.length,
+                                      itemBuilder: (context, index) {
+                                        String category = propertyDetail!
+                                            .roomCategory![index];
+                                        String rent = propertyDetail!
+                                            .pgRent![index]
+                                            .split('-')[0];
+                                        String deposit = propertyDetail!
+                                            .pgDeposit![index]
+                                            .split('-')[0];
+                                        String lastNumberInRent =
+                                            propertyDetail!.pgDeposit![index]
+                                                .split('-')
+                                                .last;
+                                        bool isOthers = propertyDetail!
+                                            .roomCategory![index]
+                                            .contains('Others');
+                                        String rentLabel;
+                                        if (category == "Single") {
+                                          rentLabel = "Rent";
+                                        } else if (category == "Double" ||
+                                            category == "Triple" ||
+                                            category == "Others") {
+                                          rentLabel = "Rent per bed";
+                                        } else {
+                                          rentLabel =
+                                              "Rent"; // Default label in case of unexpected category
+                                        }
+
+                                        String getCategoryImage(
+                                            String category) {
+                                          switch (category) {
+                                            case 'Single':
+                                              return 'assets/pg/single.png'; // Example asset image for Single category
+                                            case 'Double':
+                                              return 'assets/pg/double.png'; // Example asset image for Double category
+                                            case 'Triple':
+                                              return 'assets/pg/triple.png'; // Example asset image for Triple category
+                                            case 'Others':
+                                              return 'assets/pg/others.png'; // Example asset image for Others category
+                                            default:
+                                              return 'assets/pg/single.png'; // Default image
+                                          }
+                                        }
+
+                                        return Card(
+                                          borderOnForeground: false,
+                                          //  color: AppColors.secondary_color.withOpacity(0.5),
+                                          //  surfaceTintColor: AppColors.secondary_color,
+                                          color: Colors.white,
+                                          elevation: 15,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                          ),
+                                          child: Container(
+                                            width: 300,
+                                            // padding: const EdgeInsets.all(12.0),
+                                            decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                // border: Border.all(
+                                                //     color: Colors.black),
+                                                borderRadius:
+                                                    BorderRadius.circular(15)),
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Container(
+                                                  height: 150,
+                                                  child: Stack(
+                                                    children: [
+                                                      ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(10),
+                                                        child: Image.asset(
+                                                          getCategoryImage(
+                                                              category), // Use the category-based asset image
+                                                          height: 200,
+                                                          width: MediaQuery.of(
+                                                                  context)
+                                                              .size
+                                                              .width,
+                                                          fit: BoxFit.fill,
+                                                        ),
                                                       ),
-                                                    ),
-                                                    Positioned(
-                                                        top: 5,
-                                                        left: 5,
-                                                        child: Container(
-                                                          height: 25,
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal: 5,
-                                                                  vertical: 3),
-                                                          decoration: BoxDecoration(
-                                                              border: Border.all(
-                                                                  color: Colors
-                                                                      .white),
-                                                              color: AppColors
-                                                                  .secondary_color,
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .circular(
-                                                                          12)),
-                                                          child: Text(
-                                                            "₹$rent /month",
-                                                            style: AppTextStyles
-                                                                .rentWhite,
-                                                          ),
-                                                        )),
-                                                    Positioned(
-                                                      right: 5,
-                                                      top: 5,
-                                                      child: Row(
-                                                        children: [
-                                                          Icon(
-                                                            Icons.info_outline,
-                                                            size: 20,
-                                                          ),
-                                                          Text(
-                                                            "$lastNumberInRent rooms left",
-                                                            style: AppTextStyles
-                                                                .stepValue,
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                    if (category == "Others")
+                                                      Positioned(
+                                                          top: 5,
+                                                          left: 5,
+                                                          child: Container(
+                                                            height: 25,
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        5,
+                                                                    vertical:
+                                                                        3),
+                                                            decoration: BoxDecoration(
+                                                                border: Border.all(
+                                                                    color: Colors
+                                                                        .white),
+                                                                color: AppColors
+                                                                    .secondary_color,
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .circular(
+                                                                            12)),
+                                                            child: Text(
+                                                              "₹$rent /month",
+                                                              style:
+                                                                  AppTextStyles
+                                                                      .rentWhite,
+                                                            ),
+                                                          )),
                                                       Positioned(
                                                         right: 5,
-                                                        bottom: 5,
+                                                        top: 5,
                                                         child: Row(
                                                           children: [
                                                             Icon(
@@ -1709,911 +2266,974 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                               size: 20,
                                                             ),
                                                             Text(
-                                                              "Beds - ${propertyDetail!.pgbedrooms ?? ""}",
+                                                              "$lastNumberInRent rooms left",
                                                               style:
                                                                   AppTextStyles
-                                                                      .rentLabel,
+                                                                      .stepValue,
                                                             ),
                                                           ],
                                                         ),
-                                                      )
-                                                  ],
+                                                      ),
+                                                      if (category == "Others")
+                                                        Positioned(
+                                                          right: 5,
+                                                          bottom: 5,
+                                                          child: Row(
+                                                            children: [
+                                                              Icon(
+                                                                Icons
+                                                                    .info_outline,
+                                                                size: 20,
+                                                              ),
+                                                              Text(
+                                                                "Beds - ${propertyDetail!.pgbedrooms ?? ""}",
+                                                                style: AppTextStyles
+                                                                    .rentLabel,
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        )
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                              SizedBox(
-                                                height: 5,
-                                              ),
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 12),
-                                                child: Text(
-                                                  "${getFormattedCategory(category, propertyDetail!.propertyName)}",
-                                                  style:
-                                                      AppTextStyles.properptyName,
+                                                SizedBox(
+                                                  height: 5,
                                                 ),
-                                              ),
-                                              Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 12),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment
-                                                          .spaceBetween,
-                                                  children: [
-                                                    Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        SizedBox(height: 5),
-                                                        Row(
-                                                          children: [
+                                                Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 12),
+                                                  child: Text(
+                                                    "${getFormattedCategory(category, propertyDetail!.propertyName)}",
+                                                    style: AppTextStyles
+                                                        .properptyName,
+                                                  ),
+                                                ),
+                                                Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 12),
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Column(
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .start,
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          SizedBox(height: 5),
+                                                          Row(
+                                                            children: [
+                                                              Text(
+                                                                "Food preference:",
+                                                                style: AppTextStyles
+                                                                    .depositText,
+                                                              ),
+                                                              const SizedBox(
+                                                                  width: 5),
+
+                                                              // Check foodCategory and display the relevant icons
+                                                              if (propertyDetail!
+                                                                  .foodCategory!
+                                                                  .contains(
+                                                                      "Veg"))
+                                                                SvgPicture
+                                                                    .asset(
+                                                                  "assets/pg/Veg Icon.svg",
+                                                                  height: 13,
+                                                                  width: 133,
+                                                                ),
+                                                              // Icon(Icons.eco,
+                                                              //     color: Colors
+                                                              //         .green,
+                                                              //     size:
+                                                              //         20), // Veg icon
+
+                                                              if (propertyDetail!
+                                                                  .foodCategory!
+                                                                  .contains(
+                                                                      "Non-Veg"))
+                                                                Padding(
+                                                                  padding:
+                                                                      const EdgeInsets
+                                                                          .only(
+                                                                          left:
+                                                                              5.0),
+                                                                  child:
+                                                                      SvgPicture
+                                                                          .asset(
+                                                                    "assets/pg/Non-Veg Icon.svg",
+                                                                    height: 13,
+                                                                    width: 13,
+                                                                  ),
+                                                                ),
+                                                              if (propertyDetail!
+                                                                  .foodCategory!
+                                                                  .isEmpty)
+                                                                Text(
+                                                                  "No",
+                                                                  style: AppTextStyles
+                                                                      .depositText,
+                                                                )
+                                                            ],
+                                                          ),
+                                                          if (propertyDetail!
+                                                              .foodCategory!
+                                                              .isNotEmpty)
                                                             Text(
-                                                              "Food preference:",
+                                                              "${propertyDetail!.foodProvided!.isNotEmpty ? propertyDetail!.foodProvided!.join(', ') : "No"}",
                                                               style: AppTextStyles
                                                                   .depositText,
                                                             ),
-                                                            const SizedBox(
-                                                                width: 5),
-
-                                                            // Check foodCategory and display the relevant icons
-                                                            if (propertyDetail!
-                                                                .foodCategory!
-                                                                .contains(
-                                                                    "Veg"))
-                                                              SvgPicture.asset(
-                                                                "assets/pg/Veg Icon.svg",
-                                                                height: 13,
-                                                                width: 133,
-                                                              ),
-                                                            // Icon(Icons.eco,
-                                                            //     color: Colors
-                                                            //         .green,
-                                                            //     size:
-                                                            //         20), // Veg icon
-
-                                                            if (propertyDetail!
-                                                                .foodCategory!
-                                                                .contains(
-                                                                    "Non-Veg"))
-                                                              Padding(
-                                                                padding:
-                                                                    const EdgeInsets
-                                                                        .only(
-                                                                        left:
-                                                                            5.0),
-                                                                child:
-                                                                    SvgPicture
-                                                                        .asset(
-                                                                  "assets/pg/Non-Veg Icon.svg",
-                                                                  height: 13,
-                                                                  width: 13,
-                                                                ),
-                                                                // child: Icon(
-                                                                //     Icons
-                                                                //         .local_dining,
-                                                                //     color: Colors
-                                                                //         .red,
-                                                                //     size:
-                                                                //         20), // Non-Veg icon
-                                                              ),
-                                                            if (propertyDetail!
-                                                                .foodCategory!
-                                                                .isEmpty)
-                                                              Text(
-                                                                "No",
-                                                                style: AppTextStyles
-                                                                    .depositText,
-                                                              )
-                                                          ],
-                                                        ),
-                                                        //                  Text(
-                                                        //   "Food provided : ${propertyDetail!.foodCategory}",
-                                                        //   style: GoogleFonts.nunito(
-                                                        //       fontSize: 14.0,
-                                                        //       fontWeight:
-                                                        //           FontWeight.w600,
-                                                        //       color: Colors.black),
-                                                        // ),
-                                                        if (propertyDetail!
-                                                            .foodCategory!
-                                                            .isNotEmpty)
+                                                        ],
+                                                      ),
+                                                      Column(
+                                                        children: [
+                                                          SizedBox(height: 3),
                                                           Text(
-                                                            "${propertyDetail!.foodProvided!.isNotEmpty ? propertyDetail!.foodProvided!.join(', ') : "No"}",
+                                                            "Deposit",
                                                             style: AppTextStyles
                                                                 .depositText,
                                                           ),
-                                                      ],
-                                                    ),
-                                                    Column(
-                                                      children: [
-                                                        SizedBox(height: 3),
-                                                        Text(
-                                                          "Deposit",
-                                                          style: AppTextStyles
-                                                              .depositText,
-                                                        ),
-                                                        Text(
-                                                          "₹$deposit /-",
-                                                          style: AppTextStyles
-                                                              .depositText,
-                                                        ),
-                                                      ],
-                                                    )
-                                                  ],
+                                                          Text(
+                                                            "₹$deposit /-",
+                                                            style: AppTextStyles
+                                                                .depositText,
+                                                          ),
+                                                        ],
+                                                      )
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                      );
-                                    },
+                                        );
+                                      },
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
+                        SizedBox(
+                          height: 10,
                         ),
+                        // if (propertyDetail!.propertyVerifications.isNotEmpty &&
+                        //     propertyDetail!.propertyVerifications.first.status ==
+                        //         1)
+                        //   Divider(),
 
-                      // Padding(
-                      //   padding: const EdgeInsets.symmetric(
-                      //       horizontal: 12.0, vertical: 5),
-                      //   child: Align(
-                      //     alignment: Alignment.centerLeft,
-                      //     child: Text(
-                      //       "Property type : ${propertyDetail!.propertyType.type} ",
-                      //       style: GoogleFonts.nunito(
-                      //           fontSize: 15.0,
-                      //           fontWeight: FontWeight.w600,
-                      //           color: Colors.black),
-                      //     ),
-                      //   ),
-                      // ),
-                      // if (propertyDetail!.community != null &&
-                      //     propertyDetail!.community.toString().trim() != "")
-                      //   Padding(
-                      //     padding: const EdgeInsets.symmetric(
-                      //         horizontal: 12.0, vertical: 5),
-                      //     child: Align(
-                      //       alignment: Alignment.centerLeft,
-                      //       child: Text(
-                      //         "Community : ${propertyDetail!.community} ",
-                      //         style: GoogleFonts.nunito(
-                      //             fontSize: 15.0,
-                      //             fontWeight: FontWeight.w600,
-                      //             color: Colors.black),
-                      //       ),
-                      //     ),
-                      //   ),
-                      //  if (propertyDetail!.category == "PG")
-
-                      //     Divider(),
-
-                      SizedBox(
-                        height: 10,
-                      ),
-                      if (propertyDetail!.propertyVerifications.isNotEmpty &&
-                          propertyDetail!.propertyVerifications.first.status ==
-                              1)
-                        Divider(),
-
-                      if (propertyDetail!.propertyVerifications.isNotEmpty &&
-                          propertyDetail!.propertyVerifications.first.status ==
-                              1)
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 5.0),
-                          child: Text(
-                            'Owner  info ',
-                            style: AppTextStyles.heading16,
-                          ),
-                        ),
-                      if (propertyDetail!.propertyVerifications.isNotEmpty &&
-                          propertyDetail!.propertyVerifications.first.status ==
-                              1)
-                        Card(
-                          // shadowColor: Colors.blueAccent,
-                          elevation: 30,
-                          semanticContainer: false,
-                          color: Colors.white,
-                          surfaceTintColor: AppColors.primary_color,
-                          child: Container(
-                            // height: 120,
-                            width: MediaQuery.of(context).size.width,
+                        if (propertyDetail!.propertyVerifications.isNotEmpty &&
+                            propertyDetail!
+                                    .propertyVerifications.first.status ==
+                                1)
+                          Padding(
                             padding: EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 10),
-                            decoration: BoxDecoration(
-                                gradient: LinearGradient(colors: [
-                                  AppColors.primary_color,
-                                  AppColors.primary_color.withOpacity(0.5),
-                                ]),
-                                //  color: AppColors.primary_color,
-                                borderRadius: BorderRadius.circular(8)),
-
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                CircleAvatar(
-                                  radius: 45,
-                                  backgroundColor: AppColors.secondary_color
-                                      .withOpacity(0.3),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(45),
-                                    child: CachedNetworkImage(
-                                      fit: BoxFit.cover,
-                                      imageUrl:
-                                          propertyDetail!.user!.profileimages ??
+                                horizontal: 8.0, vertical: 5.0),
+                            child: Text(
+                              'Owner Info',
+                              style: AppTextStyles.heading16,
+                            ),
+                          ),
+                        if (propertyDetail!.propertyVerifications.isNotEmpty &&
+                            propertyDetail!
+                                    .propertyVerifications.first.status ==
+                                1)
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 5.0),
+                            child: Card(
+                              elevation: 4,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                side: BorderSide(color: Colors.orange),
+                              ),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 5, vertical: 12),
+                                decoration: BoxDecoration(
+                                  color: Color(
+                                      0xffFFE6C3), // Light orange background
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 30,
+                                      backgroundColor: Colors.blue.shade100,
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(30),
+                                        child: CachedNetworkImage(
+                                          imageUrl: propertyDetail!
+                                                  .user!.profileimages ??
                                               "",
-                                      errorWidget: (context, url, error) =>
-                                          Center(
-                                        child: Icon(
-                                          Icons.person,
-                                          color: Colors.black,
+                                          fit: BoxFit.cover,
+                                          errorWidget: (context, url, error) =>
+                                              Icon(
+                                            Icons.person,
+                                            color: Colors.black,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                                // SizedBox(
-                                //   width: 10,
-                                // ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        Icon(
-                                          Icons.person_2,
-                                          size: 20,
-                                          color: Colors.black,
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          "${propertyDetail!.user!.name ?? ""}",
-                                          style: AppTextStyles.paragraph14Black,
-                                        ),
-                                      ],
+                                    SizedBox(width: 4),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            "${propertyDetail!.user!.name ?? ""}",
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w600,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            "Mail: ${propertyDetail!.user!.email ?? ""}",
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                              color: Color(0xff262626),
+                                            ),
+                                          ),
+                                          const SizedBox(height: 2),
+                                          Text(
+                                            "Ph: +91${propertyDetail!.user!.mobileNo ?? ""}",
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w500,
+                                              color: Color(0xff262626),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                    SizedBox(
-                                      height: 6,
-                                    ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      children: [
-                                        Icon(
-                                          Icons.mail,
-                                          size: 20,
-                                          color: Colors.black,
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          "${propertyDetail!.user!.email ?? ""}",
-                                          style: AppTextStyles.heading16,
-                                        ),
-                                      ],
-                                    ),
-                                    SizedBox(
-                                      height: 6,
-                                    ),
-                                    Row(
-                                      children: [
-                                        Icon(
-                                          Icons.mobile_friendly,
-                                          size: 20,
-                                          color: Colors.black,
-                                        ),
-                                        SizedBox(
-                                          width: 5,
-                                        ),
-                                        Text(
-                                          "${propertyDetail!.user!.mobileNo ?? ""}",
-                                          style: AppTextStyles.heading16,
-                                        ),
-                                      ],
-                                    )
-                                    // SizedBox(
-                                    //   height: 6,
-                                    // ),
-                                  ],
-                                ),
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  children: [
-                                    // SizedBox(
-                                    //   width: 10,
-                                    // ),
-                                    GestureDetector(
-                                      onTap: () {
+                                    ElevatedButton(
+                                      onPressed: () {
                                         _makePhoneCall(
                                             '${propertyDetail!.user!.mobileNo}');
                                       },
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 5, vertical: 5),
-                                        decoration: BoxDecoration(
-                                            color: AppColors.secondary_color,
-                                            borderRadius:
-                                                BorderRadius.circular(3)),
-                                        child: Transform.rotate(
-                                          angle: 360,
-                                          child: Icon(
-                                            AntDesign.phone_outline,
-                                            color: Colors.white,
-                                          ),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: Colors.orange,
+                                        foregroundColor: Colors.white,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(6),
                                         ),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 12),
                                       ),
-                                    ),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                                    GestureDetector(
-                                      onTap: () {
-                                        _openWhatsApp(
-                                            '${propertyDetail!.user!.mobileNo}');
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal: 5, vertical: 5),
-                                        decoration: BoxDecoration(
-                                            color: Colors.grey[200],
-                                            borderRadius:
-                                                BorderRadius.circular(3)),
-                                        child: Icon(
-                                          AntDesign.whats_app_outline,
-                                          color: Colors.green,
-                                        ),
-                                      ),
+                                      child: const Text("Call now"),
                                     ),
                                   ],
-                                )
+                                ),
+                              ),
+                            ),
+                          ),
+
+                        // if (propertyDetail!.propertyVerifications.isNotEmpty &&
+                        //     propertyDetail!.propertyVerifications.first.status ==
+                        //         1)
+                        //   Divider(),
+                        if (propertyDetail!.propertyVerifications.isNotEmpty &&
+                            propertyDetail!
+                                    .propertyVerifications.first.status ==
+                                1)
+                          SizedBox(
+                            height: 10,
+                          ),
+                        // if (propertyDetail!.propertyVerifications.isEmpty)
+                        //   Divider(),
+
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 15.0, vertical: 5.0),
+                          child: Text(
+                            'Amenities',
+                            style: AppTextStyles.heading16,
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+
+                        //  if ( propertyDetail!.category != "PG" )
+
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                        //   child: Wrap(
+                        //     direction: Axis.horizontal,
+                        //     alignment: WrapAlignment.start,
+                        //     crossAxisAlignment: WrapCrossAlignment.start,
+                        //     spacing: 35.0,
+                        //     runSpacing: 15.0,
+                        //     children: List.generate(
+                        //       overviewItems!.length,
+                        //       (index) => IntrinsicWidth(
+                        //           child: Row(
+                        //         mainAxisAlignment: MainAxisAlignment.center,
+                        //         mainAxisSize: MainAxisSize.min,
+                        //         children: [
+                        //           // Image.asset(
+                        //           //   overviewItems[index].,
+                        //           // height: 30,
+                        //           // width: 22,
+                        //           // ),
+                        // SvgPicture.network(
+                        //   overviewItems![index].icon!,
+                        //   height: 25,
+                        //   width: 22,
+                        // ),
+
+                        //           const SizedBox(width: 8.0),
+                        //           Text(
+                        //             overviewItems![index].name,
+                        //             style: GoogleFonts.nunito(
+                        //                 fontSize: 15.0,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 color: Colors.black),
+                        //           ),
+                        //         ],
+                        //       )),
+                        //     ),
+                        //   ),
+                        // )
+
+                        // else
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                          child: Container(
+                              padding: EdgeInsets.symmetric(
+                                  vertical: 8, horizontal: 8),
+                              decoration: BoxDecoration(
+                                  border: Border.all(color: Color(0xFFEBF0FF)),
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: Color(0xFFEBF0FF)),
+                              child: Wrap(
+                                spacing: 8.0,
+                                runSpacing: 8.0,
+                                children: overviewItems!
+                                    .expand((innerList) =>
+                                        innerList) // Flatten List<List<Availabilities>> to List<Availabilities>
+                                    .map((item) {
+                                  return Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 8),
+                                    decoration: BoxDecoration(
+                                      border:
+                                          Border.all(color: Color(0XFFC4D1FF)),
+                                      borderRadius: BorderRadius.circular(4),
+                                      color: const Color(0xFFF8F9FC),
+                                    ),
+                                    child: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SvgPicture.network(
+                                          item.icon!,
+                                          height: 20,
+                                          width: 20,
+                                        ),
+                                        const SizedBox(width: 3.0),
+                                        Text(
+                                          item.name!,
+                                          style: AppTextStyles.properptyType,
+                                        ),
+                                      ],
+                                    ),
+                                  );
+                                }).toList(),
+                              )),
+                        ),
+
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                        //   child: Wrap(
+                        //     direction: Axis.horizontal,
+                        //     alignment: WrapAlignment.start,
+                        //     crossAxisAlignment: WrapCrossAlignment.start,
+                        //     spacing: 35.0,
+                        //     runSpacing: 15.0,
+                        //     children: List.generate(
+                        //       overviewItems!.length,
+                        //       (index) => IntrinsicWidth(
+                        //           child: Row(
+                        //         mainAxisAlignment: MainAxisAlignment.center,
+                        //         mainAxisSize: MainAxisSize.min,
+                        //         children: [
+                        //           // Image.asset(
+                        //           //   overviewItems[index].,
+                        //           // height: 30,
+                        //           // width: 22,
+                        //           // ),
+                        //           SvgPicture.network(
+                        //             overviewItems![index].icon!,
+                        //             height: 25,
+                        //             width: 22,
+                        //           ),
+
+                        //           const SizedBox(width: 8.0),
+                        //           Text(
+                        //             overviewItems![index].name,
+                        //             style: GoogleFonts.nunito(
+                        //                 fontSize: 15.0,
+                        //                 fontWeight: FontWeight.w600,
+                        //                 color: Colors.black),
+                        //           ),
+                        //         ],
+                        //       )),
+                        //     ),
+                        //   ),
+                        // ),
+                        SizedBox(
+                          height: 12,
+                        ),
+                        //ivider(),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 15.0, vertical: 5.0),
+                          child: Text(
+                            'Nearest public facilities',
+                            style: GoogleFonts.nunito(
+                                fontSize: 16.0, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 5,
+                        ),
+                        Padding(
+                          padding:
+                              const EdgeInsets.only(left: 5.0, bottom: 0.0),
+                          child: Container(
+                            height: 50,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: nearbyPlaces.length,
+                              separatorBuilder: (context, index) {
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 18.0),
+                                  child: Container(
+                                    color: Color.fromRGBO(149, 152, 154, 1),
+                                    height: 5,
+                                    width: 2,
+                                  ),
+                                );
+                              },
+                              itemBuilder: (context, index) {
+                                return Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  // height: 55,
+                                  padding: EdgeInsets.symmetric(horizontal: 14),
+                                  // width: 157,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      CachedNetworkImage(
+                                        imageUrl: nearbyPlaces[index].image,
+                                        errorWidget: (context, url, error) =>
+                                            Icon(Icons.error),
+                                        height: 45,
+                                        width: 32,
+                                      ),
+                                      // Image.asset(
+                                      //   nearbyPlaces[index].image,
+                                      // height: 30,
+                                      // width: 22,
+                                      // ),
+                                      const SizedBox(width: 5.0),
+                                      Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          SizedBox(
+                                            width: 150,
+                                            child: Text(
+                                              "${nearbyPlaces[index].name}",
+                                              overflow: TextOverflow.ellipsis,
+                                              style: GoogleFonts.nunito(
+                                                color: Color(0xff828282),
+                                                fontSize: 14.0,
+                                                fontWeight: FontWeight.w500,
+                                              ),
+                                            ),
+                                          ),
+                                          Text(
+                                              "${nearbyPlaces[index].distance} Mtrs"),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                        Divider(),
+                        if (propertyDetail!.disabled_person == "true")
+                          SizedBox(
+                            height: 10,
+                          ),
+
+                        if (propertyDetail!.disabled_person == "true")
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                height: 10,
+                              ),
+                              Padding(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 15.0, vertical: 5.0),
+                                child: Text(
+                                  'Facilities for Physically Challenged',
+                                  style: AppTextStyles.properptyName,
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 5.0,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12.0, vertical: 5),
+                                child: GalleryImage(
+                                  titleGallery: "",
+                                  imageUrls: phisically_challenged__urlList,
+                                  numOfShowImages:
+                                      phisically_challenged__urlList.length >= 4
+                                          ? 4
+                                          : phisically_challenged__urlList
+                                              .length,
+                                  showListInGalley: true,
+                                  textStyleOfNumberWidget: GoogleFonts.nunito(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.white),
+                                  showAppBar: true,
+                                  crossAxisCount: 4,
+                                ),
+                              ),
+                            ],
+                          ),
+                        if (propertyDetail!.disabled_person == "true")
+                          SizedBox(
+                            height: 10,
+                          ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 15.0, vertical: 5.0),
+                          child: Text(
+                            'Address & Location on map',
+                            style: AppTextStyles.properptyName,
+                          ),
+                        ),
+
+                        if (propertyDetail!.propertyVerifications.isNotEmpty &&
+                            propertyDetail!
+                                    .propertyVerifications.first.status ==
+                                1)
+                          Container(
+                            height: 80,
+                            // color: Color(0xFFFFE6C3),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 8),
+
+                            child: Stack(
+                              children: [
+                                Align(
+                                  alignment: Alignment.bottomCenter,
+                                  child: Container(
+                                    width: MediaQuery.of(context).size.width,
+                                    // margin: const EdgeInsets.only(top: 8),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 10),
+                                    decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Color(0xFFFFE6C3)), //
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 10),
+                                      child: Text(
+                                        "Landmark : ${propertyDetail!.location.landmark}",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black87, fontSize: 10),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                Container(
+                                  width: MediaQuery.of(context).size.width,
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 10),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      boxShadow: [
+                                        BoxShadow(
+                                            color: Colors.orange.shade50,
+                                            blurRadius: 6
+                                      )],
+                                      color: Colors.orange.shade50),
+                                  child: Text(
+                                    "${propertyDetail!.location.address}, ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
+                                    style: GoogleFonts.nunito(
+                                        color: Colors.black, fontSize: 12),
+                                  ),
+                                ),
+                                // Container()
+                              ],
+                            ),
+                          )
+                        else
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 8.0, vertical: 8),
+                            child: Wrap(
+                              spacing:
+                                  //  propertyDetail!
+                                  //             .propertyVerifications.isNotEmpty &&
+                                  //         propertyDetail!.propertyVerifications.first
+                                  //                 .status ==
+                                  //             1
+                                  //     ? 0
+                                  //     :
+                                  4,
+                              runSpacing: 0,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 6, vertical: 10),
+                                  decoration: BoxDecoration(
+                                    color:
+                                        //  propertyDetail!.propertyVerifications
+                                        //             .isNotEmpty &&
+                                        //         propertyDetail!.propertyVerifications
+                                        //                 .first.status ==
+                                        //             1
+                                        //     ? Color(0xFFFFE6C3)
+                                        //     :
+                                        Colors.grey.shade200, // light grey
+                                    borderRadius: BorderRadius.circular(8),
+                                  ),
+                                  child:
+                                      //  propertyDetail!
+                                      //             .propertyVerifications.isNotEmpty &&
+                                      //         propertyDetail!.propertyVerifications
+                                      //                 .first.status ==
+                                      //             1
+                                      // ? Text(
+                                      //     "${propertyDetail!.location.address}, ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
+                                      //     style: GoogleFonts.nunito(
+                                      //         color: Colors.black, fontSize: 12),
+                                      //   )
+                                      //     :
+                                      Text(
+                                    "${propertyDetail!.location.area}, ${propertyDetail!.location.city}",
+                                    style: GoogleFonts.nunito(
+                                        color: Colors.black, fontSize: 12),
+                                  ),
+                                ),
+                                if (propertyDetail!.location.landmark != null &&
+                                    propertyDetail!
+                                        .location.landmark!.isNotEmpty)
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 6, vertical: 10),
+                                    decoration: BoxDecoration(
+                                      color:
+
+                                          //  propertyDetail!.propertyVerifications
+                                          //             .isNotEmpty &&
+                                          //         propertyDetail!
+                                          //                 .propertyVerifications
+                                          //                 .first
+                                          //                 .status ==
+                                          //             1
+                                          //     ? Colors.orange.shade50
+                                          //     :
+
+                                          Colors.blue.shade100, // light blue
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      "Landmark : ${propertyDetail!.location.landmark}",
+                                      style: GoogleFonts.nunito(
+                                          color: Colors.black87, fontSize: 12),
+                                    ),
+                                  ),
                               ],
                             ),
                           ),
-                        ),
-                      if (propertyDetail!.propertyVerifications.isNotEmpty &&
-                          propertyDetail!.propertyVerifications.first.status ==
-                              1)
-                        Divider(),
-                      if (propertyDetail!.propertyVerifications.isNotEmpty &&
-                          propertyDetail!.propertyVerifications.first.status ==
-                              1)
-                        SizedBox(
-                          height: 10,
-                        ),
-                      if (propertyDetail!.propertyVerifications.isEmpty)
-                        Divider(),
-
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 15.0, vertical: 5.0),
-                        child: Text(
-                          'Amenities',
-                          style: AppTextStyles.heading16,
-                        ),
-                      ),
-                      SizedBox(
-                        height: 5,
-                      ),
-
-                      //  if ( propertyDetail!.category != "PG" )
-
-                      // Padding(
-                      //   padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                      //   child: Wrap(
-                      //     direction: Axis.horizontal,
-                      //     alignment: WrapAlignment.start,
-                      //     crossAxisAlignment: WrapCrossAlignment.start,
-                      //     spacing: 35.0,
-                      //     runSpacing: 15.0,
-                      //     children: List.generate(
-                      //       overviewItems!.length,
-                      //       (index) => IntrinsicWidth(
-                      //           child: Row(
-                      //         mainAxisAlignment: MainAxisAlignment.center,
-                      //         mainAxisSize: MainAxisSize.min,
-                      //         children: [
-                      //           // Image.asset(
-                      //           //   overviewItems[index].,
-                      //           // height: 30,
-                      //           // width: 22,
-                      //           // ),
-                      //           SvgPicture.network(
-                      //             overviewItems![index].icon!,
-                      //             height: 25,
-                      //             width: 22,
-                      //           ),
-
-                      //           const SizedBox(width: 8.0),
-                      //           Text(
-                      //             overviewItems![index].name,
-                      //             style: GoogleFonts.nunito(
-                      //                 fontSize: 15.0,
-                      //                 fontWeight: FontWeight.w600,
-                      //                 color: Colors.black),
-                      //           ),
-                      //         ],
-                      //       )),
-                      //     ),
-                      //   ),
-                      // )
-
-                      // else
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                        child: GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3, // 3 items per row
-                            mainAxisSpacing: 2.0, // Space between rows
-                            crossAxisSpacing: 3.0, // Space between columns
-                            childAspectRatio:
-                                1.3, // Adjust the aspect ratio as needed
-                          ),
-                          itemCount: overviewItems!.length,
-                          itemBuilder: (context, index) {
-                            return Card(
-                              elevation: 10,
-                              child: Container(
-                                padding: EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  color: Colors.white,
-                                ),
-                                height: 60,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    SvgPicture.network(
-                                      overviewItems![index].icon!,
-                                      height: 25,
-                                      width: 22,
-                                    ),
-                                    // const SizedBox(width: 8.0),
-                                    Text(
-                                      overviewItems![index].name,
-                                      textAlign: TextAlign.center,
-                                      style: AppTextStyles.properptyType,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-
-                      // Padding(
-                      //   padding: const EdgeInsets.symmetric(horizontal: 15.0),
-                      //   child: Wrap(
-                      //     direction: Axis.horizontal,
-                      //     alignment: WrapAlignment.start,
-                      //     crossAxisAlignment: WrapCrossAlignment.start,
-                      //     spacing: 35.0,
-                      //     runSpacing: 15.0,
-                      //     children: List.generate(
-                      //       overviewItems!.length,
-                      //       (index) => IntrinsicWidth(
-                      //           child: Row(
-                      //         mainAxisAlignment: MainAxisAlignment.center,
-                      //         mainAxisSize: MainAxisSize.min,
-                      //         children: [
-                      //           // Image.asset(
-                      //           //   overviewItems[index].,
-                      //           // height: 30,
-                      //           // width: 22,
-                      //           // ),
-                      //           SvgPicture.network(
-                      //             overviewItems![index].icon!,
-                      //             height: 25,
-                      //             width: 22,
-                      //           ),
-
-                      //           const SizedBox(width: 8.0),
-                      //           Text(
-                      //             overviewItems![index].name,
-                      //             style: GoogleFonts.nunito(
-                      //                 fontSize: 15.0,
-                      //                 fontWeight: FontWeight.w600,
-                      //                 color: Colors.black),
-                      //           ),
-                      //         ],
-                      //       )),
-                      //     ),
-                      //   ),
-                      // ),
-                      SizedBox(
-                        height: 12,
-                      ),
-                      Divider(),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 15.0, vertical: 5.0),
-                        child: Text(
-                          'Nearest public facilities',
-                          style: GoogleFonts.nunito(
-                              fontSize: 16.0, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                      SizedBox(
-                        height: 5,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 5.0, bottom: 0.0),
-                        child: Container(
-                          height: 50,
-                          child: ListView.separated(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: nearbyPlaces.length,
-                            separatorBuilder: (context, index) {
-                              return Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 18.0),
-                                child: Container(
-                                  color: Color.fromRGBO(149, 152, 154, 1),
-                                  height: 5,
-                                  width: 2,
-                                ),
-                              );
-                            },
-                            itemBuilder: (context, index) {
-                              return Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                // height: 55,
-                                padding: EdgeInsets.symmetric(horizontal: 14),
-                                // width: 157,
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    CachedNetworkImage(
-                                      imageUrl: nearbyPlaces[index].image,
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.error),
-                                      height: 45,
-                                      width: 32,
-                                    ),
-                                    // Image.asset(
-                                    //   nearbyPlaces[index].image,
-                                    // height: 30,
-                                    // width: 22,
-                                    // ),
-                                    const SizedBox(width: 5.0),
-                                    Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        SizedBox(
-                                          width: 150,
-                                          child: Text(
-                                            "${nearbyPlaces[index].name}",
-                                            overflow: TextOverflow.ellipsis,
-                                            style: GoogleFonts.nunito(
-                                              color: Color(0xff828282),
-                                              fontSize: 14.0,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
-                                        ),
-                                        Text(
-                                            "${nearbyPlaces[index].distance} Mtrs"),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      Divider(),
-                      if (propertyDetail!.disabled_person == "true")
-                        SizedBox(
-                          height: 10,
-                        ),
-
-                      if (propertyDetail!.disabled_person == "true")
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              height: 10,
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 15.0, vertical: 5.0),
-                              child: Text(
-                                'Facilities for Physically Challenged',
-                                style: AppTextStyles.properptyName,
-                              ),
-                            ),
-                            const SizedBox(
-                              height: 5.0,
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12.0, vertical: 5),
-                              child: GalleryImage(
-                                titleGallery: "",
-                                imageUrls: phisically_challenged__urlList,
-                                numOfShowImages:
-                                    phisically_challenged__urlList.length >= 4
-                                        ? 4
-                                        : phisically_challenged__urlList.length,
-                                showListInGalley: true,
-                                textStyleOfNumberWidget: GoogleFonts.nunito(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white),
-                                showAppBar: true,
-                                crossAxisCount: 4,
-                              ),
-                            ),
-                          ],
-                        ),
-                      if (propertyDetail!.disabled_person == "true")
-                        SizedBox(
-                          height: 10,
-                        ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                            horizontal: 15.0, vertical: 5.0),
-                        child: Text(
-                          'Address',
-                          style: AppTextStyles.properptyName,
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 15.0,
-                        ),
-                        child: Text(
-                          "${propertyDetail!.location.address}, ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city}, ${propertyDetail!.location.pincode}.\n${propertyDetail!.location.landmark ?? ""}",
-                          style: GoogleFonts.nunito(
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-
-                      Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 15.0,
-                        ),
-                        child: Text(
-                          'Location on map',
-                          style: AppTextStyles.properptyName,
-                        ),
-                      ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      // SizedBox(
-                      //   height: 10,
-                      // ),
-                      // Padding(
-                      //   padding: EdgeInsets.only(left: 12),
-                      //   child: Text(
-                      //     'Location',
-                      //     style: GoogleFonts.nunito(
-                      //         fontSize: 16.0, fontWeight: FontWeight.w600),
-                      //   ),
-                      // ),
-                      // SizedBox(
-                      //   height: 10,
-                      // ),
-                      Container(
-                        height: MediaQuery.sizeOf(context).height * 0.25,
-                        width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
-                            color: Colors.white,
-                            // border: Border.all(
-                            //     color:
-                            //         AppColors.secondary_color.withOpacity(0.3),
-                            //     width: 3),
-                            borderRadius:
-                                BorderRadius.all(Radius.circular(8.0))),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                          child: GoogleMap(
-                            initialCameraPosition: _initialPosition!,
-                            mapType: MapType.normal,
-                            onMapCreated: _onMapCreated,
-                            markers: marker != null ? {marker!} : {},
-                            zoomGesturesEnabled: true,
-                            scrollGesturesEnabled: propertyDetail!
-                                    .propertyVerifications.isNotEmpty &&
-                                propertyDetail!
-                                        .propertyVerifications[0].status ==
-                                    1,
-                            compassEnabled: true,
-                            rotateGesturesEnabled: true,
-                            mapToolbarEnabled: true,
-                            tiltGesturesEnabled: true,
-                            gestureRecognizers: propertyDetail!
+                        // SizedBox(
+                        //   height: 10,
+                        // ),
+                        // Padding(
+                        //   padding: EdgeInsets.only(left: 12),
+                        //   child: Text(
+                        //     'Location',
+                        //     style: GoogleFonts.nunito(
+                        //         fontSize: 16.0, fontWeight: FontWeight.w600),
+                        //   ),
+                        // ),
+                        // SizedBox(
+                        //   height: 10,
+                        // ),
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 10),
+                          child: Container(
+                            height: MediaQuery.sizeOf(context).height * 0.25,
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                                color: Colors.white,
+                                // border: Border.all(
+                                //     color:
+                                //         AppColors.secondary_color.withOpacity(0.3),
+                                //     width: 3),
+                                borderRadius:
+                                    BorderRadius.all(Radius.circular(0))),
+                            child: ClipRRect(
+                              borderRadius:
+                                  BorderRadius.all(Radius.circular(0)),
+                              child: GoogleMap(
+                                initialCameraPosition: _initialPosition!,
+                                mapType: MapType.normal,
+                                onMapCreated: _onMapCreated,
+                                markers: marker != null ? {marker!} : {},
+                                zoomGesturesEnabled: true,
+                                scrollGesturesEnabled: propertyDetail!
                                         .propertyVerifications.isNotEmpty &&
                                     propertyDetail!
                                             .propertyVerifications[0].status ==
-                                        1
-                                ? <Factory<OneSequenceGestureRecognizer>>{
-                                    Factory<OneSequenceGestureRecognizer>(
-                                      () => EagerGestureRecognizer(),
-                                    ),
-                                  }
-                                : <Factory<OneSequenceGestureRecognizer>>{},
-                            // gestureRecognizers:
-                            //     <Factory<OneSequenceGestureRecognizer>>[
-                            //   new Factory<OneSequenceGestureRecognizer>(
-                            //     () => new EagerGestureRecognizer(),
-                            //   ),
-                            // ].toSet(),
-                            zoomControlsEnabled: false,
-                            // onTap: (LatLng position) {
-                            //   setState(() {
-                            //     marker = Marker(
-                            //       markerId: MarkerId('selected-location'),
-                            //       position: position,
-                            //       draggable: true,
-                            //       onDragEnd:_onMarkerDragEnd,
-                            //     );
-                            //     _updateLocationDetails(position.latitude,position.longitude);
-                            //   });
-                            // },
-                          ),
-                        ),
-                      ),
-                      if (propertyDetail!.description != null &&
-                          propertyDetail!.description.toString().trim().length >
-                              0)
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 5.0),
-                          child: Text(
-                            'Other information',
-                            style: AppTextStyles.properptyName,
-                          ),
-                        ),
-                      if (propertyDetail!.description != null &&
-                          propertyDetail!.description.toString().trim().length >
-                              0)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20.0, vertical: 5),
-                          child: Text(
-                            '${propertyDetail!.description}',
-                            textAlign: TextAlign.left,
-                            style: GoogleFonts.nunito(
-                              color: Colors.black,
+                                        1,
+                                compassEnabled: true,
+                                rotateGesturesEnabled: true,
+                                mapToolbarEnabled: true,
+                                tiltGesturesEnabled: true,
+                                gestureRecognizers: propertyDetail!
+                                            .propertyVerifications.isNotEmpty &&
+                                        propertyDetail!.propertyVerifications[0]
+                                                .status ==
+                                            1
+                                    ? <Factory<OneSequenceGestureRecognizer>>{
+                                        Factory<OneSequenceGestureRecognizer>(
+                                          () => EagerGestureRecognizer(),
+                                        ),
+                                      }
+                                    : <Factory<OneSequenceGestureRecognizer>>{},
+                                // gestureRecognizers:
+                                //     <Factory<OneSequenceGestureRecognizer>>[
+                                //   new Factory<OneSequenceGestureRecognizer>(
+                                //     () => new EagerGestureRecognizer(),
+                                //   ),
+                                // ].toSet(),
+                                zoomControlsEnabled: false,
+                                // onTap: (LatLng position) {
+                                //   setState(() {
+                                //     marker = Marker(
+                                //       markerId: MarkerId('selected-location'),
+                                //       position: position,
+                                //       draggable: true,
+                                //       onDragEnd:_onMarkerDragEnd,
+                                //     );
+                                //     _updateLocationDetails(position.latitude,position.longitude);
+                                //   });
+                                // },
+                              ),
                             ),
                           ),
                         ),
-                      SizedBox(
-                        height: 10,
-                      ),
-                      if (propertyDetail!.reviews.length > 0)
-                        Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 5.0),
-                          child: Text(
-                            'Ratings & Reviews',
-                            style: AppTextStyles.properptyName,
+                        if (propertyDetail!.description != null &&
+                            propertyDetail!.description
+                                    .toString()
+                                    .trim()
+                                    .length >
+                                0)
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 15.0, vertical: 5.0),
+                            child: Text(
+                              'Owner’s note :',
+                              style: AppTextStyles.properptyName,
+                            ),
                           ),
-                        ),
-                      if (propertyDetail!.reviews.length > 0)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 20.0, vertical: 6),
-                          child: Column(
-                            children: [
-                              for (int i = 0;
-                                  i < propertyDetail!.reviews.length;
-                                  i++)
-                                Column(
-                                  children: [
-                                    NewReviewContainer(
-                                        image:
-                                            "${propertyDetail!.reviews[i].tenant.profile_images ?? ""}",
-                                        name:
-                                            "${propertyDetail!.reviews[i].tenant.firstName} ${propertyDetail!.reviews[i].tenant.lastName}",
-                                        rating:
-                                            propertyDetail!.reviews[i].rating,
-                                        review:
-                                            '${propertyDetail!.reviews[i].reviews}',
-                                        editable: false
-                                        // propertyDetail!.reviews[i].tenant.id! ==
-                                        //     currentUserId,
-                                        ),
-                                    if (propertyDetail!.reviews.length - 1 != i)
-                                      Divider()
-                                  ],
+                        if (propertyDetail!.description != null &&
+                            propertyDetail!.description
+                                    .toString()
+                                    .trim()
+                                    .length >
+                                0)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 15.0, vertical: 0),
+                            child: Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                // The main container with the description
+                                Container(
+                                  width: double.infinity,
+                                  decoration: BoxDecoration(
+                                    color: Color(
+                                        0xFFF3F1FF), // Light purple background
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  padding: const EdgeInsets.all(12),
+                                  child: Text(
+                                    propertyDetail!.description!,
+                                    style: GoogleFonts.nunito(
+                                      color: Colors.black,
+                                      fontSize: 14,
+                                    ),
+                                  ),
                                 ),
-                            ],
+                                // Quotation mark floating outside top-right corner
+                                Positioned(
+                                    top: -10,
+                                    right: 10,
+                                    child: SvgPicture.asset(
+                                      'assets/Quotation.svg',
+                                      width: 15,
+                                      height: 15,
+                                      color: Colors.indigo[900], // Dark blue
+                                    )
+                                    // Text(
+                                    //   ',,',
+                                    //   style: TextStyle(
+                                    //     fontSize: 28,
+                                    //     fontWeight: FontWeight.bold,
+                                    //     color: Colors.indigo[900], // Dark blue
+                                    //   ),
+                                    // ),
+                                    ),
+                              ],
+                            ),
                           ),
-                        ),
 
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      // Padding(
-                      //   padding: const EdgeInsets.symmetric(horizontal: 10.0),
-                      //   child: Container(
-                      //     padding: EdgeInsets.all(10.0),
-                      //     decoration: BoxDecoration(
-                      //       color: Colors.white,
-                      //       borderRadius: BorderRadius.circular(8.0),
-                      //     ),
-                      //     child: Column(
-                      //       children: [
-                      //         Row(
-                      //           crossAxisAlignment: CrossAxisAlignment.start,
-                      //           children: [
-                      //             // Profile image
-                      //             ClipRRect(
-                      //               borderRadius: BorderRadius.circular(8.0),
-                      //               child: Image.network(
-                      //                 'https://i.pinimg.com/564x/2f/26/0c/2f260c8ae22267ef889ff86e4ba25641.jpg', // Replace with actual image URL
-                      //                 height: 50.0,
-                      //                 width: 50.0,
-                      //                 fit: BoxFit.cover,
-                      //               ),
-                      //             ),
-                      //             SizedBox(width: 10.0),
-                      //             Column(
-                      //               mainAxisSize: MainAxisSize.min,
-                      //               crossAxisAlignment: CrossAxisAlignment.start,
-                      //               children: [
-                      //                 Text(
-                      //                   'Justin',
-                      //                   style: TextStyle(
-                      //                     fontWeight: FontWeight.w600,
-                      //                     fontSize: 14.0,
-                      //                   ),
-                      //                 ),
-                      //                 SizedBox(height: 5.0),
-                      //                 // Star rating
-                      //                 Row(
-                      //                   children: List.generate(5, (index) {
-                      //                     return Padding(
-                      //                       padding: const EdgeInsets.all(2.0),
-                      //                       child: Image.asset(
-                      //                           'assets/sampleUse/star.png'),
-                      //                     );
-                      //                   }),
-                      //                 ),
-                      //               ],
-                      //             ),
-                      //             // Column with name, rating, and description
-                      //           ],
-                      //         ),
-                      //         SizedBox(height: 5.0),
-                      //         Text(
-                      //           'when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has not only five centuries',
-                      //           style: TextStyle(
-                      //             fontSize: 14.0,
-                      //             color: Colors.black,
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // )
-                    ],
+                        SizedBox(
+                          height: 10,
+                        ),
+                        if (propertyDetail!.reviews.length > 0)
+                          Padding(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 15.0, vertical: 5.0),
+                            child: Text(
+                              'Reviews from previous tenants',
+                              style: AppTextStyles.properptyName,
+                            ),
+                          ),
+                        if (propertyDetail!.reviews.length > 0)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20.0, vertical: 6),
+                            child: Column(
+                              children: [
+                                for (int i = 0;
+                                    i < propertyDetail!.reviews.length;
+                                    i++)
+                                  Column(
+                                    children: [
+                                      NewReviewContainer(
+                                          image:
+                                              "${propertyDetail!.reviews[i].tenant.profile_images ?? ""}",
+                                          name:
+                                              "${propertyDetail!.reviews[i].tenant.firstName} ${propertyDetail!.reviews[i].tenant.lastName}",
+                                          rating:
+                                              propertyDetail!.reviews[i].rating,
+                                          review:
+                                              '${propertyDetail!.reviews[i].reviews}',
+                                          editable: false
+                                          // propertyDetail!.reviews[i].tenant.id! ==
+                                          //     currentUserId,
+                                          ),
+                                      if (propertyDetail!.reviews.length - 1 !=
+                                          i)
+                                        Divider()
+                                    ],
+                                  ),
+                              ],
+                            ),
+                          ),
+
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                        //   child: Container(
+                        //     padding: EdgeInsets.all(10.0),
+                        //     decoration: BoxDecoration(
+                        //       color: Colors.white,
+                        //       borderRadius: BorderRadius.circular(8.0),
+                        //     ),
+                        //     child: Column(
+                        //       children: [
+                        //         Row(
+                        //           crossAxisAlignment: CrossAxisAlignment.start,
+                        //           children: [
+                        //             // Profile image
+                        //             ClipRRect(
+                        //               borderRadius: BorderRadius.circular(8.0),
+                        //               child: Image.network(
+                        //                 'https://i.pinimg.com/564x/2f/26/0c/2f260c8ae22267ef889ff86e4ba25641.jpg', // Replace with actual image URL
+                        //                 height: 50.0,
+                        //                 width: 50.0,
+                        //                 fit: BoxFit.cover,
+                        //               ),
+                        //             ),
+                        //             SizedBox(width: 10.0),
+                        //             Column(
+                        //               mainAxisSize: MainAxisSize.min,
+                        //               crossAxisAlignment: CrossAxisAlignment.start,
+                        //               children: [
+                        //                 Text(
+                        //                   'Justin',
+                        //                   style: TextStyle(
+                        //                     fontWeight: FontWeight.w600,
+                        //                     fontSize: 14.0,
+                        //                   ),
+                        //                 ),
+                        //                 SizedBox(height: 5.0),
+                        //                 // Star rating
+                        //                 Row(
+                        //                   children: List.generate(5, (index) {
+                        //                     return Padding(
+                        //                       padding: const EdgeInsets.all(2.0),
+                        //                       child: Image.asset(
+                        //                           'assets/sampleUse/star.png'),
+                        //                     );
+                        //                   }),
+                        //                 ),
+                        //               ],
+                        //             ),
+                        //             // Column with name, rating, and description
+                        //           ],
+                        //         ),
+                        //         SizedBox(height: 5.0),
+                        //         Text(
+                        //           'when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has not only five centuries',
+                        //           style: TextStyle(
+                        //             fontSize: 14.0,
+                        //             color: Colors.black,
+                        //           ),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // )
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -2657,13 +3277,14 @@ class _PropertyDetailsState extends State<PropertyDetails>
 }
 
 class NewReviewContainer extends StatelessWidget {
-  const NewReviewContainer(
-      {super.key,
-      required this.image,
-      required this.name,
-      required this.rating,
-      required this.review,
-      required this.editable});
+  const NewReviewContainer({
+    super.key,
+    required this.image,
+    required this.name,
+    required this.rating,
+    required this.review,
+    required this.editable,
+  });
 
   final String image;
   final String name;
@@ -2674,131 +3295,161 @@ class NewReviewContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(30),
                 child: Container(
                   width: 60,
                   height: 60,
-                  color: Colors.grey[400],
-                  // padding: EdgeInsets.all(5),
+                  color: Colors.grey[300],
                   child: CachedNetworkImage(
                     imageUrl: image,
                     fit: BoxFit.cover,
-                    placeholder: (context, url) => CircularProgressIndicator(),
-                    errorWidget: (context, url, error) => Icon(Icons.person),
+                    placeholder: (context, url) =>
+                        const CircularProgressIndicator(),
+                    errorWidget: (context, url, error) =>
+                        const Icon(Icons.person),
                   ),
                 ),
               ),
-
-              // CircleAvatar(
-              //   radius: 30,
-              //   backgroundColor: Colors.grey.shade200,
-              //   child: CachedNetworkImage(
-              //     imageUrl: propertyDetail!
-              //         .reviews[i].tenant.profile_images!,
-              //     imageBuilder: (context, imageProvider) =>
-              //         CircleAvatar(
-              //       radius: 28,
-              //       backgroundImage: imageProvider,
-              //     ),
-              //     placeholder: (context, url) =>
-              //       CircularProgressIndicator(),
-              //   errorWidget: (context, url, error) =>
-              //       Icon(Icons.error),
-              //   ),
-              // ),
-              SizedBox(
-                width: 12,
-              ),
+              const SizedBox(width: 12),
               Expanded(
-                child: SizedBox(
-                  child: Text(
-                    name,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyles.rentLabel,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.rentLabel,
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      children: List.generate(5, (index) {
+                        if (index < rating.floor()) {
+                          return const Icon(Icons.star,
+                              color: Colors.amber, size: 20);
+                        } else if (index == rating.floor() &&
+                            rating % 1 >= 0.5) {
+                          return const Icon(Icons.star_half,
+                              color: Colors.amber, size: 20);
+                        } else {
+                          return const Icon(Icons.star_border,
+                              color: Colors.amber, size: 20);
+                        }
+                      }),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(
-                width: 12,
               ),
               if (editable)
                 InkWell(
                   onTap: () {
-                    // Navigator.push(
-                    //                     context,
-                    //                     MaterialPageRoute(
-                    //                         builder: (context) => PostRatings(
-                    //                               propertyImage: myEnrollments
-                    //                                   .property!
-                    //                                   .media[0]
-                    //                                   .filePath!,
-                    //                               propertyType: myEnrollments
-                    //                                   .property!
-                    //                                   .propertyType!
-                    //                                   .type!,
-                    //                               shortName: myEnrollments
-                    //                                   .property!.shortName!,
-                    //                               area: myEnrollments.property!
-                    //                                   .location!.street!,
-                    //                               city: myEnrollments.property!
-                    //                                   .location!.city!,
-                    //                               enrollmentId:
-                    //                                   myEnrollments.id!,
-                    //                               userType: 0,
-                    //                             )));
+                    // Edit action
                   },
-                  child: Container(
-                    padding: const EdgeInsets.only(right: 8),
+                  child: const Padding(
+                    padding: EdgeInsets.only(right: 8),
                     child: Icon(
                       Icons.edit_square,
-                      color: AppColors.secondary_color,
-                      //size: 24,
+                      color: Colors.blueGrey,
                     ),
                   ),
                 ),
-              Container(
-                padding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6),
-                  color: Colors.green,
-                ),
-                child: Row(
-                  children: [
-                    Text(
-                      '${rating}', //
-                      style: AppTextStyles.buttonWhite16Bold,
-                    ),
-                    SizedBox(
-                      width: 4,
-                    ),
-                    Icon(
-                      Icons.star,
-                      color: Colors.amber,
-                      size: 21,
-                    )
-                  ],
-                ),
-              )
             ],
           ),
-          SizedBox(
-            height: 8,
-          ),
+          const SizedBox(height: 12),
           Padding(
             padding: const EdgeInsets.only(left: 8),
             child: Text(
               review,
               textAlign: TextAlign.left,
               style: GoogleFonts.nunito(
-                color: Colors.black,
+                color: Colors.black87,
               ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class FeatureCard1 extends StatelessWidget {
+  final String icon;
+  final String label;
+  final String type;
+  const FeatureCard1(
+      {required this.icon, required this.label, required this.type});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 75,
+      padding: EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.orange),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Row(
+            //mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              label.isNotEmpty || label != ''
+                  ? SvgPicture.asset(icon,
+                      height: 14, width: 14, color: Color(0XFFF3751C))
+                  : SvgPicture.network(
+                      icon,
+                      height: 16,
+                      width: 16,
+                    ),
+              SizedBox(width: 4),
+              Text(label,
+                  style: TextStyle(
+                      fontSize: 12.px,
+                      color: Colors.black,
+                      fontWeight: FontWeight.bold)),
+            ],
+          ),
+          Text(type, style: TextStyle(fontSize: 12.px, color: Colors.black)),
+        ],
+      ),
+    );
+  }
+}
+
+class _featureChip extends StatelessWidget {
+  final IconData icon;
+  final String label;
+
+  const _featureChip(this.icon, this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF0F3FF),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: Colors.indigo),
+          const SizedBox(width: 4),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.indigo,
+              fontSize: 12,
             ),
           ),
         ],

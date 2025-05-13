@@ -11,7 +11,7 @@ class PropertyDetail {
   final String? shortName;
   final int? bedrooms;
   final String? description;
-  // final int? bathrooms;
+ final int? bathrooms;
   final String? size;
   final String? facing;
   final int age;
@@ -61,6 +61,9 @@ class PropertyDetail {
   final String? foodCategory;
   final String? pgbedrooms;
   final VerificationLimit? verificationLimit;
+   final List<Availabilities> propertyInfo;
+    final List<List<Availabilities>> propertyAmenity;
+    
   PropertyDetail(
       {required this.id,
       required this.userId,
@@ -71,7 +74,7 @@ class PropertyDetail {
       this.shortName,
       this.bedrooms,
       required this.description,
-      // this.bathrooms,
+     this.bathrooms,
       this.size,
       this.facing,
       required this.age,
@@ -119,7 +122,9 @@ class PropertyDetail {
       required this.amenities,
       this.foodCategory,
       this.pgbedrooms,
-     required this.verificationLimit,});
+     required this.verificationLimit,
+     required this.propertyInfo,
+     required this.propertyAmenity,});
   // factory PropertyDetail.fromJson(Map<String, dynamic> json) {
   // // Parsing overview items into a single list
 
@@ -139,6 +144,21 @@ class PropertyDetail {
     }
 
     return PropertyDetail(
+       propertyInfo: json["propertyInfo"] == null ? [] : List<Availabilities>.from(json["propertyInfo"]!.map((x) => Availabilities.fromJson(x))),
+         propertyAmenity: json["propertyAmenity"] == null
+    ? []
+    : (json["propertyAmenity"] as List).map<List<Availabilities>>((inner) {
+        if (inner is List) {
+          return inner.map<Availabilities>((item) => Availabilities.fromJson(item)).toList();
+        } else if (inner is Map<String, dynamic>) {
+          // Fallback: treat as a single-level list
+          return [Availabilities.fromJson(inner)];
+        } else {
+          return [];
+        }
+      }).toList(),
+
+
         id: json['id'] ?? 0,
         userId: json['user_id'] ?? 0,
         propertyType: json['property_type'] != null
@@ -148,7 +168,7 @@ class PropertyDetail {
         propertyName: json['property_name'] ?? "",
         shortName: json['short_name'] ?? "ShortName",
         bedrooms: json['bedrooms'] != null ? json['bedrooms'] : null,
-        // bathrooms: json['bathrooms'],
+         bathrooms: json['bathrooms'],
         size: json['size'] != null ? json['size'] ?? "1200/sqft" : null,
         facing: json['facing'] != null ? json['facing'] : null,
         age: json['age'] ?? 0,
@@ -223,7 +243,8 @@ class PropertyDetail {
         pgbedrooms: json["pg_bedrooms"] ?? "",
          verificationLimit: json['verification_limit'] != null
             ? VerificationLimit.fromJson(json['verification_limit'])
-            : null);
+            : null,
+            );
   }
 }
 class Limit {
@@ -866,4 +887,40 @@ class VerificationLimit {
     // data['remaining'] = this.remaining;
     return data;
   }
+}
+
+class Availabilities {
+    Availabilities({
+        required this.id,
+        required this.name,
+        required this.category,
+        required this.description,
+        required this.icon,
+        required this.isActive,
+        // required this.createdAt,
+        // required this.updatedAt,
+    });
+
+    final int? id;
+    final String? name;
+    final String? category;
+    final String? description;
+    final String? icon;
+    final int? isActive;
+    // final DateTime? createdAt;
+    // final DateTime? updatedAt;
+
+    factory Availabilities.fromJson(Map<String, dynamic> json){ 
+        return Availabilities(
+            id: json["id"],
+            name: json["name"],
+            category: json["category"],
+            description: json["description"],
+            icon: json["icon"],
+            isActive: json["is_active"],
+          //  createdAt: json['created_at'] ?? "",
+          //   updatedAt: json['updated_at'] ?? "",
+        );
+    }
+
 }

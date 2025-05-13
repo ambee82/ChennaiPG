@@ -17,22 +17,24 @@ class SwitchRoleButton extends StatelessWidget {
     return InkWell(
       onTap: () => onTap(),
       child: Container(
-        width: 150,
+        //width: 150,
         padding: EdgeInsets.all(8.0),
         decoration: BoxDecoration(
           // color: isTenant
           //     ? AppColors.secondary_color
           //     : AppColors.primary_color.withOpacity(.8),
-          gradient: isTenant
-              ? LinearGradient(
-                  colors: [
-                    Color.fromRGBO(68, 96, 197, 1),
-                    Color.fromRGBO(161, 216, 255, 1),
-                  ], // Define the colors for the gradient
-                  begin: Alignment.topLeft, // Starting point of the gradient
-                  end: Alignment.bottomRight, // Ending point of the gradient
-                )
-              : LinearGradient(
+          gradient:
+          //  isTenant
+          //     ? LinearGradient(
+          //         colors: [
+          //           Color.fromRGBO(68, 96, 197, 1),
+          //           Color.fromRGBO(161, 216, 255, 1),
+          //         ], // Define the colors for the gradient
+          //         begin: Alignment.topLeft, // Starting point of the gradient
+          //         end: Alignment.bottomRight, // Ending point of the gradient
+          //       )
+          //     : 
+              LinearGradient(
                   colors: [
                     AppColors.primary_color,
                     AppColors.primary_color.withOpacity(0.5),
@@ -40,7 +42,7 @@ class SwitchRoleButton extends StatelessWidget {
                   begin: Alignment.topLeft, // Starting point of the gradient
                   end: Alignment.bottomRight, // Ending point of the gradient
                 ),
-          borderRadius: BorderRadius.circular(4.0),
+          borderRadius: BorderRadius.circular(8.0),
           boxShadow: [
             BoxShadow(
               offset: Offset(2, 1),
@@ -58,12 +60,12 @@ class SwitchRoleButton extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Image.asset(
-              "assets/icons/lender.png",
-              height: 22,
-              width: 22,
-            ),
-            SizedBox(width: 5),
+            // Image.asset(
+            //   "assets/icons/lender.png",
+            //   height: 22,
+            //   width: 22,
+            // ),
+            //SizedBox(width: 5),
             Text(
               isTenant ? 'Tenant' : 'Owner',
               style: GoogleFonts.nunito(
@@ -72,7 +74,7 @@ class SwitchRoleButton extends StatelessWidget {
                 color: Colors.white,
               ),
             ),
-            SizedBox(width: 20),
+            SizedBox(width: 8),
             Image.asset(
               "assets/icons/droparrow.png",
               height: 25,

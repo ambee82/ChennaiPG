@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/myRatingsModal.dart';
+import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/view/UserRatings/myPropertiesScreen.dart';
 import 'package:who_we/view/UserRatings/myPropertyreviewScreen.dart';
 import 'package:who_we/view/UserRatings/ratingPropertyContainer.dart';
@@ -30,7 +33,7 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
   bool _isLoading = false;
   Data? myratings;
   bool isLogggedin = false;
-
+  final controller = PageController(viewportFraction: 1.0);
   @override
   void initState() {
     // TODO: implement initState
@@ -203,11 +206,34 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                           ratedUser: myratings!.ratingDetails!.userCount!,
                         ),
                       ),
-                      Divider(),
-                      MyReviews(
-                        review: myratings!.ratingDetails!.bestReviews,
-                      ),
-                      Divider(),
+
+                     
+                      Stack(children: [
+                        Divider(),
+                         Align(
+                          alignment: Alignment.center,
+                           child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                15
+                              )
+                            ),
+                                       height: 15.px,
+                                       child: SmoothPageIndicator(
+                                         controller: controller,
+                                         count: 1,
+                                         effect: ExpandingDotsEffect(
+                                           dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
+                                           dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
+                                           dotColor: Color.fromRGBO(237, 181, 46, 0.4),
+                                           activeDotColor: AppColors.secondary_color,
+                                            radius: 0
+                                         ),
+                                       ),
+                                     ),
+                         ),
+                        ]),
+                     
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: widthPadding * .04,
@@ -285,6 +311,96 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                               myratings!.propertyDetails!.category!,
                         ),
                       ),
+                      SizedBox(height: 10),
+                      Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                15
+                              )
+                            ),
+                                       height: 15.px,
+                                       child: SmoothPageIndicator(
+                                         controller: controller,
+                                         count: 1,
+                                         effect: ExpandingDotsEffect(
+                                           dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
+                                           dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
+                                           dotColor: Color.fromRGBO(237, 181, 46, 0.4),
+                                           activeDotColor: AppColors.secondary_color,
+                                            radius: 0
+                                         ),
+                                       ),
+                                     ),
+                       MyReviews(
+                        review: myratings!.ratingDetails!.bestReviews, starRating: myratings!.ratingDetails!.rating!,
+                      ),
+                      Stack(children: [
+                        Divider(),
+                         Align(
+                          alignment: Alignment.center,
+                           child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                15
+                              )
+                            ),
+                                       height: 15.px,
+                                       child: SmoothPageIndicator(
+                                         controller: controller,
+                                         count: 1,
+                                         effect: ExpandingDotsEffect(
+                                           dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
+                                           dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
+                                           dotColor: Color.fromRGBO(237, 181, 46, 0.4),
+                                           activeDotColor: AppColors.secondary_color,
+                                           radius: 0
+                                         ),
+                                       ),
+                                     ),
+                         ),
+                        ]),
+
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: Container(
+                            margin: EdgeInsets.symmetric(vertical: 16),
+                            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFFF3E0), // light orange background
+                              borderRadius: BorderRadius.circular(40), // pill shape
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Icon circle
+                                Container(
+                                  width: 36,
+                                  height: 36,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFFF9E14), // orange icon background
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
+                                  ),
+                                ),
+                                SizedBox(width: 12),
+                                // Text
+                                Expanded(
+                                  child: Text(
+                                    'Next quarter rating (Q2) will open on Mar 21, 2025',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+
                     ],
                   ),
                 ),

@@ -1,6 +1,6 @@
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -20,7 +20,8 @@ class NewNearbyContainer extends StatefulWidget {
   Function()? tapToFav;
   final String buttonValue;
   final String propertyType, category;
-   final int index; 
+  final int index;
+  final num overallRating;
   NewNearbyContainer({
     super.key,
     required this.isEnroll,
@@ -36,8 +37,9 @@ class NewNearbyContainer extends StatefulWidget {
     required this.verificationStatus,
     required this.propertyType,
     required this.area,
-    required this.category, required this.index,
-    
+    required this.category,
+    required this.index,
+    required this.overallRating,
   });
 
   @override
@@ -69,176 +71,248 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
 
     return Padding(
       padding: const EdgeInsets.all(6.0),
-      child: Card(
-        elevation: 0,
-        surfaceTintColor: Colors.white,
-        color: Colors.white,
-       shape: RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(12),
-  ),
-        child: Container(
-          width: MediaQuery.of(context).size.width * 0.75,
-          decoration: BoxDecoration(
+      child: Container(
+         decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(12),
+     
+    
+         ),
+        child: Card(
+          elevation: 0,
+          surfaceTintColor: Colors.white,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
-             border: Border(
-      top: BorderSide(
-        color: widget.index % 2 == 0
-            ? AppColors.primary_color
-            : AppColors.secondary_color,
-        width: 1.0,
-      ),
-      left: BorderSide(
-        color: widget.index % 2 == 0
-            ? AppColors.primary_color
-            : AppColors.secondary_color,
-        width: 1.0,
-      ),
-      right: BorderSide(
-        color: widget.index % 2 == 0
-            ? AppColors.primary_color
-            : AppColors.secondary_color,
-        width: 1.0,
-      ),
-      bottom: BorderSide.none, // No bottom border
-    ),
           ),
-          padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(children: [
-                Card(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: CachedNetworkImage(
-                      height: MediaQuery.of(context).size.height * 0.13,
-                      width: double.infinity,
-                      imageUrl: widget.propertyImage,
-                      fit: BoxFit.cover,
-                      placeholder: (context, url) =>
-                          CircularProgressIndicator(),
-                      errorWidget: (context, url, error) => Icon(Icons.error),
-                    ),
-                  ),
+          child: Container(
+            width: MediaQuery.of(context).size.width * 0.75,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+               boxShadow: [
+      BoxShadow(
+        color:  widget.index % 2 == 0
+                      ?
+        const Color(0xFFEADAC7) :const Color(0xFFEADAC7),
+        offset: const Offset(2,2),     // x: 2px, y: 2px
+        blurRadius: 4,                // blur: 4px
+        spreadRadius: 0,                // spread: 0px
+      ),
+    ],
+              border: Border(
+                top: BorderSide(
+                  color: widget.index % 2 == 0
+                      ? AppColors.primary_color
+                      : AppColors.secondary_color,
+                  width: 1.0,
                 ),
-                Positioned(
-                    bottom: 10,
-                    left: 10,
-                    child: Container(
-                      padding: EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          color: Colors.black.withOpacity(0.4)),
-                      child: Text("${widget.propertyType}",
-                          style: AppTextStyles.propertyCategory),
-                    )),
-                Positioned(
-                  top: 10,
-                  right: 10,
-                  child: Container(
-                    padding: EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(4),
-                        color: Colors.grey.withOpacity(0.4)),
-                    child: InkWell(
-                      onTap: () {
-                        widget.tapToFav!();
-                      },
-                      child: Icon(
-                        widget.isFavourite ?? false
-                            ? Icons.favorite
-                            : Icons.favorite_outline,
-                        color: widget.index % 2 == 0? AppColors.primary_color : AppColors.secondary_color, 
+                left: BorderSide(
+                  color: widget.index % 2 == 0
+                      ? AppColors.primary_color
+                      : AppColors.secondary_color,
+                  width: 1.0,
+                ),
+                right: BorderSide(
+                  color: widget.index % 2 == 0
+                      ? AppColors.primary_color
+                      : AppColors.secondary_color,
+                  width: 1.0,
+                ),
+                bottom: BorderSide.none, // No bottom border
+              ),
+             gradient:  LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      
+      colors: widget.index % 2 == 0
+      ? [
+          Color(0xFFFFFFFF), // white
+          Color(0xFFFFF1E3)
+        ]
+      : [
+         Color(0xFFFFFFFF), // white
+          Color(0xFFF2F4FF),
+        ],
+    ),
+            ),
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Stack(children: [
+                  Card(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: CachedNetworkImage(
+                        height: MediaQuery.of(context).size.height * 0.13,
+                        width: double.infinity,
+                        imageUrl: widget.propertyImage,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) =>
+                            CircularProgressIndicator(),
+                        errorWidget: (context, url, error) => Icon(Icons.error),
                       ),
                     ),
                   ),
-                )
-              ]),
-              SizedBox(height: 8),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.35,
-                    child: Text(
-                      '${widget.shortName}',
-                      style: AppTextStyles.properptyName,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                  Positioned(
+                      bottom: 10,
+                      left: 10,
+                      child: Container(
+                        padding: EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            gradient:  LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      
+      colors: widget.index % 2 == 0
+      ? [
+          Color(0xFFFFFFFF), // white
+          Color(0xFFFFF1E3)
+        ]
+      : [
+         Color(0xFFFFFFFF), // white
+          Color(0xFFF2F4FF),
+        ],
+    ),),
+                        child: Row(
+                          children: [
+                            SvgPicture.asset(
+                              widget.propertyType == 'PG'?
+                             'assets/property_type1.svg'  
+                    :'assets/property_type.svg', // <-- your house image asset
+                    width: 20,
+                    height: 20,
                   ),
-                  // widget.propertyType == "PG"
-                  //     ? Text(
-                  //         '${widget.category} hostel',
-                  //         style: AppTextStyles.properptyType,
-                  //         overflow: TextOverflow.ellipsis,
-                  //       )
-                  //     : SizedBox.shrink(),
-                ],
-              ),
-              SizedBox(height: 2),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                   Row(
-                     children: [
-                        Icon(Icons.location_on_outlined, size: 14, color: Colors.grey),
-                                     SizedBox(width: 2),
-                       Container(
-                    width: MediaQuery.of(context).size.width * 0.28,
-                         child: Text(
-                                         '${widget.area}, ${widget.city}'.replaceAll('.', ''),
-                                         style: AppTextStyles.propertyAddress,
-                                         overflow: TextOverflow.ellipsis,
-                                         maxLines: 2,
-                                       ),
-                       ),
-                     ],
-                   ),
-                  RichText(
-                    text: TextSpan(
+                  SizedBox(width: 5),
+                            Text("${widget.propertyType}",
+                                style: GoogleFonts.nunito(
+                                  color: widget.index % 2 == 0
+                                      ? AppColors.primary_color
+                                      : AppColors.secondary_color,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                )),
+                          ],
+                        ),
+                      )),
+                  Positioned(
+                    top: 10,
+                    right: 10,
+                    child: Container(
+                      padding: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          color: widget.index % 2 == 0
+                              ? Color(0XFFFFF2E5)
+                              : Color(0XFFEFF4FF)),
+                      child: InkWell(
+                        onTap: () {
+                          widget.tapToFav!();
+                        },
+                        child: Icon(
+                          widget.isFavourite ?? false
+                              ? Icons.favorite
+                              : Icons.favorite_outline,
+                          color: widget.index % 2 == 0
+                              ? AppColors.primary_color
+                              : AppColors.secondary_color,
+                        ),
+                      ),
+                    ),
+                  )
+                ]),
+                SizedBox(height: 8),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.35,
+                      child: Text(
+                        '${widget.shortName}',
+                        style: GoogleFonts.nunito(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: widget.index % 2 == 0
+                              ? AppColors.primary_color
+                              : AppColors.secondary_color,
+                        ),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    widget.overallRating != 0.0
+                        ? Container(
+                            padding: const EdgeInsets.all(4),
+                            decoration: BoxDecoration(
+                              color: widget.index % 2 == 0
+                                  ? const Color(0XFFFED9B5)
+                                  : const Color(0XFFD3DDFF),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.star,
+                                    color: Colors.amber, size: 20),
+                                Text(
+                                  widget.overallRating.toString(),
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                    color: widget.index % 2 == 0
+                                        ? AppColors.primary_color
+                                        : AppColors.secondary_color,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )
+                        : SizedBox.shrink(),
+                  ],
+                ),
+                SizedBox(height: 2),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
                       children: [
-                        if (widget.propertyType != "PG")
-                          TextSpan(
-                              text: "₹${widget.rent}",
-                              style: AppTextStyles.rentAmount)
-                        else
-                          TextSpan(
-                              text: "₹${widget.rent}",
-                              style: AppTextStyles.rentAmount),
-                        TextSpan(
-                            text: '/ m', style: AppTextStyles.perMonth),
+                        Icon(Icons.location_on_outlined,
+                            size: 14, color: Colors.grey),
+                        SizedBox(width: 2),
+                        Container(
+                          width: MediaQuery.of(context).size.width * 0.28,
+                          child: Text(
+                            '${widget.area}, ${widget.city}'.replaceAll('.', ''),
+                            style: AppTextStyles.propertyAddress,
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 2,
+                          ),
+                        ),
                       ],
                     ),
-                  ),
-                  //Text(widget.propertySize, style: AppTextStyles.propertySize),
-                ],
-              ),
-              //SizedBox(height: 4),
-              // Text(
-              //   '${widget.area}, ${widget.city}'.replaceAll('.', ''),
-              //   style: AppTextStyles.propertyAddress,
-              //   overflow: TextOverflow.ellipsis,
-              // ),
-
-              //SizedBox(height: 2),
-              // InkWell(
-              //   onTap: () async {
-              //     getLoggedIn(context);
-              //   },
-              //   child: Container(
-              //     padding: EdgeInsets.symmetric(vertical: 4),
-              //     width: double.infinity,
-              //     decoration: BoxDecoration(
-              //       color: AppColors.primary_color,
-              //       borderRadius:
-              //           BorderRadius.vertical(bottom: Radius.circular(8)),
-              //     ),
-              //     child: Text(buttonValue,
-              //         textAlign: TextAlign.center,
-              //         style: AppTextStyles.buttonText),
-              //   ),
-              // ),
-            ],
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          if (widget.propertyType != "PG")
+                            TextSpan(
+                                text: "₹${widget.rent}",
+                                style:GoogleFonts.nunito(
+    fontSize: 14,
+    fontWeight: FontWeight.bold,
+    color: widget.index % 2 == 0
+                                        ? AppColors.primary_color
+                                        : AppColors.secondary_color,
+  ))
+                          else
+                            TextSpan(
+                                text: "₹${widget.rent}",
+                                style: AppTextStyles.rentAmount),
+                          TextSpan(text: '/ M', style: AppTextStyles.perMonth),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

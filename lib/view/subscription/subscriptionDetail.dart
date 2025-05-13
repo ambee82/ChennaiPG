@@ -10,7 +10,6 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/constants/imageconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/otpModal.dart';
 import 'package:who_we/modal/userPlanList.dart';
@@ -189,7 +188,11 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                 'Perfect for tenants looking for verified properties and additional rental benefits.'
                 :'Choose a plan that fits your listing needs. Ideal for property owners and agents.',
                 textAlign: TextAlign.center,
-                style: AppTextStyles.subscriptionHeading
+                style: GoogleFonts.nunito(
+    fontSize: 14.px,
+    fontWeight: FontWeight.bold,
+    color: Colors.black,
+  )
               ),
               // SizedBox(
               //   height: 10,
@@ -204,7 +207,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
               SizedBox(height: 15),
 
               SizedBox(
-                height: MediaQuery.of(context).size.height * 0.73,
+                height: MediaQuery.of(context).size.height * 0.7,
                 child: PageView.builder(
                   controller: _pageController,
                   itemCount: planList.length,
@@ -224,7 +227,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
 
                     if (isActive) {
                       buttonText = "Current Plan";
-                      buttonColor = Colors.green;
+                      buttonColor = AppColors.primary_color;
                       isClickable = false;
                     } else if (planList[index].disabled != null &&
                         planList[index].disabled) {
@@ -236,86 +239,346 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                       buttonColor = AppColors.secondary_color;
                       isClickable = true;
                     }
-                    return Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: AppColors.secondary_color),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SvgPicture.network(
-                                height: 30,
-                                planList[index].image ?? '',
-                                fit: BoxFit.cover,
+                    return 
+                    // Container(
+                    //   padding:
+                    //       EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+                    //   decoration: BoxDecoration(
+                    //     borderRadius: BorderRadius.circular(12),
+                    //     border: Border.all(color: AppColors.secondary_color),
+                    //   ),
+                    //   child: Column(
+                    //     crossAxisAlignment: CrossAxisAlignment.center,
+                    //     children: [
+                    //       Row(
+                    //         mainAxisAlignment: MainAxisAlignment.center,
+                    //         children: [
+                    //           SvgPicture.network(
+                    //             height: 30,
+                    //             planList[index].image ?? '',
+                    //             fit: BoxFit.cover,
+                    //           ),
+                    //           SizedBox(width: 10),
+                    //           Text(
+                    //             "${planList[index].name}",
+                    //             style: AppTextStyles
+                    //                               .planName,
+                    //           ),
+                    //         ],
+                    //       ),
+                    //       SizedBox(height: 5),
+                    //       Text(
+                    //         '${planList[index].description}',
+                    //         textAlign: TextAlign.center,
+                    //         style:AppTextStyles
+                    //                               .subscriptionHeading,
+                    //       ),
+                    //       SizedBox(height: 5),
+                    //       //SizedBox(height: 10),
+                    //       Divider(),
+                    //       SizedBox(height: 5),
+                    //       Text(
+                    //         "₹ ${planList[index].price}",
+                    //         style: GoogleFonts.nunito(
+                    //           color: AppColors.secondary_color,
+                    //           fontSize: 30,
+                    //         ),
+                    //       ),
+                    //       SizedBox(height: 5),
+                    //       Divider(),
+                    //       SizedBox(height: 5),
+                    //       SizedBox(
+                    //         height: MediaQuery.of(context).size.height * 0.35,
+                    //         child: ListView(
+                    //           shrinkWrap: true,
+                    //           children: featureList
+                    //               .map((feature) => Padding(
+                    //                     padding: const EdgeInsets.symmetric(
+                    //                         vertical: 10),
+                    //                     child: Row(
+                    //                       children: [
+                    //                         // Image.asset(AppImages().checked),
+                    //                         // SizedBox(width: 10),
+                    //                         SizedBox(
+                    //                           width: MediaQuery.of(context)
+                    //                                   .size
+                    //                                   .width *
+                    //                               0.68,
+                    //                           child: Text(
+                    //                             feature,
+                    //                             overflow: TextOverflow.clip,
+                    //                             style: AppTextStyles.features
+                    //                           ),
+                    //                         ),
+                    //                       ],
+                    //                     ),
+                    //                   ))
+                    //               .toList(),
+                    //         ),
+                    //       ),
+                    //       SizedBox(
+                    //         height: 5,
+                    //       ),
+                    //       Row(
+                    //         mainAxisAlignment:
+                    //            isActive 
+                    //                 ? MainAxisAlignment.spaceBetween
+                    //                 : MainAxisAlignment.center,
+                    //         children: [
+                    //           if(isActive  && isLogggedin)
+                    //           Expanded(
+                    //             child: InkWell(
+                    //               onTap:()=>   Get.to(
+                    //                     AddOnScreen(),
+                    //                     transition: Transition
+                    //                         .rightToLeft, // Choose from various transition options
+                    //                     duration: Duration(milliseconds: 500),
+                    //                   ) ,
+                    //               child: Container(
+                    //                   height: 50,
+                    //                   width: 150,
+                    //                   padding: EdgeInsets.symmetric(
+                    //                       horizontal: 15, vertical: 12),
+                    //                   decoration: BoxDecoration(
+                    //                     color: AppColors.primary_color,
+                    //                     borderRadius: BorderRadius.circular(12),
+                    //                   ),
+                    //                   child: Center(
+                    //                       child:Text(
+                    //                               'Add-ons',
+                    //                               style: GoogleFonts.nunito(
+                    //                                   color: Colors.white,
+                    //                                   fontSize: 16),
+                    //                             )),
+                    //                 ),
+                    //             ),
+                    //           ),
+                    //          SizedBox(width: 10,),
+                    //           Expanded(
+                    //             child: InkWell(
+                    //               onTap: isClickable
+                    //                   ? () {
+                    //                       if (isLogggedin) {
+                    //                         setState(() {
+                    //                           isLoading = true;
+                    //                         });
+                    //                         var options = {
+                    //                           'key':
+                    //                               'rzp_test_ZkLOvWs7XmF5xN', // Replace with your Razorpay Key ID
+                    //                           'amount': int.parse(
+                    //                                   "${planList[index].price}") *
+                    //                               100, // Convert to paisa
+                    //                           'currency': 'INR',
+                    //                           'name': userDetails!
+                    //                                   .userDetails.firstName +
+                    //                               " " +
+                    //                               userDetails!
+                    //                                   .userDetails.lastName,
+                    //                           'description':
+                    //                               'Subscription Payment for ${planList[index].name}',
+                    //                           'prefill': {
+                    //                             'contact': userDetails!
+                    //                                 .userDetails.mobileNo,
+                    //                             'email':
+                    //                                 userDetails!.userDetails.email
+                    //                           },
+                    //                         };
+                    //                         lastSelectedPlanName =
+                    //                             planList[index].id;
+                    //                         _razorpay.open(options);
+                    //                       } else {
+                    //                         Get.to(
+                    //                           LoginSignup(),
+                    //                           transition: Transition
+                    //                               .rightToLeft, // Choose from various transition options
+                    //                           duration:
+                    //                               Duration(milliseconds: 500),
+                    //                         );
+                    //                       }
+                    //                       // SnackBarUtils.showSuccessSnackBar(
+                    //                       //     context, "New purchase has been done!");
+                    //                     }
+                    //                   : null,
+                    //               child: Container(
+                    //                 height: 50,
+                    //                 width: 150,
+                    //                 padding: EdgeInsets.symmetric(
+                    //                     horizontal: 15, vertical: 12),
+                    //                 decoration: BoxDecoration(
+                    //                   color: buttonColor,
+                    //                   borderRadius: BorderRadius.circular(12),
+                    //                 ),
+                    //                 child: Center(
+                    //                     child: isLoading
+                    //                         ? CircularProgressIndicator()
+                    //                         : Text(
+                    //                             buttonText,
+                    //                             style: GoogleFonts.nunito(
+                    //                                 color: Colors.white,
+                    //                                 fontSize: 16),
+                    //                           )),
+                    //               ),
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       )
+                    //     ],
+                    //   ),
+                    // );
+                 
+
+                  Container(
+                    height: MediaQuery.of(context).size.height,
+                    margin: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    padding: EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      //  image: DecorationImage(
+                      //      colorFilter: ColorFilter.mode(
+                      //     Colors.white.withOpacity(0.4), // Adjust opacity to make it lighter
+                      //     BlendMode.srcATop,
+                      //   ),
+                      //         image: AssetImage("assets/plan_bg.png",),
+                      //         fit: BoxFit.contain,
+                      //       ),
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(
+                        color: 
+                        planList[index].name == 'Bronze' ? 
+                      Color(0XFFEBAA77)
+                      :planList[index].name == 'Silver' ? 
+                      Color(0XFFD5D4D4)
+                      :Color(0XFFF0E37F),
+                      width: 2),
+                      gradient: planList[index].name == 'Bronze'
+                        ?
+                      LinearGradient(colors: [Color(0XFFFFFFFF), Color(0XFFFFE2CB)], begin: Alignment.topCenter, end: Alignment.bottomCenter)
+                      : planList[index].name == 'Silver'?
+                      LinearGradient(colors: [Color(0XFFFFFFFF), Color(0XFFE1E1E1)], begin: Alignment.topCenter, end: Alignment.bottomCenter)
+                      :LinearGradient(colors: [Color(0XFFFFFFFF), Color(0XFFFFF7C3)], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.orangeAccent.withOpacity(0.1),
+                          blurRadius: 8,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Top Avatar + Title
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Container(
+                              padding: EdgeInsets.all(6),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                //shape: BoxShape.circle,
+                                color: Color(0XFFE3E9FF),
+                                border: Border.all(
+                                  color: AppColors.secondary_color,
+                                )),
+                              child: SvgPicture.asset(
+                                'assets/plan.svg',
+                                height: 50,
+                                width: 30,
                               ),
-                              SizedBox(width: 10),
-                              Text(
-                                "${planList[index].name}",
-                                style: AppTextStyles
-                                                  .planName,
+                            ),
+                            
+                            Text(
+                              planList[index].name ?? '',
+                              style: TextStyle(
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.secondary_color,
                               ),
-                            ],
+                            ),
+                            SizedBox(width: MediaQuery.of(context).size.width * 0.1),
+                          ],
+                        ),
+                       // SizedBox(height: 10),
+                  
+                        // Center Illustration
+                        Column(
+                          children: [
+                            Stack(
+                              children: [
+                                SvgPicture.asset(
+                                  planList[index].name == 'Bronze' ? 
+                                  'assets/silver.svg'
+                                  :planList[index].name == 'Silver' ? 
+                                   'assets/silver.svg'
+                                   :'assets/gold.svg', // replace with actual image URL
+                                  height: 160,
+                                  width: 140,
+                                ),
+                                //                Positioned(
+                                //                 bottom: -0,
+                                //         right: 10,
+                                //    child: Image.asset(
+                                //     'assets/Sliver_person.jpg', // replace with actual image URL
+                                //     height: 40,
+                                //     fit: BoxFit.cover,
+                                //              ),
+                                //  ), 
+                                
+                              ],
+                            ),
+                          ],
+                        ),
+                  
+                        //SizedBox(height: 12),
+                  
+                        // Price Tag
+                        Container(
+                          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.deepPurple),
+                            borderRadius: BorderRadius.circular(10),
                           ),
-                          SizedBox(height: 5),
-                          Text(
-                            '${planList[index].description}',
-                            textAlign: TextAlign.center,
-                            style:AppTextStyles
-                                                  .subscriptionHeading,
-                          ),
-                          SizedBox(height: 5),
-                          //SizedBox(height: 10),
-                          Divider(),
-                          SizedBox(height: 5),
-                          Text(
-                            "₹ ${planList[index].price}",
-                            style: GoogleFonts.nunito(
-                              color: AppColors.secondary_color,
-                              fontSize: 30,
+                          child: Text(
+                            '₹ ${planList[index].price}/Month',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.deepPurple,
+                              fontWeight: FontWeight.bold,
                             ),
                           ),
-                          SizedBox(height: 5),
-                          Divider(),
-                          SizedBox(height: 5),
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height * 0.35,
-                            child: ListView(
-                              shrinkWrap: true,
-                              children: featureList
-                                  .map((feature) => Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 10),
-                                        child: Row(
-                                          children: [
-                                            // Image.asset(AppImages().checked),
-                                            // SizedBox(width: 10),
-                                            SizedBox(
-                                              width: MediaQuery.of(context)
-                                                      .size
-                                                      .width *
-                                                  0.68,
-                                              child: Text(
-                                                feature,
-                                                overflow: TextOverflow.clip,
-                                                style: AppTextStyles.features
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ))
-                                  .toList(),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Row(
+                        ),
+                  
+                        //SizedBox(height: 12),
+                  
+                        // Feature List with Icons
+                        Column(
+                          children: featureList.map((feature) {
+                            bool isIncluded = !feature.toLowerCase().contains("not included");
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Row(
+                                children: [
+                                  // Icon(
+                                  //   isIncluded ? Icons.check_circle : Icons.cancel,
+                                  //   color: isIncluded ? Colors.green : Colors.red,
+                                  // ),
+                                  SizedBox(width: 8),
+                                  Expanded(
+                  child: Text(
+                    feature,
+                    style: TextStyle(fontSize: 14,fontWeight:FontWeight.bold ),
+                  ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                  
+                        //SizedBox(height: 20),
+                  
+                        // Start Plan Button
+                        Row(
                             mainAxisAlignment:
                                isActive 
                                     ? MainAxisAlignment.spaceBetween
@@ -336,7 +599,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 15, vertical: 12),
                                       decoration: BoxDecoration(
-                                        color: AppColors.primary_color,
+                                        color: AppColors.secondary_color,
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Center(
@@ -418,9 +681,10 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                               ),
                             ],
                           )
-                        ],
-                      ),
-                    );
+                      ],
+                    ),
+                  );
+
                   },
                 ),
               ),

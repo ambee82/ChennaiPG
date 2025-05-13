@@ -126,7 +126,6 @@ class _PreViewSheetState extends State<PreViewSheet> {
                       child: CloseButton(
                         onPressed: () {
                           Navigator.pop(context);
-                         if(widget.onRefrence!=null) 
                          widget.onRefrence();
                          
                         },

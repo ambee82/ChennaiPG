@@ -5,8 +5,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 
 import 'package:who_we/utils/app_constance.dart';
 import 'package:who_we/utils/responsiveUtils.dart';

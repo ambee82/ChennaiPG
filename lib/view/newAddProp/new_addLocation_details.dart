@@ -1271,12 +1271,10 @@
 
 // new add property
 
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart' as geolocator;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -1286,7 +1284,6 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/RememberPropertyModel2.dart';
-import 'package:who_we/modal/propertyDetailModal.dart' as property;
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_constance.dart';
 import 'package:who_we/utils/new_textfield.dart';
@@ -1295,7 +1292,6 @@ import 'package:geocoding/geocoding.dart';
 import 'package:who_we/view/newAddProp/addPropHome.dart';
 import 'package:who_we/view/newAddProp/new_addProp_deatils.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
-import 'package:who_we/widgets/placeSearchContainer.dart';
 import '../../modal/remeberListModel.dart';
 
 class NewLocationDetails extends StatefulWidget {

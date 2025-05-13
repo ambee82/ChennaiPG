@@ -1,7 +1,9 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/constants/imageconstants.dart';
 import 'package:who_we/modal/ratingsCategoryModal.dart';
@@ -32,7 +34,9 @@ class PostRatings extends StatefulWidget {
       required this.area,
       required this.city,
       required this.enrollmentId,
-      required this.userType, required this.enrollData, required this.size});
+      required this.userType,
+      required this.enrollData,
+      required this.size});
 
   @override
   State<PostRatings> createState() => _PostRatingsState();
@@ -52,6 +56,7 @@ class _PostRatingsState extends State<PostRatings> {
   double baseRating = 0.0;
   double finalRating = 0.0;
   bool isLoading = false;
+  String selectedQuarter = "Q1"; // default selected
 
   @override
   void initState() {
@@ -241,7 +246,7 @@ class _PostRatingsState extends State<PostRatings> {
           // isBottomMenu: true,
           ),
       body: isLoading
-          ?CustomLoader()
+          ? CustomLoader()
           : SingleChildScrollView(
               padding: EdgeInsets.symmetric(horizontal: widthPadding * 0.02),
               child: Column(
@@ -257,121 +262,189 @@ class _PostRatingsState extends State<PostRatings> {
                   SizedBox(
                     height: heightPadding * 0.02,
                   ),
+                  // Container(
+                  //   //padding: EdgeInsets.all(widthPadding * 0.04),
+                  //   decoration: BoxDecoration(
+                  //       color: Colors.white,
+                  //       borderRadius: BorderRadius.circular(12)),
+                  //   child: Stack(
+                  //     alignment: Alignment.centerLeft,
+                  //     children: [
+                  //       ClipRRect(
+                  //         borderRadius: BorderRadius.circular(12),
+                  //         child: Container(
+                  //           width: double.infinity,
+                  //           height: heightPadding * 0.24,
+                  //           child: CachedNetworkImage(
+                  //             imageUrl: "${widget.propertyImage}",
+                  //             // height: 286.0,
+                  //             width: MediaQuery.of(context).size.width,
+                  //             fit: BoxFit.fill,
+                  //             placeholder: (context, url) =>
+                  //                 CircularProgressIndicator(),
+                  //             errorWidget: (context, url, error) =>
+                  //                 Icon(Icons.person),
+                  //           ),
+                  //         ),
+                  //       ),
+                  //       Positioned(
+                  //         bottom: 10,
+                  //         child: Container(
+                  //           width: MediaQuery.of(context).size.width * 0.9 ,
+                  //           margin: EdgeInsets.symmetric(horizontal: 10),
+                  //           padding: EdgeInsets.symmetric(
+                  //               vertical: 8, horizontal: 16),
+                  //           decoration: BoxDecoration(
+                  //               borderRadius: BorderRadius.circular(8),
+                  //               color: Colors.black.withOpacity(0.57)),
+                  //           child: Column(
+                  //             crossAxisAlignment: CrossAxisAlignment.start,
+                  //             children: [
+                  //               Row(
+                  //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //                 children: [
+                  //                   Text('${userdetail!.property!.propertyName}',
+                  //                   textScaler: TextScaler.linear(1.10),
+                  //                   style: AppTextStyles.buttonWhite16Bold),
+                  //                         Text('${widget.size}',
+                  //                   textScaler: TextScaler.linear(1.10),
+                  //                   style: AppTextStyles.rentWhite),
+
+                  //                 ],
+                  //               ),
+                  //                   Row(
+                  //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //                 crossAxisAlignment: CrossAxisAlignment.start,
+                  //                 children: [
+                  //                    Text(
+                  //                   '${userdetail!.property!.location!.street},${userdetail!.property!.location!.city},\n${userdetail!.property!.location!.state}.',
+                  //                   textScaler: TextScaler.linear(1.0),
+                  //                   maxLines: 3,
+                  //                   overflow: TextOverflow.ellipsis,
+                  //                   style: AppTextStyles.rentWhite),
+                  //                         Text('${widget.propertyType}',
+                  //                   textScaler: TextScaler.linear(1.10),
+                  //                   style: AppTextStyles.rentWhite),
+
+                  //                 ],
+                  //               ),
+                  //               SizedBox(height: heightPadding * .006),
+                  //             ],
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+
+
                   Container(
-                    //padding: EdgeInsets.all(widthPadding * 0.04),
-                    decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12)),
-                    child: Stack(
-                      alignment: Alignment.centerLeft,
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Container(
-                            width: double.infinity,
-                            height: heightPadding * 0.24,
-                            child: CachedNetworkImage(
-                              imageUrl: "${widget.propertyImage}",
-                              // height: 286.0,
-                              width: MediaQuery.of(context).size.width,
-                              fit: BoxFit.fill,
-                              placeholder: (context, url) =>
-                                  CircularProgressIndicator(),
-                              errorWidget: (context, url, error) =>
-                                  Icon(Icons.person),
-                            ),
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 10,
-                          child: Container(
-                            width: MediaQuery.of(context).size.width * 0.9 ,
-                            margin: EdgeInsets.symmetric(horizontal: 10),
-                            padding: EdgeInsets.symmetric(
-                                vertical: 8, horizontal: 16),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: Colors.black.withOpacity(0.57)),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text('${userdetail!.property!.propertyName}',
-                                    textScaler: TextScaler.linear(1.10),
-                                    style: AppTextStyles.buttonWhite16Bold),  
-                                          Text('${widget.size}',
-                                    textScaler: TextScaler.linear(1.10),
-                                    style: AppTextStyles.rentWhite),
-                                    
+  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+  decoration: BoxDecoration(
+    color: const Color(0xFFF4F4FE),
+    borderRadius: BorderRadius.circular(16),
+  ),
+  child: Row(
+    crossAxisAlignment: CrossAxisAlignment.start, // Align children at the top
+    children: [
+      // Property Image
+      ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: Container(
+          width: 105,
+          height: 105,
+          decoration: BoxDecoration(
+            border: Border(
+              top: BorderSide(
+                color: AppColors.secondary_color,
+                width: 1.5,
+              ),
+              left: BorderSide(
+                color: AppColors.secondary_color,
+                width: 1.5,
+              ),
+              right: BorderSide(
+                color: AppColors.secondary_color,
+                width: 1.5,
+              ),
+              bottom: BorderSide.none,
+            ),
+          ),
+          child: CachedNetworkImage(
+            imageUrl: "${widget.propertyImage}",
+            fit: BoxFit.cover,
+            placeholder: (context, url) => const CircularProgressIndicator(),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
+          ),
+        ),
+      ),
+      const SizedBox(width: 10),
 
-                                  ],
-                                ),
-                                    Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                     Text(
-                                    '${userdetail!.property!.location!.street},${userdetail!.property!.location!.city},\n${userdetail!.property!.location!.state}.',
-                                    textScaler: TextScaler.linear(1.0),
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: AppTextStyles.rentWhite), 
-                                          Text('${widget.propertyType}',
-                                    textScaler: TextScaler.linear(1.10),
-                                    style: AppTextStyles.rentWhite),
-                                    
+      // Text Content Column
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Property Name and Icon
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Text(
+                  '${userdetail!.property!.propertyName}',
+                  style: GoogleFonts.nunito(
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16,
+                    color: Colors.black,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                SvgPicture.asset(
+                  'assets/home.svg',
+                  height: 16,
+                  width: 16,
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
 
-                                  ],
-                                ),
-                              
-                                // Text(
-                                //     '${userdetail!.property!.location!.street},\n${userdetail!.property!.location!.city},\n${userdetail!.property!.location!.state}.',
-                                //     textScaler: TextScaler.linear(1.0),
-                                //     maxLines: 3,
-                                //     overflow: TextOverflow.ellipsis,
-                                //     style: GoogleFonts.nunito(
-                                //         fontWeight: FontWeight.w600,
-                                //         color: Colors.white.withOpacity(.75))),
-                                SizedBox(height: heightPadding * .006),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(
-                    height: 5,
-                  ),
-                  Divider(),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Text(
-                          widget.userType == 0 ? "Tenant info" : "Owner info",
-                          style: AppTextStyles.properptyName),
-                    ),
-                  ),
+            // Location
+            Text(
+              '${userdetail!.property!.location!.street}, ${userdetail!.property!.location!.city}, ${userdetail!.property!.location!.state} - ${userdetail!.property!.location!.pincode}',
+              style: GoogleFonts.nunito(
+                fontSize: 10, // Removed .px assuming it's a custom extension
+                fontWeight: FontWeight.w700,
+                color: const Color(0xff333333),
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: 4),
+
+            // Owner Card
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+              decoration: BoxDecoration(
+                color: widget.userType == 0 ? const Color(0xFFCDD6FF): const Color(0xFFFFE9CB)  ,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
                   Row(
                     children: [
+                      // Avatar or Emoji
                       CircleAvatar(
-                        radius: 40,
+                        radius: 20,
                         backgroundColor: Colors.grey.withOpacity(0.75),
                         child: CircleAvatar(
-                          radius: 35,
-                          backgroundColor:
-                              AppColors.secondary_color.withOpacity(0.8),
-                          // backgroundImage: CachedNetworkImageProvider(url),
+                          radius: 18,
+                          backgroundColor: AppColors.secondary_color.withOpacity(0.8),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(45),
                             child: CachedNetworkImage(
-                              imageUrl:
-                                  "${userdetail!.owner!.profileImages ?? ""}",
+                              imageUrl: "${userdetail!.owner!.profileImages ?? ""}",
                               fit: BoxFit.fitWidth,
-                              errorWidget: (context, url, error) => Icon(
+                              errorWidget: (context, url, error) => const Icon(
                                 Icons.person,
                                 color: Colors.white,
                               ),
@@ -379,125 +452,495 @@ class _PostRatingsState extends State<PostRatings> {
                           ),
                         ),
                       ),
-
-                      // CircleAvatar(
-                      //   radius: 40,
-                      //   backgroundColor: Colors.grey[200],
-                      //   child: CachedNetworkImage(
-                      //     imageUrl: userdetail!.owner!.profileImages,
-                      //     fit: BoxFit.fill,
-                      //     placeholder: (context, url) => CircularProgressIndicator(),
-                      //     errorWidget: (context, url, error) => Icon(Icons.person),
-                      //   ),
-                      // ),
-                      SizedBox(
-                        width: 10,
-                      ),
+                      const SizedBox(width: 8),
+                      // Owner Info
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                              "${userdetail!.owner!.firstName} ${userdetail!.owner!.lastName}",
-                              style: AppTextStyles.userDetails),
-                          Text("${userdetail!.owner!.email}",
-                              style: AppTextStyles.userDetails),
-                          Text("${userdetail!.owner!.mobileNo}",
-                              style: AppTextStyles.userDetails),
-                              //          Text("${userdetail!.owner!.id}",
-                              // style: GoogleFonts.nunito(
-                              //     fontWeight: FontWeight.w800,
-                              //     color: Colors.black.withOpacity(.5))),
+                            "${userdetail!.owner!.firstName} ${userdetail!.owner!.lastName}",
+                            style: AppTextStyles.heading16,
+                          ),
                           Text(
-                              "${userdetail!.owner!.city}, ${userdetail!.owner!.state}",
-                              style: AppTextStyles.userDetails)
+                            widget.userType == 0 ? "Tenant" : "Property owner",
+                            style: GoogleFonts.nunito(
+                              fontSize: 10,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xff333333),
+                            ),
+                          ),
                         ],
-                      )
+                      ),
                     ],
                   ),
+                  SvgPicture.asset(
+                    "assets/owner_profile.svg",
+                    width: 40,
+                    height: 50,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    ],
+  ),
+),
+
+                  // Container(
+                  //   padding:
+                  //       const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  //   decoration: BoxDecoration(
+                  //     color: Color(0xFFF4F4FE),
+                  //     borderRadius: BorderRadius.circular(16),
+                  //   ),
+                  //   child: Row(
+                  //     children: [
+                  //       // Property Image
+                  //       ClipRRect(
+                  //         borderRadius: BorderRadius.circular(8),
+                  //         child: Container(
+                  //           width: 105,
+                  //           height: 97,
+                  //           decoration: BoxDecoration(
+                  //             border: Border(
+                  //               top: BorderSide(
+                  //                 color: AppColors.secondary_color,
+                  //                 width: 1.5,
+                  //               ),
+                  //               left: BorderSide(
+                  //                 color: AppColors.secondary_color,
+                  //                 width: 1.5,
+                  //               ),
+                  //               right: BorderSide(
+                  //                 color: AppColors.secondary_color,
+                  //                 width: 1.5,
+                  //               ),
+                  //               bottom: BorderSide.none, // No bottom border
+                  //             ),
+                  //           ),
+                  //           child: CachedNetworkImage(
+                  //             imageUrl: "${widget.propertyImage}",
+                  //             fit: BoxFit.cover,
+                  //             placeholder: (context, url) =>
+                  //                 CircularProgressIndicator(),
+                  //             errorWidget: (context, url, error) =>
+                  //                 Icon(Icons.error),
+                  //           ),
+                  //         ),
+                  //       ),
+                  //       SizedBox(width: 10),
+
+                  //       // Text Content Column
+                  //       Expanded(
+                  //         child: Column(
+                  //           crossAxisAlignment: CrossAxisAlignment.start,
+                  //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //           children: [
+                  //             // Property Name and Icon
+                  //             Expanded(
+                  //               child: Row(
+                  //                 mainAxisAlignment: MainAxisAlignment.start,
+                  //                 children: [
+                  //                   Text('${userdetail!.property!.propertyName}',
+                  //                       style: GoogleFonts.nunito(
+                  //                         fontWeight: FontWeight.w600,
+                  //                         fontSize: 16,
+                  //                         color: Colors.black,
+                  //                       )),
+                  //                   SizedBox(width: 4),
+                  //                   Expanded(
+                  //                     child: SvgPicture.asset(
+                  //                       'assets/home.svg',
+                  //                       height: 16,
+                  //                       width: 16,
+                  //                     ),
+                  //                   )
+                  //                 ],
+                  //               ),
+                  //             ),
+
+                  //             // SizedBox(height: 4),
+
+                  //             // Location
+                  //             Expanded(
+                  //               child: Text(
+                  //                 '${userdetail!.property!.location!.street}, ${userdetail!.property!.location!.city}, ${userdetail!.property!.location!.state} - ${userdetail!.property!.location!.pincode}',
+                  //                 style: GoogleFonts.nunito(
+                  //                   fontSize: 10.px,
+                  //                   fontWeight: FontWeight.w700,
+                  //                   color: Color(0xff333333),
+                  //                 ),
+                  //                 maxLines: 2,
+                  //                 overflow: TextOverflow.ellipsis,
+                  //               ),
+                  //             ),
+
+                  //             // SizedBox(height: 8),
+
+                  //             // Owner Card
+                  //             // Stack(
+                  //             //   children: [
+                  //                 Expanded(
+                  //                   child: Container(
+                  //                     padding: const EdgeInsets.symmetric(
+                  //                         horizontal: 8, vertical: 5),
+                  //                     decoration: BoxDecoration(
+                  //                       color: Color(0xFFFFE9CB),
+                  //                       borderRadius: BorderRadius.circular(12),
+                  //                     ),
+                  //                     child: Row(
+                  //                         mainAxisAlignment:
+                  //                               MainAxisAlignment.spaceBetween,
+                  //                       children: [
+                  //                         Row(
+                  //                           mainAxisAlignment:
+                  //                               MainAxisAlignment.spaceBetween,
+                  //                           // crossAxisAlignment: CrossAxisAlignment.center,
+                  //                           children: [
+                  //                             // Avatar or Emoji
+                  //                             CircleAvatar(
+                  //                               radius: 20,
+                  //                               backgroundColor:
+                  //                                   Colors.grey.withOpacity(0.75),
+                  //                               child: CircleAvatar(
+                  //                                 radius: 30,
+                  //                                 backgroundColor: AppColors
+                  //                                     .secondary_color
+                  //                                     .withOpacity(0.8),
+                  //                                 // backgroundImage: CachedNetworkImageProvider(url),
+                  //                                 child: ClipRRect(
+                  //                                   borderRadius:
+                  //                                       BorderRadius.circular(45),
+                  //                                   child: CachedNetworkImage(
+                  //                                     imageUrl:
+                  //                                         "${userdetail!.owner!.profileImages ?? ""}",
+                  //                                     fit: BoxFit.fitWidth,
+                  //                                     errorWidget:
+                  //                                         (context, url, error) =>
+                  //                                             Icon(
+                  //                                       Icons.person,
+                  //                                       color: Colors.white,
+                  //                                     ),
+                  //                                   ),
+                  //                                 ),
+                  //                               ),
+                  //                             ),
+                  //                             SizedBox(width: 8),
+                  //                             // Owner Info
+                  //                             Expanded(
+                  //                               child: Column(
+                  //                                 crossAxisAlignment:
+                  //                                     CrossAxisAlignment.start,
+                  //                                 children: [
+                  //                                   Text(
+                  //                                       "${userdetail!.owner!.firstName} ${userdetail!.owner!.lastName}",
+                  //                                       style:
+                  //                                           AppTextStyles.heading16),
+                  //                                   Text(
+                  //                                     widget.userType == 0
+                  //                                         ? "Tenant"
+                  //                                         : "Property owner",
+                  //                                     style: GoogleFonts.nunito(
+                  //                                       fontSize: 10.px,
+                  //                                       fontWeight: FontWeight.w700,
+                  //                                       color: Color(0xff333333),
+                  //                                     ),
+                  //                                   ),
+                  //                                 ],
+                  //                               ),
+                  //                             ),
+                  //                             //SizedBox(width: 4),
+                  //                           ],
+                  //                         ),
+                  //                         SvgPicture.asset(
+                  //                       "assets/owner_profile.svg",
+                  //                       width: 40,
+                  //                       height: 50,
+                  //                     )
+                  //                       ],
+                  //                     ),
+                  //                   ),
+                  //                 ),
+                  //                 // Positioned(
+                  //                 //   bottom: 0,
+                  //                 //   right: 0,
+                  //                 //   child: SvgPicture.asset(
+                  //                 //     "assets/owner_profile.svg",
+                  //                 //     width: 40,
+                  //                 //     height: 50,
+                  //                 //   ),
+                  //                 // ),
+                  //             //   ],
+                  //             // ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+
+                  SizedBox(
+                    height: 5,
+                  ),
                   Divider(),
+                  // Align(
+                  //   alignment: Alignment.centerLeft,
+                  //   child: Padding(
+                  //     padding: const EdgeInsets.only(bottom: 10),
+                  //     child: Text(
+                  //         widget.userType == 0 ? "Tenant info" : "Owner info",
+                  //         style: AppTextStyles.properptyName),
+                  //   ),
+                  // ),
+                  // Row(
+                  //   children: [
+                  //     CircleAvatar(
+                  //       radius: 40,
+                  //       backgroundColor: Colors.grey.withOpacity(0.75),
+                  //       child: CircleAvatar(
+                  //         radius: 35,
+                  //         backgroundColor:
+                  //             AppColors.secondary_color.withOpacity(0.8),
+                  //         // backgroundImage: CachedNetworkImageProvider(url),
+                  //         child: ClipRRect(
+                  //           borderRadius: BorderRadius.circular(45),
+                  //           child: CachedNetworkImage(
+                  //             imageUrl:
+                  //                 "${userdetail!.owner!.profileImages ?? ""}",
+                  //             fit: BoxFit.fitWidth,
+                  //             errorWidget: (context, url, error) => Icon(
+                  //               Icons.person,
+                  //               color: Colors.white,
+                  //             ),
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ),
+
+                  //     // CircleAvatar(
+                  //     //   radius: 40,
+                  //     //   backgroundColor: Colors.grey[200],
+                  //     //   child: CachedNetworkImage(
+                  //     //     imageUrl: userdetail!.owner!.profileImages,
+                  //     //     fit: BoxFit.fill,
+                  //     //     placeholder: (context, url) => CircularProgressIndicator(),
+                  //     //     errorWidget: (context, url, error) => Icon(Icons.person),
+                  //     //   ),
+                  //     // ),
+                  //     SizedBox(
+                  //       width: 10,
+                  //     ),
+                  //     Column(
+                  //       crossAxisAlignment: CrossAxisAlignment.start,
+                  //       children: [
+                  //         Text(
+                  //             "${userdetail!.owner!.firstName} ${userdetail!.owner!.lastName}",
+                  //             style: AppTextStyles.userDetails),
+                  //         Text("${userdetail!.owner!.email}",
+                  //             style: AppTextStyles.userDetails),
+                  //         Text("${userdetail!.owner!.mobileNo}",
+                  //             style: AppTextStyles.userDetails),
+                  //             //          Text("${userdetail!.owner!.id}",
+                  //             // style: GoogleFonts.nunito(
+                  //             //     fontWeight: FontWeight.w800,
+                  //             //     color: Colors.black.withOpacity(.5))),
+                  //         Text(
+                  //             "${userdetail!.owner!.city}, ${userdetail!.owner!.state}",
+                  //             style: AppTextStyles.userDetails)
+                  //       ],
+                  //     )
+                  //   ],
+                  // ),
+                  // Divider(),
+
+                  // Container(
+                  //   decoration: BoxDecoration(
+                  //       color: Colors.white,
+                  //       borderRadius: BorderRadius.circular(8.0)),
+                  //   padding: EdgeInsets.symmetric(vertical: 10),
+                  //   child: Column(
+                  //     children: [
+                  //       Center(
+                  //         child: Text(' Please Rate Your Experience!!!',
+                  //             textScaler: TextScaler.linear(1.30),
+                  //             style: AppTextStyles.paragraph14Black),
+                  //       ),
+                  //       SizedBox(
+                  //         height: 60,
+                  //         child: Center(
+                  // child: RatingBar.builder(
+                  //   initialRating: 0.0,
+                  //   minRating: 1,
+                  //   direction: Axis.horizontal,
+                  //   allowHalfRating: false,
+                  //   itemCount: 5,
+                  //   itemPadding:
+                  //       EdgeInsets.symmetric(horizontal: 4.0),
+                  //   itemBuilder: (context, _) => Icon(
+                  //     Icons.star,
+                  //     color: Colors.amber,
+                  //   ),
+                  //   onRatingUpdate: (rating) {
+                  //     setState(() {
+                  //       baseRating = rating - 1;
+                  //       updateSelectedSubcategories(rating);
+                  //     });
+                  //     if (rating == 0.0) {
+                  //       setState(() {
+                  //         _showSubCategoriesList = false;
+                  //       });
+                  //     } else {
+                  //       _showSubCategoriesList = true;
+                  //     }
+                  //   },
+                  // ),
+                  //         ),
+                  //       ),
+                  //       Center(
+                  //         child: Container(
+                  //           padding: EdgeInsets.symmetric(
+                  //               horizontal: widthPadding * .02,
+                  //               vertical: heightPadding * .004),
+                  //           decoration: BoxDecoration(
+                  //             color: Colors.green,
+                  //             borderRadius: BorderRadius.circular(8.0),
+                  //           ),
+                  //           child: Row(
+                  //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  //             mainAxisSize: MainAxisSize.min,
+                  //             children: [
+                  //               Text(finalRating.toString(),
+                  //                   textScaler: TextScaler.linear(1.40),
+                  //                   style: GoogleFonts.nunito(
+                  //                       fontWeight: FontWeight.w700,
+                  //                       color: Colors.white)),
+                  //               SizedBox(
+                  //                 width: widthPadding * .010,
+                  //               ),
+                  //               Image.asset(
+                  //                 AppImages().startrating,
+                  //                 color: Colors.white,
+                  //                 scale: 2.2,
+                  //               ),
+                  //             ],
+                  //           ),
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
 
                   Container(
                     decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(8.0)),
-                    padding: EdgeInsets.symmetric(vertical: 10),
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(8.0),
+                    ),
+                    padding: EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        Center(
-                          child: Text(' Please Rate Your Experience!!!',
-                              textScaler: TextScaler.linear(1.30),
-                              style: AppTextStyles.paragraph14Black),
+                        // Quarter Tabs
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _quarterTab("Q1",
+                                isSelected: selectedQuarter == "Q1", onTap: () {
+                              setState(() {
+                                selectedQuarter = "Q1";
+                              });
+                            }),
+                            SizedBox(width: 8),
+                            _quarterTab("Q2",
+                                isSelected: selectedQuarter == "Q2", onTap: () {
+                              setState(() {
+                                selectedQuarter = "Q2";
+                              });
+                            }),
+                            SizedBox(width: 8),
+                            _quarterTab("Q3",
+                                isSelected: selectedQuarter == "Q3", onTap: () {
+                              setState(() {
+                                selectedQuarter = "Q3";
+                              });
+                            }),
+                            SizedBox(width: 8),
+                            _quarterTab("Q4",
+                                isSelected: selectedQuarter == "Q4", onTap: () {
+                              setState(() {
+                                selectedQuarter = "Q4";
+                              });
+                            }),
+                          ],
                         ),
-                        SizedBox(
-                          height: 60,
-                          child: Center(
-                            child: RatingBar.builder(
-                              initialRating: 0.0,
-                              minRating: 1,
-                              direction: Axis.horizontal,
-                              allowHalfRating: false,
-                              itemCount: 5,
-                              itemPadding:
-                                  EdgeInsets.symmetric(horizontal: 4.0),
-                              itemBuilder: (context, _) => Icon(
-                                Icons.star,
-                                color: Colors.amber,
-                              ),
-                              onRatingUpdate: (rating) {
-                                setState(() {
-                                  baseRating = rating - 1;
-                                  updateSelectedSubcategories(rating);
-                                });
-                                if (rating == 0.0) {
-                                  setState(() {
-                                    _showSubCategoriesList = false;
-                                  });
-                                } else {
-                                  _showSubCategoriesList = true;
-                                }
-                              },
-                            ),
-                          ),
+
+                        SizedBox(height: 16),
+
+                        // Feedback title
+                        Text(
+                          "How was your experience with ${userdetail!.owner!.firstName}",
+                          style: TextStyle(
+                              fontSize: 16, fontWeight: FontWeight.bold),
+                          textAlign: TextAlign.center,
                         ),
-                        Center(
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: widthPadding * .02,
-                                vertical: heightPadding * .004),
-                            decoration: BoxDecoration(
-                              color: Colors.green,
-                              borderRadius: BorderRadius.circular(8.0),
-                            ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(finalRating.toString(),
-                                    textScaler: TextScaler.linear(1.40),
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w700,
-                                        color: Colors.white)),
-                                SizedBox(
-                                  width: widthPadding * .010,
-                                ),
-                                Image.asset(
-                                  AppImages().startrating,
-                                  color: Colors.white,
-                                  scale: 2.2,
-                                ),
-                              ],
-                            ),
+                        SizedBox(height: 16),
+
+                        // Emoji / Avatar
+                        // CircleAvatar(
+                        //   radius: 60,
+                        //   backgroundColor: Colors.green.shade100,
+                        //   child: SvgPicture.asset('assets/rating_star.svg',height: 50,)
+                        //   // Text(
+                        //   //   "😍", // Replace with Image.asset or NetworkImage if needed
+                        //   //   style: TextStyle(fontSize: 48),
+                        //   // ),
+                        // ),
+                        Image.asset(
+                          'assets/rating_star.jpg',
+                          height: 100,
+                          width: 100,
+                          fit: BoxFit.cover,
+                        ),
+                        SizedBox(height: 16),
+
+                        // Rating bar
+                        RatingBar.builder(
+                          itemSize: 50,
+                          initialRating: 0.0,
+                          minRating: 1,
+                          direction: Axis.horizontal,
+                          allowHalfRating: false,
+                          itemCount: 5,
+                          itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
+                          itemBuilder: (context, _) => Icon(
+                            Icons.star,
+                            color: Colors.amber,
                           ),
+                          onRatingUpdate: (rating) {
+                            setState(() {
+                              baseRating = rating - 1;
+                              updateSelectedSubcategories(rating);
+                            });
+                            if (rating == 0.0) {
+                              setState(() {
+                                _showSubCategoriesList = false;
+                              });
+                            } else {
+                              _showSubCategoriesList = true;
+                            }
+                          },
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(
-                    height: 15,
-                    child: Center(
-                      child: Divider(),
-                    ),
-                  ),
+
+                  // SizedBox(
+                  //   height: 15,
+                  //   child: Center(
+                  //     child: Divider(),
+                  //   ),
+                  // ),
                   Visibility(
                     visible: _showSubCategoriesList,
                     child: Container(
@@ -505,58 +948,118 @@ class _PostRatingsState extends State<PostRatings> {
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
-                      padding: EdgeInsets.symmetric(vertical: 10),
+                      padding: EdgeInsets.symmetric(vertical: 6),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           if (selectedSubcategories.isNotEmpty)
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 12),
-                              child: Align(
-                                alignment: Alignment.center,
-                                child: Text(
-                                  categoryName,
-                                  style: AppTextStyles.heading18BlackBold,
+                            Align(
+                              alignment:
+                                  Alignment.center, // or use center if needed
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    vertical: 8, horizontal: 5),
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Color(0xFF0A053F)),
+                                  borderRadius: BorderRadius.circular(4),
+                                  color: Color(0xFFB4C4FF),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  //mainAxisAlignment: MainAxisAlignment.center, // Ensures Row takes only needed width
+                                  children: [
+                                    Text(
+                                      finalRating.toString(),
+                                      style: AppTextStyles.heading18BlackBold,
+                                    ),
+                                    Text(
+                                      ' - $categoryName',
+                                      style: AppTextStyles.heading18BlackBold,
+                                    ),
+                                  ],
                                 ),
                               ),
                             ),
+                          SizedBox(
+                            height: 10,
+                          ),
                           ListView.builder(
+                              // padding: EdgeInsets.all(8),
                               shrinkWrap: true,
                               physics: NeverScrollableScrollPhysics(),
                               itemCount: selectedSubcategories.length,
                               itemBuilder: (context, index) {
                                 final subcategory =
                                     selectedSubcategories[index];
-                                return Row(
-                                  children: [
-                                    Container(
-                                      //color: Colors.yellow,
-                                      height: 36,
-                                      child: Checkbox(
-                                        activeColor: AppColors.secondary_color,
-                                        // title: Text(subcategory.subcategory ?? ''),
-                                        value: selectedCheckboxes[
-                                                subcategory.id] ??
-                                            false,
-                                        onChanged: (bool? value) {
-                                          setState(() {
-                                            selectedCheckboxes[
-                                                subcategory.id!] = value!;
-                                            updateFinalRating();
-                                          });
-                                        },
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 3, horizontal: 8),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceAround,
+                                    children: [
+                                      Container(
+                                        height: 26,
+                                        width: 26,
+                                        padding: EdgeInsets.all(4),
+                                        decoration: BoxDecoration(
+                                          color: Color(
+                                              0xFF64CE3D), // green background
+                                          border: Border.all(
+                                            color: Color(
+                                                0xFF2D7812), // dark green border
+                                            width: 2,
+                                          ),
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                        ),
+                                        child: Theme(
+                                          data: Theme.of(context).copyWith(
+                                            unselectedWidgetColor: Colors
+                                                .transparent, // Remove default grey
+                                            checkboxTheme: CheckboxThemeData(
+                                              shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(4)),
+                                              side: BorderSide
+                                                  .none, // Remove Checkbox default border
+                                            ),
+                                          ),
+                                          child: Checkbox(
+                                            checkColor: Color(0xff2D7812),
+                                            fillColor:
+                                                MaterialStateProperty.all(
+                                                    Color(0xFF64CE3D)),
+                                            value: selectedCheckboxes[
+                                                    subcategory.id] ??
+                                                false,
+                                            onChanged: (bool? value) {
+                                              setState(() {
+                                                selectedCheckboxes[
+                                                    subcategory.id!] = value!;
+                                                updateFinalRating();
+                                              });
+                                            },
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(
-                                        width:
-                                            MediaQuery.of(context).size.width *
-                                                0.8,
-                                        child: Text(
-                                          subcategory.subcategory ?? '',
-                                          overflow: TextOverflow.clip,
-                                        )),
-                                  ],
+                                      SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width *
+                                              0.8,
+                                          child: Text(
+                                            subcategory.subcategory ?? '',
+                                            overflow: TextOverflow.clip,
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w600
+                                            ),
+                                          )),
+                                    ],
+                                  ),
                                 );
 
                                 /*ListTile(
@@ -579,6 +1082,16 @@ class _PostRatingsState extends State<PostRatings> {
                             title: Text(subcategory.subcategory ?? ''),
                           );*/
                               }),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 4),
+                            child: Text(
+                              "Note: Unselects which is not applicable",
+                              style: TextStyle(
+                                  fontSize: 12, color: Color(0xff484848)),
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -628,7 +1141,7 @@ class _PostRatingsState extends State<PostRatings> {
                       child: TextFormField(
                         textInputAction: TextInputAction.done,
                         controller: _commentController,
-                        maxLines: 2,
+                        maxLines: 4,
                         decoration: InputDecoration(
                           hintText: 'Type comment',
                           fillColor: Colors.white,
@@ -691,10 +1204,11 @@ class _PostRatingsState extends State<PostRatings> {
                                 horizontal: widthPadding * 0.10,
                                 vertical: heightPadding * 0.020),
                             decoration: BoxDecoration(
-                                color: AppColors.primary_color,
+                                color: Color(0xffFF9E14),
+                                // AppColors.primary_color,
                                 borderRadius: BorderRadius.circular(8)),
-                            child: Text('Submit',
-                                style: AppTextStyles.quoteMark),
+                            child:
+                                Text('Submit', style: AppTextStyles.quoteMark),
                           ),
                         ),
                       ),
@@ -704,6 +1218,42 @@ class _PostRatingsState extends State<PostRatings> {
               ),
             ),
     );
+  }
+
+  Widget _quarterTab(String shortName,
+      {required bool isSelected, required VoidCallback onTap}) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.secondary_color : Colors.grey.shade300,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          isSelected ? getFullQuarterName(shortName) : shortName,
+          style: TextStyle(
+              color: isSelected ? Colors.white : Colors.black,
+              fontWeight: FontWeight.w600,
+              fontSize: 16),
+        ),
+      ),
+    );
+  }
+
+  String getFullQuarterName(String q) {
+    switch (q) {
+      case "Q1":
+        return "Quarter 1";
+      case "Q2":
+        return "Quarter 2";
+      case "Q3":
+        return "Quarter 3";
+      case "Q4":
+        return "Quarter 4";
+      default:
+        return q;
+    }
   }
 }
 

@@ -602,11 +602,56 @@ class _PropertyListingState extends State<PropertyListing>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                  Container(
+                    width: 40,
+                 // color: Colors.amber,
+                  child: PopupMenuButton<String>(
+                    icon: Icon(Icons.filter_alt,color: AppColors.secondary_color,size: 40,),
+                    position: PopupMenuPosition.under,
+                    padding: EdgeInsets.all(0),
+                    surfaceTintColor: Colors.white,
+                    color: Colors.white,
+                    onSelected: (value) async {
+                      if (value == 'Location') {
+                        setState(() {
+                          controller.text = "";
+                          isLocation = !isLocation;
+                        });
+                      }
+                    },
+                    itemBuilder: (BuildContext context) {
+                      return <PopupMenuEntry<String>>[
+                        PopupMenuItem<String>(
+                          value: 'Location',
+                          child: Container(
+                            padding: EdgeInsets.only(left: 8),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(Icons.remove_red_eye),
+                                SizedBox(
+                                  width: 5,
+                                ),
+                                if (isLocation)
+                                  Text('Search by property name')
+                                else
+                                  Text('Search by location'),
+                              ],
+                            ),
+                          ),
+                          padding: EdgeInsets.all(0),
+                        ),
+                      ];
+                    },
+                  ),
+                ),
+               // SizedBox(width: 3),
                 if (isLocation)
                   SearchContainer(
                     key: searchContainerKey,
                     controller: controller,
-                    width: MediaQuery.of(context).size.width * 0.73,
+                    width: MediaQuery.of(context).size.width * 0.69,
                     onLocationLatLng: (p0, p1) {
                       _updateSelectedPopularArea(p0, p1);
                       _updateSimilarLocalities(p0, p1);
@@ -803,7 +848,7 @@ class _PropertyListingState extends State<PropertyListing>
                 // )
                 else
                   Container(
-                    width: MediaQuery.of(context).size.width * 0.73,
+                    width: MediaQuery.of(context).size.width * 0.69,
                     height: ScreenUtils.calculateHeightPercentage(context, 380),
                     padding: EdgeInsets.symmetric(horizontal: 5),
                     child: TextFormField(
@@ -882,8 +927,10 @@ class _PropertyListingState extends State<PropertyListing>
         width: 1,
       ),
       ),
-                    child: Image.asset(
-                      AppImages().filterIcon,
+                    child: 
+                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                    SvgPicture.asset(
+                      'assets/filter.svg',
                       height: 30,
                       width: 30,
                     ),
@@ -907,49 +954,7 @@ class _PropertyListingState extends State<PropertyListing>
                 //       color: AppColors.primary_color,
                 //       size: 30,
                 //     )),
-                Container(
-                  // color: Colors.amber,
-                  width: 25,
-                  child: PopupMenuButton<String>(
-                    position: PopupMenuPosition.under,
-                    padding: EdgeInsets.all(0),
-                    surfaceTintColor: Colors.white,
-                    color: Colors.white,
-                    onSelected: (value) async {
-                      if (value == 'Location') {
-                        setState(() {
-                          controller.text = "";
-                          isLocation = !isLocation;
-                        });
-                      }
-                    },
-                    itemBuilder: (BuildContext context) {
-                      return <PopupMenuEntry<String>>[
-                        PopupMenuItem<String>(
-                          value: 'Location',
-                          child: Container(
-                            padding: EdgeInsets.only(left: 8),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.remove_red_eye),
-                                SizedBox(
-                                  width: 5,
-                                ),
-                                if (isLocation)
-                                  Text('Search by property name')
-                                else
-                                  Text('Search by location'),
-                              ],
-                            ),
-                          ),
-                          padding: EdgeInsets.all(0),
-                        ),
-                      ];
-                    },
-                  ),
-                ),
+              
               ],
             ),
             if (selectedPopularAreas.isNotEmpty)
@@ -1278,7 +1283,7 @@ class _PropertyListingState extends State<PropertyListing>
                                                       .propertyVerifications
                                                       .first
                                                       .id
-                                                  : 0,
+                                                  : 0, rating: property.overallrating!
                                             ),
                                             transition: Transition
                                                 .rightToLeft, // Choose from various transition options
@@ -1396,7 +1401,7 @@ class _PropertyListingState extends State<PropertyListing>
                                             '${property.overallrating}',
                                         userrCount: property.userCount ?? 0,
                                         selectedTab: _selectedTab,
-                                        propertyName: name ?? '', bedrooms: property.bedrooms!.toString(), bathrooms: property.bathrooms ?? '', rating: int.tryParse(property.overallrating ?? '0') ?? 0,
+                                        propertyName: name ?? '', bedrooms: property.bedrooms!.toString(), bathrooms: property.bathrooms ?? '0', rating: int.tryParse(property.overallrating ?? '0') ?? 0, furinishing: property.furnishing ?? 0,
 
                                       ),
                                     );

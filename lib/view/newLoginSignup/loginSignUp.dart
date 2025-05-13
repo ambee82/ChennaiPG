@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
@@ -15,7 +14,6 @@ import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newLoginSignup/loginForm.dart';
 import 'package:who_we/view/newLoginSignup/otpSubmit.dart';
 import 'package:who_we/view/newLoginSignup/registerForm.dart';
-import 'package:who_we/viewmodal/authProvider.dart';
 import 'package:who_we/viewmodal/login_view_modal.dart';
 import 'package:who_we/viewmodal/register_view_modal.dart';
 

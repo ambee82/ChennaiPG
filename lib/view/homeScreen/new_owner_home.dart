@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' show FirebaseFirestore;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
@@ -72,9 +73,11 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
   List<Testimonials> testimonials = [];
   int notificationCount = 0;
   Livecount? liveCount;
-  String ? subName,image,colorCode;
-    Map<String, dynamic>? verificationCount ;
-      Map<String, dynamic>? postPropertyCount ;
+  String? subName, image, colorCode;
+  Map<String, dynamic>? verificationCount;
+  Map<String, dynamic>? postPropertyCount;
+
+  final TapGestureRecognizer _tapRecognizer = TapGestureRecognizer();
   @override
   void initState() {
     print('owner home screen');
@@ -97,14 +100,14 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
 
     try {
       // await _getLocation();
-        await _getProfileData();
-     
+      await _getProfileData();
+
       Logger().d('getting finished profile data');
       await _getHomeData();
-        Logger().d('getting finished home data');
+      Logger().d('getting finished home data');
       await _getCityName(latitudeL, longitudeL);
-     
-       Logger().d('getting finished city data');
+
+      Logger().d('getting finished city data');
     } catch (e) {
       print('Error initializing data ===saadd: $e');
     } finally {
@@ -135,34 +138,39 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
         wowId = value.data!.userdetails!.whoweId!;
         userCount = value.data!.userdetails!.userCount;
         overallRatings = value.data!.userdetails!.overallRating;
-          subName =value.data!.subscribedPlans!.name;
-      image=value.data!.subscribedPlans!.image;
-      colorCode=value.data!.subscribedPlans!.colorCode;
-       verificationCount = {
-          "verificationTotalCount" : value.data!.limits!.verification!.totalAllowed,
-          "verificationUsedCount" : value.data!.limits!.verification!.used,
-          "verificationRemainingCount" : value.data!.limits!.verification!.remaining
+        subName = value.data!.subscribedPlans!.name;
+        image = value.data!.subscribedPlans!.image;
+        colorCode = value.data!.subscribedPlans!.colorCode;
+        verificationCount = {
+          "verificationTotalCount":
+              value.data!.limits!.verification!.totalAllowed,
+          "verificationUsedCount": value.data!.limits!.verification!.used,
+          "verificationRemainingCount":
+              value.data!.limits!.verification!.remaining
         };
         postPropertyCount = {
-          "postPropertyTotalCount" : value.data!.limits!.post!.totalAllowed,
-          "postPropertyUsedCount" : value.data!.limits!.post!.used,
-          "postPropertyRemainingCount" : value.data!.limits!.post!.remaining
+          "postPropertyTotalCount": value.data!.limits!.post!.totalAllowed,
+          "postPropertyUsedCount": value.data!.limits!.post!.used,
+          "postPropertyRemainingCount": value.data!.limits!.post!.remaining
         };
-   prefs.setInt("subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
-       prefs.setString("userId", value.data!.userdetails!.id.toString());
+        prefs.setInt(
+            "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
+        prefs.setString("userId", value.data!.userdetails!.id.toString());
       });
       print('profileimage=====>$profileImage');
-            await FirebaseFirestore.instance.collection('appuser').doc(value.data!.userdetails!.id.toString()).set({
-      'wowId': value.data!.userdetails!.id.toString(),
-      'firstName': value.data!.userdetails!.firstName,
-      'lastName': value.data!.userdetails!.lastName,
-      'profilePhotoUrl': value.data!.userdetails!.profileImages,
-      'role' : "owner"
-      
-    });
+      await FirebaseFirestore.instance
+          .collection('appuser')
+          .doc(value.data!.userdetails!.id.toString())
+          .set({
+        'wowId': value.data!.userdetails!.id.toString(),
+        'firstName': value.data!.userdetails!.firstName,
+        'lastName': value.data!.userdetails!.lastName,
+        'profilePhotoUrl': value.data!.userdetails!.profileImages,
+        'role': "owner"
+      });
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
-  await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+    await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
   }
 
   // Future<void> _getLocation() async {
@@ -403,7 +411,9 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
 
   @override
   Widget build(BuildContext context) {
-    final activeBanners = homeBanners.where((banner) => banner.isActive == 1 && banner.category == "app").toList();
+    final activeBanners = homeBanners
+        .where((banner) => banner.isActive == 1 && banner.category == "app")
+        .toList();
     return Scaffold(
       key: _scaffoldKey,
       floatingActionButton: FloatingActionButton(
@@ -432,16 +442,12 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
         profileImage: profileImage,
         currentLocation: cityName!,
       ),
-      body: 
-      
-      _isLoading
-          ?  CustomLoader()
-          :
-          
-           ListView(
+      body: _isLoading
+          ? CustomLoader()
+          : ListView(
               children: [
                 SampleHeader(
-                   Subname: subName ?? '',
+                  Subname: subName ?? '',
                   image: image ?? '',
                   colorCode: colorCode ?? '',
                   firstName: firstNmae ?? "",
@@ -491,70 +497,71 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   onRoleChange: () {
                     _switchTenantOrOwner(context);
                   },
-                  currentCity: cityName!, notificationCount: notificationCount,
+                  currentCity: cityName!,
+                  notificationCount: notificationCount,
                   hoveeId: viewprofile!.data!.userdetails!.whoweId!,
                 ),
                 //
-                SizedBox(
-                  height: 12,
-                ),
-                InkWell(
-                  onTap: () async {
-                    SharedPreferences prefs =
-                        await SharedPreferences.getInstance();
-                    await prefs.remove('property_id');
-           
-                    Get.to(
-                      AddPropHome(
-                        draftStep: 1,
-                      ),
-                      transition: Transition
-                          .rightToLeft, // Choose from various transition options
-                      duration: Duration(milliseconds: 500),
-                    );
-           
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (context) => AddPropHome(
-                    //       draftStep: 1,
-                    //     ),
-                    //   ),
-                    // );
-                  },
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 15),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.primary_color,
-                        border: Border.all(
-                            color: AppColors.primary_color, width: 2.0),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 10,
-                          horizontal: MediaQuery.sizeOf(context).width * 0.2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary_color,
-                          border: Border.all(color: Colors.white, width: 2.0),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Center(
-                          child: Text(
-                            'Post Property',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 18,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+                // SizedBox(
+                //   height: 12,
+                // ),
+                // InkWell(
+                //   onTap: () async {
+                //     SharedPreferences prefs =
+                //         await SharedPreferences.getInstance();
+                //     await prefs.remove('property_id');
+
+                //     Get.to(
+                //       AddPropHome(
+                //         draftStep: 1,
+                //       ),
+                //       transition: Transition
+                //           .rightToLeft, // Choose from various transition options
+                //       duration: Duration(milliseconds: 500),
+                //     );
+
+                //     // Navigator.push(
+                //     //   context,
+                //     //   MaterialPageRoute(
+                //     //     builder: (context) => AddPropHome(
+                //     //       draftStep: 1,
+                //     //     ),
+                //     //   ),
+                //     // );
+                //   },
+                //   child: Padding(
+                //     padding: const EdgeInsets.symmetric(horizontal: 15),
+                //     child: Container(
+                //       decoration: BoxDecoration(
+                //         color: AppColors.primary_color,
+                //         border: Border.all(
+                //             color: AppColors.primary_color, width: 2.0),
+                //         borderRadius: BorderRadius.circular(8),
+                //       ),
+                //       child: Container(
+                //         padding: EdgeInsets.symmetric(
+                //           vertical: 10,
+                //           horizontal: MediaQuery.sizeOf(context).width * 0.2,
+                //         ),
+                //         decoration: BoxDecoration(
+                //           color: AppColors.primary_color,
+                //           border: Border.all(color: Colors.white, width: 2.0),
+                //           borderRadius: BorderRadius.circular(8),
+                //         ),
+                //         child: Center(
+                //           child: Text(
+                //             'Post Property',
+                //             style: TextStyle(
+                //               color: Colors.white,
+                //               fontSize: 18,
+                //               fontWeight: FontWeight.w700,
+                //             ),
+                //           ),
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                // ),
                 // InkWell(
                 //     onTap: () {
                 // Navigator.push(
@@ -567,7 +574,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   height: 12,
                 ),
                 Container(
-                  height: 220,
+                  height: 116,
                   // color: Colors.amber,
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
                   // decoration: BoxDecoration(
@@ -616,7 +623,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                     ),
                   ),
                 ),
-                         SizedBox(height: 10),
+                SizedBox(height: 10),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 19.0,
@@ -628,11 +635,74 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                     userType: 2,
                   ),
                 ),
+                SizedBox(height: 15.px),
+                Container(
+                    padding: EdgeInsets.symmetric(horizontal: 15),
+                    //height: MediaQuery.of(context).size.height * 0.12,
+                    child: HorizontalTimeline()),
+
+                SizedBox(height: 5.px),
+                Container(
+                  width: MediaQuery.of(context).size.width,
+                  color: Color(0xFFFFE8C9),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                            color: Color(0xff50350E),
+                          ),
+                          children: [
+                            const TextSpan(text: "List Your Property. "),
+                            TextSpan(
+                                text: "Welcome your next tenant",
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Color(0xff50350E),
+                                  decoration: TextDecoration.underline,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () async {
+                                    SharedPreferences prefs =
+                                        await SharedPreferences.getInstance();
+                                    await prefs.remove('property_id');
+
+                                    Get.to(
+                                      AddPropHome(
+                                        draftStep: 1,
+                                      ),
+                                      transition: Transition
+                                          .rightToLeft, // Choose from various transition options
+                                      duration: Duration(milliseconds: 500),
+                                    );
+                                  }),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Image.asset(
+                          'assets/guest_phone.png', // <-- your house image asset
+                          fit: BoxFit.cover,
+                          height: 35),
+                      // Image.asset(
+                      //   'assets/clipboard_icon.png', // Add your image to assets and set path in pubspec.yaml
+                      //   height: 40,
+                      //   width: 40,
+                      // ),
+                    ],
+                  ),
+                ),
                 SizedBox(height: 10.px),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    "My properties",
+                    "Overview of Property Status",
                     style: AppTextStyles.homeHeading,
                   ),
                 ),
@@ -646,19 +716,6 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                 SizedBox(
                   height: 10,
                 ),
-                // Padding(
-                //   padding:
-                //       const EdgeInsets.symmetric(horizontal: 12.0, vertical: 0),
-                //   child: Text(
-                //     'How hovee renting works',
-                //     style: AppTextStyles.homeHeading,
-                //   ),
-                // ),
-                Container(
-                    padding: EdgeInsets.symmetric(horizontal: 15),
-                    //height: MediaQuery.of(context).size.height * 0.12,
-                    child: HorizontalTimeline()),
-           
                 Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Text(
@@ -667,19 +724,23 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   ),
                 ),
                 SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.18,
+                  height: MediaQuery.of(context).size.height * 0.20,
                   child: TestimonialsWideget(
                     testimonialList: testimonials,
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 14.0),
-                  child: SvgPicture.asset(
-                    "assets/bottommenu/App-Bottom-Design_final.svg",
-                    width: MediaQuery.of(context).size.width,
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: 14.0, vertical: 10),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30),
+                    child: SvgPicture.asset(
+                      "assets/bottommenu/App-Bottom-Design_final.svg",
+                      width: MediaQuery.of(context).size.width,
+                      fit: BoxFit.fill,
+                    ),
                   ),
                 )
-       
               ],
             ),
     );
@@ -707,8 +768,12 @@ class SampleHeader extends StatelessWidget {
     this.phone,
     this.dob,
     this.pincode,
-    required this.notificationCount,required this.Subname,required this.colorCode, required this.image,
-    this.verificationCount,this.postPropertyCount,
+    required this.notificationCount,
+    required this.Subname,
+    required this.colorCode,
+    required this.image,
+    this.verificationCount,
+    this.postPropertyCount,
   });
   final String userShortName;
   final String name;
@@ -730,8 +795,8 @@ class SampleHeader extends StatelessWidget {
   final String? pincode;
   final int notificationCount;
   final String hoveeId;
- final String? Subname,colorCode,image;
- final Map<String, dynamic>? verificationCount;
+  final String? Subname, colorCode, image;
+  final Map<String, dynamic>? verificationCount;
   final Map<String, dynamic>? postPropertyCount;
   @override
   Widget build(BuildContext context) {
@@ -744,6 +809,12 @@ class SampleHeader extends StatelessWidget {
       print("Error parsing userRating: $e");
     }
     return Stack(children: [
+      Positioned.fill(
+        child: Image.asset(
+          'assets/decorationImage/Home_layer copy.png',
+          fit: BoxFit.cover,
+        ),
+      ),
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 0),
         child: Column(
@@ -818,10 +889,12 @@ class SampleHeader extends StatelessWidget {
                     SizedBox(
                       width: 5,
                     ),
-                    Text(
-                      '$currentCity',
-                      style: AppTextStyles.locationHome,
-                    ),
+                    Text('$currentCity',
+                        style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          color: AppColors.secondary_color,
+                        )),
                     // SizedBox(
                     //   width: 10,
                     // ),
@@ -833,9 +906,78 @@ class SampleHeader extends StatelessWidget {
                 ),
               ],
             ),
-            // SizedBox(
-            //   height: 15,
-            // ),
+
+            GestureDetector(
+              onTap: () async {
+                SharedPreferences prefs = await SharedPreferences.getInstance();
+                await prefs.remove('property_id');
+
+                Get.to(
+                  AddPropHome(
+                    draftStep: 1,
+                  ),
+                  transition: Transition
+                      .rightToLeft, // Choose from various transition options
+                  duration: Duration(milliseconds: 500),
+                );
+              },
+              child: Container(
+                height: 50,
+                width: MediaQuery.of(context).size.width,
+                margin:
+                    const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF3656C8), // Dark blue
+                  borderRadius: BorderRadius.circular(8),
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //     color: Colors.black.withOpacity(0.2),
+                  //     blurRadius: 6,
+                  //     offset: const Offset(0, 3),
+                  //   ),
+                  // ],
+                ),
+                child: Stack(
+                  // alignment: Alignment.center,
+                  children: [
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: SizedBox(
+                        // color:  Colors.amber,
+                        height: 38,
+                        width: MediaQuery.of(context).size.width,
+                        child: Opacity(
+                          opacity: 0.1,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.asset(
+                              'assets/city_images.png', // Add your background image here
+                              fit: BoxFit.fitWidth,
+                              width: MediaQuery.of(context).size.width * 0.1,
+                              height: 45,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        '+ Post Property',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    // ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 15,
+            ),
             UserProfileCard(
               firstname: firstName,
               lastName: lastNmae,
@@ -849,56 +991,57 @@ class SampleHeader extends StatelessWidget {
               phone: phone,
               pincode: pincode,
               dob: dob,
-              hoveeId: hoveeId, subname: Subname ?? '', image: image ?? '', colorCode: colorCode ??'',
+              hoveeId: hoveeId,
+              subname: Subname ?? '',
+              image: image ?? '',
+              colorCode: colorCode ?? '',
               verificationCount: verificationCount,
               postPropertyCount: postPropertyCount,
             ),
 
-       
-
             SizedBox(
               height: 10,
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'Our offers',
-                   style: AppTextStyles.homeHeading,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 0, top: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _buildOption(
-                      iconPath: "assets/sampleUse/Whatweoffer_rent.svg",
-                      text: 'rent',
-                      color: AppColors.secondary_color,
-                      backgroundColor1: Colors.white,
-                      backgroundColor2: Colors.white),
-                  _buildOption(
-                      iconPath: "assets/sampleUse/Whatweoffer_attendance.svg",
-                      text: 'attendance',
-                      color: Color.fromRGBO(186, 1, 97, 1),
-                      borderColor: AppColors.secondary_color,
-                      textColor: Colors.white,
-                      backgroundColor1: Colors.white,
-                      backgroundColor2: Colors.white),
-                  _buildOption(
-                      iconPath: "assets/sampleUse/Whatweoffer_ride.svg",
-                      text: 'ride',
-                      color: Colors.black,
-                      borderColor: AppColors.secondary_color,
-                      textColor: Colors.white,
-                      backgroundColor1: Colors.white,
-                      backgroundColor2: Colors.white),
-                ],
-              ),
-            )
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
+            //   child: Align(
+            //     alignment: Alignment.centerLeft,
+            //     child: Text(
+            //       'Our offers',
+            //        style: AppTextStyles.homeHeading,
+            //     ),
+            //   ),
+            // ),
+            // Padding(
+            //   padding: const EdgeInsets.only(bottom: 0, top: 10),
+            //   child: Row(
+            //     mainAxisAlignment: MainAxisAlignment.spaceAround,
+            //     children: [
+            //       _buildOption(
+            //           iconPath: "assets/sampleUse/Whatweoffer_rent.svg",
+            //           text: 'rent',
+            //           color: AppColors.secondary_color,
+            //           backgroundColor1: Colors.white,
+            //           backgroundColor2: Colors.white),
+            //       _buildOption(
+            //           iconPath: "assets/sampleUse/Whatweoffer_attendance.svg",
+            //           text: 'attendance',
+            //           color: Color.fromRGBO(186, 1, 97, 1),
+            //           borderColor: AppColors.secondary_color,
+            //           textColor: Colors.white,
+            //           backgroundColor1: Colors.white,
+            //           backgroundColor2: Colors.white),
+            //       _buildOption(
+            //           iconPath: "assets/sampleUse/Whatweoffer_ride.svg",
+            //           text: 'ride',
+            //           color: Colors.black,
+            //           borderColor: AppColors.secondary_color,
+            //           textColor: Colors.white,
+            //           backgroundColor1: Colors.white,
+            //           backgroundColor2: Colors.white),
+            //     ],
+            //   ),
+            // )
           ],
         ),
       ),

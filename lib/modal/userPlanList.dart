@@ -12,7 +12,7 @@ class MyplansList {
     }
 
     Map<String, dynamic> toJson() => {
-        "plans": plans.map((x) => x?.toJson()).toList(),
+        "plans": plans.map((x) => x.toJson()).toList(),
     };
 
 }

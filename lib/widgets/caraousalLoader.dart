@@ -6,12 +6,14 @@ class LoaderIndicator extends StatelessWidget {
   final int? itemCount;
   final int currentPage;
   final int userType;
+ final  double? progresss;
 
   LoaderIndicator({
     required this.controller,
     required this.itemCount,
     required this.currentPage,
     required this.userType,
+    this.progresss
   });
 
   @override
@@ -25,7 +27,7 @@ class LoaderIndicator extends StatelessWidget {
           width: 100,
           height: 4,
           child: LinearProgressIndicator(
-            value: progress,
+            value: progresss ??  progress,
             backgroundColor: Colors.grey[300],
             valueColor:
                 AlwaysStoppedAnimation<Color>(AppColors.secondary_color),

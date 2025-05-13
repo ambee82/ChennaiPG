@@ -1,6 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -23,9 +23,9 @@ class NewListPropContainer extends StatefulWidget {
   bool? isFavourite;
   Function()? tapToFav;
   Function()? verification;
-  final String buttonValue, propertyName,bedrooms,bathrooms;
+  final String buttonValue, propertyName, bedrooms, bathrooms;
   final String? bhkType, nearByPlaceName;
-  final int selectedTab,rating;
+  final int selectedTab, rating, furinishing;
   NewListPropContainer(
       {super.key,
       required this.isEnroll,
@@ -45,7 +45,11 @@ class NewListPropContainer extends StatefulWidget {
       required this.userrCount,
       required this.selectedTab,
       required this.propertyName,
-      this.nearByPlaceName, required this.bedrooms, required this.bathrooms, required this.rating});
+      this.nearByPlaceName,
+      required this.bedrooms,
+      required this.bathrooms,
+      required this.rating,
+      required this.furinishing});
 
   @override
   State<NewListPropContainer> createState() => _NewListPropContainerState();
@@ -53,6 +57,9 @@ class NewListPropContainer extends StatefulWidget {
 
 class _NewListPropContainerState extends State<NewListPropContainer> {
   bool? isLogggedin;
+
+  PageController _pageController = PageController();
+  int _currentPage = 0;
 
   void getLoggedin(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -74,6 +81,11 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    _pageController.addListener(() {
+      setState(() {
+        _currentPage = _pageController.page!.round();
+      });
+    });
 
     // print(
     //     "{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}");
@@ -109,221 +121,427 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
       buttonValue = "Show contacts";
     }
 
-    return  
-    Stack(
-  children: [
-    Card(
-      elevation: 8,
-      shadowColor: Colors.black,
-      color: Colors.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Property Image
-          Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-                child: Container(
-                  height: 150,
-                  width: double.infinity,
-                  child: CachedNetworkImage(
-                    imageUrl: "${widget.propertyImage}",
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => Center(child: CircularProgressIndicator()),
-                    errorWidget: (context, url, error) => Icon(Icons.error),
-                  ),
+    return Stack(
+      children: [
+        Card(
+          elevation: 8,
+          shadowColor: Colors.white,
+          surfaceTintColor: Colors.white,
+          color: Colors.white,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              gradient: LinearGradient(
+                  colors: [Color(0XFFFFFFFF), Color(0XFFFDF6EF)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter),
+              border: Border(
+                top: BorderSide(color: AppColors.primary_color),
+                left: BorderSide(
+                  color: AppColors.primary_color,
+                  width: 1.0,
                 ),
+                right: BorderSide(
+                  color: AppColors.primary_color,
+                  width: 1.0,
+                ),
+                bottom: BorderSide.none, // No bottom border
               ),
-                                   Positioned(
-                        right: 20,
-                        top: 10,
-                        child: Container(
-                          padding:
-                              EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: Colors.black.withOpacity(0.4)),
-                          child: widget.isFavourite!
-                              ? IconButton(
-                                  onPressed: () {
-                                    widget.tapToFav!();
-                                  },
-                                  icon: Icon(
-                                    Icons.favorite,
-                                    color: AppColors.primary_color,
-                                  ))
-                              : IconButton(
-                                  onPressed: () {
-                                    widget.tapToFav!();
-                                  },
-                                  icon: Icon(
-                                    Icons.favorite_outline,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                        ),
-                      ),
-            ],
-          ),
-
-          // Below Image: Price + Rating
-          Padding(
-            padding: const EdgeInsets.all(8.0),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                // Property Image
+                Stack(
                   children: [
-                    RichText(
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.vertical(top: Radius.circular(12)),
+                      child: Container(
+                        height: 150,
+                        width: double.infinity,
+                        child: CachedNetworkImage(
+                          imageUrl: "${widget.propertyImage}",
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) =>
+                              Center(child: CircularProgressIndicator()),
+                          errorWidget: (context, url, error) =>
+                              Icon(Icons.error),
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      right: 20,
+                      top: 10,
+                      child: Container(
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(30),
+                            color: Color(0XFFFFF2E5)),
+                        child: widget.isFavourite!
+                            ? IconButton(
+                                onPressed: () {
+                                  widget.tapToFav!();
+                                },
+                                icon: Icon(
+                                  Icons.favorite,
+                                  color: AppColors.primary_color,
+                                  size: 30,
+                                ))
+                            : IconButton(
+                                onPressed: () {
+                                  widget.tapToFav!();
+                                },
+                                icon: Icon(
+                                  Icons.favorite_outline,
+                                  color: Color(0XFFF3751C),
+                                  size: 30,
+                                ),
+                              ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Stack(
+                //   children: [
+                //     ClipRRect(
+                //       borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+                //       child: SizedBox(
+                //         height: 150,
+                //         width: double.infinity,
+                //         child: widget.propertyImage.length == 1
+                //             ? CachedNetworkImage(
+                //                 imageUrl: widget.propertyImage[0],
+                //                 fit: BoxFit.cover,
+                //                 placeholder: (context, url) =>
+                //                     const Center(child: CircularProgressIndicator()),
+                //                 errorWidget: (context, url, error) => const Icon(Icons.error),
+                //               )
+                //             : PageView.builder(
+                //                 controller: _pageController,
+                //                 itemCount: widget.propertyImage.length,
+                //                 onPageChanged: (index) {
+                //                   setState(() {
+                //                     _currentPage = index;
+                //                   });
+                //                 },
+                //                 itemBuilder: (context, index) {
+                //                   return CachedNetworkImage(
+                //                     imageUrl: widget.propertyImage[index],
+                //                     fit: BoxFit.cover,
+                //                     placeholder: (context, url) =>
+                //                         const Center(child: CircularProgressIndicator()),
+                //                     errorWidget: (context, url, error) =>
+                //                         const Icon(Icons.error),
+                //                   );
+                //                 },
+                //               ),
+                //       ),
+                //     ),
+
+                //     // Heart Icon (always shown)
+                //     Positioned(
+                //       right: 10,
+                //       top: 10,
+                //       child: Container(
+                //         decoration: BoxDecoration(
+                //           color: Colors.black.withOpacity(0.4),
+                //           borderRadius: BorderRadius.circular(8),
+                //         ),
+                //         child: IconButton(
+                //           onPressed: () => widget.tapToFav?.call(),
+                //           icon: Icon(
+                //             widget.isFavourite! ? Icons.favorite : Icons.favorite_border,
+                //             color:
+                //                 widget.isFavourite! ? AppColors.primary_color : Colors.white,
+                //           ),
+                //         ),
+                //       ),
+                //     ),
+
+                //     // Page Indicator (only for multiple images)
+                //     if (widget.propertyImage.length > 1)
+                //       Positioned(
+                //         bottom: 8,
+                //         left: 0,
+                //         right: 0,
+                //         child: Row(
+                //           mainAxisAlignment: MainAxisAlignment.center,
+                //           children: List.generate(widget.propertyImage.length, (index) {
+                //             return Container(
+                //               margin: const EdgeInsets.symmetric(horizontal: 3),
+                //               width: 8,
+                //               height: 8,
+                //               decoration: BoxDecoration(
+                //                 shape: BoxShape.circle,
+                //                 color: _currentPage == index
+                //                     ? Colors.white
+                //                     : Colors.white.withOpacity(0.5),
+                //               ),
+                //             );
+                //           }),
+                //         ),
+                //       ),
+                //   ],
+                // ),
+
+                // Below Image: Price + Rating
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 5),
+                  child: Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          RichText(
                             text: TextSpan(
                               children: [
                                 TextSpan(
-                                    text: "₹${widget.rent}",
-                                             style: TextStyle(
-                              color: Colors.orange,
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold),),
+                                  text: "₹${widget.rent}",
+                                  style: TextStyle(
+                                      color: Colors.orange,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold),
+                                ),
                                 TextSpan(
-                                    text: '/ month',  style: TextStyle(
-                              color: Colors.black54,
-                              fontSize: 18,
-                              fontWeight: FontWeight.normal),),
+                                  text: '/ month',
+                                  style: TextStyle(
+                                      color: Colors.black54,
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.normal),
+                                ),
                               ],
                             ),
                           ),
-                           Row(
-                            children: List.generate(5, (index) {
-                              return Icon(
-                                index < widget.rating ? Icons.star : Icons.star_border,
-                                color: Colors.orange,
-                                size: 16,
-                              );
-                            }),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${widget.selectedTab == 1 && widget.bhkType != null && widget.bhkType != "" ? widget.bhkType! : ""} ',
+                                overflow: TextOverflow.clip,
+                                style: AppTextStyles.properptyName,
+                              ),
+                              Text(
+                                widget.selectedTab == 3
+                                    ? "${widget.shortNmae}"
+                                    : '${widget.shortNmae}',
+                                overflow: TextOverflow.clip,
+                                style: AppTextStyles.properptyName,
+                              ),
+                            ],
                           ),
-                  ],
-                ),
-              //  Text(
-              //         '₹ ${widget.rent}/Month',
-                      // style: TextStyle(
-                      //     color: Colors.orange,
-                      //     fontSize: 18,
-                      //     fontWeight: FontWeight.bold),
-              //       ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                 Text(
-                  '${widget.selectedTab == 1 && widget.bhkType != null && widget.bhkType != "" ? widget.bhkType! : ""} ',
-                  overflow: TextOverflow.clip,
-                  style: AppTextStyles.properptyName,
-                ),
-                Text(
-                  widget.selectedTab == 3
-                      ? "${widget.shortNmae} PG/Paying Guest"
-                      : '${widget.shortNmae}',
-                  overflow: TextOverflow.clip,
-                  style: AppTextStyles.properptyName,
-                ),
-               
-              ],
-            ),
-                // Property Name
-                widget.selectedTab == 1?
-                Text(
-                  '${widget.propertyName}',
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600),
-                ):SizedBox.shrink(),
-                // Location
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                       width: MediaQuery.of(context).size.width * 0.46,
-                      child: Text(
-                        '${widget.fullAddress}',
-                        overflow: TextOverflow.clip,
-                        style: TextStyle(
-                            fontSize: 14,
-                            color: Colors.grey[700]),
+                          // Property Name
+                          widget.selectedTab == 1
+                              ? Text(
+                                  '${widget.propertyName}',
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600),
+                                )
+                              : SizedBox.shrink(),
+                          // Location
+                          Container(
+                            //color: Colors.amber,
+                            child: Container(
+                              //color: Colors.amber,
+                              width: MediaQuery.of(context).size.width * 0.5,
+                              child: Text(
+                                '${widget.fullAddress}',
+                                overflow: TextOverflow.clip,
+                                style: TextStyle(
+                                    fontSize: 14, color: Colors.grey[700]),
+                              ),
+                            ),
+                          ),
+                          // SizedBox(height: 2),
+                          widget.selectedTab == 3
+                              ? SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.55,
+                                  child: RichText(
+                                    overflow: TextOverflow.ellipsis,
+                                    text: TextSpan(
+                                      style: AppTextStyles.propertySize,
+                                      children: [
+                                        TextSpan(
+                                          text: 'Room type: ',
+                                          style: TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors
+                                                  .black), // Make "Room type:" bold
+                                        ),
+                                        TextSpan(
+                                          text: widget.propertySize,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                )
+                              : Text(
+                                  '${widget.propertySize.replaceAll("sqft", "Sq.ft")}',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.grey[700],
+                                  ),
+                                ),
+
+                          // Size
+                        ],
                       ),
-                    ),
-                    Column(
-              children: [
-               // Features Row
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                  // Row(
-                  //           children: List.generate(5, (index) {
-                  //             return Icon(
-                  //               index < widget.rating ? Icons.star : Icons.star_border,
-                  //               color: Colors.orange,
-                  //               size: 16,
-                  //             );
-                  //           }),
-                  //         ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              //height: 40,
+                              //width: 120,
 
-
-                    FeatureCard(icon: Icons.bed_outlined, label: '${widget.bedrooms}'),
-                    SizedBox(width: 3,),
-                    FeatureCard(icon: Icons.bathtub, label: '${widget.bathrooms}'),
-                    SizedBox(width: 3,),
-                    widget.selectedTab == 3?
-                    SizedBox.shrink():
-                    FeatureCard(icon: Icons.home, label: 'Fully'),
-                  ],
-                ),
-              ],
-            )
-                  ],
-                ),
-                SizedBox(height: 2),
-                                 widget.selectedTab == 3
-                          ? SizedBox(
-                              width: MediaQuery.of(context).size.width * 0.55,
-                              child: RichText(
-                                overflow: TextOverflow.ellipsis,
-                                text: TextSpan(
-                                  style: AppTextStyles.propertySize,
-                                  children: [
-                                    TextSpan(
-                                      text: 'Room type: ',
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors
-                                              .black), // Make "Room type:" bold
-                                    ),
-                                    TextSpan(
-                                      text: widget.propertySize,
-                                    ),
-                                  ],
+                              padding: EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: Colors.white,
+                                border: Border(
+                                  top: BorderSide(
+                                      color: AppColors.primary_color),
+                                  left: BorderSide(
+                                    color: AppColors.primary_color,
+                                    width: 1.0,
+                                  ),
+                                  right: BorderSide(
+                                    color: AppColors.primary_color,
+                                    width: 1.0,
+                                  ),
+                                  bottom: BorderSide(
+                                    color: AppColors.primary_color,
+                                    width: 1.0,
+                                  ),
                                 ),
                               ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    children: List.generate(5, (index) {
+                                      double rating = 0.0;
+
+                                      if (widget.maintainanceAmt != null) {
+                                        try {
+                                          rating = double.parse(widget
+                                              .maintainanceAmt
+                                              .toString());
+                                        } catch (e) {
+                                          rating =
+                                              0.0; // fallback if parsing fails
+                                        }
+                                      }
+
+                                      if (rating == 0) {
+                                        return Icon(
+                                          Icons.star_border,
+                                          color: Colors.orange,
+                                          size: 23,
+                                        );
+                                      } else if (index < rating.floor()) {
+                                        return Icon(
+                                          Icons.star,
+                                          color: Colors.orange,
+                                          size: 23,
+                                        );
+                                      } else if (index == rating.floor() &&
+                                          rating % 1 != 0) {
+                                        return Icon(
+                                          Icons.star_half,
+                                          color: Colors.orange,
+                                          size: 23,
+                                        );
+                                      } else {
+                                        return Icon(
+                                          Icons.star_border,
+                                          color: Colors.orange,
+                                          size: 23,
+                                        );
+                                      }
+                                    }),
+                                  ),
+                                  Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: 'Rated by ',
+                                          style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.black87),
+                                        ),
+                                        TextSpan(
+                                          text: '${widget.userrCount} people',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            SizedBox(
+                              height: 10,
+                            ),
+                            Column(
+                              children: [
+                                // Features Row
+                                Row(
+                                  mainAxisAlignment:widget.selectedTab == 2 ? MainAxisAlignment.center : MainAxisAlignment.start,
+                                  children: [
+                                     widget.selectedTab == 1?
+                                    FeatureCard(
+                                        icon: Icons.bed_outlined,
+                                        label: '${widget.bedrooms}'):SizedBox.shrink(),
+                                    SizedBox(
+                                      width: 10,
+                                    ),
+                                  //  if( widget.selectedTab == 2)
+                                  //   FeatureCard(
+                                  //       icon: Icons.bathtub,
+                                  //       label: '${widget.bathrooms}'),
+                                    // SizedBox(
+                                    //   width: 3,
+                                    // ),
+                                    widget.selectedTab == 3
+                                        ? SizedBox.shrink()
+                                        : FeatureCard(
+                                            icon: Icons.home,
+                                            label: widget.furinishing == 1
+                                                ? 'Fully'
+                                                : widget.furinishing == 2
+                                                    ? 'Semi'
+                                                    : 'Unfurnished'),
+                                  ],
+                                ),
+                              ],
                             )
-                          :  Text(
-                  '${widget.propertySize}',
-                  style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey[700]),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                // Size
-               
               ],
             ),
           ),
-        ],
-      ),
-    ),
-  ],
-);
-
+        ),
+      ],
+    );
 
     // Stack(
     //   children: [
@@ -459,29 +677,29 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
     //               child: Row(
     //                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
     //                 children: [
-                      // widget.selectedTab == 3
-                      //     ? SizedBox(
-                      //         width: MediaQuery.of(context).size.width * 0.55,
-                      //         child: RichText(
-                      //           overflow: TextOverflow.ellipsis,
-                      //           text: TextSpan(
-                      //             style: AppTextStyles.propertySize,
-                      //             children: [
-                      //               TextSpan(
-                      //                 text: 'Room type: ',
-                      //                 style: TextStyle(
-                      //                     fontWeight: FontWeight.bold,
-                      //                     color: Colors
-                      //                         .black), // Make "Room type:" bold
-                      //               ),
-                      //               TextSpan(
-                      //                 text: widget.propertySize,
-                      //               ),
-                      //             ],
-                      //           ),
-                      //         ),
-                      //       )
-                      //     : SizedBox.shrink(),
+    // widget.selectedTab == 3
+    //     ? SizedBox(
+    //         width: MediaQuery.of(context).size.width * 0.55,
+    //         child: RichText(
+    //           overflow: TextOverflow.ellipsis,
+    //           text: TextSpan(
+    //             style: AppTextStyles.propertySize,
+    //             children: [
+    //               TextSpan(
+    //                 text: 'Room type: ',
+    //                 style: TextStyle(
+    //                     fontWeight: FontWeight.bold,
+    //                     color: Colors
+    //                         .black), // Make "Room type:" bold
+    //               ),
+    //               TextSpan(
+    //                 text: widget.propertySize,
+    //               ),
+    //             ],
+    //           ),
+    //         ),
+    //       )
+    //     : SizedBox.shrink(),
     //                   SizedBox(
     //                     height: 5,
     //                   ),
@@ -545,17 +763,17 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
     //                   //   '₹${widget.rent}' + '/month',
     //                   // style: AppTextStyles.rentAmount ,
     //                   // ),
-                      // RichText(
-                      //   text: TextSpan(
-                      //     children: [
-                      //       TextSpan(
-                      //           text: "₹${widget.rent}",
-                      //           style: AppTextStyles.rentAmount),
-                      //       TextSpan(
-                      //           text: '/ month', style: AppTextStyles.perMonth),
-                      //     ],
-                      //   ),
-                      // ),
+    // RichText(
+    //   text: TextSpan(
+    //     children: [
+    //       TextSpan(
+    //           text: "₹${widget.rent}",
+    //           style: AppTextStyles.rentAmount),
+    //       TextSpan(
+    //           text: '/ month', style: AppTextStyles.perMonth),
+    //     ],
+    //   ),
+    // ),
 
     //                   InkWell(
     //                     onTap: () {},
@@ -582,7 +800,6 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
     //     ),
     //   ],
     // );
-  
   }
 }
 
@@ -595,17 +812,21 @@ class FeatureCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.all(5),
+      padding: EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.orange.withOpacity(0.1),
+        color: Colors.white,
         border: Border.all(color: Colors.orange),
         borderRadius: BorderRadius.circular(8),
       ),
-      child: Row(
+      child: Column(
         children: [
-          Icon(icon, size: 18, color: Colors.orange),
+          Text(label,
+              style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold)),
           SizedBox(width: 4),
-          Text(label, style: TextStyle(fontSize: 14, color: Colors.black)),
+          Icon(icon, size: 18, color: Colors.orange),
         ],
       ),
     );

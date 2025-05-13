@@ -144,7 +144,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
         // image = await WebService().cropImage(image.path);
         if (images.length < 10)
           setState(() {
-            images.add(image!);
+            images.add(image);
           });
       }
     }
@@ -195,7 +195,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
         // image = await WebService().cropImage(image.path);
         if (images.length < 10)
           setState(() {
-            images.add(image!);
+            images.add(image);
           });
       }
     }

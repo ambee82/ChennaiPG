@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/favouritesModal.dart';
@@ -297,7 +296,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                 userType: 1,
                 verificationId: property.propertyVerifications.isNotEmpty
                     ? property.propertyVerifications.first.id ?? 0
-                    : 0,
+                    : 0, rating: 0.toString()
               ),
             ),
           ),
@@ -330,7 +329,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
               userrCount: 0,
               selectedTab:
                   propertyListItems[index].property!.category == "Home" ? 1 : 2,
-                  propertyName:  '', bedrooms: '', bathrooms: '',rating:  0,
+                  propertyName:  '', bedrooms: '', bathrooms: '',rating:  0, furinishing: 0,
 
             ),
           ),

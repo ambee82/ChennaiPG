@@ -1,5 +1,4 @@
 
-import 'dart:async' show Completer, StreamSubscription, TimeoutException;
 import 'dart:io';
 import 'package:dio/dio.dart' show CancelToken, Dio, DioException, DioExceptionType;
 import 'package:flutter/services.dart';
