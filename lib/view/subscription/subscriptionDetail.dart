@@ -219,7 +219,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                   itemBuilder: (context, index) {
                     bool isActive =
                         subscribedId == planList[index].id && isLogggedin;
-                    List<String> featureList = planList[index].features!;
+                    List<dynamic> featureList = planList[index].featuresImage!;
 
                     String buttonText;
                     Color buttonColor;
@@ -481,7 +481,9 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                   color: AppColors.secondary_color,
                                 )),
                               child: SvgPicture.asset(
-                                'assets/plan.svg',
+                                role == 2 ?
+                                'assets/Subscription Plan - tenant icon.svg'
+                               :'assets/plan.svg',
                                 height: 50,
                                 width: 30,
                               ),
@@ -507,12 +509,12 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                               children: [
                                 SvgPicture.asset(
                                   planList[index].name == 'Bronze' ? 
-                                  'assets/silver.svg'
+                                  'assets/Subcription plan_Basic.svg'
                                   :planList[index].name == 'Silver' ? 
-                                   'assets/silver.svg'
-                                   :'assets/gold.svg', // replace with actual image URL
+                                   'assets/Subcription plan_Plus.svg'
+                                   :'assets/Subcription plan_Premium.svg', // replace with actual image URL
                                   height: 160,
-                                  width: 140,
+                                  width: 160,
                                 ),
                                 //                Positioned(
                                 //                 bottom: -0,
@@ -553,19 +555,16 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                         // Feature List with Icons
                         Column(
                           children: featureList.map((feature) {
-                            bool isIncluded = !feature.toLowerCase().contains("not included");
+                           // bool isIncluded = !feature.toLowerCase().contains("not included");
                             return Padding(
                               padding: const EdgeInsets.symmetric(vertical: 6),
                               child: Row(
                                 children: [
-                                  // Icon(
-                                  //   isIncluded ? Icons.check_circle : Icons.cancel,
-                                  //   color: isIncluded ? Colors.green : Colors.red,
-                                  // ),
+                                  Image.network(feature.image!,height: 23,width: 23,),
                                   SizedBox(width: 8),
                                   Expanded(
                   child: Text(
-                    feature,
+                    feature.text!,
                     style: TextStyle(fontSize: 14,fontWeight:FontWeight.bold ),
                   ),
                                   ),

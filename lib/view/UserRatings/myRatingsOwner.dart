@@ -29,7 +29,7 @@ class OwnerMyRatings extends StatefulWidget {
 
 class _OwnerMyRatingsState extends State<OwnerMyRatings> {
   bool _isLoading = false;
-  Data? myratings;
+  Data1? myratings;
    final controller = PageController(viewportFraction: 1.0);
   @override
   void initState() {
@@ -211,7 +211,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                           Get.to(MyPropertyReviewScreen(
                             propertyId: myratings!
                                 .propertyDetails!.location!.propertyId!,
-                            userType: 1,
+                            userType: 1
                           ));
                         },
                         child: RatingPropertyConatiner(

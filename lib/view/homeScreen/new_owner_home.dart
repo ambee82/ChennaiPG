@@ -810,8 +810,8 @@ class SampleHeader extends StatelessWidget {
     }
     return Stack(children: [
       Positioned.fill(
-        child: Image.asset(
-          'assets/decorationImage/Home_layer copy.png',
+        child: SvgPicture.asset(
+          'assets/Owner_homescreen_bubbles.svg',
           fit: BoxFit.cover,
         ),
       ),

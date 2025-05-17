@@ -10,6 +10,7 @@ import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/newVerifyContainer.dart';
+import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
@@ -361,29 +362,59 @@ class _VerificationTenantListScreenState
                               'My verifications',
                               style: AppTextStyles.heading18,
                             ),
-                            GestureDetector(
-                              onTap: () {
-                                // Show dropdown menu for filter options
-                                // showFilterDropdown(context);
-                                filterDialog(context);
-                              },
-                              child: Icon(Icons.filter_list),
-                            ),
+                            // GestureDetector(
+                            //   onTap: () {
+                            //     // Show dropdown menu for filter options
+                            //     // showFilterDropdown(context);
+                            //     filterDialog(context);
+                            //   },
+                            //   child: Icon(Icons.filter_list),
+                            // ),
                           ],
                         ),
                         SizedBox(height: 10),
                         // TabBarUtils for home and commercial tabs
-                        TabBarUtils(
-                          onTabSelected: (int index) {
-                            setState(() {
-                              tabIndex = index;
-                            });
-                            //  getVerificationLists(homeFilterIndex, index);
-                          },
-                          title_01: "Home",
-                          title_02: "Commercial",
-                          currentIndex: tabIndex,
-                          title_03: "PG",
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            TabBarUtils(
+                              onTabSelected: (int index) {
+                                setState(() {
+                                  tabIndex = index;
+                                });
+                                //  getVerificationLists(homeFilterIndex, index);
+                              },
+                              title_01: "Home",
+                              title_02: "Commercial",
+                              currentIndex: tabIndex,
+                              title_03: "PG",
+                            ),
+                                      GestureDetector(
+                  onTap: () {
+                  filterDialog(context);
+                  },
+                  child: Container(
+                    padding: EdgeInsets.all(5),
+                    //width: 50,
+                    height: ScreenUtils.calculateHeightPercentage(context, 338),
+                    decoration: BoxDecoration(
+       //color:  AppColors.secondary_color,
+        borderRadius: BorderRadius.circular(10),
+             border: Border.all(
+        color: AppColors.secondary_color.withOpacity(.5),
+        width: 1,
+      ),
+      ),
+                    child: 
+                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                    SvgPicture.asset(
+                      'assets/filter.svg',
+                      // height: 30,
+                      width: 30,
+                    ),
+                  ),
+                ),
+                          ],
                         ),
                         SizedBox(height: 10),
                         FutureBuilder<Verificationlist>(
@@ -550,7 +581,7 @@ class _VerificationTenantListScreenState
                                         },
                                       );
                                     }, viewIcon: verificationItem.verification!.property!
-                                            .view_status ?? false,
+                                            .view_status ?? false, resubmitCount: verificationItem.verification!.resubmitcount ?? 0,
                                   );
                                 },
                                 separatorBuilder: (context, index) =>
@@ -584,7 +615,6 @@ class _VerificationTenantListScreenState
                         //                               ? commercialVerificationListCount()
                         //                               : pgVerificationListCount();
                         //                       print("ghetting value==>${value}");
-
                         //                       return VerifyContainer(
                         //                         isResubmit: tabIndex == 1
                         //                             ? getHomeVerificationItem(index)

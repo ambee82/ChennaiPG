@@ -228,43 +228,41 @@ class ChatScreenState extends State<CustomerChat> {
             ),
             if (isLoading) const CircularProgressIndicator(),
             if (showPredefinedTexts)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 20, top: 10),
-                child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: AppColors.primary_color.withOpacity(0.3),
-                  ),
-                  child: Wrap(
-                    spacing: 8.0,
-                    runSpacing: 10,
-                    alignment: WrapAlignment.center,
-                    children: predefinedTexts.map((text) {
-                      return ActionChip(
-                        side: BorderSide(color: AppColors.secondary_color),
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-                        label: Text(
-                          text,
-                          style: 
-                          //GoogleFonts.nunito(color: Colors.white),
-                          AppTextStyles.propertyCategory,
-                        ),
-                        onPressed: () {
-                          if (text == "Chat with us") {
-                           startChat(context);
-                          } else {
-                            sendMessage(text);
-                          }
-                        },
-                        backgroundColor:
-                            AppColors.secondary_color,
-                        labelStyle: const TextStyle(color: Colors.white),
-                      );
-                    }).toList(),
-                  ),
+              Container(
+                width: MediaQuery.sizeOf(context).width,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(5),
+                  color: AppColors.primary_color.withOpacity(0.3),
+                ),
+                child: Wrap(
+                  spacing: 8.0,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
+                  children: predefinedTexts.map((text) {
+                    return ActionChip(
+                      side: BorderSide(color: AppColors.secondary_color),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                      label: Text(
+                        text,
+                        style: 
+                        //GoogleFonts.nunito(color: Colors.white),
+                        AppTextStyles.propertyCategory,
+                      ),
+                      onPressed: () {
+                        if (text == "Chat with us") {
+                         startChat(context);
+                        } else {
+                          sendMessage(text);
+                        }
+                      },
+                      backgroundColor:
+                          AppColors.secondary_color,
+                      labelStyle: const TextStyle(color: Colors.white),
+                    );
+                  }).toList(),
                 ),
               ),
           ],

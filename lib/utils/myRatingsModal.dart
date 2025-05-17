@@ -9,14 +9,14 @@ class MyRatings {
   final String? status;
   final int? statuscode;
   final String? message;
-  final Data? data;
+  final Data1? data;
 
   factory MyRatings.fromJson(Map<String, dynamic> json) {
     return MyRatings(
       status: json["status"],
       statuscode: json["statuscode"],
       message: json["message"],
-      data: json["data"] == null ? null : Data.fromJson(json["data"]),
+      data: json["data"] == null ? null : Data1.fromJson(json["data"]),
     );
   }
 
@@ -28,8 +28,8 @@ class MyRatings {
       };
 }
 
-class Data {
-  Data({
+class Data1 {
+  Data1({
     required this.propertyDetails,
     required this.userDetails,
     required this.ratingDetails,
@@ -39,8 +39,8 @@ class Data {
   final UserDetails? userDetails;
   final RatingDetails? ratingDetails;
 
-  factory Data.fromJson(Map<String, dynamic> json) {
-    return Data(
+  factory Data1.fromJson(Map<String, dynamic> json) {
+    return Data1(
       propertyDetails: json["property_details"] == null
           ? null
           : PropertyDetails.fromJson(json["property_details"]),

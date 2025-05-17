@@ -31,7 +31,7 @@ class MyRatingsTenant extends StatefulWidget {
 
 class _MyRatingsTenantState extends State<MyRatingsTenant> {
   bool _isLoading = false;
-  Data? myratings;
+  Data1? myratings;
   bool isLogggedin = false;
   final controller = PageController(viewportFraction: 1.0);
   @override

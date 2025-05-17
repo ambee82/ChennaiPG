@@ -1048,14 +1048,14 @@ class RejectConfirmationModal extends StatelessWidget {
             height: 15,
           ),
           Text(
-            'Enrollment rejection confirmation',
+            'Confirm Rejection',
             style: AppTextStyles.heading18,
           ),
           SizedBox(
             height: 10,
           ),
           Text(
-            'Do you want to query or reject the enrollment request?',
+            'Do you want to raise a query or reject this enrollment request?',
             textAlign: TextAlign.center,
             style:AppTextStyles.heading16,
           ),

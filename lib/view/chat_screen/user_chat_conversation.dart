@@ -926,16 +926,19 @@ Future<void> _downloadAndOpenFile(String url) async {
                 children: [
                   GestureDetector(
                     onTap: () => _showProfileOptions(user),
-                    child: CircleAvatar(
+                    child: 
+                    CircleAvatar(
                       radius: 22,
                       backgroundColor: AppColors.secondary_color,
                       child: CircleAvatar(
-                        radius: 20,
+                        radius: 22,
                         backgroundColor: Colors.white,
-                        child: CachedNetworkImage(
-                          imageUrl: user['profilePhotoUrl'] ?? "",
-                          errorWidget: (context, url, error) =>
-                              Icon(Icons.person),
+                        child: ClipOval(
+                          child: CachedNetworkImage(
+                            imageUrl: user['profilePhotoUrl'] ?? "",
+                            errorWidget: (context, url, error) =>
+                                Icon(Icons.person),
+                          ),
                         ),
                       ),
                     ),

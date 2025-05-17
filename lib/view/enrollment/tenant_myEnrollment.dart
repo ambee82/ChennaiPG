@@ -1809,17 +1809,17 @@ class _MyEnrollmentsState extends State<MyEnrollments>
               Expanded(
                 child: type == 1
                     ? Text(
-                        "What information are you seeking?",
+                        "Need more information?",
                         style: AppTextStyles.heading16,
                       )
                     : type == 2
                         ? Text(
-                            "Can you specify the reason for close?",
+                            "Could you please specify the reason for closing the property?",
                             style: AppTextStyles.heading16,
                             softWrap: true,
                           )
                         : Text(
-                            "Can you specify the reason for rejection?",
+                            "Could you please provide the reason for the rejection?",
                             style: AppTextStyles.heading16,
                             softWrap: true,
                           ),
@@ -1843,7 +1843,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                 decoration: InputDecoration(
                     errorText: errorMessage,
                     hintText: type == 1
-                        ? "Describe your query"
+                        ? "Enter your query below to request clarification."
                         : "Enter your reason"),
               ),
               SizedBox(

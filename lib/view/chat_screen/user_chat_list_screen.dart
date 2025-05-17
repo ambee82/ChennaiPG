@@ -216,10 +216,12 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                 child: CircleAvatar(
                                   radius: 20,
                                   backgroundColor: Colors.white,
-                                  child: CachedNetworkImage(
-                                    imageUrl: user['profilePhotoUrl'],
-                                    errorWidget: (context, url, error) =>
-                                        Icon(Icons.person),
+                                  child: ClipOval(
+                                    child: CachedNetworkImage(
+                                      imageUrl: user['profilePhotoUrl'],
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.person),
+                                    ),
                                   ),
                                 ),
                               ),

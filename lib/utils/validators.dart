@@ -88,7 +88,7 @@ class Validators {
     }
     String cleanedNumber = value.replaceAll(RegExp(r'\D'), '');
     if (cleanedNumber.length != 10) {
-      return 'Invalid number';
+      return 'Invalid phone number';
     }
     return null;
   }

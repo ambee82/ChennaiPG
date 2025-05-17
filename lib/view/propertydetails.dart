@@ -32,6 +32,7 @@ import 'package:who_we/view/bottom_modals/verifyBottommodel.dart';
 import 'package:who_we/view/new_enrollment_preview.dart';
 import 'package:who_we/view/profile.dart';
 import 'package:who_we/view/property_listing.dart';
+import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/view/verification/verifyPersonalModal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import '../widgets/360degreeImageCapture.dart';
@@ -542,14 +543,28 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     height: 150,
                     width: 150,
                   ),
-                  SizedBox(
-                    height: 20,
+                  // SizedBox(
+                  //   height: 20,
+                  // ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Caution:",
+                          textAlign: TextAlign.left,
+                          style: AppTextStyles.heading16,
+                        ),
+                        Text(
+                          'Do not proceed with the enrollment process without first verifying the property.',
+                          textAlign: TextAlign.center,
+                          style: AppTextStyles.stepTitle,
+                        ),
+                      ],
+                    ),
                   ),
-                  Text(
-                    'Do not continue with enrollment without verifying the property.',
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.stepTitle,
-                  ),
+
                   SizedBox(
                     height: 10,
                   ),
@@ -559,7 +574,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Scammers will ask for:",
+                          "Be aware of common scams:",
                           textAlign: TextAlign.left,
                           style: AppTextStyles.heading16,
                         ),
@@ -575,7 +590,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 width: 5,
                               ),
                               Text(
-                                "Enrollment charges",
+                                "Enrollment fees",
                                 textAlign: TextAlign.left,
                                 style: AppTextStyles.wowId(),
                               ),
@@ -613,7 +628,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 width: 5,
                               ),
                               Text(
-                                "Refundable enrollment charges",
+                                "Refundable enrollment deposits",
                                 textAlign: TextAlign.left,
                                 style: AppTextStyles.heading16,
                               ),
@@ -923,8 +938,27 @@ class _PropertyDetailsState extends State<PropertyDetails>
               propertyDetail!.category,
             );
           } else {
-            SnackBarUtils.showErrorSnackBar(
-                context, propertyDetail!.verificationLimit!.reason!);
+            // SnackBarUtils.showErrorSnackBar(
+//             //     context, propertyDetail!.verificationLimit!.reason!);
+//            SnackBarUtils.showErrorSnackBar(
+//   context,
+//    'You\'ve used all your verifications. Choose a plan to continue.'
+// );
+
+            showDeleteConfirmationDialog(
+              context: context,
+              title: 'Choose a plan',
+              content:
+                  'You\'ve used all your verifications. Choose a plan to continue.',
+              onDelete: () async {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => PaymentList(
+                              isBottomMenu: false,
+                            )));
+              },
+            );
           }
         },
         child: Text(
@@ -967,6 +1001,64 @@ class _PropertyDetailsState extends State<PropertyDetails>
     }
 
     return null;
+  }
+
+  static Future<void> showDeleteConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onDelete,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(content,style: GoogleFonts.nunito(color: Colors.black),), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Container(
+                height: 50,
+                width: 80,
+                decoration: BoxDecoration(
+                    color: AppColors.primary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Later',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onDelete(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Upgrade Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   String getFormattedCategory(String category, String propertyName) {
@@ -2870,7 +2962,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       child: Text(
                                         "Landmark : ${propertyDetail!.location.landmark}",
                                         style: GoogleFonts.nunito(
-                                            color: Colors.black87, fontSize: 10),
+                                            color: Colors.black87,
+                                            fontSize: 10),
                                       ),
                                     ),
                                   ),
@@ -2884,8 +2977,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       boxShadow: [
                                         BoxShadow(
                                             color: Colors.orange.shade50,
-                                            blurRadius: 6
-                                      )],
+                                            blurRadius: 6)
+                                      ],
                                       color: Colors.orange.shade50),
                                   child: Text(
                                     "${propertyDetail!.location.address}, ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",

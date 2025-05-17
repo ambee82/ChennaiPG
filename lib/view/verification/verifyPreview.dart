@@ -308,9 +308,9 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your second attempt. Ensure all details are correct. You have two attempts remaining.";
+        return "This is your second attempt. Please review all details carefully before submitting. You have 2 attempts remaining.";
       case 2:
-        return "This is your third attempt. Ensure all details are correct. You have one attempt remaining.";
+        return "This is your third attempt. Please review all details carefully before submitting. You have one attempt remaining.";
       case 3:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:

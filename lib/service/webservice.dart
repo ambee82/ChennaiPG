@@ -140,7 +140,13 @@ class WebService {
         final Map<String, dynamic> responseData = json.decode(response.body);
        Logger().i(responseData);
         return LoginResponse.fromJson(responseData);
-      } else {
+      } 
+      else if (response.statusCode == 400) {
+         final Map<String, dynamic> responseData = json.decode(response.body);
+        SnackBarUtils.showErrorSnackBar(context, 'Enter valid email address or phone number.');
+        return LoginResponse.fromJson(responseData);
+      }
+      else {
         // ToastUtil.show(response.body.['message'], 0);
         final Map<String, dynamic> responseData = json.decode(response.body);
         // final modal = ErrorModal.fromJson(responseData);

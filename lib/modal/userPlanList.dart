@@ -30,6 +30,7 @@ class Plan {
         required this.isActive,
         required this.features,
         required this.disabled,
+       required this.featuresImage,
     });
 
     final int? id;
@@ -43,7 +44,7 @@ class Plan {
     final int? isActive;
     final List<String> features;
     final bool? disabled;
-
+   List<FeaturesImage1> featuresImage;
     factory Plan.fromJson(Map<String, dynamic> json){ 
         return Plan(
             id: json["id"],
@@ -57,6 +58,10 @@ class Plan {
             isActive: json["is_active"],
             features: json["features"] == null ? [] : List<String>.from(json["features"]!.map((x) => x)),
             disabled: json["disabled"],
+             featuresImage: json['feature_image'] != null
+          ? List<FeaturesImage1>.from(
+              json['feature_image'].map((x) => FeaturesImage1.fromJson(x)))
+          : [],
         );
     }
 
@@ -72,6 +77,25 @@ class Plan {
         "is_active": isActive,
         "features": features.map((x) => x).toList(),
         "disabled": disabled,
+        "feature_image": featuresImage
     };
 
+}
+class FeaturesImage1 {
+  String? image;
+  String? text;
+
+  FeaturesImage1({this.image, this.text});
+
+  FeaturesImage1.fromJson(Map<String, dynamic> json) {
+    image = json['image'];
+    text = json['text'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['image'] = this.image;
+    data['text'] = this.text;
+    return data;
+  }
 }

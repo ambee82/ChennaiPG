@@ -434,6 +434,7 @@ class SubscriptionPlan {
   final int isActive;
   final String? image;
   final bool? disabled;
+  List<FeaturesImage> featuresImage;
 
   SubscriptionPlan({
     required this.id,
@@ -448,7 +449,8 @@ class SubscriptionPlan {
     required this.isActive,
     required this.durationType,
    required this.image,
-    required this.disabled
+    required this.disabled,
+    required this.featuresImage
   });
 
   factory SubscriptionPlan.fromJson(Map<String, dynamic> json) {
@@ -467,7 +469,11 @@ class SubscriptionPlan {
       isActive: json['is_active'] ?? 0,
       durationType: json['duration_type'] ?? '',
        image: json['image'] ?? '',
-       disabled: false
+       disabled: false,
+      featuresImage: json['features_image'] != null
+          ? List<FeaturesImage>.from(
+              json['features_image'].map((x) => FeaturesImage.fromJson(x)))
+          : [],
     );
   }
 
@@ -485,7 +491,28 @@ class SubscriptionPlan {
       "duration_type": durationType,
       'is_active': isActive,
        'image' :image,
+      'disabled': disabled,
+      'features_image': featuresImage
     };
+  }
+}
+
+class FeaturesImage {
+  String? image;
+  String? text;
+
+  FeaturesImage({this.image, this.text});
+
+  FeaturesImage.fromJson(Map<String, dynamic> json) {
+    image = json['image'];
+    text = json['text'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['image'] = this.image;
+    data['text'] = this.text;
+    return data;
   }
 }
 

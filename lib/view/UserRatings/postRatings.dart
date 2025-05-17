@@ -341,7 +341,8 @@ class _PostRatingsState extends State<PostRatings> {
                   Container(
   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
   decoration: BoxDecoration(
-    color: const Color(0xFFF4F4FE),
+    color: Colors.white,
+    ///const Color(0xFFF4F4FE),
     borderRadius: BorderRadius.circular(16),
   ),
   child: Row(
@@ -474,7 +475,9 @@ class _PostRatingsState extends State<PostRatings> {
                     ],
                   ),
                   SvgPicture.asset(
-                    "assets/owner_profile.svg",
+                    widget.userType == 0 ?
+                    "assets/tenant.svg"
+                    :"assets/owner_profile.svg",
                     width: 40,
                     height: 50,
                   ),

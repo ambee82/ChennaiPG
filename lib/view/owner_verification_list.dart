@@ -18,6 +18,7 @@ import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/newVerifyContainer.dart';
+import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/new_enrollment_preview.dart';
@@ -510,27 +511,80 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                             'My verifications',
                             style: AppTextStyles.heading18,
                           ),
-                          GestureDetector(
-                            onTap: () {
-                              // Show dropdown menu for filter options
-                              // showFilterDropdown(context);
-                              filterDialog(context);
-                            },
-                            child: Icon(Icons.filter_list),
-                          )
+                           if (verificationCount != null )
+                 Container(
+                  // width: 95,
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(6),
+          color: Color.fromARGB(255, 255, 212, 177),
+          border: Border.all(color: Color(0XFF4C2C17)),
+        ),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                SvgPicture.asset(
+                                    height: 20,
+                                   'assets/Verification_icon_before_hover_V2.svg',
+                                    fit: BoxFit.cover,
+                                  ),
+                                  SizedBox(width: 4),
+                                  Text(
+                                    "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
+                  style: AppTextStyles.subscriptionHeading
+                                  )
+              ],
+            ), // Replace with your icon
+            //  SizedBox(height: 4),
+            // Text("Verification",style: TextStyle(color: Color(0XFF4C2C17),fontWeight: FontWeight.bold,fontSize: 10),),
+          ],
+        ),
+      ),
+      
                         ],
                       ),
                     ),
-                    TabBarUtils(
-                      onTabSelected: (int index) {
-                        setState(() {
-                          tabIndex = index;
-                        });
-                      },
-                      title_01: "Home",
-                      title_02: "Commercial",
-                      title_03: "PG",
-                      currentIndex: tabIndex,
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        TabBarUtils(
+                          onTabSelected: (int index) {
+                            setState(() {
+                              tabIndex = index;
+                            });
+                          },
+                          title_01: "Home",
+                          title_02: "Commercial",
+                          title_03: "PG",
+                          currentIndex: tabIndex,
+                        ),
+                                                              GestureDetector(
+                                      onTap: () {
+                                      filterDialog(context);
+                                      },
+                                      child: Container(
+                    padding: EdgeInsets.all(5),
+                    //width: 50,
+                    height: ScreenUtils.calculateHeightPercentage(context, 338),
+                    decoration: BoxDecoration(
+                           //color:  AppColors.secondary_color,
+                            borderRadius: BorderRadius.circular(10),
+                                 border: Border.all(
+                            color: AppColors.secondary_color.withOpacity(.5),
+                            width: 1,
+                          ),
+                          ),
+                    child: 
+                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                    SvgPicture.asset(
+                      'assets/filter.svg',
+                      // height: 30,
+                      width: 30,
+                    ),
+                                      ),
+                                    ),
+                      ],
                     ),
                     SizedBox(
                       height: MediaQuery.sizeOf(context).height * 0.01,
@@ -1159,7 +1213,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                           },
                                         );
                                       }, viewIcon: verificationItem.verification!.property!
-                                                .view_status ?? false,
+                                                .view_status ?? false, resubmitCount: verificationItem.verification!.resubmitcount ?? 0,
                                     );
                                   },
                                   separatorBuilder: (context, index) =>

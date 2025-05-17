@@ -50,254 +50,248 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
       print("Error parsing userRating: $e");
     }
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-      child: Card(
-          elevation: 5,
-          surfaceTintColor: Colors.white,
-          shadowColor: Colors.white,
-          child: Container(
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(12), color: Colors.white),
-            child: Row(children: [
-              Container(
-                child: Stack(children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      width: widthPadding * 0.40,
-                      height: heightPadding * 0.15,
-                      // padding: EdgeInsets.all(5),
-                      child: CachedNetworkImage(
-                        imageUrl: "${widget.propertyImage}",
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
-                      ),
-                    ),
-                  ),
-                  if (widget.isEnrolled != null && widget.isEnrolled!)
-                    Positioned(
-                      left: 10,
-                      top: 10,
-                      child: Container(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: Colors.white.withOpacity(0.7),
-                        ),
-                        child: Row(
-                          children: [
-                            CircleAvatar(
-                              backgroundColor: Colors.green,
-                              radius: 5,
-                            ),
-                            SizedBox(
-                              width: 5,
-                            ),
-                            Text(
-                              "Active",
-                              style: AppTextStyles.optionLabel,
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                ]),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('${widget.propertyShortName}',
-                        textScaleFactor: 1.10, style: AppTextStyles.heading18),
-                    SizedBox(
-                      width: 160,
-                      child: Text('${widget.propertyAddress}.',
-                          overflow: TextOverflow.clip,
-                          softWrap: true,
-                          textScaleFactor: 1.0,
-                          style: AppTextStyles.regWith),
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        RatingBarIndicator(
-                          rating: roundedValue,
-                          itemBuilder: (context, index) => Icon(
-                            Icons.star,
-                            color: Colors.amber,
-                          ),
-                          itemCount: 5,
-                          itemSize: 25.0,
-                          direction: Axis.horizontal,
-                        ),
-                      ],
-                    ),
-                    Text('Based on ${widget.userRatedCount} ratings',
-                        textScaleFactor: 1.2,
-                        style: GoogleFonts.nunito(
-                          fontSize: 9,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black.withOpacity(0.5),
-                        )),
-                  ],
-                ),
-              ),
-            ]),
-          )),
-    );
-    // return Padding(
+    return 
+    // Padding(
     //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
     //   child: Card(
-    // elevation: 5,
-    // surfaceTintColor: Colors.white,
-    // shadowColor: Colors.white,
-    //     child: Container(
-    //      // color: Colors.white,
-    //     //  width: MediaQuery.of(context).size.width,
-    //       // padding: EdgeInsets.symmetric(
-    //       //     horizontal: widthPadding * 0.020,
-    //       //    ),
-    //       // padding: ,
-    //  decoration: BoxDecoration(
-    //     borderRadius: BorderRadius.circular(12),
-    //     color: Colors.white),
-    //       child: Column(
-    //         children: [
+    //       elevation: 5,
+    //       surfaceTintColor: Colors.white,
+    //       shadowColor: Colors.white,
+    //       child: Container(
+    //         decoration: BoxDecoration(
+    //             borderRadius: BorderRadius.circular(12), color: Colors.white),
+    //         child: Row(children: [
     //           Container(
-    //             decoration: BoxDecoration(
-    //               color: Colors.white,
-    //               borderRadius: BorderRadius.circular(8),
-    //             ),
-    //             child: Column(
-    //               children: [
-    //                 Stack(
-    //                   children: [
-    //                     Row(
-    //                       mainAxisAlignment: MainAxisAlignment.start,
+    //             child: Stack(children: [
+    //               ClipRRect(
+    //                 borderRadius: BorderRadius.circular(12),
+    //                 child: Container(
+    //                   width: widthPadding * 0.40,
+    //                   height: heightPadding * 0.15,
+    //                   // padding: EdgeInsets.all(5),
+    //                   child: CachedNetworkImage(
+    //                     imageUrl: "${widget.propertyImage}",
+    //                     fit: BoxFit.cover,
+    //                     placeholder: (context, url) =>
+    //                         CircularProgressIndicator(),
+    //                     errorWidget: (context, url, error) => Icon(Icons.error),
+    //                   ),
+    //                 ),
+    //               ),
+    //               if (widget.isEnrolled != null && widget.isEnrolled!)
+    //                 Positioned(
+    //                   left: 10,
+    //                   top: 10,
+    //                   child: Container(
+    //                     padding:
+    //                         EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+    //                     decoration: BoxDecoration(
+    //                       borderRadius: BorderRadius.circular(8),
+    //                       color: Colors.white.withOpacity(0.7),
+    //                     ),
+    //                     child: Row(
     //                       children: [
-    //                         Expanded(
-    //                           child: Column(
-    //                             crossAxisAlignment: CrossAxisAlignment.start,
-    //                             children: [
-    //                               Stack(
-    //                                 children: [
-    // ClipRRect(
-    //   borderRadius: BorderRadius.circular(12),
-    //   child: Container(
-    //     width: widthPadding * 0.40,
-    //     height: heightPadding * 0.15,
-    //     // padding: EdgeInsets.all(5),
-    //     child: CachedNetworkImage(
-    //       imageUrl: "${widget.propertyImage}",
-    //       fit: BoxFit.cover,
-    //       placeholder: (context, url) =>
-    //           CircularProgressIndicator(),
-    //       errorWidget: (context, url, error) =>
-    //           Icon(Icons.error),
-    //     ),
-    //   ),
-    // ),
-    // if (widget.isEnrolled != null &&
-    //     widget.isEnrolled!)
-    //   Positioned(
-    //     left: 10,
-    //     top: 10,
-    //     child: Container(
-    //       padding: EdgeInsets.symmetric(
-    //           horizontal: 12, vertical: 6),
-    //       decoration: BoxDecoration(
-    //         borderRadius: BorderRadius.circular(8),
-    //         color: Colors.white.withOpacity(0.7),
-    //       ),
-    //       child: Row(
-    //         children: [
-    //           CircleAvatar(
-    //             backgroundColor: Colors.green,
-    //             radius: 5,
-    //           ),
-    //           SizedBox(
-    //             width: 5,
-    //           ),
-    //           Text(
-    //             "Active",
-    //             style: AppTextStyles.optionLabel,
-    //           )
-    //         ],
-    //       ),
-    //     ),
-    //   ),
-    //                                 ],
-    //                               ),
-    //                             ],
-    //                           ),
+    //                         CircleAvatar(
+    //                           backgroundColor: Colors.green,
+    //                           radius: 5,
     //                         ),
     //                         SizedBox(
-    //                           width: widthPadding * .03,
+    //                           width: 5,
     //                         ),
-    // Column(
-    //   crossAxisAlignment: CrossAxisAlignment.start,
-    //    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    //   children: [
-    //     Text('${widget.propertyShortName}',
-    //         textScaleFactor: 1.10,
-    //         style: AppTextStyles.heading18),
-    //     SizedBox(
-    //       width: 160,
-    //       child: Text('${widget.propertyAddress}.',
-    //           overflow: TextOverflow.clip,
-    //           softWrap: true,
-    //           textScaleFactor: 1.0,
-    //           style: AppTextStyles.regWith),
-    //     ),
-    //     Row(
-    //       mainAxisAlignment: MainAxisAlignment.start,
-    //       children: [
-    //         RatingBarIndicator(
-    //           rating: roundedValue,
-    //           itemBuilder: (context, index) => Icon(
-    //             Icons.star,
-    //             color: Colors.amber,
-    //           ),
-    //           itemCount: 5,
-    //           itemSize: 25.0,
-    //           direction: Axis.horizontal,
-    //         ),
-    //       ],
-    //     ),
-
-    //   ],
-    // ),
-
+    //                         Text(
+    //                           "Active",
+    //                           style: AppTextStyles.optionLabel,
+    //                         )
     //                       ],
     //                     ),
-    //                   Positioned(
-    //                     right: 8,
-    //                     bottom: 8,
-    // child: Text(
-    //       'Based on ${widget.userRatedCount} ratings',
-    //       textScaleFactor: 1.2,
-    //       style: GoogleFonts.nunito(
-    //          fontSize: 9,
-    //          fontWeight: FontWeight.w500,
-    //          color: Colors.black.withOpacity(0.5),
-    //        )
-    //                                  ),
     //                   ),
+    //                 ),
+                    
+    //             ]),
+    //           ),
+    //           Padding(
+    //             padding: const EdgeInsets.symmetric(horizontal: 15),
+    //             child: Column(
+    //               crossAxisAlignment: CrossAxisAlignment.start,
+    //               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //               children: [
+    //                 Text('${widget.propertyShortName}',
+    //                     textScaleFactor: 1.10, style: AppTextStyles.heading18),
+    //                 SizedBox(
+    //                   width: 160,
+    //                   child: Text('${widget.propertyAddress}.',
+    //                       overflow: TextOverflow.clip,
+    //                       softWrap: true,
+    //                       textScaleFactor: 1.0,
+    //                       style: AppTextStyles.regWith),
+    //                 ),
+    //                 Row(
+    //                   mainAxisAlignment: MainAxisAlignment.start,
+    //                   children: [
+    //                     RatingBarIndicator(
+    //                       rating: roundedValue,
+    //                       itemBuilder: (context, index) => Icon(
+    //                         Icons.star,
+    //                         color: Colors.amber,
+    //                       ),
+    //                       itemCount: 5,
+    //                       itemSize: 25.0,
+    //                       direction: Axis.horizontal,
+    //                     ),
     //                   ],
     //                 ),
+                    
     //               ],
     //             ),
     //           ),
-    //         ],
-    //       ),
-    //     ),
-    //   ),
+    //         ]),
+    //       )),
     // );
+     Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: Card(
+    elevation: 5,
+    surfaceTintColor: Colors.white,
+    shadowColor: Colors.white,
+        child: Container(
+         // color: Colors.white,
+        //  width: MediaQuery.of(context).size.width,
+          // padding: EdgeInsets.symmetric(
+          //     horizontal: widthPadding * 0.020,
+          //    ),
+          // padding: ,
+     decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: Colors.white),
+          child: Column(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  children: [
+                    Stack(
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Stack(
+                                  children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(12),
+                                  child: Container(
+                                    width: widthPadding * 0.40,
+                                    height: heightPadding * 0.15,
+                                    // padding: EdgeInsets.all(5),
+                                    child: CachedNetworkImage(
+                                      imageUrl: "${widget.propertyImage}",
+                                      fit: BoxFit.cover,
+                                      placeholder: (context, url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.error),
+                                    ),
+                                  ),
+                                ),
+                                if (widget.isEnrolled != null &&
+                                    widget.isEnrolled!)
+                                  Positioned(
+                                    left: 10,
+                                    top: 10,
+                                    child: Container(
+                                      padding: EdgeInsets.symmetric(
+                                          horizontal: 12, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Colors.white.withOpacity(0.7),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          CircleAvatar(
+                                            backgroundColor: Colors.green,
+                                            radius: 5,
+                                          ),
+                                          SizedBox(
+                                            width: 5,
+                                          ),
+                                          Text(
+                                            "Active",
+                                            style: AppTextStyles.optionLabel,
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                            SizedBox(
+                              width: widthPadding * .03,
+                            ),
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text('${widget.propertyShortName}',
+            textScaleFactor: 1.10,
+            style: AppTextStyles.heading18),
+        SizedBox(
+          width: 160,
+          child: Text('${widget.propertyAddress}.',
+              overflow: TextOverflow.clip,
+              softWrap: true,
+              textScaleFactor: 1.0,
+              style: AppTextStyles.regWith),
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            RatingBarIndicator(
+              rating: roundedValue,
+              itemBuilder: (context, index) => Icon(
+                Icons.star,
+                color: Colors.amber,
+              ),
+              itemCount: 5,
+              itemSize: 25.0,
+              direction: Axis.horizontal,
+            ),
+          ],
+        ),
+
+      ],
+    ),
+
+                          ],
+                        ),
+                      Positioned(
+                        right: 8,
+                        bottom: 8,
+    child: Text(
+          'Based on ${widget.userRatedCount} ratings',
+          textScaleFactor: 1.2,
+          style: GoogleFonts.nunito(
+             fontSize: 9,
+             fontWeight: FontWeight.w500,
+             color: Colors.black.withOpacity(0.5),
+           )
+                                     ),
+                      ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }

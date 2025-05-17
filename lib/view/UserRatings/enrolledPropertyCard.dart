@@ -1,13 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/constants/imageconstants.dart';
+import 'package:who_we/utils/app_theme.dart';
 
 class EnrolledPropertyCard extends StatefulWidget {
   final dynamic propertyRR;
-  const EnrolledPropertyCard({super.key, required this.propertyRR});
+  final int selectedTabIndex;
+  const EnrolledPropertyCard({super.key, required this.propertyRR, required this.selectedTabIndex});
 
   @override
   State<EnrolledPropertyCard> createState() => _EnrolledPropertyCardState();
@@ -54,84 +57,81 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
 
     final formattedDateStr = formatDateString(tenantDetails?.updatedAt ?? "");
 
-    return Card(
-        elevation: 10.0,
+    return Container(
+      decoration: BoxDecoration(
         color: Colors.white,
-        surfaceTintColor: Colors.white,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: MediaQuery.sizeOf(context).width * 0.04,
-                    vertical: MediaQuery.sizeOf(context).height * 0.01),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        children: [
+//                                        
+          Padding(
+            padding: EdgeInsets.symmetric(
+                horizontal: MediaQuery.sizeOf(context).width * 0.04,
+                vertical: MediaQuery.sizeOf(context).height * 0.01),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        CircleAvatar(
-                          backgroundColor: Colors.grey.withOpacity(0.75),
-                          radius: 25,
-                          child: CircleAvatar(
-                            radius: 20,
-                            backgroundColor:
-                                AppColors.secondary_color.withOpacity(0.8),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(20),
-                              child: CachedNetworkImage(
-                                imageUrl: tenantDetails?.profileImage ?? "",
-                                fit: BoxFit.cover,
-                                placeholder: (context, url) =>
-                                    CircularProgressIndicator(),
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.person, color: Colors.white),
-                              ),
-                            ),
+                    CircleAvatar(
+                      backgroundColor: Colors.grey.withOpacity(0.75),
+                      radius: 25,
+                      child: CircleAvatar(
+                        radius: 20,
+                        backgroundColor:
+                            AppColors.secondary_color.withOpacity(0.8),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20),
+                          child: CachedNetworkImage(
+                            imageUrl: tenantDetails?.profileImage ?? "",
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) =>
+                                CircularProgressIndicator(),
+                            errorWidget: (context, url, error) =>
+                                Icon(Icons.person, color: Colors.white),
                           ),
                         ),
-                        SizedBox(width: size.width * 0.030),
-                        Text(
-                          "${tenantDetails?.firstName ?? ''} ${tenantDetails?.lastName ?? ''}",
-                          textScaleFactor: 1.2,
-                          style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
+                    SizedBox(width: size.width * 0.030),
                     Text(
-                      formattedDateStr,
+                      "${tenantDetails?.firstName ?? ''} ${tenantDetails?.lastName ?? ''}",
                       textScaleFactor: 1.2,
                       style: GoogleFonts.nunito(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: Colors.black.withOpacity(0.6),
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black,
                       ),
                     ),
                   ],
                 ),
-              ),
-              Divider(thickness: 2.0),
-               TabBar(
-                      controller: _tabController,
-                      indicatorColor: Color(0xff0024A5),
-                      indicatorSize: TabBarIndicatorSize.label,
-                      indicatorWeight: 5.0,
-                      tabs: buildTabs(),
-                    ),
-                   buildTabViewContent(widthPadding                  , heightPadding),
-         
-            ],
+                Text(
+                  formattedDateStr,
+                  textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black.withOpacity(0.6),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ));
+          Divider(thickness: 2.0),
+          //  TabBar(
+          //         controller: _tabController,
+          //         indicatorColor: Color(0xff0024A5),
+          //         indicatorSize: TabBarIndicatorSize.label,
+          //         indicatorWeight: 5.0,
+          //         tabs: buildTabs(),
+          //       ),
+               buildTabViewContent(widthPadding                  , heightPadding),
+     
+        ],
+      ),
+    );
   }
 
   String formatDateString(String? dateStr) {
@@ -149,7 +149,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
   // Building the TabView content based on selected tab
   Widget buildTabViewContent(double widthPadding, double heightPadding) {
     final reviews = widget.propertyRR.reviews;
-    switch (_selectedTabIndex) {
+    switch (widget.selectedTabIndex) {
       case 0:
         return _buildTabContainer(
           heightPadding: heightPadding,
@@ -228,7 +228,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
               ),
               child: Tab(
                 child: Text(
-                  '${entry.key + 1}st quarter',
+                  'Q${entry.key + 1}',
                   textAlign: TextAlign.center,
                   textScaleFactor: 1.2,
                   style: GoogleFonts.nunito(
@@ -259,21 +259,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: EdgeInsets.all(3),
-                  decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.primary_color),
-                      borderRadius: BorderRadius.circular(8)),
-                  child: Text('${text}',
-                      textScaler: TextScaler.linear(1.2),
-                      style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.primary_color)),
-                ),
-                SizedBox(
-                  height: 8,
-                ),
-                Row(
+                 Row(
                   children: [
                     RatingBarIndicator(
                       rating: double.tryParse(ratingCount) ?? 0.0,
@@ -282,112 +268,139 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                         color: Colors.amber,
                       ),
                       itemCount: 5,
-                      itemSize: 25.0,
+                      itemSize: 55.0,
                       direction: Axis.horizontal,
                     ),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: widthPadding * .02,
-                          vertical: heightPadding * .004),
-                      decoration: BoxDecoration(
-                        color: Colors.green,
-                        borderRadius: BorderRadius.circular(8.0),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '${ratingCount}',
-                            textScaler: TextScaler.linear(1.0),
-                            style: GoogleFonts.nunito(
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white),
-                          ),
-                          SizedBox(
-                            width: widthPadding * .010,
-                          ),
-                          Image.asset(
-                            AppImages().startrating,
-                            color: Colors.white,
-                            scale: 2.4,
-                          ),
-                        ],
-                      ),
-                    ),
+                    // SizedBox(
+                    //   width: 8,
+                    // ),
+                    // Container(
+                    //   padding: EdgeInsets.symmetric(
+                    //       horizontal: widthPadding * .02,
+                    //       vertical: heightPadding * .004),
+                    //   decoration: BoxDecoration(
+                    //     color: Colors.green,
+                    //     borderRadius: BorderRadius.circular(8.0),
+                    //   ),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    //     mainAxisSize: MainAxisSize.min,
+                    //     children: [
+                    //       Text(
+                    //         '${ratingCount}',
+                    //         textScaler: TextScaler.linear(1.0),
+                    //         style: GoogleFonts.nunito(
+                    //             fontWeight: FontWeight.w700,
+                    //             color: Colors.white),
+                    //       ),
+                    //       SizedBox(
+                    //         width: widthPadding * .010,
+                    //       ),
+                    //       Image.asset(
+                    //         AppImages().startrating,
+                    //         color: Colors.white,
+                    //         scale: 2.4,
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 ),
                 SizedBox(
                   height: 10,
                 ),
-                ...ratings.map((rating) => Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Image.asset(
-                          AppImages().checked,
-                          height: 25, width: 25,
-                          // scale: .8,
-                        ),
-                        SizedBox(
-                          width: 8,
-                        ),
-                        SizedBox(
-                          width: widthPadding * 0.8,
-                          child: Text(
-                            rating,
-                            textScaleFactor: 1.1,
-                            style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,
-                              color: Colors.black.withOpacity(.5),
-                            ),
-                          ),
-                        ),
-                      ],
-                    )),
-                 reviewText != ""?
-                  Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: MediaQuery.sizeOf(context).width * 0.030,
-                      vertical: MediaQuery.sizeOf(context).height * 0.010,
-                    ),
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Column(
+                Container(
+                  padding: EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                      border: Border.all(color: Color(0XFFADADAD)),
+                      borderRadius: BorderRadius.circular(8)),
+                  child: Text('${text}',
+                      textScaler: TextScaler.linear(1.2),
+                      style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black)),
+                ),
+                
+               
+                SizedBox(
+                  height: 10,
+                ),
+ Container(
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              /// Add spacing before comment list
+             // SizedBox(height: 12),
+
+              /// Ratings list inside a container
+              Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: Color(0xffF8F8F8),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: List.generate(ratings.length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Comments',
-                              textScaleFactor: 1.2,
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.black)),
+                          SvgPicture.asset('assets/comments.svg'),
+                          SizedBox(width: 8),
                           SizedBox(
-                            height: MediaQuery.sizeOf(context).height * 0.010,
-                          ),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: widthPadding * 0.04,
-                                vertical: heightPadding * 0.02),
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(12.0)),
+                            width: widthPadding * 0.8,
                             child: Text(
-                              reviewText!,
-                              textScaleFactor: 1.2,
+                              ratings[index],
+                              textScaleFactor: 1.1,
                               style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w400,
-                                  color: Colors.black),
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black.withOpacity(.5),
+                              ),
                             ),
-                          )
+                          ),
                         ],
                       ),
-                    ),
-                  )
-                  :SizedBox.shrink(),
-
+                    );
+                  }),
+                ),
+              ),
+              SizedBox(height: 12),
+                          reviewText != ""
+    ?
+              Text('Comments',
+                  textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.w700, color: Colors.black)):SizedBox.shrink(),
+              SizedBox(height: MediaQuery.sizeOf(context).height * 0.010),
+         
+              /// Review text container
+             reviewText != ""
+    ?
+              Container(
+                padding: EdgeInsets.symmetric(
+                    horizontal: widthPadding * 0.04,
+                    vertical: heightPadding * 0.02),
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade200,
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
+                child: Text(
+                  reviewText!,
+                  textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.w400, color: Colors.black),
+                ),
+              ):SizedBox.shrink(),
+            ],
+          ),
+        ),
+      ),
                   SizedBox(height: 20,)
               ],
             ),

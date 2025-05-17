@@ -918,7 +918,7 @@ class _PropertyListingState extends State<PropertyListing>
                   child: Container(
                     padding: EdgeInsets.all(5),
                     width: 50,
-                    height: ScreenUtils.calculateHeightPercentage(context, 380),
+                    height: ScreenUtils.calculateHeightPercentage(context, 355),
                     decoration: BoxDecoration(
        //color:  AppColors.secondary_color,
         borderRadius: BorderRadius.circular(10),
@@ -931,7 +931,7 @@ class _PropertyListingState extends State<PropertyListing>
                     //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
                     SvgPicture.asset(
                       'assets/filter.svg',
-                      height: 30,
+                     // height: 30,
                       width: 30,
                     ),
                   ),

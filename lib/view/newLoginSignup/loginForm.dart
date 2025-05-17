@@ -519,7 +519,7 @@ class _LoginFormState extends State<LoginForm> {
                     });
                   } else {
                     SnackBarUtils.showErrorSnackBar(
-                        context, 'Invalid mobile number / email id');
+                        context, 'Invalid phone number / email address');
                   }
                 },
                 child: Card(

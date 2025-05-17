@@ -257,6 +257,7 @@ class _PaymentListState extends State<PaymentList> {
                       Logger().d("planlistid====>${planList[index].id}");
                       Logger().d("subscritpid====>${subscribedId}");
                       bool isActive = subscribedId == planList[index].id;
+                      List<dynamic> featureList = planList[index].featuresImage!;
                       // bool isNextLevel =
                       //     index > 0 && subscribedId == planList[index - 1].id;
                       // bool isPreviousPurchased = index <
@@ -368,36 +369,26 @@ class _PaymentListState extends State<PaymentList> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,
                                           children: [
-                                            Row(
-                                              children: [
-                                                // Image.asset(
-                                                //     AppImages().checked),
-                                                // SizedBox(
-                                                //   width: 10,
-                                                // ),
-                                                Text(
-                                                    "${planList[index].features!.first}",
-                                                    style: AppTextStyles.features)
-                                              ],
-                                            ),
-                                            Row(
-                                              children: [
-                                                // Image.asset(
-                                                //     AppImages().checked),
-                                                // SizedBox(
-                                                //   width: 10,
-                                                // ),
-                                                SizedBox(
-                                                  width: MediaQuery.of(context)
-                                                          .size
-                                                          .width *
-                                                      0.7,
-                                                  child: Text(
-                                                      "${planList[index].features!.last}",
-                                                      style: AppTextStyles.features),
-                                                )
-                                              ],
-                                            )
+                                           Column(
+                          children: featureList.take(2).map((feature) {
+                           // bool isIncluded = !feature.toLowerCase().contains("not included");
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 6),
+                              child: Row(
+                                children: [
+                                  Image.network(feature.image!,height: 23,width: 23,),
+                                  SizedBox(width: 8),
+                                  Expanded(
+                  child: Text(
+                    feature.text!,
+                    style: TextStyle(fontSize: 14,fontWeight:FontWeight.bold ),
+                  ),
+                                  ),
+                                ],
+                              ),
+                            );
+                          }).toList(),
+                        ),
                                           ],
                                         ),
                                       ),
