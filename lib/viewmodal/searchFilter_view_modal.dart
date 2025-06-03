@@ -17,7 +17,7 @@ class FilterProvider with ChangeNotifier {
   String? _selectedDisables;
   int? _rating;
   int? _minPrice;
-  int? _maxPrice;
+  int? _maxPrice,_maxPrice1;
   String? _minArea;
   String? _maxArea;
   String? _selectedFaceType;
@@ -27,9 +27,9 @@ class FilterProvider with ChangeNotifier {
   String? _selectedGender;
   String? _pgMinPrice;
   String? _pgMaxPrice;
-  String? _selectedUnit = 'sqft';
+  String? _selectedUnit = 'Sq.ft';
   List<String>? _selectedRoomcategoriesTypes;
-  RangeValues? _currentRangeValues = RangeValues(0.0, 1000000.0);
+  RangeValues? _currentRangeValues,_currentRangeValues1;
   Map<int, bool> _selectedAmenities = {};
   Map<String, bool>? _rentRanges = {
     'Under 7k': false,
@@ -44,7 +44,7 @@ class FilterProvider with ChangeNotifier {
   FocusNode minPGfocusNode = FocusNode();
   FocusNode maxPGfocusNode = FocusNode();
   bool _isExpanded = false;
-  final List<String> units = ['sqft', 'sqm', 'acre', "cent", "ground"];
+  final List<String> units = ['Sq.ft', 'sqm', 'acre', "cent", "ground"];
 
   int? get selectedTab => _selectedTab;
   int? get propertyType => _propertyType;
@@ -58,6 +58,7 @@ class FilterProvider with ChangeNotifier {
   int? get rating => _rating;
   int? get minPrice => _minPrice;
   int? get maxPrice => _maxPrice;
+   int? get maxPrice1 => _maxPrice1;
   String? get minArea => _minArea;
   String? get maxArea => _maxArea;
   String? get selectedFaceType => _selectedFaceType;
@@ -70,11 +71,13 @@ class FilterProvider with ChangeNotifier {
   String? get selectedUnit => _selectedUnit;
   List<String>? get selectedRoomcategoriesTypes => _selectedRoomcategoriesTypes;
   RangeValues? get currentRangeValues => _currentRangeValues;
+   RangeValues? get currentRangeValues1 => _currentRangeValues1;
   Map<String, bool>? get rentRanges => _rentRanges;
   bool get isExpanded => _isExpanded;
   ScrollController? get scrollController => _scrollController;
   Map<int, bool> get selectedAmenities => _selectedAmenities;
-
+  List<String>? _selectedPopularAreas;
+List<String>? get selectedPopularAreas => _selectedPopularAreas;
   Future<void> init() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _propertyType = prefs.getInt('selectedPropertyType');
@@ -84,6 +87,7 @@ class FilterProvider with ChangeNotifier {
     _selectedAvailability = prefs.getInt('selectedAvailability');
     _minPrice = prefs.getInt('selectedMinPrice');
     _maxPrice = prefs.getInt('selectedMaxPrice');
+     _maxPrice1 = prefs.getInt('selectedMaxPrice1');
     _category = prefs.getString('selectedCategory');
     _selectedRange = prefs.getString('selectedRange') ?? "";
     _rating = prefs.getInt('selectedRating') ?? 0;
@@ -96,7 +100,6 @@ class FilterProvider with ChangeNotifier {
             : _category == "PG"
                 ? 3
                 : 1;
-
     String? minAreaString = prefs.getString("selectedMinArea");
     String? maxAreaString = prefs.getString("selectedMaxArea");
     if (minAreaString != null) {
@@ -159,12 +162,19 @@ class FilterProvider with ChangeNotifier {
 
     _selectedGender = prefs.getString("selectedGender");
     _selectedFoodProvider = prefs.getString("selectedFoodProvider");
-    // });
-
+    
     _currentRangeValues = RangeValues(
       _minPrice?.toDouble() ?? 0.0,
-      _maxPrice?.toDouble() ?? 1000000.0,
+     500000.0 
+      ,
     );
+    _currentRangeValues1 =RangeValues(
+      _minPrice?.toDouble() ?? 0.0,
+     1000000.0 
+      ,
+    );
+    _selectedPopularAreas =
+        prefs.getStringList("selectedPopularAreas") ?? [];
   }
 
   void setSelectedTab(int tab) {
@@ -194,7 +204,14 @@ class FilterProvider with ChangeNotifier {
   void setCurrentRangeValues(RangeValues values) {
     _currentRangeValues = values;
     _minPrice = values.start.round();
-    _maxPrice = values.end.round() == 1000000 ? 1000000 : values.end.round();
+    _maxPrice = values.end.round();
+    notifyListeners();
+  }
+
+   void setCurrentRangeValues1(RangeValues values) {
+    _currentRangeValues1 = values;
+    _minPrice = values.start.round();
+    _maxPrice1 = values.end.round();
     notifyListeners();
   }
 
@@ -331,6 +348,7 @@ class FilterProvider with ChangeNotifier {
   }
 
   Future<void> clearAllFilter() async {
+     SharedPreferences prefs = await SharedPreferences.getInstance();
     _propertyType = null;
  
     _bhkType = null;
@@ -342,7 +360,8 @@ class FilterProvider with ChangeNotifier {
     _selectedDisables = "";
     _rating = 0;
     _minPrice = 0;
-    _maxPrice = 1000000;
+    _maxPrice = 500000;
+    _maxPrice1=1000000;
     _minArea = "";
     _maxArea = "";
     maxAreaController.clear();
@@ -358,8 +377,16 @@ class FilterProvider with ChangeNotifier {
     _pgMaxPrice = "";
    maxPGPriceController.clear();
     minPGPriceController.clear();
-    notifyListeners();
+    _selectedPopularAreas!=null?
+    _selectedPopularAreas!.clear() : '';
+    _currentRangeValues = RangeValues(0, 500000);
+_currentRangeValues1 = RangeValues(0, 1000000);
+notifyListeners();
 
+    notifyListeners();
+   prefs.setStringList("selectedPopularAreas", []);
+   
+  
     await saveFilter();
   }
 
@@ -374,6 +401,7 @@ class FilterProvider with ChangeNotifier {
     await prefs.setInt('selectedAvailability', _selectedAvailability ?? -1);
     await prefs.setInt('selectedMinPrice', _minPrice ?? 0);
     await prefs.setInt('selectedMaxPrice', _maxPrice ?? 1000000);
+     await prefs.setInt('selectedMaxPrice1', _maxPrice1 ?? 1000000);
     await prefs.setString('selectedCategory', _category ?? "");
     await prefs.setString('selectedRange', _selectedRange!);
     await prefs.setString('selectedDisabled', _selectedDisables ?? "");
@@ -400,8 +428,12 @@ class FilterProvider with ChangeNotifier {
     await prefs.setString('selectedPGMiaxPrice', _pgMaxPrice ?? "");
     await prefs.setStringList(
         "selectedRoomcategoriesTypes", _selectedRoomcategoriesTypes ?? []);
+    // await prefs.setStringList(
+    //     "selectedPopularAreas", _selectedPopularAreas ?? []);   
+    
     // await Future.delayed(Duration(milliseconds: 100));
   }
+
 
   @override
   void dispose() {

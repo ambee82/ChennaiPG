@@ -110,7 +110,7 @@ class AppTextStyles {
   static TextStyle wowId({
     Color color = Colors.black,
     double size = 12,
-    FontWeight weight = FontWeight.w500,
+    FontWeight weight = FontWeight.w600,
   }) =>
       GoogleFonts.nunito(
         fontWeight: weight,
@@ -208,7 +208,7 @@ static TextStyle headingLarge = GoogleFonts.nunito(
 
   static TextStyle noteGrey16 = GoogleFonts.nunito(
     fontWeight: FontWeight.w400,
-    fontSize: 16.0,
+    fontSize: 13.0,
     color: Colors.grey,
   );
 
@@ -252,12 +252,13 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
    static TextStyle inputForm = GoogleFonts.nunito(
     fontSize: 16.0,
     fontWeight: FontWeight.w600,
-    color: Color(0xFF000000),
+    color: Color(0XFF333333),
   );
 
   static TextStyle remberMeText = GoogleFonts.nunito(
     fontSize: 13.0,
-    color: AppColors.secondary_color,
+    color: Color(0XFF3659D7),
+    decoration: TextDecoration.underline,
   );
 
   static TextStyle regWith = GoogleFonts.nunito(
@@ -269,15 +270,15 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
    static TextStyle loginWith = GoogleFonts.nunito(
     fontSize: 12,
     fontWeight: FontWeight.w500,
-    color: Colors.black.withOpacity(0.5),
+    color: AppColors.secondary_color,
   );
 
   static TextStyle greyText = GoogleFonts.nunito(
-    fontSize: 16,
+    fontSize: 11,
     fontWeight: FontWeight.w600,
     color: Colors.grey,
     decoration: TextDecoration.underline,
-    height: 1.7,
+   // height: 1.7,
   );
 
   static TextStyle selectRole = GoogleFonts.nunito(
@@ -307,7 +308,7 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
     static TextStyle locationHome = GoogleFonts.nunito(
     fontWeight: FontWeight.w600,
     fontSize: 16,
-    color: Colors.black,
+    color: AppColors.secondary_color,
   );
 
   static TextStyle homeHeading = GoogleFonts.nunito(
@@ -324,7 +325,7 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
 
 static TextStyle dropDownValue() {
   return GoogleFonts.nunito(
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: FontWeight.w500,
     color: Colors.black,
   );

@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/view/newAddProp/new_addDisabledPerson.dart';
 import 'package:who_we/view/newAddProp/new_addImage_details.dart';
@@ -68,16 +71,7 @@ class _AddPropHomeState extends State<AddPropHome> {
         propertyId: widget.propertyId ?? null,
         onCategorySelected: (category) {
           context.read<CategoryProvider>().updateCategory(category);
-          // print("getting valuers of selected category==>${category}");
-          //   setState(() {
-          //   selectedCategory = category;  // Update selected category
-          // });
-          // selectedCategory =p0.toString();
         },
-
-        // propertCategory: rememberPropertyDetail != null
-        //     ? rememberPropertyDetail!.category
-        //     : "ash",
       ),
       NewLocationDetails(
         key: locationDetailsKeys,
@@ -101,10 +95,6 @@ class _AddPropHomeState extends State<AddPropHome> {
         propertyId: widget.propertyId ?? null,
       )
     ];
-
-    // Future.delayed(Duration(seconds: 2), () {
-    //   showRememberList();
-    // });
   }
 
   String getButtonText() {
@@ -120,142 +110,345 @@ class _AddPropHomeState extends State<AddPropHome> {
     super.dispose();
   }
 
-  //static var add_prop_payload = {};
+  // @override
+  // Widget build(BuildContext context) {
+  //   // ignore: deprecated_member_use
+  //   return WillPopScope(
+  //     onWillPop: () async {
+  //       // Call the _onWillPop function and await its result
+  //       bool shouldPop = await _onWillPop();
 
-  // saveStateOfAddProp(value) {
-  //   if(addPropDetailsKey.currentState != null)
-  //    addPropDetailsKey.currentState!.getSavedAddres();
+  //       if (shouldPop) Navigator.of(context).pop();
+  //       return shouldPop;
+  //     },
+  //     child: Scaffold(
+  //       resizeToAvoidBottomInset: true,
+  //       bottomNavigationBar: Padding(
+  //         padding: const EdgeInsets.symmetric(horizontal: 10.0),
+  //         child: SingleButton(
+  //           title: getButtonText(),
+  //           onPress: () async {
+  //             if (currentIndex == 0) {
+  //               if (addPropDetailsKey.currentState != null) {
+  //                 addPropDetailsKey.currentState!.validate().then((value) {
+  //                   if (value == 200) {
+  //                     // print('=============OK');
+  //                     print('Tapped${currentIndex}===%%%%%%%%====');
+  //                     setState(() {
+  //                       currentWidget = 1;
+  //                       currentIndex = 1;
+  //                     });
+  //                   }
+  //                 });
+  //               }
+  //             } else if (currentIndex == 1) {
+  //               if (locationDetailsKeys.currentState != null) {
+  //                 locationDetailsKeys.currentState!
+  //                     .uploadLocation()
+  //                     .then((value) {
+  //                   if (value == 200) {
+  //                     print('Tapped${currentIndex}===%%%%%%%%====');
+  //                     setState(() {
+  //                       currentWidget = 2;
+  //                       currentIndex = 2;
+  //                     });
+  //                     if (rentDetailsKey.currentState != null) {
+  //                       rentDetailsKey.currentState!.getSource();
+  //                     }
+  //                   }
+  //                 });
+  //               }
+  //             } else if (currentIndex == 2) {
+  //               if (rentDetailsKey.currentState != null) {
+  //                 rentDetailsKey.currentState!.addPropertRent().then((value) {
+  //                   if (value == 200) {
+  //                     print('Tapped${currentIndex}===%%%%%%%%====');
+  //                     setState(() {
+  //                       currentWidget = 3;
+  //                       currentIndex = 3;
+  //                     });
+  //                   }
+  //                 });
+  //               }
+  //             } else if (currentIndex == 3) {
+  //               print('Tapped${currentIndex}===%%%%%%%%====');
+  //               if (disAblesPersonKey.currentState != null) {
+  //                 print("\n\nwwwwwwwwwwwwww");
+  //                 disAblesPersonKey.currentState!.uploadImage().then(
+  //                   (value) {
+  //                     print('ivalueeee${value}=-=-=-=-=-=-=-=-=-');
+  //                     if (value == 200 || value == 1) {
+  //                       setState(() {
+  //                         currentWidget = 4;
+  //                         currentIndex = 4;
+  //                       });
+  //                     }
+  //                   },
+  //                 );
+  //               } else {
+  //                 setState(() {
+  //                   currentWidget = 4;
+  //                   currentIndex = 4;
+  //                 });
+  //               }
+  //             } else if (currentIndex == 4) {
+  //               print('Tapped index ${currentIndex}');
+
+  //               if (addImageKey.currentState != null) {
+  //                 addImageKey.currentState!.uploadImage().then((value) {
+  //                   if (value == 200) {
+  //                     _addImageSuccessfully();
+  //                   }
+  //                 });
+  //               }
+  //             }
+  //           },
+  //         ),
+  //       ),
+  //       appBar: CustomAddProperty(
+  //         currentStep: currentWidget,
+  //         onBackPressed: () async {
+  //           bool shouldPop = await _onWillPop();
+
+  //           if (shouldPop) Navigator.of(context).pop();
+  //           return shouldPop;
+  //         },
+  //       ),
+  //       body:
+  //           IndexedStack(
+  //         index: currentWidget,
+  //         children: widgetsList,
+  //       ),
+  //     ),
+  //   );
   // }
 
   @override
   Widget build(BuildContext context) {
-    // ignore: deprecated_member_use
     return WillPopScope(
       onWillPop: () async {
-        // Call the _onWillPop function and await its result
         bool shouldPop = await _onWillPop();
-
         if (shouldPop) Navigator.of(context).pop();
-
-        // Return the result to determine whether to allow back navigation
         return shouldPop;
       },
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        bottomNavigationBar: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10.0),
-          child: SingleButton(
-            title: getButtonText(),
-            onPress: () async {
-              if (currentIndex == 0) {
-                if (addPropDetailsKey.currentState != null) {
-                  addPropDetailsKey.currentState!.validate().then((value) {
-                    if (value == 200) {
-                      // print('=============OK');
-                      print('Tapped${currentIndex}===%%%%%%%%====');
-                      setState(() {
-                        currentWidget = 1;
-                        currentIndex = 1;
-                      });
-                      // print('incremented=-=-=-=-=-=-=-=-=-');
-                      // print('Tapped${currentIndex}===%%%%%%%%====');
-                    }
-                  });
-                }
-              } else if (currentIndex == 1) {
-                if (locationDetailsKeys.currentState != null) {
-                  locationDetailsKeys.currentState!
-                      .uploadLocation()
-                      .then((value) {
-                    if (value == 200) {
-                      print('Tapped${currentIndex}===%%%%%%%%====');
-                      setState(() {
-                        currentWidget = 2;
-                        currentIndex = 2;
-                      });
-                      if (rentDetailsKey.currentState != null) {
-                        rentDetailsKey.currentState!.getSource();
-                      }
-                      // print('incremented=-=-=-=-=-=-=-=-=-');
-                      // print('Tapped${currentIndex}===%%%%%%%%====');
-                    }
-                  });
-                }
-              } else if (currentIndex == 2) {
-                if (rentDetailsKey.currentState != null) {
-                  rentDetailsKey.currentState!.addPropertRent().then((value) {
-                    if (value == 200) {
-                      print('Tapped${currentIndex}===%%%%%%%%====');
-                      setState(() {
-                        currentWidget = 3;
-                        currentIndex = 3;
-                      });
-                      // print('incremented=-=-=-=-=-=-=-=-=-');
-                      // print('Tapped${currentIndex}===%%%%%%%%====');
-                    }
-                  });
-                }
-              } else if (currentIndex == 3) {
-                print('Tapped${currentIndex}===%%%%%%%%====');
-                if (disAblesPersonKey.currentState != null) {
-                  print("\n\nwwwwwwwwwwwwww");
-                  // addImageKey.currentState!.uploadImage().then((value) {
-                  //   if (value == 200) {
-                  //     _addImageSuccessfully();
-                  //   }
-                  // });
-
-                  disAblesPersonKey.currentState!.uploadImage().then(
-                    (value) {
-                      print('ivalueeee${value}=-=-=-=-=-=-=-=-=-');
-                      if (value == 200 || value == 1) {
-                        setState(() {
-                          currentWidget = 4;
-                          currentIndex = 4;
-                        });
-                        // print('incremented=-=-=-=-=-=-=-=-=-');
-                        // print('Tapped${currentIndex}===%%%%%%%%====');
-                      }
-                    },
-                  );
-                } else {
-                  setState(() {
-                    currentWidget = 4;
-                    currentIndex = 4;
-                  });
-                }
-              } else if (currentIndex == 4) {
-                print('Tapped index ${currentIndex}');
-
-                if (addImageKey.currentState != null) {
-                  addImageKey.currentState!.uploadImage().then((value) {
-                    if (value == 200) {
-                      _addImageSuccessfully();
-                    }
-                  });
-                }
-              }
-            },
-          ),
-        ),
         appBar: CustomAddProperty(
           currentStep: currentWidget,
           onBackPressed: () async {
             bool shouldPop = await _onWillPop();
-
             if (shouldPop) Navigator.of(context).pop();
-
-            // Return the result to determine whether to allow back navigation
             return shouldPop;
           },
         ),
-        body: /*isLoading
-            ? CircularProgressIndicator()
-            :*/
-            IndexedStack(
-          index: currentWidget,
-          children: widgetsList,
+        body: SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: MediaQuery.of(context).size.height * 0.8,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Column(
+                children: [
+                  Container(
+                    height: MediaQuery.of(context).size.height * 0.8,
+                    child: Stack(
+                      children: [
+                        Card(
+                          color: Colors.white,
+                          shadowColor: Colors.white,
+                          elevation: 4,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Container(
+                            height: MediaQuery.of(context).size.height * 0.76,
+                            decoration: BoxDecoration(
+                              //color: Color(0XFFE9EEFF),
+                              gradient: LinearGradient(
+                                  colors: [Colors.white, Color(0XFFE9EEFF)],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight),
+                              borderRadius: BorderRadius.circular(7),
+                              border: Border.all(
+                                  color: Color(0XFF91A9FF), width: 2),
+                            ),
+                            child: IndexedStack(
+                              index: currentWidget,
+                              children: widgetsList,
+                            ),
+                          ),
+                        ),
+                        currentIndex != 4
+                            ? Positioned(
+                                bottom: 30,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8.0),
+                                  child:
+                                      SvgPicture.asset('assets/login_bg1.svg'),
+                                ))
+                            : SizedBox.shrink(),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          // bottom: 0,
+                          // left: width * 0.31,
+                          child: InkWell(
+                            onTap: () async {
+                              if (currentIndex == 0) {
+                                if (addPropDetailsKey.currentState != null) {
+                                  addPropDetailsKey.currentState!
+                                      .validate()
+                                      .then((value) {
+                                    if (value == 200) {
+                                      setState(() {
+                                        currentWidget = 1;
+                                        currentIndex = 1;
+                                      });
+                                    }
+                                  });
+                                }
+                              } else if (currentIndex == 1) {
+                                if (locationDetailsKeys.currentState != null) {
+                                  locationDetailsKeys.currentState!
+                                      .uploadLocation()
+                                      .then((value) {
+                                    if (value == 200) {
+                                      setState(() {
+                                        currentWidget = 2;
+                                        currentIndex = 2;
+                                      });
+                                      rentDetailsKey.currentState?.getSource();
+                                    }
+                                  });
+                                }
+                              } else if (currentIndex == 2) {
+                                rentDetailsKey.currentState
+                                    ?.addPropertRent()
+                                    .then((value) {
+                                  if (value == 200) {
+                                    setState(() {
+                                      currentWidget = 3;
+                                      currentIndex = 3;
+                                    });
+                                  }
+                                });
+                              } else if (currentIndex == 3) {
+                                disAblesPersonKey.currentState
+                                    ?.uploadImage()
+                                    .then((value) {
+                                  if (value == 200 || value == 1) {
+                                    setState(() {
+                                      currentWidget = 4;
+                                      currentIndex = 4;
+                                    });
+                                  }
+                                });
+                              } else if (currentIndex == 4) {
+                                addImageKey.currentState
+                                    ?.uploadImage()
+                                    .then((value) {
+                                  if (value == 200) {
+                                    _addImageSuccessfully();
+                                  }
+                                });
+                              }
+                            },
+                            child: Card(
+                              elevation: 10.0,
+                              child: Container(
+                                height: 53,
+                                width: 130,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 0),
+                                decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(8)),
+                                    color: const Color(0XFFFF9E14),
+                                    border: Border.all(
+                                        color: Color(0XFFFF9E14), width: 2.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                          color: Colors.black.withOpacity(0.3),
+                                          blurRadius: 1)
+                                    ]),
+                                child: Center(
+                                  child: Text(getButtonText(),
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 18,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
+        // bottomNavigationBar: Padding(
+        //   padding: const EdgeInsets.all(12.0),
+        //   child: SingleButton(
+        //     title: getButtonText(),
+        //     onPress: () async {
+        //       // Your step validation logic
+        // if (currentIndex == 0) {
+        //   if (addPropDetailsKey.currentState != null) {
+        //     addPropDetailsKey.currentState!.validate().then((value) {
+        //       if (value == 200) {
+        //         setState(() {
+        //           currentWidget = 1;
+        //           currentIndex = 1;
+        //         });
+        //       }
+        //     });
+        //   }
+        // } else if (currentIndex == 1) {
+        //   if (locationDetailsKeys.currentState != null) {
+        //     locationDetailsKeys.currentState!.uploadLocation().then((value) {
+        //       if (value == 200) {
+        //         setState(() {
+        //           currentWidget = 2;
+        //           currentIndex = 2;
+        //         });
+        //         rentDetailsKey.currentState?.getSource();
+        //       }
+        //     });
+        //   }
+        // } else if (currentIndex == 2) {
+        //   rentDetailsKey.currentState?.addPropertRent().then((value) {
+        //     if (value == 200) {
+        //       setState(() {
+        //         currentWidget = 3;
+        //         currentIndex = 3;
+        //       });
+        //     }
+        //   });
+        // } else if (currentIndex == 3) {
+        //   disAblesPersonKey.currentState?.uploadImage().then((value) {
+        //     if (value == 200 || value == 1) {
+        //       setState(() {
+        //         currentWidget = 4;
+        //         currentIndex = 4;
+        //       });
+        //     }
+        //   });
+        // } else if (currentIndex == 4) {
+        //   addImageKey.currentState?.uploadImage().then((value) {
+        //     if (value == 200) {
+        //       _addImageSuccessfully();
+        //     }
+        //   });
+        // }
+        //     },
+        //   ),
+        // ),
       ),
     );
   }
@@ -315,18 +508,6 @@ class SubmittedModel extends StatelessWidget {
                   SizedBox(
                     height: 5.59,
                   ),
-                  // Container(
-                  //   width: 54,
-                  //   height: 10,
-                  //   decoration: BoxDecoration(
-                  //     color: AppColors.textfield_color,
-                  //     border: Border(),
-                  //     borderRadius: BorderRadius.circular(25),
-                  //   ),
-                  // ),
-                  // SizedBox(
-                  //   height: 30,
-                  // ),
                   Image.asset(
                     'assets/sampleUse/submit.png',
                     height: 200,
@@ -372,7 +553,8 @@ class SubmittedModel extends StatelessWidget {
                       //         fontWeight: FontWeight.w400,
                       //         fontSize: 14.px,
                       //         color: Colors.red)),
-                      Text(' Note :  We’ll notify you once the property is verified.',
+                      Text(
+                          ' Note :  We’ll notify you once the property is verified.',
                           textAlign: TextAlign.center,
                           style: GoogleFonts.nunito(
                               fontWeight: FontWeight.w400,
@@ -383,21 +565,26 @@ class SubmittedModel extends StatelessWidget {
                   SizedBox(
                     height: 15,
                   ),
-                  CustomButtons(
-                      title: "Finish",
-                      buttonTypeOutline: false,
-                      borderPriColor: false,
-                      onPress: () {
-                        // Navigator.pop(context);
-                        // _verifyFormBottomModel(context);
-                        // ToastUtil.show(
-                        //     "Property details has been added successfully", 1);
-                        // SnackBarUtils.showSuccessSnackBar(context,
-                        //     "Property details has been added successfully");
-                        // ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                        //     content: Text(
-                        //         'Property details has been added successfully')));
-                        Get.to(
+                  // CustomButtons(
+                  //     title: "Finish",
+                  //     buttonTypeOutline: false,
+                  //     borderPriColor: false,
+                  //     onPress: () {
+                        // Get.to(
+                        //   NewDashBoard(
+                        //     isRegistered: true,
+                        //     isOwner: true,
+                        //     isTenant: false,
+                        //   ),
+                        //   transition: Transition
+                        //       .rightToLeft, // Choose from various transition options
+                        //   duration: Duration(milliseconds: 500),
+                        // );
+                  //     },
+                  //     buttonfullwidth: false),
+                   InkWell(
+                    onTap: () {
+                                  Get.to(
                           NewDashBoard(
                             isRegistered: true,
                             isOwner: true,
@@ -407,16 +594,28 @@ class SubmittedModel extends StatelessWidget {
                               .rightToLeft, // Choose from various transition options
                           duration: Duration(milliseconds: 500),
                         );
-                        // Navigator.push(
-                        //     context,
-                        //     MaterialPageRoute(
-                        //         builder: (context) => NewDashBoard(
-                        //               isRegistered: true,
-                        //               isOwner: true,
-                        //               isTenant: false,
-                        //             )));
-                      },
-                      buttonfullwidth: false),
+                    },
+                    child: Padding(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 4),
+                      child: Container(
+                          height: 45,
+                          width: 160,
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 16, vertical: 5),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: AppColors.primary_color),
+                          child: Center(
+                            child: Text('Finish',
+                                style: GoogleFonts.nunito(
+    fontSize: 18,
+    color: Colors.white,
+    fontWeight: FontWeight.w700,
+  )),
+                          )),
+                    ),
+                  ),
                   SizedBox(
                     height: 10,
                   ),

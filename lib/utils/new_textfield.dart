@@ -118,11 +118,19 @@ class _InputTextFieldState extends State<InputTextField> {
               //     color: Colors.grey, fontSize: 16, fontWeight: FontWeight.w500),
               hintText: widget.placeholder ?? "Enter here...",
               filled: true,
-              fillColor: Color.fromRGBO(217, 217, 217, 0.2),
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(14.0),
-                borderSide: BorderSide.none,
-              ),
+              fillColor: Colors.white,
+                                        border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+  ),
             )),
       ),
     );

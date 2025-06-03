@@ -148,7 +148,7 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
             // ),
             CustomTextField(
                 placeholder: "Enter acceptance code",
-                title: "Acceptance code",
+                title: "",
                 showSurfix: false,
                 texttype: TextInputType.streetAddress,
                 isMobile: false,

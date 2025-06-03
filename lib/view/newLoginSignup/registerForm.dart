@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -91,423 +92,417 @@ class _RegisterFormState extends State<RegisterForm>
       var registerModal =
           Provider.of<RegisterViewModel>(context, listen: false);
       return SingleChildScrollView(
-        child: Container(
-          width: width * 0.9,
-          height: height * 0.82,
-          child: Stack(
-            children: [
-              Card(
-                elevation: 10.0,
-                child: Container(
-                  width: width * 0.9,
-                  height: height * 0.78,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            LogoGifS(),
-                          ],
-                        ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: ConstrainedBox(
+           constraints: BoxConstraints(
+            minHeight: MediaQuery.of(context).size.height * 0.8,
+          ),
+          child: Container(
+            width: width * 0.9,
+            height: height * 0.82,
+            //color: Colors.amber,
+            child: Stack(
+              children: [
+                Card(
+                  elevation: 10.0,
+                  child: Container(
+                    width: width * 0.9,
+                    height: height * 0.78,
+                    decoration: BoxDecoration(
+                      //color: Color(0XFFE9EEFF),
+                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Color(0XFF91A9FF),width: 2),
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.max,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              InkWell(
-                                onTap: () {
-                                  widget.onLoginTab();
-                                },
-                                child: Container(
-                                  // height: height  * 0.06,
-                                  width: width * 0.35,
-                                  padding: EdgeInsets.symmetric(vertical: 6),
-
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFFD9D9D9).withOpacity(0.5),
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      "Login",
-                                      style: AppTextStyles.signTitle,
+                              LogoGifS(),
+                            ],
+                          ),
+                          SizedBox(
+                            height: 20,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 40),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                InkWell(
+                                  onTap: () {
+                                    widget.onLoginTab();
+                                  },
+                                  child: Container(
+                                    // height: height  * 0.06,
+                                    width: width * 0.3,
+                                    padding: EdgeInsets.symmetric(vertical: 6),
+                                    
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      borderRadius: BorderRadius.circular(4),
+                                      border: Border.all(
+                                        color: AppColors
+                                            .secondary_color, //AppColors.secondary_color
+                                      )
+                                    ),
+                                    child: Center(
+                                      child: Text(
+                                        "Login",
+                                       //textAlign: TextAlign.center,
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppColors
+                                            .secondary_color,
+                                        )
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                              Container(
-                                // height: height  * 0.06,
-                                width: width * 0.35,
-                                padding: EdgeInsets.symmetric(vertical: 6),
-
-                                decoration: BoxDecoration(
-                                    color: AppColors
-                                        .secondary_color, //AppColors.secondary_color
-                                    borderRadius: BorderRadius.circular(4)),
-                                child: Center(
-                                  child: Text(
-                                    "Sign up",
-                                  style: AppTextStyles.loginTitle,
+                                Container(
+                                  // height: height  * 0.06,
+                                  width: width * 0.3,
+                                  padding: EdgeInsets.symmetric(vertical: 6),
+                      
+                                  decoration: BoxDecoration(
+                                      color: AppColors
+                                          .secondary_color, //AppColors.secondary_color
+                                      borderRadius: BorderRadius.circular(4)),
+                                  child: Center(
+                                    child: Text(
+                                      "Sign up",
+                                    style: AppTextStyles.loginTitle,
+                                    ),
                                   ),
-                                ),
-                              )
-                            ],
+                                )
+                              ],
+                            ),
                           ),
-                        ),
-
+                      
+                            Padding(
+                              padding: const EdgeInsets.only(left: 20,top: 20),
+                              child: Text(
+                                      "Complete your details to get started",
+                                     style: GoogleFonts.nunito(
+                          fontSize: 14.0,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.grey,
+                        )
+                                    ),
+                            ),
+                          SizedBox(
+                            height: 20,
+                          ),
                           Padding(
-                            padding: const EdgeInsets.only(left: 20,top: 20),
-                            child: Text(
-                                    "Complete your details to get started",
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "First Name",
                                    style: AppTextStyles.inputForm,
                                   ),
-                          ),
-                        SizedBox(
-                          height: 20,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "First Name",
-                                 style: AppTextStyles.inputForm,
-                                ),
-                                Text(
-                                  '*',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.red.withOpacity(0.6),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: MyNewTextField(
-                            isMobile: false,
-                            placeholder: "",
-                            doNotAllowSpecialChars: true,
-                            textEditingController: widget.nameController,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Name is required';
-                              }
-                              return null;
-                            },
-                            texttype: TextInputType.name,
-                            showSurfix: false,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "Last Name",
-                                 style: AppTextStyles.inputForm,
-                                ),
-                                Text(
-                                  '*',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.red.withOpacity(0.6),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: MyNewTextField(
-                            isMobile: false,
-                            placeholder: "",
-                            doNotAllowSpecialChars: true,
-                            validator: (value) {
-                              if (value == null || value.isEmpty) {
-                                return 'Name is required';
-                              }
-                              return null;
-                            },
-                            textEditingController: widget.secNameController,
-                            texttype: TextInputType.name,
-                            showSurfix: false,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "Date of Birth",
-                                 style: AppTextStyles.inputForm,
-                                ),
-                                Text(
-                                  '*',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.red.withOpacity(0.6),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: MyNewTextField(
-                            isMobile: false,
-                            placeholder: "",
-                            validator: Validators.birthDateValidatorSignup,
-                            textEditingController: widget.dobController,
-                            texttype: TextInputType.datetime,
-                            showSurfix: true,
-                            readOnly: true,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "Phone No",
-                                 style: AppTextStyles.inputForm,
-                                ),
-                                Text('*',
+                                  Text(
+                                    '*',
                                     style: GoogleFonts.nunito(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.red.withOpacity(0.6))),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: SizedBox(
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Stack(
-                                  alignment: Alignment.center,
-                                  children: [
-                                    // Container(
-                                    //   width:
-                                    //       70, // Ensure the Container has a width
-                                    //   height:
-                                    //       46, // Make the height same as the parent SizedBox
-                                    //   decoration: BoxDecoration(
-                                    //     color: AppColors.textfield_color
-                                    //         .withOpacity(0.4),
-                                    //     borderRadius: BorderRadius.circular(12),
-                                    //   ),
-                                    // ),
-                                    // CountryCodePicker(
-                                    //   onChanged: print,
-                                    //   countryList: country_codes,
-                                    //   initialSelection:
-                                    //       'IN', // Changed to 'IN' for India
-                                    //   favorite: [
-                                    //     '+91'
-                                    //   ], // Added '+91' for India as favorite
-                                    //   showCountryOnly: false,
-                                    //   showOnlyCountryWhenClosed: false,
-                                    //   alignLeft: false,
-                                    //   showFlag: false,
-                                    //   padding: EdgeInsets.all(
-                                    //       0), // Add padding if needed
-                                    //   textStyle: TextStyle(
-                                    //       color: Colors
-                                    //           .black), // Adjust text style if needed
-                                    // ),
-                                           Stack(
-                                                  alignment: Alignment.center,
-                                                  children: [
-                                                    Container(
-                                                      width: 70,
-                                                      height: 48,
-                                                      decoration: BoxDecoration(
-                                                        color: const Color(
-                                                                0xffD9D9D9)
-                                                            .withOpacity(0.4),
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(12),
-                                                      ),
-                                                    ),
-                                                    Text(
-                                                      '+91',
-                                                      style: TextStyle(
-                                                        color: Colors.black,
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                  ],
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                Expanded(
-                                  // Use Expanded to fill the remaining space
-                                  child: MyNewTextField(
-                                    isMobile: true,
-                                    placeholder: "",
-                                    textEditingController: widget.phController,
-                                    validator: Validators.phoneValidator,
-                                    maxLength: 10,
-                                    texttype: Platform.isIOS
-                                        ? TextInputType.numberWithOptions(
-                                            signed: true,
-                                          )
-                                        : TextInputType.number,
-                                    showSurfix: false,
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.red.withOpacity(0.6),
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "Email ID",
-                                style: AppTextStyles.inputForm,
-                                ),
-                                Text(
-                                  '*',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.red.withOpacity(0.6),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: MyNewTextField(
+                              isMobile: false,
+                              placeholder: "",
+                              doNotAllowSpecialChars: true,
+                              textEditingController: widget.nameController,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Name is required';
+                                }
+                                return null;
+                              },
+                              texttype: TextInputType.name,
+                              showSurfix: false,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Last Name",
+                                   style: AppTextStyles.inputForm,
                                   ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: MyNewTextField(
-                            isMobile: false,
-                            placeholder: "",
-                            validator: Validators.emailValidator,
-                            textEditingController: widget.emailController,
-                            texttype: TextInputType.emailAddress,
-                            showSurfix: false,
-                            doNotAllowSpecialChars: true,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 20),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Row(
-                              children: [
-                                Text(
-                                  "Pincode",
-                                 style: AppTextStyles.inputForm,
-                                ),
-                                Text('*',
+                                  Text(
+                                    '*',
                                     style: GoogleFonts.nunito(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.red.withOpacity(0.6))),
-                              ],
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.red.withOpacity(0.6),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                        SizedBox(
-                          height: 5,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: MyNewTextField(
-                            isMobile: true,
-                            placeholder: "",
-                            validator: Validators.pincodeValidator,
-                            textEditingController: widget.pincodeController,
-                            maxLength: 6,
-                            texttype: TextInputType.number,
-                            showSurfix: false,
+                          SizedBox(
+                            height: 5,
                           ),
-                        ),
-
-                        ///
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 20),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              Container(
-                                width: 24,
-                                child: Transform.scale(
-                                  scale: 0.75,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: MyNewTextField(
+                              isMobile: false,
+                              placeholder: "",
+                              doNotAllowSpecialChars: true,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Name is required';
+                                }
+                                return null;
+                              },
+                              textEditingController: widget.secNameController,
+                              texttype: TextInputType.name,
+                              showSurfix: false,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Date of Birth",
+                                   style: AppTextStyles.inputForm,
+                                  ),
+                                  Text(
+                                    '*',
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.red.withOpacity(0.6),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: MyNewTextField(
+                              isMobile: false,
+                              placeholder: "",
+                              validator: Validators.birthDateValidatorSignup,
+                              textEditingController: widget.dobController,
+                              texttype: TextInputType.datetime,
+                              showSurfix: true,
+                              readOnly: true,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Phone No",
+                                   style: AppTextStyles.inputForm,
+                                  ),
+                                  Text('*',
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.red.withOpacity(0.6))),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                      
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: SizedBox(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                             Stack(
+                                                    alignment: Alignment.center,
+                                                    children: [
+                                                      Container(
+                                                        width: 70,
+                                                        height: 48,
+                                                        decoration: BoxDecoration(
+                                                          color: 
+                                                          // const Color(
+                                                          //         0xffD9D9D9)
+                                                          //     .withOpacity(0.4),
+                                                          Colors.white,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(7),
+                                                                  border: Border.all(color: Color(0xffC7D5FF), width: 1.0),
+                                                        ),
+                                                      ),
+                                                      Text(
+                                                        '+91',
+                                                        style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                    ],
+                                  ),
+                                  SizedBox(
+                                    width: 4,
+                                  ),
+                                  Expanded(
+                                    // Use Expanded to fill the remaining space
+                                    child: MyNewTextField(
+                                      isMobile: true,
+                                      placeholder: "",
+                                      textEditingController: widget.phController,
+                                      validator: Validators.phoneValidator,
+                                      maxLength: 10,
+                                      texttype: Platform.isIOS
+                                          ? TextInputType.numberWithOptions(
+                                              signed: true,
+                                            )
+                                          : TextInputType.number,
+                                      showSurfix: false,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Email ID",
+                                  style: AppTextStyles.inputForm,
+                                  ),
+                                  Text(
+                                    '*',
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.red.withOpacity(0.6),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: MyNewTextField(
+                              isMobile: false,
+                              placeholder: "",
+                              validator: Validators.emailValidator,
+                              textEditingController: widget.emailController,
+                              texttype: TextInputType.emailAddress,
+                              showSurfix: false,
+                              doNotAllowSpecialChars: true,
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 20),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "Pincode",
+                                   style: AppTextStyles.inputForm,
+                                  ),
+                                  Text('*',
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.red.withOpacity(0.6))),
+                                ],
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            height: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: MyNewTextField(
+                              isMobile: true,
+                              placeholder: "",
+                              validator: Validators.pincodeValidator,
+                              textEditingController: widget.pincodeController,
+                              maxLength: 6,
+                              texttype: TextInputType.number,
+                              showSurfix: false,
+                            ),
+                          ),
+                      
+                          ///
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 15),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Container(
+                                  width: 24,
                                   child: Checkbox(
                                     activeColor: AppColors.secondary_color,
                                     side: WidgetStateBorderSide.resolveWith(
@@ -532,117 +527,104 @@ class _RegisterFormState extends State<RegisterForm>
                                     },
                                   ),
                                 ),
-                              ),
-                              SizedBox(
-                                width: 4,
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 8.0),
-                                child: SizedBox(
+                                SizedBox(
+                                  width: 4,
+                                ),
+                                SizedBox(
                                   width:
-                                      MediaQuery.of(context).size.width * 0.65,
+                                      MediaQuery.of(context).size.width * 0.7,
                                   child: Text(
                                     'I agree to share my ID for profile verification',
                                     overflow: TextOverflow.clip,
-                                   style: AppTextStyles.loginWith,
+                                   style: GoogleFonts.nunito(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.secondary_color,
+                                  ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 22),
-                          child: Visibility(
-                            visible: agreeNote!,
-                            child: Align(
-                              alignment: Alignment.topLeft,
-                              child: Row(
-                                children: [
-                                  Text('ID proof',
-                                      style: AppTextStyles.inputForm,),
-                                  Text(
-                                    '*',
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.red.withOpacity(0.6),
+                          agreeNote!?
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 22),
+                            child: Visibility(
+                              visible: agreeNote!,
+                              child: Align(
+                                alignment: Alignment.topLeft,
+                                child: Row(
+                                  children: [
+                                    Text('Select ID Proof',
+                                        style: AppTextStyles.inputForm,),
+                                    Text(
+                                      '*',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.red.withOpacity(0.6),
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        ),
-                        // SizedBox(width: 5,),
-                        Visibility(
-                          visible: agreeNote!,
-                          child: const SizedBox(height: 12),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 22),
-                          child: Visibility(
+                          ):SizedBox.shrink(),
+                          // SizedBox(width: 5,),
+                          agreeNote!?
+                          Visibility(
                             visible: agreeNote!,
-                            child: GovernmentIdDropdown(
-                              onSelectionChanged: (int id) {
-                                setState(() {
-                                  widget.selectedID(id);
-                                  _selectedID = id;
-                                });
-                              },
-                            ),
-                          ),
-                        ),
-
-                        const SizedBox(height: 10),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 25.0),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: RichText(
-                              text: TextSpan(
-                                text: 'By continuing, you agree to our ',
-                               style: AppTextStyles.loginWith,
-                                children: [
-                                  TextSpan(
-                                    text: 'Terms and Conditions',
-                                   style:AppTextStyles.remberMeText,
-                                    recognizer: TapGestureRecognizer()
-                                      ..onTap = () {
-                                        // Navigator.pop(context);
-                                        // _registerBottomModal(context);
-                                        Get.to(
-                                          WebViewLoader(
-                                            loadUrl: "${widget.termsUrl}",
-                                            isBottomMenu: false,
-                                          ),
-                                          transition: Transition
-                                              .rightToLeft, // Choose from various transition options
-                                          duration: Duration(milliseconds: 500),
-                                        );
-                                        // Navigator.push(
-                                        //   context,
-                                        //   MaterialPageRoute(
-                                        //     builder: (context) => WebViewLoader(
-                                        //       loadUrl: "${widget.termsUrl}",
-                                        //       isBottomMenu: false,
-                                        //     ),
-                                        //   ),
-                                        // );
-                                      },
-                                  ),
-                                ],
+                            child: const SizedBox(height: 12),
+                          ):SizedBox.shrink(),
+                          agreeNote!?
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 22),
+                            child: Visibility(
+                              visible: agreeNote!,
+                              child: GovernmentIdDropdown(
+                                onSelectionChanged: (int id) {
+                                  setState(() {
+                                    widget.selectedID(id);
+                                    _selectedID = id;
+                                  });
+                                },
                               ),
                             ),
-                          ),
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 25.0),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
+                          ):SizedBox.shrink(),
+                      
+                         // const SizedBox(height: 5),
+                         Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 14.0),
                             child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: <Widget>[
+                                Container(
+                                   width: 24,
+                                  child: Checkbox(
+                                   focusColor : Colors.amber,
+                                    activeColor: AppColors.secondary_color,
+                                    side: WidgetStateBorderSide.resolveWith(
+                                      (Set<WidgetState> states) {
+                                        if (states
+                                            .contains(WidgetState.selected)) {
+                                          return BorderSide(
+                                              color: AppColors.secondary_color);
+                                        }
+                                        return BorderSide(
+                                            width: 1.5,
+                                            color:
+                                                Colors.grey.withOpacity(0.8));
+                                      },
+                                    ),
+                                    value: widget.isSwitched,
+                                    onChanged: (value) {
+                                      widget.onChanged(value!);
+                                    },
+                                  ),
+                                ),
+                                SizedBox(
+                                  width: 4, 
+                                ),
                                 Text(
                                   'Get updates on ',
                                   style:AppTextStyles.loginWith,
@@ -653,65 +635,108 @@ class _RegisterFormState extends State<RegisterForm>
                                   ' WhatsApp',
                                  style:AppTextStyles.loginWith,
                                 ),
-                                // SizedBox(width: 5), // Add some spacing between text and switch
-                                Transform.scale(
-                                  scale: 0.6,
-                                  child: Switch(
-                                    activeColor: AppColors.primary_color,
-                                    value: widget.isSwitched,
-                                    onChanged: widget.onChanged,
-                                  ),
-                                ),
                               ],
                             ),
                           ),
+                          //SizedBox(height: 10,),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 25.0),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: 
+                              RichText(
+                                text: TextSpan(
+                                  text: 'By continuing, you agree to our ',
+                                 style: AppTextStyles.loginWith,
+                                  children: [
+                                    TextSpan(
+                                      text: 'Terms and Conditions',
+                                     style:GoogleFonts.nunito(
+                          fontSize: 13.0,
+                          color: Color(0XFF91A9FF),
+                          decoration: TextDecoration.underline,
                         ),
-                        SizedBox(
-                          height: _isKeyboardOpen
-                              ? MediaQuery.sizeOf(context).height * 0.29
-                              : MediaQuery.sizeOf(context).height * 0.09,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: 0,
-                left: width * 0.36,
-                child: InkWell(
-                  onTap: () async {
-                    setState(() {
-                      _isLoading = true;
-                    });
-                    KeyboardUtil.hideKeyboard(context);
-                    await widget.onRegister();
-
-                    setState(() {
-                      _isLoading = false;
-                    });
-                  },
-                  child: Card(
-                    elevation: 10.0,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.primary_color,
-                        border: Border.all(
-                            strokeAlign: BorderSide.strokeAlignOutside,
-                            color: Colors.white,
-                            width: 8),
-                        borderRadius: BorderRadius.circular(80),
+                                      recognizer: TapGestureRecognizer()
+                                        ..onTap = () {
+                                          Get.to(
+                                            WebViewLoader(
+                                              loadUrl: "${widget.termsUrl}",
+                                              isBottomMenu: false,
+                                            ),
+                                            transition: Transition
+                                                .rightToLeft, // Choose from various transition options
+                                            duration: Duration(milliseconds: 500),
+                                          );
+                                        },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                         // SizedBox(height: 10),
+                          //  SizedBox(
+                          //   height: _isKeyboardOpen
+                          //       ? MediaQuery.sizeOf(context).height * 0.29
+                          //       : MediaQuery.sizeOf(context).height * 0.09,
+                          // ),
+                         SvgPicture.asset('assets/login_bg1.svg'),
+                        ],
                       ),
-                      width: 60,
-                      height: 60,
-                      child: _isLoading
-                          ? CircularProgressIndicator()
-                          : Icon(Icons.arrow_forward),
                     ),
                   ),
                 ),
+               // Image.asset(name)
+                Align(
+                  alignment: Alignment.bottomCenter,  
+                  // bottom: 0,
+                  // left: width * 0.31,
+                  child: InkWell(
+                    onTap: () async {
+                      setState(() {
+                        _isLoading = true;
+                      });
+                      KeyboardUtil.hideKeyboard(context);
+                      await widget.onRegister();
+          
+                      setState(() {
+                        _isLoading = false;
+                      });
+                    },
+                    child: Card(
+                      elevation: 10.0,
+                      child: Container(
+                height: 53,
+                width: 130,
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+               decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          color:  const Color(0XFFFF9E14),
+          border: Border.all(color:  
+           Color(0XFFFF9E14), width: 2.0),
+           boxShadow:  [
+          BoxShadow(
+              color: Colors.black.withOpacity(0.3), blurRadius: 1)
+           ]
+                ),
+                
+                child: Center(
+                  child: Text(
+                    'Continue',
+                    style:GoogleFonts.nunito(
+                fontSize: 18,
+                color: 
+           Colors.white,
+                fontWeight: FontWeight.w700,
+          )
+                  ),
+                ),
               ),
-            ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

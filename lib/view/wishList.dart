@@ -329,7 +329,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
               userrCount: 0,
               selectedTab:
                   propertyListItems[index].property!.category == "Home" ? 1 : 2,
-                  propertyName:  '', bedrooms: '', bathrooms: '',rating:  0, furinishing: 0,
+                  propertyName:  '', bedrooms:  propertyListItems[index].property!.bedrooms.toString() ?? '', bathrooms: '',rating:  0, furinishing:  propertyListItems[index].property!.furnishing ?? 0, category: category!,
 
             ),
           ),

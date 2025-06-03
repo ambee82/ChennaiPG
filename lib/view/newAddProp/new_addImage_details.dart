@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -300,320 +301,307 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
   Widget build(BuildContext context) {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
     return Scaffold(
+      backgroundColor: Color.fromARGB(255, 244, 246, 255),
       bottomNavigationBar: selectedCategory != "PG"
           ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5.0),
+              padding: const EdgeInsets.symmetric(horizontal: 5.0,vertical: 30),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Container(
-                    color: Colors.white,
-                    width: 34,
-                    child: Checkbox(
-                      value: isChecked,
-                      checkColor: Colors.white,
-                      activeColor: AppColors.secondary_color,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          isChecked = value!;
-                          if (isChecked) {
-                            //_saveForLaterUse();
-                          } else {
-                            print("getting true");
-                            //_removeLaterUse();
-                          }
-                        });
-                      },
-                    ),
+                  Checkbox(
+                    value: isChecked,
+                    checkColor: Colors.white,
+                    activeColor: AppColors.secondary_color,
+                    onChanged: (bool? value) {
+                      setState(() {
+                        isChecked = value!;
+                        if (isChecked) {
+                          //_saveForLaterUse();
+                        } else {
+                          print("getting true");
+                          //_removeLaterUse();
+                        }
+                      });
+                    },
                   ),
-                  Text(
-                    "Save for later",
-                    style: AppTextStyles.properptyType
+                  Flexible(
+                    child: Text(
+                      "Save for later",
+                      style: AppTextStyles.properptyType
+                    ),
                   ),
                 ],
               ),
             )
           : null,
       body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(12.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Text(
-                    "Add Photos of Your Property",
-                    // overflow: TextOverflow.clip,
-                     style: AppTextStyles.inputForm
-                  ),
-                  Text(
-                    "*",
-                    // overflow: TextOverflow.clip,
-                    style: GoogleFonts.nunito(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.red,
+        child: Container(
+           decoration: const BoxDecoration(
+                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              DottedBorder(
-                strokeWidth: 2.0,
-                borderType: BorderType.RRect,
-                radius: const Radius.circular(12),
-                child: InkWell(
-                  onTap: () {
-                    _getImageSource(context);
-                  },
-                  child: Container(
-                    height: MediaQuery.sizeOf(context).height * 0.24,
-                    width: MediaQuery.sizeOf(context).width,
-                    decoration: BoxDecoration(),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Image.asset('assets/sampleUse/addImage.png'),
-                        RichText(
-                          text: const TextSpan(
-                            children: [
-                              TextSpan(
-                                text: 'Upload ',
-                                style: TextStyle(
-                                  fontSize: 20.0,
-                                  color: Color(0xff7F8487), // Customize color
-                                  fontWeight:
-                                      FontWeight.w700, // Customize fontWeight
-                                ),
-                              ),
-                              TextSpan(
-                                text: 'Photos',
-                                style: TextStyle(
-                                  color: Color(0xff270082),
-                                  fontSize: 20.0,
-                                  fontWeight:
-                                      FontWeight.w700, // Customize fontStyle
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                         Text(
-                                '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)',style: TextStyle(fontSize: 12) ,
-                              )
-                      ],
+          child: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      "Add Photos of Your Property",
+                      // overflow: TextOverflow.clip,
+                       style: AppTextStyles.inputForm
                     ),
-                  ),
-                ),
-              ),
-              const SizedBox(
-                height: 20.0,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Image.asset(
-                    'assets/sampleUse/info.png',
-                    height: 20,
-                    width: 20,
-                  ),
-                  const SizedBox(
-                    width: 5,
-                  ),
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.78,
-                    child: Text(
-                        "360° photos help attract more tenant interest. High-quality images increase visibility and trust.",
-                        // overflow: TextOverflow.clip,
-                         style: AppTextStyles.properptyType),
-                  ),
-                ],
-              ),
-              // Row(
-              //   crossAxisAlignment: CrossAxisAlignment.start,
-              //   children: [
-              //     Image.asset(
-              //       'assets/sampleUse/info.png',
-              //       height: 20,
-              //       width: 20,
-              //     ),
-              //     const SizedBox(
-              //       width: 5,
-              //     ),
-              //     SizedBox(
-              //       width: MediaQuery.of(context).size.width * 0.78,
-              //       child: Text(
-              //           "Max file size for property images: 5MB.\nAccepted formats :PNG, JPG.\nLimit: Maximum of 10 images.",
-              //           // overflow: TextOverflow.clip,
-              //            style: AppTextStyles.properptyType),
-              //     ),
-              //   ],
-              // ),
-              const SizedBox(
-                height: 20.0,
-              ),
-              GridView.builder(
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 8.0,
-                  mainAxisSpacing: 8.0,
-                ),
-                itemCount: images.length,
-                itemBuilder: (BuildContext context, int index) {
-                  return Stack(
-                    children: [
-                      InkWell(
-                        onTap: () => _openImage(context, index),
-                        child: Hero(
-                          tag: 'image_$index',
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8.0),
-                              image: DecorationImage(
-                                image: FileImage(images[index]),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                          ),
-                        ),
+                    Text(
+                      "*",
+                      // overflow: TextOverflow.clip,
+                      style: GoogleFonts.nunito(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.red,
                       ),
-                      Positioned(
-                        top: 0,
-                        right: 0,
-                        child: InkWell(
-                          onTap: () {
-                            _removeImage(index);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.75),
-                            ),
-                            child: Icon(
-                              Icons.close,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              const SizedBox(
-                height: 20.0,
-              ),
-              GridView.builder(
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  crossAxisSpacing: 8.0,
-                  mainAxisSpacing: 8.0,
+                    ),
+                  ],
                 ),
-                itemCount: panorama_images.length,
-                itemBuilder: (BuildContext context, int index) {
-                  return Stack(
-                    children: [
-                      Stack(
-                        alignment: Alignment.center,
+                SizedBox(
+                  height: 10,
+                ),
+                DottedBorder(
+                  strokeWidth: 2.0,
+                  borderType: BorderType.RRect,
+                  radius: const Radius.circular(12),
+                  child: InkWell(
+                    onTap: () {
+                      _getImageSource(context);
+                    },
+                    child: Container(
+                      height: MediaQuery.sizeOf(context).height * 0.24,
+                      width: MediaQuery.sizeOf(context).width,
+                      decoration: BoxDecoration(
+                        color: Color(0XFFDCE5FF)
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8.0),
-                              image: DecorationImage(
-                                image: FileImage(panorama_images[index]),
-                                fit: BoxFit.cover,
-                              ),
+                          Image.asset('assets/sampleUse/addImage.png'),
+                          RichText(
+                            text: const TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: 'Upload ',
+                                  style: TextStyle(
+                                    fontSize: 20.0,
+                                    color: Color(0xff7F8487), // Customize color
+                                    fontWeight:
+                                        FontWeight.w700, // Customize fontWeight
+                                  ),
+                                ),
+                                TextSpan(
+                                  text: 'Photos',
+                                  style: TextStyle(
+                                    color: Color(0xff270082),
+                                    fontSize: 20.0,
+                                    fontWeight:
+                                        FontWeight.w700, // Customize fontStyle
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 2),
-                            child: Container(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 8),
-                              decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.5),
-                                  borderRadius: BorderRadius.circular(30)),
-                              child: Image.asset(
-                                  'assets/icons/360_overlay_icon.png'),
-                            ),
-                          ),
+                           Text(
+                                  '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)',style: TextStyle(fontSize: 12) ,
+                                )
                         ],
                       ),
-                      Positioned(
-                        top: 0,
-                        right: 0,
-                        child: InkWell(
-                          onTap: () {
-                            _removePanoramaImage(index);
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              color: Colors.black.withOpacity(0.75),
-                            ),
-                            child: Icon(
-                              Icons.close,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              if (widget.isresubmit!)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    "Resubmit comments",
-                    style: AppTextStyles.inputForm
-                  ),
-                ),
-              if (widget.isresubmit!)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: TextFormField(
-                    focusNode: _resubmitFocusNode,
-                    // enabled: widget.isFreeze,
-                    textInputAction: TextInputAction.done,
-                    maxLines: 3,
-                    onEditingComplete: () {
-                      KeyboardUtil.hideKeyboard(context);
-                    },
-                    onFieldSubmitted: (value) {
-                      KeyboardUtil.hideKeyboard(context);
-                    },
-                    onChanged: (value) {
-                      setState(() {
-                        reSubmityCommands.text = value;
-                      });
-                    },
-                    inputFormatters: [
-                      FilteringTextInputFormatter.allow(
-                          RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
-                    ],
-                    decoration: InputDecoration(
-                      fillColor: Color.fromRGBO(217, 217, 217, 0.2),
-                      filled: true,
-                      hintText: "Enter here...",
-                      enabledBorder: OutlineInputBorder(
-                        borderSide: BorderSide.none,
-                        borderRadius: BorderRadius.circular(12.0),
-                      ),
                     ),
                   ),
                 ),
-            ],
+                const SizedBox(
+                  height: 20.0,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Image.asset(
+                      'assets/sampleUse/info.png',
+                      height: 20,
+                      width: 20,
+                    ),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.78,
+                      child: Text(
+                          "360° photos help attract more tenant interest. High-quality images increase visibility and trust.",
+                          // overflow: TextOverflow.clip,
+                           style: AppTextStyles.properptyType),
+                    ),
+                  ],
+                ),
+                const SizedBox(
+                  height: 20.0,
+                ),
+                GridView.builder(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 8.0,
+                    mainAxisSpacing: 8.0,
+                  ),
+                  itemCount: images.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Stack(
+                      children: [
+                        InkWell(
+                          onTap: () => _openImage(context, index),
+                          child: Hero(
+                            tag: 'image_$index',
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.0),
+                                image: DecorationImage(
+                                  image: FileImage(images[index]),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: InkWell(
+                            onTap: () {
+                              _removeImage(index);
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withOpacity(0.75),
+                              ),
+                              child: Icon(
+                                Icons.close,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                const SizedBox(
+                  height: 20.0,
+                ),
+                GridView.builder(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 8.0,
+                    mainAxisSpacing: 8.0,
+                  ),
+                  itemCount: panorama_images.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    return Stack(
+                      children: [
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8.0),
+                                image: DecorationImage(
+                                  image: FileImage(panorama_images[index]),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              child: Container(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 8),
+                                decoration: BoxDecoration(
+                                    color: Colors.white.withOpacity(0.5),
+                                    borderRadius: BorderRadius.circular(30)),
+                                child: Image.asset(
+                                    'assets/icons/360_overlay_icon.png'),
+                              ),
+                            ),
+                          ],
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: InkWell(
+                            onTap: () {
+                              _removePanoramaImage(index);
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withOpacity(0.75),
+                              ),
+                              child: Icon(
+                                Icons.close,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                if (widget.isresubmit!)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      "Resubmit comments",
+                      style: AppTextStyles.inputForm
+                    ),
+                  ),
+                if (widget.isresubmit!)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: TextFormField(
+                      focusNode: _resubmitFocusNode,
+                      // enabled: widget.isFreeze,
+                      textInputAction: TextInputAction.done,
+                      maxLines: 3,
+                      onEditingComplete: () {
+                        KeyboardUtil.hideKeyboard(context);
+                      },
+                      onFieldSubmitted: (value) {
+                        KeyboardUtil.hideKeyboard(context);
+                      },
+                      onChanged: (value) {
+                        setState(() {
+                          reSubmityCommands.text = value;
+                        });
+                      },
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                      ],
+                      decoration: InputDecoration(
+                        fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+                        filled: true,
+                        hintText: "Enter here...",
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: BorderSide.none,
+                          borderRadius: BorderRadius.circular(12.0),
+                        ),
+                      ),
+                    ),
+                  ),
+                
+              ],
+            ),
           ),
         ),
       ),

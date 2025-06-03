@@ -54,7 +54,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
         ? const Center(child: CircularProgressIndicator())
         : Column(
           children: [
-              Expanded(
+              Flexible(
                 child: PageView.builder(
                   itemCount: testimonials.length,
                   controller: _pageController,
@@ -148,7 +148,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
                   },
                 ),
               ),
-
+              const SizedBox(height: 4),
               SwipeIndicator(
             currentPage: _currentPage,
             totalPages: _totalPages,

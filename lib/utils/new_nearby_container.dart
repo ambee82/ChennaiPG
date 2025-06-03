@@ -177,9 +177,11 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                         child: Row(
                           children: [
                             SvgPicture.asset(
-                              widget.propertyType == 'PG'?
-                             'assets/property_type1.svg'  
-                    :'assets/property_type.svg', // <-- your house image asset
+                              widget.propertyType == 'Home'?
+                             'assets/Home_Icon_before_selection.svg'  
+                    :widget.propertyType == 'PG'?
+                    'assets/PG_Icon_before_selection.svg'
+                   : 'assets/Commercial_Icon_before_selection.svg', // <-- your house image asset
                     width: 20,
                     height: 20,
                   ),

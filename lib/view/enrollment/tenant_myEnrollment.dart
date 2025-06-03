@@ -12,6 +12,7 @@ import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/otpModal.dart' show UserData;
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
@@ -23,6 +24,7 @@ import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/newEnrollmentContainer.dart';
+import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/postRatings.dart';
@@ -291,7 +293,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
           ? CustomLoader()
           : SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,30 +302,59 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'My enrollments',
+                          'My Enrollments',
                           style: AppTextStyles.heading18,
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            // Show dropdown menu for filter options
-                            // showFilterDropdown(context);
-                            filterDialog(context);
-                          },
-                          child: Icon(Icons.filter_list),
-                        )
+                        // GestureDetector(
+                        //   onTap: () {
+                        //     // Show dropdown menu for filter options
+                        //     // showFilterDropdown(context);
+                        //     filterDialog(context);
+                        //   },
+                        //   child: Icon(Icons.filter_list),
+                        // )
                       ],
                     ),
                     SizedBox(height: 10),
-                    TabBarUtils(
-                      onTabSelected: (int index) {
-                        setState(() {
-                          currentindex = index;
-                        });
-                      },
-                      title_01: "Home",
-                      title_02: "Commercial",
-                      title_03: "PG",
-                      currentIndex: currentindex,
+                    Row(
+                      children: [
+                        TabBarUtils(
+                          onTabSelected: (int index) {
+                            setState(() {
+                              currentindex = index;
+                            });
+                          },
+                          title_01: "Home",
+                          title_02: "Commercial",
+                          title_03: "PG",
+                          currentIndex: currentindex,
+                        ),
+                                                                                     GestureDetector(
+                                      onTap: () {
+                                     filterDialog(context);
+                                      },
+                                      child: Container(
+                    padding: EdgeInsets.all(5),
+                    //width: 50,
+                    height: ScreenUtils.calculateHeightPercentage(context, 338),
+                    decoration: BoxDecoration(
+                           //color:  AppColors.secondary_color,
+                            borderRadius: BorderRadius.circular(10),
+                                 border: Border.all(
+                            color: AppColors.secondary_color.withOpacity(.5),
+                            width: 1,
+                          ),
+                          ),
+                    child: 
+                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                    SvgPicture.asset(
+                      'assets/filter.svg',
+                      // height: 30,
+                      width: 30,
+                    ),
+                                      ),
+                                    ),
+                      ],
                     ),
                     SizedBox(height: 10),
                     FutureBuilder(
@@ -874,6 +905,15 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                           ));
                                 },
                                 child: EnrollmentContainer(
+                                  onRejectPermanently: () => {
+                                    
+                                  },
+                                  onCallUser: (){
+                                      _makePhoneCall(
+                                            '${enrollmentItem.mobileNumber}');
+                                    },
+                                   resubmitCount: enrollmentItem.resubmitcount!,
+                                  tenant: true,
                                   onChat: () => onChat(
                                       ownerId:
                                           enrollmentItem.ownerId.toString(),
@@ -943,7 +983,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                       if (value == 200) {
                                         SnackBarUtils.showSuccessSnackBar(
                                             context,
-                                            'Enrollment re-requested successfully');
+                                            'Enrollment re-requested successfully!');
                                         enrollmentFuture =
                                             getEnrollmentLists(0, currentindex);
                                       } else {
@@ -1161,11 +1201,9 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             ),
                                             child: SingleChildScrollView(
                                               child: Text(
-                                                (rejectMsg
-                                                            .trim()
-                                                            .isNotEmpty)
-                                                    ? rejectMsg
-                                                    : cancelMsg,
+                                                enrollmentItem.status == 5 ?
+                                                     cancelMsg
+                                                    :  rejectMsg,
                                                 style: AppTextStyles.heading16,
                                               ),
                                             ),
@@ -1925,6 +1963,17 @@ class _MyEnrollmentsState extends State<MyEnrollments>
     });
     Navigator.pop(context);
   }
+
+  void _makePhoneCall(String number) async {
+    String phoneNumber = 'tel:+$number'; // Replace with your phone number
+    // ignore: deprecated_member_use
+    if (await canLaunch(phoneNumber)) {
+      // ignore: deprecated_member_use
+      await launch(phoneNumber);
+    } else {
+      throw 'Could not launch $phoneNumber';
+    }
+  }
 }
 
 class RejectConfirmationModal extends StatelessWidget {
@@ -1953,7 +2002,7 @@ class RejectConfirmationModal extends StatelessWidget {
             height: 15,
           ),
           Text(
-            'Would you like to ask a query or reject the enrollment request?',
+            'Ask a query or reject the enrollment request?',
             textAlign: TextAlign.center,
             style: AppTextStyles.heading18,
           ),
@@ -2020,4 +2069,6 @@ class RejectConfirmationModal extends StatelessWidget {
       ),
     );
   }
+
+  
 }

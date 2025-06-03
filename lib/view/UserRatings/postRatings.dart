@@ -144,9 +144,10 @@ class _PostRatingsState extends State<PostRatings> {
           context: context,
           builder: (context) {
             return CustomDialogBox(
+               isRegister: true,
                 title1: 'Thanks!',
-                title2: 'Your rating has been posted successfully',
-                subtitle: '',
+                title2: '',
+                subtitle: 'Your rating has been posted successfully',
                 btnName: 'Got it',
                 onTap: () {
                   Navigator.pop(context);
@@ -210,9 +211,10 @@ class _PostRatingsState extends State<PostRatings> {
             context: context,
             builder: (context) {
               return CustomDialogBox(
+                 isRegister: true,
                   title1: 'Thanks!',
-                  title2: 'Your rating has been posted successfully',
-                  subtitle: '',
+                  title2: '',
+                  subtitle: 'Your rating has been posted successfully',
                   btnName: 'Got it',
                   onTap: () {
                     Navigator.pop(context);
@@ -882,7 +884,7 @@ class _PostRatingsState extends State<PostRatings> {
 
                         // Feedback title
                         Text(
-                          "How was your experience with ${userdetail!.owner!.firstName}",
+                          "How was your experience with ${userdetail!.owner!.firstName}?",
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.bold),
                           textAlign: TextAlign.center,
@@ -1247,13 +1249,13 @@ class _PostRatingsState extends State<PostRatings> {
   String getFullQuarterName(String q) {
     switch (q) {
       case "Q1":
-        return "Quarter 1";
+        return "1 Quarter";
       case "Q2":
-        return "Quarter 2";
+        return "2 Quarter";
       case "Q3":
-        return "Quarter 3";
+        return "3 Quarter";
       case "Q4":
-        return "Quarter 4";
+        return "4 Quarter";
       default:
         return q;
     }
@@ -1286,14 +1288,14 @@ class RemoveVerificationModal extends StatelessWidget {
             height: 15,
           ),
           Text(
-            'Post rating confirmation',
+            'Rating confirmation',
             style: AppTextStyles.heading18,
           ),
           SizedBox(
             height: 10,
           ),
           Text(
-            'Are you sure you want to post this rating?',
+            'Are you sure you want to submit this rating?',
             textAlign: TextAlign.center,
             style: AppTextStyles.heading16,
           ),

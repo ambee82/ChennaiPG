@@ -69,7 +69,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
                 height: 20,
               ),
               Text(
-                'Complete Verification',
+                "Verification required",
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     fontSize: 20.px,

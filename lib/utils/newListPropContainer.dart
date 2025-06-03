@@ -26,6 +26,7 @@ class NewListPropContainer extends StatefulWidget {
   final String buttonValue, propertyName, bedrooms, bathrooms;
   final String? bhkType, nearByPlaceName;
   final int selectedTab, rating, furinishing;
+  final String category;
   NewListPropContainer(
       {super.key,
       required this.isEnroll,
@@ -49,7 +50,7 @@ class NewListPropContainer extends StatefulWidget {
       required this.bedrooms,
       required this.bathrooms,
       required this.rating,
-      required this.furinishing});
+      required this.furinishing, required this.category});
 
   @override
   State<NewListPropContainer> createState() => _NewListPropContainerState();
@@ -293,6 +294,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 5),
                   child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -308,7 +310,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                       fontWeight: FontWeight.bold),
                                 ),
                                 TextSpan(
-                                  text: '/ month',
+                                  text: '/ Month',
                                   style: TextStyle(
                                       color: Colors.black54,
                                       fontSize: 14,
@@ -393,145 +395,142 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                           // Size
                         ],
                       ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              //height: 40,
-                              //width: 120,
-
-                              padding: EdgeInsets.all(5),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Colors.white,
-                                border: Border(
-                                  top: BorderSide(
-                                      color: AppColors.primary_color),
-                                  left: BorderSide(
-                                    color: AppColors.primary_color,
-                                    width: 1.0,
-                                  ),
-                                  right: BorderSide(
-                                    color: AppColors.primary_color,
-                                    width: 1.0,
-                                  ),
-                                  bottom: BorderSide(
-                                    color: AppColors.primary_color,
-                                    width: 1.0,
-                                  ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            padding: EdgeInsets.all(5),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(10),
+                              color: Colors.white,
+                              border: Border(
+                                top: BorderSide(
+                                    color: AppColors.primary_color),
+                                left: BorderSide(
+                                  color: AppColors.primary_color,
+                                  width: 1.0,
+                                ),
+                                right: BorderSide(
+                                  color: AppColors.primary_color,
+                                  width: 1.0,
+                                ),
+                                bottom: BorderSide(
+                                  color: AppColors.primary_color,
+                                  width: 1.0,
                                 ),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: List.generate(5, (index) {
-                                      double rating = 0.0;
-
-                                      if (widget.maintainanceAmt != null) {
-                                        try {
-                                          rating = double.parse(widget
-                                              .maintainanceAmt
-                                              .toString());
-                                        } catch (e) {
-                                          rating =
-                                              0.0; // fallback if parsing fails
-                                        }
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: List.generate(5, (index) {
+                                    double rating = 0.0;
+                      
+                                    if (widget.maintainanceAmt != null) {
+                                      try {
+                                        rating = double.parse(widget
+                                            .maintainanceAmt
+                                            .toString());
+                                      } catch (e) {
+                                        rating =
+                                            0.0; // fallback if parsing fails
                                       }
-
-                                      if (rating == 0) {
-                                        return Icon(
-                                          Icons.star_border,
-                                          color: Colors.orange,
-                                          size: 23,
-                                        );
-                                      } else if (index < rating.floor()) {
-                                        return Icon(
-                                          Icons.star,
-                                          color: Colors.orange,
-                                          size: 23,
-                                        );
-                                      } else if (index == rating.floor() &&
-                                          rating % 1 != 0) {
-                                        return Icon(
-                                          Icons.star_half,
-                                          color: Colors.orange,
-                                          size: 23,
-                                        );
-                                      } else {
-                                        return Icon(
-                                          Icons.star_border,
-                                          color: Colors.orange,
-                                          size: 23,
-                                        );
-                                      }
-                                    }),
-                                  ),
-                                  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: 'Rated by ',
-                                          style: TextStyle(
-                                              fontSize: 12,
-                                              color: Colors.black87),
-                                        ),
-                                        TextSpan(
-                                          text: '${widget.userrCount} people',
-                                          style: TextStyle(
+                                    }
+                      
+                                    if (rating == 0) {
+                                      return Icon(
+                                        Icons.star_border,
+                                        color: Colors.orange,
+                                        size: 23,
+                                      );
+                                    } else if (index < rating.floor()) {
+                                      return Icon(
+                                        Icons.star,
+                                        color: Colors.orange,
+                                        size: 23,
+                                      );
+                                    } else if (index == rating.floor() &&
+                                        rating % 1 != 0) {
+                                      return Icon(
+                                        Icons.star_half,
+                                        color: Colors.orange,
+                                        size: 23,
+                                      );
+                                    } else {
+                                      return Icon(
+                                        Icons.star_border,
+                                        color: Colors.orange,
+                                        size: 23,
+                                      );
+                                    }
+                                  }),
+                                ),
+                                Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: 'Rated by ',
+                                        style: TextStyle(
                                             fontSize: 12,
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.bold,
-                                          ),
+                                            color: Colors.black87),
+                                      ),
+                                      TextSpan(
+                                        text: '${widget.userrCount} people',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.bold,
                                         ),
-                                      ],
-                                    ),
-                                  )
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: 10,
+                          ),
+                          Column(
+                            children: [
+                              // Features Row
+                              Row(
+                                mainAxisAlignment:widget.selectedTab == 2 ? MainAxisAlignment.center : MainAxisAlignment.start,
+                                children: [
+                                   widget.selectedTab == 1?
+                                  FeatureCard1(
+                                    title: 'Bed rooms',
+                                      icon: Icons.bed_outlined,
+                                      label: '${widget.bedrooms}'):SizedBox.shrink(),
+                                  SizedBox(
+                                    width: 10,
+                                  ),
+                                //  if( widget.selectedTab == 2)
+                                //   FeatureCard(
+                                //       icon: Icons.bathtub,
+                                //       label: '${widget.bathrooms}'),
+                                  // SizedBox(
+                                  //   width: 3,
+                                  // ),
+                                  widget.category=='PG'
+                                      ? SizedBox.shrink()
+                                      : FeatureCard(
+                                          icon: Icons.home,
+                                          label: widget.furinishing == 1
+                                              ? 'Fully'
+                                              : widget.furinishing == 2
+                                                  ? 'Semi'
+                                                  : 'Unfurnished'),
                                 ],
                               ),
-                            ),
-                            SizedBox(
-                              height: 10,
-                            ),
-                            Column(
-                              children: [
-                                // Features Row
-                                Row(
-                                  mainAxisAlignment:widget.selectedTab == 2 ? MainAxisAlignment.center : MainAxisAlignment.start,
-                                  children: [
-                                     widget.selectedTab == 1?
-                                    FeatureCard(
-                                        icon: Icons.bed_outlined,
-                                        label: '${widget.bedrooms}'):SizedBox.shrink(),
-                                    SizedBox(
-                                      width: 10,
-                                    ),
-                                  //  if( widget.selectedTab == 2)
-                                  //   FeatureCard(
-                                  //       icon: Icons.bathtub,
-                                  //       label: '${widget.bathrooms}'),
-                                    // SizedBox(
-                                    //   width: 3,
-                                    // ),
-                                    widget.selectedTab == 3
-                                        ? SizedBox.shrink()
-                                        : FeatureCard(
-                                            icon: Icons.home,
-                                            label: widget.furinishing == 1
-                                                ? 'Fully'
-                                                : widget.furinishing == 2
-                                                    ? 'Semi'
-                                                    : 'Unfurnished'),
-                                  ],
-                                ),
-                              ],
-                            )
-                          ],
-                        ),
+                            ],
+                          )
+                        ],
                       ),
                     ],
                   ),
@@ -806,12 +805,44 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
 class FeatureCard extends StatelessWidget {
   final IconData icon;
   final String label;
-
-  const FeatureCard({required this.icon, required this.label});
+  final String? title;
+  const FeatureCard({required this.icon, required this.label,this.title});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Colors.orange),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Column(
+        children: [
+          Text(label,
+              style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold)),
+          SizedBox(width: 4),
+          Icon(icon, size: 18, color: Colors.orange),
+        ],
+      ),
+    );
+  }
+}
+
+
+class FeatureCard1 extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String? title;
+  const FeatureCard1({required this.icon, required this.label,this.title});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 45,
       padding: EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.white,

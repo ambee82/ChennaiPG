@@ -302,15 +302,13 @@ class Property {
   final String? pgdeposit;
   final String? pgbedrooms;
   final String? foodcategory;
-  final double overallRating;
+  final num overallRating;
 
 
   factory Property.fromJson(Map<String, dynamic> json) {
      final rating = json["rating"];
     return Property(
-    overallRating: rating is int
-        ? json["rating"].toDouble()
-        : (rating is double ? rating : 0.0),
+  overallRating: (rating is num) ? rating.toDouble() : 0.0,
       id: json["id"],
       userId: json["user_id"],
       propertyType: json["property_type"],

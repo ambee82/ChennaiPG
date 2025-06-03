@@ -77,15 +77,39 @@ class _LoginSignupState extends State<LoginSignup> {
             Column(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Container(
-                  height: height * 0.38,
-                  width: width,
-                  decoration: BoxDecoration(
-                      image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: AssetImage(
-                            'assets/decorationImage/Login background.png',
-                          ))),
+                Stack(
+                  children: [
+                    Container(
+                      // height: height * 0.38,
+                      height: height * 0.5,
+                                         width: width,
+                      decoration: BoxDecoration(
+                          image: DecorationImage(
+                            
+                              fit: BoxFit.fill,
+                              image: AssetImage(
+                               // 'assets/decorationImage/Login background.png',
+                               'assets/signUp_bg1.png'
+                              ))),
+                    ),
+                    Positioned(
+                      left: 0,
+                      child: Container(
+                        // height: height * 0.38,
+                        height: height * 0.38,
+                       width: MediaQuery.of(context).size.width * 0.85,
+                       //color: Color(0XFFD9E4FF),
+                        decoration: BoxDecoration(
+                            image: DecorationImage(
+                              
+                              fit: BoxFit.fill,
+                                image: AssetImage(
+                                 // 'assets/decorationImage/Login background.png',
+                                 'assets/signUp_bg.png'
+                                ))),
+                      ),
+                    ),
+                  ],
                 )
               ],
             ),
@@ -94,7 +118,7 @@ class _LoginSignupState extends State<LoginSignup> {
               //   left: width * 0.05,
               //   right: width * 0.05,
               Padding(
-                padding: EdgeInsets.only(top: height * 0.2),
+                padding: EdgeInsets.only(top: height * 0.05),
                 child: Center(
                   child: LoginForm(
                     textEditingController: _pHcontroller,
@@ -435,12 +459,12 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
           filled: true,
           fillColor: widget.fillcolor != null
               ? widget.fillcolor
-              : AppColors.textfield_color.withOpacity(0.2),
+              : Colors.white,
           hintText: widget.placeholder,
           errorText: _isValid ? null : _errorMessage,
           suffixIcon: widget.showSurfix
               ? IconButton(
-                  icon: const Icon(Icons.calendar_month_rounded),
+                  icon: const Icon(Icons.calendar_month_rounded,color: AppColors.secondary_color,),
                   onPressed: () async {
                     final pickedDate = await showDatePicker(
                       context: context,
@@ -470,8 +494,17 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
               fontWeight: FontWeight.w600,
               color: Colors.black.withOpacity(0.6)),
           border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none),
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+  ),
           counterText: '',
         ),
         onChanged: (value) {

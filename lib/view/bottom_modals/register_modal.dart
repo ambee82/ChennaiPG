@@ -524,32 +524,28 @@ class _GovernmentIdDropdownState extends State<GovernmentIdDropdown> {
     _loadGovernmentProofs();
   }
 
-  Future<void> _loadGovernmentProofs() async {
-    // Simulating API call to fetch government proofs
-    await Future.delayed(Duration(seconds: 1));
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? jsonString = await prefs.getString('govermentProofTypes');
-    if (jsonString != null) {
-      List<dynamic> governmentProofTypeMaps = jsonDecode(jsonString);
-      setState(() {
-        _governmentProofs = governmentProofTypeMaps
-            .map((item) => GovernmentProof.fromJson(item))
-            .toList();
-        _selectedGovernmentProofId = widget.selectedId ??
-            _governmentProofs!.first.id; // Set default selection
-      });
-    }
+ Future<void> _loadGovernmentProofs() async {
+  // Simulating API call to fetch government proofs
+  await Future.delayed(Duration(seconds: 1));
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  String? jsonString = await prefs.getString('govermentProofTypes');
+  if (jsonString != null) {
+    List<dynamic> governmentProofTypeMaps = jsonDecode(jsonString);
+    List<GovernmentProof> proofs = governmentProofTypeMaps
+        .map((item) => GovernmentProof.fromJson(item))
+        .toList();
 
-    // // Replace this with actual API call
-    // List<Map<String, dynamic>> data = [
-    //   {"id": 0, "name": "Select ID proof"},
-    //   {"id": 1, "name": "Aadhar Card"},
-    //   {"id": 2, "name": "Passport"},
-    //   {"id": 3, "name": "Driver's License"},
-    //   {"id": 4, "name": "National ID Card"},
-    //   {"id": 5, "name": "Pancard"}
-    // ];
+    // Remove the "Select ID proof" item (based on name or ID)
+    proofs.removeWhere((item) => item.name == 'Select Id Proof');
+
+    setState(() {
+      _governmentProofs = proofs;
+      _selectedGovernmentProofId = widget.selectedId ?? 
+          (_governmentProofs!.isNotEmpty ? _governmentProofs!.first.id : null);
+    });
   }
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -568,11 +564,18 @@ class _GovernmentIdDropdownState extends State<GovernmentIdDropdown> {
                     filled: true,
                     fillColor: widget.fillcolor ??
                         AppColors.textfield_color.withOpacity(0.2),
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(8),
-                        borderSide: BorderSide(
-                            color:
-                                AppColors.textfield_color.withOpacity(0.2)))),
+                   border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+  ),),
                 isExpanded: true, // Set to true for full width
                 value: _selectedGovernmentProofId,
                 items: _governmentProofs!.map((governmentProof) {

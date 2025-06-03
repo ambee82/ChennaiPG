@@ -551,15 +551,19 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          "Caution:",
-                          textAlign: TextAlign.left,
-                          style: AppTextStyles.heading16,
-                        ),
-                        Text(
-                          'Do not proceed with the enrollment process without first verifying the property.',
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.stepTitle,
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.warning_amber_outlined,
+                              size: 20,
+                              color: Color(0XFFFF9E14),
+                            ),
+                            Text(
+                              "Caution:",
+                              textAlign: TextAlign.left,
+                              style: AppTextStyles.heading16,
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -592,7 +596,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               Text(
                                 "Enrollment fees",
                                 textAlign: TextAlign.left,
-                                style: AppTextStyles.wowId(),
+                                style: AppTextStyles.heading16,
                               ),
                             ],
                           ),
@@ -710,11 +714,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 wowId: '',
                                 ratings: 0.0,
                                 userRated: '',
-                                roomCategory: propertyDetail!
-                                        .propertyVerifications.isNotEmpty
-                                    ? propertyDetail!.propertyVerifications
-                                        .first.roomcategory!
-                                    : [],
+                                roomCategory:
+                                    propertyDetail!.roomCategory!.isNotEmpty
+                                        ? propertyDetail!.roomCategory!
+                                        : [],
                                 selectedRoomCategory:
                                     _selectedRoommCategoryType,
                                 propertyCategory: propertyDetail!.category,
@@ -938,14 +941,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
               propertyDetail!.category,
             );
           } else {
-            // SnackBarUtils.showErrorSnackBar(
-//             //     context, propertyDetail!.verificationLimit!.reason!);
-//            SnackBarUtils.showErrorSnackBar(
-//   context,
-//    'You\'ve used all your verifications. Choose a plan to continue.'
-// );
-
-            showDeleteConfirmationDialog(
+  showDeleteConfirmationDialog(
               context: context,
               title: 'Choose a plan',
               content:
@@ -987,6 +983,64 @@ class _PropertyDetailsState extends State<PropertyDetails>
           backgroundColor: const Color(0xffFF9E14),
         ),
         onPressed: () {
+           widget.next != null && widget.next! ?
+         // Navigator.pop(context);
+                        showModalBottomSheet(
+                            isDismissible: true,
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (BuildContext context) {
+                              return EnrollmentForm(
+                                startDateController: _startDate,
+                                endDateController: _endDate,
+                                planTypeController: _planType,
+                                dateFormatter: _dateFormatter,
+                                dateValidator: birthDateValidator,
+                                onCheckboxChanged: _handleCheckboxChanged,
+                                onSubmit: () {
+                                  if (_startDate.text == "") {
+                                    SnackBarUtils.showErrorSnackBar(context,
+                                        "Please select the start date");
+                                  } else if (_endDate.text == "") {
+                                    SnackBarUtils.showErrorSnackBar(
+                                        context, "Please select the end date");
+                                  } else if (propertyDetail!.category == "PG" &&
+                                      _selectedRoommCategoryType.text.isEmpty) {
+                                    SnackBarUtils.showErrorSnackBar(
+                                        context, "Please select the Room type");
+                                  } else {
+                                    if (propertyDetail!
+                                        .propertyVerifications.isNotEmpty)
+                                      postEnrollment(
+                                          context,
+                                          _startDate.text,
+                                          _endDate.text,
+                                          propertyDetail!
+                                              .propertyVerifications.first.id!,
+                                          false,
+                                          "",
+                                          propertyDetail!.category,
+                                          _selectedRoommCategoryType.text);
+                                  }
+                                },
+                                isChecked: _isChecked,
+                                verificationId: widget.verificationId,
+                                profileImage: '',
+                                profileName: '',
+                                wowId: '',
+                                ratings: 0.0,
+                                userRated: '',
+                                roomCategory:
+                                    propertyDetail!.roomCategory!.isNotEmpty
+                                        ? propertyDetail!.roomCategory!
+                                        : [],
+                                selectedRoomCategory:
+                                    _selectedRoommCategoryType,
+                                propertyCategory: propertyDetail!.category,
+                                resubmitCount: 0,
+                              );
+                            }):
           _verifyBottomModal(context);
         },
         child: Text(
@@ -1014,7 +1068,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
       builder: (BuildContext context) {
         return AlertDialog(
           title: Text(title),
-          content: Text(content,style: GoogleFonts.nunito(color: Colors.black),), // Text(content,),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
           actions: <Widget>[
             InkWell(
               onTap: () {
@@ -1061,7 +1118,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
     );
   }
 
-  String getFormattedCategory(String category, String propertyName) {
+  String getFormattedCategory(String category) {
     // Map the category from the API to the required format
     String formattedCategory = category;
 
@@ -1072,21 +1129,13 @@ class _PropertyDetailsState extends State<PropertyDetails>
     }
 
     // Return the formatted text with the property name
-    return "$formattedCategory in $propertyName";
+    return "$formattedCategory";
   }
 
   double _mapHeight = 250.0;
 
   @override
   Widget build(BuildContext context) {
-    // if (loadingWidget == null) {
-    //   WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-    //     setState(() {
-    //       loadingWidget =
-    //           _body().redacted(context: context, redact: true);
-    //     });
-    //   });
-    // }
     List<Map<String, String>> infoList = [];
 
     if (propertyDetail != null) if (propertyDetail!.propertyType != null &&
@@ -1123,46 +1172,12 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     : false,
                 // isBottomMenu: false,
                 showQR: false,
-                // onTapQR: () {
-                //   _showQrCodeBottomSheet(
-                //       context,
-                //       propertyDetail!.qrImageList.isNotEmpty
-                //           ? "${propertyDetail!.qrImageList.first.qrImage}"
-                //           : "",
-                //       propertyDetail!.propertyName);
-                // },
                 usertype: widget.userType,
                 onTapScanner: () async {
                   // Navigator.push(context, MaterialPageRoute(builder: (context)=>QRViewExample()));
                   Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (context) => AiBarcodeScanner(
-                        // appBar: CustomAppBarHeader(),
-                        // bottomBar: Container(
-                        //   width: MediaQuery.of(context).size.width,
-                        //   height: MediaQuery.of(context).size.height * 0.13,
-                        //   color: Colors.white,
-                        //   child: Column(
-                        //     mainAxisAlignment: MainAxisAlignment.start,
-                        //     children: [
-                        //       Padding(
-                        //         padding: const EdgeInsets.only(top: 10),
-                        //         child: Text(
-                        //           "${propertyDetail!.propertyName}\n\nScan the QR code to enroll the property\n",
-                        //           textAlign: TextAlign.center,
-                        //           style: GoogleFonts.nunito(
-                        //               fontSize: 16,
-                        //               fontWeight: FontWeight.w600),
-                        //         ),
-                        //       )
-                        //     ],
-                        //   ),
-                        // ),
-
-                        // bottomBarText:
-                        //     "${propertyDetail!.propertyName}\n\nScan the QR code to enroll the property\n",
-                        // bottomBarTextStyle: GoogleFonts.nunito(
-                        //     fontSize: 16, fontWeight: FontWeight.w600),
                         onDispose: () {
                           debugPrint("Barcode scanner disposed!");
                         },
@@ -1180,16 +1195,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       userType: 1,
                                       currentlocation: "chennai")));
                         },
-                        // onScannerStarted: (p0) {
-                        //   p0!.numberOfCameras = 1;
-                        // },
-                        // validator: (p0) =>
-                        //     p0.barcodes.first.rawValue?.startsWith('https://') ??
-                        //     false
-
-                        //     ,
-
-                        // onScan: (value) => onscan(value, context),
                       ),
                     ),
                   );
@@ -1452,25 +1457,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         const SizedBox(
                           height: 5.0,
                         ),
-                        // Padding(
-                        //   padding: const EdgeInsets.symmetric(
-                        //       horizontal: 12.0, vertical: 5),
-                        //   child: GalleryImage(
-                        //     closeWhenSwipeDown: true,
-                        //     closeWhenSwipeUp: true,
-                        //     titleGallery: "",
-                        //     imageUrls: urlList,
-                        //     numOfShowImages:
-                        //         urlList.length >= 4 ? 4 : urlList.length,
-                        //     showListInGalley: true,
-                        //     textStyleOfNumberWidget: GoogleFonts.nunito(
-                        //         fontSize: 20,
-                        //         fontWeight: FontWeight.w600,
-                        //         color: Colors.white),
-                        //     showAppBar: true,
-                        //     crossAxisCount: 4,
-                        //   ),
-                        // ),
                         if (panorama_urlList.length > 0)
                           const SizedBox(
                             height: 5.0,
@@ -1664,84 +1650,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                   )
                                 ],
                               ),
-                              // Container(
-                              //   // padding: const EdgeInsets.all(8.0),
-                              //   decoration: const BoxDecoration(
-                              //       borderRadius:
-                              //           BorderRadius.all(Radius.circular(6.0))),
-                              //   child: Column(
-                              //     crossAxisAlignment: CrossAxisAlignment.start,
-                              //     children: [
-                              //       Text(
-                              //         '${propertyDetail!.propertyName}',
-                              //         textAlign: TextAlign.left,
-                              //         style: AppTextStyles.heading18BlackBold,
-                              //       ),
-                              //       if (propertyDetail!.bedroom != null &&
-                              //           propertyDetail!.propertyType != null)
-                              //         Text(
-                              //           "${propertyDetail!.category == "Home" ? propertyDetail!.bedroom!.name + " " : ""}${propertyDetail!.propertyType!.type} ",
-                              //           style: AppTextStyles.rentLabel,
-                              //         ),
-                              // if (propertyDetail!.community != null &&
-                              //     propertyDetail!.community
-                              //             .toString()
-                              //             .trim() !=
-                              //         "")
-                              //         Text(
-                              //           "${propertyDetail!.community} community ",
-                              //           style: AppTextStyles.rentLabel,
-                              //         ),
-
-                              //       // Text(
-                              //       //   '${propertyDetail!.category} for Rent',
-                              //       //   textAlign: TextAlign.left,
-                              //       //   style: GoogleFonts.nunito(
-                              //       //     fontSize: 18.0,
-                              //       //     fontWeight: FontWeight.w400,
-                              //       //   ),
-                              //       // ),
-                              //     ],
-                              //   ),
-                              // ),
-                              // Column(
-                              //   mainAxisSize: MainAxisSize.min,
-                              //   crossAxisAlignment: CrossAxisAlignment.end,
-                              //   children: [
-                              //     if (propertyDetail!.size != null)
-                              //       Text(
-                              //         "${propertyDetail!.size}",
-                              //         style: AppTextStyles.heading14BlackMedium,
-                              //       ),
-                              //     SizedBox(
-                              //       height: 5,
-                              //     ),
-                              //     Container(
-                              //       padding: const EdgeInsets.symmetric(
-                              //           horizontal: 12.0, vertical: 1.0),
-                              //       decoration: const BoxDecoration(
-                              //         color: Color(0xff1CA141),
-                              //         borderRadius: BorderRadius.all(
-                              //           Radius.circular(30.0),
-                              //         ),
-                              //       ),
-                              //       child: Center(
-                              //         child: Row(
-                              //           children: [
-                              //             Text(
-                              //               '${propertyDetail!.overallRating}',
-                              //               style: AppTextStyles.buttonText,
-                              //             ),
-                              //             SizedBox(
-                              //               width: 5,
-                              //             ),
-                              //             Image.asset('assets/sampleUse/star.png')
-                              //           ],
-                              //         ),
-                              //       ),
-                              //     ),
-                              //   ],
-                              // ),
                             ],
                           ),
                         ),
@@ -1749,7 +1657,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         // SizedBox(height: 10,),
                         if (propertyDetail!.expectedRent != null &&
                             propertyDetail!.expectedDeposit != null &&
-                            propertyDetail!.maintenance != null)
+                            propertyDetail!.maintenance != null && propertyDetail!.category == "Home" )
                           Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12.0, vertical: 5),
@@ -1758,14 +1666,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                // Text(
-                                //   "Rent : ₹${propertyDetail!.expectedRent}/month ",
-                                //   style: AppTextStyles.rentLabel,
-                                // ),
-                                // Text(
-                                //   "Deposit : ₹${propertyDetail!.expectedDeposit}/-",
-                                //   style: AppTextStyles.rentLabel,
-                                // ),
                                 Expanded(
                                   child: Container(
                                     //height: 99,
@@ -1929,7 +1829,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                     fontWeight: FontWeight.bold,
                                                     color: Colors.black,
                                                     fontSize: 11))
-                                            : SizedBox.shrink(),
+                                            : SizedBox(
+                                                height: 6,
+                                              ),
                                         if (propertyDetail!.size != null)
                                           Text(
                                               "Built-up Area : ${propertyDetail!.size!.replaceAll("sqft", "Sq.ft")}",
@@ -1937,7 +1839,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                   fontWeight: FontWeight.bold,
                                                   color: Colors.black,
                                                   fontSize: 11)),
-                                        SizedBox(height: 4),
+                                        propertyDetail!.bedroom != null
+                                            ? SizedBox(height: 4)
+                                            : SizedBox(
+                                                height: 8,
+                                              ),
                                         Row(
                                           mainAxisSize: MainAxisSize.min,
                                           mainAxisAlignment:
@@ -1961,14 +1867,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                     type: propertyAge!.name,
                                                   ),
                                             SizedBox(width: 4),
-
-                                            // FeatureCard1(
-                                            //     icon: 'assets/bath.svg',
-                                            //     label: propertyDetail!.bathrooms!=null?
-                                            //     propertyDetail!.bathrooms.toString():'0', type: 'Bathroom',),
-                                            // SizedBox(
-                                            //   width: 2
-                                            // ),
                                             FeatureCard1(
                                               icon: 'assets/furniching.svg',
                                               label:
@@ -1980,14 +1878,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                               2
                                                           ? 'Semi'
                                                           : 'Un',
-                                              type: 'Furnishing',
+                                              type: 'Furnished',
                                             ),
                                             SizedBox(
                                               width: 4,
                                             ),
-                                            //  FeatureCard1(
-                                            //                                            icon: overviewItems!.last.icon!,
-                                            //                                            label: overviewItems!.last.name, type: '',),
                                           ],
                                         ),
                                       ],
@@ -1997,7 +1892,518 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               ],
                             ),
                           ),
-
+                       if (propertyDetail!.category == "Commercial")
+                         Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12.0, vertical: 5),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal: 5, vertical: 14),
+                                  decoration: BoxDecoration(
+                                      //border: Border.all(color: Colors.orange),
+                                      boxShadow: [
+                                        BoxShadow(
+                                          color: Colors.black12,
+                                          blurRadius: 4,
+                                          offset: Offset(0, 2),
+                                        ),
+                                      ],
+                                      borderRadius: BorderRadius.circular(8),
+                                      color: Color(0xFFF5F7FF)),
+                                  child: Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.end,
+                                            children: [
+                                              SvgPicture.asset(
+                                                  'assets/commerical_rent.svg',
+                                                  height: 30,
+                                                  width: 25,),
+                                              SizedBox(width: 4),
+                                              Text("Rent",
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.black,
+                                                      fontSize: 16)),
+                                            ],
+                                          ),
+                                          SizedBox(height: 8),
+                                          RichText(
+                                            text: TextSpan(
+                                              children: [
+                                                TextSpan(
+                                                  text:
+                                                      "₹${propertyDetail!.expectedRent}",
+                                                  style: TextStyle(
+                                                      color: AppColors.secondary_color,
+                                                      fontSize: 13.px,
+                                                      fontWeight:
+                                                          FontWeight.bold),
+                                                ),
+                                                TextSpan(
+                                                  text: '/M',
+                                                  style: TextStyle(
+                                                      fontSize: 13.px,
+                                                      fontWeight:
+                                                          FontWeight.normal,
+                                                      color: Colors.black),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          //Text("₹${propertyDetail!.expectedRent}/M", style: TextStyle(fontSize: 13.px, fontWeight: FontWeight.bold, color: Colors.black)),
+                                        ],
+                                      ),
+                                      SizedBox(width: 4),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Container(
+                                           padding: EdgeInsets.all(6),
+                                            decoration: BoxDecoration(
+                                              color: Color(0XFFD4DDFF),
+                                              //border: Border.all(color: Colors.orange),
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            child: Column(
+                                              children: [
+                                                SvgPicture.asset(
+                                                  'assets/Group 1801430966.svg',
+                                                  height: 30,
+                                                  width: 25,
+                                                ),
+                                                 SizedBox(height: 4),
+                                                Text("Maintenance",
+                                                    style: TextStyle(
+                                                        fontSize: 11.px,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Color(
+                                                            0XFF070059))),
+                                                Text(
+                                                    "₹${propertyDetail!.maintenance}/M",
+                                                    style: TextStyle(
+                                                        fontSize: 11.px,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.black)),
+                                              ],
+                                            ),
+                                          ),
+                                          SizedBox(width: 2),
+                                          Container(
+                                          padding: EdgeInsets.all(6),
+                                            decoration: BoxDecoration(
+                                              color: Color(0XFFD4DDFF),
+                                              //border: Border.all(color: Colors.orange),
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                            ),
+                                            child: Column(
+                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                              children: [
+                                                SvgPicture.asset(
+                                                  'assets/Group 1801430969.svg',
+                                                  height: 30,
+                                                  width: 25,
+                                                ),
+                                                SizedBox(height: 4),
+                                                Text("Deposit",
+                                                    style: TextStyle(
+                                                        fontSize: 11.px,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Color(
+                                                            0XFF070059))),
+                                                             
+                                                Text(
+                                                    "₹${propertyDetail!.expectedDeposit}",
+                                                    style: TextStyle(
+                                                        fontSize: 11.px,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: Colors.black)),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      )
+                                    ],
+                                  ),
+                                ),
+                                // SizedBox(
+                                //   width: 6,
+                                // ),
+                                Flexible(
+                                  child: Container(
+                                    //height: 99,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 15, vertical: 8),
+                                    //width: MediaQuery.of(context).size.width * 0.47,
+                                    decoration: BoxDecoration(
+                                        border: Border.all(
+                                            color: Color(0xFFEBF0FF)),
+                                        borderRadius: BorderRadius.circular(8),
+                                        color: Color(0xFFEBF0FF)),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisSize: MainAxisSize.max,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          children: [
+                                          FeatureCardCommerical(
+                                                    icon:'assets/sqft.svg' ,
+                                                    label: "${propertyDetail!.size!.replaceAll('sqft', '').trim()}",
+                                                    type: "Sq.ft",
+                                                  ),
+                                           SizedBox(width: 2),
+                                            FeatureCardCommerical(
+                                              icon: 'assets/funrishing1.svg',
+                                              label:propertyDetail!.furnishing ==
+                                                          1
+                                                      ? 'Fully'
+                                                      : propertyDetail!
+                                                                  .furnishing ==
+                                                              2
+                                                          ? 'Semi'
+                                                          : 'Un'
+                                                  ,
+                                              type: 'Furnished',
+                                            ),
+                                          
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                            
+                              ],
+                            ),
+                          ),
+                       
+                        if (propertyDetail!.category == "PG")
+                          Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: SizedBox(
+                              height:
+                                  MediaQuery.of(context).size.height * 0.2,
+                              child: PageView.builder(
+                                controller: _pageController,
+                                itemCount:
+                                    propertyDetail!.roomCategory!.length,
+                                onPageChanged: (index) {
+                                  setState(() {
+                                    _currentPage = index;
+                                  });
+                                },
+                                itemBuilder: (context, index) {
+                                  String category =
+                                      propertyDetail!.roomCategory![index];
+                                  String rent = propertyDetail!
+                                      .pgRent![index]
+                                      .split('-')[0];
+                                  String deposit = propertyDetail!
+                                      .pgDeposit![index]
+                                      .split('-')[0];
+                                  String lastNumberInRent = propertyDetail!
+                                      .pgDeposit![index]
+                                      .split('-')
+                                      .last;
+                                  bool isOthers = propertyDetail!
+                                      .roomCategory![index]
+                                      .contains('Others');
+                                  String rentLabel;
+                                  if (category == "Single") {
+                                    rentLabel = "Rent";
+                                  } else if (category == "Double" ||
+                                      category == "Triple" ||
+                                      category == "Others") {
+                                    rentLabel = "Rent per bed";
+                                  } else {
+                                    rentLabel =
+                                        "Rent"; // Default label in case of unexpected category
+                                  }
+                          
+                                  String getCategoryImage(String category) {
+                                    switch (category) {
+                                      case 'Single':
+                                        return 'assets/pg/single.png'; // Example asset image for Single category
+                                      case 'Double':
+                                        return 'assets/pg/double.png'; // Example asset image for Double category
+                                      case 'Triple':
+                                        return 'assets/pg/triple.png'; // Example asset image for Triple category
+                                      case 'Others':
+                                        return 'assets/pg/others.png'; // Example asset image for Others category
+                                      default:
+                                        return 'assets/pg/single.png'; // Default image
+                                    }
+                                  }
+                          
+                                  return Card(
+                                    color: Colors.white,
+                                    surfaceTintColor: Colors.white,
+                                    shadowColor: Colors.white,
+                                    //elevation: 10.0,
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 14, vertical: 10),
+                                      decoration: BoxDecoration(
+                                        color: Color(0XFFFBF3C4),
+                                        borderRadius:
+                                            BorderRadius.circular(15),
+                                      ),
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          // LEFT SECTION
+                                          Container(
+                                            width: 120,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                    "${getFormattedCategory(category)}",
+                                                    style:
+                                                        GoogleFonts.nunito(
+                                                      fontSize: 18.0,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color:
+                                                          Color(0XFF7E5607),
+                                                    )),
+                                                SizedBox(height: 8),
+                                                Row(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment
+                                                          .end,
+                                                  children: [
+                                                    Icon(
+                                                        Icons
+                                                            .home_work_outlined,
+                                                        size: 55,
+                                                        color:
+                                                            Colors.brown),
+                                                    SizedBox(width: 5),
+                                                    Text("Rent",
+                                                        style: GoogleFonts
+                                                            .nunito(
+                                                          fontSize: 18.0,
+                                                          fontWeight:
+                                                              FontWeight
+                                                                  .w600,
+                                                          color:
+                                                              Colors.black,
+                                                        )),
+                                                  ],
+                                                ),
+                                                // Text("₹ $rent/Month",
+                                                //     style: AppTextStyles
+                                                //         .properptyName),
+                                                RichText(
+                                                  text: TextSpan(
+                                                    children: [
+                                                      TextSpan(
+                                                        text: "₹${rent}",
+                                                        style: TextStyle(
+                                                            color: Color(
+                                                                0XFF7E5607),
+                                                            fontSize: 18,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .bold),
+                                                      ),
+                                                      TextSpan(
+                                                        text: '/ month',
+                                                        style: TextStyle(
+                                                            color: Color(
+                                                                0XFF4D4B49),
+                                                            fontSize: 14,
+                                                            fontWeight:
+                                                                FontWeight
+                                                                    .normal),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                          
+                                          // RIGHT SECTION
+                                          Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Wrap(
+                                                spacing: 8,
+                                                runSpacing: 0,
+                                                children: [
+                                                  _infoTile(
+                                                      "₹$deposit",
+                                                      "Deposit",
+                                                      'assets/deposit.svg'),
+                                                  // _infoTile("With", "AC", Icons.ac_unit),
+                                                  _infoTile(
+                                                      "Vacancy",
+                                                      "$lastNumberInRent rooms",
+                                                      'assets/vaccny.svg'),
+                                                ],
+                                              ),
+                                              SizedBox(height: 5),
+                                              Container(
+                                                decoration:
+                                                    _boxDecoration(),
+                                                padding: EdgeInsets.all(8),
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment
+                                                          .start,
+                                                  //mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                                  children: [
+                                                    Row(
+                                                      mainAxisAlignment:
+                                                          MainAxisAlignment
+                                                              .spaceBetween,
+                                                      children: [
+                                                        Text(
+                                                            "Food Provided",
+                                                            style:
+                                                                GoogleFonts
+                                                                    .nunito(
+                                                              fontSize:
+                                                                  14.0,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              color: Color(
+                                                                  0xFF3D2C0A),
+                                                            )),
+                                                        SizedBox(width: 5),
+                                                        Container(
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        5),
+                                                            color: Color(
+                                                                0XFF5B3F07), // light yellowish
+                                                          ),
+                                                          padding:
+                                                              EdgeInsets
+                                                                  .all(4),
+                                                          child: Center(
+                                                              child: Text(
+                                                            formatFoodCategory(
+                                                                propertyDetail!
+                                                                    .foodCategory!),
+                                                            style:
+                                                                GoogleFonts
+                                                                    .nunito(
+                                                              fontSize:
+                                                                  12.0,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              color: Colors
+                                                                  .white,
+                                                            ),
+                                                          )),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    SizedBox(height: 5),
+                                                    Wrap(
+                                                      spacing: 5,
+                                                      children:
+                                                          propertyDetail!
+                                                              .foodProvided!
+                                                              .map((item) {
+                                                        return Container(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(4),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: const Color(
+                                                                0xFFFFF6CC), // light yellow like image
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        5),
+                                                          ),
+                                                          child: Text(
+                                                            item.trim(), // trim to remove extra spaces
+                                                            style: AppTextStyles
+                                                                .depositText
+                                                                .copyWith(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                            ),
+                                                          ),
+                                                        );
+                                                      }).toList(),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                        if (propertyDetail!.roomCategory!.length > 1)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(
+                                propertyDetail!.roomCategory!.length,
+                                (index) {
+                              return Container(
+                                margin:
+                                    const EdgeInsets.symmetric(horizontal: 3),
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: _currentPage == index
+                                      ? Color(0XffC9BB6D)
+                                      : Color(0XFFA4ACC7),
+                                ),
+                              );
+                            }),
+                          ),
                         Padding(
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 8),
@@ -2211,315 +2617,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         //     ),
                         //   ),
                         // if (propertyDetail!.category == "PG") Divider(),
-                        if (propertyDetail!.category == "PG")
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 5),
-                            child: Container(
-                              height: 255, // Adjust based on your design
-                              // color: AppColors.secondary_color.withOpacity(0.3),
-                              child: Column(
-                                children: [
-                                  Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Text(
-                                      'Available Room types',
-                                      style: AppTextStyles.rentLabel,
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: ListView.builder(
-                                      // shrinkWrap: true,
-                                      scrollDirection: Axis.horizontal,
-                                      itemCount:
-                                          propertyDetail!.roomCategory!.length,
-                                      itemBuilder: (context, index) {
-                                        String category = propertyDetail!
-                                            .roomCategory![index];
-                                        String rent = propertyDetail!
-                                            .pgRent![index]
-                                            .split('-')[0];
-                                        String deposit = propertyDetail!
-                                            .pgDeposit![index]
-                                            .split('-')[0];
-                                        String lastNumberInRent =
-                                            propertyDetail!.pgDeposit![index]
-                                                .split('-')
-                                                .last;
-                                        bool isOthers = propertyDetail!
-                                            .roomCategory![index]
-                                            .contains('Others');
-                                        String rentLabel;
-                                        if (category == "Single") {
-                                          rentLabel = "Rent";
-                                        } else if (category == "Double" ||
-                                            category == "Triple" ||
-                                            category == "Others") {
-                                          rentLabel = "Rent per bed";
-                                        } else {
-                                          rentLabel =
-                                              "Rent"; // Default label in case of unexpected category
-                                        }
 
-                                        String getCategoryImage(
-                                            String category) {
-                                          switch (category) {
-                                            case 'Single':
-                                              return 'assets/pg/single.png'; // Example asset image for Single category
-                                            case 'Double':
-                                              return 'assets/pg/double.png'; // Example asset image for Double category
-                                            case 'Triple':
-                                              return 'assets/pg/triple.png'; // Example asset image for Triple category
-                                            case 'Others':
-                                              return 'assets/pg/others.png'; // Example asset image for Others category
-                                            default:
-                                              return 'assets/pg/single.png'; // Default image
-                                          }
-                                        }
-
-                                        return Card(
-                                          borderOnForeground: false,
-                                          //  color: AppColors.secondary_color.withOpacity(0.5),
-                                          //  surfaceTintColor: AppColors.secondary_color,
-                                          color: Colors.white,
-                                          elevation: 15,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                          ),
-                                          child: Container(
-                                            width: 300,
-                                            // padding: const EdgeInsets.all(12.0),
-                                            decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                // border: Border.all(
-                                                //     color: Colors.black),
-                                                borderRadius:
-                                                    BorderRadius.circular(15)),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Container(
-                                                  height: 150,
-                                                  child: Stack(
-                                                    children: [
-                                                      ClipRRect(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(10),
-                                                        child: Image.asset(
-                                                          getCategoryImage(
-                                                              category), // Use the category-based asset image
-                                                          height: 200,
-                                                          width: MediaQuery.of(
-                                                                  context)
-                                                              .size
-                                                              .width,
-                                                          fit: BoxFit.fill,
-                                                        ),
-                                                      ),
-                                                      Positioned(
-                                                          top: 5,
-                                                          left: 5,
-                                                          child: Container(
-                                                            height: 25,
-                                                            padding: EdgeInsets
-                                                                .symmetric(
-                                                                    horizontal:
-                                                                        5,
-                                                                    vertical:
-                                                                        3),
-                                                            decoration: BoxDecoration(
-                                                                border: Border.all(
-                                                                    color: Colors
-                                                                        .white),
-                                                                color: AppColors
-                                                                    .secondary_color,
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            12)),
-                                                            child: Text(
-                                                              "₹$rent /month",
-                                                              style:
-                                                                  AppTextStyles
-                                                                      .rentWhite,
-                                                            ),
-                                                          )),
-                                                      Positioned(
-                                                        right: 5,
-                                                        top: 5,
-                                                        child: Row(
-                                                          children: [
-                                                            Icon(
-                                                              Icons
-                                                                  .info_outline,
-                                                              size: 20,
-                                                            ),
-                                                            Text(
-                                                              "$lastNumberInRent rooms left",
-                                                              style:
-                                                                  AppTextStyles
-                                                                      .stepValue,
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                      if (category == "Others")
-                                                        Positioned(
-                                                          right: 5,
-                                                          bottom: 5,
-                                                          child: Row(
-                                                            children: [
-                                                              Icon(
-                                                                Icons
-                                                                    .info_outline,
-                                                                size: 20,
-                                                              ),
-                                                              Text(
-                                                                "Beds - ${propertyDetail!.pgbedrooms ?? ""}",
-                                                                style: AppTextStyles
-                                                                    .rentLabel,
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        )
-                                                    ],
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  height: 5,
-                                                ),
-                                                Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 12),
-                                                  child: Text(
-                                                    "${getFormattedCategory(category, propertyDetail!.propertyName)}",
-                                                    style: AppTextStyles
-                                                        .properptyName,
-                                                  ),
-                                                ),
-                                                Padding(
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      horizontal: 12),
-                                                  child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      Column(
-                                                        mainAxisAlignment:
-                                                            MainAxisAlignment
-                                                                .start,
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          SizedBox(height: 5),
-                                                          Row(
-                                                            children: [
-                                                              Text(
-                                                                "Food preference:",
-                                                                style: AppTextStyles
-                                                                    .depositText,
-                                                              ),
-                                                              const SizedBox(
-                                                                  width: 5),
-
-                                                              // Check foodCategory and display the relevant icons
-                                                              if (propertyDetail!
-                                                                  .foodCategory!
-                                                                  .contains(
-                                                                      "Veg"))
-                                                                SvgPicture
-                                                                    .asset(
-                                                                  "assets/pg/Veg Icon.svg",
-                                                                  height: 13,
-                                                                  width: 133,
-                                                                ),
-                                                              // Icon(Icons.eco,
-                                                              //     color: Colors
-                                                              //         .green,
-                                                              //     size:
-                                                              //         20), // Veg icon
-
-                                                              if (propertyDetail!
-                                                                  .foodCategory!
-                                                                  .contains(
-                                                                      "Non-Veg"))
-                                                                Padding(
-                                                                  padding:
-                                                                      const EdgeInsets
-                                                                          .only(
-                                                                          left:
-                                                                              5.0),
-                                                                  child:
-                                                                      SvgPicture
-                                                                          .asset(
-                                                                    "assets/pg/Non-Veg Icon.svg",
-                                                                    height: 13,
-                                                                    width: 13,
-                                                                  ),
-                                                                ),
-                                                              if (propertyDetail!
-                                                                  .foodCategory!
-                                                                  .isEmpty)
-                                                                Text(
-                                                                  "No",
-                                                                  style: AppTextStyles
-                                                                      .depositText,
-                                                                )
-                                                            ],
-                                                          ),
-                                                          if (propertyDetail!
-                                                              .foodCategory!
-                                                              .isNotEmpty)
-                                                            Text(
-                                                              "${propertyDetail!.foodProvided!.isNotEmpty ? propertyDetail!.foodProvided!.join(', ') : "No"}",
-                                                              style: AppTextStyles
-                                                                  .depositText,
-                                                            ),
-                                                        ],
-                                                      ),
-                                                      Column(
-                                                        children: [
-                                                          SizedBox(height: 3),
-                                                          Text(
-                                                            "Deposit",
-                                                            style: AppTextStyles
-                                                                .depositText,
-                                                          ),
-                                                          Text(
-                                                            "₹$deposit /-",
-                                                            style: AppTextStyles
-                                                                .depositText,
-                                                          ),
-                                                        ],
-                                                      )
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        // if (propertyDetail!.propertyVerifications.isNotEmpty &&
-                        //     propertyDetail!.propertyVerifications.first.status ==
-                        //         1)
-                        //   Divider(),
+                        // SizedBox(
+                        //   height: 10,
+                        // ),
 
                         if (propertyDetail!.propertyVerifications.isNotEmpty &&
                             propertyDetail!
@@ -2930,7 +3031,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                           padding: EdgeInsets.symmetric(
                               horizontal: 15.0, vertical: 5.0),
                           child: Text(
-                            'Address & Location on map',
+                            'Address & Map Location',
                             style: AppTextStyles.properptyName,
                           ),
                         ),
@@ -2947,27 +3048,34 @@ class _PropertyDetailsState extends State<PropertyDetails>
 
                             child: Stack(
                               children: [
-                                Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: Container(
-                                    width: MediaQuery.of(context).size.width,
-                                    // margin: const EdgeInsets.only(top: 8),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 10),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(8),
-                                        color: Color(0xFFFFE6C3)), //
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(top: 10),
-                                      child: Text(
-                                        "Landmark : ${propertyDetail!.location.landmark}",
-                                        style: GoogleFonts.nunito(
-                                            color: Colors.black87,
-                                            fontSize: 10),
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                                propertyDetail!.location.landmark != null &&
+                                        propertyDetail!
+                                            .location.landmark!.isNotEmpty
+                                    ? Align(
+                                        alignment: Alignment.bottomCenter,
+                                        child: Container(
+                                          width:
+                                              MediaQuery.of(context).size.width,
+                                          // margin: const EdgeInsets.only(top: 8),
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 6, vertical: 10),
+                                          decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              color: Color(0xFFFFE6C3)), //
+                                          child: Padding(
+                                            padding:
+                                                const EdgeInsets.only(top: 10),
+                                            child: Text(
+                                              "Landmark : ${propertyDetail!.location.landmark}",
+                                              style: GoogleFonts.nunito(
+                                                  color: Colors.black87,
+                                                  fontSize: 10),
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    : SizedBox.shrink(),
                                 Container(
                                   width: MediaQuery.of(context).size.width,
                                   padding: const EdgeInsets.symmetric(
@@ -3367,6 +3475,63 @@ class _PropertyDetailsState extends State<PropertyDetails>
     }
     return false;
   }
+
+  Widget _infoTile(String title, String subtitle, String image) {
+    return Container(
+      padding: EdgeInsets.all(5),
+      decoration: _boxDecoration(),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SvgPicture.asset(image, height: 20, width: 20),
+          SizedBox(width: 10),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: AppTextStyles.properptyName),
+              Text(subtitle,
+                  style: GoogleFonts.nunito(
+                    fontSize: 14.0,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF3D2C0A),
+                  )),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  BoxDecoration _boxDecoration() {
+    return BoxDecoration(
+      borderRadius: BorderRadius.circular(8),
+      color: Colors.white, // light yellowish
+      border: Border.all(color: Color(0xFFE2C36C)),
+    );
+  }
+
+  String formatFoodCategory(String category) {
+    final items = category
+        .toLowerCase()
+        .split(',')
+        .map((e) => e.trim())
+        .toSet(); // Removes duplicates
+
+    final hasVeg = items.contains('veg');
+    final hasNonVeg = items.contains('non-veg');
+
+    if (hasVeg && hasNonVeg) {
+      return 'Veg / Non-Veg';
+    } else if (hasVeg) {
+      return 'Veg';
+    } else if (hasNonVeg) {
+      return 'Non-Veg';
+    } else {
+      return category; // fallback to original if unrecognized
+    }
+  }
 }
 
 class NewReviewContainer extends StatelessWidget {
@@ -3491,6 +3656,7 @@ class FeatureCard1 extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Row(
             //mainAxisSize: MainAxisSize.min,
@@ -3512,6 +3678,7 @@ class FeatureCard1 extends StatelessWidget {
                       fontWeight: FontWeight.bold)),
             ],
           ),
+          //SizedBox(height: 4),
           Text(type, style: TextStyle(fontSize: 12.px, color: Colors.black)),
         ],
       ),
@@ -3545,6 +3712,51 @@ class _featureChip extends StatelessWidget {
               fontSize: 12,
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class FeatureCardCommerical extends StatelessWidget {
+  final String icon;
+  final String label;
+  final String type;
+  const FeatureCardCommerical(
+      {required this.icon, required this.label, required this.type});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 55,
+      padding: EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        border: Border.all(color: Color(0XFF9BB1FF)),
+        borderRadius: BorderRadius.circular(4),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+           SvgPicture.asset(
+                  icon,
+                  height: 50,
+                  width: 16,
+                  //color: Colors.amber,
+                ),
+          //SizedBox(height: 4),
+          label.isNotEmpty || label != ''
+           ?Text(label, 
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 12.px, color: Colors.black,fontWeight: FontWeight.bold)):SizedBox.shrink(),
+          Text(type, 
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 10.px, color: Colors.black,fontWeight: FontWeight.bold)),
         ],
       ),
     );

@@ -1,6 +1,7 @@
 
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:who_we/constants/colorconstants.dart';
 
 class TabBarUtils extends StatefulWidget {
@@ -213,18 +214,18 @@ class _TabBarUtilsState extends State<TabBarUtils> {
         children: {
           1: _buildTabItem(
             title: widget.title_01,
-            iconPath: 'assets/icons/home_2413074.png',
+            iconPath: 'assets/Home_Icon_before_selection.svg',
             isSelected: widget.currentIndex == 1,
           ),
           2: _buildTabItem(
             title: widget.title_02,
-            iconPath: 'assets/icons/skyline_269947.png',
+            iconPath: 'assets/Commercial_Icon_before_selection.svg',
             isSelected: widget.currentIndex == 2,
           ),
           if (widget.title_03 != null)
             3: _buildTabItem(
               title: widget.title_03!,
-              iconPath: 'assets/icons/home_2413074.png', // or you can add icon_03 separately if needed
+              iconPath: 'assets/PG_Icon_before_selection.svg', // or you can add icon_03 separately if needed
               isSelected: widget.currentIndex == 3,
             ),
         },
@@ -265,7 +266,7 @@ class _TabBarUtilsState extends State<TabBarUtils> {
       child: Row(
         children: [
                iconPath != null
-            ? Image.asset(
+            ? SvgPicture.asset(
                 iconPath,
                 height: 24,
                 color: isSelected ? Colors.white : AppColors.secondary_color,

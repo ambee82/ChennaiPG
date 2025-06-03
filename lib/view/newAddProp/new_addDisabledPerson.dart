@@ -155,322 +155,333 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
   @override
   Widget build(BuildContext context) {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
-    return Scaffold(
-       resizeToAvoidBottomInset: false,
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                "Just one more step !",
-                style: GoogleFonts.nunito(
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 26),
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(
-                      width: MediaQuery.of(context).size.width * 0.75,
-                      child: Text(
-                        "Is your property accessible for physically challenged tenants?",
-                        overflow: TextOverflow.clip,
-                       style: AppTextStyles.inputForm
-                      )),
-                  Transform.scale(
-                    scale: 0.8,
-                    child: ValueListenableBuilder(
-                      valueListenable: isSwitchedNotifier,
-                      builder: (context, value, child) {
-                        return Switch(
-                          activeColor: AppColors.secondary_color,
-                          value: value,
-                          onChanged: (newValue) {
-                            isSwitchedNotifier.value = newValue;
-                          },
-                        );
-                      },
+    return Container(
+       decoration: const BoxDecoration(
+                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: 10,
-              ),
-              ValueListenableBuilder(
-                valueListenable: isSwitchedNotifier,
-                builder: (context, value, child) {
-                  return Visibility(
-                    visible: value,
-                    child: DottedBorder(
-                      strokeWidth: 2.0,
-                      borderType: BorderType.RRect,
-                      radius: const Radius.circular(12),
-                      child: InkWell(
-                        onTap: () {
-                          _getImageSource(context);
+      child: Scaffold(
+         resizeToAvoidBottomInset: false,
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Just one more step !",
+                  style: GoogleFonts.nunito(
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 26),
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                        width: MediaQuery.of(context).size.width * 0.7,
+                        child: Text(
+                          "Is your property accessible for tenants with disabilities?",
+                          overflow: TextOverflow.clip,
+                         style: GoogleFonts.nunito(
+      fontSize: 16.0,
+      fontWeight: FontWeight.w600,
+      color: Color(0XFF333333),
+        )
+                        )),
+                    Transform.scale(
+                      scale: 0.8,
+                      child: ValueListenableBuilder(
+                        valueListenable: isSwitchedNotifier,
+                        builder: (context, value, child) {
+                          return Switch(
+                            activeColor: AppColors.secondary_color,
+                            value: value,
+                            onChanged: (newValue) {
+                              isSwitchedNotifier.value = newValue;
+                            },
+                          );
                         },
-                        child: Container(
-                          height: MediaQuery.sizeOf(context).height * 0.24,
-                          width: MediaQuery.sizeOf(context).width,
-                          decoration: BoxDecoration(),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Image.asset('assets/sampleUse/addImage.png'),
-                              RichText(
-                                text: const TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: 'Upload ',
-                                      style: TextStyle(
-                                        fontSize: 20.0,
-                                        color: Color(0xff7F8487),
-                                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 10,
+                ),
+                ValueListenableBuilder(
+                  valueListenable: isSwitchedNotifier,
+                  builder: (context, value, child) {
+                    return Visibility(
+                      visible: value,
+                      child: DottedBorder(
+                        strokeWidth: 2.0,
+                        borderType: BorderType.RRect,
+                        radius: const Radius.circular(12),
+                        child: InkWell(
+                          onTap: () {
+                            _getImageSource(context);
+                          },
+                          child: Container(
+                            height: MediaQuery.sizeOf(context).height * 0.24,
+                            width: MediaQuery.sizeOf(context).width,
+                            decoration: BoxDecoration(
+                              color: Color(0XFFDCE5FF)
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset('assets/sampleUse/addImage.png'),
+                                RichText(
+                                  text: const TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: 'Upload ',
+                                        style: TextStyle(
+                                          fontSize: 20.0,
+                                          color: Color(0xff7F8487),
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
-                                    ),
-                                    TextSpan(
-                                      text: 'Photos',
-                                      style: TextStyle(
-                                        color: Color(0xff270082),
-                                        fontSize: 20.0,
-                                        fontWeight: FontWeight.w700,
+                                      TextSpan(
+                                        text: 'Photos',
+                                        style: TextStyle(
+                                          color: Color(0xff270082),
+                                          fontSize: 20.0,
+                                          fontWeight: FontWeight.w700,
+                                        ),
                                       ),
-                                    ),
-                                   
-                                  ],
+                                     
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)', style: TextStyle(fontSize: 12),
-                              )
-                            ],
+                                Text(
+                                  '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)', style: TextStyle(fontSize: 12),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ),
+                    );
+                  },
+                ),
+                const SizedBox(
+                  height: 20.0,
+                ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.info,
+                      color: AppColors.secondary_color,
                     ),
-                  );
-                },
-              ),
-              const SizedBox(
-                height: 20.0,
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.info,
-                    color: AppColors.secondary_color,
-                  ),
-                  const SizedBox(
-                    width: 5,
-                  ),
-                  SizedBox(
-                    width: MediaQuery.of(context).size.width * 0.78,
-                    child: Text(
-                        "Note: Upload photos of amenities like elevators, entrance ramps, or doorbells to help tenants assess accessibility options.",
-                        overflow: TextOverflow.clip,
-                        style: AppTextStyles.properptyType),
-                  ),
-                ],
-              ),
-              // const SizedBox(
-              //   height: 10,
-              // ),
-              // Row(
-              //   children: [
-              //     Icon(
-              //       Icons.info,
-              //       color: AppColors.secondary_color,
-              //     ),
-              //     const SizedBox(
-              //       width: 5,
-              //     ),
-
-              //     SizedBox(
-              //       width: MediaQuery.of(context).size.width * 0.78,
-              //       child: Text(
-              //           "Max file size for property images: 5MB.\nAccepted formats: JPG or PNG.\nLimit: Maximum of 10 images.",
-              //           // overflow: TextOverflow.clip,
-              //           style: GoogleFonts.nunito(
-              //               fontWeight: FontWeight.w500,
-              //               fontSize: 12.px,
-              //               color: Colors.black)),
-              //     ),
-              //   ],
-              // ),
-
-              // Visibility(
-              //   visible: isSwitched,
-              //   child: DottedBorder(
-              //     strokeWidth: 2.0,
-              //     borderType: BorderType.RRect,
-              //     radius: const Radius.circular(12),
-              //     child: InkWell(
-              //       onTap: () {
-              //         _getImageSource(context);
-              //       },
-              //       child: Container(
-              //         height: 230.0,
-              //         width: 353.0,
-              //         decoration: BoxDecoration(
-              //           color: const Color(0xff0024A5).withOpacity(0.1),
-              //         ),
-              //         child: Column(
-              //           mainAxisAlignment: MainAxisAlignment.center,
-              //           children: [
-              //             Image.asset('assets/sampleUse/addImage.png'),
-              //             RichText(
-              //               text: const TextSpan(
-              //                 children: [
-              //                   TextSpan(
-              //                     text: 'Choose ',
-              //                     style: TextStyle(
-              //                       fontSize: 20.0,
-              //                       color: Color(0xff7F8487), // Customize color
-              //                       fontWeight:
-              //                           FontWeight.w700, // Customize fontWeight
-              //                     ),
-              //                   ),
-              //                   TextSpan(
-              //                     text: 'Photos',
-              //                     style: TextStyle(
-              //                       color: Color(0xff270082),
-              //                       fontSize: 20.0,
-              //                       fontWeight:
-              //                           FontWeight.w700, // Customize fontStyle
-              //                     ),
-              //                   ),
-              //                 ],
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       ),
-              //     ),
-              //   ),
-              // ),
-              const SizedBox(
-                height: 20.0,
-              ),
-              ValueListenableBuilder(
-                valueListenable: isSwitchedNotifier,
-                builder: (context, value, child) {
-                  return Visibility(
-                    visible: value,
-                    child: GridView.builder(
-                      physics: NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        crossAxisSpacing: 8.0,
-                        mainAxisSpacing: 8.0,
-                      ),
-                      itemCount: images.length,
-                      itemBuilder: (BuildContext context, int index) {
-                        return Stack(
-                          children: [
-                            InkWell(
-                              onTap: () => _openImage(context, index),
-                              child: Hero(
-                                tag: 'image_$index',
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8.0),
-                                    image: DecorationImage(
-                                      image: FileImage(images[index]),
-                                      fit: BoxFit.cover,
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.78,
+                      child: Text(
+                          "Note: Upload photos of amenities like elevators, entrance ramps, or doorbells to help tenants assess accessibility options.",
+                          overflow: TextOverflow.clip,
+                          style: AppTextStyles.properptyType),
+                    ),
+                  ],
+                ),
+                // const SizedBox(
+                //   height: 10,
+                // ),
+                // Row(
+                //   children: [
+                //     Icon(
+                //       Icons.info,
+                //       color: AppColors.secondary_color,
+                //     ),
+                //     const SizedBox(
+                //       width: 5,
+                //     ),
+      
+                //     SizedBox(
+                //       width: MediaQuery.of(context).size.width * 0.78,
+                //       child: Text(
+                //           "Max file size for property images: 5MB.\nAccepted formats: JPG or PNG.\nLimit: Maximum of 10 images.",
+                //           // overflow: TextOverflow.clip,
+                //           style: GoogleFonts.nunito(
+                //               fontWeight: FontWeight.w500,
+                //               fontSize: 12.px,
+                //               color: Colors.black)),
+                //     ),
+                //   ],
+                // ),
+      
+                // Visibility(
+                //   visible: isSwitched,
+                //   child: DottedBorder(
+                //     strokeWidth: 2.0,
+                //     borderType: BorderType.RRect,
+                //     radius: const Radius.circular(12),
+                //     child: InkWell(
+                //       onTap: () {
+                //         _getImageSource(context);
+                //       },
+                //       child: Container(
+                //         height: 230.0,
+                //         width: 353.0,
+                //         decoration: BoxDecoration(
+                //           color: const Color(0xff0024A5).withOpacity(0.1),
+                //         ),
+                //         child: Column(
+                //           mainAxisAlignment: MainAxisAlignment.center,
+                //           children: [
+                //             Image.asset('assets/sampleUse/addImage.png'),
+                //             RichText(
+                //               text: const TextSpan(
+                //                 children: [
+                //                   TextSpan(
+                //                     text: 'Choose ',
+                //                     style: TextStyle(
+                //                       fontSize: 20.0,
+                //                       color: Color(0xff7F8487), // Customize color
+                //                       fontWeight:
+                //                           FontWeight.w700, // Customize fontWeight
+                //                     ),
+                //                   ),
+                //                   TextSpan(
+                //                     text: 'Photos',
+                //                     style: TextStyle(
+                //                       color: Color(0xff270082),
+                //                       fontSize: 20.0,
+                //                       fontWeight:
+                //                           FontWeight.w700, // Customize fontStyle
+                //                     ),
+                //                   ),
+                //                 ],
+                //               ),
+                //             ),
+                //           ],
+                //         ),
+                //       ),
+                //     ),
+                //   ),
+                // ),
+                const SizedBox(
+                  height: 20.0,
+                ),
+                ValueListenableBuilder(
+                  valueListenable: isSwitchedNotifier,
+                  builder: (context, value, child) {
+                    return Visibility(
+                      visible: value,
+                      child: GridView.builder(
+                        physics: NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 3,
+                          crossAxisSpacing: 8.0,
+                          mainAxisSpacing: 8.0,
+                        ),
+                        itemCount: images.length,
+                        itemBuilder: (BuildContext context, int index) {
+                          return Stack(
+                            children: [
+                              InkWell(
+                                onTap: () => _openImage(context, index),
+                                child: Hero(
+                                  tag: 'image_$index',
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8.0),
+                                      image: DecorationImage(
+                                        image: FileImage(images[index]),
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            // Positioned(
-                            //   top: 0,
-                            //   right: 0,
-                            //   child: InkWell(
-                            //     onTap: () {
-                            //       _removeImage(index);
-                            //     },
-                            //     child: Icon(
-                            //       Icons.close,
-                            //       color: Colors.white,
-                            //     ),
-                            //   ),
-                            // ),
-                            Positioned(
-                              top: 0,
-                              right: 0,
-                              child: InkWell(
-                                onTap: () {
-                                  _removeImage(index);
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.75),
-                                  ),
-                                  child: Icon(
-                                    Icons.close,
-                                    color: Colors.white,
+                              // Positioned(
+                              //   top: 0,
+                              //   right: 0,
+                              //   child: InkWell(
+                              //     onTap: () {
+                              //       _removeImage(index);
+                              //     },
+                              //     child: Icon(
+                              //       Icons.close,
+                              //       color: Colors.white,
+                              //     ),
+                              //   ),
+                              // ),
+                              Positioned(
+                                top: 0,
+                                right: 0,
+                                child: InkWell(
+                                  onTap: () {
+                                    _removeImage(index);
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Colors.black.withOpacity(0.75),
+                                    ),
+                                    child: Icon(
+                                      Icons.close,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  );
-                },
-              )
-              // Visibility(
-              //   visible: isSwitched,
-              //   child: GridView.builder(
-              //     physics: NeverScrollableScrollPhysics(),
-              //     shrinkWrap: true,
-              //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              //       crossAxisCount: 3,
-              //       crossAxisSpacing: 8.0,
-              //       mainAxisSpacing: 8.0,
-              //     ),
-              //     itemCount: images.length,
-              //     itemBuilder: (BuildContext context, int index) {
-              //       return Stack(
-              //         children: [
-              //           Container(
-              //             decoration: BoxDecoration(
-              //               borderRadius: BorderRadius.circular(8.0),
-              //               image: DecorationImage(
-              //                 image: FileImage(images[index]),
-              //                 fit: BoxFit.cover,
-              //               ),
-              //             ),
-              //           ),
-              //           Positioned(
-              //             top: 0,
-              //             right: 0,
-              //             child: InkWell(
-              //               onTap: () {
-              //                 _removeImage(index);
-              //               },
-              //               child: Icon(
-              //                 Icons.close,
-              //                 color: Colors.white,
-              //               ),
-              //             ),
-              //           ),
-              //         ],
-              //       );
-              //     },
-              //   ),
-              // ),
-            ],
+                            ],
+                          );
+                        },
+                      ),
+                    );
+                  },
+                )
+                // Visibility(
+                //   visible: isSwitched,
+                //   child: GridView.builder(
+                //     physics: NeverScrollableScrollPhysics(),
+                //     shrinkWrap: true,
+                //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                //       crossAxisCount: 3,
+                //       crossAxisSpacing: 8.0,
+                //       mainAxisSpacing: 8.0,
+                //     ),
+                //     itemCount: images.length,
+                //     itemBuilder: (BuildContext context, int index) {
+                //       return Stack(
+                //         children: [
+                //           Container(
+                //             decoration: BoxDecoration(
+                //               borderRadius: BorderRadius.circular(8.0),
+                //               image: DecorationImage(
+                //                 image: FileImage(images[index]),
+                //                 fit: BoxFit.cover,
+                //               ),
+                //             ),
+                //           ),
+                //           Positioned(
+                //             top: 0,
+                //             right: 0,
+                //             child: InkWell(
+                //               onTap: () {
+                //                 _removeImage(index);
+                //               },
+                //               child: Icon(
+                //                 Icons.close,
+                //                 color: Colors.white,
+                //               ),
+                //             ),
+                //           ),
+                //         ],
+                //       );
+                //     },
+                //   ),
+                // ),
+              ],
+            ),
           ),
         ),
       ),

@@ -447,21 +447,21 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         value:
                             "${widget.enrollmentData.verification!.noOfOccupantsKids}",
                       ),
-                    if (widget.isHome! &&
-                        widget.enrollmentData.verification!.hasDisabledPerson !=
-                            null &&
-                        widget.enrollmentData.verification!.hasDisabledPerson !=
-                            0)
-                      NewPreviewField(
-                        title: 'Are there any individuals with disabilities?',
-                        value:
-                            "${widget.enrollmentData.verification!.hasDisabledPerson != 0 ? "Yes" : "No"}",
-                      ),
+                    // if (widget.isHome! &&
+                    //     widget.enrollmentData.verification!.hasDisabledPerson !=
+                    //         null &&
+                    //     widget.enrollmentData.verification!.hasDisabledPerson !=
+                    //         0)
+                    //   NewPreviewField(
+                    //     title: 'Are there any individuals with disabilities?',
+                    //     value:
+                    //         "${widget.enrollmentData.verification!.hasDisabledPerson != 0 ? "Yes" : "No"}",
+                    //   ),
                     if (widget.isHome! &&
                         widget.enrollmentData.verification!.typesOfVehicle
                             .isNotEmpty)
                       NewPreviewField(
-                        title: 'Vechicle type ',
+                        title: 'Vehicle type ',
                         value:
                             "${widget.enrollmentData.verification!.typesOfVehicle.join(', ')}",
                       ),
@@ -588,10 +588,6 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                             child: InkWell(
                               onTap: () {
                                 Navigator.pop(context);
-                                // widget.userType == 0
-                                //     ? widget.onGenarateCode!()
-                                //     :
-
                                 widget.onSubmitAcceptancecode!();
                               },
                               child: Container(
@@ -602,7 +598,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Submit',
+                                    'Enter code',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),
@@ -616,23 +612,25 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                Navigator.pop(context);
-                                // widget.userType == 0
-                                //     ? widget.onGenarateCode!()
-                                //     :
-
-                                widget.onSubmitAcceptancecode!();
+                                if (widget.onResendEnrollment != null) {
+                                  widget.onResendEnrollment!();
+                                }
                               },
                               child: Container(
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary_color,
-                                  //borderRadius: BorderRadius.circular(8),
-                                  //border: Border.all(color: AppColors.primary_color),
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(color: AppColors.secondary_color),
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Submit',
-                                    style: AppTextStyles.btnColor,
+                                    'Re-request',
+                                    style: GoogleFonts.nunito(
+    fontSize: 20.px,
+    fontWeight: FontWeight.w500,
+    color: AppColors.secondary_color
+                        ,
+  ),
                                   ),
                                 ),
                               ),
@@ -681,20 +679,19 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                           Expanded(
                             child: InkWell(
                               onTap: () {
-                                if (widget.onResendEnrollment != null) {
-                                  widget.onResendEnrollment!();
-                                }
+                                Navigator.pop(context);
+                              widget.onSubmitAcceptancecode!();
                               },
                               child: Container(
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  color: AppColors.secondary_color,
+                                  borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(7)),
                                   border: Border.all(
-                                      color: AppColors.primary_color),
+                                      color: AppColors.secondary_color),
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Re-request',
+                                    'Enter code',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),
@@ -799,7 +796,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Resubmit',
+                                    'Send reponse',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),
@@ -826,7 +823,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Resubmit',
+                                    'Send response',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),
@@ -850,7 +847,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Close',
+                                    'End enrollment',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),
@@ -875,7 +872,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 ),
                                 child: Center(
                                   child: Text(
-                                    'Reason',
+                                  widget.enrollmentData.status == 5? 'View closed info':  'Reason',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),

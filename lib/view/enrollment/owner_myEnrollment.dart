@@ -11,6 +11,7 @@ import 'package:intl/intl.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:shared_preferences/shared_preferences.dart'
     show SharedPreferences;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/otpModal.dart' show UserData;
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
@@ -21,6 +22,7 @@ import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/newEnrollmentContainer.dart';
+import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/postRatings.dart';
@@ -146,7 +148,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
       Duration retryDelay = const Duration(seconds: 2)}) async {
     for (int attempt = 0; attempt < retryCount; attempt++) {
       try {
-        return await WebService.getEnrollmentListOwner();
+        return await WebService.getEnrollmentListOwner(context);
       } catch (e) {
         if (attempt == retryCount - 1) {
           throw Exception("Max retry attempts reached");
@@ -357,10 +359,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
           ),
           SizedBox(height: 30),
           Center(
-            child: Text(
-              "No listing found",
-              style: AppTextStyles.heading16
-            ),
+            child: Text("No listing found", style: AppTextStyles.heading16),
           ),
         ],
       ),
@@ -375,7 +374,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         onDashBoardBack: widget.onDashBoardBack,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: _isLoading // Show loader if data is still being fetched
             ? CustomLoader()
             : SingleChildScrollView(
@@ -387,30 +386,61 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'My enrollments',
+                          'My Enrollments',
                           style: AppTextStyles.homeHeading,
                         ),
-                        GestureDetector(
-                          onTap: () {
-                            // Show dropdown menu for filter options
-                            // showFilterDropdown(context);
-                            filterDialog(context);
-                          },
-                          child: Icon(Icons.filter_list),
-                        )
+                        // GestureDetector(
+                        //   onTap: () {
+                        //     // Show dropdown menu for filter options
+                        //     // showFilterDropdown(context);
+                        //     filterDialog(context);
+                        //   },
+                        //   child: Icon(Icons.filter_list),
+                        // )
                       ],
                     ),
                     SizedBox(height: 10),
-                    TabBarUtils(
-                      onTabSelected: (int index) {
-                        setState(() {
-                          currentindex = index;
-                        });
-                      },
-                      title_01: "Home",
-                      title_02: "Commercial",
-                      title_03: "PG",
-                      currentIndex: currentindex,
+                    Row(
+                      children: [
+                        TabBarUtils(
+                          onTabSelected: (int index) {
+                            setState(() {
+                              currentindex = index;
+                            });
+                          },
+                          title_01: "Home",
+                          title_02: "Commercial",
+                          title_03: "PG",
+                          currentIndex: currentindex,
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            filterDialog(context);
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(5),
+                            //width: 50,
+                            height: ScreenUtils.calculateHeightPercentage(
+                                context, 338),
+                            decoration: BoxDecoration(
+                              //color:  AppColors.secondary_color,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color:
+                                    AppColors.secondary_color.withOpacity(.5),
+                                width: 1,
+                              ),
+                            ),
+                            child:
+                                //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                                SvgPicture.asset(
+                              'assets/filter.svg',
+                              // height: 30,
+                              width: 30,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     SizedBox(height: 10),
                     FutureBuilder(
@@ -510,10 +540,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   children: [
                                                     Expanded(
                                                       child: Text(
-                                                        "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
-                                                        style:
-                                                            AppTextStyles.heading16
-                                                      ),
+                                                          "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                          style: AppTextStyles
+                                                              .heading16),
                                                     ),
                                                   ],
                                                 ),
@@ -529,10 +558,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                         .withOpacity(0.2),
                                                   ),
                                                   child: SingleChildScrollView(
-                                                    child: Text(
-                                                      "$rejectMsg",
-                                                      style: AppTextStyles.heading16
-                                                    ),
+                                                    child: Text("$rejectMsg",
+                                                        style: AppTextStyles
+                                                            .heading16),
                                                   ),
                                                 ),
                                                 actions: <Widget>[
@@ -792,163 +820,215 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                     );
                                   },
                                   child: EnrollmentContainer(
-                                    onChat: () => onChat(
-                                        ownerId:
-                                            enrollmentItem.ownerId.toString(),
-                                        tenantId:
-                                            enrollmentItem.tenantId.toString()),
-                                    enrollData: enrollmentItem,
-                                    roleType: 0,
-                                    reSubmitInfo:
-                                        enrollmentItem.resubmitInfoList,
-                                    oncancelEnrollment: () async {
-                                      String? reason =
-                                          await _showRejectionReasonDialog(
-                                              context, 2, 0);
-
-                                      if (reason != null && reason.isNotEmpty) {
-                                        onCancelEnrollment(enrollmentItem.id!,
-                                            reason, currentindex);
-                                      }
-                                    },
-                                    isResubmit:
-                                        enrollmentItem.rejectReason!.isNotEmpty,
-                                    onPostRating: () {
-                                      Get.to(
-                                        PostRatings(
-                                          propertyImage: enrollmentItem
-                                              .property!.media[0].filePath!,
-                                          propertyType: enrollmentItem
-                                              .property!.propertyType!.type!,
-                                          shortName: enrollmentItem
-                                              .property!.shortName!,
-                                          area: enrollmentItem
-                                              .property!.location!.street!,
-                                          city: enrollmentItem
-                                              .property!.location!.city!,
-                                          enrollmentId: enrollmentItem.id!,
-                                          userType: 0,
-                                          enrollData: enrollmentItem,
-                                          size: enrollmentItem.property!.size ??
-                                              "",
-                                        ),
-                                        transition: Transition
-                                            .rightToLeft, // Choose from various transition options
-                                        duration: Duration(milliseconds: 500),
-                                      );
-                                      // Navigator.push(
-                                      //     context,
-                                      //     MaterialPageRoute(
-                                      //         builder: (context) => PostRatings(
-                                      //               propertyImage:
-                                      //                   enrollmentItem.property!
-                                      //                       .media[0].filePath!,
-                                      //               propertyType: enrollmentItem
-                                      //                   .property!
-                                      //                   .propertyType!
-                                      //                   .type!,
-                                      //               shortName: enrollmentItem
-                                      //                   .property!.shortName!,
-                                      //               area: enrollmentItem
-                                      //                   .property!
-                                      //                   .location!
-                                      //                   .street!,
-                                      //               city: enrollmentItem
-                                      //                   .property!
-                                      //                   .location!
-                                      //                   .city!,
-                                      //               enrollmentId:
-                                      //                   enrollmentItem.id!,
-                                      //               userType: 0,
-                                      //             )));
-                                    },
-                                    onResubmitReason: () {
-                                      String rejectMsg =
-                                          enrollmentItem.rejectReason!;
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return AlertDialog(
-                                            surfaceTintColor: Colors.white,
-                                            backgroundColor: Colors.white,
-                                            title: Center(
-                                                child: Text("${rejectMsg}")),
-                                            actions: <Widget>[
-                                              TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context).pop();
-                                                  // completer.complete(controller.text);
-                                                },
-                                                child: Text('Ok'),
-                                              ),
-                                            ],
-                                          );
-                                        },
-                                      );
-                                    },
-                                    onGenarateCode: () {
-                                      showModalBottomSheet(
-                                          // useRootNavigator: true,
-                                          barrierColor:
-                                              Colors.black.withOpacity(0.8),
-                                          context: context,
-                                          isScrollControlled: true,
-                                          shape: const RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.vertical(
-                                                top: Radius.circular(
-                                                    0.0)), // Set border radius
-                                          ),
-                                          builder: (BuildContext context) {
-                                            return RemoveVerificationModal(
-                                              onAccept: () {
-                                                onGenerateCode(
-                                                    enrollmentItem.id!,
-                                                    currentindex,
-                                                    enrollmentItem
-                                                            .isCodeGenerated !=
-                                                        0);
-                                              },
-                                              isResend: enrollmentItem
-                                                      .isCodeGenerated !=
-                                                  0,
-                                            );
-                                          });
-                                    },
-                                    onResendEnrollment: () async {
-                                      await WebService.resendEnrollmentTenant(
-                                              context, enrollmentItem.id!)
-                                          .then((value) {
-                                        if (value == 200) {
-                                          _enrollmentFuture =
-                                              getEnrollmentLists(
-                                                  0, currentindex);
-                                        } else {
-                                          print(
-                                              "Unexpected error occure while resend ");
+                                      onRejectPermanently: () async {
+                                        String? reason =
+                                            await _showRejectionReasonDialog(
+                                                context, 3, enrollmentItem.id!);
+                                        //onRejection
+                                        if (reason != null &&
+                                            reason.isNotEmpty) {
+                                          onRejection(
+                                              2, enrollmentItem.id!, reason);
                                         }
-                                      });
-                                    },
-                                    onReasonView: () {
-                                      String rejectMsg =
-                                          enrollmentItem.rejectReason!;
-                                      String cancelMsg =
-                                          enrollmentItem.cancelReason!;
-                                      showDialog(
-                                        context: context,
-                                        builder: (context) {
-                                          return AlertDialog(
-                                            surfaceTintColor: Colors.white,
-                                            backgroundColor: Colors.white,
-                                            actionsAlignment:
-                                                MainAxisAlignment.center,
-                                            title: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Expanded(
-                                                  child: Text(
-                                                    "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                      },
+                                      onCallUser: () {
+                                        _makePhoneCall(
+                                            '${enrollmentItem.mobileNumber}');
+                                      },
+                                      onChat: () => onChat(
+                                          ownerId:
+                                              enrollmentItem.ownerId.toString(),
+                                          tenantId: enrollmentItem.tenantId
+                                              .toString()),
+                                      enrollData: enrollmentItem,
+                                      roleType: 0,
+                                      reSubmitInfo:
+                                          enrollmentItem.resubmitInfoList,
+                                      oncancelEnrollment: () async {
+                                        String? reason =
+                                            await _showRejectionReasonDialog(
+                                                context, 2, 0);
+
+                                        if (reason != null &&
+                                            reason.isNotEmpty) {
+                                          onCancelEnrollment(enrollmentItem.id!,
+                                              reason, currentindex);
+                                        }
+                                      },
+                                      isResubmit: enrollmentItem
+                                          .rejectReason!.isNotEmpty,
+                                      onPostRating: () {
+                                        Get.to(
+                                          PostRatings(
+                                            propertyImage: enrollmentItem
+                                                .property!.media[0].filePath!,
+                                            propertyType: enrollmentItem
+                                                .property!.propertyType!.type!,
+                                            shortName: enrollmentItem
+                                                .property!.shortName!,
+                                            area: enrollmentItem
+                                                .property!.location!.street!,
+                                            city: enrollmentItem
+                                                .property!.location!.city!,
+                                            enrollmentId: enrollmentItem.id!,
+                                            userType: 0,
+                                            enrollData: enrollmentItem,
+                                            size:
+                                                enrollmentItem.property!.size ??
+                                                    "",
+                                          ),
+                                          transition: Transition
+                                              .rightToLeft, // Choose from various transition options
+                                          duration: Duration(milliseconds: 500),
+                                        );
+                                        // Navigator.push(
+                                        //     context,
+                                        //     MaterialPageRoute(
+                                        //         builder: (context) => PostRatings(
+                                        //               propertyImage:
+                                        //                   enrollmentItem.property!
+                                        //                       .media[0].filePath!,
+                                        //               propertyType: enrollmentItem
+                                        //                   .property!
+                                        //                   .propertyType!
+                                        //                   .type!,
+                                        //               shortName: enrollmentItem
+                                        //                   .property!.shortName!,
+                                        //               area: enrollmentItem
+                                        //                   .property!
+                                        //                   .location!
+                                        //                   .street!,
+                                        //               city: enrollmentItem
+                                        //                   .property!
+                                        //                   .location!
+                                        //                   .city!,
+                                        //               enrollmentId:
+                                        //                   enrollmentItem.id!,
+                                        //               userType: 0,
+                                        //             )));
+                                      },
+                                      onResubmitReason: () {
+                                        String rejectMsg =
+                                            enrollmentItem.rejectReason!;
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            return AlertDialog(
+                                              surfaceTintColor: Colors.white,
+                                              backgroundColor: Colors.white,
+                                              title: Center(
+                                                  child: Text("${rejectMsg}")),
+                                              actions: <Widget>[
+                                                TextButton(
+                                                  onPressed: () {
+                                                    Navigator.of(context).pop();
+                                                    // completer.complete(controller.text);
+                                                  },
+                                                  child: Text('Ok'),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        );
+                                      },
+                                      onGenarateCode: () {
+                                        showModalBottomSheet(
+                                            // useRootNavigator: true,
+                                            barrierColor:
+                                                Colors.black.withOpacity(0.8),
+                                            context: context,
+                                            isScrollControlled: true,
+                                            shape: const RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                      0.0)), // Set border radius
+                                            ),
+                                            builder: (BuildContext context) {
+                                              return RemoveVerificationModal(
+                                                onAccept: () {
+                                                  onGenerateCode(
+                                                      enrollmentItem.id!,
+                                                      currentindex,
+                                                      enrollmentItem
+                                                              .isCodeGenerated !=
+                                                          0);
+                                                },
+                                                isResend: enrollmentItem
+                                                        .isCodeGenerated !=
+                                                    0,
+                                              );
+                                            });
+                                      },
+                                      onResendEnrollment: () async {
+                                        await WebService.resendEnrollmentTenant(
+                                                context, enrollmentItem.id!)
+                                            .then((value) {
+                                          if (value == 200) {
+                                            _enrollmentFuture =
+                                                getEnrollmentLists(
+                                                    0, currentindex);
+                                          } else {
+                                            print(
+                                                "Unexpected error occure while resend ");
+                                          }
+                                        });
+                                      },
+                                      onReasonView: () {
+                                        String rejectMsg =
+                                            enrollmentItem.rejectReason ?? "";
+                                        String cancelMsg =
+                                            enrollmentItem.cancelReason ?? "";
+                                        showDialog(
+                                          context: context,
+                                          builder: (context) {
+                                            return AlertDialog(
+                                              surfaceTintColor: Colors.white,
+                                              backgroundColor: Colors.white,
+                                              actionsAlignment:
+                                                  MainAxisAlignment.center,
+                                              title: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  Expanded(
+                                                    child: Text(
+                                                      "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                      style: GoogleFonts.nunito(
+                                                        color: Colors.black,
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              content: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 12,
+                                                    vertical: 16),
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                          4.0),
+                                                  color: Colors.grey
+                                                      .withOpacity(0.2),
+                                                ),
+                                                child: SingleChildScrollView(
+                                                  child:
+                                                      // Text(
+                                                      //  rejectMsg!=null? "$rejectMsg":"$cancelMsg",
+                                                      // style: GoogleFonts.nunito(
+                                                      //   color: Colors.black,
+                                                      //   fontSize: 16,
+                                                      //   fontWeight: FontWeight.w600,
+                                                      // ),
+                                                      // ),
+                                                      Text(
+                                                    enrollmentItem.status == 5
+                                                        ? cancelMsg
+                                                        : rejectMsg,
                                                     style: GoogleFonts.nunito(
                                                       color: Colors.black,
                                                       fontSize: 16,
@@ -957,239 +1037,221 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     ),
                                                   ),
                                                 ),
-                                              ],
-                                            ),
-                                            content: Container(
-                                              padding: EdgeInsets.symmetric(
-                                                  horizontal: 12, vertical: 16),
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(4.0),
-                                                color: Colors.grey
-                                                    .withOpacity(0.2),
                                               ),
-                                              child: SingleChildScrollView(
-                                                child:
-                                                    // Text(
-                                                    //  rejectMsg!=null? "$rejectMsg":"$cancelMsg",
-                                                    // style: GoogleFonts.nunito(
-                                                    //   color: Colors.black,
-                                                    //   fontSize: 16,
-                                                    //   fontWeight: FontWeight.w600,
-                                                    // ),
-                                                    // ),
-                                                    Text(
-                                                  (rejectMsg
-                                                              .trim()
-                                                              .isNotEmpty || rejectMsg!="")
-                                                      ? rejectMsg
-                                                      : cancelMsg,
-                                                  style: GoogleFonts.nunito(
-                                                    color: Colors.black,
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w600,
+                                              actions: <Widget>[
+                                                Container(
+                                                  width: 120,
+                                                  height: 48,
+                                                  child: CustomButtons(
+                                                    title: "Close",
+                                                    buttonTypeOutline: false,
+                                                    borderPriColor: false,
+                                                    onPress: () {
+                                                      Navigator.pop(context);
+                                                    },
+                                                    buttonfullwidth: true,
                                                   ),
                                                 ),
-                                              ),
-                                            ),
-                                            actions: <Widget>[
-                                              Container(
-                                                width: 120,
-                                                height: 48,
-                                                child: CustomButtons(
-                                                  title: "Close",
-                                                  buttonTypeOutline: false,
-                                                  borderPriColor: false,
-                                                  onPress: () {
-                                                    Navigator.pop(context);
-                                                  },
-                                                  buttonfullwidth: true,
-                                                ),
-                                              ),
-                                            ],
-                                          );
-                                        },
-                                      );
-                                    },
-                                    onReject: () {
-                                      showModalBottomSheet(
-                                          // useRootNavigator: true,
-                                          barrierColor:
-                                              Colors.black.withOpacity(0.8),
-                                          context: context,
-                                          isScrollControlled: true,
-                                          shape: const RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.vertical(
-                                                top: Radius.circular(
-                                                    0.0)), // Set border radius
-                                          ),
-                                          builder: (BuildContext context) {
-                                            return RejectConfirmationModal(
-                                                onReject: () async {
-                                              var status;
-                                              String? reason =
-                                                  await _showRejectionReasonDialog(
-                                                      context,
-                                                      1,
-                                                      enrollmentItem.id!);
-                                              //onRejection
-                                              if (reason != null &&
-                                                  reason.isNotEmpty) {
-                                                onRejection(1,
-                                                    enrollmentItem.id!, reason);
-                                              }
-                                            }, onRejectPermanently: () async {
-                                              print(
-                                                  "getting delete permannetly");
-                                              String? reason =
-                                                  await _showRejectionReasonDialog(
-                                                      context,
-                                                      3,
-                                                      enrollmentItem.id!);
-                                              //onRejection
-                                              if (reason != null &&
-                                                  reason.isNotEmpty) {
-                                                onRejection(2,
-                                                    enrollmentItem.id!, reason);
-                                              }
-                                            });
-                                          });
-                                    },
-                                    onResubmit: () {
-                                      print(
-                                          "printn insid ethew enrololmebnt condey");
-                                      DateTime startdate = DateTime.parse(
-                                          enrollmentItem.startDate.toString());
-                                      String formattedStartDate =
-                                          DateFormat('dd | MM | yyyy')
-                                              .format(startdate);
-                                      DateTime enddate = DateTime.parse(
-                                          enrollmentItem.endDate.toString());
-                                      String formattedendDate =
-                                          DateFormat('dd | MM | yyyy')
-                                              .format(enddate);
-                                      print(
-                                          "getting the room vcategory==>${enrollmentItem.room_category}");
-                                      setState(() {
-                                        _startDate.text = formattedStartDate;
-                                        _endDate.text = formattedendDate;
-                                        _selectedRoomCategoryType.text =
-                                            enrollmentItem.room_category ?? "";
-                                      });
-                                      showModalBottomSheet(
-                                          barrierColor:
-                                              Colors.black.withOpacity(0.8),
-                                          // useRootNavigator: true,
-                                          isDismissible: false,
-                                          context: context,
-                                          isScrollControlled: true,
-                                          backgroundColor: Colors.transparent,
-
-                                          // backgroundColor: Colors.white,
-                                          // context: context,
-                                          // showDragHandle: true,
-                                          // isScrollControlled: true,
-                                          // useSafeArea: true,
-                                          shape: const RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.vertical(
-                                                top: Radius.circular(
-                                                    0.0)), // Set border radius
-                                          ),
-                                          builder: (BuildContext context) {
-                                            return EnrollmentForm(
-                                              isResubmit: true,
-                                              resubmitReason: _rejectReason,
-                                              startDateController: _startDate,
-                                              endDateController: _endDate,
-                                              planTypeController: _planType,
-                                              dateFormatter: _dateFormatter,
-                                              dateValidator: birthDateValidator,
-                                              onCheckboxChanged:
-                                                  _handleCheckboxChanged,
-                                              onSubmit: () {
-                                                print(
-                                                    "getting start and endate===>${_startDate.text} ${_endDate.text}");
-                                                if (_startDate.text == "") {
-                                                  SnackBarUtils.showErrorSnackBar(
-                                                      context,
-                                                      "Please select the start date");
-                                                } else if (_endDate.text ==
-                                                    "") {
-                                                  SnackBarUtils.showErrorSnackBar(
-                                                      context,
-                                                      "Please select the end date");
-                                                } else if (enrollmentItem
-                                                            .status ==
-                                                        3 &&
-                                                    _selectedRoomCategoryType
-                                                            .text ==
-                                                        "" &&
-                                                    enrollmentItem.property!
-                                                            .category ==
-                                                        "PG") {
-                                                  SnackBarUtils.showErrorSnackBar(
-                                                      context,
-                                                      "Please choose the Room type");
-                                                } else {
-                                                  postEnrollment(
-                                                      context,
-                                                      convertDateString(
-                                                          _startDate.text),
-                                                      convertDateString(
-                                                          _endDate.text),
-                                                      enrollmentItem
-                                                          .verification!.id!,
-                                                      1,
-                                                      _rejectReason.text,
-                                                      true,
-                                                      enrollmentItem
-                                                          .property!.category!,
-                                                      _selectedRoomCategoryType
-                                                          .text,
-                                                      enrollmentItem
-                                                              .resubmitcount ??
-                                                          0);
-                                                }
-                                              },
-                                              isChecked: _isChecked,
-                                              verificationId: enrollmentItem
-                                                  .verification!.id!,
-                                              profileImage: '',
-                                              profileName: '',
-                                              wowId: '',
-                                              ratings: 0.0,
-                                              selectedRoomCategory:
-                                                  _selectedRoomCategoryType,
-                                              userRated: '',
-                                              roomCategory: enrollmentItem
-                                                  .verification!.roomcategory!,
-                                              propertyCategory: enrollmentItem
-                                                  .property!.category,
-                                              resubmitCount: enrollmentItem
-                                                      .resubmitcount ??
-                                                  0,
+                                              ],
                                             );
-                                          });
-                                    },
-                                    onDelete: () {
-                                      modals.showDeleteConfirmationDialog(
-                                        context: context,
-                                        title: 'Confirm Delete',
-                                        content:
-                                            'Are you sure you want to delete this item?',
-                                        onDelete: () async {
-                                          // Your delete logic here
-                                          deleteEnrollment(
-                                              enrollmentItem.id!, currentindex);
-                                          // ScaffoldMessenger.of(context)
-                                          //     .showSnackBar(
-                                          //   SnackBar(
-                                          //       content: Text('Item deleted')),
-                                          // );
-                                        },
-                                      );
-                                    },
-                                  ),
+                                          },
+                                        );
+                                      },
+                                      onReject: () async {
+                                        var status;
+                                        String? reason =
+                                            await _showRejectionReasonDialog(
+                                                context, 1, enrollmentItem.id!);
+                                        //onRejection
+                                        if (reason != null &&
+                                            reason.isNotEmpty) {
+                                          onRejection(
+                                              1, enrollmentItem.id!, reason);
+                                        }
+                                        // showModalBottomSheet(
+                                        //     // useRootNavigator: true,
+                                        //     barrierColor:
+                                        //         Colors.black.withOpacity(0.8),
+                                        //     context: context,
+                                        //     isScrollControlled: true,
+                                        //     shape: const RoundedRectangleBorder(
+                                        //       borderRadius: BorderRadius.vertical(
+                                        //           top: Radius.circular(
+                                        //               0.0)), // Set border radius
+                                        //     ),
+                                        //     builder: (BuildContext context) {
+                                        //       return RejectConfirmationModal(
+                                        //           onReject: () async {
+                                        //         var status;
+                                        //         String? reason =
+                                        //             await _showRejectionReasonDialog(
+                                        //                 context,
+                                        //                 1,
+                                        //                 enrollmentItem.id!);
+                                        //         //onRejection
+                                        //         if (reason != null &&
+                                        //             reason.isNotEmpty) {
+                                        //           onRejection(1,
+                                        //               enrollmentItem.id!, reason);
+                                        //         }
+                                        //       }, onRejectPermanently: () async {
+                                        //         print(
+                                        //             "getting delete permannetly");
+                                        //         String? reason =
+                                        //             await _showRejectionReasonDialog(
+                                        //                 context,
+                                        //                 3,
+                                        //                 enrollmentItem.id!);
+                                        //         //onRejection
+                                        //         if (reason != null &&
+                                        //             reason.isNotEmpty) {
+                                        //           onRejection(2,
+                                        //               enrollmentItem.id!, reason);
+                                        //         }
+                                        //       });
+                                        //     });
+                                      },
+                                      onResubmit: () {
+                                        print(
+                                            "printn insid ethew enrololmebnt condey");
+                                        DateTime startdate = DateTime.parse(
+                                            enrollmentItem.startDate
+                                                .toString());
+                                        String formattedStartDate =
+                                            DateFormat('dd | MM | yyyy')
+                                                .format(startdate);
+                                        DateTime enddate = DateTime.parse(
+                                            enrollmentItem.endDate.toString());
+                                        String formattedendDate =
+                                            DateFormat('dd | MM | yyyy')
+                                                .format(enddate);
+                                        print(
+                                            "getting the room vcategory==>${enrollmentItem.room_category}");
+                                        setState(() {
+                                          _startDate.text = formattedStartDate;
+                                          _endDate.text = formattedendDate;
+                                          _selectedRoomCategoryType.text =
+                                              enrollmentItem.room_category ??
+                                                  "";
+                                        });
+                                        showModalBottomSheet(
+                                            barrierColor:
+                                                Colors.black.withOpacity(0.8),
+                                            // useRootNavigator: true,
+                                            isDismissible: false,
+                                            context: context,
+                                            isScrollControlled: true,
+                                            backgroundColor: Colors.transparent,
+
+                                            // backgroundColor: Colors.white,
+                                            // context: context,
+                                            // showDragHandle: true,
+                                            // isScrollControlled: true,
+                                            // useSafeArea: true,
+                                            shape: const RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                      0.0)), // Set border radius
+                                            ),
+                                            builder: (BuildContext context) {
+                                              return EnrollmentForm(
+                                                isResubmit: true,
+                                                resubmitReason: _rejectReason,
+                                                startDateController: _startDate,
+                                                endDateController: _endDate,
+                                                planTypeController: _planType,
+                                                dateFormatter: _dateFormatter,
+                                                dateValidator:
+                                                    birthDateValidator,
+                                                onCheckboxChanged:
+                                                    _handleCheckboxChanged,
+                                                onSubmit: () {
+                                                  print(
+                                                      "getting start and endate===>${_startDate.text} ${_endDate.text}");
+                                                  if (_startDate.text == "") {
+                                                    SnackBarUtils.showErrorSnackBar(
+                                                        context,
+                                                        "Please select the start date");
+                                                  } else if (_endDate.text ==
+                                                      "") {
+                                                    SnackBarUtils.showErrorSnackBar(
+                                                        context,
+                                                        "Please select the end date");
+                                                  } else if (enrollmentItem
+                                                              .status ==
+                                                          3 &&
+                                                      _selectedRoomCategoryType
+                                                              .text ==
+                                                          "" &&
+                                                      enrollmentItem.property!
+                                                              .category ==
+                                                          "PG") {
+                                                    SnackBarUtils.showErrorSnackBar(
+                                                        context,
+                                                        "Please choose the Room type");
+                                                  } else {
+                                                    postEnrollment(
+                                                        context,
+                                                        convertDateString(
+                                                            _startDate.text),
+                                                        convertDateString(
+                                                            _endDate.text),
+                                                        enrollmentItem
+                                                            .verification!.id!,
+                                                        1,
+                                                        _rejectReason.text,
+                                                        true,
+                                                        enrollmentItem.property!
+                                                            .category!,
+                                                        _selectedRoomCategoryType
+                                                            .text,
+                                                        enrollmentItem
+                                                                .resubmitcount ??
+                                                            0);
+                                                  }
+                                                },
+                                                isChecked: _isChecked,
+                                                verificationId: enrollmentItem
+                                                    .verification!.id!,
+                                                profileImage: '',
+                                                profileName: '',
+                                                wowId: '',
+                                                ratings: 0.0,
+                                                selectedRoomCategory:
+                                                    _selectedRoomCategoryType,
+                                                userRated: '',
+                                                roomCategory: enrollmentItem
+                                                    .verification!
+                                                    .roomcategory!,
+                                                propertyCategory: enrollmentItem
+                                                    .property!.category,
+                                                resubmitCount: enrollmentItem
+                                                        .resubmitcount ??
+                                                    0,
+                                              );
+                                            });
+                                      },
+                                      onDelete: () {
+                                        modals.showDeleteConfirmationDialog(
+                                          context: context,
+                                          title: 'Confirm Delete',
+                                          content:
+                                              'Are you sure you want to delete this item?',
+                                          onDelete: () async {
+                                            // Your delete logic here
+                                            deleteEnrollment(enrollmentItem.id!,
+                                                currentindex);
+                                            // ScaffoldMessenger.of(context)
+                                            //     .showSnackBar(
+                                            //   SnackBar(
+                                            //       content: Text('Item deleted')),
+                                            // );
+                                          },
+                                        );
+                                      },
+                                      tenant: false,
+                                      resubmitCount:
+                                          enrollmentItem.resubmitcount!),
                                 );
                               },
                               separatorBuilder: (context, index) =>
@@ -1286,7 +1348,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
               Expanded(
                 child: type == 1
                     ? Text(
-                        "Need more information?",
+                        "Need more info?",
                         style: AppTextStyles.heading16,
                       )
                     : type == 2
@@ -1321,17 +1383,15 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                 decoration: InputDecoration(
                     errorText: errorMessage,
                     hintText: type == 1
-                        ? "Enter your query below to request clarification."
+                        ? "Ask your question here..."
                         : "Enter your reason"),
               ),
               SizedBox(
                 height: 10,
               ),
               if (type != 1 && type != 2)
-                Text(
-                  'Note : If you reject, the tenant cannot resubmit.',
-                  style:AppTextStyles.resubmitText
-                )
+                Text('Note : If you reject, the tenant cannot resubmit.',
+                    style: AppTextStyles.resubmitText)
             ],
           ),
           actions: <Widget>[
@@ -1529,15 +1589,6 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         userDetails = null; // Handle invalid data gracefully
       }
     }
-
-    //   await FirebaseFirestore.instance.collection('appuser').doc(ownerId).set({
-    //   'wowId': ownerId,
-    //   'firstName': userDetails!.userDetails!.firstName,
-    //   'lastName': userDetails!.userDetails!.lastName,
-    //   'profilePhotoUrl': '',
-
-    // });
-
     // Check if a chat already exists between owner and tenant
     QuerySnapshot existingChats = await FirebaseFirestore.instance
         .collection('userchats')
@@ -1600,6 +1651,17 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
               ChatConversationScreen(chatId: chat['chatId'], myWowId: ownerId),
         ),
       );
+    }
+  }
+
+  void _makePhoneCall(String number) async {
+    String phoneNumber = 'tel:+$number'; // Replace with your phone number
+    // ignore: deprecated_member_use
+    if (await canLaunch(phoneNumber)) {
+      // ignore: deprecated_member_use
+      await launch(phoneNumber);
+    } else {
+      throw 'Could not launch $phoneNumber';
     }
   }
 //    Future<void> onChat(
@@ -1681,7 +1743,7 @@ class RemoveVerificationModal extends StatelessWidget {
           Visibility(
             visible: isResend,
             child: Text(
-              'Enrollment generation confirmation',
+              'Enrollment Confirmation',
               style: AppTextStyles.heading18,
             ),
           ),
@@ -1692,12 +1754,11 @@ class RemoveVerificationModal extends StatelessWidget {
             ),
           ),
           Text(
-            isResend
-                ? "Note : Do you want to resend the acceptance code ?"
-                : 'Note : If accept, all verification requests for this property can be rejected.',
-            textAlign: TextAlign.center,
-            style: AppTextStyles.noteGrey14
-          ),
+              isResend
+                  ? "Note : Resend acceptance code?"
+                  : 'Note : If accept, all verification requests for this property can be rejected.',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.noteGrey14),
           SizedBox(
             height: 15,
           ),
@@ -1716,14 +1777,14 @@ class RemoveVerificationModal extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.primary_color)),
+                        border: Border.all(color: AppColors.secondary_color)),
                     child: Center(
                       child: Text(
                         isResend ? "No" : "Cancel",
                         style: GoogleFonts.nunito(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primary_color),
+                            color: AppColors.secondary_color),
                       ),
                     ),
                   ),
@@ -1738,13 +1799,17 @@ class RemoveVerificationModal extends StatelessWidget {
                     // width: ,
                     padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
-                        color: AppColors.primary_color,
+                        color: AppColors.secondary_color,
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.primary_color)),
+                        border: Border.all(color: AppColors.secondary_color)),
                     child: Center(
                       child: Text(
                         isResend ? "Yes" : "Accept",
-                        style:  AppTextStyles.buttonWhite16Bold,
+                        style: GoogleFonts.nunito(
+                          fontSize: 16,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),

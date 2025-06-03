@@ -143,7 +143,7 @@ class Pending {
 }
 
 class Verification {
-  Verification({
+  Verification( {
     required this.id,
     required this.userId,
     required this.propertyId,
@@ -169,6 +169,7 @@ class Verification {
     required this.enrollmentList,
     required this.resubmitInfoList,
     required this.resubmitcount,
+    this.firstName, this.lastName,
   });
 
   final int? id;
@@ -198,7 +199,7 @@ class Verification {
   final List<Enrolling> enrollmentList;
   final List<ResubmitInfo> resubmitInfoList;
   final User? user;
-
+  final String? firstName,lastName;
   factory Verification.fromJson(Map<String, dynamic> json) {
     return Verification(
         id: json["id"],
@@ -234,7 +235,9 @@ class Verification {
         roomcategory:
             json["room_category"] == null ? [] : json["room_category"],
         gender: json["gender"] ?? "",
-        resubmitcount: json["resubmit_count"] ?? "");
+        resubmitcount: json["resubmit_count"] ?? "",
+        firstName: json["first_name"] ?? "",
+        lastName: json["last_name"] ?? "");
   }
 
   Map<String, dynamic> toJson() => {
@@ -254,6 +257,8 @@ class Verification {
         "status": status,
         "reject_reason": rejectReason,
         "property": property?.toJson(),
+        "first_name": firstName,
+        "last_name": lastName
       };
 }
 
@@ -337,7 +342,7 @@ class VeryPreview {
         list.add({'Dietary preference': dietaryPreference});
       }
       if (typesOfVehicle!.isNotEmpty) {
-        list.add({'Vechicle Type ': typesOfVehicle!.join(', ')});
+        list.add({'Vehicle Type ': typesOfVehicle!.join(', ')});
       }
       if (user!.address1!.isNotEmpty && user!.address2!.isNotEmpty) {
         list.add({'Address': user!.address1});

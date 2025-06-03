@@ -4,6 +4,8 @@ import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/circular_percent_indicator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,6 +17,7 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/new_preview_field.dart';
+import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/commercial_verify_form.dart';
 import 'package:who_we/view/verification/verifyPreview.dart';
 import 'package:who_we/widgets/customLoader.dart';
@@ -56,6 +59,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
   ViewProfileResponse? viewprofile;
   bool isLoading = false;
   VerificationlistS? savedverification;
+  String helpsupport = "";
 
   @override
   void initState() {
@@ -71,6 +75,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     String? user_details = await prefs.getString('user_details');
+     helpsupport = prefs.getString("help-and-support")! ?? "";
     await WebService.viewProfile(context).then((value) {
       setState(() {
         viewprofile = value;
@@ -120,9 +125,9 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
           margin: EdgeInsets.only(
             top: MediaQuery.of(context).size.height * 0.05,
           ),
-          padding: EdgeInsets.all(16),
+          padding: EdgeInsets.only(left: 16,right: 16,top: 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+             gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
             borderRadius: BorderRadius.all(
               Radius.circular(8),
             ),
@@ -147,7 +152,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                         style: AppTextStyles.inputForm
                       ),
                     ),
-                    Expanded(
+                    Flexible(
                       // flex: 1,
                       child: ListView(
                         // shrinkWrap: true,
@@ -170,7 +175,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                             value: '${userDetails!.address.address1}',
                           ),
                           NewPreviewField(
-                            title: 'Street',
+                            title: 'Street/ Area',
                             value: '${userDetails!.address.address2}',
                           ),
                           NewPreviewField(
@@ -188,13 +193,39 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                           SizedBox(
                             height: 10,
                           ),
+
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: GestureDetector(
+                              onTap: () {
+                                 Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => WebViewLoader(
+                loadUrl: helpsupport,
+                isBottomMenu: false,
+              ),
+            ),
+          );
+                              },
+                              child: Text("Need help? Contact Support",style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                      color: AppColors.secondary_color,
+                                      decoration: TextDecoration.underline
+                                    )),
+                            ),
+                          ),
+                          
+                
+                        // SvgPicture.asset('assets/login_bg1.svg'),
                         ],
                       ),
                     ),
-                    SingleButton(
-                        title: "Next",
-                        onPress: () {
-                          if (widget.propertyCatyegory == "Commercial") {
+                    
+                              InkWell(
+                      onTap: () async {
+                             if (widget.propertyCatyegory == "Commercial") {
                             showModalBottomSheet(
                               backgroundColor: Colors.transparent,
                               context: context,
@@ -251,10 +282,199 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                               },
                             );
                           }
-                        })
+                      },
+                      child: Card(
+                        elevation: 10.0,
+                        child: Container(
+                  height: 53,
+                  width: 140,
+                  padding: EdgeInsets.symmetric(horizontal: 25, vertical: 0),
+                 decoration: BoxDecoration(
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            color:  const Color(0XFFFF9E14),
+            border: Border.all(color:  
+             Color(0XFFFF9E14), width: 2.0),
+             boxShadow:  [
+            BoxShadow(
+                color: Colors.black.withOpacity(0.3), blurRadius: 1)
+             ]
+                  ),
+                  
+                  child: Center(
+                    child: Text(
+                      'Continue',
+                      style:GoogleFonts.nunito(
+                  fontSize: 18,
+                  color: 
+             Colors.white,
+                  fontWeight: FontWeight.w700,
+            )
+                    ),
+                  ),
+                ),
+                      ),
+                    ),
+                    // SingleButton(
+                    //     title: "Next",
+                    //     onPress: () {
+                    //       if (widget.propertyCatyegory == "Commercial") {
+                    //         showModalBottomSheet(
+                    //           backgroundColor: Colors.transparent,
+                    //           context: context,
+                    //           isScrollControlled: true,
+                    //           isDismissible: false,
+                    //           shape: const RoundedRectangleBorder(
+                    //             borderRadius: BorderRadius.vertical(
+                    //                 top: Radius.circular(0.0)),
+                    //           ),
+                    //           builder: (BuildContext context) {
+                    //             return CommercialVerifyForm(
+                    //               propertyId: widget.propertyId,
+                    //               isResubmit: widget.isResubmit,
+                    //               userId: userDetails!.userDetails.id!,
+                    //               savedVerification: savedverification != null
+                    //                   ? savedverification
+                    //                   : null,
+                    //               resubmitCount: widget.resubmitCount,
+                    //               onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+                    //             );
+                    //           },
+                    //         );
+                    //         //CommercialVerifyForm()
+                    //       } else {
+                    //         showModalBottomSheet(
+                    //           backgroundColor: Colors.transparent,
+                    //           context: context,
+                    //           isScrollControlled: true,
+                    //           isDismissible: false,
+                    //           shape: const RoundedRectangleBorder(
+                    //             borderRadius: BorderRadius.vertical(
+                    //                 top: Radius.circular(0.0)),
+                    //           ),
+                    //           builder: (BuildContext context) {
+                    //             return VerifyPreview(
+                    //               category: widget.propertyCatyegory,
+                    //               isResubmit: widget.isResubmit,
+                    //               ishandleShow: false,
+                    //               isFreeze: false,
+                    //               isHighlight: true,
+                    //               propertyroomCategry:
+                    //                   widget.propertyRoomcategory ?? null,
+                    //               // onPress: () {
+                    //               //   _agreeBottomModel(context);
+                    //               // },
+                    //               propertyId: widget.propertyId,
+                    //               userId: userDetails!.userDetails.id!,
+                    //               savedVerification: savedverification != null
+                    //                   ? savedverification
+                    //                   : null,
+                    //               resubmitCount: widget.resubmitCount,
+                    //               onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+                    //             );
+                    //           },
+                    //         );
+                    //       }
+                    //     })
                   ],
                 ),
         ),
+
+        // Positioned(
+        //   bottom: 0,
+        //   left: MediaQuery.of(context).size.width * 0.35,
+        //   child: InkWell(
+        //               onTap: () async {
+        //                      if (widget.propertyCatyegory == "Commercial") {
+        //                     showModalBottomSheet(
+        //                       backgroundColor: Colors.transparent,
+        //                       context: context,
+        //                       isScrollControlled: true,
+        //                       isDismissible: false,
+        //                       shape: const RoundedRectangleBorder(
+        //                         borderRadius: BorderRadius.vertical(
+        //                             top: Radius.circular(0.0)),
+        //                       ),
+        //                       builder: (BuildContext context) {
+        //                         return CommercialVerifyForm(
+        //                           propertyId: widget.propertyId,
+        //                           isResubmit: widget.isResubmit,
+        //                           userId: userDetails!.userDetails.id!,
+        //                           savedVerification: savedverification != null
+        //                               ? savedverification
+        //                               : null,
+        //                           resubmitCount: widget.resubmitCount,
+        //                           onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+        //                         );
+        //                       },
+        //                     );
+        //                     //CommercialVerifyForm()
+        //                   } else {
+        //                     showModalBottomSheet(
+        //                       backgroundColor: Colors.transparent,
+        //                       context: context,
+        //                       isScrollControlled: true,
+        //                       isDismissible: false,
+        //                       shape: const RoundedRectangleBorder(
+        //                         borderRadius: BorderRadius.vertical(
+        //                             top: Radius.circular(0.0)),
+        //                       ),
+        //                       builder: (BuildContext context) {
+        //                         return VerifyPreview(
+        //                           category: widget.propertyCatyegory,
+        //                           isResubmit: widget.isResubmit,
+        //                           ishandleShow: false,
+        //                           isFreeze: false,
+        //                           isHighlight: true,
+        //                           propertyroomCategry:
+        //                               widget.propertyRoomcategory ?? null,
+        //                           // onPress: () {
+        //                           //   _agreeBottomModel(context);
+        //                           // },
+        //                           propertyId: widget.propertyId,
+        //                           userId: userDetails!.userDetails.id!,
+        //                           savedVerification: savedverification != null
+        //                               ? savedverification
+        //                               : null,
+        //                           resubmitCount: widget.resubmitCount,
+        //                           onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+        //                         );
+        //                       },
+        //                     );
+        //                   }
+        //               },
+        //               child: Card(
+        //                 elevation: 10.0,
+        //                 child: Container(
+        //           height: 53,
+        //           width: 130,
+        //           padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+        //          decoration: BoxDecoration(
+        //     borderRadius: const BorderRadius.all(Radius.circular(8)),
+        //     color:  const Color(0XFFFF9E14),
+        //     border: Border.all(color:  
+        //      Color(0XFFFF9E14), width: 2.0),
+        //      boxShadow:  [
+        //     BoxShadow(
+        //         color: Colors.black.withOpacity(0.3), blurRadius: 1)
+        //      ]
+        //           ),
+                  
+        //           child: Center(
+        //             child: Text(
+        //               'Continue',
+        //               style:GoogleFonts.nunito(
+        //           fontSize: 18,
+        //           color: 
+        //      Colors.white,
+        //           fontWeight: FontWeight.w700,
+        //     )
+        //             ),
+        //           ),
+        //         ),
+        //               ),
+        //             ),
+        // ),
+       
         Positioned(
           top: 5,
           left: MediaQuery.of(context).size.width * 0.35,

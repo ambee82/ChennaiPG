@@ -94,20 +94,22 @@ class _CustomTextFieldState extends State<CustomTextField> {
         children: [
           Row(
             children: [
+               widget.title!=''?
               Text(widget.title,
                   style: GoogleFonts.nunito(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
                       color: widget.isHighlight != null && widget.isHighlight!
                           ? Colors.black
-                          : Colors.black.withOpacity(0.5))),
+                          : Colors.black.withOpacity(0.5))):SizedBox.shrink(),
+              widget.title!=''?
               Text('*',
                   style: GoogleFonts.nunito(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: widget.isHighlight != null && widget.isHighlight!
                           ? Colors.black
-                          : Colors.red.withOpacity(0.6))),
+                          : Colors.red.withOpacity(0.6))):SizedBox.shrink(),
             ],
           ),
           const SizedBox(

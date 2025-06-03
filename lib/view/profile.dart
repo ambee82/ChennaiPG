@@ -1243,7 +1243,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                   _image = null;
                 });
                 SnackBarUtils.showSuccessSnackBar(
-                    context, "Profile updated succesfully");
+                    context, "Profile updated succesfully!");
                 if (widget.tabValue != null) {
                   Navigator.pop(context, true);
                 } else {
@@ -1388,6 +1388,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
               backgroundColor: Colors.transparent,
               builder: (context) {
                 return CustomDialogBox(
+                   isRegister: false,
                     title1: 'Phone number',
                     title2: '\nupdated successfully',
                     subtitle: 'subtitle',

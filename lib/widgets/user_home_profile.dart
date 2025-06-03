@@ -305,7 +305,7 @@ class UserProfileCard extends StatelessWidget {
                                          borderRadius: BorderRadius.circular(6),
                                        ),
                                        padding: EdgeInsets.all(8),
-                                       child: Text("Update Plan",style:  GoogleFonts.nunito(
+                                       child: Text("Manage Plan",style:  GoogleFonts.nunito(
                                              fontWeight: FontWeight.w600,
                                              fontSize: 14,
                                              color: AppColors.secondary_color,
@@ -384,11 +384,11 @@ class UserProfileCard extends StatelessWidget {
                             itemSize: 22,
                             direction: Axis.horizontal,
                           ),
-                          SizedBox(width: 5),
-                          Text(
-                            "($roundedValue)",
-                            style: AppTextStyles.wowId(),
-                          ),
+                          // SizedBox(width: 5),
+                          // Text(
+                          //   "($roundedValue)",
+                          //   style: AppTextStyles.wowId(),
+                          // ),
                         ],
                       ),
       SizedBox(height: 10),

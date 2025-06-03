@@ -17,26 +17,29 @@ class SwipeIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: currentPage > 1 ? onPrevious : null,
+        InkWell(
+          child: const Icon(Icons.arrow_back_ios,size: 20,),
+          onTap: currentPage > 1 ? onPrevious : null,
         ),
+        SizedBox(width: 4),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
             color: Colors.grey[200],
             borderRadius: BorderRadius.circular(20),
           ),
           child: Text(
-            '$currentPage/$totalPages',
+            '$currentPage / $totalPages',
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ),
-        IconButton(
-          icon: const Icon(Icons.arrow_forward_ios),
-          onPressed: currentPage < totalPages ? onNext : null,
+         SizedBox(width: 4),
+        InkWell(
+          child: const Icon(Icons.arrow_forward_ios,size: 20,),
+          onTap: currentPage < totalPages ? onNext : null,
         ),
       ],
     );

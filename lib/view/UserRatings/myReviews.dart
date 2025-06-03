@@ -61,44 +61,44 @@ class _MyReviewsState extends State<MyReviews> {
       style: AppTextStyles.properptyName
     ),
     //Spacer(),
-    Row(
-      children: [
-        Container(
-          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            color: Color(0xFF002D9C), // Deep blue background
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Text(
-            'Q1',
-            style: TextStyle(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-         // SizedBox(width: 6),
-    ...List.generate(
-      3,
-      (index) => Padding(
-        padding: const EdgeInsets.only(left: 6.0),
-        child: Container(
-          width: 30,
-          height: 30,
-          decoration: BoxDecoration(
-            color: Colors.grey.shade300,
-            borderRadius: BorderRadius.circular(4),
-          ),
-          child: Icon(
-            Icons.lock,
-            size: 16,
-            color: Colors.black54,
-          ),
-        ),
-      ),
-    ),
-      ],
-    ),
+    // Row(
+    //   children: [
+    //     Container(
+    //       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+    //       decoration: BoxDecoration(
+    //         color: Color(0xFF002D9C), // Deep blue background
+    //         borderRadius: BorderRadius.circular(4),
+    //       ),
+    //       child: Text(
+    //         'Q1',
+    //         style: TextStyle(
+    //           color: Colors.white,
+    //           fontWeight: FontWeight.bold,
+    //         ),
+    //       ),
+    //     ),
+    //      // SizedBox(width: 6),
+    // ...List.generate(
+    //   3,
+    //   (index) => Padding(
+    //     padding: const EdgeInsets.only(left: 6.0),
+    //     child: Container(
+    //       width: 30,
+    //       height: 30,
+    //       decoration: BoxDecoration(
+    //         color: Colors.grey.shade300,
+    //         borderRadius: BorderRadius.circular(4),
+    //       ),
+    //       child: Icon(
+    //         Icons.lock,
+    //         size: 16,
+    //         color: Colors.black54,
+    //       ),
+    //     ),
+    //   ),
+    // ),
+    //   ],
+    // ),
   
   ],
 ),

@@ -316,17 +316,17 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                             //     "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
                             //     Color(0xffF2F2F2)),
                             //if (widget.isHome!)
-                            if (widget.isHome &&
-                                ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['has_disabled_person'] !=
-                                    null)
-                              NewPreviewField(
-                                title:
-                                    "Are there any individuals with disabilities?",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['has_disabled_person'] == 0 ? "No" : "Yes"}",
-                              ),
+                            // if (widget.isHome &&
+                            //     ratingDetailsResponse != null &&
+                            //     ratingDetailsResponse['verification_details']
+                            //             ['data'][0]['has_disabled_person'] !=
+                            //         null)
+                            //   NewPreviewField(
+                            //     title:
+                            //         "Are there any individuals with disabilities?",
+                            //     value:
+                            //         "${ratingDetailsResponse['verification_details']['data'][0]['has_disabled_person'] == 0 ? "No" : "Yes"}",
+                            //   ),
                             // buildDetailRow(
                             //     "Is any disabled person",
                             //     "${ratingDetailsResponse['verification_details']['data'][0]['has_disabled_person']}",
@@ -358,7 +358,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         .length >
                                     0)
                               NewPreviewField(
-                                title: "Vechicle type ",
+                                title: "Vehicle type ",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['types_of_vehicle'].join(', ')}",
                               ),

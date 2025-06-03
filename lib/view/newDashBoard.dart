@@ -109,28 +109,7 @@ class _NewDashBoardState extends State<NewDashBoard> {
           ],
         ),
       ),
-      BottomNavigationBarItem(
-        backgroundColor: Colors.white,
-        //
-        icon: SvgPicture.asset(
-          'assets/bottommenu/Star_Icon_before_Hover.svg',
-          height: 20,
-          width: 20,
-        ),
-        label: ('Ratings'), //Ra
-
-        activeIcon: Column(
-          children: [
-            SvgPicture.asset(
-              'assets/bottommenu/Star_Icon_after_Hover.svg',
-              color: AppColors.secondary_color,
-              height: 20,
-              width: 20,
-            ),
-            // DotIndicator(),
-          ],
-        ),
-      ),
+   
       BottomNavigationBarItem(
         backgroundColor: Colors.white,
         //
@@ -164,6 +143,28 @@ class _NewDashBoardState extends State<NewDashBoard> {
           children: [
             SvgPicture.asset(
               "assets/bottommenu/Enrollment_Icon_after_Hover.svg",
+              color: AppColors.secondary_color,
+              height: 20,
+              width: 20,
+            ),
+            // DotIndicator(),
+          ],
+        ),
+      ),
+         BottomNavigationBarItem(
+        backgroundColor: Colors.white,
+        //
+        icon: SvgPicture.asset(
+          'assets/bottommenu/Star_Icon_before_Hover.svg',
+          height: 20,
+          width: 20,
+        ),
+        label: ('Ratings'), //Ra
+
+        activeIcon: Column(
+          children: [
+            SvgPicture.asset(
+              'assets/bottommenu/Star_Icon_after_Hover.svg',
               color: AppColors.secondary_color,
               height: 20,
               width: 20,
@@ -217,23 +218,7 @@ class _NewDashBoardState extends State<NewDashBoard> {
         NewTenantHomeScreen()
       else
         NewGuestHomeScreen(),
-      if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        MyRatingsTenant(
-          isBottomMenu: true,
-          onDashBoardBack: () {
-            navigateFunc();
-          },
-        )
-      else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        OwnerMyRatings(
-          isBottomMenu: true,
-          onDashBoardBack: () => navigateFunc(),
-        )
-      else
-        MyRatingsTenant(
-          isBottomMenu: true,
-          onDashBoardBack: () => navigateFunc(),
-        ),
+      
       if (widget.isRegistered && widget.isTenant && !widget.isOwner)
         VerificationTenantListScreen(
           isBottomMenu: true,
@@ -272,6 +257,23 @@ class _NewDashBoardState extends State<NewDashBoard> {
         MyEnrollments(
           currentindex: 1,
           homeFilterIndex: 4,
+          isBottomMenu: true,
+          onDashBoardBack: () => navigateFunc(),
+        ),
+        if (widget.isRegistered && widget.isTenant && !widget.isOwner)
+        MyRatingsTenant(
+          isBottomMenu: true,
+          onDashBoardBack: () {
+            navigateFunc();
+          },
+        )
+      else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
+        OwnerMyRatings(
+          isBottomMenu: true,
+          onDashBoardBack: () => navigateFunc(),
+        )
+      else
+        MyRatingsTenant(
           isBottomMenu: true,
           onDashBoardBack: () => navigateFunc(),
         ),

@@ -369,258 +369,267 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       body: isLoading
           ? CustomLoader()
           : SingleChildScrollView(
-              child: Column(
-                children: [
-                  SaveLaterContainer(
-                    onTapped: showRememberList,
-                  ),
-                  if (selectedCategory == "PG")
-                    PGPropertyForm<TenantType>(
-                      title: 'Room types',
-                      list: roomCategoryTypes,
-                      controller: roomCategoryController,
-                      nameController: nameController,
-                      displayValue: (TenantType propertyAge) =>
-                          propertyAge.name,
-                      getId: (TenantType furnish) => furnish.id,
-                      onValuesUpdated: (values) {
-                        setState(() {
-                          selectedRoomCategories.clear();
-                          selectedRoomCategories.addAll(values);
-                          isOtherSelected =
-                              selectedRoomCategories.contains('Others');
-                          for (int i = 0;
-                              i < selectedRoomCategories.length;
-                              i++) {
-                            rentControllers.add(TextEditingController());
-                            depositControllers.add(TextEditingController());
-                            rentFocusNode.add(FocusNode());
-                            depositeFocusNode.add(FocusNode());
-                          }
-                        });
-                        print(
-                            "geTTING ARRAU BVALUES==>${selectedRoomCategories.length}");
-                      },
+              child: Container(
+                 decoration: const BoxDecoration(
+                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                     ),
-
-                  if (isOtherSelected)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 5),
-                      child: Row(
-                        children: [
-                          Text(
-                            'No. of beds(Others)',
-                            style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
-                          ),
-                          Text(
-                            '*',
-                            style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.red,
-                            ),
-                          )
-                        ],
-                      ),
+                child: Column(
+                  children: [
+                    SaveLaterContainer(
+                      onTapped: showRememberList,
                     ),
-                  if (isOtherSelected)
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: InputTextField(
-                        // prefixtext: '₹',
-                        hintText: 'No.of beds',
-                        surfixText: "",
-                        keyboardType: TextInputType.number,
-                        controller: rentController,
-                        prefix: true,
-                        onlyNumbers: true,
-                      ),
-                    ),
-
-                  Visibility(
-                      visible: selectedCategory == "PG",
-                      child: customTextField()),
-
-                  Visibility(
-                      visible: selectedCategory == "PG",
-                      child: FoodProvidedForm(
-                        // foodSelection: foodSelection,
-                        foodProviderdata: foodProvidedTypes,
-                        foodChoic: (bool value) {
+                    if (selectedCategory == "PG")
+                      PGPropertyForm<TenantType>(
+                        title: 'Room types',
+                        list: roomCategoryTypes,
+                        controller: roomCategoryController,
+                        nameController: nameController,
+                        displayValue: (TenantType propertyAge) =>
+                            propertyAge.name,
+                        getId: (TenantType furnish) => furnish.id,
+                        onValuesUpdated: (values) {
                           setState(() {
-                            isSelectedFoodProvider = value;
+                            selectedRoomCategories.clear();
+                            selectedRoomCategories.addAll(values);
+                            isOtherSelected =
+                                selectedRoomCategories.contains('Others');
+                            for (int i = 0;
+                                i < selectedRoomCategories.length;
+                                i++) {
+                              rentControllers.add(TextEditingController());
+                              depositControllers.add(TextEditingController());
+                              rentFocusNode.add(FocusNode());
+                              depositeFocusNode.add(FocusNode());
+                            }
+                          });
+                          print(
+                              "geTTING ARRAU BVALUES==>${selectedRoomCategories.length}");
+                        },
+                      ),
+                
+                    if (isOtherSelected)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 5),
+                        child: Row(
+                          children: [
+                            Text(
+                              'No. of beds(Others)',
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
+                              ),
+                            ),
+                            Text(
+                              '*',
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.red,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    if (isOtherSelected)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: InputTextField(
+                          // prefixtext: '₹',
+                          hintText: 'No.of beds',
+                          surfixText: "",
+                          keyboardType: TextInputType.number,
+                          controller: rentController,
+                          prefix: true,
+                          onlyNumbers: true,
+                        ),
+                      ),
+                
+                    Visibility(
+                        visible: selectedCategory == "PG",
+                        child: customTextField()),
+                
+                    Visibility(
+                        visible: selectedCategory == "PG",
+                        child: FoodProvidedForm(
+                          // foodSelection: foodSelection,
+                          foodProviderdata: foodProvidedTypes,
+                          foodChoic: (bool value) {
+                            setState(() {
+                              isSelectedFoodProvider = value;
+                            });
+                          },
+                        )),
+                
+                    if (selectedCategory != "PG")
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 10),
+                        child: Row(
+                          children: [
+                            Text(
+                              'Monthly Rent(₹)',
+                              style: AppTextStyles.inputForm
+                            ),
+                            Text(
+                              '*',
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.red,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    if (selectedCategory != "PG")
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: InputTextField(
+                          prefixtext: '₹',
+                          hintText: '',
+                          surfixText: "/month",
+                          keyboardType: TextInputType.number,
+                          controller: rentController,
+                          prefix: true,
+                          onlyNumbers: true,
+                        ),
+                      ),
+                    if (selectedCategory != "PG")
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Row(
+                          children: [
+                            Text(
+                              'Security Deposit(₹)',
+                            style: AppTextStyles.inputForm
+                            ),
+                            Text(
+                              '*',
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.red,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    if (selectedCategory != "PG")
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: InputTextField(
+                          prefixtext: '₹',
+                          hintText: '',
+                          keyboardType: TextInputType.number,
+                          controller: depositController,
+                          prefix: true,
+                          onlyNumbers: true,
+                          surfixText: "/-",
+                        ),
+                      ),
+                
+                    // PropertyForm(
+                    //     title: 'BHK type', list: bhkList, controller: bhkController),
+                    // PropertyForm(
+                    //     title: 'Property age',
+                    //     list: ageList,
+                    //     controller: ageController),
+                    if (selectedCategory != "PG")
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Row(
+                          children: [
+                            Text(
+                              'Maintenance Charges(₹)',
+                             style: AppTextStyles.inputForm
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (selectedCategory != "PG")
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16.0,
+                        ),
+                        child: InputTextField(
+                          prefixtext: '₹',
+                          hintText: '',
+                          keyboardType: TextInputType.number,
+                          controller: maintenanceController,
+                          prefix: true,
+                          surfixText: "/month",
+                          onlyNumbers: true,
+                        ),
+                      ),
+                    if (selectedCategory != "PG")
+                      PropertyForm<Availability>(
+                        title: 'Availability',
+                        list: availablilityTypes,
+                        controller: availablityController,
+                        initialValue: availablilityTypes.length > 0 &&
+                                availabilityIndex != -1
+                            ? availablilityTypes[availabilityIndex]
+                            : null,
+                        displayValue: (Availability propertyage) {
+                          print("property age====>${propertyage.name}");
+                          return (propertyage.name);
+                        },
+                        getId: (Availability furnish) => furnish.id,
+                      ),
+                    if (selectedCategory != "PG")
+                      PropertyForm<PropertyCategory>(
+                        title: 'Community',
+                        list: propertyCategory,
+                        controller: TextEditingController(),
+                        initialValue:
+                            propertyCategory.length > 0 && communityIndex != -1
+                                ? propertyCategory[communityIndex]
+                                : null,
+                        nameController: propertyCategoryController,
+                        onvalueUpdate: (String value) {
+                          print("values===>${value}");
+                          setState(() {
+                            categoryName = value;
                           });
                         },
-                      )),
-
-                  if (selectedCategory != "PG")
+                        displayValue: (PropertyCategory bhk) {
+                          propertyCategoryController.text = bhk.name;
+                
+                          return bhk.name;
+                        },
+                        getId: (PropertyCategory furnish) => furnish.id,
+                      ),
+                    // PropertyForm(
+                    //     title: 'Available  from',
+                    //     list: availablityList,
+                    //     controller: availablityController),
+                    // Padding(
+                    //   padding:
+                    //       const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
+                    //   child: Aminities(),
+                    // ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Text(
+                          'Amenities',
+                         style: AppTextStyles.inputForm
+                        ),
+                      ),
+                    ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 10),
-                      child: Row(
-                        children: [
-                          Text(
-                            'Monthly Rent(₹)',
-                            style: AppTextStyles.inputForm
-                          ),
-                          Text(
-                            '*',
-                            style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.red,
-                            ),
-                          )
-                        ],
-                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: buildCheckboxes(),
                     ),
-                  if (selectedCategory != "PG")
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: InputTextField(
-                        prefixtext: '₹',
-                        hintText: '',
-                        surfixText: "/month",
-                        keyboardType: TextInputType.number,
-                        controller: rentController,
-                        prefix: true,
-                        onlyNumbers: true,
-                      ),
-                    ),
-                  if (selectedCategory != "PG")
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        children: [
-                          Text(
-                            'Security Deposit(₹)',
-                          style: AppTextStyles.inputForm
-                          ),
-                          Text(
-                            '*',
-                            style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.red,
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  if (selectedCategory != "PG")
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: InputTextField(
-                        prefixtext: '₹',
-                        hintText: '',
-                        keyboardType: TextInputType.number,
-                        controller: depositController,
-                        prefix: true,
-                        onlyNumbers: true,
-                        surfixText: "/-",
-                      ),
-                    ),
-
-                  // PropertyForm(
-                  //     title: 'BHK type', list: bhkList, controller: bhkController),
-                  // PropertyForm(
-                  //     title: 'Property age',
-                  //     list: ageList,
-                  //     controller: ageController),
-                  if (selectedCategory != "PG")
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Row(
-                        children: [
-                          Text(
-                            'Maintenance Charges(₹)',
-                           style: AppTextStyles.inputForm
-                          ),
-                        ],
-                      ),
-                    ),
-                  if (selectedCategory != "PG")
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16.0,
-                      ),
-                      child: InputTextField(
-                        prefixtext: '₹',
-                        hintText: '',
-                        keyboardType: TextInputType.number,
-                        controller: maintenanceController,
-                        prefix: true,
-                        surfixText: "/month",
-                        onlyNumbers: true,
-                      ),
-                    ),
-                  if (selectedCategory != "PG")
-                    PropertyForm<Availability>(
-                      title: 'Availability',
-                      list: availablilityTypes,
-                      controller: availablityController,
-                      initialValue: availablilityTypes.length > 0 &&
-                              availabilityIndex != -1
-                          ? availablilityTypes[availabilityIndex]
-                          : null,
-                      displayValue: (Availability propertyage) {
-                        print("property age====>${propertyage.name}");
-                        return (propertyage.name);
-                      },
-                      getId: (Availability furnish) => furnish.id,
-                    ),
-                  if (selectedCategory != "PG")
-                    PropertyForm<PropertyCategory>(
-                      title: 'Community',
-                      list: propertyCategory,
-                      controller: TextEditingController(),
-                      initialValue:
-                          propertyCategory.length > 0 && communityIndex != -1
-                              ? propertyCategory[communityIndex]
-                              : null,
-                      nameController: propertyCategoryController,
-                      onvalueUpdate: (String value) {
-                        print("values===>${value}");
-                        setState(() {
-                          categoryName = value;
-                        });
-                      },
-                      displayValue: (PropertyCategory bhk) {
-                        propertyCategoryController.text = bhk.name;
-
-                        return bhk.name;
-                      },
-                      getId: (PropertyCategory furnish) => furnish.id,
-                    ),
-                  // PropertyForm(
-                  //     title: 'Available  from',
-                  //     list: availablityList,
-                  //     controller: availablityController),
-                  // Padding(
-                  //   padding:
-                  //       const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-                  //   child: Aminities(),
-                  // ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                      child: Text(
-                        'Amenities',
-                       style: AppTextStyles.inputForm
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: buildCheckboxes(),
-                  ),
-                ],
+                    SizedBox(
+                      height: 75,
+                    )
+                   // SvgPicture.asset('assets/login_bg1.svg'),
+                  ],
+                ),
               ),
             ),
     );

@@ -381,6 +381,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
             backgroundColor: Colors.transparent,
             builder: (context) {
               return CustomDialogBox(
+                isRegister: false,
                   title1: 'Confirm Exit',
                   title2: '\nDo you really want to leave this page?',
                   subtitle: 'subtitle',
@@ -789,7 +790,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                         SizedBox(
                           width: MediaQuery.sizeOf(context).width,
                           child: Text(
-                            'Note: To ensure that offers, gifts, and services are processed accurately, kindly provide the specified address as outlined in the documents',
+                            'Note: To receive offers, gifts, and services correctly, please enter the address as shown in your documents.',
                             textAlign: TextAlign.left,
                             style: AppTextStyles.notes,
                           ),
@@ -1105,7 +1106,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                               child: SizedBox(
                                 width: MediaQuery.of(context).size.width * 0.65,
                                 child: Text(
-                                  'I confirm that the provided information matches the ID proof submitted.',
+                                  'I confirm that the information provided matches my submitted ID.',
                                   overflow: TextOverflow.clip,
                                   style: AppTextStyles.loginWith,
                                 ),
@@ -1131,7 +1132,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                         SizedBox(
                           width: MediaQuery.sizeOf(context).width,
                           child: Text(
-                            'Note: To ensure that offers, gifts, and services are processed accurately, kindly provide the specified address as outlined in the documents',
+                            'Note: To receive offers, gifts, and services correctly, please enter the address as shown in your documents.',
                             textAlign: TextAlign.left,
                            style: AppTextStyles.notes,
                           ),
@@ -1274,7 +1275,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
             _controllerPincode.text)
         .then((value) {
       if (value.statusCode == 200) {
-        SnackBarUtils.showSuccessSnackBar(context, "Added Successfully!");
+       // SnackBarUtils.showSuccessSnackBar(context, "Added Successfully!");
         if (widget.type == 1) {
           showModalBottomSheet(
               backgroundColor: Colors.transparent,
@@ -1283,8 +1284,9 @@ class _AccountSetUpState extends State<AccountSetUp> {
               context: context,
               builder: (context) {
                 return CustomDialogBox(
+                   isRegister: false,
                     title1: 'Address added',
-                    title2: 'successfully',
+                    title2: 'successfully!',
                     subtitle: 'subtitle',
                     btnName: 'Ok!',
                     onTap: () {
@@ -1314,6 +1316,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               context: context,
               builder: (context) {
                 return CustomDialogBox(
+                   isRegister: false,
                     title1: 'Address added',
                     title2: ' successfully !',
                     subtitle: 'subtitle',
@@ -1347,7 +1350,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
     return Container(
       height: 60,
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      padding: EdgeInsets.symmetric(horizontal: 1),
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: controller,
         googleAPIKey: AppConstants().googleMapApk,

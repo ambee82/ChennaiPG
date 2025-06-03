@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "370743326679",
+    "firebase_url": "https://hoveerent-1ad82-default-rtdb.firebaseio.com",
     "project_id": "hoveerent-1ad82",
     "storage_bucket": "hoveerent-1ad82.firebasestorage.app"
   },
@@ -14,19 +15,19 @@
       },
       "oauth_client": [
         {
-          "client_id": "370743326679-a0qmrp0f6ruipcol04vo194d11po0tmj.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.shersi.hoveerent",
-            "certificate_hash": "fce389eb10689ffa90a09f93cdefeff04e896dc2"
-          }
-        },
-        {
           "client_id": "370743326679-dds2dek44if6o3onghe0p1hjamcgiphg.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.shersi.hoveerent",
             "certificate_hash": "8b5aec85a55d4c7ac03aedaed61fc3a17d7de943"
+          }
+        },
+        {
+          "client_id": "370743326679-g6nmttkf8pki7t43qllpvj6gjebl8dod.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shersi.hoveerent",
+            "certificate_hash": "8bca2af2ca7ee5668919edc022ed97a786bee9c5"
           }
         },
         {

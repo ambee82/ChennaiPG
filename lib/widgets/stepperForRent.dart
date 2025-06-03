@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:timelines_plus/timelines_plus.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/stepModal.dart';
@@ -14,13 +15,13 @@ class _HorizontalTimelineState extends State<HorizontalTimeline> {
     StepModal(
       title: 'Registration',
       description: 'Register to access all features and listings.',
-      icon: 'assets/icons/Enrollment.png',
+      icon: 'assets/Verification_Icon_after_Hover (Stroke).svg',
       stepvalue: 'Step 1',
     ),
     StepModal(
       title: 'Post Property',
       description: 'List your property or find your ideal rental.',
-      icon: 'assets/property 1.png', //assets/Vector (6).png
+      icon: 'assets/My property icon.svg', //assets/Vector (6).png
       stepvalue: 'Step 2',
     ),
     // StepModal(
@@ -33,27 +34,27 @@ class _HorizontalTimelineState extends State<HorizontalTimeline> {
       title: 'Verification ',
       description: 'Tenants submit it and owners review it .',
       icon:
-          "assets/icons/Verification_Icon_after_Hover.png", //assets/property 1.png
+          "assets/Verification_icon_before_hover_V2 (1).svg", //assets/property 1.png
       stepvalue: 'Step 3',
     ),
     StepModal(
       title: 'Enrollment',
       description: 'Address queries, finalize terms, and finish enrolling .',
       icon:
-          'assets/icons/Enrollment_Icon_after_Hover.png', //assets/icons/Enrollment.png
+          'assets/Enrollment_Icon_after_Hover.svg', //assets/icons/Enrollment.png
       stepvalue: 'Step 4',
     ),
     StepModal(
       title: 'Rating',
       description: 'Every quarter, tenants and owners rate each other .',
-      icon: 'assets/icons/Star_Icon_after_Hover.png', //assets/property 1.png
+      icon: 'assets/Star_Icon_before_Hover (Stroke).svg', //assets/property 1.png
       stepvalue: 'Step 5',
     ),
     StepModal(
       title: 'Subscription',
       description: 'Choose a plan to enjoy additional benefits .',
       icon:
-          'assets/sampleUse/Subscription_Icon_before_Hover.png', //assets/property 1.png
+          'assets/Subscription_Icon_before_Hover (1).svg', //assets/property 1.png
       stepvalue: 'Step 6',
     ),
   ];
@@ -349,7 +350,7 @@ Widget build(BuildContext context) {
                         backgroundColor: AppColors.secondary_color,
                         child: Padding(
                           padding: const EdgeInsets.all(10),
-                          child: Image.asset(
+                          child: SvgPicture.asset(
                             stepsRent[index].icon,
                             height: 25,
                             width: 25,

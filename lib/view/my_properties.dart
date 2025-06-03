@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -15,6 +16,7 @@ import 'package:http/http.dart' as http;
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/newOgMyPropertyConatiner.dart';
+import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 
@@ -169,21 +171,53 @@ class _MyPropertiesState extends State<MyProperties>
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 10),
-                        child: TabBarUtils(
-                          onTabSelected: (int index) {
-                            //print("wwwwwwwwwwwwww $index");
-                            setState(() {
-                              selectedIndex = index - 1;
-                              //print("rrrrrrrrrrrrrrrr $selectedIndex");
-                            });
+                        padding: EdgeInsets.symmetric(vertical: 10,horizontal: 6),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          children: [
+                            TabBarUtils(
+                              onTabSelected: (int index) {
+                                //print("wwwwwwwwwwwwww $index");
+                                setState(() {
+                                  selectedIndex = index - 1;
+                                  //print("rrrrrrrrrrrrrrrr $selectedIndex");
+                                });
+                              },
+                              title_01: 'Home',
+                              title_02: 'Commercial',
+                              title_03: "PG",
+                              // icon_01: 'assets/icons/hovee_rent_profile_info.svg',
+                              // icon_02: 'assets/icons/hovee_rent_address.svg',
+                              currentIndex: selectedIndex + 1,
+                            ),
+                            GestureDetector(
+                          onTap: () {
+                            //filterDialog(context);
                           },
-                          title_01: 'Home',
-                          title_02: 'Commercial',
-                          title_03: "PG",
-                          // icon_01: 'assets/icons/hovee_rent_profile_info.svg',
-                          // icon_02: 'assets/icons/hovee_rent_address.svg',
-                          currentIndex: selectedIndex + 1,
+                          child: Container(
+                            padding: EdgeInsets.all(5),
+                            //width: 50,
+                            height: ScreenUtils.calculateHeightPercentage(
+                                context, 338),
+                            decoration: BoxDecoration(
+                              //color:  AppColors.secondary_color,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color:
+                                    AppColors.secondary_color.withOpacity(.5),
+                                width: 1,
+                              ),
+                            ),
+                            child:
+                                //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                                SvgPicture.asset(
+                              'assets/filter.svg',
+                              // height: 30,
+                              width: 30,
+                            ),
+                          ),
+                        ),
+                          ],
                         ),
                       ),
                       Expanded(
@@ -304,6 +338,13 @@ class _MyPropertiesState extends State<MyProperties>
                                 )));
                 },
                 child: NewMyPropConatiner(
+                  onViewPropertyInfo: () =>  Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => PropertyDetails(
+                                  propertyId: home.id!,
+                                  userType: 0, rating: 0.toString()
+                                ))),
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: home.isEnrolled!,
                   propertyId: home.id!,
@@ -318,64 +359,83 @@ class _MyPropertiesState extends State<MyProperties>
                   propertyType: propertyType,
                   propertycategory: home.category,
                   onReasonView: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        return AlertDialog(
-                          surfaceTintColor: Colors.white,
-                          backgroundColor: Colors.white,
-                          actionsAlignment: MainAxisAlignment.center,
-                          title: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  "Rejected reason",
-                                  style: GoogleFonts.nunito(
-                                    color: Colors.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          content: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 16),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4.0),
-                              color: Colors.grey.withOpacity(0.2),
-                            ),
-                            child: SingleChildScrollView(
-                              child: Text(
-                                "${home.rejectReason}",
-                                style: GoogleFonts.nunito(
-                                  color: Colors.black,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                          actions: <Widget>[
-                            Container(
-                              width: 120,
-                              height: 48,
-                              child: CustomButtons(
-                                title: "Close",
-                                buttonTypeOutline: false,
-                                borderPriColor: false,
-                                onPress: () {
-                                  Navigator.pop(context);
-                                },
-                                buttonfullwidth: true,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                   showDialog(
+  context: context,
+  builder: (context) {
+    return AlertDialog(
+      surfaceTintColor: Colors.white,
+      backgroundColor: Colors.white,
+      actionsAlignment: MainAxisAlignment.center,
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              "Rejected reason",
+              style: GoogleFonts.nunito(
+                color: Colors.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+      content: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(4.0),
+          color: Colors.grey.withOpacity(0.2),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children:home. resubmitInfoList != null && home.resubmitInfoList!.isNotEmpty
+                ? home.resubmitInfoList!.map((info) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Text(
+                       home.reason!,
+                        style: GoogleFonts.nunito(
+                          color: Colors.black,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
                     );
+                  }).toList()
+                : [
+                    Text(
+                      "No rejection reason available.",
+                      style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+          ),
+        ),
+      ),
+      actions: <Widget>[
+        Container(
+          width: 120,
+          height: 48,
+          child: CustomButtons(
+            title: "Close",
+            buttonTypeOutline: false,
+            borderPriColor: false,
+            onPress: () {
+              Navigator.pop(context);
+            },
+            buttonfullwidth: true,
+          ),
+        ),
+      ],
+    );
+  },
+);
+
                   },
                   reSubmitInfo: home.resubmitInfoList,
                   onResubmit: () {
@@ -408,7 +468,8 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                            title1: 'Are you sure want to stop',
+                             isRegister: false,
+                            title1: 'Are you sure you want to stop',
                             title2: '\nthis property from being live?',
                             subtitle: 'subtitle',
                             btnName: 'Yes',
@@ -460,6 +521,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
+                             isRegister: false,
                             title1: 'Are you sure you want to',
                             title2: '\nMake this property live?',
                             subtitle: 'subtitle',
@@ -577,6 +639,13 @@ class _MyPropertiesState extends State<MyProperties>
                                 )));
                 },
                 child: NewMyPropConatiner(
+                  onViewPropertyInfo: () =>   Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => PropertyDetails(
+                                  propertyId: commercial.id!,
+                                  userType: 0, rating: 0.toString()
+                                ))),
                   rentAmount: commercial.expectedRent ?? '',
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: commercial.isEnrolled!,
@@ -690,7 +759,8 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                            title1: 'Are you sure want to stop',
+                             isRegister: false,
+                            title1: 'Are you sure you want to stop',
                             title2: '\nThis property from being live?',
                             subtitle: 'subtitle',
                             btnName: 'Yes',
@@ -732,6 +802,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
+                             isRegister: false,
                             title1: 'Are you sure you want to',
                             title2: '\nmake this property live?',
                             subtitle: 'subtitle',
@@ -853,6 +924,10 @@ class _MyPropertiesState extends State<MyProperties>
                   //     )));
                 },
                 child: NewMyPropConatiner(
+                  onViewPropertyInfo: () =>  Get.to(() => PropertyDetails(
+                          propertyId: payingGuest.id!,
+                          userType: 0, rating: 0.toString()
+                        )),
                   rentAmount:  '',
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: payingGuest.isEnrolled!,
@@ -968,7 +1043,8 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                            title1: 'Are you sure want to stop',
+                             isRegister: false,
+                            title1: 'Are you sure you want to stop',
                             title2: '\nThis property from being live?',
                             subtitle: 'subtitle',
                             btnName: 'Yes',
@@ -1010,6 +1086,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
+                             isRegister: false,
                             title1: 'Are you sure you want to',
                             title2: '\nmake this property live?',
                             subtitle: 'subtitle',

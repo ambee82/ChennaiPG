@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -162,8 +163,8 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
   List<String> bhkList = [];
   List<String> furnishLis = [];
   File? _pickedFile;
-  String selectedUnit = 'sqft';
-  final List<String> units = ['sqft', 'sqm', 'acre', "cent", "ground"];
+  String selectedUnit = 'Sq.ft';
+  final List<String> units = ['Sq.ft', 'sqm', 'acre', "cent", "ground"];
 
   RememberPropertyDetail1? rememberPropertyDetail;
   bool isLoading = false;
@@ -545,7 +546,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
               });
             },
             title:
-                'Submit your Id proof for property verification', //'Upload the ID proof you have selected \nduring registration process'
+                'Submit your ID proof for property verification', //'Upload the ID proof you have selected \nduring registration process'
           );
         });
   }
@@ -568,204 +569,111 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                     //       ? Center(child: CircularProgressIndicator())
                     //       :
                     SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      SaveLaterContainer(
-                        onTapped: showRememberList,
-                      ),
-
-                      //commercialpropertyTypes
-                      PropertyForm<PropertyCategory>(
-                        title: 'Property category',
-                        list: propertyCategory,
-                        initialValue: propertyCategory.length > 0 &&
-                                propCategoryIndex != -1
-                            ? propertyCategory[propCategoryIndex]
-                            : null, //singlePropertyCategory,
-                        controller: TextEditingController(),
-                        nameController: propertyCategoryController,
-                        onvalueUpdate: (String value) {
-                          print("values===>${value}");
-                          setState(() {
-                            categoryName = value;
-                          });
-                        },
-
-                        displayValue: (PropertyCategory bhk) {
-                          propertyCategoryController.text = bhk.name;
-
-                          return bhk.name;
-                        },
-                        getId: (PropertyCategory furnish) => furnish.id,
-                      ),
-
-                      Visibility(
-                        visible: categoryName == "Commercial",
-                        child: PropertyForm<Commercial>(
-                          title: 'Property Type',
-                          list: commercialpropertyTypes,
-                          controller: propertyTypeController,
-                          initialValue: commercialpropertyTypes.length > 0 &&
-                                  commercialPropTypeIndex != -1
-                              ? commercialpropertyTypes[commercialPropTypeIndex]
-                              : null,
-                          forOthers: otherNameControllers,
+                  child: Container(
+                    decoration: const BoxDecoration(
+                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                    ),
+                    child: Column(
+                      children: [
+                        SaveLaterContainer(
+                          onTapped: showRememberList,
+                        ),
+                    
+                        //commercialpropertyTypes
+                        PropertyForm<PropertyCategory>(
+                          title: 'Property category',
+                          list: propertyCategory,
+                          initialValue: propertyCategory.length > 0 &&
+                                  propCategoryIndex != -1
+                              ? propertyCategory[propCategoryIndex]
+                              : null, //singlePropertyCategory,
+                          controller: TextEditingController(),
+                          nameController: propertyCategoryController,
                           onvalueUpdate: (String value) {
+                            print("values===>${value}");
                             setState(() {
-                              otherNameControllers.text = value;
+                              categoryName = value;
                             });
                           },
-                          // nameController: otherNameControllers,
-                          displayValue: (Commercial bhk) {
-                            print("12345=== ${bhk.id}");
-                            // setState(() {
-                            // otherNameControllers.text = bhk.type!;
-                            // });
-                            print(
-                                "categorucontrollercommer=== ${otherNameControllers.text}");
-                            return bhk.type!;
-                          },
-                          getId: (Commercial furnish) => furnish.id!,
-                        ),
-                      ),
-                      Visibility(
-                        visible: categoryName == "Home",
-                        child: PropertyForm<Commercial>(
-                          title: 'Property type',
-                          list: propertyTypes,
-                          controller: propertyTypeController,
-                          initialValue:
-                              propertyTypes.length > 0 && propTypeIndex != -1
-                                  ? propertyTypes[propTypeIndex]
-                                  : null,
-                          displayValue: (Commercial bhk) {
-                            print(
-                                "categorucontrollehoemr===${propertyCategoryController.text}");
-                            return bhk.type!;
-                          },
-                          getId: (Commercial furnish) => furnish.id!,
-                        ),
-                      ),
-
-                      //other
-                      Visibility(
-                        visible: otherNameControllers.text == "Others",
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                          child: InputTextField(
-                            hintText: 'Short name',
-                            keyboardType: TextInputType.name,
-                            controller: otherNameController,
-                            prefix: false,
-                            doNotAllowSpecialChars: true,
-                          ),
-                        ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(
-                          children: [
-                            Text(
-                              'Property name',
-                              style: AppTextStyles.inputForm
-                            ),
-                            Text(
-                              '*',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.red,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: InputTextField(
-                          hintText: 'Property name',
-                          keyboardType: TextInputType.name,
-                          controller: nameController,
-                          doNotAllowSpecialChars: true,
-                          prefix: false,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(
-                          children: [
-                            Text(
-                              'Short name',
-                             style: AppTextStyles.inputForm
-                            ),
-                            Text(
-                              '*',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.red,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: InputTextField(
-                          hintText: 'Short name',
-                          keyboardType: TextInputType.name,
-                          controller: shortNameController,
-                          prefix: false,
-                          doNotAllowSpecialChars: true,
-                        ),
-                      ),
-
-                      //propertyTypes
-                      Visibility(
-                        visible: categoryName == "Home",
-                        child: PropertyForm<BHK>(
-                          title: 'BHK Type',
-                          list: bhkTypes,
-                          initialValue: bhkTypes.length > 0 && bhkIndex != -1
-                              ? bhkTypes[bhkIndex]
-                              : null,
-                          controller: bhkController,
-                          displayValue: (BHK bhk) {
+                    
+                          displayValue: (PropertyCategory bhk) {
+                            propertyCategoryController.text = bhk.name;
+                    
                             return bhk.name;
                           },
-                          getId: (BHK furnish) => furnish.id,
+                          getId: (PropertyCategory furnish) => furnish.id,
                         ),
-                      ),
-                      PropertyForm<PropertyAge>(
-                        title: 'Property Age',
-                        list: propertyAge,
-                        initialValue:
-                            propertyAge.length > 0 && propAgeIndex != -1
-                                ? propertyAge[propAgeIndex]
+                    
+                        Visibility(
+                          visible: categoryName == "Commercial",
+                          child: PropertyForm<Commercial>(
+                            title: 'Property Type',
+                            list: commercialpropertyTypes,
+                            controller: propertyTypeController,
+                            initialValue: commercialpropertyTypes.length > 0 &&
+                                    commercialPropTypeIndex != -1
+                                ? commercialpropertyTypes[commercialPropTypeIndex]
                                 : null,
-                        controller: ageController,
-                        displayValue: (PropertyAge propertyage) {
-                          return (propertyage.name);
-                        },
-                        getId: (PropertyAge furnish) => furnish.id,
-                      ),
-                      Visibility(
-                        visible: categoryName == "Home" ||
-                            categoryName == "Commercial",
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 3),
+                            forOthers: otherNameControllers,
+                            onvalueUpdate: (String value) {
+                              setState(() {
+                                otherNameControllers.text = value;
+                              });
+                            },
+                            // nameController: otherNameControllers,
+                            displayValue: (Commercial bhk) {
+                              print("12345=== ${bhk.id}");
+                              // setState(() {
+                              // otherNameControllers.text = bhk.type!;
+                              // });
+                              print(
+                                  "categorucontrollercommer=== ${otherNameControllers.text}");
+                              return bhk.type!;
+                            },
+                            getId: (Commercial furnish) => furnish.id!,
+                          ),
+                        ),
+                        Visibility(
+                          visible: categoryName == "Home",
+                          child: PropertyForm<Commercial>(
+                            title: 'Property type',
+                            list: propertyTypes,
+                            controller: propertyTypeController,
+                            initialValue:
+                                propertyTypes.length > 0 && propTypeIndex != -1
+                                    ? propertyTypes[propTypeIndex]
+                                    : null,
+                            displayValue: (Commercial bhk) {
+                              print(
+                                  "categorucontrollehoemr===${propertyCategoryController.text}");
+                              return bhk.type!;
+                            },
+                            getId: (Commercial furnish) => furnish.id!,
+                          ),
+                        ),
+                    
+                        //other
+                        Visibility(
+                          visible: otherNameControllers.text == "Others",
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: InputTextField(
+                              hintText: 'Short name',
+                              keyboardType: TextInputType.name,
+                              controller: otherNameController,
+                              prefix: false,
+                              doNotAllowSpecialChars: true,
+                            ),
+                          ),
+                        ),
+                    
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Row(
                             children: [
                               Text(
-                                'Built-up Area',
-                                style: GoogleFonts.nunito(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.black,
-                                ),
+                                'Property name',
+                                style: AppTextStyles.inputForm
                               ),
                               Text(
                                 '*',
@@ -778,173 +686,273 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             ],
                           ),
                         ),
-                      ),
-                      Visibility(
-                        visible: categoryName == "Home" ||
-                            categoryName == "Commercial",
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 16.0,
-                          ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           child: InputTextField(
-                            hintText: 'Property size',
-                            keyboardType: TextInputType.number,
-                            controller: sizeController,
+                            hintText: 'Property name',
+                            keyboardType: TextInputType.name,
+                            controller: nameController,
+                            doNotAllowSpecialChars: true,
                             prefix: false,
-                            units: units,
-                            numberWithFullStop: true,
-                            selectedUnit: selectedUnit,
-                            onUnitChanged: (String? newUnit) {
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
+                            children: [
+                              Text(
+                                'Short name',
+                               style: AppTextStyles.inputForm
+                              ),
+                              Text(
+                                '*',
+                                style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.red,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                    
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: InputTextField(
+                            hintText: 'Short name',
+                            keyboardType: TextInputType.name,
+                            controller: shortNameController,
+                            prefix: false,
+                            doNotAllowSpecialChars: true,
+                          ),
+                        ),
+                    
+                        //propertyTypes
+                        Visibility(
+                          visible: categoryName == "Home",
+                          child: PropertyForm<BHK>(
+                            title: 'BHK Type',
+                            list: bhkTypes,
+                            initialValue: bhkTypes.length > 0 && bhkIndex != -1
+                                ? bhkTypes[bhkIndex]
+                                : null,
+                            controller: bhkController,
+                            displayValue: (BHK bhk) {
+                              return bhk.name;
+                            },
+                            getId: (BHK furnish) => furnish.id,
+                          ),
+                        ),
+                        PropertyForm<PropertyAge>(
+                          title: 'Property Age',
+                          list: propertyAge,
+                          initialValue:
+                              propertyAge.length > 0 && propAgeIndex != -1
+                                  ? propertyAge[propAgeIndex]
+                                  : null,
+                          controller: ageController,
+                          displayValue: (PropertyAge propertyage) {
+                            return (propertyage.name);
+                          },
+                          getId: (PropertyAge furnish) => furnish.id,
+                        ),
+                        Visibility(
+                          visible: categoryName == "Home" ||
+                              categoryName == "Commercial",
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 3),
+                            child: Row(
+                              children: [
+                                Text(
+                                  'Built-up Area',
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                                Text(
+                                  '*',
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.red,
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible: categoryName == "Home" ||
+                              categoryName == "Commercial",
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
+                            child: InputTextField(
+                              hintText: 'Property size',
+                              keyboardType: TextInputType.number,
+                              controller: sizeController,
+                              prefix: false,
+                              units: units,
+                              numberWithFullStop: true,
+                              selectedUnit: selectedUnit,
+                              onUnitChanged: (String? newUnit) {
+                                setState(() {
+                                  selectedUnit = newUnit!;
+                                });
+                              },
+                            ),
+                          ),
+                        ),
+                    
+                        //propertyFacing
+                        Visibility(
+                          visible: categoryName == "Home" ||
+                              categoryName == "Commercial",
+                          child: PropertyForm<PropertyCategory>(
+                            title: 'Facing',
+                            list: propertyFacing,
+                            controller: TextEditingController(),
+                            nameController: propertyFacingController,
+                            initialValue:
+                                propertyFacing.length > 0 && propFacingIndex != -1
+                                    ? propertyFacing[propFacingIndex]
+                                    : null,
+                            onvalueUpdate: (String value) {
                               setState(() {
-                                selectedUnit = newUnit!;
+                                propertyFacingController.text = value;
                               });
                             },
+                            getId: (PropertyCategory furnish) => furnish.id,
+                            displayValue: (PropertyCategory furnish) =>
+                                furnish.name,
                           ),
                         ),
-                      ),
-
-                      //propertyFacing
-                      Visibility(
-                        visible: categoryName == "Home" ||
-                            categoryName == "Commercial",
-                        child: PropertyForm<PropertyCategory>(
-                          title: 'Facing',
-                          list: propertyFacing,
-                          controller: TextEditingController(),
-                          nameController: propertyFacingController,
-                          initialValue:
-                              propertyFacing.length > 0 && propFacingIndex != -1
-                                  ? propertyFacing[propFacingIndex]
+                    
+                        Visibility(
+                          visible: categoryName == "Home" ||
+                              categoryName == "Commercial",
+                          child: PropertyForm<Furnishing>(
+                              title: 'Furnish type',
+                              list: furnishingTypes,
+                              controller: furnishController,
+                              initialValue:
+                                  furnishingTypes.length > 0 && furnishIndex != -1
+                                      ? furnishingTypes[furnishIndex]
+                                      : null,
+                              getId: (Furnishing furnish) => furnish.id,
+                              displayValue: (Furnishing furnish) => furnish.name),
+                        ),
+                        Visibility(
+                          visible: categoryName == "PG",
+                          child: PropertyForm<TenantType>(
+                              title: 'PG for',
+                              list: prefferedgenderTypes,
+                              initialValue: prefferedgenderTypes.length > 0 &&
+                                      preferedGender != -1
+                                  ? prefferedgenderTypes[preferedGender]
                                   : null,
-                          onvalueUpdate: (String value) {
-                            setState(() {
-                              propertyFacingController.text = value;
-                            });
-                          },
-                          getId: (PropertyCategory furnish) => furnish.id,
-                          displayValue: (PropertyCategory furnish) =>
-                              furnish.name,
+                              getId: (TenantType furnish) => furnish.id,
+                              controller: preferredGenderController,
+                              displayValue: (TenantType furnish) => furnish.name),
                         ),
-                      ),
-
-                      Visibility(
-                        visible: categoryName == "Home" ||
-                            categoryName == "Commercial",
-                        child: PropertyForm<Furnishing>(
-                            title: 'Furnish type',
-                            list: furnishingTypes,
-                            controller: furnishController,
-                            initialValue:
-                                furnishingTypes.length > 0 && furnishIndex != -1
-                                    ? furnishingTypes[furnishIndex]
-                                    : null,
-                            getId: (Furnishing furnish) => furnish.id,
-                            displayValue: (Furnishing furnish) => furnish.name),
-                      ),
-                      Visibility(
-                        visible: categoryName == "PG",
-                        child: PropertyForm<TenantType>(
-                            title: 'PG for',
-                            list: prefferedgenderTypes,
-                            initialValue: prefferedgenderTypes.length > 0 &&
-                                    preferedGender != -1
-                                ? prefferedgenderTypes[preferedGender]
+                        Visibility(
+                          visible: categoryName == "PG",
+                          child: PropertyForm<PropertyCategory>(
+                            title: 'Community',
+                            list: gatedListCategory,
+                            controller: TextEditingController(),
+                            initialValue: gatedListCategory.length > 0 &&
+                                    communityIndex != -1
+                                ? gatedListCategory[communityIndex]
                                 : null,
-                            getId: (TenantType furnish) => furnish.id,
-                            controller: preferredGenderController,
-                            displayValue: (TenantType furnish) => furnish.name),
-                      ),
-                      Visibility(
-                        visible: categoryName == "PG",
-                        child: PropertyForm<PropertyCategory>(
-                          title: 'Community',
-                          list: gatedListCategory,
-                          controller: TextEditingController(),
-                          initialValue: gatedListCategory.length > 0 &&
-                                  communityIndex != -1
-                              ? gatedListCategory[communityIndex]
-                              : null,
-                          nameController: communityController,
-                          onvalueUpdate: (String value) {
-                            print("values===>${value}");
-                            setState(() {
-                              communityName = value;
-                            });
-                          },
-                          displayValue: (PropertyCategory bhk) {
-                            communityController.text = bhk.name;
-
-                            return bhk.name;
-                          },
-                          getId: (PropertyCategory furnish) => furnish.id,
-                        ),
-                      ),
-                      Visibility(
-                        visible: categoryName == "Home",
-                        child: PropertyForm<TenantType>(
-                            title: 'Preferred tenant type',
-                            list: tenantTypes,
-                            initialValue:
-                                tenantTypes.length > 0 && tenantTypeIndex != -1
-                                    ? tenantTypes[tenantTypeIndex]
-                                    : null,
-                            getId: (TenantType furnish) => furnish.id,
-                            controller: tenantTypeController,
-                            displayValue: (TenantType furnish) => furnish.name),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(
-                          children: [
-                            Text(
-                              'Property ID proof',
-                             style: AppTextStyles.inputForm
-                            ),
-                            Text(
-                              '*',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.red,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: InputTextField(
-                          onTap: () => _fileUploadBottomModal(context),
-                          readOnly: true,
-                          hintText: 'Tap here for attach id proof',
-                          keyboardType: TextInputType.text,
-                          controller: idProofController,
-                          prefix: false,
-                          placeholder: "Upload document",
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Other information (If any)',
-                            style: AppTextStyles.inputForm
+                            nameController: communityController,
+                            onvalueUpdate: (String value) {
+                              print("values===>${value}");
+                              setState(() {
+                                communityName = value;
+                              });
+                            },
+                            displayValue: (PropertyCategory bhk) {
+                              communityController.text = bhk.name;
+                    
+                              return bhk.name;
+                            },
+                            getId: (PropertyCategory furnish) => furnish.id,
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: InputTextField(
-                          maxlines: 3,
-                          hintText: 'Enter here...',
-                          keyboardType: TextInputType.text,
-                          controller: propertyDisscriptionController,
-                          doNotAllowSpecialChars: true,
-                          prefix: false,
+                        Visibility(
+                          visible: categoryName == "Home",
+                          child: PropertyForm<TenantType>(
+                              title: 'Preferred tenant type',
+                              list: tenantTypes,
+                              initialValue:
+                                  tenantTypes.length > 0 && tenantTypeIndex != -1
+                                      ? tenantTypes[tenantTypeIndex]
+                                      : null,
+                              getId: (TenantType furnish) => furnish.id,
+                              controller: tenantTypeController,
+                              displayValue: (TenantType furnish) => furnish.name),
                         ),
-                      ),
-                    ],
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Row(
+                            children: [
+                              Text(
+                                'Property ID proof',
+                               style: AppTextStyles.inputForm
+                              ),
+                              Text(
+                                '*',
+                                style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.red,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: InputTextField(
+                            onTap: () => _fileUploadBottomModal(context),
+                            readOnly: true,
+                            hintText: 'Tap here for attach id proof',
+                            keyboardType: TextInputType.text,
+                            controller: idProofController,
+                            prefix: false,
+                            placeholder: "Upload document",
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              'Other information (If any)',
+                              style: AppTextStyles.inputForm
+                            ),
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                          child: InputTextField(
+                            maxlines: 3,
+                            hintText: 'Enter here...',
+                            keyboardType: TextInputType.text,
+                            controller: propertyDisscriptionController,
+                            doNotAllowSpecialChars: true,
+                            prefix: false,
+                          ),
+                        ),
+                        SizedBox(height: 50),
+                         //SvgPicture.asset('assets/login_bg1.svg'),
+                      ],
+                    ),
                   ),
                 );
               },
@@ -1022,7 +1030,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 8, horizontal: 10.0),
                                   child: Text(
-                                    'Choose from saved listings',
+                                    'Pick a Saved Listing',
                                     style: GoogleFonts.nunito(
                                       fontSize: 18,
                                       color: Colors.black.withOpacity(0.75),
@@ -1879,16 +1887,20 @@ class _SaveLaterContainerState extends State<SaveLaterContainer> {
               decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
                   color:
-                      _isButtonDisabled ? Colors.grey : AppColors.primary_color
-                  // border: Border.all(
-                  //   width: 2.0,
-                  //   color: ,
-                  // ),
+                      _isButtonDisabled ? Colors.grey : Colors.white,
+                  border: Border.all(
+                    width: 1.5,
+                    color: AppColors.secondary_color,
+                  ),
                   ),
               child: Center(
                 child: Text(
-                  'Choose from saved listings',
-                  style: AppTextStyles.buttonWhite16Bold
+                  'Import from existing listing',
+                  style: GoogleFonts.nunito(
+    fontSize: 16,
+    color: AppColors.secondary_color,
+    fontWeight: FontWeight.w700,
+  )
                 ),
               ),
             ),
@@ -1897,7 +1909,7 @@ class _SaveLaterContainerState extends State<SaveLaterContainer> {
               child: Icon(
                 Icons.keyboard_arrow_down,
                 size: 27,
-                color: Colors.white,
+                color: AppColors.secondary_color,
               ),
             )
           ],

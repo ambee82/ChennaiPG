@@ -234,7 +234,8 @@ class ChatScreenState extends State<CustomerChat> {
                     const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5),
-                  color: AppColors.primary_color.withOpacity(0.3),
+                  color: Color(0XFFE9EEFF)
+                  // gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                 ),
                 child: Wrap(
                   spacing: 8.0,

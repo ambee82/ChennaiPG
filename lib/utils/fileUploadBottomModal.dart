@@ -134,7 +134,7 @@ class _FileUploadState extends State<FileUpload> {
               ),
               if (widget.isProfile != null && widget.isProfile!)
                 Text(
-                  "Note: First name,last name and ID proof cannot be edited",
+                  "Note: First name, last name & ID proof can't be edited",
                   style: GoogleFonts.nunito(
                       fontSize: 12,
                       fontWeight: FontWeight.w400,

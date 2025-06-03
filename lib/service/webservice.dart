@@ -143,7 +143,7 @@ class WebService {
       } 
       else if (response.statusCode == 400) {
          final Map<String, dynamic> responseData = json.decode(response.body);
-        SnackBarUtils.showErrorSnackBar(context, 'Enter valid email address or phone number.');
+        SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
         return LoginResponse.fromJson(responseData);
       }
       else {
@@ -2010,7 +2010,7 @@ class WebService {
     }
   }
 
-  static Future<TenantMyEnrollments> getEnrollmentListOwner() async {
+  static Future<TenantMyEnrollments> getEnrollmentListOwner(BuildContext context,) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
@@ -2023,6 +2023,8 @@ class WebService {
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
        Logger().d(responseData);
+        SnackBarUtils.showSuccessSnackBar(
+            context, "Enrollment re-requested successfully!");
         return TenantMyEnrollments.fromJson(responseData);
       } else {
         throw Exception("error");
@@ -2192,7 +2194,7 @@ class WebService {
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
         SnackBarUtils.showSuccessSnackBar(
-            context, "Enrollment re-requested successfully");
+            context, "Enrollment re-requested successfully!");
 
         return response.statusCode;
       } else {

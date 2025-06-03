@@ -13,7 +13,7 @@ class UnfilledTab extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.grey),
+        border: Border.all(color: Color(0XFF6676B0)),
         // boxShadow: [
         //   BoxShadow(
         //     color: Colors.black.withOpacity(0.1),
@@ -28,7 +28,7 @@ class UnfilledTab extends StatelessWidget {
             style: GoogleFonts.nunito(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: Colors.black.withOpacity(0.8),
+              color: Color(0XFF6676B0),
             )),
       ),
     );

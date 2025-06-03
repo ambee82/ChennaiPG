@@ -91,16 +91,22 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
               decoration: InputDecoration(
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 12, horizontal: 15),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(12),
-                  ),
-                  borderSide: BorderSide.none,
-                ),
-                fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+                          border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+  ),
+                fillColor: Colors.white,
                 filled: true,
                 hintText: "--- Select ---",
-                suffixIcon: Icon(Icons.keyboard_arrow_down),
+                suffixIcon: Icon(Icons.keyboard_arrow_down, color: Color(0XFFC7D5FF),),
               ),
               readOnly: true,
               onTap: () async {
@@ -595,7 +601,7 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
       leading: IconButton(
         icon: Icon(
           Icons.arrow_back,
-          color: Colors.white,
+          color: AppColors.secondary_color,
         ),
         onPressed: () {
           if (widget.onBackPressed != null) {
@@ -603,8 +609,8 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
           }
         },
       ),
-      backgroundColor: Color.fromRGBO(0, 36, 165, 1),
-      toolbarHeight: 200, // Set the height of the AppBar to 300
+      backgroundColor: Colors.white,
+      //toolbarHeight: 200, // Set the height of the AppBar to 300
       bottom: PreferredSize(
         preferredSize: Size(MediaQuery.of(context).size.width, 100),
         child: Padding(
@@ -629,144 +635,54 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
           ),
         ),
       ),
-      // bottom: PreferredSize(
-      //   preferredSize: Size(MediaQuery.sizeOf(context).width, 200),
-      //   child: Padding(
-      //     padding: const EdgeInsets.only(bottom: 20.0, left: 10, right: 10),
-      //     child: Column(
-      //       children: [
-      //         SingleChildScrollView(
-      //           scrollDirection: Axis.horizontal,
-      //           child: Row(
-      //             mainAxisAlignment: MainAxisAlignment.center,
-      //             children: [
-      //               Column(
-      //                 mainAxisAlignment: MainAxisAlignment.end,
-      //                 children: [
-      //                   _buildStepIcon(
-      //                     1,
-      //                   ),
-      //                   Text("Property info",
-      //                       style: GoogleFonts.nunito(
-      //                         fontWeight: FontWeight.w600,
-      //                         fontSize: 12,
-      //                         color: Colors.white,
-      //                       ))
-      //                 ],
-      //               ),
-      //               _buildStepDivider(
-      //                 0,
-      //               ),
-      //               Column(
-      //                 children: [
-      //                   _buildStepIcon(
-      //                     2,
-      //                   ),
-      //                   Text("Location",
-      //                       style: GoogleFonts.nunito(
-      //                         fontWeight: FontWeight.w600,
-      //                         fontSize: 12,
-      //                         color: Colors.white,
-      //                       ))
-      //                 ],
-      //               ),
-      //               _buildStepDivider(1),
-      //               Column(
-      //                 children: [
-      //                   _buildStepIcon(
-      //                     3,
-      //                   ),
-      //                   Text("Rent",
-      //                       style: GoogleFonts.nunito(
-      //                         fontWeight: FontWeight.w600,
-      //                         fontSize: 12,
-      //                         color: Colors.white,
-      //                       ))
-      //                 ],
-      //               ),
-      //               _buildStepDivider(2),
-      //               Column(
-      //                 children: [
-      //                   _buildStepIcon(
-      //                     4,
-      //                   ),
-      //                   Text("Accessible features",
-      //                       style: GoogleFonts.nunito(
-      //                         fontWeight: FontWeight.w600,
-      //                         fontSize: 12,
-      //                         color: Colors.white,
-      //                       ))
-      //                 ],
-      //               ),
-      //               _buildStepDivider(3),
-      //               Column(
-      //                 children: [
-      //                   _buildStepIcon(
-      //                     5,
-      //                   ),
-      //                   Text("Add photos",
-      //                       style: GoogleFonts.nunito(
-      //                         fontWeight: FontWeight.w600,
-      //                         fontSize: 12,
-      //                         color: Colors.white,
-      //                       ))
-      //                 ],
-      //               ),
-      //             ],
-      //           ),
-      //         ),
-      //       ],
-      //     ),
-      //   ),
-      // ),
       centerTitle: true,
-      // leading: IconButton(
-      //   icon: Icon(
-      //     Icons.arrow_back,
-      //     color: Colors.white,
-      //   ),
-      //   onPressed: () {
-      //     Navigator.pop(context);
-      //   },
-      // ),
       title: Text(
-        'Add Property',
+        'List Your Property',
         style: GoogleFonts.nunito(
           fontSize: 18,
           fontWeight: FontWeight.w500,
-          color: Colors.white,
+          color: AppColors.secondary_color,
         ),
       ),
     );
   }
+Widget _buildStepIcon(int step) {
+  bool isCurrent = (step - 1) == widget.currentStep;
+  bool isCompleted = (step - 1) < widget.currentStep;
 
-  Widget _buildStepIcon(int step) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8.0),
-      child: CircularPercentIndicator(
-        radius: 20.0,
-        lineWidth: 3.0,
-        percent: widget.currentStep >= step ? 1.0 : 0.0,
-        center: widget.currentStep >= step
-            ? Icon(Icons.check, color: Colors.white)
-            : Text(
-                '${step}/5',
-                style: TextStyle(color: Colors.white, fontSize: 12),
-              ),
-        progressColor: Colors.white,
-        backgroundColor: Color.fromRGBO(255, 255, 255, 0.2),
-      ),
-    );
-  }
+  Color color = isCurrent
+      ? AppColors.secondary_color
+      : isCompleted
+          ? Color(0XFF0024A5)
+          : Color(0XFF848484);
+
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8.0),
+    child: CircularPercentIndicator(
+      radius: 20.0,
+      lineWidth: 30,
+      percent: isCompleted || isCurrent ? 1.0 : 0.0,
+      center: isCompleted
+          ? Icon(Icons.check, color: Colors.white)
+          : Text(
+              '${step}/5',
+              style: TextStyle(color: Colors.white, fontSize: 12),
+            ),
+      progressColor: color,
+      backgroundColor: color,
+    ),
+  );
+}
+
+
 
   Widget _buildStepDivider(int step) {
     return Container(
       width: 50,
-      height: 5,
+      height: 4,
       decoration: BoxDecoration(
-          color: widget.currentStep > step
-              ? Colors.white
-              : Color.fromRGBO(255, 255, 255, 0.2)),
+          color: widget.currentStep >= step
+            ? Color(0XFF0024A5) : Color(0XFF848484)),
     );
   }
 
@@ -782,7 +698,7 @@ class NewverifyFormField extends StatefulWidget {
   String selectedValue;
   final Function(dynamic)? onChanged;
   final Color? titleColor;
-
+  final bool? isResubmit;
   NewverifyFormField({
     Key? key,
     required this.title,
@@ -791,7 +707,7 @@ class NewverifyFormField extends StatefulWidget {
     required this.controller,
     this.onChanged,
     this.titleColor,
-    required this.selectedValue,
+    required this.selectedValue, this.isResubmit,
   }) : super(key: key);
 
   @override
@@ -836,16 +752,28 @@ class _NewverifyFormFieldState extends State<NewverifyFormField> {
               decoration: InputDecoration(
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
-                  borderSide: BorderSide.none,
-                ),
-                fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+                                         border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+  ),
+                fillColor: Colors.white,
                 filled: true,
-                suffixIcon: Icon(Icons.keyboard_arrow_down),
+                suffixIcon: Icon(Icons.keyboard_arrow_down,color: Color(0XFF9BADE0),),
               ),
               readOnly: true,
-              onTap: () async {
+              onTap: 
+                widget.isResubmit == true
+      ? null // 👈 prevent opening bottom sheet
+      :
+              () async {
                 final result = await showModalBottomSheet(
                   isDismissible: false,
                   backgroundColor: Colors.transparent,

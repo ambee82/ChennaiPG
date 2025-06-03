@@ -127,7 +127,9 @@ class Enrolling {
       required this.initiate_role,
       required this.resubmitInfoList,
       this.room_category,
-      required this.resubmitcount});
+      required this.resubmitcount,
+      this.OwnerFirstName, this.OwnerLastrName, 
+      this.mobileNumber});
 
   final int? id;
   final String? startDate;
@@ -149,9 +151,13 @@ class Enrolling {
   final List<ResubmitInfo> resubmitInfoList;
   final int? resubmitcount;
    final String? cancelReason;
-
+  final String? OwnerFirstName;
+    final String? OwnerLastrName;
+     final String? mobileNumber;
   factory Enrolling.fromJson(Map<String, dynamic> json) {
     return Enrolling(
+        OwnerFirstName: json["first_name"],
+        OwnerLastrName: json["last_name"],
         id: json["id"],
         startDate: json["start_date"],
         endDate: json["end_date"],
@@ -178,7 +184,8 @@ class Enrolling {
                 json["resubmitinfo"]!.map((x) => ResubmitInfo.fromJson(x))),
         room_category: json["room_category"] ?? "",
         resubmitcount: json["resubmit_count"],
-        cancelReason: json["cancel_reason"]
+        cancelReason: json["cancel_reason"],
+        mobileNumber: json["mobile_no"]
         );
   }
 
@@ -195,7 +202,8 @@ class Enrolling {
         // "created_at": createdAt?.toIso8601String(),
         // "updated_at": updatedAt?.toIso8601String(),
         "property": property?.toJson(),
-        "cancel_reason":cancelReason
+        "cancel_reason":cancelReason,
+        "mobile_no" : mobileNumber
       };
 }
 

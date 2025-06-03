@@ -74,7 +74,7 @@ class Home {
   List<Amenities>? amenities;
   PropertyType? propertyTypes;
   List<ResubmitInfo>? resubmitInfoList;
-
+   String? reason;
   Home(
       {this.id,
       this.userId,
@@ -110,7 +110,8 @@ class Home {
       this.rejectReason,
       this.amenities,
       this.propertyTypes,
-      this.resubmitInfoList});
+      this.resubmitInfoList,
+      this.reason});
 
   Home.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -143,6 +144,7 @@ class Home {
     userCount = json['user_count'] ?? 0;
     isEnrolled = json["isEnrolled"] ?? false;
     rejectReason = json["reason"] ?? "";
+    reason = json["reason"] ?? "";
     propertyTypes = json["property_types"] == null
         ? null
         : PropertyType.fromJson(json["property_types"]);
@@ -411,7 +413,7 @@ class Commercial {
   List<Amenities>? amenities;
   List<ResubmitInfo>? resubmitInfoList;
   PropertyType? propertyTypes;
-
+ String? reason;
   Commercial(
       {this.id,
       this.userId,
@@ -447,7 +449,8 @@ class Commercial {
       this.media,
       this.amenities,
       this.propertyTypes,
-      this.resubmitInfoList});
+      this.resubmitInfoList,
+      this.reason});
 
   Commercial.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -481,6 +484,7 @@ class Commercial {
     isEnrolled = json["isEnrolled"];
     draftstep = json['draftstep'] ?? 0;
     rejectReason = json["reason"] ?? "";
+    reason = json["reason"] ?? "";
     propertyTypes = json["property_types"] == null
         ? null
         : PropertyType.fromJson(json["property_types"]);
@@ -604,6 +608,7 @@ class PayingGest {
     required this.media,
     // required this.addpropertyimage,
     required this.resubmitInfoList,
+    this.reason
   });
 
   final int? id;
@@ -630,6 +635,7 @@ class PayingGest {
   final List<Media> media;
   // final List<Addpropertyimage> addpropertyimage;
   List<ResubmitInfo>? resubmitInfoList;
+  String? reason;
 
   factory PayingGest.fromJson(Map<String, dynamic> json) {
     return PayingGest(
@@ -661,6 +667,7 @@ class PayingGest {
       overallRating: json["overall_rating"],
       userCount: json["user_count"],
       isEnrolled: json["isEnrolled"],
+      reason: json["reason"],
       location: json["location"] == null
           ? Location()
           : Location.fromJson(json["location"]),

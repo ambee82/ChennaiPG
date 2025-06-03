@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -65,7 +66,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
   TextEditingController dietController = TextEditingController();
   final List<String> phyChallengeList = ['Yes', 'No'];
   final List<String> jobTypesList = ['Employed', 'Business', 'Student'];
-  final List<String> occupantTypesList = ['Family', 'Bachelor', 'Female Tenants'];
+  final List<String> occupantTypesList = [
+    'Family',
+    'Bachelor',
+    'Female Tenants'
+  ];
   final List<String> dietList = ['Vegetarian', 'Non-Vegetarian', 'Flexitarian'];
   final List<String> vehicleList = ['Two-wheeler', 'Four-wheeler'];
   final List<String> genderList = ['Male', 'Female'];
@@ -250,11 +255,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
         .then((value) {
       if (value == 200) {
         _submittedBottomModel(context);
-      }
-       else if(value == 400){
-        widget.isResubmit == true && widget.resubmitCount >= 4 ? widget.onReSubmitCalculation!() : null;
-      }
-       else {
+      } else if (value == 400) {
+        widget.isResubmit == true && widget.resubmitCount >= 4
+            ? widget.onReSubmitCalculation!()
+            : null;
+      } else {
         Navigator.pop(context);
         Navigator.pushReplacement(
             context,
@@ -308,9 +313,9 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your second attempt. Please review all details carefully before submitting. You have 2 attempts remaining.";
+        return "This is your first attempt. Please review all details carefully before submitting. You have 2 attempts remaining.";
       case 2:
-        return "This is your third attempt. Please review all details carefully before submitting. You have one attempt remaining.";
+        return "This is your second attempt. Please review all details carefully before submitting. You have one attempt remaining.";
       case 3:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:
@@ -320,41 +325,39 @@ class _VerifyPreviewState extends State<VerifyPreview>
 
   @override
   Widget build(BuildContext context) {
-    return  Stack(
-            children: [
-              Container(
-                height: MediaQuery.sizeOf(context).height * 0.8,
-                width: MediaQuery.sizeOf(context).width * 0.90,
-                margin: EdgeInsets.only(
-                    top: MediaQuery.sizeOf(context).height * 0.05),
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(8),
-                  ),
-                ),
-                child:
-                 isLoading
+    return Stack(
+      children: [
+        Container(
+          height: MediaQuery.sizeOf(context).height * 0.8,
+          width: MediaQuery.sizeOf(context).width * 0.90,
+          margin:
+              EdgeInsets.only(top: MediaQuery.sizeOf(context).height * 0.05),
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.all(
+              Radius.circular(8),
+            ),
+          ),
+          child: isLoading
               ? Center(
                   child: CustomLoader(),
                 )
-              :
-                 Column(
+              : Column(
                   children: [
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: CloseButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
-                      ),
-                    ),
+                    // Align(
+                    //   alignment: Alignment.topRight,
+                    //   child: CloseButton(
+                    //     onPressed: () {
+                    //       Navigator.pop(context);
+                    //     },
+                    //   ),
+                    // ),
+
+                    SizedBox(height: 50),
                     Center(
-                      child: Text(
-                        "Tenant information",
-                        style: AppTextStyles.inputForm
-                      ),
+                      child: Text("Tenant information",
+                          style: AppTextStyles.inputForm),
                     ),
                     Expanded(
                       child: Padding(
@@ -368,6 +371,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                             // shrinkWrap: true,
                             children: [
                               NewverifyFormField(
+                                isResubmit: widget.isResubmit,
                                 selectedValue: jobStatus,
                                 title:
                                     'Employment status', // add result to jobStatus var
@@ -394,10 +398,8 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                             vertical: 5.0),
                                         child: Row(
                                           children: [
-                                            Text(
-                                              'Room type',
-                                              style: AppTextStyles.wowId()
-                                            ),
+                                            Text('Room type',
+                                                style: AppTextStyles.wowId()),
                                             Text(
                                               '*',
                                               style: GoogleFonts.nunito(
@@ -421,18 +423,36 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                     vertical: 14,
                                                     horizontal: 12),
                                             border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(12)),
-                                              borderSide: BorderSide.none,
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF)),
                                             ),
-                                            fillColor: Color.fromRGBO(
-                                                217, 217, 217, 0.2),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF)),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF),
+                                                  width: 2),
+                                            ),
+                                            fillColor: Colors.white,
                                             filled: true,
-                                            suffixIcon:
-                                                Icon(Icons.keyboard_arrow_down),
+                                            suffixIcon: Icon(
+                                              Icons.keyboard_arrow_down,
+                                              color: Color(0XFFC7D5FF),
+                                            ),
                                           ),
                                           readOnly: true,
-                                          onTap: () async {
+                                          onTap: widget.isResubmit == true
+      ? null // 👈 prevent opening bottom sheet
+      :
+                                          () async {
                                             final result =
                                                 await showModalBottomSheet(
                                               backgroundColor:
@@ -628,10 +648,8 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                             vertical: 5.0),
                                         child: Row(
                                           children: [
-                                            Text(
-                                              'Room type',
-                                              style: AppTextStyles.wowId()
-                                            ),
+                                            Text('Room type',
+                                                style: AppTextStyles.wowId()),
                                             Text(
                                               '*',
                                               style: GoogleFonts.nunito(
@@ -655,18 +673,36 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                     vertical: 14,
                                                     horizontal: 12),
                                             border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(12)),
-                                              borderSide: BorderSide.none,
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF)),
                                             ),
-                                            fillColor: Color.fromRGBO(
-                                                217, 217, 217, 0.2),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF)),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF),
+                                                  width: 2),
+                                            ),
+                                            fillColor: Colors.white,
                                             filled: true,
-                                            suffixIcon:
-                                                Icon(Icons.keyboard_arrow_down),
+                                            suffixIcon: Icon(
+                                              Icons.keyboard_arrow_down,
+                                              color: Color(0XFF9BADE0),
+                                            ),
                                           ),
                                           readOnly: true,
-                                          onTap: () async {
+                                          onTap: widget.isResubmit == true
+      ? null // 👈 prevent opening bottom sheet
+      :
+                                          () async {
                                             final result =
                                                 await showModalBottomSheet(
                                               backgroundColor:
@@ -877,6 +913,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               // ),
                               if (_isPG)
                                 NewverifyFormField(
+                                  isResubmit: widget.isResubmit,
                                   title:
                                       'Gender', // add result to occupantType var
                                   isMandatory: true,
@@ -891,6 +928,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 ),
                               if (!_isPG)
                                 NewverifyFormField(
+                                  isResubmit: widget.isResubmit,
                                   title:
                                       'Occupant type', // add result to occupantType var
                                   isMandatory: true,
@@ -936,7 +974,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                       'Above 18 years',
                                       style: GoogleFonts.nunito(
                                           color: AppColors.secondary_color,
-                                          fontSize: 14,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     )
                                   ],
@@ -946,9 +984,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                   padding: const EdgeInsets.symmetric(
                                       vertical: 10.0),
                                   child: _buildCounterWidget(
+                                    isResubmit: widget.isResubmit,
                                     title: 'Adults',
                                     count: adultCount,
-                                    onIncrement: () {
+                                    onIncrement: 
+                                    () {
                                       setState(() {
                                         adultCount++;
                                       });
@@ -962,13 +1002,13 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                     },
                                   ),
                                 ),
-                              if (!_isPG)
-                                Visibility(
-                                  visible: ocupantType == 'Family',
-                                  child: SizedBox(
-                                    height: 10,
-                                  ),
-                                ),
+                              // if (!_isPG)
+                              //   Visibility(
+                              //     visible: ocupantType == 'Family',
+                              //     child: SizedBox(
+                              //       height: 10,
+                              //     ),
+                              //   ),
                               if (!_isPG)
                                 Visibility(
                                   visible: ocupantType == 'Family',
@@ -978,7 +1018,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                       'Below 18 years',
                                       style: GoogleFonts.nunito(
                                           color: AppColors.secondary_color,
-                                          fontSize: 14,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w500),
                                     ),
                                   ),
@@ -990,6 +1030,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                     padding: const EdgeInsets.symmetric(
                                         vertical: 10.0),
                                     child: _buildCounterWidget(
+                                      isResubmit: widget.isResubmit,
                                       title: 'Kids',
                                       count: kidsCount,
                                       onIncrement: () {
@@ -1023,6 +1064,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               //   ),
                               if (!_isPG)
                                 NewverifyFormField(
+                                  isResubmit: widget.isResubmit,
                                   title:
                                       'Food preference', // add result to occupantType var
                                   isMandatory: true,
@@ -1069,18 +1111,36 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                     vertical: 14,
                                                     horizontal: 12),
                                             border: OutlineInputBorder(
-                                              borderRadius: BorderRadius.all(
-                                                  Radius.circular(12)),
-                                              borderSide: BorderSide.none,
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF)),
                                             ),
-                                            fillColor: Color.fromRGBO(
-                                                217, 217, 217, 0.2),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF)),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
+                                              borderSide: const BorderSide(
+                                                  color: Color(0XFFC7D5FF),
+                                                  width: 2),
+                                            ),
+                                            fillColor: Colors.white,
                                             filled: true,
-                                            suffixIcon:
-                                                Icon(Icons.keyboard_arrow_down),
+                                            suffixIcon: Icon(
+                                              Icons.keyboard_arrow_down,
+                                              color: Color(0XFF9BADE0),
+                                            ),
                                           ),
                                           readOnly: true,
-                                          onTap: () async {
+                                          onTap: widget.isResubmit == true
+      ? null // 👈 prevent opening bottom sheet
+      :
+                                          () async {
                                             final result =
                                                 await showModalBottomSheet(
                                               backgroundColor:
@@ -1276,9 +1336,10 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                     child: TextFormField(
                                       textInputAction: TextInputAction.done,
                                       initialValue: additionalInformation,
-                                      // enabled: widget.isFreeze,
+                                       enabled: widget.isResubmit == false,
                                       maxLines: 3,
-                                      onChanged: (value) {
+                                      onChanged:
+                                       (value) {
                                         setState(() {
                                           additionalInformation = value;
                                         });
@@ -1288,14 +1349,27 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                             RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
                                       ],
                                       decoration: InputDecoration(
-                                        fillColor:
-                                            Color.fromRGBO(217, 217, 217, 0.2),
+                                        fillColor: Colors.white,
                                         filled: true,
                                         hintText: "Enter here...",
-                                        enabledBorder: OutlineInputBorder(
-                                          borderSide: BorderSide.none,
+                                        border: OutlineInputBorder(
                                           borderRadius:
-                                              BorderRadius.circular(12.0),
+                                              BorderRadius.circular(5),
+                                          borderSide: const BorderSide(
+                                              color: Color(0XFFC7D5FF)),
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          borderSide: const BorderSide(
+                                              color: Color(0XFFC7D5FF)),
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          borderSide: const BorderSide(
+                                              color: Color(0XFFC7D5FF),
+                                              width: 2),
                                         ),
                                       ),
                                     ),
@@ -1341,14 +1415,27 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                               RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
                                         ],
                                         decoration: InputDecoration(
-                                          fillColor: Color.fromRGBO(
-                                              217, 217, 217, 0.2),
+                                          fillColor: Colors.white,
                                           filled: true,
                                           hintText: "Enter here...",
-                                          enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide.none,
+                                          border: OutlineInputBorder(
                                             borderRadius:
-                                                BorderRadius.circular(12.0),
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF)),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF)),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF),
+                                                width: 2),
                                           ),
                                         ),
                                       ),
@@ -1361,65 +1448,161 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 10),
                                   child: Text(
-                                    "Note : ${_getResubmitMessage(widget.resubmitCount)}",
-                                    style: AppTextStyles.inputForm
-                                  ),
+                                      "Note : ${_getResubmitMessage(widget.resubmitCount)}",
+                                      style: AppTextStyles.inputForm),
                                 ),
+                              SizedBox(
+                                height: 20,
+                              )
+                              // SvgPicture.asset('assets/login_bg1.svg'),
                             ],
                           ),
                         ),
                       ),
                     ),
                     if (!_isKeyboardVisible)
-                      SingleButton(
-                        title: "Submit",
-                        onPress: () {
-                          KeyboardUtil.hideKeyboard(context);
-                          if (jobStatus == "") {
-                            SnackBarUtils.showErrorSnackBar(context,
-                                "Please select the Employment status ");
-                          } else if (!_isPG && ocupantType == "") {
-                            SnackBarUtils.showErrorSnackBar(
-                                context, "Please select the occupant type");
-                          } else if (!_isPG && adultCount == 0) {
-                            SnackBarUtils.showErrorSnackBar(
-                                context, "Please add the adult count");
-                          } else if (!_isPG && dietryPrefrence == "") {
-                            SnackBarUtils.showErrorSnackBar(
-                                context, "Please select the Food preference");
-                          } else if (_isPG && selectedRoomCategories.isEmpty) {
-                            SnackBarUtils.showErrorSnackBar(
-                                context, "Please select the room categories");
-                          } else if (_isPG && gender == "") {
-                            SnackBarUtils.showErrorSnackBar(
-                                context, "Please select the gender");
-                          } else {
-                            _agreeBottomModel(context);
-                          }
-                        },
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            child: Card(
+                              elevation: 10.0,
+                              child: Container(
+                                height: 53,
+                                width: 130,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25, vertical: 0),
+                                decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(8)),
+                                    color: Colors.white,
+                                    border: Border.all(
+                                        color: AppColors.secondary_color,
+                                        width: 2.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                          color: Colors.black.withOpacity(0.3),
+                                          blurRadius: 1)
+                                    ]),
+                                child: Center(
+                                  child: Text('Back',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 18,
+                                        color: AppColors.secondary_color,
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                ),
+                              ),
+                            ),
+                          ),
+                          InkWell(
+                            onTap: () async {
+                              KeyboardUtil.hideKeyboard(context);
+                              if (jobStatus == "") {
+                                SnackBarUtils.showErrorSnackBar(context,
+                                    "Please select the Employment status ");
+                              } else if (!_isPG && ocupantType == "") {
+                                SnackBarUtils.showErrorSnackBar(
+                                    context, "Please select the occupant type");
+                              } else if (!_isPG && adultCount == 0) {
+                                SnackBarUtils.showErrorSnackBar(
+                                    context, "Enter the number of adults");
+                              } else if (!_isPG && dietryPrefrence == "") {
+                                SnackBarUtils.showErrorSnackBar(context,
+                                    "Please select the Food preference");
+                              } else if (_isPG &&
+                                  selectedRoomCategories.isEmpty) {
+                                SnackBarUtils.showErrorSnackBar(context,
+                                    "Please select the room categories");
+                              } else if (_isPG && gender == "") {
+                                SnackBarUtils.showErrorSnackBar(
+                                    context, "Please select the gender");
+                              } else {
+                                _agreeBottomModel(context);
+                              }
+                            },
+                            child: Card(
+                              elevation: 10.0,
+                              child: Container(
+                                height: 53,
+                                width: 140,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 25, vertical: 0),
+                                decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(8)),
+                                    color: AppColors.secondary_color,
+                                    border: Border.all(
+                                        color: AppColors.secondary_color, width: 2.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                          color: Colors.black.withOpacity(0.3),
+                                          blurRadius: 1)
+                                    ]),
+                                child: Center(
+                                  child: Text('Submit',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 18,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
+
+                    // SingleButton(
+                    //   title: "Submit",
+                    //   onPress: () {
+                    //   KeyboardUtil.hideKeyboard(context);
+                    //   if (jobStatus == "") {
+                    //     SnackBarUtils.showErrorSnackBar(context,
+                    //         "Please select the Employment status ");
+                    //   } else if (!_isPG && ocupantType == "") {
+                    //     SnackBarUtils.showErrorSnackBar(
+                    //         context, "Please select the occupant type");
+                    //   } else if (!_isPG && adultCount == 0) {
+                    //     SnackBarUtils.showErrorSnackBar(
+                    //         context, "Please add the adult count");
+                    //   } else if (!_isPG && dietryPrefrence == "") {
+                    //     SnackBarUtils.showErrorSnackBar(
+                    //         context, "Please select the Food preference");
+                    //   } else if (_isPG && selectedRoomCategories.isEmpty) {
+                    //     SnackBarUtils.showErrorSnackBar(
+                    //         context, "Please select the room categories");
+                    //   } else if (_isPG && gender == "") {
+                    //     SnackBarUtils.showErrorSnackBar(
+                    //         context, "Please select the gender");
+                    //   } else {
+                    //     _agreeBottomModel(context);
+                    //   }
+                    // },
+                    // ),
                   ],
                 ),
-              ),
-              Positioned(
-                top: 5,
-                left: MediaQuery.sizeOf(context).width * 0.35,
-                child: CircleAvatar(
-                  radius: 40,
-                  backgroundColor: Colors.grey.withOpacity(0.6),
-                  child: CircleAvatar(
-                    radius: 35,
-                    backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                    // backgroundImage: CachedNetworkImageProvider(url),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(45),
-                      child:
-                       isLoading
-              ? Center(
-                  child:SizedBox.shrink(),
-                )
-              :
-                       CachedNetworkImage(
+        ),
+        Positioned(
+          top: 5,
+          left: MediaQuery.sizeOf(context).width * 0.35,
+          child: CircleAvatar(
+            radius: 40,
+            backgroundColor: Colors.grey.withOpacity(0.6),
+            child: CircleAvatar(
+              radius: 35,
+              backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+              // backgroundImage: CachedNetworkImageProvider(url),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(45),
+                child: isLoading
+                    ? Center(
+                        child: SizedBox.shrink(),
+                      )
+                    : CachedNetworkImage(
                         imageUrl:
                             "${profile!.data!.userdetails!.profileImages!}",
                         fit: BoxFit.fitWidth,
@@ -1428,12 +1611,12 @@ class _VerifyPreviewState extends State<VerifyPreview>
                           color: Colors.white,
                         ),
                       ),
-                    ),
-                  ),
-                ),
               ),
-            ],
-          );
+            ),
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildCounterWidget({
@@ -1441,6 +1624,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
     required int count,
     required VoidCallback onIncrement,
     required VoidCallback onDecrement,
+     bool? isResubmit,
   }) {
     return Column(
       children: [
@@ -1448,33 +1632,34 @@ class _VerifyPreviewState extends State<VerifyPreview>
           width: MediaQuery.sizeOf(context).width,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12.0),
-            color: Color.fromRGBO(217, 217, 217, 0.2),
+            color: Colors.white,
           ),
           padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('$title  ',
-                  textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500, color: Colors.black)),
               Row(
                 mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   InkWell(
-                    onTap: onDecrement,
+                    onTap: isResubmit == true ? null : onDecrement,
                     child: Container(
+                      padding: EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          border:
-                              Border.all(color: Colors.black.withOpacity(0.5)),
+                          color: Color(0XFFDBE3FF),
+                          borderRadius: BorderRadius.circular(30),
+                          // border:
+                          //     Border.all(color: Colors.black.withOpacity(0.5)),
                           shape: BoxShape.rectangle),
                       child: Icon(
                         Icons.remove,
                         size: 20,
+                        color: AppColors.secondary_color,
                       ),
                     ),
                   ),
+                  SizedBox(width: 10),
                   Padding(
                     padding: EdgeInsets.symmetric(
                         horizontal: MediaQuery.sizeOf(context).width * 0.02),
@@ -1485,21 +1670,38 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               fontWeight: FontWeight.w500, color: Colors.grey)),
                     ),
                   ),
+                  SizedBox(width: 10),
                   InkWell(
-                    onTap: onIncrement,
+                    onTap: isResubmit == true ? null : onIncrement,
                     child: Container(
+                      padding: EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(4),
-                          border:
-                              Border.all(color: Colors.black.withOpacity(0.5)),
+                          color: Color(0XFFDBE3FF),
+                          borderRadius: BorderRadius.circular(30),
+                          // border:
+                          //     Border.all(color: Colors.black.withOpacity(0.5)),
                           shape: BoxShape.rectangle),
                       child: Icon(
                         Icons.add,
                         size: 20,
+                        color: AppColors.secondary_color,
                       ),
                     ),
                   ),
                 ],
+              ),
+              Container(
+                width: 80,
+                padding: EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Color(0XFFDBE3FF),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: Text('$title  ',
+                    textAlign: TextAlign.center,
+                    textScaleFactor: 1.2,
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.black)),
               ),
             ],
           ),

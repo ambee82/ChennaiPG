@@ -122,18 +122,15 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
       isLoading = true;
     });
     SharedPreferences prefs = await SharedPreferences.getInstance();
-     String? subscribedPlansJson = prefs.getString('subscribed_plans');
-     if (subscribedPlansJson != null && subscribedPlansJson.isNotEmpty) {
+    String? subscribedPlansJson = prefs.getString('subscribed_plans');
+    if (subscribedPlansJson != null && subscribedPlansJson.isNotEmpty) {
       try {
         Map<String, dynamic> subscribedPlans = jsonDecode(subscribedPlansJson);
         setState(() {
           planname = subscribedPlans['name'] ?? '';
         });
-
-     
       } catch (e) {
         print("Error decoding subscribed_plans: $e");
-     
       }
     }
 
@@ -185,33 +182,32 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
   Widget build(BuildContext context) {
     // print("gettibjsbdjhjhddw===>${widget.roomCategory}");
     //  _getDates();
-    return  Container(
-            // height: MediaQuery.sizeOf(context).height * 0.8,
-            width: MediaQuery.sizeOf(context).width * 0.90,
-            // margin: EdgeInsets.only(
-            //     top: MediaQuery.sizeOf(context).height * 0.05),
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.all(
-                Radius.circular(8),
-              ),
-            ),
-            child:
-          
-             SingleChildScrollView(
-              padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewInsets.bottom),
-              child:
-                isLoading
-              ? SizedBox(
+    return Container(
+      // height: MediaQuery.sizeOf(context).height * 0.8,
+      width: MediaQuery.sizeOf(context).width * 0.90,
+      // margin: EdgeInsets.only(
+      //     top: MediaQuery.sizeOf(context).height * 0.05),
+      padding: EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+            colors: [Colors.white, Color(0XFFE9EEFF)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight),
+        borderRadius: BorderRadius.all(
+          Radius.circular(8),
+        ),
+      ),
+      child: SingleChildScrollView(
+        padding:
+            EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        child: isLoading
+            ? SizedBox(
                 height: MediaQuery.sizeOf(context).height * 0.65,
                 child: Center(
-                    child: CustomLoader(),
-                  ),
+                  child: CustomLoader(),
+                ),
               )
-              :
-               Column(
+            : Column(
                 // shrinkWrap: true,
                 children: [
                   // SizedBox(
@@ -239,8 +235,10 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                                   child: CachedNetworkImage(
                                     imageUrl:
                                         "${userDetails!.data!.userdetails!.profileImages ?? ""}",
-                                    errorWidget: (context, url, error) =>
-                                        Icon(Icons.person,color: Colors.white,),
+                                    errorWidget: (context, url, error) => Icon(
+                                      Icons.person,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -273,7 +271,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                               height: 7,
                             ),
                             Text(
-                              "${userDetails!.data!.userdetails!.whoweId}",
+                              "ID:${userDetails!.data!.userdetails!.whoweId}",
                               style: AppTextStyles.paragraph14Black,
                             ),
                             SizedBox(
@@ -313,7 +311,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                         children: [
                           Text(
                             "Enrollment start date",
-                           style: AppTextStyles.depositText,
+                            style: AppTextStyles.depositText,
                           ),
                           Text(
                             '*',
@@ -358,7 +356,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                         children: [
                           Text(
                             "Enrollment end date",
-                           style: AppTextStyles.depositText,
+                            style: AppTextStyles.depositText,
                           ),
                           Text(
                             '*',
@@ -402,7 +400,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       alignment: Alignment.centerLeft,
                       child: Text(
                         "Plan Type",
-                       style: AppTextStyles.depositText,
+                        style: AppTextStyles.depositText,
                       ),
                     ),
                   ),
@@ -446,8 +444,10 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       alignment: Alignment.centerLeft,
                       child: Padding(
                         padding: const EdgeInsets.only(left: 12),
-                        child: Text('Resubmit reason (if any)',
-                          style: AppTextStyles.depositText,),
+                        child: Text(
+                          'Resubmit reason (if any)',
+                          style: AppTextStyles.depositText,
+                        ),
                       ),
                     ),
                   if (widget.isResubmit != null && widget.isResubmit!)
@@ -498,7 +498,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       padding: const EdgeInsets.symmetric(vertical: 10),
                       child: Text(
                         "Note : ${_getResubmitMessage(widget.resubmitCount)}",
-                       style: AppTextStyles.heading16,
+                        style: AppTextStyles.heading16,
                       ),
                     )
                   else
@@ -506,33 +506,190 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       width: MediaQuery.of(context).size.width * 0.89,
                       child: Text(
                         'Note : By clicking Submit, I confirm that I have reviewed and discussed all property details with the concerned person, and I agree to proceed with the enrollment process',
-                       style: AppTextStyles.paragraph14Black,
+                        style: AppTextStyles.paragraph14Black,
                       ),
                     ),
                   SizedBox(
                     height: 15,
                   ),
-                  SingleButton(
-                      title: "Submit",
-                      onPress: () {
-                        if (widget.startDateController.text != "" &&
-                            widget.endDateController.text != "" &&
-                            ((DateFormat('dd | MM | yyyy').parse(
-                                    widget.endDateController.text.toString()))
-                                .isBefore(DateFormat('dd | MM | yyyy').parse(
-                                    widget.startDateController.text
-                                        .toString()))))
-                          SnackBarUtils.showErrorSnackBar(context,
-                              "The end date is earlier than start date");
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Icon(
+                              Icons.warning_amber_outlined,
+                              size: 20,
+                              color: Color(0XFFFF9E14),
+                            ),
+                            Text(
+                              "Caution:",
+                              textAlign: TextAlign.left,
+                              style: AppTextStyles.heading16,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
 
-                        // _saveDates();
-                        else
-                          widget.onSubmit();
-                      })
+                  SizedBox(
+                    height: 10,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Be aware of common scams:",
+                          textAlign: TextAlign.left,
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 14,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.remove_circle_outline_outlined,
+                                size: 15,
+                              ),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Text(
+                                "Enrollment fees",
+                                textAlign: TextAlign.left,
+                                style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.remove_circle_outline_outlined,
+                                size: 15,
+                              ),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Text(
+                                "Property visit charges",
+                                textAlign: TextAlign.left,
+                                style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(left: 12),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.remove_circle_outline_outlined,
+                                size: 15,
+                              ),
+                              SizedBox(
+                                width: 5,
+                              ),
+                              Text(
+                                "Refundable enrollment deposits",
+                                textAlign: TextAlign.left,
+                                style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  // SingleButton(
+                  //     title: "Submit",
+                  //     onPress: () {
+                  // if (widget.startDateController.text != "" &&
+                  //     widget.endDateController.text != "" &&
+                  //     ((DateFormat('dd | MM | yyyy').parse(
+                  //             widget.endDateController.text.toString()))
+                  //         .isBefore(DateFormat('dd | MM | yyyy').parse(
+                  //             widget.startDateController.text
+                  //                 .toString()))))
+                  //   SnackBarUtils.showErrorSnackBar(context,
+                  //       "The end date is earlier than start date");
+
+                  // // _saveDates();
+                  // else
+                  //   widget.onSubmit();
+                  //     })
+                  InkWell(
+                    onTap: () async {
+                      if (widget.startDateController.text != "" &&
+                          widget.endDateController.text != "" &&
+                          ((DateFormat('dd | MM | yyyy').parse(
+                                  widget.endDateController.text.toString()))
+                              .isBefore(DateFormat('dd | MM | yyyy').parse(
+                                  widget.startDateController.text.toString()))))
+                        SnackBarUtils.showErrorSnackBar(
+                            context, "The end date is earlier than start date");
+
+                      // _saveDates();
+                      else
+                        widget.onSubmit();
+                    },
+                    child: Card(
+                      elevation: 10.0,
+                      child: Container(
+                        height: 53,
+                        width: 140,
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 25, vertical: 0),
+                        decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(8)),
+                            color: const Color(0XFFFF9E14),
+                            border: Border.all(
+                                color: Color(0XFFFF9E14), width: 2.0),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 1)
+                            ]),
+                        child: Center(
+                          child: Text('Submit',
+                              style: GoogleFonts.nunito(
+                                fontSize: 18,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              )),
+                        ),
+                      ),
+                    ),
+                  ),
                 ],
               ),
-            ),
-          );
+      ),
+    );
   }
 
   getStartDate() {
@@ -630,7 +787,7 @@ class _MyNewDateFieldState extends State<MyNewDateField> {
           contentPadding: EdgeInsets.symmetric(vertical: 15, horizontal: 15),
           isCollapsed: false,
           filled: true,
-          fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+          fillColor: Colors.white,
           hintText: widget.placeholder,
           errorText: _isValid
               ? null
@@ -652,7 +809,10 @@ class _MyNewDateFieldState extends State<MyNewDateField> {
                                   .secondary_color, // header background color
                               onPrimary: Colors.white, // header text color
                               onSurface: Colors.black, // body text color
-                            ), dialogTheme: DialogThemeData(backgroundColor: Colors.white), // background color of the dialog
+                            ),
+                            dialogTheme: DialogThemeData(
+                                backgroundColor: Colors
+                                    .white), // background color of the dialog
                           ),
                           child: child!,
                         );
@@ -675,8 +835,17 @@ class _MyNewDateFieldState extends State<MyNewDateField> {
               fontWeight: FontWeight.w600,
               color: Colors.black.withOpacity(0.6)),
           border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide.none),
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+          ),
           counterText: '',
         ),
         onChanged: (value) {

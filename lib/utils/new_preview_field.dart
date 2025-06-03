@@ -29,8 +29,9 @@ class _NewPreviewFieldState extends State<NewPreviewField> {
           padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
           width: MediaQuery.sizeOf(context).width,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: Color(0xffD9D9D9).withOpacity(0.3),
+            borderRadius: BorderRadius.circular(7),
+            color: Colors.white,
+            border: Border.all(color: Color(0XFFC7D5FF),width: 1.5),
           ),
           child: Text(
             widget.value,

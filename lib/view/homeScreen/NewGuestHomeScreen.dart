@@ -11,6 +11,7 @@ import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
@@ -23,6 +24,7 @@ import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 
 import 'package:who_we/view/notification_screen.dart';
 import 'package:who_we/view/property_listing.dart';
+import 'package:who_we/view/propertydetails.dart';
 import 'package:who_we/view/sample_sidemenu.dart';
 
 import 'package:who_we/widgets/caraousalLoader.dart';
@@ -465,10 +467,36 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                 //     ],
                 //   ),
                 // ),
-                Container(
-                    padding: EdgeInsets.symmetric(horizontal:10),
-                    //height: MediaQuery.of(context).size.height * 0.12,
-                    child: HorizontalTimeline()),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                     Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8),
+                      child: Text(
+                      'How hovee Rent works',
+                      style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.px,
+                          color: Colors.black,
+                        )
+                                        ),
+                    ),
+                    Container(
+                        padding: EdgeInsets.symmetric(horizontal:10),
+                        //height: MediaQuery.of(context).size.height * 0.12,
+                        decoration: BoxDecoration(
+                           image: DecorationImage(
+                               colorFilter: ColorFilter.mode(
+                              Colors.white.withOpacity(0.4), // Adjust opacity to make it lighter
+                              BlendMode.srcATop,
+                            ),
+                                  image: AssetImage("assets/home_bg.jpg",),
+                                 // fit: BoxFit.contain,
+                                ),
+                        ),
+                        child: HorizontalTimeline()),
+                  ],
+                ),
                  //zedBox(height: 5),
 
                Container(
@@ -508,7 +536,7 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
     ),
           const SizedBox(width: 10),
           Image.asset(
-                  'assets/guest_phone.png', // <-- your house image asset
+                  'assets/List_your_property_side_image.png', // <-- your house image asset
                   fit: BoxFit.cover,
                   height  : 35
                 ),
@@ -532,18 +560,18 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Text(
-                                'Discover Rentals Nearby',
+                                'Explore Rentals Nearby',
                                 style: AppTextStyles.heading18,
                               ),
                               // InkWell(
                               //   onTap: () {
-                              //     Navigator.push(
-                              //         context,
-                              //         MaterialPageRoute(
-                              //             builder: (context) => PropertyListing(
-                              //                   userType: 0,
-                              //                   currentlocation: cityName!,
-                              //                 )));
+                                  // Navigator.push(
+                                  //     context,
+                                  //     MaterialPageRoute(
+                                  //         builder: (context) => PropertyListing(
+                                  //               userType: 0,
+                                  //               currentlocation: cityName!,
+                                  //             )));
                               //   },
                               //   child: Text(
                               //     'See all',
@@ -573,11 +601,12 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                                   width: MediaQuery.sizeOf(context).width * 0.7,
                                   child: InkWell(
                                     onTap: () {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (context) =>
-                                                  LoginSignup()));
+                                          Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => LoginSignup(
+                  
+                                              )));
                                     },
                                     child: NewNearbyContainer(
                                       isFavourite: isFav,
@@ -646,7 +675,7 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                 Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Text(
-                    'Customer experiences',
+                    'From Our Users',
                     style: AppTextStyles.homeHeading,
                   ),
                 ),
@@ -658,9 +687,9 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30),
-                    child: SvgPicture.asset(
-                      "assets/bottommenu/App-Bottom-Design_final.svg",
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.asset(
+                      "assets/App-Bottom-Design_final.png",
                       fit: BoxFit.fill,
                     ),
                   ),
@@ -764,7 +793,7 @@ class SampleHeader extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "Hi, Looking for rentals in ",
+                        "Hi, Looking for a place in",
                         style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                       ),
                       Row(
@@ -788,7 +817,11 @@ class SampleHeader extends StatelessWidget {
                           ),
                           Text(
                             '$currentLocation',
-                            style: AppTextStyles.locationHome,
+                            style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 16,
+    color: AppColors.secondary_color,
+  ),
                           ),
                         ],
                       ),
@@ -823,22 +856,28 @@ class SampleHeader extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 8.0, right: 8.0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   _buildTab(
-                    icon: Icons.home_rounded,
+                    image: 'assets/Home_Icon_before_selection.svg',
                     label: "Home",
                     selected: selectedTab == "Home",
                     onTap: () => onTabTap("Home"),
                   ),
+                  SizedBox(
+                    width: 8
+                  ),
                   _buildTab(
-                    icon: Icons.apartment,
+                    image: 'assets/Commercial_Icon_before_selection.svg',
                     label: "Commercial",
                     selected: selectedTab == "Commercial",
                     onTap: () => onTabTap("Commercial"),
                   ),
+                   SizedBox(
+                    width: 8,
+                  ),
                   _buildTab(
-                    icon: Icons.business,
+                    image: 'assets/PG_Icon_before_selection.svg',
                     label: "PG",
                     selected: selectedTab == "PG",
                     onTap: () => onTabTap("PG"),
@@ -876,14 +915,6 @@ class SampleHeader extends StatelessWidget {
                 ),
                 right: BorderSide.none, // No bottom border
               ),
-                    // boxShadow: [
-                    //   BoxShadow(
-                    //     color: Colors.grey.withOpacity(0.5),
-                    //     spreadRadius: 5,
-                    //     blurRadius: 7,
-                    //     offset: Offset(0, 3), // changes position of shadow
-                    //   ),
-                    // ],
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -981,7 +1012,7 @@ class SampleHeader extends StatelessWidget {
   }
 
   Widget _buildTab({
-    required IconData icon,
+    required String image,
     required String label,
     required bool selected,
     required VoidCallback onTap,
@@ -1011,14 +1042,15 @@ class SampleHeader extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
-              icon,
-              color: selected
-                  ? Colors.white
-                  : AppColors
-                      .secondary_color, // Use AppColors.secondary_color if needed
-              size: 20,
-            ),
+            // Icon(
+            //   icon,
+            //   color: selected
+            //       ? Colors.white
+            //       : AppColors
+            //           .secondary_color, // Use AppColors.secondary_color if needed
+            //   size: 20,
+            // ),
+            SvgPicture.asset(image,color: selected ? Colors.white : AppColors.secondary_color,),
             const SizedBox(width: 6),
             Text(
               label,

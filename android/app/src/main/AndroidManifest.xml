@@ -2,7 +2,7 @@
  xmlns:tools="http://schemas.android.com/tools"
     package="com.shersi.hoveerent">
 >
-    <application android:label="hovee rent"  android:usesCleartextTraffic="true" android:icon="@mipmap/ic_launcher" android:enableOnBackInvokedCallback="true">
+    <application android:label="hovee Rent"  android:usesCleartextTraffic="true" android:icon="@mipmap/ic_launcher" android:enableOnBackInvokedCallback="true">
         <meta-data android:name="com.google.android.geo.API_KEY"
                android:value="AIzaSyBwFKlAeowAJPrM5-sre9KcnuL_8c2Jk_8"/>
                        <provider

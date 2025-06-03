@@ -103,28 +103,28 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
       }
     }
 
-    return   Stack(
-            children: [
-              Container(
-                height: MediaQuery.sizeOf(context).height * 0.8,
-                width: MediaQuery.sizeOf(context).width * 0.90,
-                margin: EdgeInsets.only(
-                    top: MediaQuery.sizeOf(context).height * 0.05),
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(8),
-                  ),
-                ),
-                child:
-                
-                isLoading
+    return Stack(
+      children: [
+        Container(
+          height: MediaQuery.sizeOf(context).height * 0.8,
+          width: MediaQuery.sizeOf(context).width * 0.90,
+          margin:
+              EdgeInsets.only(top: MediaQuery.sizeOf(context).height * 0.05),
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+                colors: [Colors.white, Color(0XFFE9EEFF)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight),
+            borderRadius: BorderRadius.all(
+              Radius.circular(8),
+            ),
+          ),
+          child: isLoading
               ? Center(
                   child: CustomLoader(),
                 )
-              :
-                 Padding(
+              : Padding(
                   padding: EdgeInsets.only(
                       bottom: MediaQuery.of(context).viewInsets.bottom),
                   child: SingleChildScrollView(
@@ -146,6 +146,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         ),
                         SizedBox(height: 12),
                         VerifyTextField(
+                          isResubmit: widget.isResubmit,
                           title: 'Business name',
                           hintText: 'Enter here...',
                           controller: bnameController,
@@ -154,6 +155,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         ),
                         SizedBox(height: 12),
                         VerifyTextField(
+                          isResubmit: widget.isResubmit,
                           title: 'Business type',
                           hintText: 'Enter here...',
                           controller: btypeController,
@@ -162,6 +164,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         ),
                         SizedBox(height: 12),
                         VerifyTextField(
+                          isResubmit: widget.isResubmit,
                           title: 'Business registration number',
                           hintText: 'Enter here...',
                           controller: bnumberController,
@@ -170,6 +173,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         ),
                         SizedBox(height: 12),
                         VerifyTextField(
+                          isResubmit: widget.isResubmit,
                           title: 'Additional information (if any)',
                           hintText: 'Enter here...',
                           controller: binfoController,
@@ -243,59 +247,59 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                top: 5,
-                left: MediaQuery.sizeOf(context).width * 0.35,
-                child: CircleAvatar(
-                  radius: 40,
-                  backgroundColor:Colors.grey.withOpacity(0.75),
-                  child: CircleAvatar(
-                    radius: 35,
-                    backgroundColor:AppColors.secondary_color.withOpacity(0.8) ,
-                    // backgroundImage: CachedNetworkImageProvider(url),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(45),
-                      child:
-                      isLoading
-              ? Center(
-                  child: SizedBox.shrink(),
-                )
-              :
-                       CachedNetworkImage(
+        ),
+        Positioned(
+          top: 5,
+          left: MediaQuery.sizeOf(context).width * 0.35,
+          child: CircleAvatar(
+            radius: 40,
+            backgroundColor: Colors.grey.withOpacity(0.75),
+            child: CircleAvatar(
+              radius: 35,
+              backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+              // backgroundImage: CachedNetworkImageProvider(url),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(45),
+                child: isLoading
+                    ? Center(
+                        child: SizedBox.shrink(),
+                      )
+                    : CachedNetworkImage(
                         imageUrl:
                             "${viewProf!.data!.userdetails!.profileImages!}",
                         fit: BoxFit.fitWidth,
-                        errorWidget: (context, url, error) =>
-                            Icon(Icons.person,color: Colors.white,),
+                        errorWidget: (context, url, error) => Icon(
+                          Icons.person,
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                  ),
-                ),
               ),
-              // Positioned(
-              //   top: 5,
-              //   left: MediaQuery.sizeOf(context).width * 0.35,
-              //   child: CircleAvatar(
-              //     radius: 40,
-              //     backgroundColor: Colors.white.withOpacity(0.5),
-              //     child: CircleAvatar(
-              //       radius: 35,
-              //       child: ClipRRect(
-              //         borderRadius: BorderRadius.circular(45),
-              //         child: CachedNetworkImage(
-              //           imageUrl:
-              //               "${viewProf!.data!.userdetails!.profileImages!}",
-              //           fit: BoxFit.fitWidth,
-              //           errorWidget: (context, url, error) =>
-              //               Icon(Icons.person),
-              //         ),
-              //       ),
-              //     ),
-              //   ),
-              // ),
-            ],
-          );
+            ),
+          ),
+        ),
+        // Positioned(
+        //   top: 5,
+        //   left: MediaQuery.sizeOf(context).width * 0.35,
+        //   child: CircleAvatar(
+        //     radius: 40,
+        //     backgroundColor: Colors.white.withOpacity(0.5),
+        //     child: CircleAvatar(
+        //       radius: 35,
+        //       child: ClipRRect(
+        //         borderRadius: BorderRadius.circular(45),
+        //         child: CachedNetworkImage(
+        //           imageUrl:
+        //               "${viewProf!.data!.userdetails!.profileImages!}",
+        //           fit: BoxFit.fitWidth,
+        //           errorWidget: (context, url, error) =>
+        //               Icon(Icons.person),
+        //         ),
+        //       ),
+        //     ),
+        //   ),
+        // ),
+      ],
+    );
   }
 
   void _agreeBottomModel(BuildContext context) {
@@ -348,11 +352,11 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
         .then((value) {
       if (value == 200) {
         _submittedBottomModel(context);
-      }
-      else if(value == 400){
-        widget.isResubmit == true && widget.resubmitCount >= 4 ? widget.onReSubmitCalculation!() : null;
-      }
-       else {
+      } else if (value == 400) {
+        widget.isResubmit == true && widget.resubmitCount >= 4
+            ? widget.onReSubmitCalculation!()
+            : null;
+      } else {
         Navigator.pop(context);
         Navigator.pushReplacement(
             context,
@@ -372,13 +376,14 @@ class VerifyTextField extends StatefulWidget {
       required this.controller,
       required this.keyPadType,
       this.maxlines,
-      this.isMandatory});
+      this.isMandatory, required this.isResubmit,});
   final String title;
   final String hintText;
   final int? maxlines;
   final bool? isMandatory;
   final TextEditingController controller;
   final TextInputType keyPadType;
+  final bool? isResubmit;
 
   @override
   State<VerifyTextField> createState() => _VerifyTextFieldState();
@@ -397,16 +402,14 @@ class _VerifyTextFieldState extends State<VerifyTextField> {
               style: AppTextStyles.heading16,
             ),
             if (widget.isMandatory!)
-              Text(
-                "*",
-                style: AppTextStyles.isMandatory
-              ),
+              Text("*", style: AppTextStyles.isMandatory),
           ],
         ),
         SizedBox(
           height: MediaQuery.sizeOf(context).height * 0.01,
         ),
         TextFormField(
+          enabled: widget.isResubmit == false,
           textInputAction: TextInputAction.done,
           maxLines: widget.maxlines == null ? 1 : widget.maxlines!,
           controller: widget.controller,
@@ -423,11 +426,19 @@ class _VerifyTextFieldState extends State<VerifyTextField> {
               fontWeight: FontWeight.w500,
               color: Colors.black.withOpacity(.5),
             ),
-            fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+            fillColor: Colors.white,
             filled: true,
             border: OutlineInputBorder(
-              borderSide: BorderSide.none,
-              borderRadius: BorderRadius.circular(8.0),
+              borderRadius: BorderRadius.circular(5),
+              borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5),
+              borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5),
+              borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
             ),
           ),
         ),

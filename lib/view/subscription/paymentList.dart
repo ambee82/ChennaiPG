@@ -230,20 +230,20 @@ class _PaymentListState extends State<PaymentList> {
             SizedBox(
               height: 10,
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
-                  style: AppTextStyles.subscriptionHeading
-                ),
-                role == 1 ?
-                Text(
-                  "Post property limit: ${postPropertyCount['postPropertyRemainingCount']} / ${postPropertyCount['postPropertyTotalCount'] ?? '0'}",
-                  style: AppTextStyles.subscriptionHeading
-                ):SizedBox.shrink(),
-              ],
-            ),
+            // Column(
+            //   crossAxisAlignment: CrossAxisAlignment.start,
+            //   children: [
+            //     Text(
+            //       "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
+            //       style: AppTextStyles.subscriptionHeading
+            //     ),
+            //     role == 1 ?
+            //     Text(
+            //       "Post property limit: ${postPropertyCount['postPropertyRemainingCount']} / ${postPropertyCount['postPropertyTotalCount'] ?? '0'}",
+            //       style: AppTextStyles.subscriptionHeading
+            //     ):SizedBox.shrink(),
+            //   ],
+            // ),
 
             // _tabMonthYear(!isMonth),
             //
@@ -352,7 +352,9 @@ class _PaymentListState extends State<PaymentList> {
                                             )
                                           ]),
                                           Text(
-                                            "₹ ${planList[index].price}",
+                                            planList[index].price=='0'?
+                            'Free Plan':
+                            '₹ ${planList[index].price}/Month',
                                             style: AppTextStyles.planPrice,
                                           )
                                         ],

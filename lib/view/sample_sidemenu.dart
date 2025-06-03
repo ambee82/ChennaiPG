@@ -13,7 +13,8 @@ import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/UserRatings/myRatingsOwner.dart';
 import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
 import 'package:who_we/view/bottom_modals/switchTenantorOwner.dart';
-import 'package:who_we/view/chat_screen/user_chat_list_screen.dart' show ChatListScreen;
+import 'package:who_we/view/chat_screen/user_chat_list_screen.dart'
+    show ChatListScreen;
 import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
 import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
 import 'package:who_we/view/my_properties.dart';
@@ -26,6 +27,7 @@ import 'package:who_we/view/owner_verification_list.dart';
 import 'package:who_we/view/profile.dart';
 import 'package:who_we/view/property_listing.dart';
 import 'package:who_we/view/subscription/mypaymentsList.dart';
+import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/view/tenantVerificationList.dart';
 
 class SideMenu extends StatefulWidget {
@@ -56,10 +58,10 @@ class _SideMenuState extends State<SideMenu> {
   String profileImage = "";
   String profileName = "";
   String howitworks = "";
-    String helpsupport = "";
+  String helpsupport = "";
   String wowId = "";
   bool notification = true;
-  String userId= "";
+  String userId = "";
   @override
   void initState() {
     super.initState();
@@ -69,14 +71,14 @@ class _SideMenuState extends State<SideMenu> {
 
   void _fetchAppconfig() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-       
+
     setState(() {
       _aboutUsURL = prefs.getString("AboutUs")! ?? "";
       _termsURL =
           prefs.getString("TermsAndConditions")! ?? ""; //TermsAndConditions
       _privacyURL = prefs.getString("PrivacyPolicy")! ?? "";
-      howitworks =  prefs.getString("how-it-works")! ?? "";
-      helpsupport =  prefs.getString("help-and-support")! ?? "";
+      howitworks = prefs.getString("how-it-works")! ?? "";
+      helpsupport = prefs.getString("help-and-support")! ?? "";
       userId = prefs.getString("userId")! ?? "";
     });
     print('_a boiuts======>$_aboutUsURL');
@@ -84,7 +86,7 @@ class _SideMenuState extends State<SideMenu> {
 
   String _getGreeting() {
     if (!widget.isOwner && !widget.isTenant) {
-      return "Welcome to Hovee Rent!";
+      return "Welcome to Hovee rent!";
     } else {
       return "Hi ${widget.profileName} !";
     }
@@ -231,7 +233,7 @@ class _SideMenuState extends State<SideMenu> {
         prefs.setBool("isLoggedIn", false);
         prefs.remove("user_token");
         // try {
-          await GoogleSignIn().signOut();
+        await GoogleSignIn().signOut();
         // } catch (e) {
         //   print("1234567890====${e}");
         // }
@@ -317,7 +319,7 @@ class _SideMenuState extends State<SideMenu> {
       //     // );
       //   }
       // },
-            {
+      {
         'name': "How it works",
         'icon': 'assets/sidemenu/How it works icon.svg',
         'onTap': () {
@@ -357,18 +359,25 @@ class _SideMenuState extends State<SideMenu> {
         }
       },
       {
-        'name': "Hovee plans",
+        'name': "hovee Plans",
         'icon': 'assets/sidemenu/Subscription_Icon_before_Hover.svg',
         'onTap': () {
-          Get.to(
-            WebViewLoader(
-              loadUrl: "$_privacyURL",
-              isBottomMenu: false,
-            ),
-            transition: Transition
-                .rightToLeft, // Choose from various transition options
-            duration: Duration(milliseconds: 500),
-          );
+          // Get.to(
+          //   WebViewLoader(
+          //     loadUrl: "$_privacyURL",
+          //     isBottomMenu: false,
+          //   ),
+          //   transition: Transition
+          //       .rightToLeft, // Choose from various transition options
+          //   duration: Duration(milliseconds: 500),
+          // );
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => PaymentList(
+                        isBottomMenu: false,
+                      )));
         }
       },
       {
@@ -386,7 +395,6 @@ class _SideMenuState extends State<SideMenu> {
           );
         }
       },
-      
     ];
 
     final List<Map<String, dynamic>> tenant = [
@@ -415,7 +423,6 @@ class _SideMenuState extends State<SideMenu> {
                   .rightToLeft, // Choose from various transition options
               duration: Duration(milliseconds: 500),
             )
-
       },
       {'name': "Divider"},
       {
@@ -431,7 +438,6 @@ class _SideMenuState extends State<SideMenu> {
                   .rightToLeft, // Choose from various transition options
               duration: Duration(milliseconds: 500),
             )
-
       },
       {
         'name': "Verifications",
@@ -487,35 +493,31 @@ class _SideMenuState extends State<SideMenu> {
       //         MaterialPageRoute(builder: (context) => MyWishlists()),
       //       ),
       // },
- 
-            {
+
+      {
         'name': "My payments",
         'icon': 'assets/sidemenu/mobile-payment.svg',
         'onTap': () {
           Get.to(
-            MyPayments(
-           
-            ),
+            MyPayments(),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),
           );
-     
         }
       },
-         {
-        'name': "Chat history",
+      {
+        'name': "My Chat",
         'icon': 'assets/sidemenu/mobile-payment.svg',
         'onTap': () {
           Get.to(
-            ChatListScreen(myWowId: userId,
-           
+            ChatListScreen(
+              myWowId: userId,
             ),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),
           );
-     
         }
       },
       {'name': "Divider"},
@@ -572,7 +574,7 @@ class _SideMenuState extends State<SideMenu> {
       //   }
       // },
       {
-        'name': "Need Assistance? or help?",
+        'name': "Need Assistance?",
         'icon': 'assets/sidemenu/Help and support.svg',
         'onTap': () {
           //http://hovee.in/beta/public/help-and-support
@@ -580,7 +582,7 @@ class _SideMenuState extends State<SideMenu> {
             context,
             MaterialPageRoute(
               builder: (context) => WebViewLoader(
-                loadUrl:helpsupport,
+                loadUrl: helpsupport,
                 isBottomMenu: false,
               ),
             ),
@@ -687,34 +689,30 @@ class _SideMenuState extends State<SideMenu> {
               ),
             ),
       },
-         {
+      {
         'name': "My payments",
         'icon': 'assets/sidemenu/mobile-payment.svg',
         'onTap': () {
           Get.to(
-            MyPayments(
-           
-            ),
+            MyPayments(),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),
           );
-     
         }
       },
-       {
-        'name': "Chat history",
+      {
+        'name': "My Chat",
         'icon': 'assets/sidemenu/mobile-payment.svg',
         'onTap': () {
           Get.to(
-            ChatListScreen(myWowId: userId,
-           
+            ChatListScreen(
+              myWowId: userId,
             ),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),
           );
-     
         }
       },
       {'name': "Divider"},
@@ -774,14 +772,14 @@ class _SideMenuState extends State<SideMenu> {
       //   }
       // },
       {
-        'name': "Need Assistance? or help?",
+        'name': "Need Assistance?",
         'icon': 'assets/sidemenu/Help and support.svg',
         'onTap': () {
           Navigator.push(
             context,
             MaterialPageRoute(
               builder: (context) => WebViewLoader(
-                loadUrl:helpsupport,
+                loadUrl: helpsupport,
                 isBottomMenu: false,
               ),
             ),
@@ -824,132 +822,180 @@ class _SideMenuState extends State<SideMenu> {
             child: Column(
               children: [
                 SizedBox(height: 20),
-               Card(
-            color: Colors.white,
-            surfaceTintColor: Colors.white,
-            elevation: 10.0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(1),
-            ),
-            shadowColor: Colors.transparent,
-            child: Container(
-              height:  !widget.isOwner && !widget.isTenant?
-              MediaQuery.of(context).size.height * 0.21 :MediaQuery.of(context).size.height * 0.16,
-              width: MediaQuery.of(context).size.width * 0.9,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(1),
-                 gradient: const LinearGradient(
-          colors: [Color(0xFFDDE9FF), Color(0xFFFFFFFF)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-                ),
-                border: const Border(
-          bottom: BorderSide(
-            color: Colors.orange,
-            width: 2,
-          ),
-                ),
-                
-              ),
-              padding: EdgeInsets.all(16),
-              child: Stack(
-                children: [
-                 
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Circle Image
+                Card(
+                  color: Colors.white,
+                  surfaceTintColor: Colors.white,
+                  elevation: 10.0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(1),
+                  ),
+                  shadowColor: Colors.transparent,
+                  child: Container(
+                    height: !widget.isOwner && !widget.isTenant
+                        ? MediaQuery.of(context).size.height * 0.21
+                        : MediaQuery.of(context).size.height * 0.16,
+                    width: MediaQuery.of(context).size.width * 0.9,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(1),
+                      gradient: const LinearGradient(
+                        colors: [Color(0xFFDDE9FF), Color(0xFFFFFFFF)],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                      ),
+                      border: const Border(
+                        bottom: BorderSide(
+                          color: Colors.orange,
+                          width: 2,
+                        ),
+                      ),
+                      image: DecorationImage(
+                        alignment: Alignment.bottomRight,
+                        colorFilter: ColorFilter.mode(
+                          Colors.white.withOpacity(
+                              0.7), // Adjust opacity to make it lighter
+                          BlendMode.srcATop,
+                        ),
+                        image: AssetImage(
+                          "assets/sideMenu_bg.png",
+                        ),
+                        // fit: BoxFit.contain,
+                      ),
+                    ),
+                    padding: EdgeInsets.all(16),
+                    child: Stack(
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            // Circle Image
 
-               SizedBox(height: 20),
-              CircleAvatar(
-                radius: 38,
-                backgroundColor: Colors.grey.shade200,
-                backgroundImage: widget.profileImage != ""
-                    ? CachedNetworkImageProvider(widget.profileImage)
-                    : null,
-                child: widget.profileImage == ''
-                    ? Icon(Icons.person, color: Colors.grey, size: 40)
-                    : null,
-              ),
-              SizedBox(width: 16),
-              
-              // Texts
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                   !widget.isOwner && !widget.isTenant?
-                    Text(
-                      "Welcome to hovee Rent!",
-                      style: GoogleFonts.nunito(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.indigo, // Title color
-                      ),
-                    ):
-                     Text(
-                      "Hi ${widget.profileName} !",
-                      style: GoogleFonts.nunito(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.indigo, // Title color
-                      ),
-                    ),
-                    SizedBox(height: 8),
-                    Text(
-                      "Your perfect home, PG, or commercial space is just a tap away.",
-                      style: GoogleFonts.nunito(
-                        fontSize: 12,
-                        color: Colors.black87, // Description color
-                      ),
-                    ),
-                    SizedBox(height: 12),
-                    if (!widget.isOwner && !widget.isTenant)
-                    InkWell(
-                      onTap: () {
-                        widget.openLoginModal();
-                      },
-                      child: Container(
-                        height: 36,
-                        width: 80,
-                        decoration: BoxDecoration(
-                          color: Color(0xFF0B0B6C).withOpacity(0.85),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "Login",
-                            style: GoogleFonts.nunito(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
+                            SizedBox(height: 20),
+                            CircleAvatar(
+                              radius: 38,
+                              backgroundColor: Colors.grey.shade200,
+                              backgroundImage: widget.profileImage != ""
+                                  ? CachedNetworkImageProvider(
+                                      widget.profileImage)
+                                  : null,
+                              child: widget.profileImage == ''
+                                  ? Icon(Icons.person,
+                                      color: Colors.grey, size: 40)
+                                  : null,
                             ),
-                          ),
+                            SizedBox(width: 16),
+
+                            // Texts
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Row(
+                                    mainAxisAlignment:
+                                        MainAxisAlignment.spaceBetween,
+                                    children: [
+                                      !widget.isOwner && !widget.isTenant
+                                          ? Text(
+                                              "Welcome to hovee Rent!",
+                                              style: GoogleFonts.nunito(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors
+                                                    .indigo, // Title color
+                                              ),
+                                            )
+                                          : Text(
+                                              "Hi ${widget.profileName} !",
+                                              style: GoogleFonts.nunito(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors
+                                                    .indigo, // Title color
+                                              ),
+                                            ),
+                                      InkWell(
+                                        onTap: () {
+                                          Navigator.of(context)
+                                              .pop(); // or widget.closeModal();
+                                        },
+                                        child: Icon(
+                                          Icons.close,
+                                          size: 20,
+                                          color: Color(0XFF070059),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 8),
+                                  Text(
+                                    "Your perfect home, PG, or commercial space is just a tap away.",
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 12,
+                                      color:
+                                          Colors.black87, // Description color
+                                    ),
+                                  ),
+                                  SizedBox(height: 12),
+                                  if (!widget.isOwner && !widget.isTenant)
+                                    InkWell(
+                                      onTap: () {
+                                        widget.openLoginModal();
+                                      },
+                                      child: Container(
+                                        height: 36,
+                                        width: 80,
+                                        decoration: BoxDecoration(
+                                          color: Color(0xFF0B0B6C)
+                                              .withOpacity(0.85),
+                                          borderRadius:
+                                              BorderRadius.circular(8),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            "Login",
+                                            style: GoogleFonts.nunito(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
+                        // Close button
+                        // Positioned(
+                        //   top: 12,
+                        //   right: 0,
+                        //   child: InkWell(
+                        //     onTap: () {
+                        //       Navigator.of(context).pop(); // or widget.closeModal();
+                        //     },
+                        //     child: Icon(Icons.close, size: 20,color: Color(0XFF070059),),
+                        //   ),
+                        // ),
+
+                        // Positioned(
+                        //   bottom: 0,
+                        //   right: 0,
+                        //   child: InkWell(
+                        //     onTap: () {
+                        //       Navigator.of(context).pop(); // or widget.closeModal();
+                        //     },
+                        //     child: Image.asset(
+                        //       'assets/sideMenu_bg.png',
+                        //       color: Colors.white.withOpacity(0.4),
+                        //     ),
+                        //   ),
+                        // ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
-              ),
-            ],
-          ),
-          // Close button
-          Positioned(
-            top: 0,
-            right: 0,
-            child: InkWell(
-              onTap: () {
-                Navigator.of(context).pop(); // or widget.closeModal();
-              },
-              child: Icon(Icons.close, size: 20),
-            ),
-          ),
-                ],
-              ),
-            ),
-          )
-          ,
                 if (widget.isOwner || widget.isTenant)
                   Card(
                     color: Colors.white,
@@ -1060,79 +1106,84 @@ class _SideMenuState extends State<SideMenu> {
                   padding: EdgeInsets.all(0),
                   itemCount: menuList.length,
                   itemBuilder: (context, index) {
-          
-                        if (menuList[index]['name'] == "RentCard") {
-                // Special card for "Looking to rent out your property"
-                return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Color(0xFFFFE8C9), // Light peachy background
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Color(0xFFED9B25))
-            ),
-            child: Row(
-              children: [
-                // Text part
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Looking to rent out your property",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: Color(0xff714403),
+                    if (menuList[index]['name'] == "RentCard") {
+                      // Special card for "Looking to rent out your property"
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 15, vertical: 8),
+                        child: Container(
+                          decoration: BoxDecoration(
+                              color:
+                                  Color(0xFFFFE8C9), // Light peachy background
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Color(0xFFED9B25))),
+                          child: Row(
+                            children: [
+                              // Text part
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      vertical: 15, horizontal: 12),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "Want to Rent Out Your Property?",
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 14,
+                                          color: Color(0xff714403),
+                                        ),
+                                      ),
+                                      SizedBox(height: 8),
+                                      GestureDetector(
+                                        onTap: () {
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  LoginSignup(),
+                                            ),
+                                          );
+                                        },
+                                        child: Container(
+                                          padding: EdgeInsets.symmetric(
+                                              vertical: 6, horizontal: 10),
+                                          decoration: BoxDecoration(
+                                            color: Color(
+                                                0xFFED9B25), // Orange button
+                                            borderRadius:
+                                                BorderRadius.circular(6),
+                                          ),
+                                          child: Text(
+                                            "Add Your Listing Today!",
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              // Image part
+                              Padding(
+                                padding: const EdgeInsets.only(right: 12),
+                                child: SvgPicture.asset(
+                                  'assets/property_image.svg', // <-- your house image asset
+                                  width: 50,
+                                  height: 50,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        SizedBox(height: 8),
-                        GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => LoginSignup(),
-                              ),
-                            );
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-                            decoration: BoxDecoration(
-                              color: Color(0xFFED9B25), // Orange button
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              "Add Your Listing Today!",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                // Image part
-                Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: 
-                  SvgPicture.asset(
-                    'assets/property_image.svg', // <-- your house image asset
-                    width: 50,
-                    height: 50,
-                  ),
-                ),
-              ],
-            ),
-          ),
-                );
-              }
+                      );
+                    }
                     if (menuList[index]['name'] == "Divider") {
                       return Padding(
                         padding: const EdgeInsets.symmetric(vertical: 5),
@@ -1154,7 +1205,8 @@ class _SideMenuState extends State<SideMenu> {
                                     ? 18
                                     : menuList[index]['name'] == "About us"
                                         ? 18
-                                        : menuList[index]['name'] == "My payments"
+                                        : menuList[index]['name'] ==
+                                                "My payments"
                                             ? 18
                                             : 20,
                             width: menuList[index]['name'] == "My ratings"
@@ -1163,10 +1215,11 @@ class _SideMenuState extends State<SideMenu> {
                                     ? 18
                                     : menuList[index]['name'] == "About us"
                                         ? 18
-                                        : menuList[index]['name'] == "My payments"
+                                        : menuList[index]['name'] ==
+                                                "My payments"
                                             ? 18
                                             : 20,
-                                           // color: AppColors.secondary_color
+                            // color: AppColors.secondary_color
                           ),
                           title: Text(
                             menuList[index]['name'],
@@ -1205,61 +1258,63 @@ class _SideMenuState extends State<SideMenu> {
                           fontSize: 16, fontWeight: FontWeight.w600),
                     ),
                   ),
-                  SizedBox(height: 10,),
+                SizedBox(
+                  height: 10,
+                ),
                 if (!widget.isOwner && !widget.isTenant)
-                GestureDetector(
-                  onTap: () {
-                   Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => PropertyListing(
-                                      userType: 0,
-                                      currentlocation: widget.currentLocation,
-                                    )));
-                  },
-                  child: Container(
-                        margin: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF0A005D), // Dark blue
-                          borderRadius: BorderRadius.circular(15),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(0.2),
-                              blurRadius: 6,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Opacity(
-                              opacity: 0.1,
-                              child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(
-                    'assets/city_images.png', // Add your background image here
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                    height: 45,
-                  ),
-                              ),
-                            ),
-                            const Padding(
-                              padding: EdgeInsets.symmetric(vertical: 15),
-                              child: Text(
-                  'Search rentals now',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                  ),
-                              ),
-                            ),
-                          ],
-                        ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => PropertyListing(
+                                    userType: 0,
+                                    currentlocation: widget.currentLocation,
+                                  )));
+                    },
+                    child: Container(
+                      margin: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF0A005D), // Dark blue
+                        borderRadius: BorderRadius.circular(15),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.2),
+                            blurRadius: 6,
+                            offset: const Offset(0, 3),
+                          ),
+                        ],
                       ),
-                )
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Opacity(
+                            opacity: 0.1,
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: Image.asset(
+                                'assets/city_images.png', // Add your background image here
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: 45,
+                              ),
+                            ),
+                          ),
+                          const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 15),
+                            child: Text(
+                              'Search rentals now',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
               ],
             ),
           )),

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/external/keyboard_avoider/keyboard_avoider.dart';
@@ -32,7 +33,8 @@ class OtpInputScreen extends StatefulWidget {
       required this.userId,
       required this.otp,
       required this.isLogin,
-      this.isPhUpdate, this.isGoogleUpdateNo});
+      this.isPhUpdate,
+      this.isGoogleUpdateNo});
 
   @override
   State<OtpInputScreen> createState() => _OtpInputScreenState();
@@ -49,7 +51,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
   late Timer _timer;
 
   bool _isLoading = false;
-
+  String resendOTP = '';
   @override
   void initState() {
     super.initState();
@@ -92,6 +94,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
             backgroundColor: Colors.transparent,
             builder: (context) {
               return CustomDialogBox(
+                 isRegister: false,
                   title1: '',
                   title2: '\nAre you sure you want to exit?',
                   subtitle: 'subtitle',
@@ -112,13 +115,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
 
   @override
   Widget build(BuildContext context) {
-     UserController userController = Get.find<UserController>();
+    UserController userController = Get.find<UserController>();
     var viewModal = Provider.of<OtpViewModal>(context, listen: false);
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-    Color focusedBorderColor = Color(0xffD9D9D9).withOpacity(0.3);
+    Color focusedBorderColor = AppColors.secondary_color;
     Color fillColor = Color(0xffD9D9D9).withOpacity(0.3);
-    Color borderColor = Color(0xffD9D9D9);
+    Color borderColor = Color(0xffC7D5FF);
     var otp = Provider.of<UserProvider>(context).otp;
 
     final defaultPinTheme = PinTheme(
@@ -129,8 +132,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
         color: Color.fromRGBO(30, 60, 87, 1),
       ),
       decoration: BoxDecoration(
-        color: AppColors.textfield_color,
-        borderRadius: BorderRadius.circular(19),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
         border: Border.all(color: borderColor),
       ),
     );
@@ -147,273 +150,336 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                 Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   children: [
-                    Container(
-                      height: height * 0.4,
-                      width: width,
-                      decoration: BoxDecoration(
-                          image: DecorationImage(
-                              fit: BoxFit.cover,
-                              image: AssetImage(
-                                'assets/decorationImage/Login background.png',
-                              ))),
+                    // Container(
+                    //   height: height * 0.4,
+                    //   width: width,
+                    //   decoration: BoxDecoration(
+                    //       image: DecorationImage(
+                    //           fit: BoxFit.cover,
+                    //           image: AssetImage(
+                    //             //'assets/decorationImage/Login background.png',
+                    //             'assets/OTP_bg.jpg',
+                    //           ))),
+                    // ),
+                    Stack(
+                      children: [
+                        Container(
+                          // height: height * 0.38,
+                          height: height * 0.55,
+                          width: width,
+                          decoration: BoxDecoration(
+                              image: DecorationImage(
+                                  fit: BoxFit.fill, image: AssetImage(
+                                      // 'assets/decorationImage/Login background.png',
+                                      'assets/OTP_bg1.png'))),
+                        ),
+                        Align(
+                           alignment: Alignment.bottomCenter,
+                            child: Image.asset(
+                              height: 300,
+                              'assets/OTP_bg.png',
+                              //fit: BoxFit.contain,
+                            )),
+                      ],
                     ),
                   ],
                 ),
-               
+
                 //  top: height * 0.35,
                 // left: width * 0.05,
                 // right: width * 0.05,
                 KeyboardAvoider(
                   child: Padding(
-                    padding: EdgeInsets.only(top: height * 0.15),
+                    padding: EdgeInsets.only(top: height * 0.19),
                     child: Center(
                       child: Container(
                         width: width * 0.98,
                         height: widget.isPhUpdate == null
-                            ? height * 0.45
+                            ? height * 0.48
                             : height * 0.55,
                         padding: EdgeInsets.symmetric(horizontal: 10),
                         child: Stack(
                           children: [
                             Card(
                               elevation: 10.0,
+                              shadowColor: Colors.white,
                               child: Container(
                                 width: width * 0.98,
-                                height: height * 0.40,
+                                height: height * 0.45,
                                 decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(8)),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  //color: Color(0XFFE9EEFF),
+                                  gradient: LinearGradient(
+                                      colors: [Colors.white, Color(0XFFE9EEFF)],
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border(
+                                    top: BorderSide(
+                                    color: Color(0XFF91A9FF), width: 2
+                                  ),
+                                    right: BorderSide(
+                                    color:  
+                                    Color(0XFF91A9FF), width: 1.5),
+                                    left: BorderSide(
+                                    color: Color(0XFF91A9FF), width: 1.5),
+                                  ),
+                                ),
+                                child: Stack(
                                   children: [
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    LogoGifS(),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                  
-                                    if (widget.isPhUpdate == null || widget.isGoogleUpdateNo == null)
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 20),
-                                        child: Row(
+                                    Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        LogoGifS(),
+                                        SizedBox(
+                                          height: 20,
+                                        ),
+                                        if (widget.isPhUpdate == null ||
+                                            widget.isGoogleUpdateNo == null)
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 20),
+                                            child: Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.center,
+                                              children: [
+                                                 widget.isLogin?
+                                                Container(
+                                                  // height: height  * 0.06,
+                                                  width: width * 0.38,
+                                                  padding: EdgeInsets.symmetric(
+                                                      vertical: 6),
+                                    
+                                                  decoration: BoxDecoration(
+                                                      color: widget.isLogin
+                                                          ? AppColors
+                                                              .secondary_color
+                                                          : Color(0xFFD9D9D9)
+                                                              .withOpacity(0.5),
+                                                      borderRadius:
+                                                          BorderRadius.circular(4)),
+                                                  child: Center(
+                                                    child: Text(
+                                                      "Login",
+                                                      style: GoogleFonts.nunito(
+                                                          fontSize: 20.0,
+                                                          color: widget.isLogin
+                                                              ? Colors.white
+                                                              : Color(0xFF000000)
+                                                                  .withOpacity(0.3),
+                                                          fontWeight:
+                                                              FontWeight.w400),
+                                                    ),
+                                                  ),
+                                                ):SizedBox.shrink(),
+                                               widget. isLogin?SizedBox.shrink():
+                                                InkWell(
+                                                  onTap: () {},
+                                                  child: Container(
+                                                    // height: height  * 0.06,
+                                                    width: width * 0.38,
+                                                    padding: EdgeInsets.symmetric(
+                                                        vertical: 6),
+                                    
+                                                    decoration: BoxDecoration(
+                                                        color: !widget.isLogin
+                                                            ? AppColors
+                                                                .secondary_color
+                                                            : Color(0xFFD9D9D9)
+                                                                .withOpacity(0.5),
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                                4)),
+                                                    child: Center(
+                                                      child: Text(
+                                                        "Sign Up",
+                                                        style: GoogleFonts.nunito(
+                                                            fontSize: 20.0,
+                                                            color: !widget.isLogin
+                                                                ? Colors.white
+                                                                : Color(0xFF000000)
+                                                                    .withOpacity(
+                                                                        0.3),
+                                                            fontWeight:
+                                                                FontWeight.w400),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
+                                            ),
+                                          ),
+                                        SizedBox(
+                                          height: 20,
+                                        ),
+                                        Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Container(
-                                              // height: height  * 0.06,
-                                              width: width * 0.38,
-                                              padding: EdgeInsets.symmetric(
-                                                  vertical: 6),
-                  
-                                              decoration: BoxDecoration(
-                                                  color: widget.isLogin
-                                                      ? AppColors.secondary_color
-                                                      : Color(0xFFD9D9D9)
-                                                          .withOpacity(0.5),
-                                                  borderRadius:
-                                                      BorderRadius.circular(4)),
-                                              child: Center(
-                                                child: Text(
-                                                  "Login",
-                                                  style: GoogleFonts.nunito(
-                                                      fontSize: 20.0,
-                                                      color: widget.isLogin
-                                                          ? Colors.white
-                                                          : Color(0xFF000000)
-                                                              .withOpacity(0.3),
-                                                      fontWeight:
-                                                          FontWeight.w400),
-                                                ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.only(left: 20),
+                                              child: Text(
+                                                "Enter your OTP to continue",
+                                                textAlign: TextAlign.center,
+                                                style: GoogleFonts.nunito(
+                                                    fontSize: 16.0,
+                                                    color: Color(0xFF000000),
+                                                    fontWeight: FontWeight.w600),
                                               ),
                                             ),
-                                            InkWell(
-                                              onTap: () {},
-                                              child: Container(
-                                                // height: height  * 0.06,
-                                                width: width * 0.38,
-                                                padding: EdgeInsets.symmetric(
-                                                    vertical: 6),
-                  
-                                                decoration: BoxDecoration(
-                                                    color: !widget.isLogin
-                                                        ? AppColors
-                                                            .secondary_color
-                                                        : Color(0xFFD9D9D9)
-                                                            .withOpacity(0.5),
-                                                    borderRadius:
-                                                        BorderRadius.circular(4)),
-                                                child: Center(
-                                                  child: Text(
-                                                    "Sign Up",
-                                                    style: GoogleFonts.nunito(
-                                                        fontSize: 20.0,
-                                                        color: !widget.isLogin
-                                                            ? Colors.white
-                                                            : Color(0xFF000000)
-                                                                .withOpacity(0.3),
-                                                        fontWeight:
-                                                            FontWeight.w400),
-                                                  ),
-                                                ),
+                                            Padding(
+                                              padding:
+                                                  const EdgeInsets.only(right: 20),
+                                              child: Align(
+                                                alignment: Alignment.centerRight,
+                                                child: Obx(() => Text(
+                                                      "${userController.otp.value}",
+                                                      style:
+                                                          TextStyle(fontSize: 16),
+                                                    )),
+                                                // child: Text(
+                                                //   "${otp}",
+                                                //   style: GoogleFonts.nunito(
+                                                //       fontSize: 19.0,
+                                                //       color: Color(0xFF000000)
+                                                //           .withOpacity(0.3),
+                                                //       fontWeight: FontWeight.w300),
+                                                // ),
                                               ),
-                                            )
+                                            ),
                                           ],
                                         ),
-                                      ),
-                                    SizedBox(
-                                      height: 20,
-                                    ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(left: 20),
-                                          child: Text(
-                                            "Enter your OTP to continue",
-                                            textAlign: TextAlign.center,
-                                            style: GoogleFonts.nunito(
-                                                fontSize: 16.0,
-                                                color: Color(0xFF000000),
-                                                fontWeight: FontWeight.w600),
+                                        // SizedBox(
+                                        //   height: 20,
+                                        // ),
+                                        SizedBox(height: 12),
+                                        Directionality(
+                                          // Specify direction if desired
+                                          textDirection: TextDirection.ltr,
+                                          child: Pinput(
+                                            length: 6,
+                                            controller: pinController,
+                                            focusNode: focusNode,
+                                            androidSmsAutofillMethod:
+                                                AndroidSmsAutofillMethod
+                                                    .smsUserConsentApi, //smsUserConsentApi
+                                            listenForMultipleSmsOnAndroid: true,
+                                            defaultPinTheme: defaultPinTheme,
+                                            separatorBuilder: (index) =>
+                                                const SizedBox(width: 5),
+                                            // validator: (value) {
+                                            //   return value == userController.otp.value
+                                            //       ? null
+                                            //       : 'OTP is incorrect';
+                                            // },
+                                    
+                                            hapticFeedbackType:
+                                                HapticFeedbackType.lightImpact,
+                                            onCompleted: (pin) {
+                                              debugPrint('onCompleted: $pin');
+                                            },
+                                            onChanged: (value) {
+                                              debugPrint('onChanged: $value');
+                                            },
+                                            cursor: Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                Container(
+                                                  margin: const EdgeInsets.only(
+                                                      bottom: 9),
+                                                  width: 20,
+                                                  height: 1,
+                                                  color: focusedBorderColor,
+                                                ),
+                                              ],
+                                            ),
+                                            focusedPinTheme:
+                                                defaultPinTheme.copyWith(
+                                              decoration: defaultPinTheme
+                                                  .decoration!
+                                                  .copyWith(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                border: Border.all(
+                                                    color: focusedBorderColor),
+                                              ),
+                                            ),
+                                            submittedPinTheme:
+                                                defaultPinTheme.copyWith(
+                                              decoration: defaultPinTheme
+                                                  .decoration!
+                                                  .copyWith(
+                                                color: fillColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                border: Border.all(
+                                                    color: focusedBorderColor),
+                                              ),
+                                            ),
+                                            errorPinTheme:
+                                                defaultPinTheme.copyBorderWith(
+                                              border: Border.all(
+                                                  color: Colors.redAccent),
+                                            ),
                                           ),
                                         ),
-                                        // Padding(
-                                        //   padding:
-                                        //       const EdgeInsets.only(right: 20),
-                                        //   child: Align(
-                                        //     alignment: Alignment.centerRight,
-                                        //     child: Obx(() => Text(
-                                        //       "${userController.otp.value}",
-                                        //     )),
-                                        //     // child: Text(
-                                        //     //   "${otp}",
-                                        //     //   style: GoogleFonts.nunito(
-                                        //     //       fontSize: 19.0,
-                                        //     //       color: Color(0xFF000000)
-                                        //     //           .withOpacity(0.3),
-                                        //     //       fontWeight: FontWeight.w300),
-                                        //     // ),
-                                        //   ),
+                                        Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 8),
+                                          child: Align(
+                                            alignment: Alignment.centerRight,
+                                            child: _isTimerRunning
+                                                ? Text(
+                                                    'Resend in $_start secs', // Display remaining time
+                                                    style: GoogleFonts.nunito(
+                                                        fontSize: 16,
+                                                        fontWeight: FontWeight.w500,
+                                                        color: AppColors
+                                                            .textfield_color),
+                                                  )
+                                                : TextButton(
+                                                    onPressed: () {
+                                                      onResendOtp(
+                                                          widget.userId.toString(),
+                                                          context);
+                                                    },
+                                                    child: Text(
+                                                      'Didn\'t get the code? Resend',
+                                                      style: GoogleFonts.nunito(
+                                                          decoration: TextDecoration
+                                                              .underline,
+                                                          fontSize: 16,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color: AppColors
+                                                              .secondary_color),
+                                                    )),
+                                          ),
+                                        ),
+                                        // SizedBox(
+                                        //   height: 10,
                                         // ),
+                                        
                                       ],
                                     ),
-                                    // SizedBox(
-                                    //   height: 20,
-                                    // ),
-                                    SizedBox(height: 12),
-                                    Directionality(
-                                      // Specify direction if desired
-                                      textDirection: TextDirection.ltr,
-                                      child: Pinput(
-                                        length: 6,
-                                        controller: pinController,  
-                                        focusNode: focusNode,
-                                        androidSmsAutofillMethod :
-                                            AndroidSmsAutofillMethod
-                                                .smsUserConsentApi, //smsUserConsentApi
-                                        listenForMultipleSmsOnAndroid: true,
-                                        defaultPinTheme: defaultPinTheme,
-                                        separatorBuilder: (index) =>
-                                            const SizedBox(width: 5),
-                                        // validator: (value) {
-                                        //   return value == userController.otp.value
-                                        //       ? null
-                                        //       : 'OTP is incorrect';
-                                        // },
-                  
-                                        hapticFeedbackType:
-                                            HapticFeedbackType.lightImpact,
-                                        onCompleted: (pin) {
-                                          debugPrint('onCompleted: $pin');
-                                        },
-                                        onChanged: (value) {
-                                          debugPrint('onChanged: $value');
-                                        },
-                                        cursor: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            Container(
-                                              margin: const EdgeInsets.only(
-                                                  bottom: 9),
-                                              width: 20,
-                                              height: 1,
-                                              color: focusedBorderColor,
-                                            ),
-                                          ],
-                                        ),
-                                        focusedPinTheme: defaultPinTheme.copyWith(
-                                          decoration: defaultPinTheme.decoration!
-                                              .copyWith(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                            border: Border.all(
-                                                color: focusedBorderColor),
-                                          ),
-                                        ),
-                                        submittedPinTheme:
-                                            defaultPinTheme.copyWith(
-                                          decoration: defaultPinTheme.decoration!
-                                              .copyWith(
-                                            color: fillColor,
-                                            borderRadius:
-                                                BorderRadius.circular(19),
-                                            border: Border.all(
-                                                color: focusedBorderColor),
-                                          ),
-                                        ),
-                                        errorPinTheme:
-                                            defaultPinTheme.copyBorderWith(
-                                          border:
-                                              Border.all(color: Colors.redAccent),
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 8),
-                                      child: Align(
-                                        alignment: Alignment.centerRight,
-                                        child: _isTimerRunning
-                                            ? Text(
-                                                'Resend in $_start secs', // Display remaining time
-                                                style: GoogleFonts.nunito(
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w500,
-                                                    color: AppColors
-                                                        .textfield_color),
-                                              )
-                                            : TextButton(
-                                                onPressed: () {
-                                                  onResendOtp(
-                                                      widget.userId.toString(),
-                                                      context);
-                                                },
-                                                child: Text(
-                                                  'Didn\'t get the code? Resend',
-                                                  style: GoogleFonts.nunito(
-                                                      fontSize: 16,
-                                                      fontWeight: FontWeight.w600,
-                                                      color: AppColors
-                                                          .secondary_color),
-                                                )),
-                                      ),
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    )
+                                 Positioned(
+                                      bottom: 0,
+                                      child: SvgPicture.asset('assets/login_bg1.svg'))
                                   ],
                                 ),
                               ),
                             ),
+                            // Positioned(
+                            //     bottom: 10,
+                            //     child:
+                            //         SvgPicture.asset('assets/login_bg1.svg')),
                             Positioned(
-                              bottom: 10,
+                              bottom: 0,
                               left: width * 0.3,
                               child: InkWell(
                                 onTap: () async {
@@ -421,7 +487,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                   if (pinController.text == "") {
                                     SnackBarUtils.showErrorSnackBar(
                                         context, "Please enter the OTP");
-                                  } else if (pinController.text != userController.otp.value) {
+                                  } else if (pinController.text !=
+                                      userController.otp.value) {
                                     SnackBarUtils.showErrorSnackBar(
                                         context, "Please enter the valid OTP");
                                   } else {
@@ -436,21 +503,25 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                       setState(() {
                                         _isLoading = false;
                                       });
-                  
+
                                       if (viewModal.otpResponse!.statusCode ==
                                           200) {
                                         if (widget.isPhUpdate != null) {
                                           Navigator.pop(context);
                                           widget.isPhUpdate!();
-                                        }
-                                       
-                                         else {
+                                        } else {
                                           if (widget.isLogin) {
-                                            bool isOwner = viewModal.otpResponse!
-                                                    .data.roleDetails.role ==
+                                            bool isOwner = viewModal
+                                                    .otpResponse!
+                                                    .data
+                                                    .roleDetails
+                                                    .role ==
                                                 1;
-                                            bool isTenant = viewModal.otpResponse!
-                                                    .data.roleDetails.role ==
+                                            bool isTenant = viewModal
+                                                    .otpResponse!
+                                                    .data
+                                                    .roleDetails
+                                                    .role ==
                                                 2;
                                             showModalBottomSheet(
                                                 isDismissible: false,
@@ -460,30 +531,15 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                     Colors.transparent,
                                                 builder: (context) {
                                                   return CustomDialogBox(
-                                                      title1: 'Logged in',
-                                                      title2: 'successfully !',
+                                                     isRegister: false,
+                                                      title1: 'Welcome ',
+                                                      title2: 'back!',
                                                       subtitle: 'subtitle',
                                                       btnName: 'Ok',
                                                       onTap: () {
                                                         Navigator.pop(context);
                                                         _switchTenantOrOwner(
                                                             false);
-                                                        // Navigator.of(context, rootNavigator: true).pushReplacement(MaterialPageRoute(builder: (context) => new         NewDashBoard(
-                                                        //       isTenant: isTenant,
-                                                        //       isRegistered: true,
-                                                        //       isOwner: isOwner,
-                                                        //     )));
-                                                        // Navigator.pushReplacement(
-                                                        //   context,
-                                                        //   MaterialPageRoute(
-                                                        //     builder: (context) =>
-                                                        //         NewDashBoard(
-                                                        //       isTenant: isTenant,
-                                                        //       isRegistered: true,
-                                                        //       isOwner: isOwner,
-                                                        //     ),
-                                                        //   ),
-                                                        // );
                                                       },
                                                       icon: Icon(
                                                         Icons.check,
@@ -493,7 +549,6 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                       singleBtn: true);
                                                 });
                                           } else {
-                                           
                                             showModalBottomSheet(
                                                 backgroundColor:
                                                     Colors.transparent,
@@ -502,9 +557,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                 context: context,
                                                 builder: (context) {
                                                   return CustomDialogBox(
-                                                      title1: 'Registered',
-                                                      title2: 'successfully !',
-                                                      subtitle: 'subtitle',
+                                                    isRegister: false,
+                                                      title1: 'Registration ',
+                                                      title2: 'successful!',
+                                                      subtitle: '',
                                                       btnName: 'Ok',
                                                       onTap: () {
                                                         Navigator.pop(context);
@@ -524,33 +580,35 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                               .otpResponse!.statusCode ==
                                           201) {
                                         // _switchTenantOrOwner(true);
-                                          if(widget.isGoogleUpdateNo !=null){
-                                             Navigator.pop(context);
-                                          widget.isGoogleUpdateNo!();   
-
-                                        }else
-                                        showModalBottomSheet(
-                                            backgroundColor: Colors.transparent,
-                                            isDismissible: false,
-                                            enableDrag: false,
-                                            context: context,
-                                            builder: (context) {
-                                              return CustomDialogBox(
-                                                  title1: 'Registered',
-                                                  title2: 'successfully !',
-                                                  subtitle: 'subtitle',
-                                                  btnName: 'Ok',
-                                                  onTap: () {
-                                                    Navigator.pop(context);
-                                                    _switchTenantOrOwner(true);
-                                                  },
-                                                  icon: Icon(
-                                                    Icons.check,
-                                                    color: Colors.white,
-                                                  ),
-                                                  color: Colors.green,
-                                                  singleBtn: true);
-                                            });
+                                        if (widget.isGoogleUpdateNo != null) {
+                                          Navigator.pop(context);
+                                          widget.isGoogleUpdateNo!();
+                                        } else
+                                          showModalBottomSheet(
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              isDismissible: false,
+                                              enableDrag: false,
+                                              context: context,
+                                              builder: (context) {
+                                                return CustomDialogBox(
+                                                  isRegister: true,
+                                                    title1: 'Registered successfully!',
+                                                    title2: '',
+                                                    subtitle: 'Your hov ID has been sent to your email',
+                                                    btnName: 'Ok',
+                                                    onTap: () {
+                                                      Navigator.pop(context);
+                                                      _switchTenantOrOwner(
+                                                          true);
+                                                    },
+                                                    icon: Icon(
+                                                      Icons.check,
+                                                      color: Colors.white,
+                                                    ),
+                                                    color: Colors.green,
+                                                    singleBtn: true);
+                                              });
                                       } else {
                                         showModalBottomSheet(
                                             // barrierDismissible: false,
@@ -559,6 +617,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                             context: context,
                                             builder: (context) {
                                               return CustomDialogBox(
+                                                 isRegister: false,
                                                   title1: 'Login',
                                                   title2: 'failed !',
                                                   subtitle: 'subtitle',
@@ -582,21 +641,33 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                 child: Card(
                                   elevation: 10.0,
                                   child: Container(
+                                    height: 53,
+                                    width: 130,
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 16, vertical: 0),
                                     decoration: BoxDecoration(
-                                      color: AppColors.primary_color,
-                                      border: Border.all(
-                                          strokeAlign:
-                                              BorderSide.strokeAlignOutside,
-                                          color: Colors.white,
-                                          width: 8),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                    width: 115,
-                                    height:55,
+                                        borderRadius: const BorderRadius.all(
+                                            Radius.circular(8)),
+                                        color: const Color(0XFFFF9E14),
+                                        border: Border.all(
+                                            color: Color(0XFFFF9E14),
+                                            width: 2.0),
+                                        boxShadow: [
+                                          BoxShadow(
+                                              color:
+                                                  Colors.black.withOpacity(0.3),
+                                              blurRadius: 1)
+                                        ]),
                                     child: _isLoading
                                         ? CircularProgressIndicator()
-                                        //: Icon(Icons.arrow_forward),
-                                        :Center(child: Text("Verify OTP",textAlign: TextAlign.center,style: AppTextStyles.propertyIndex,)),
+                                        : Center(
+                                            child: Text('Verify OTP',
+                                                style: GoogleFonts.nunito(
+                                                  fontSize: 18,
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.w700,
+                                                )),
+                                          ),
                                   ),
                                 ),
                               ),
@@ -607,41 +678,42 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                     ),
                   ),
                 ),
-                 Positioned(
+                Positioned(
                   top: 60,
                   left: 30,
                   child: InkWell(
-                    onTap: ()async {
+                    onTap: () async {
                       Logger().d('onTap');
-            //               isDismissible: false,
-            // enableDrag: false,
-            // context: context,
-            // backgroundColor: Colors.transparent,
+                      //               isDismissible: false,
+                      // enableDrag: false,
+                      // context: context,
+                      // backgroundColor: Colors.transparent,
 
-                  Get.bottomSheet(
-
-                    CustomDialogBox(
-                  title1: '',
-                  title2: '\nAre you sure you want to exit?',
-                  subtitle: 'subtitle',
-                  btnName: 'No',
-                  btnName2: 'Yes',
-                  isprimaryColor: true,
-                  onTap: () {
-                    Get.back();
-                  },
-                  onTap2: (){
-                      Get.back();
-                        Get.back();
-                  },
-                  icon: Icon(
-                    Icons.close,
-                    color: Colors.white,
-                  ),
-                  color: Colors.red,
-                  singleBtn: false),isDismissible: false,enableDrag: false,backgroundColor: Colors.transparent
-                  );
-
+                      Get.bottomSheet(
+                          CustomDialogBox(
+                             isRegister: false,
+                              title1: '',
+                              title2: '\nAre you sure you want to exit?',
+                              subtitle: 'subtitle',
+                              btnName: 'No',
+                              btnName2: 'Yes',
+                              isprimaryColor: true,
+                              onTap: () {
+                                Get.back();
+                              },
+                              onTap2: () {
+                                Get.back();
+                                Get.back();
+                              },
+                              icon: Icon(
+                                Icons.close,
+                                color: Colors.white,
+                              ),
+                              color: Colors.red,
+                              singleBtn: false),
+                          isDismissible: false,
+                          enableDrag: false,
+                          backgroundColor: Colors.transparent);
 
                       // _onWillPop();
                     },
@@ -670,10 +742,11 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
       LoginResponse reSendtresponse =
           await WebService.resendOtp(userId, context);
       if (reSendtresponse.statusCode == 200) {
-            UserController userController = Get.find<UserController>();
-      userController.setUserOtp(reSendtresponse.data.otp);
+        UserController userController = Get.find<UserController>();
+        userController.setUserOtp(reSendtresponse.data.otp);
         // Provider.of<UserProvider>(context, listen: false)
         //     .setUserOtp(reSendtresponse.data!.otp!);
+        resendOTP = reSendtresponse.data.otp;
         setState(() {
           _start = 30;
           _isTimerRunning = true;

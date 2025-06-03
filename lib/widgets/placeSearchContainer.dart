@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
+import 'package:who_we/constants/colorconstants.dart';
 
 import 'package:who_we/utils/app_constance.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
@@ -48,51 +49,6 @@ class SearchContainerState extends State<SearchContainer> {
   @override
   Widget build(BuildContext context) {
     return 
-    // CompositedTransformTarget(
-    //   link: _layerLink,
-    //   child: Container(
-    //     height: ScreenUtils.calculateHeightPercentage(context, 420),
-    //     width: widget.width,
-    //     padding: EdgeInsets.symmetric(horizontal: 5),
-    //     child: TextField(
-    //       controller: widget.controller,
-    //       focusNode: _focusNode,
-    //       decoration: InputDecoration(
-    //         hintText: "Search by City, Location, landmark",
-    //         border: OutlineInputBorder(
-    //           borderRadius: BorderRadius.circular(10.0),
-    //           borderSide: BorderSide(color: Colors.grey[100]!),
-    //         ),
-    //         suffixIcon: Container(
-    //           decoration: BoxDecoration(
-    //             borderRadius: BorderRadius.circular(4),
-    //           ),
-    //           margin: EdgeInsets.only(right: 15),
-    //           padding: EdgeInsets.all(3),
-    //           child: Transform.scale(
-    //             scale: 0.65,
-    //             child: _isLoading
-    //                 ? const SizedBox(
-    //                     width: 20,
-    //                     height: 20,
-    //                     child: CircularProgressIndicator(strokeWidth: 2),
-    //                   )
-    //                 : SvgPicture.asset(
-    //                     'assets/sidemenu/Search icon.svg',
-    //                     color: Colors.grey[600],
-    //                   ),
-    //           ),
-    //         ),
-    //       ),
-    //       onTap: () {
-    //         if (_predictions.isNotEmpty) {
-    //           _showOverlay();
-    //         }
-    //       },
-    //     ),
-    //   ),
-    // );
-
     Container(
       height: ScreenUtils.calculateHeightPercentage(context, 380),
       width: widget.width,
@@ -107,21 +63,133 @@ class SearchContainerState extends State<SearchContainer> {
           suffixIcon: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(4),
+              color: AppColors.secondary_color,
             ),
+            
             margin: EdgeInsets.symmetric(horizontal: 0, vertical: 8),
             padding: EdgeInsets.all(3),
-            child: Transform.scale(
-              scale: 0.8,
-              child: SvgPicture.asset(
-                'assets/sidemenu/Search icon.svg',
-                height: 20,
-                width: 20,
-                color: Colors.grey[600],
-              ),
+            child: SvgPicture.asset(
+              'assets/sidemenu/Search icon.svg',
+              height: 20,
+              width: 20,
+              color: Colors.white,
             ),
           ),
         ),
 
+        debounceTime: 1000,
+        countries: ["in"],
+        
+        isLatLngRequired: true,
+        focusNode: _focusNode,
+
+        getPlaceDetailWithLatLng: (Prediction prediction) async {
+          widget.onLocationLatLng!(double.parse(prediction.lat!),
+                  double.parse(prediction.lng!)) ??
+              null;
+        },
+        itemClick: (Prediction prediction) async {
+          widget.controller.text = prediction.description ?? "";
+          widget.controller.selection = TextSelection.fromPosition(
+              TextPosition(offset: prediction.description?.length ?? 0));
+          if (prediction.lat != null && prediction.lng != null) {
+            widget.onLocationLatLng!(double.parse(prediction.lat!),
+                    double.parse(prediction.lng!)) ??
+                null;
+          }
+          _focusNode.unfocus();
+        },
+        // seperatedBuilder: Divider(),
+        showError: true,
+        containerHorizontalPadding: 10,
+        itemBuilder: (context, index, Prediction prediction) {
+          return Container(
+            padding: EdgeInsets.only(left: 10, top: 5, bottom: 5),
+            color: Colors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(prediction.description ?? "",
+                    style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600)),
+                // Text(city!, style:GoogleFonts.nunito(color: Colors.grey,fontSize: 14,fontWeight: FontWeight.w400)),
+              ],
+            ),
+          );
+        },
+        isCrossBtnShown: true,
+      ),
+    );
+  
+  }
+}
+
+
+
+class SearchContainer1 extends StatefulWidget {
+  final TextEditingController controller;
+  final double width;
+  final Function(double, double)? onLocationLatLng;
+  final VoidCallback? closeTextEditingController;
+
+  const SearchContainer1({
+    super.key,
+    required this.controller,
+    required this.width,
+    this.onLocationLatLng, this.closeTextEditingController,
+  });
+
+  @override
+  State<SearchContainer1> createState() => SearchContainerState1();
+}
+
+class SearchContainerState1 extends State<SearchContainer1> {
+  final FocusNode _focusNode = FocusNode();
+  final LayerLink _layerLink = LayerLink();
+  OverlayEntry? _overlayEntry;
+  List<Map<String, dynamic>> _predictions = [];
+  bool _isLoading = false;
+  String _lastQuery = '';
+  Timer? _debounceTimer;
+ final TextEditingController _textEditingController = TextEditingController();
+
+
+  @override
+  void dispose() {
+    _focusNode.dispose();
+    _textEditingController.dispose();
+    super.dispose();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return 
+    Container(
+      height: ScreenUtils.calculateHeightPercentage(context, 380),
+      width: widget.width,
+      //padding: EdgeInsets.symmetric(horizontal: 5),
+      child: GooglePlaceAutoCompleteTextField(
+        textEditingController: _textEditingController,
+        googleAPIKey: AppConstants().googleMapApk,
+        inputDecoration: InputDecoration(
+          hintText: "Enter area , landmark",
+          border: InputBorder.none,
+          enabledBorder: InputBorder.none,
+          suffixIcon: Container(
+            padding: EdgeInsets.all(8),
+            child: SvgPicture.asset(
+              'assets/dropdown.svg',
+              fit: BoxFit.contain,
+              //color: Colors.white,
+            ),
+          ),
+        ),
+       boxDecoration: BoxDecoration(
+        border: Border.all(color: Color(0XFFC7D5FF)),
+        borderRadius: BorderRadius.circular(4),),
         debounceTime: 1000,
         countries: ["in"],
         

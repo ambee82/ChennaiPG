@@ -9,6 +9,7 @@ import 'package:who_we/modal/addEnrollResponseModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
+import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/new_preview_field.dart';
 import 'package:who_we/utils/textFieldUtils.dart';
 import 'package:who_we/view/bottom_modals/submittedModel.dart';
@@ -147,7 +148,10 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 EdgeInsets.only(top: MediaQuery.sizeOf(context).height * 0.05),
             padding: EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: Colors.white,
+              gradient: LinearGradient(
+                  colors: [Colors.white, Color(0XFFE9EEFF)],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight),
               borderRadius: BorderRadius.all(
                 Radius.circular(8),
               ),
@@ -167,7 +171,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                   alignment: Alignment.topCenter,
                   child: Text(
                     'Enrollment Preview',
-                   style: AppTextStyles.heading18,
+                    style: AppTextStyles.heading18,
                   ),
                 ),
 
@@ -210,18 +214,21 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                         .noOfOccupantsKids!
                         .toString()
                         .isNotEmpty &&
-                    !(widget.category == "PG"))
+                    !(widget.category == "PG") &&
+                    widget.previewDetails.data!.verificationdetails!
+                            .noOfOccupantsKids! >
+                        0)
                   NewPreviewField(
                     title: "No of kids",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsKids}",
                   ),
-                if (widget.isHome && !(widget.category == "PG"))
-                  NewPreviewField(
-                    title: "Are there any individuals with disabilities?",
-                    value:
-                        "${widget.previewDetails.data!.verificationdetails!.hasDisabledPerson != 0 ? "Yes" : "No"}",
-                  ),
+                // if (widget.isHome && !(widget.category == "PG"))
+                //   NewPreviewField(
+                //     title: "Are there any individuals with disabilities?",
+                //     value:
+                //         "${widget.previewDetails.data!.verificationdetails!.hasDisabledPerson != 0 ? "Yes" : "No"}",
+                //   ),
                 if (widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
                     title: "Food preference",
@@ -235,7 +242,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                         .isNotEmpty &&
                     !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Vechicle type ",
+                    title: "Vehicle type",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.typesOfVehicle.join(', ')}",
                   ),
@@ -304,15 +311,83 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
               width: MediaQuery.of(context).size.width * 0.92,
               // color: Colors.black,
 
-              decoration: BoxDecoration(
-                  color: AppColors.primary_color,
-                  borderRadius: BorderRadius.circular(8)),
+              // decoration: BoxDecoration(
+              //     color: AppColors.secondary_color,
+              //     borderRadius: BorderRadius.circular(8)),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   InkWell(
                     onTap: () async {
-                      if (widget.userType == 0) {
+                       showDialog(
+                          barrierDismissible: false,
+                          context: context,
+                          builder: (context) {
+                            return CustomDialogBox(
+                                isRegister: false,
+                                title1: 'Do you want to close this form?',
+                                title2: "",
+                                subtitle:
+                                    "Note: Manual punching can be available only for tutor",
+                                btnName: "No",
+                                onTap: () async {
+                                     print("qqqqqqqqqqqqqqqq3");
+                                  Navigator.pop(context);
+                                },
+                                icon: const Icon(
+                                  Icons.info,
+                                  color: Colors.white,
+                                ),
+                                btnName2: 'Yes',
+                                onTap2: () {
+                                   // Step 1: Close the dialog
+                                  Navigator.of(context).pop(); // closes dialog
+
+                                  // Step 2: Close BottomSheet 2 (NewEnrollmentPreview)
+                                  Navigator.of(context)
+                                      .pop(); // closes bottom sheet 2
+
+                                  // Step 3: Close BottomSheet 1 (EnrollmentForm)
+                                  Navigator.of(context)
+                                      .pop(); // closes bottom sheet 1
+                                },
+                                color: AppColors.secondary_color,
+                                singleBtn: false);
+                          });
+                    },
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: MediaQuery.sizeOf(context).width * 0.12,
+                          vertical: MediaQuery.sizeOf(context).height * 0.015),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: Colors.white,
+                          border: Border.all(color: AppColors.secondary_color,width: 1.5),),
+                      // height: 48,
+                      // width: 111,
+                      // decoration: BoxDecoration(
+                      //     border: Border.all(color: AppColors.secondary_color),
+                      //     color: AppColors.secondary_color,
+                      //     borderRadius: BorderRadius.circular(12.0)),
+                      child: Center(
+                        child: Text(
+                          'Cancel',
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500,
+                              fontSize: 20.px,
+                              color: AppColors.secondary_color),
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Container(
+                  //   height: 40,
+                  //   width: 2.0,
+                  //   color: Colors.white,
+                  // ),
+                  InkWell(
+                    onTap: () async {
+                                            if (widget.userType == 0) {
                         int gettedValue =
                             await WebService.submitOwnerEnrollment(
                                 context,
@@ -399,56 +474,6 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                                       );
                                     });
                               }
-                              // showModalBottomSheet(
-                              //     // useRootNavigator: true,
-                              //     barrierColor:
-                              //         Colors.black.withOpacity(0.8),
-                              //     context: context,
-                              //     isScrollControlled: true,
-                              //     shape: const RoundedRectangleBorder(
-                              //       borderRadius: BorderRadius.vertical(
-                              //           top: Radius.circular(
-                              //               0.0)), // Set border radius
-                              //     ),
-                              //     builder: (BuildContext context) {
-                              //       return AcceptanceCode(
-                              //           onSubmitCode: (value) async {
-                              //         int statuscode = await WebService
-                              //             .submitAcceptanceCode(
-                              //                 context,
-                              //                 enrollmentPreview!
-                              //                     .enrollmentdetails!.id!,
-                              //                 value);
-                              //         print(
-                              //             "getting status code after getting the ====>$statuscode");
-                              //         if (statuscode == 200) {
-                              //           Navigator.pop(context);
-
-                              //           showModalBottomSheet(
-                              //               // useRootNavigator: true,
-                              //               barrierColor: Colors.black
-                              //                   .withOpacity(0.8),
-                              //               context: context,
-                              //               isScrollControlled: true,
-                              //               isDismissible: false,
-                              //               enableDrag: false,
-                              //               shape:
-                              //                   const RoundedRectangleBorder(
-                              //                 borderRadius:
-                              //                     BorderRadius.vertical(
-                              //                         top: Radius.circular(
-                              //                             0.0)), // Set border radius
-                              //               ),
-                              //               builder:
-                              //                   (BuildContext context) {
-                              //                 return EnrollSuccessPopUp(
-                              //                   userType: 1,
-                              //                   isQR: true,
-                              //                 );
-                              //               });
-                              //         }
-                              //       });
-                              //     });
                             } else
                               showModalBottomSheet(
                                   // useRootNavigator: true,
@@ -480,44 +505,12 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                           horizontal: MediaQuery.sizeOf(context).width * 0.12,
                           vertical: MediaQuery.sizeOf(context).height * 0.015),
                       decoration: BoxDecoration(
+                        color: AppColors.secondary_color,
                           borderRadius: BorderRadius.circular(8),
-                          color: AppColors.primary_color),
-                      // height: 48,
-                      // width: 111,
-                      // decoration: BoxDecoration(
-                      //     border: Border.all(color: AppColors.secondary_color),
-                      //     color: AppColors.secondary_color,
-                      //     borderRadius: BorderRadius.circular(12.0)),
+                          border: Border.all(color: AppColors.secondary_color)),
                       child: Center(
                         child: Text(
                           widget.userType == 0 ? "Submit" : 'Submit',
-                          style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 20.px,
-                              color: Colors.white),
-                        ),
-                      ),
-                    ),
-                  ),
-                  Container(
-                    height: 40,
-                    width: 2.0,
-                    color: Colors.white,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                          horizontal: MediaQuery.sizeOf(context).width * 0.12,
-                          vertical: MediaQuery.sizeOf(context).height * 0.015),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.primary_color)),
-                      child: Center(
-                        child: Text(
-                          'Cancel',
                           style: GoogleFonts.nunito(
                               fontWeight: FontWeight.w500,
                               fontSize: 20.px,
@@ -535,7 +528,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
               left: MediaQuery.sizeOf(context).width * 0.35,
               child: CircleAvatar(
                 radius: 40,
-                backgroundColor: Colors.grey.withOpacity(0.75),//
+                backgroundColor: Colors.grey.withOpacity(0.75), //
                 child: CircleAvatar(
                   radius: 35,
                   backgroundColor: AppColors.secondary_color.withOpacity(0.8),
@@ -547,8 +540,10 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                       fit: BoxFit.cover,
                       placeholder: (context, url) =>
                           CircularProgressIndicator(),
-                      errorWidget: (context, url, error) =>
-                          Icon(Icons.person_4,color: Colors.white,),
+                      errorWidget: (context, url, error) => Icon(
+                        Icons.person_4,
+                        color: Colors.white,
+                      ),
                     ),
                   ),
                 ),
@@ -656,7 +651,7 @@ class AlertBox extends StatelessWidget {
           ),
           Text(
             'Do you agree to share your\ndetails with the owner?',
-           style: AppTextStyles.heading16,
+            style: AppTextStyles.heading16,
             textAlign: TextAlign.center,
           ),
           SizedBox(

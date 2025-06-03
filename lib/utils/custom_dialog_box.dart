@@ -16,7 +16,8 @@ class CustomDialogBox extends StatefulWidget {
       required this.singleBtn,
       this.btnName2,
       this.onTap2,
-      this.isprimaryColor});
+      this.isprimaryColor,
+      this.isRegister});
   final String title1;
   final String title2;
   final String subtitle;
@@ -28,6 +29,7 @@ class CustomDialogBox extends StatefulWidget {
   final String? btnName2;
   final Function()? onTap2;
   final bool? isprimaryColor;
+  final bool? isRegister;
 
   @override
   State<CustomDialogBox> createState() => _CustomDialogBoxState();
@@ -85,15 +87,17 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                         ],
                       ),
                     ),
-                    // const SizedBox(height: 10),
-                    // Text(
-                    //   widget.subtitle,
-                    //   textAlign: TextAlign.center,
-                    //   style: GoogleFonts.nunito(
-                    //       color: Colors.grey.shade600,
-                    //       fontSize: 14,
-                    //       fontWeight: FontWeight.w400),
-                    // ),
+                    if(widget.isRegister!)
+                    const SizedBox(height: 10),
+                     if(widget.isRegister!)
+                    Text(
+                      widget.subtitle,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.nunito(
+                          color: Colors.grey.shade600,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w400),
+                    ),
                     const SizedBox(height: 30),
                     Row(
                       mainAxisAlignment: !widget.singleBtn
@@ -108,12 +112,17 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                 : MediaQuery.sizeOf(context).width * 0.30,
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                color: AppColors.secondary_color,
-                                borderRadius: BorderRadius.circular(8)),
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: AppColors.secondary_color)),
                             child: Center(
                               child: Text(
                                 widget.btnName,
-                                style: AppTextStyles.dialogBtnName,
+                                style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w700,
+    fontSize: 20,
+    color: AppColors.secondary_color,
+  ),
                               ),
                             ),
                           ),
@@ -126,7 +135,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 7),
                                   decoration: BoxDecoration(
-                                      color: AppColors.primary_color,
+                                      color: AppColors.secondary_color,
                                       borderRadius: BorderRadius.circular(8)),
                                   child: Center(
                                     child: Text(

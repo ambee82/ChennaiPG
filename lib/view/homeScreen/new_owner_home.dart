@@ -636,12 +636,42 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   ),
                 ),
                 SizedBox(height: 15.px),
-                Container(
-                    padding: EdgeInsets.symmetric(horizontal: 15),
-                    //height: MediaQuery.of(context).size.height * 0.12,
-                    child: HorizontalTimeline()),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14.0, vertical: 8),
+                      child: Text('How hovee Rent works',
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 16.px,
+                            color: Colors.black,
+                          )),
+                    ),
+                    Container(
+                        padding: EdgeInsets.only(
+                          left: 15,
+                        ),
+                        //height: MediaQuery.of(context).size.height * 0.12,
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            colorFilter: ColorFilter.mode(
+                              Color(0XFFF3F6FF).withOpacity(
+                                  0.1), // Adjust opacity to make it lighter
+                              BlendMode.srcATop,
+                            ),
+                            image: AssetImage(
+                              "assets/home_bg.jpg",
+                            ),
+                            // fit: BoxFit.contain,
+                          ),
+                        ),
+                        child: HorizontalTimeline()),
+                  ],
+                ),
 
-                SizedBox(height: 5.px),
+                // SizedBox(height: 5.px),
                 Container(
                   width: MediaQuery.of(context).size.width,
                   color: Color(0xFFFFE8C9),
@@ -687,7 +717,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                       ),
                       const SizedBox(width: 10),
                       Image.asset(
-                          'assets/guest_phone.png', // <-- your house image asset
+                          'assets/List_your_property_side_image.png', // <-- your house image asset
                           fit: BoxFit.cover,
                           height: 35),
                       // Image.asset(
@@ -719,7 +749,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                 Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Text(
-                    'Customer experiences',
+                    'From Our Users',
                     style: AppTextStyles.homeHeading,
                   ),
                 ),
@@ -733,9 +763,9 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   padding: const EdgeInsets.symmetric(
                       horizontal: 14.0, vertical: 10),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30),
-                    child: SvgPicture.asset(
-                      "assets/bottommenu/App-Bottom-Design_final.svg",
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.asset(
+                      "assets/App-Bottom-Design_final.png",
                       width: MediaQuery.of(context).size.width,
                       fit: BoxFit.fill,
                     ),
@@ -872,36 +902,45 @@ class SampleHeader extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Text(
-                    //   'Current Location',
-                    //   style: GoogleFonts.nunito(
-                    //       fontWeight: FontWeight.w600,
-                    //       fontSize: 14,
-                    //       color: Colors.black),
-                    // ),
-                    Icon(
-                      Icons.location_on_rounded,
-                      color: AppColors.primary_color,
+                     Text(
+                      "Hi, Looking for a place in",
+                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                     ),
-                    SizedBox(
-                      width: 5,
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        // Text(
+                        //   'Current Location',
+                        //   style: GoogleFonts.nunito(
+                        //       fontWeight: FontWeight.w600,
+                        //       fontSize: 14,
+                        //       color: Colors.black),
+                        // ),
+                        Icon(
+                          Icons.location_on_rounded,
+                          color: AppColors.primary_color,
+                        ),
+                        SizedBox(
+                          width: 5,
+                        ),
+                        Text('$currentCity',
+                            style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: AppColors.secondary_color,
+                            )),
+                        // SizedBox(
+                        //   width: 10,
+                        // ),
+                        // Image.asset(
+                        //   'assets/icons/droparrow.png',
+                        //   color: Colors.grey,
+                        // ),
+                      ],
                     ),
-                    Text('$currentCity',
-                        style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 16,
-                          color: AppColors.secondary_color,
-                        )),
-                    // SizedBox(
-                    //   width: 10,
-                    // ),
-                    // Image.asset(
-                    //   'assets/icons/droparrow.png',
-                    //   color: Colors.grey,
-                    // ),
                   ],
                 ),
               ],
@@ -1200,7 +1239,7 @@ class SampleContainer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Card(
-              child: Image.asset('assets/decorationImage/image 52.png'),
+              child: Image.asset('assets/owner_home_bg.png', fit: BoxFit.contain,),
             ),
             Text('3BHK'),
             Text('Aditya Gold Apartment,\nChennai.'),

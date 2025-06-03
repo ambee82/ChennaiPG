@@ -12,6 +12,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:logger/logger.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -679,14 +680,42 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                 //   padding:
                 //       const EdgeInsets.symmetric(horizontal: 14.0, vertical: 0),
                 //   child: Text(
-                //     'How hovee renting works',
+                //     'How hovee Rent works',
                 //     style: AppTextStyles.homeHeading,
                 //   ),
                 // ),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 14),
-                  //height: MediaQuery.of(context).size.height * 0.120,
-                  child: HorizontalTimeline(),
+                // SizedBox(height: 10),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8),
+                      child: Text(
+                      'How hovee Rent works',
+                      style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16.px,
+                          color: Colors.black,
+                        )
+                                        ),
+                    ),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: 14,vertical: 0),
+                      //height: MediaQuery.of(context).size.height * 0.120,
+                      decoration: BoxDecoration(
+                        color: Color(0XFFF3F6FF),
+                           image: DecorationImage(
+                            //    colorFilter: ColorFilter.mode(
+                            //   Colors.white.withOpacity(0.1), // Adjust opacity to make it lighter
+                            //   BlendMode.srcATop,
+                            // ),
+                                  image: AssetImage("assets/home_bg.jpg",),
+                                 // fit: BoxFit.contain,
+                                ),
+                        ),
+                      child: HorizontalTimeline(),
+                    ),
+                  ],
                 ),
                 SizedBox(
                   height: 5,
@@ -709,7 +738,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Discover Rentals Nearby',
+                                  'Explore Rentals Nearby',
                                   style: AppTextStyles.homeHeading,
                                 ),
                                 // InkWell(
@@ -1040,7 +1069,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                 Padding(
                   padding: const EdgeInsets.all(12.0),
                   child: Text(
-                    'Customer experiences',
+                    'From Our Users',
                     style: AppTextStyles.homeHeading,
                   ),
                 ),
@@ -1049,13 +1078,14 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                     child: TestimonialsWideget(
                       testimonialList: testimonials,
                     )),
+                SizedBox(height: 10),
                 Padding(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 14.0, vertical: 5),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30),
-                    child: SvgPicture.asset(
-                      "assets/bottommenu/App-Bottom-Design_final.svg",
+                    borderRadius: BorderRadius.circular(15),
+                    child: Image.asset(
+                       "assets/App-Bottom-Design_final.png",
                       width: MediaQuery.of(context).size.width,
                       fit: BoxFit.fill,
                     ),
@@ -1273,7 +1303,7 @@ class SampleHeader extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "Hi, Looking for rentals in ",
+                      "Hi, Looking for a place in",
                       style: TextStyle(fontSize: 14, color: Colors.grey[600]),
                     ),
                     Row(
@@ -1304,19 +1334,19 @@ class SampleHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _buildTab(
-                    icon: Icons.home_rounded,
+                  image: 'assets/Home_Icon_before_selection.svg',
                     label: "Home",
                     selected: selectedTab == "Home",
                     onTap: () => onTabTap("Home"),
                   ),
                   _buildTab(
-                    icon: Icons.apartment,
+                    image: 'assets/Commercial_Icon_before_selection.svg',
                     label: "Commercial",
                     selected: selectedTab == "Commercial",
                     onTap: () => onTabTap("Commercial"),
                   ),
                   _buildTab(
-                    icon: Icons.business,
+                    image: 'assets/PG_Icon_before_selection.svg',
                     label: "PG",
                     selected: selectedTab == "PG",
                     onTap: () => onTabTap("PG"),
@@ -1365,7 +1395,7 @@ class SampleHeader extends StatelessWidget {
                       isRepeatingAnimation: true,
                       animatedTexts: [
                         TypewriterAnimatedText(
-                          'Search by City, Location, landmark',
+                          'Search by city, area',
                           speed: Duration(milliseconds: 300),
                         ),
                       ],
@@ -1472,7 +1502,7 @@ class SampleHeader extends StatelessWidget {
   }
 
   Widget _buildTab({
-    required IconData icon,
+    required String image,
     required String label,
     required bool selected,
     required VoidCallback onTap,
@@ -1502,14 +1532,15 @@ class SampleHeader extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Icon(
-              icon,
-              color: selected
-                  ? Colors.white
-                  : AppColors
-                      .secondary_color, // Use AppColors.secondary_color if needed
-              size: 20,
-            ),
+            // Icon(
+            //   icon,
+            //   color: selected
+            //       ? Colors.white
+            //       : AppColors
+            //           .secondary_color, // Use AppColors.secondary_color if needed
+            //   size: 20,
+            // ),
+              SvgPicture.asset(image,color: selected ? Colors.white : AppColors.secondary_color,),
             const SizedBox(width: 6),
             Text(
               label,

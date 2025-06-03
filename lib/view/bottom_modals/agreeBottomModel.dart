@@ -64,7 +64,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                 height: 20,
               ),
 
-              Text('Share your details with\nproperty owner',
+              Text('Share your details with\nproperty owner?',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
@@ -89,7 +89,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                           EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                       decoration: BoxDecoration(
                           color: Colors.white,
-                          border: Border.all(color: AppColors.primary_color),
+                          border: Border.all(color: AppColors.secondary_color),
                           borderRadius: BorderRadius.circular(12.0)),
                       child: Center(
                         child: Text(
@@ -97,7 +97,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                           style: GoogleFonts.nunito(
                               fontWeight: FontWeight.w500,
                               fontSize: 20.px,
-                              color: AppColors.primary_color),
+                              color: AppColors.secondary_color),
                         ),
                       ),
                     ),
@@ -119,7 +119,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                       padding:
                           EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                       decoration: BoxDecoration(
-                          color: AppColors.primary_color,
+                          color: AppColors.secondary_color,
                           borderRadius: BorderRadius.circular(12.0)),
                       child: Center(
                         child: Text(

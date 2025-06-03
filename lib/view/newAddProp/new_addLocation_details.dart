@@ -1275,6 +1275,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:geolocator/geolocator.dart' as geolocator;
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -1618,187 +1619,193 @@ void _onMapCreated(GoogleMapController controller) {
               physics: _isMapInteracting
                   ? NeverScrollableScrollPhysics()
                   : AlwaysScrollableScrollPhysics(),
-              child: Column(
-                children: [
-                  SaveLaterContainer(
-                    onTapped: showRememberList,
-                    padding: 12,
-                  ),
-                  SizedBox(height: 10),
-                   placesAutoCompleteTextField(),
-                  // Padding(
-                  //   padding: const EdgeInsets.only(left: 8,right: 8),
-                  //   child: SearchContainer(
-                  //     controller: searchController,
-                  //     width: MediaQuery.of(context).size.width,
-                  //     onLocationLatLng: (p0, p1) => _updateLocationDetails(p0, p1),
-                  //   ),
-                  // ),
-                  SizedBox(height: 10),
-                                Stack(
-                children: [
-                  Container(
-                    height: MediaQuery.sizeOf(context).height * 0.25,
-                    width: MediaQuery.of(context).size.width,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(
-                        color: AppColors.secondary_color.withOpacity(0.3),
-                        width: 1,
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),),
+                child: Column(
+                  children: [
+                    SaveLaterContainer(
+                      onTapped: showRememberList,
+                      padding: 12,
+                    ),
+                   // SizedBox(height: 10),
+                     placesAutoCompleteTextField(),
+                    // Padding(
+                    //   padding: const EdgeInsets.only(left: 8,right: 8),
+                    //   child: SearchContainer(
+                    //     controller: searchController,
+                    //     width: MediaQuery.of(context).size.width,
+                    //     onLocationLatLng: (p0, p1) => _updateLocationDetails(p0, p1),
+                    //   ),
+                    // ),
+                    SizedBox(height: 10),
+                                  Stack(
+                  children: [
+                    Container(
+                      height: MediaQuery.sizeOf(context).height * 0.25,
+                      width: MediaQuery.of(context).size.width,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: AppColors.secondary_color.withOpacity(0.3),
+                          width: 1,
+                        ),
+                        // borderRadius:
+                        //     BorderRadius.all(Radius.circular(8.0)),
                       ),
-                      // borderRadius:
-                      //     BorderRadius.all(Radius.circular(8.0)),
-                    ),
-                    child: GoogleMap(
-                      initialCameraPosition: _initialPosition,
-                      mapType: MapType.normal,
-                      onMapCreated: _onMapCreated,
-                      zoomGesturesEnabled: true,
-                      scrollGesturesEnabled: true,
-                      compassEnabled: true,
-                      rotateGesturesEnabled: true,
-                      mapToolbarEnabled: true,
-                      tiltGesturesEnabled: true,
-                      gestureRecognizers:
-                          <Factory<OneSequenceGestureRecognizer>>[
-                        new Factory<OneSequenceGestureRecognizer>(
-                          () => new EagerGestureRecognizer(),
-                        ),
-                      ].toSet(),
-                      zoomControlsEnabled:
-                          false, // Disable default zoom controls
-                      markers: marker != null ? {marker!} : {},
-                      onTap: (LatLng position) {
-                        setState(() {
-                          marker = Marker(
-                            markerId: MarkerId('selected-location'),
-                            position: position,
-                            draggable: true,
-                            onDragEnd: _onMarkerDragEnd,
-                          );
-                          _updateLocationDetails(
-                              position.latitude, position.longitude);
-                        });
-                      },
-                    ),
-                  ),
-                  Positioned(
-                    top: 10,
-                    right: 10,
-                    child: Column(
-                      children: [
-                        FloatingActionButton(
-                          backgroundColor: AppColors.secondary_color,
-                          onPressed: () {
-                            _zoomIn();
-                          },
-                          child: Icon(
-                            Icons.zoom_in,
-                            color: Colors.white,
+                      child: GoogleMap(
+                        initialCameraPosition: _initialPosition,
+                        mapType: MapType.normal,
+                        onMapCreated: _onMapCreated,
+                        zoomGesturesEnabled: true,
+                        scrollGesturesEnabled: true,
+                        compassEnabled: true,
+                        rotateGesturesEnabled: true,
+                        mapToolbarEnabled: true,
+                        tiltGesturesEnabled: true,
+                        gestureRecognizers:
+                            <Factory<OneSequenceGestureRecognizer>>[
+                          new Factory<OneSequenceGestureRecognizer>(
+                            () => new EagerGestureRecognizer(),
                           ),
-                          mini: true,
-                        ),
-                        SizedBox(height: 10),
-                        FloatingActionButton(
-                          backgroundColor: AppColors.secondary_color,
-                          onPressed: () {
-                            _zoomOut();
-                          },
-                          child: Icon(
-                            Icons.zoom_out,
-                            color: Colors.white,
-                          ),
-                          mini: true,
-                        ),
-                      ],
+                        ].toSet(),
+                        zoomControlsEnabled:
+                            false, // Disable default zoom controls
+                        markers: marker != null ? {marker!} : {},
+                        onTap: (LatLng position) {
+                          setState(() {
+                            marker = Marker(
+                              markerId: MarkerId('selected-location'),
+                              position: position,
+                              draggable: true,
+                              onDragEnd: _onMarkerDragEnd,
+                            );
+                            _updateLocationDetails(
+                                position.latitude, position.longitude);
+                          });
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              ),
-                  // Padding(
-                  //  padding: const EdgeInsets.only(left: 8,right: 8),
-                  //   child: Stack(
-                  //     children: [
-                  //       // Container(
-                  //       //   height: MediaQuery.sizeOf(context).height * 0.25,
-                  //       //   width: MediaQuery.of(context).size.width,
-                  //       //   decoration: BoxDecoration(
-                  //       //     color: Colors.white,
-                  //       //     border: Border.all(
-                  //       //       color: AppColors.secondary_color.withOpacity(0.3),
-                  //       //       width: 1,
-                  //       //     ),
-                  //       //   ),
-                  //       //   child: MapWidget(
-                  //       //     key: ValueKey("mapWidget"),
-                  //       //     styleUri: MapboxStyles.MAPBOX_STREETS,
-                  //       //     cameraOptions: CameraOptions(
-                  //       //       center: Point(
-                  //       //         coordinates: Position(0.0, 0.0),
-                  //       //       ),
-                  //       //       zoom: 14.0,
-                  //       //     ),
-                  //       //     onMapCreated: _onMapCreated,
-                  //       //     onTapListener: (MapContentGestureContext context) {
-                  //       //       setState(() {
-                  //       //         _addMarker(
-                  //       //           context.point.coordinates.lat.toDouble(),
-                  //       //           context.point.coordinates.lng.toDouble(),
-                  //       //         );
-                  //       //         _updateLocationDetails(
-                  //       //           context.point.coordinates.lat.toDouble(),
-                  //       //           context.point.coordinates.lng.toDouble(),
-                  //       //         );
-                  //       //       });
-                  //       //     },
-                  //       //   ),
-                  //       // ),
-                  //       Positioned(
-                  //         top: 10,
-                  //         right: 10,
-                  //         child: Column(
-                  //           children: [
-                  //             FloatingActionButton(
-                  //               backgroundColor: AppColors.secondary_color,
-                  //               onPressed: _zoomIn,
-                  //               child: Icon(Icons.zoom_in, color: Colors.white),
-                  //               mini: true,
-                  //             ),
-                  //             SizedBox(height: 10),
-                  //             FloatingActionButton(
-                  //               backgroundColor: AppColors.secondary_color,
-                  //               onPressed: _zoomOut,
-                  //               child: Icon(Icons.zoom_out, color: Colors.white),
-                  //               mini: true,
-                  //             ),
-                  //           ],
-                  //         ),
-                  //       ),
-                  //     ],
-                  //   ),
-                  // ),
-                  buildTextField(
-                      selectedCategory != "PG" ? 'Door Number' : "Building no",
-                      '*',
-                      doorNoController,
-                      doNotAllowSpecialChars: false),
-                  buildTextField('Street Name', '*', streetController,
-                      doNotAllowSpecialChars: true),
-                  buildTextField('Locality / Area', '*', areaController,
-                      readOnly: false, doNotAllowSpecialChars: true),
-                  buildTextField('City', '*', cityController,
-                      readOnly: true, doNotAllowSpecialChars: true),
-                  buildTextField('State', '*', stateController,
-                      readOnly: true, doNotAllowSpecialChars: true),
-                  buildTextField('Country', '*', countryController,
-                      readOnly: true, doNotAllowSpecialChars: true),
-                  buildTextField('Pincode', '*', pincodeController,
-                      maxLength: 20,
-                      keyboardType: TextInputType.number,
-                      readOnly: false),
-                  buildTextField('Landmark', '', landmarkController,
-                      doNotAllowSpecialChars: true),
-                ],
+                    Positioned(
+                      top: 10,
+                      right: 10,
+                      child: Column(
+                        children: [
+                          FloatingActionButton(
+                            backgroundColor: AppColors.secondary_color,
+                            onPressed: () {
+                              _zoomIn();
+                            },
+                            child: Icon(
+                              Icons.zoom_in,
+                              color: Colors.white,
+                            ),
+                            mini: true,
+                          ),
+                          SizedBox(height: 10),
+                          FloatingActionButton(
+                            backgroundColor: AppColors.secondary_color,
+                            onPressed: () {
+                              _zoomOut();
+                            },
+                            child: Icon(
+                              Icons.zoom_out,
+                              color: Colors.white,
+                            ),
+                            mini: true,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                    // Padding(
+                    //  padding: const EdgeInsets.only(left: 8,right: 8),
+                    //   child: Stack(
+                    //     children: [
+                    //       // Container(
+                    //       //   height: MediaQuery.sizeOf(context).height * 0.25,
+                    //       //   width: MediaQuery.of(context).size.width,
+                    //       //   decoration: BoxDecoration(
+                    //       //     color: Colors.white,
+                    //       //     border: Border.all(
+                    //       //       color: AppColors.secondary_color.withOpacity(0.3),
+                    //       //       width: 1,
+                    //       //     ),
+                    //       //   ),
+                    //       //   child: MapWidget(
+                    //       //     key: ValueKey("mapWidget"),
+                    //       //     styleUri: MapboxStyles.MAPBOX_STREETS,
+                    //       //     cameraOptions: CameraOptions(
+                    //       //       center: Point(
+                    //       //         coordinates: Position(0.0, 0.0),
+                    //       //       ),
+                    //       //       zoom: 14.0,
+                    //       //     ),
+                    //       //     onMapCreated: _onMapCreated,
+                    //       //     onTapListener: (MapContentGestureContext context) {
+                    //       //       setState(() {
+                    //       //         _addMarker(
+                    //       //           context.point.coordinates.lat.toDouble(),
+                    //       //           context.point.coordinates.lng.toDouble(),
+                    //       //         );
+                    //       //         _updateLocationDetails(
+                    //       //           context.point.coordinates.lat.toDouble(),
+                    //       //           context.point.coordinates.lng.toDouble(),
+                    //       //         );
+                    //       //       });
+                    //       //     },
+                    //       //   ),
+                    //       // ),
+                    //       Positioned(
+                    //         top: 10,
+                    //         right: 10,
+                    //         child: Column(
+                    //           children: [
+                    //             FloatingActionButton(
+                    //               backgroundColor: AppColors.secondary_color,
+                    //               onPressed: _zoomIn,
+                    //               child: Icon(Icons.zoom_in, color: Colors.white),
+                    //               mini: true,
+                    //             ),
+                    //             SizedBox(height: 10),
+                    //             FloatingActionButton(
+                    //               backgroundColor: AppColors.secondary_color,
+                    //               onPressed: _zoomOut,
+                    //               child: Icon(Icons.zoom_out, color: Colors.white),
+                    //               mini: true,
+                    //             ),
+                    //           ],
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
+                    buildTextField(
+                        selectedCategory != "PG" ? 'Door Number' : "Building no",
+                        '*',
+                        doorNoController,
+                        doNotAllowSpecialChars: false),
+                    buildTextField('Street Name', '*', streetController,
+                        doNotAllowSpecialChars: true),
+                    buildTextField('Locality / Area', '*', areaController,
+                        readOnly: false, doNotAllowSpecialChars: true),
+                    buildTextField('City', '*', cityController,
+                        readOnly: true, doNotAllowSpecialChars: true),
+                    buildTextField('State', '*', stateController,
+                        readOnly: true, doNotAllowSpecialChars: true),
+                    buildTextField('Country', '*', countryController,
+                        readOnly: true, doNotAllowSpecialChars: true),
+                    buildTextField('Pincode', '*', pincodeController,
+                        maxLength: 20,
+                        keyboardType: TextInputType.number,
+                        readOnly: false),
+                    buildTextField('Landmark', '', landmarkController,
+                        doNotAllowSpecialChars: true),
+                       // SvgPicture.asset('assets/login_bg1.svg'),
+                       SizedBox(height: 70),
+                  ],
+                ),
               ),
             ),
           );
@@ -2085,7 +2092,11 @@ void _onMapCreated(GoogleMapController controller) {
             contentPadding: EdgeInsets.symmetric(
                 vertical: MediaQuery.sizeOf(context).height * 0.015,
                 horizontal: MediaQuery.sizeOf(context).width * 0.03),
-            suffixIcon: Icon(Icons.search)),
+            suffixIcon: Icon(Icons.search,color: Color(0XFF0024A5),),
+            ),
+            boxDecoration: BoxDecoration(
+        border: Border.all(color: Color(0XFFC7D5FF)),
+        borderRadius: BorderRadius.circular(4),),
         debounceTime: 800,
         countries: ["in", "QA"],
         isLatLngRequired: true,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/widgets/gifController.dart';
@@ -80,7 +81,10 @@ class _CustomAppBarHeaderState extends State<CustomAppBarHeader> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        title: LogoGif(),
+        title: SvgPicture.asset(
+          height: 35,
+          'assets/hovee Rent complete logo.svg',),
+        //LogoGif(),
         actions: [
           if (widget.showQR != null && widget.showQR!)
             IconButton(
