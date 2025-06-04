@@ -85,9 +85,12 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
     _propertFurnishing = prefs.getInt('selectedFurnishing');
     _propertTenantType = prefs.getInt('selectedTenantType');
     _selectedAvailability = prefs.getInt('selectedAvailability');
-    _minPrice = prefs.getInt('selectedMinPrice');
-    _maxPrice = prefs.getInt('selectedMaxPrice');
-     _maxPrice1 = prefs.getInt('selectedMaxPrice1');
+    // _minPrice = prefs.getInt('selectedMinPrice');
+    // _maxPrice = prefs.getInt('selectedMaxPrice');
+    //  _maxPrice1 = prefs.getInt('selectedMaxPrice1');
+    _minPrice = prefs.getInt('selectedMinPrice')?.clamp(5000, 1000000);
+    _maxPrice = prefs.getInt('selectedMaxPrice')?.clamp(5000, 300000);
+    _maxPrice1 = prefs.getInt('selectedMaxPrice1')?.clamp(5000, 1000000);
     _category = prefs.getString('selectedCategory');
     _selectedRange = prefs.getString('selectedRange') ?? "";
     _rating = prefs.getInt('selectedRating') ?? 0;
@@ -163,15 +166,23 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
     _selectedGender = prefs.getString("selectedGender");
     _selectedFoodProvider = prefs.getString("selectedFoodProvider");
     
+    // _currentRangeValues = RangeValues(
+    //   _minPrice?.toDouble() ?? 5000.0,
+    //  300000.0 
+    //   ,
+    // );
+    // _currentRangeValues1 =RangeValues(
+    //   _minPrice?.toDouble() ?? 5000.0,
+    //  1000000.0 
+    //   ,
+    // );
     _currentRangeValues = RangeValues(
-      _minPrice?.toDouble() ?? 5000.0,
-     500000.0 
-      ,
+      (_minPrice?.toDouble() ?? 5000.0).clamp(5000, 300000),
+      (_maxPrice?.toDouble() ?? 300000.0).clamp(5000, 300000),
     );
-    _currentRangeValues1 =RangeValues(
-      _minPrice?.toDouble() ?? 5000.0,
-     1000000.0 
-      ,
+    _currentRangeValues1 = RangeValues(
+      (_minPrice?.toDouble() ?? 5000.0).clamp(5000, 1000000),
+      (_maxPrice1?.toDouble() ?? 1000000.0).clamp(5000, 1000000),
     );
     _selectedPopularAreas =
         prefs.getStringList("selectedPopularAreas") ?? [];
@@ -200,20 +211,39 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
     _bhkType = type;
     notifyListeners();
   }
-
   void setCurrentRangeValues(RangeValues values) {
-    _currentRangeValues = values;
-    _minPrice = values.start.round();
-    _maxPrice = values.end.round();
+    _currentRangeValues = RangeValues(
+      values.start.clamp(5000, 300000),
+      values.end.clamp(5000, 300000),
+    );
+    _minPrice = _currentRangeValues!.start.round();
+    _maxPrice = _currentRangeValues!.end.round();
     notifyListeners();
   }
 
-   void setCurrentRangeValues1(RangeValues values) {
-    _currentRangeValues1 = values;
-    _minPrice = values.start.round();
-    _maxPrice1 = values.end.round();
+  void setCurrentRangeValues1(RangeValues values) {
+    _currentRangeValues1 = RangeValues(
+      values.start.clamp(5000, 1000000),
+      values.end.clamp(5000, 1000000),
+    );
+    _minPrice = _currentRangeValues1!.start.round();
+    _maxPrice1 = _currentRangeValues1!.end.round();
     notifyListeners();
   }
+
+  // void setCurrentRangeValues(RangeValues values) {
+  //   _currentRangeValues = values;
+  //   _minPrice = values.start.round();
+  //   _maxPrice = values.end.round();
+  //   notifyListeners();
+  // }
+
+  //  void setCurrentRangeValues1(RangeValues values) {
+  //   _currentRangeValues1 = values;
+  //   _minPrice = values.start.round();
+  //   _maxPrice1 = values.end.round();
+  //   notifyListeners();
+  // }
 
   void setPriceRange(int min, int max) {
     _minPrice = min;
@@ -359,8 +389,8 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
     _category = "";
     _selectedDisables = "";
     _rating = 0;
-    _minPrice = 0;
-    _maxPrice = 500000;
+    _minPrice = 5000;
+    _maxPrice = 300000;
     _maxPrice1=1000000;
     _minArea = "";
     _maxArea = "";
@@ -379,8 +409,8 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
     minPGPriceController.clear();
     _selectedPopularAreas!=null?
     _selectedPopularAreas!.clear() : '';
-    _currentRangeValues = RangeValues(0, 500000);
-_currentRangeValues1 = RangeValues(0, 1000000);
+    _currentRangeValues = RangeValues(5000, 300000);
+_currentRangeValues1 = RangeValues(5000, 1000000);
 notifyListeners();
 
     notifyListeners();
@@ -399,9 +429,9 @@ notifyListeners();
     await prefs.setInt('selectedFurnishing', _propertFurnishing ?? -1);
     await prefs.setInt('selectedTenantType', _propertTenantType ?? -1);
     await prefs.setInt('selectedAvailability', _selectedAvailability ?? -1);
-    await prefs.setInt('selectedMinPrice', _minPrice ?? 0);
-    await prefs.setInt('selectedMaxPrice', _maxPrice ?? 1000000);
-     await prefs.setInt('selectedMaxPrice1', _maxPrice1 ?? 1000000);
+   await prefs.setInt('selectedMinPrice', _minPrice ?? 5000);
+    await prefs.setInt('selectedMaxPrice', _maxPrice ?? 300000);
+    await prefs.setInt('selectedMaxPrice1', _maxPrice1 ?? 1000000);
     await prefs.setString('selectedCategory', _category ?? "");
     await prefs.setString('selectedRange', _selectedRange!);
     await prefs.setString('selectedDisabled', _selectedDisables ?? "");

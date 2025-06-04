@@ -114,23 +114,50 @@ class _MyEnrollmentsState extends State<MyEnrollments>
     isLogggedin = prefs.getBool('isLoggedIn');
     print("getting islog==>${isLogggedin}");
     if (isLogggedin == false || isLogggedin == null) {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => LoginSignup(
-                    onBackPressed: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => NewDashBoard(
-                            isRegistered: false,
-                            isTenant: false,
-                            isOwner: false,
-                          ),
-                        ),
-                      );
-                    },
-                  )));
+       Get.to(
+        LoginSignup(onBackPressed: () {
+          Get.off(
+            NewDashBoard(
+              isRegistered: false,
+              isTenant: false,
+              isOwner: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+          // Navigator.pushReplacement(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => NewDashBoard(
+          //       isRegistered: false,
+          //       isTenant: false,
+          //       isOwner: false,
+          //     ),
+          //   ),
+          // );
+        }),
+        transition:
+            Transition.rightToLeft, // Choose from various transition options
+        duration: Duration(milliseconds: 500),
+      );
+      // Navigator.push(
+      //     context,
+      //     MaterialPageRoute(
+      //         builder: (context) => LoginSignup(
+      //               onBackPressed: () {
+      //                 Navigator.pushReplacement(
+      //                   context,
+      //                   MaterialPageRoute(
+      //                     builder: (context) => NewDashBoard(
+      //                       isRegistered: false,
+      //                       isTenant: false,
+      //                       isOwner: false,
+      //                     ),
+      //                   ),
+      //                 );
+      //               },
+      //             )));
     } else {
       setState(() {
         enrollmentFuture = getEnrollmentLists(homeFilterIndex, currentindex);

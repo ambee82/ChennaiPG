@@ -793,7 +793,7 @@ class FilterScreenState extends State<FilterScreen> {
                                       ),
                                     ),
                                     // Text(
-                                    //   "₹${formatPrice(filterProvider.minPrice ?? 0)} - ₹${formatPrice(filterProvider.selectedTab == 1 ? 500000 : 1000000)} /month",
+                                    //   "₹${formatPrice(filterProvider.minPrice ?? 0)} - ₹${formatPrice(filterProvider.selectedTab == 1 ? 300000 : 1000000)} /month",
                                     //   style: AppTextStyles.wowId(),
                                     // )
                                     Row(
@@ -815,7 +815,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                   )),
                                               TextSpan(
                                                 text:
-                                                    '₹ ${formatPrice(filterProvider.minPrice ?? 0)}/Month',
+                                                    '₹ ${formatPrice(filterProvider.minPrice ?? 5000)}/Month',
                                                 style: TextStyle(
                                                   color: AppColors
                                                       .secondary_color, // Orange color
@@ -847,14 +847,14 @@ class FilterScreenState extends State<FilterScreen> {
                                                     final maxPrice =
                                                         filterProvider
                                                                 .maxPrice ??
-                                                            500000;
-                                                    return '₹ ${formatPrice(maxPrice)}/Month';
+                                                            300000;
+                                                    return '₹ ${maxPrice}/Month';
                                                   } else {
                                                     final maxPrice1 =
                                                         filterProvider
                                                                 .maxPrice1 ??
                                                             1000000;
-                                                    return '₹ ${formatPrice(maxPrice1)}/Month';
+                                                    return '₹ ${maxPrice1}/Month';
                                                   }
                                                 }(),
                                                 style: TextStyle(
@@ -893,35 +893,40 @@ class FilterScreenState extends State<FilterScreen> {
                                               overlayRadius: 14),
                                         ),
                                         child: RangeSlider(
-                                          values: filterProvider
-                                                  .currentRangeValues ??
-                                              RangeValues(5000, 500000),
+                                          values: RangeValues(
+                                            filterProvider
+                                                    .currentRangeValues?.start
+                                                    .clamp(5000, 300000) ??
+                                                5000,
+                                            filterProvider
+                                                    .currentRangeValues?.end
+                                                    .clamp(5000, 300000) ??
+                                                300000,
+                                          ),
                                           min: 5000,
-                                          max: 500000,
+                                          max: 300000,
                                           divisions:
-                                              ((500000 - 5000) / 500).round(),
+                                              ((300000 - 5000) / 500).round(),
                                           // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
                                           labels: RangeLabels(
-                                            "₹${filterProvider.currentRangeValues!.start.round().toString() ?? 0.0}",
-                                            filterProvider.currentRangeValues!
-                                                        .end ==
-                                                    500000
-                                                ? '500000'
-                                                : "₹${filterProvider.currentRangeValues!.end.round().toString()}",
+                                            "₹${filterProvider.currentRangeValues?.start.round().toString() ?? '5000'}",
+                                            filterProvider.currentRangeValues
+                                                        ?.end ==
+                                                    300000
+                                                ? '300000'
+                                                : "₹${filterProvider.currentRangeValues?.end.round().toString() ?? '300000'}",
                                           ),
                                           onChanged: (RangeValues values) {
-                                            // Snap min to increments of 500, max to increments of 1000
                                             double snappedStart =
                                                 (values.start / 500).round() *
                                                     500;
                                             double snappedEnd =
                                                 (values.end / 1000).round() *
                                                     1000;
-                                            // Ensure min is at least 5000 and doesn't exceed max
                                             snappedStart = snappedStart.clamp(
                                                 5000, snappedEnd - 500);
                                             snappedEnd =
-                                                snappedEnd.clamp(5000, 500000);
+                                                snappedEnd.clamp(5000, 300000);
                                             filterProvider
                                                 .setCurrentRangeValues(
                                               RangeValues(
@@ -949,26 +954,51 @@ class FilterScreenState extends State<FilterScreen> {
                                               overlayRadius: 14),
                                         ),
                                         child: RangeSlider(
-                                            values: filterProvider
-                                                    .currentRangeValues1 ??
-                                                RangeValues(0, 1000000),
-                                            min: 0,
-                                            max: 1000000,
-                                            divisions: 2000,
-                                            // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
-                                            labels: RangeLabels(
-                                              "₹${filterProvider.currentRangeValues1!.start.round().toString() ?? 0.0}",
-                                              filterProvider
-                                                          .currentRangeValues1!
-                                                          .end ==
-                                                      1000000
-                                                  ? '1000000'
-                                                  : "₹${filterProvider.currentRangeValues1!.end.round().toString()}",
-                                            ),
-                                            onChanged: (RangeValues values) =>
-                                                filterProvider
-                                                    .setCurrentRangeValues1(
-                                                        values)),
+                                          values: RangeValues(
+                                            filterProvider
+                                                    .currentRangeValues1?.start
+                                                    .clamp(5000, 1000000) ??
+                                                5000,
+                                            filterProvider
+                                                    .currentRangeValues1?.end
+                                                    .clamp(5000, 1000000) ??
+                                                1000000,
+                                          ),
+                                          min: 5000,
+                                          max: 1000000,
+                                          divisions:
+                                              ((1000000 - 5000) / 500).round(),
+                                          // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
+                                          labels: RangeLabels(
+                                            "₹${filterProvider.currentRangeValues1?.start.round().toString() ?? '5000'}",
+                                            filterProvider.currentRangeValues1
+                                                        ?.end ==
+                                                    1000000
+                                                ? '1000000'
+                                                : "₹${filterProvider.currentRangeValues1?.end.round().toString() ?? '1000000'}",
+                                          ),
+                                          onChanged: (RangeValues values) {
+                                            double snappedStart =
+                                                (values.start / 500).round() *
+                                                    500;
+                                            double snappedEnd =
+                                                (values.end / 1000).round() *
+                                                    1000;
+                                            snappedStart = snappedStart.clamp(
+                                                5000, snappedEnd - 500);
+                                            snappedEnd =
+                                                snappedEnd.clamp(5000, 1000000);
+                                            filterProvider
+                                                .setCurrentRangeValues1(
+                                              RangeValues(
+                                                  snappedStart, snappedEnd),
+                                            );
+                                          },
+                                          // onChanged: (RangeValues values) =>
+                                          //     filterProvider
+                                          //         .setCurrentRangeValues1(
+                                          //             values)
+                                        ),
                                       ),
                               if (filterProvider.selectedTab! != 3)
                                 Row(
@@ -976,13 +1006,13 @@ class FilterScreenState extends State<FilterScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "0",
+                                      "₹ 5000",
                                       style: AppTextStyles.wowId(),
                                     ),
                                     Text(
                                       filterProvider.selectedTab == 1
-                                          ? "5L"
-                                          : "10L",
+                                          ? "₹ 3L"
+                                          : "₹ 10L",
                                       style: AppTextStyles.wowId(),
                                     )
                                   ],

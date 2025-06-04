@@ -27,7 +27,7 @@ class VerificationTenantListScreen extends StatefulWidget {
   final int homeFilterIndex;
   final int tabIndex;
   final VoidCallback? onDashBoardBack;
-  const  VerificationTenantListScreen(
+  const VerificationTenantListScreen(
       {Key? key,
       required this.isBottomMenu,
       required this.homeFilterIndex,
@@ -101,13 +101,11 @@ class _VerificationTenantListScreenState
     WidgetsBinding.instance.addPostFrameCallback((_) {
       checkLoginStatus(context);
     });
-     _getProfileData();
-    // Fetch verification list data
 
-    
+    // Fetch verification list data
   }
 
-   _getProfileData() async {
+  _getProfileData() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? latitute = prefs.getString("Lat");
     String? longitute = prefs.getString("Long");
@@ -117,9 +115,11 @@ class _VerificationTenantListScreenState
           "usercounrt===>${value.data!.userdetails!.userCount}====>${value.data!.userdetails!.profileImages!}");
       setState(() {
         verificationCount = {
-          "verificationTotalCount" : value.data!.limits!.verification!.totalAllowed,
-          "verificationUsedCount" : value.data!.limits!.verification!.used,
-          "verificationRemainingCount" : value.data!.limits!.verification!.remaining
+          "verificationTotalCount":
+              value.data!.limits!.verification!.totalAllowed,
+          "verificationUsedCount": value.data!.limits!.verification!.used,
+          "verificationRemainingCount":
+              value.data!.limits!.verification!.remaining
         };
         prefs.setInt(
             "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
@@ -130,8 +130,7 @@ class _VerificationTenantListScreenState
       await prefs.setString('userdetails', jsonData);
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
-  //await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
-    
+    //await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
   }
 
   @override
@@ -156,29 +155,57 @@ class _VerificationTenantListScreenState
     //   //   });
     // } else {
     if (!isLogggedin) {
-     Navigator.pushAndRemoveUntil(
-      context,
-      MaterialPageRoute(
-        builder: (context) => LoginSignup(
-          onBackPressed: () {
-            // Optional: Handle if user presses back on login screen
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => NewDashBoard(
-                  isRegistered: false,
-                  isTenant: false,
-                  isOwner: false,
-                ),
-              ),
-            );
-          },
-        ),
-      ),
-      (route) => false, // This removes all previous routes
-    );
+      Get.to(
+        LoginSignup(onBackPressed: () {
+          Get.off(
+            NewDashBoard(
+              isRegistered: false,
+              isTenant: false,
+              isOwner: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+          // Navigator.pushReplacement(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => NewDashBoard(
+          //       isRegistered: false,
+          //       isTenant: false,
+          //       isOwner: false,
+          //     ),
+          //   ),
+          // );
+        }),
+        transition:
+            Transition.rightToLeft, // Choose from various transition options
+        duration: Duration(milliseconds: 500),
+      );
+      //  Navigator.pushAndRemoveUntil(
+      //   context,
+      //   MaterialPageRoute(
+      //     builder: (context) => LoginSignup(
+      //       onBackPressed: () {
+      //         // Optional: Handle if user presses back on login screen
+      //         Navigator.pushReplacement(
+      //           context,
+      //           MaterialPageRoute(
+      //             builder: (context) => NewDashBoard(
+      //               isRegistered: false,
+      //               isTenant: false,
+      //               isOwner: false,
+      //             ),
+      //           ),
+      //         );
+      //       },
+      //     ),
+      //   ),
+      //   (route) => false, // This removes all previous routes
+      // );
     } else {
       setState(() {
+        _getProfileData();
         _verificationFuture = getVerificationLists(homeFilterIndex, tabIndex);
         _isLoading = false;
       });
@@ -397,37 +424,37 @@ class _VerificationTenantListScreenState
                               'My Verifications',
                               style: AppTextStyles.heading18,
                             ),
-                            if (verificationCount != null )
-                 Container(
-                  // width: 95,
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(6),
-          color: Color.fromARGB(255, 255, 212, 177),
-          border: Border.all(color: Color(0XFF4C2C17)),
-        ),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                SvgPicture.asset(
-                                    height: 20,
-                                   'assets/Verification_icon_before_hover_V2.svg',
-                                    fit: BoxFit.cover,
-                                  ),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    "Verification limit : ${verificationCount['verificationRemainingCount'] ?? '0'} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
-                  style: AppTextStyles.subscriptionHeading
-                                  )
-              ],
-            ), // Replace with your icon
-            //  SizedBox(height: 4),
-            // Text("Verification",style: TextStyle(color: Color(0XFF4C2C17),fontWeight: FontWeight.bold,fontSize: 10),),
-          ],
-        ),
-      ),
-      
+                            if (verificationCount != null)
+                              Container(
+                                // width: 95,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(6),
+                                  color: Color.fromARGB(255, 255, 212, 177),
+                                  border: Border.all(color: Color(0XFF4C2C17)),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        SvgPicture.asset(
+                                          height: 20,
+                                          'assets/Verification_icon_before_hover_V2.svg',
+                                          fit: BoxFit.cover,
+                                        ),
+                                        SizedBox(width: 4),
+                                        Text(
+                                            "Verification limit : ${verificationCount['verificationRemainingCount'] ?? '0'} / ${verificationCount['verificationTotalCount'] ?? '0'}",
+                                            style: AppTextStyles
+                                                .subscriptionHeading)
+                                      ],
+                                    ), // Replace with your icon
+                                    //  SizedBox(height: 4),
+                                    // Text("Verification",style: TextStyle(color: Color(0XFF4C2C17),fontWeight: FontWeight.bold,fontSize: 10),),
+                                  ],
+                                ),
+                              ),
                           ],
                         ),
                         SizedBox(height: 10),
@@ -447,31 +474,33 @@ class _VerificationTenantListScreenState
                               currentIndex: tabIndex,
                               title_03: "PG",
                             ),
-                                      GestureDetector(
-                  onTap: () {
-                  filterDialog(context);
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(5),
-                    //width: 50,
-                    height: ScreenUtils.calculateHeightPercentage(context, 338),
-                    decoration: BoxDecoration(
-       //color:  AppColors.secondary_color,
-        borderRadius: BorderRadius.circular(10),
-             border: Border.all(
-        color: AppColors.secondary_color.withOpacity(.5),
-        width: 1,
-      ),
-      ),
-                    child: 
-                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
-                    SvgPicture.asset(
-                      'assets/filter.svg',
-                      // height: 30,
-                      width: 30,
-                    ),
-                  ),
-                ),
+                            GestureDetector(
+                              onTap: () {
+                                filterDialog(context);
+                              },
+                              child: Container(
+                                padding: EdgeInsets.all(5),
+                                //width: 50,
+                                height: ScreenUtils.calculateHeightPercentage(
+                                    context, 338),
+                                decoration: BoxDecoration(
+                                  //color:  AppColors.secondary_color,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: AppColors.secondary_color
+                                        .withOpacity(.5),
+                                    width: 1,
+                                  ),
+                                ),
+                                child:
+                                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                                    SvgPicture.asset(
+                                  'assets/filter.svg',
+                                  // height: 30,
+                                  width: 30,
+                                ),
+                              ),
+                            ),
                           ],
                         ),
                         SizedBox(height: 10),
@@ -483,20 +512,19 @@ class _VerificationTenantListScreenState
                                 return Container(
                                   margin: EdgeInsets.symmetric(vertical: 120),
                                   child: Center(
-                                    child:   ClipRRect(
-                    borderRadius: BorderRadius.circular(12.0),
-                    child: Image.asset(
-                      'assets/updatedIcons/Whowe_curvededge.png',
-                      height: 70,
-                    ),
-                  ),
-                                    
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(12.0),
+                                      child: Image.asset(
+                                        'assets/updatedIcons/Whowe_curvededge.png',
+                                        height: 70,
+                                      ),
+                                    ),
+
                                     // child: SizedBox(
-                                            
+
                                     //         height: 120,width: 120,
                                     //         child: LogoGifSs())
-                                            
-                                            ),
+                                  ),
                                 );
                               } else if (snapshot.hasError) {
                                 return Center(
@@ -545,18 +573,18 @@ class _VerificationTenantListScreenState
                                   var verificationItem = currentList[index];
 
                                   return VerifyContainer(
-                                    onViewPropertyInfo: (){
+                                    onViewPropertyInfo: () {
                                       Get.to(
-                                      PropertyDetails(
-                                        next: true,
-                                        propertyId: verificationItem
-                                            .verification!.propertyId!,
-                                        userType: 1, rating: 0.toString()
-                                      ),
-                                      transition: Transition
-                                          .rightToLeft, // Choose from various transition options
-                                      duration: Duration(milliseconds: 500),
-                                    );
+                                        PropertyDetails(
+                                            next: true,
+                                            propertyId: verificationItem
+                                                .verification!.propertyId!,
+                                            userType: 1,
+                                            rating: 0.toString()),
+                                        transition: Transition
+                                            .rightToLeft, // Choose from various transition options
+                                        duration: Duration(milliseconds: 500),
+                                      );
                                     },
                                     title: "",
                                     verification: verificationItem,
@@ -567,21 +595,21 @@ class _VerificationTenantListScreenState
                                         .verification!.resubmitInfoList,
                                     onTap: () => Get.to(
                                       PropertyDetails(
-                                        propertyId: verificationItem
-                                            .verification!.propertyId!,
-                                        userType: 1, rating: 0.toString()
-                                      ),
+                                          propertyId: verificationItem
+                                              .verification!.propertyId!,
+                                          userType: 1,
+                                          rating: 0.toString()),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),
                                     ),
                                     onEnroll: () => Get.to(
                                       PropertyDetails(
-                                        next: true,
-                                        propertyId: verificationItem
-                                            .verification!.propertyId!,
-                                        userType: 1, rating: 0.toString()
-                                      ),
+                                          next: true,
+                                          propertyId: verificationItem
+                                              .verification!.propertyId!,
+                                          userType: 1,
+                                          rating: 0.toString()),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),
@@ -609,7 +637,8 @@ class _VerificationTenantListScreenState
                                             verificationItem.verificationId!,
                                             verificationItem.verification!
                                                     .resubmitcount ??
-                                                0,tabIndex),
+                                                0,
+                                            tabIndex),
                                     onDelete: () {
                                       modals.showDeleteConfirmationDialog(
                                         context: context,
@@ -629,8 +658,13 @@ class _VerificationTenantListScreenState
                                           // );
                                         },
                                       );
-                                    }, viewIcon: verificationItem.verification!.property!
-                                            .view_status ?? false, resubmitCount: verificationItem.verification!.resubmitcount ?? 0,
+                                    },
+                                    viewIcon: verificationItem.verification!
+                                            .property!.view_status ??
+                                        false,
+                                    resubmitCount: verificationItem
+                                            .verification!.resubmitcount ??
+                                        0,
                                   );
                                 },
                                 separatorBuilder: (context, index) =>
@@ -937,8 +971,14 @@ class _VerificationTenantListScreenState
     }
   }
 
-  void _verifyBottomModal(BuildContext context, int propertyId,
-      String propertyCategory, int verificationId, int resubmitCount,int currentIndex,) {
+  void _verifyBottomModal(
+    BuildContext context,
+    int propertyId,
+    String propertyCategory,
+    int verificationId,
+    int resubmitCount,
+    int currentIndex,
+  ) {
     print('verify===>$propertyId');
     // showModalBottomSheet(
     //   // useRootNavigator: true,
@@ -956,8 +996,7 @@ class _VerificationTenantListScreenState
     //     );
     //   },
     // );
- 
-        
+
     showModalBottomSheet(
       backgroundColor: Colors.transparent,
       context: context,
@@ -973,9 +1012,8 @@ class _VerificationTenantListScreenState
           propertyCatyegory: propertyCategory,
           verificationId: verificationId ?? null,
           resubmitCount: resubmitCount,
-          onResubmitCalculation: (){
+          onResubmitCalculation: () {
             getVerificationLists(2, currentIndex);
-
           },
         );
       },
@@ -1034,7 +1072,7 @@ class _VerificationTenantListScreenState
               Expanded(
                 child: Text(
                   "$title",
-                  style:AppTextStyles.heading16,
+                  style: AppTextStyles.heading16,
                 ),
               ),
               // IconButton(
@@ -1057,7 +1095,7 @@ class _VerificationTenantListScreenState
             child: SingleChildScrollView(
               child: Text(
                 "$msg",
-                style:AppTextStyles.heading16,
+                style: AppTextStyles.heading16,
               ),
             ),
           ),

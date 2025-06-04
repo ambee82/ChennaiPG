@@ -50,7 +50,7 @@ class SearchContainerState extends State<SearchContainer> {
   Widget build(BuildContext context) {
     return 
     Container(
-      height: ScreenUtils.calculateHeightPercentage(context, 380),
+      height: ScreenUtils.calculateHeightPercentage(context, 420),
       width: widget.width,
       padding: EdgeInsets.symmetric(horizontal: 5),
       child: GooglePlaceAutoCompleteTextField(
@@ -58,6 +58,11 @@ class SearchContainerState extends State<SearchContainer> {
         googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
           hintText: "Search by City, Location, landmark",
+          hintStyle: GoogleFonts.nunito(
+            color: Colors.black,
+            fontSize: 12,
+            fontWeight: FontWeight.w400
+          ),
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           suffixIcon: Container(
@@ -66,13 +71,17 @@ class SearchContainerState extends State<SearchContainer> {
               color: AppColors.secondary_color,
             ),
             
-            margin: EdgeInsets.symmetric(horizontal: 0, vertical: 8),
-            padding: EdgeInsets.all(3),
-            child: SvgPicture.asset(
-              'assets/sidemenu/Search icon.svg',
-              height: 20,
-              width: 20,
-              color: Colors.white,
+            margin: EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+            padding: EdgeInsets.all(8),
+            child: SizedBox(
+              height: 18,
+              width: 18,
+              child: SvgPicture.asset(
+                'assets/sidemenu/Search icon.svg',
+                // height: 18,
+                // width: 18,
+                color: Colors.white,
+              ),
             ),
           ),
         ),

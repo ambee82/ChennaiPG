@@ -938,11 +938,11 @@ class SampleHeader extends StatelessWidget {
                         decoration: BoxDecoration(
                             color: AppColors.secondary_color,
                             borderRadius: BorderRadius.circular(4)),
-                        padding: EdgeInsets.all(4),
+                        padding: EdgeInsets.all(8),
                         child: SvgPicture.asset(
                           'assets/sidemenu/Search icon.svg',
-                          height: 25,
-                          width: 25,
+                          height: 22,
+                          width: 22,
                           color: Colors.white,
                           // You can use this to color the SVG, if needed
                         ),

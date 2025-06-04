@@ -232,10 +232,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
                     Container(
                       color: Color(0xFFEDF1FF),
                       height: isOwner
-                          ? MediaQuery.of(context).size.height * 0.48
-                          : MediaQuery.of(context).size.height * 0.43,
+                          ? MediaQuery.of(context).size.height * 0.55
+                          : MediaQuery.of(context).size.height * 0.465,
                       width: MediaQuery.of(context).size.width,
                       child: Stack(
+                        clipBehavior: Clip.none,
                         children: [
                           Positioned(
                             bottom: 0,
@@ -243,8 +244,8 @@ class _AddOnScreenState extends State<AddOnScreen> {
                             left: 0,
                             child: Container(
                               // height: 200,
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 10),
+                              padding:
+                                  const EdgeInsets.fromLTRB(12, 20, 12, 10),
                               width: MediaQuery.of(context).size.width,
                               decoration: BoxDecoration(
                                 // color: Colors.white,
@@ -264,44 +265,50 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  spacing: 4,
-                                                  children: [
-                                                    Text(
-                                                        "Post additional property",
-                                                        style: GoogleFonts.nunito(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: AppColors
-                                                                .secondary_color)),
-                                                    Icon(
-                                                      Icons
-                                                          .info_outline_rounded,
-                                                      color: AppColors
-                                                          .secondary_color,
-                                                      size: 18,
-                                                    )
-                                                  ],
-                                                ),
-                                                Text(
-                                                    "Add extra property slots to your Plus Plan.",
-                                                    style: GoogleFonts.nunito(
-                                                        fontSize: 9,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            Color(0xFF333333))),
-                                              ],
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    spacing: 4,
+                                                    children: [
+                                                      Text(
+                                                          "Post additional property",
+                                                          style: GoogleFonts.nunito(
+                                                              fontSize: 12,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              color: AppColors
+                                                                  .secondary_color)),
+                                                      Icon(
+                                                        Icons
+                                                            .info_outline_rounded,
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        size: 18,
+                                                      )
+                                                    ],
+                                                  ),
+                                                  Text(
+                                                      "Add extra property slots to your Plus Plan.",
+                                                      style: GoogleFonts.nunito(
+                                                          fontSize: 9,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: Color(
+                                                              0xFF333333))),
+                                                ],
+                                              ),
                                             ),
                                             Row(
-                                              spacing: 5,
+                                              // spacing: 3,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
                                               children: [
                                                 Container(
                                                     child: Row(
@@ -329,7 +336,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                         ),
                                                       ),
                                                     ),
-                                                    SizedBox(width: 5),
+                                                    SizedBox(width: 3),
                                                     Text("$_addPropertyLimit",
                                                         style:
                                                             GoogleFonts.nunito(
@@ -339,7 +346,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                         .w600,
                                                                 color: Colors
                                                                     .black)),
-                                                    SizedBox(width: 5),
+                                                    SizedBox(width: 3),
                                                     InkWell(
                                                       onTap: () {
                                                         setState(() {
@@ -520,41 +527,43 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  spacing: 4,
-                                                  children: [
-                                                    Text(
-                                                        "Additional Verification",
-                                                        style: GoogleFonts.nunito(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: AppColors
-                                                                .secondary_color)),
-                                                    Icon(
-                                                      Icons
-                                                          .info_outline_rounded,
-                                                      color: AppColors
-                                                          .secondary_color,
-                                                      size: 18,
-                                                    )
-                                                  ],
-                                                ),
-                                                Text(
-                                                    "Verify potential tenants before renting.",
-                                                    style: GoogleFonts.nunito(
-                                                        fontSize: 9,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            Color(0xFF333333))),
-                                              ],
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment.start,
+                                                    spacing: 4,
+                                                    children: [
+                                                      Text(
+                                                          "Additional Verification",
+                                                          style: GoogleFonts.nunito(
+                                                              fontSize: 12,
+                                                              fontWeight:
+                                                                  FontWeight.w600,
+                                                              color: AppColors
+                                                                  .secondary_color)),
+                                                      Icon(
+                                                        Icons
+                                                            .info_outline_rounded,
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        size: 18,
+                                                      )
+                                                    ],
+                                                  ),
+                                                  Text(
+                                                      "Verify potential tenants before renting.",
+                                                      style: GoogleFonts.nunito(
+                                                          fontSize: 9,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color:
+                                                              Color(0xFF333333))),
+                                                ],
+                                              ),
                                             ),
                                             Row(
                                               children: [
@@ -744,248 +753,206 @@ class _AddOnScreenState extends State<AddOnScreen> {
                           Positioned(
                             // width: MediaQuery.of(context).size.width,
                             top: 0, left: 0, right: 0,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
-                              child: Container(
-                                  padding: EdgeInsets.all(16),
-                                  width: MediaQuery.of(context).size.width,
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    // borderRadius: BorderRadius.circular(10),
-                                    border: Border(
-                                      bottom: BorderSide(
-                                        color: Colors.black,
-                                        width: 1,
-                                      ),
-                                      top: BorderSide(
-                                        color: Color(0xFFD2D1D1),
-                                        width: 1,
-                                      ),
-                                      left: BorderSide(
-                                        color: Color(0xFF5B5B5B),
-                                        width: 1,
-                                      ),
-                                      right: BorderSide(
-                                        color: Color(0xFF5B5B5B),
-                                        width: 1,
-                                      ),
-                                    ),
-                                    gradient: LinearGradient(
-                                      colors: [Color(0xFFD2D1D1), Colors.white],
-                                      begin: Alignment.bottomCenter,
-                                      end: Alignment.topCenter,
-                                    ),
-                                  ),
-                                  child: Stack(
-                                    children: [
-                                      Positioned(
-                                        bottom: 0,
-                                        child: Image.asset(
-                                          "assets/addon_inline_design.png",
-                                          fit: BoxFit.fitWidth,
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: MediaQuery.of(context).size.height *
+                                    (isOwner ? 0.30 : 0.29), // Adjusted height
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(10),
+                                child: Container(
+                                    padding: EdgeInsets.all(12),
+                                    width: MediaQuery.of(context).size.width,
+                                    decoration: BoxDecoration(
+                                      color: Colors.white,
+                                      // borderRadius: BorderRadius.circular(10),
+                                      border: Border(
+                                        bottom: BorderSide(
+                                          color: Colors.black,
+                                          width: 1,
+                                        ),
+                                        top: BorderSide(
+                                          color: Color(0xFFD2D1D1),
+                                          width: 1,
+                                        ),
+                                        left: BorderSide(
+                                          color: Color(0xFF5B5B5B),
+                                          width: 1,
+                                        ),
+                                        right: BorderSide(
+                                          color: Color(0xFF5B5B5B),
+                                          width: 1,
                                         ),
                                       ),
-                                      Column(
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Row(
-                                                children: [
-                                                  Text(
-                                                      '${userCurrentActivePlan!.name}',
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 20,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: AppColors
-                                                              .secondary_color)),
-                                                  SizedBox(width: 10),
-                                                  SvgPicture.network(
-                                                    userCurrentActivePlan!
-                                                        .image!,
-                                                    height: 30,
-                                                    width: 30,
-                                                    fit: BoxFit.cover,
-                                                  ),
-                                                  // CachedNetworkImage(imageUrl: userCurrentActivePlan!.image!,
-                                                  //   height: 30,
-                                                  //   width: 30,
-                                                  //   fit: BoxFit.cover,
-                                                  // ),
-                                                  // Image.asset(
-                                                  //   "assets/plan_batch.png",
-                                                  // )
-                                                ],
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Container(
-                                                    padding: EdgeInsets.all(8),
-                                                    decoration: BoxDecoration(
-                                                      // color: AppColors.secondary_color,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              5),
-                                                      color: Colors.white,
-                                                      border: Border.all(
-                                                        color: AppColors
-                                                            .secondary_color,
-                                                        width: 1.0,
-                                                      ),
-                                                    ),
-                                                    child: Row(
-                                                      children: [
-                                                        CircleAvatar(
-                                                          radius: 5,
-                                                          backgroundColor:
-                                                              Colors.green,
-                                                        ),
-                                                        SizedBox(width: 5),
-                                                        Text(
-                                                          'Active',
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                            fontSize: 12,
-                                                            fontWeight:
-                                                                FontWeight.w600,
-                                                            color: Colors.black,
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  // SizedBox(width: 10),
-                                                ],
-                                              )
-                                            ],
+                                      gradient: LinearGradient(
+                                        colors: [
+                                          Color(0xFFD2D1D1),
+                                          Colors.white
+                                        ],
+                                        begin: Alignment.bottomCenter,
+                                        end: Alignment.topCenter,
+                                      ),
+                                    ),
+                                    child: Stack(
+                                      children: [
+                                        Positioned(
+                                          bottom: 0,
+                                          child: Image.asset(
+                                            "assets/addon_inline_design.png",
+                                            fit: BoxFit.fitWidth,
                                           ),
-                                          SizedBox(height: 10),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Container(
-                                                padding: EdgeInsets.all(8),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  border: Border(
-                                                      top: BorderSide(
-                                                          color:
-                                                              Color(0xFFD2D1D1),
-                                                          width: 1),
-                                                      right: BorderSide(
-                                                          color:
-                                                              Color(0xFFD2D1D1),
-                                                          width: 1),
-                                                      left: BorderSide(
-                                                          color:
-                                                              Color(0xFFD2D1D1),
-                                                          width: 1),
-                                                      bottom: BorderSide(
-                                                          color:
-                                                              Color(0xFF5B5B5B),
-                                                          width: 1)),
-                                                ),
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
+                                        ),
+                                        Column(
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Row(
                                                   children: [
                                                     Text(
-                                                      'Price',
-                                                      style: GoogleFonts.nunito(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                        color:
-                                                            Color(0xFF333333),
-                                                      ),
+                                                        '${userCurrentActivePlan!.name}',
+                                                        style: GoogleFonts.nunito(
+                                                            fontSize: 20,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            color: AppColors
+                                                                .secondary_color)),
+                                                    SizedBox(width: 10),
+                                                    SvgPicture.network(
+                                                      userCurrentActivePlan!
+                                                          .image!,
+                                                      height: 30,
+                                                      width: 30,
+                                                      fit: BoxFit.cover,
                                                     ),
-                                                    // SizedBox(height: 5),
-                                                    RichText(
-                                                        text: TextSpan(
-                                                      text:
-                                                          '₹${userCurrentActivePlan!.planPrice}',
-                                                      children: [
-                                                        TextSpan(
-                                                          text: '/month',
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 13,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color: AppColors
-                                                                  .secondary_color),
-                                                        )
-                                                      ],
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 13,
-                                                          fontWeight:
-                                                              FontWeight.w700,
-                                                          color: AppColors
-                                                              .secondary_color),
-                                                    )),
+                                                    // CachedNetworkImage(imageUrl: userCurrentActivePlan!.image!,
+                                                    //   height: 30,
+                                                    //   width: 30,
+                                                    //   fit: BoxFit.cover,
+                                                    // ),
+                                                    // Image.asset(
+                                                    //   "assets/plan_batch.png",
+                                                    // )
                                                   ],
                                                 ),
-                                              ),
-                                              Container(
-                                                padding: EdgeInsets.all(8),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.white,
-                                                  border: Border(
-                                                      top: BorderSide(
-                                                          color:
-                                                              Color(0xFFD2D1D1),
-                                                          width: 1),
-                                                      right: BorderSide(
-                                                          color:
-                                                              Color(0xFFD2D1D1),
-                                                          width: 1),
-                                                      left: BorderSide(
-                                                          color:
-                                                              Color(0xFFD2D1D1),
-                                                          width: 1),
-                                                      bottom: BorderSide(
-                                                          color:
-                                                              Color(0xFF5B5B5B),
-                                                          width: 1)),
-                                                ),
-                                                child: Row(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
+                                                Row(
                                                   children: [
-                                                    SvgPicture.asset(
-                                                        'assets/verification_addon.svg'),
-                                                    SizedBox(width: 5),
-                                                    RichText(
-                                                        text: TextSpan(
-                                                      text:
-                                                          'Verification\nLimit',
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 12,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: Color(
-                                                              0xFF333333)),
-                                                      children: [
-                                                        TextSpan(
-                                                          text:
-                                                              ' ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
-                                                          style: GoogleFonts.nunito(
+                                                    Container(
+                                                      padding:
+                                                          EdgeInsets.all(8),
+                                                      decoration: BoxDecoration(
+                                                        // color: AppColors.secondary_color,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(5),
+                                                        color: Colors.white,
+                                                        border: Border.all(
+                                                          color: AppColors
+                                                              .secondary_color,
+                                                          width: 1.0,
+                                                        ),
+                                                      ),
+                                                      child: Row(
+                                                        children: [
+                                                          CircleAvatar(
+                                                            radius: 5,
+                                                            backgroundColor:
+                                                                Colors.green,
+                                                          ),
+                                                          SizedBox(width: 5),
+                                                          Text(
+                                                            'Active',
+                                                            style: GoogleFonts
+                                                                .nunito(
                                                               fontSize: 12,
                                                               fontWeight:
                                                                   FontWeight
-                                                                      .w500,
-                                                              color: AppColors
-                                                                  .secondary_color),
-                                                        )
-                                                      ],
-                                                    )),
+                                                                      .w600,
+                                                              color:
+                                                                  Colors.black,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                    // SizedBox(width: 10),
                                                   ],
+                                                )
+                                              ],
+                                            ),
+                                            SizedBox(height: 10),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Container(
+                                                  padding: EdgeInsets.all(8),
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.white,
+                                                    border: Border(
+                                                        top: BorderSide(
+                                                            color: Color(
+                                                                0xFFD2D1D1),
+                                                            width: 1),
+                                                        right: BorderSide(
+                                                            color: Color(
+                                                                0xFFD2D1D1),
+                                                            width: 1),
+                                                        left: BorderSide(
+                                                            color: Color(
+                                                                0xFFD2D1D1),
+                                                            width: 1),
+                                                        bottom: BorderSide(
+                                                            color: Color(
+                                                                0xFF5B5B5B),
+                                                            width: 1)),
+                                                  ),
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Text(
+                                                        'Price',
+                                                        style:
+                                                            GoogleFonts.nunito(
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color:
+                                                              Color(0xFF333333),
+                                                        ),
+                                                      ),
+                                                      // SizedBox(height: 5),
+                                                      RichText(
+                                                          text: TextSpan(
+                                                        text:
+                                                            '₹${userCurrentActivePlan!.planPrice}',
+                                                        children: [
+                                                          TextSpan(
+                                                            text: '/month',
+                                                            style: GoogleFonts.nunito(
+                                                                fontSize: 13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                color: AppColors
+                                                                    .secondary_color),
+                                                          )
+                                                        ],
+                                                        style: GoogleFonts.nunito(
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: AppColors
+                                                                .secondary_color),
+                                                      )),
+                                                    ],
+                                                  ),
                                                 ),
-                                              ),
-                                              if (isOwner)
                                                 Container(
                                                   padding: EdgeInsets.all(8),
                                                   decoration: BoxDecoration(
@@ -1014,11 +981,12 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                             .start,
                                                     children: [
                                                       SvgPicture.asset(
-                                                          'assets/addProperty_addon.svg'),
+                                                          'assets/verification_addon.svg'),
                                                       SizedBox(width: 5),
                                                       RichText(
                                                           text: TextSpan(
-                                                        text: 'Post\nProperty',
+                                                        text:
+                                                            'Verification\nLimit',
                                                         style:
                                                             GoogleFonts.nunito(
                                                                 fontSize: 12,
@@ -1030,7 +998,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                         children: [
                                                           TextSpan(
                                                             text:
-                                                                ' ${userCurrentActivePlan!.limits!.post!.remaining}/${userCurrentActivePlan!.property_post_limit}',
+                                                                ' ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
                                                             style: GoogleFonts.nunito(
                                                                 fontSize: 12,
                                                                 fontWeight:
@@ -1043,163 +1011,228 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                       )),
                                                     ],
                                                   ),
-                                                )
-                                            ],
-                                          ),
-                                          SizedBox(
-                                            height: 17,
-                                          ),
-                                          Container(
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .width,
-                                            padding: EdgeInsets.all(5),
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(2),
+                                                ),
+                                                if (isOwner)
+                                                  Expanded(
+                                                    child: Container(
+                                                      padding: EdgeInsets.all(8),
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.white,
+                                                        border: Border(
+                                                            top: BorderSide(
+                                                                color: Color(
+                                                                    0xFFD2D1D1),
+                                                                width: 1),
+                                                            right: BorderSide(
+                                                                color: Color(
+                                                                    0xFFD2D1D1),
+                                                                width: 1),
+                                                            left: BorderSide(
+                                                                color: Color(
+                                                                    0xFFD2D1D1),
+                                                                width: 1),
+                                                            bottom: BorderSide(
+                                                                color: Color(
+                                                                    0xFF5B5B5B),
+                                                                width: 1)),
+                                                      ),
+                                                      child: Row(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          SvgPicture.asset(
+                                                              'assets/addProperty_addon.svg'),
+                                                          SizedBox(width: 5),
+                                                          RichText(
+                                                              text: TextSpan(
+                                                            text:
+                                                                'Post\nProperty',
+                                                            style: GoogleFonts
+                                                                .nunito(
+                                                                    fontSize: 12,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    color: Color(
+                                                                        0xFF333333)),
+                                                            children: [
+                                                              TextSpan(
+                                                                text:
+                                                                    ' ${userCurrentActivePlan!.limits!.post!.remaining}/${userCurrentActivePlan!.property_post_limit}',
+                                                                style: GoogleFonts.nunito(
+                                                                    fontSize: 12,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    color: AppColors
+                                                                        .secondary_color),
+                                                              )
+                                                            ],
+                                                          )),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  )
+                                              ],
                                             ),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                RichText(
-                                                  text: TextSpan(
-                                                    text: 'Next Renewal: ',
-                                                    style: GoogleFonts.nunito(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w500,
-                                                        color:
-                                                            Color(0xFF333333)),
-                                                    children: [
-                                                      TextSpan(
-                                                        text:
-                                                            '${formatDate(userCurrentActivePlan!.expiryDate!)}',
+                                            SizedBox(
+                                              height: 17,
+                                            ),
+                                            Container(
+                                              width: MediaQuery.of(context)
+                                                  .size
+                                                  .width,
+                                              padding: EdgeInsets.all(5),
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius:
+                                                    BorderRadius.circular(2),
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  RichText(
+                                                    text: TextSpan(
+                                                      text: 'Next Renewal: ',
+                                                      style: GoogleFonts.nunito(
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: Color(
+                                                              0xFF333333)),
+                                                      children: [
+                                                        TextSpan(
+                                                          text:
+                                                              '${formatDate(userCurrentActivePlan!.expiryDate!)}',
+                                                          style: GoogleFonts.nunito(
+                                                              fontSize: 12,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                              color: AppColors
+                                                                  .secondary_color),
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  InkWell(
+                                                    onTap: () {
+                                                      Get.to(
+                                                        PaymentList(
+                                                          isBottomMenu: false,
+                                                        ),
+                                                        transition: Transition
+                                                            .rightToLeft,
+                                                        duration: Duration(
+                                                            milliseconds: 500),
+                                                      );
+                                                    },
+                                                    child: Text("Manage plan",
                                                         style: GoogleFonts.nunito(
-                                                            fontSize: 12,
+                                                            fontSize: 10,
                                                             fontWeight:
                                                                 FontWeight.w500,
                                                             color: AppColors
-                                                                .secondary_color),
-                                                      )
-                                                    ],
+                                                                .secondary_color,
+                                                            decoration:
+                                                                TextDecoration
+                                                                    .underline)),
                                                   ),
-                                                ),
+                                                ],
+                                              ),
+                                            ),
+                                            SizedBox(height: 20),
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
                                                 InkWell(
                                                   onTap: () {
                                                     Get.to(
-                                                      PaymentList(
-                                                        isBottomMenu: false,
-                                                      ),
+                                                      MyPayments(),
                                                       transition: Transition
-                                                          .rightToLeft,
+                                                          .rightToLeft, // Choose from various transition options
                                                       duration: Duration(
                                                           milliseconds: 500),
                                                     );
                                                   },
-                                                  child: Text("Manage plan",
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 10,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: AppColors
-                                                              .secondary_color,
-                                                          decoration:
-                                                              TextDecoration
-                                                                  .underline)),
+                                                  child: Container(
+                                                    padding: EdgeInsets.all(8),
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.white,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              4),
+                                                      border: Border.all(
+                                                        color:
+                                                            Color(0xFF070059),
+                                                        width: 1.0,
+                                                      ),
+                                                    ),
+                                                    child: Text('View History',
+                                                        style: GoogleFonts.nunito(
+                                                            fontSize: 12,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            color: Color(
+                                                                0xFF070059))),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 10),
+                                                InkWell(
+                                                  onTap: () {
+                                                    setState(() {
+                                                      isViewHistory =
+                                                          !isViewHistory;
+                                                    });
+                                                  },
+                                                  child: Container(
+                                                    padding: EdgeInsets.all(8),
+                                                    decoration: BoxDecoration(
+                                                      color: AppColors
+                                                          .secondary_color,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              4),
+                                                      border: Border.all(
+                                                        color:
+                                                            Color(0xFF070059),
+                                                        width: 1.0,
+                                                      ),
+                                                    ),
+                                                    child: Row(
+                                                      spacing: 5,
+                                                      children: [
+                                                        Text('View Add-ons',
+                                                            style: GoogleFonts.nunito(
+                                                                fontSize: 12,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                color: Colors
+                                                                    .white)),
+                                                        Icon(
+                                                          !isViewHistory
+                                                              ? Icons
+                                                                  .keyboard_arrow_down_sharp
+                                                              : Icons
+                                                                  .keyboard_arrow_up_sharp,
+                                                          color: Colors.white,
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ),
                                                 ),
                                               ],
-                                            ),
-                                          ),
-                                          SizedBox(height: 20),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.end,
-                                            children: [
-                                              InkWell(
-                                                onTap: () {
-                                                  Get.to(
-                                                    MyPayments(),
-                                                    transition: Transition
-                                                        .rightToLeft, // Choose from various transition options
-                                                    duration: Duration(
-                                                        milliseconds: 500),
-                                                  );
-                                                },
-                                                child: Container(
-                                                  padding: EdgeInsets.all(8),
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            4),
-                                                    border: Border.all(
-                                                      color: Color(0xFF070059),
-                                                      width: 1.0,
-                                                    ),
-                                                  ),
-                                                  child: Text('View History',
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 12,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color: Color(
-                                                              0xFF070059))),
-                                                ),
-                                              ),
-                                              SizedBox(width: 10),
-                                              InkWell(
-                                                onTap: () {
-                                                  setState(() {
-                                                    isViewHistory =
-                                                        !isViewHistory;
-                                                  });
-                                                },
-                                                child: Container(
-                                                  padding: EdgeInsets.all(8),
-                                                  decoration: BoxDecoration(
-                                                    color: AppColors
-                                                        .secondary_color,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            4),
-                                                    border: Border.all(
-                                                      color: Color(0xFF070059),
-                                                      width: 1.0,
-                                                    ),
-                                                  ),
-                                                  child: Row(
-                                                    spacing: 5,
-                                                    children: [
-                                                      Text('View Add-ons',
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                                  fontSize: 12,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  color: Colors
-                                                                      .white)),
-                                                      Icon(
-                                                        !isViewHistory
-                                                            ? Icons
-                                                                .keyboard_arrow_down_sharp
-                                                            : Icons
-                                                                .keyboard_arrow_up_sharp,
-                                                        color: Colors.white,
-                                                      )
-                                                    ],
-                                                  ),
-                                                ),
-                                              ),
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                    ],
-                                  )),
+                                            )
+                                          ],
+                                        ),
+                                      ],
+                                    )),
+                              ),
                             ),
                           ),
                         ],
@@ -2112,7 +2145,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
     });
     modals.showbottomModal(
       title: "Payment Failed",
-      imagePath: "assets/addonSuccess.png",
+      imagePath: "assets/addon_paymentfailed.png",
       message:
           "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
       buttonText: "Retry",

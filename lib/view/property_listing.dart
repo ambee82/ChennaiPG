@@ -556,13 +556,22 @@ class _PropertyListingState extends State<PropertyListing>
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBarHeader(
         showLocation: true,
-        onLocation: () {
-          if (propertyLocations.isNotEmpty) {
-            Get.delete<PropertyMapController>(); // Remove the old controller
-            Get.to(() => PropertyMapScreen(properties: propertyLocations));
-          } else {
-            SnackBarUtils.showErrorSnackBar(context, "No properties available");
-          }
+        onLocation: ()async {
+             await filterProvider.clearAllFilter();
+                        //searchContainerKey.currentState?.clearSearch();
+                        similarLocalities.clear();
+                        selectedPopularAreas.clear();
+                        setState(() {
+                          propertyListData = widget.userType == 1
+                              ? getSearchedProperty()
+                              : getSearchedPropertyGuest();
+                        });
+          // if (propertyLocations.isNotEmpty) {
+          //   Get.delete<PropertyMapController>(); // Remove the old controller
+          //   Get.to(() => PropertyMapScreen(properties: propertyLocations));
+          // } else {
+          //   SnackBarUtils.showErrorSnackBar(context, "No properties available");
+          // }
         },
       ),
       body: Padding(
@@ -591,7 +600,7 @@ class _PropertyListingState extends State<PropertyListing>
             ),
             const SizedBox(height: 10),
             Row(
-              mainAxisAlignment: MainAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 TabBarUtils(
                   onTabSelected: (int index) {
@@ -605,24 +614,54 @@ class _PropertyListingState extends State<PropertyListing>
                   title_03: "PG",
                   currentIndex: _selectedTab,
                 ),
-                Expanded(
-                  child: IconButton(
-                      onPressed: () async {
-                        await filterProvider.clearAllFilter();
-                        //searchContainerKey.currentState?.clearSearch();
-                        similarLocalities.clear();
-                        selectedPopularAreas.clear();
-                        setState(() {
-                          propertyListData = widget.userType == 1
-                              ? getSearchedProperty()
-                              : getSearchedPropertyGuest();
-                        });
-                      },
-                      icon: Icon(
-                        Icons.refresh_outlined,
-                        color: AppColors.secondary_color,
-                      )),
-                )
+                InkWell(
+                  onTap: () {
+                    if (propertyLocations.isNotEmpty) {
+                      Get.delete<
+                          PropertyMapController>(); // Remove the old controller
+                      Get.to(() =>
+                          PropertyMapScreen(properties: propertyLocations));
+                    } else {
+                      SnackBarUtils.showErrorSnackBar(
+                          context, "No properties available");
+                    }
+                  },
+                  child: Container(
+                      padding: EdgeInsets.all(4),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(
+                          color: AppColors.secondary_color,
+                          width: 1,
+                        ),
+                      ),
+                      child: Column(children: [
+                        SvgPicture.asset("assets/propertyLocation.svg"),
+                        Text("Map view",
+                            style: GoogleFonts.nunito(
+                                fontSize: 10,
+                                color: AppColors.secondary_color)),
+                      ])),
+                ),
+                // Expanded(
+                //   child: IconButton(
+                      // onPressed: () async {
+                      //   await filterProvider.clearAllFilter();
+                      //   //searchContainerKey.currentState?.clearSearch();
+                      //   similarLocalities.clear();
+                      //   selectedPopularAreas.clear();
+                      //   setState(() {
+                      //     propertyListData = widget.userType == 1
+                      //         ? getSearchedProperty()
+                      //         : getSearchedPropertyGuest();
+                      //   });
+                      // },
+                //       icon: Icon(
+                //         Icons.refresh_outlined,
+                //         color: AppColors.secondary_color,
+                //       )),
+                // )
               ],
             ),
             const SizedBox(height: 12),
@@ -631,17 +670,19 @@ class _PropertyListingState extends State<PropertyListing>
               children: [
                 Container(
                   width: 40,
+                 
                   // color: Colors.amber,
                   child: PopupMenuButton<String>(
                     icon: Icon(
                       Icons.filter_alt,
                       color: AppColors.secondary_color,
-                      size: 40,
+                      size: 30,
                     ),
+                    
                     position: PopupMenuPosition.under,
                     padding: EdgeInsets.all(0),
                     surfaceTintColor: Colors.white,
-                    color: Colors.white,
+                    color: Color(0xFFAEACCC),
                     onSelected: (value) async {
                       if (value == 'Location') {
                         setState(() {
@@ -654,20 +695,30 @@ class _PropertyListingState extends State<PropertyListing>
                       return <PopupMenuEntry<String>>[
                         PopupMenuItem<String>(
                           value: 'Location',
+                          height: 30,
                           child: Container(
                             padding: EdgeInsets.only(left: 8),
+                          
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.remove_red_eye),
+                                Icon(Icons.remove_red_eye,color: AppColors.secondary_color,),
                                 SizedBox(
                                   width: 5,
                                 ),
                                 if (isLocation)
-                                  Text('Search by property name')
+                                  Text('Search by property name',style: GoogleFonts.nunito(
+                                      fontSize: 14,
+                                      color: AppColors.secondary_color,
+                                      fontWeight: FontWeight.w400
+                                  ),)
                                 else
-                                  Text('Search by location'),
+                                  Text('Search by location',style: GoogleFonts.nunito(
+                                      fontSize: 14,
+                                      color: AppColors.secondary_color,
+                                      fontWeight: FontWeight.w400
+                                  ),),
                               ],
                             ),
                           ),
@@ -682,7 +733,7 @@ class _PropertyListingState extends State<PropertyListing>
                   SearchContainer(
                     key: searchContainerKey,
                     controller: controller,
-                    width: MediaQuery.of(context).size.width * 0.69,
+                    width: MediaQuery.of(context).size.width * 0.72,
                     onLocationLatLng: (p0, p1) {
                       _updateSelectedPopularArea(p0, p1);
                       _updateSimilarLocalities(p0, p1);
@@ -892,11 +943,12 @@ class _PropertyListingState extends State<PropertyListing>
                           borderSide: BorderSide(color: Colors.amber),
                         ),
                         suffixIcon: GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             KeyboardUtil.hideKeyboard(context);
-                        propertyListData = widget.userType == 1 && isLogggedin
-                            ? getSearchedProperty()
-                            : getSearchedPropertyGuest();
+                            propertyListData =
+                                widget.userType == 1 && isLogggedin
+                                    ? getSearchedProperty()
+                                    : getSearchedPropertyGuest();
                           },
                           child: Container(
                             decoration: BoxDecoration(
@@ -937,7 +989,8 @@ class _PropertyListingState extends State<PropertyListing>
                         // key: filterScreenKey,
                         userType: widget.userType,
                         selectedAreas: selectedPopularAreas,
-                        currentLocation: widget.currentlocation, selectedTab: _selectedTab,
+                        currentLocation: widget.currentlocation,
+                        selectedTab: _selectedTab,
                       ),
                       transition: Transition
                           .rightToLeft, // Choose from various transition options
@@ -1318,24 +1371,24 @@ class _PropertyListingState extends State<PropertyListing>
                                                 false;
 
                                         if (isLogggedin) {
-                                           Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>  PropertyDetails(
-                                                propertyId: property.id!,
-                                                userType: 1,
-                                                verificationId: property
-                                                        .propertyVerifications
-                                                        .isNotEmpty
-                                                    ? property
-                                                        .propertyVerifications
-                                                        .first
-                                                        .id
-                                                    : 0,
-                                                rating:
-                                                    property.overallrating!),
-                              ),
-                            );
+                                          Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) => PropertyDetails(
+                                                  propertyId: property.id!,
+                                                  userType: 1,
+                                                  verificationId: property
+                                                          .propertyVerifications
+                                                          .isNotEmpty
+                                                      ? property
+                                                          .propertyVerifications
+                                                          .first
+                                                          .id
+                                                      : 0,
+                                                  rating:
+                                                      property.overallrating!),
+                                            ),
+                                          );
                                           // Get.to(
                                           //   PropertyDetails(
                                           //       propertyId: property.id!,
@@ -1473,7 +1526,8 @@ class _PropertyListingState extends State<PropertyListing>
                                                 property.overallrating ??
                                                     '0') ??
                                             0,
-                                        furinishing: property.furnishing ?? 0, category: '${property.category}',
+                                        furinishing: property.furnishing ?? 0,
+                                        category: '${property.category}',
                                       ),
                                     );
                                   },
@@ -1483,7 +1537,8 @@ class _PropertyListingState extends State<PropertyListing>
                           );
                   } else {
                     return Center(
-                      child: Text('Oops, nothing found. Try adjusting your filters!'),
+                      child: Text(
+                          'Oops, nothing found. Try adjusting your filters!'),
                     );
                   }
                 },
@@ -1572,7 +1627,7 @@ class _PropertyListingState extends State<PropertyListing>
       propertyListData = widget.userType == 1 && isLogggedin
           ? getSearchedProperty()
           : getSearchedPropertyGuest();
-          Logger().d("propertyType==>${selectedPopularAreas}");
+      Logger().d("propertyType==>${selectedPopularAreas}");
     } catch (e) {
       print('Error updating selected area: $e');
     }

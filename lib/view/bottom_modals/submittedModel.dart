@@ -135,18 +135,38 @@ class SubmittedModel extends StatelessWidget {
                     onTap: () async {
                       !isVerify
                           ? userType == 0
-                              ? Navigator.pushAndRemoveUntil(
-                                  context,
-                                  MaterialPageRoute(
+                              ?
+                              Navigator.pushReplacement(context,   MaterialPageRoute(
                                     builder: (context) => OwnerMyEnrollments(
-                                      isBottomMenu: false,
+                                      isBottomMenu: true,
                                       homeFilterIndex: 4,
-                                      onDashBoardBack: () => {},
+                                      onDashBoardBack: () => {
+                                        Get.offAll(() => NewDashBoard(
+                                              isRegistered: true,
+                                              isTenant: false,
+                                              isOwner: true,
+                                            ))
+                                      },
                                     ),
-                                  ),
-                                  (route) => route
-                                      .isFirst, // This ensures Home stays in the stack
-                                )
+                                  ),)
+                              //  Navigator.pushAndRemoveUntil(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //       builder: (context) => OwnerMyEnrollments(
+                              //         isBottomMenu: false,
+                              //         homeFilterIndex: 4,
+                              //         onDashBoardBack: () => {
+                              //           Get.offAll(() => NewDashBoard(
+                              //                 isRegistered: true,
+                              //                 isTenant: false,
+                              //                 isOwner: true,
+                              //               ))
+                              //         },
+                              //       ),
+                              //     ),
+                              //     (route) => route
+                              //         .isFirst, // This ensures Home stays in the stack
+                              //   )
                               : Navigator.pushAndRemoveUntil(
                                   context,
                                   MaterialPageRoute(

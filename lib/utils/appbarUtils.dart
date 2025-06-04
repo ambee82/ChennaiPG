@@ -112,7 +112,7 @@ class _CustomAppBarHeaderState extends State<CustomAppBarHeader> {
                 if(widget.showDownload != null && widget.showDownload!)
                   IconButton(onPressed: () => widget.onDownload!(), icon: Icon(Icons.download_outlined,color: AppColors.secondary_color,)),
                    if(widget.showLocation != null && widget.showLocation!)
-                  IconButton(onPressed: () => widget.onLocation!(), icon: Icon(Icons.location_pin,color: AppColors.primary_color,)),
+                  IconButton(onPressed: () => widget.onLocation!(), icon: Icon(Icons.refresh_outlined,color: AppColors.secondary_color,)),
                    if(widget.showFavourite != null && widget.showFavourite!)
                   IconButton(onPressed: () => widget.onFavourite!(), icon: Icon(Icons.favorite,color: AppColors.secondary_color,))
         ],

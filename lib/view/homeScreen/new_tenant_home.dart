@@ -905,12 +905,13 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                                     .property!
                                                     .isFavorite = 1;
                                             });
+                                            setState((){});
                                             // _getHomeData();
-                                            Get.offAll(() => NewDashBoard(
-                                                  isRegistered: true,
-                                                  isTenant: true,
-                                                  isOwner: false,
-                                                ));
+                                            // Get.offAll(() => NewDashBoard(
+                                            //       isRegistered: true,
+                                            //       isTenant: true,
+                                            //       isOwner: false,
+                                            //     ));
 
                                             // Navigator.pushReplacement(
                                             // context,
