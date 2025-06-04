@@ -3,6 +3,7 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/view/newDashBoard.dart';
 
 class modals {
   static Future<void> showDeleteConfirmationDialog({
@@ -77,6 +78,121 @@ class modals {
           ],
         );
       },
+    );
+  }
+
+
+  static void showbottomModal({
+    required String title,
+    required String imagePath,
+    required String message,
+    required String buttonText,
+
+
+    VoidCallback? onButtonPressed,
+    int? role
+
+
+  }){
+    Get.bottomSheet(
+
+      Container(
+            padding: const EdgeInsets.all(16),
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: Column(
+           mainAxisSize: MainAxisSize.min,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+              SizedBox(height: 20),
+              Text("$title",
+               style: GoogleFonts.nunito(
+                 fontSize: 16,
+                 fontWeight: FontWeight.w600,
+               ),
+              ),
+              SizedBox(height: 20),
+              Image.asset(
+                imagePath,
+               // Adjust the height as needed
+              ),
+              SizedBox(height: 20),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.nunito(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xFF333333),
+                ),
+              ),
+              SizedBox(height: 20),
+              Row(mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 13,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Get.back(); // Close the bottom modal
+                    if (onButtonPressed != null) {
+                      onButtonPressed(); // Execute additional actions
+                    }
+                  },
+                  child: Container(
+                    // height: 50,
+                    // width: 100,
+                    padding: const EdgeInsets.all(11),
+                    decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(color: AppColors.secondary_color, width: 1),
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        buttonText,
+                        style: GoogleFonts.nunito(
+                          fontSize: 12,
+                            fontWeight: FontWeight.w500, color: AppColors.secondary_color),
+                      ),
+                    ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    Get.back(); // Close the bottom modal
+                    // Navigate to Home 
+                     Get.offAll(() => NewDashBoard(
+              isRegistered: true,
+              isTenant: role == 2 ? true : false,
+              isOwner: role == 1 ? true : false)); // Execute additional actions
+                  },
+                  child: Container(
+                    // height: 50,
+                    // width: 100,
+                        padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                        color: AppColors.secondary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        "Go to Home",
+                        style: GoogleFonts.nunito(
+                          fontSize: 12,
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                )
+
+              ],
+              )
+           ],
+
+        ),
+      ),
+      isDismissible: false,
+      enableDrag: false,
     );
   }
 

@@ -167,7 +167,10 @@ class UserCurrentActivePlan {
          this.addOnVerificationLimitPrice,
         this.add_on_post_price,
         this.property_post_limit,
-        this.property_owner_verification_limit
+        this.property_owner_verification_limit,
+                required this.image,
+        required this.colorCode,
+        required this.limits,
 
         //   "Plan_id": 1,
         // "Plan_price": "0",
@@ -186,6 +189,9 @@ class UserCurrentActivePlan {
     final String? addOnVerificationLimitPrice;
     final   String? add_on_post_price;
    final   String?  property_owner_verification_limit;
+       final String? image;
+    final String? colorCode;
+     final Limits? limits;
 
     factory UserCurrentActivePlan.fromJson(Map<String, dynamic> json){ 
         return UserCurrentActivePlan(
@@ -198,6 +204,9 @@ class UserCurrentActivePlan {
             property_post_limit: json["property_post_limit"].toString() ?? '',
             add_on_post_price: json['property_post_limit'].toString() ?? "",
             property_owner_verification_limit: json['property_owner_verification_limit'].toString() ?? "",
+              image: json["image"],
+            colorCode: json["color_code"],
+            limits: json["Limits"] == null ? null : Limits.fromJson(json["Limits"]),
         );
     }
 
@@ -209,6 +218,56 @@ class UserCurrentActivePlan {
         "property_verification_limit": propertyVerificationLimit,
         "add_on_verification_limit_price": addOnVerificationLimitPrice,
         "property_owner_verification_limit": property_owner_verification_limit
+    };
+
+}
+
+class Limits {
+    Limits({
+        required this.post,
+        required this.verification,
+    });
+
+    final Post? post;
+    final Post? verification;
+
+    factory Limits.fromJson(Map<String, dynamic> json){ 
+        return Limits(
+            post: json["post"] == null ? null : Post.fromJson(json["post"]),
+            verification: json["verification"] == null ? null : Post.fromJson(json["verification"]),
+        );
+    }
+
+    Map<String, dynamic> toJson() => {
+        "post": post?.toJson(),
+        "verification": verification?.toJson(),
+    };
+
+}
+
+class Post {
+    Post({
+        required this.used,
+        required this.totalAllowed,
+        required this.remaining,
+    });
+
+    final int? used;
+    final int? totalAllowed;
+    final int? remaining;
+
+    factory Post.fromJson(Map<String, dynamic> json){ 
+        return Post(
+            used: json["used"],
+            totalAllowed: json["total_allowed"],
+            remaining: json["remaining"],
+        );
+    }
+
+    Map<String, dynamic> toJson() => {
+        "used": used,
+        "total_allowed": totalAllowed,
+        "remaining": remaining,
     };
 
 }

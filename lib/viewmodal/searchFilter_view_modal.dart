@@ -164,12 +164,12 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
     _selectedFoodProvider = prefs.getString("selectedFoodProvider");
     
     _currentRangeValues = RangeValues(
-      _minPrice?.toDouble() ?? 0.0,
+      _minPrice?.toDouble() ?? 5000.0,
      500000.0 
       ,
     );
     _currentRangeValues1 =RangeValues(
-      _minPrice?.toDouble() ?? 0.0,
+      _minPrice?.toDouble() ?? 5000.0,
      1000000.0 
       ,
     );

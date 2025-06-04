@@ -24,12 +24,13 @@ class FilterScreen extends StatefulWidget {
   final int userType;
   final List<String> selectedAreas;
   final String currentLocation;
- final int selectedTab ;
+  final int selectedTab;
   FilterScreen({
     Key? key,
     required this.userType,
     required this.selectedAreas,
-    required this.currentLocation, required this.selectedTab,
+    required this.currentLocation,
+    required this.selectedTab,
   }) : super(key: key);
 
   @override
@@ -92,25 +93,26 @@ class FilterScreenState extends State<FilterScreen> {
   List<String> similarLocalities = [];
 
   List<String> selectedPopularAreas = [];
-  
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-    final filterProvider = Provider.of<FilterProvider>(context, listen: false);
-   // filterProvider.setSelectedTab(widget.selectedTab);
-   _initFilter();
-  });
+      final filterProvider =
+          Provider.of<FilterProvider>(context, listen: false);
+      // filterProvider.setSelectedTab(widget.selectedTab);
+      _initFilter();
+    });
     getSource();
     _loadSelectedPopularAreas();
     //  getPrefSource();
   }
 
   Future<void> _initFilter() async {
-  final provider = Provider.of<FilterProvider>(context, listen: false);
-  await provider.init(); // Await init() if it's async
-  provider.setSelectedTab(widget.selectedTab); // Now this works
-}
+    final provider = Provider.of<FilterProvider>(context, listen: false);
+    await provider.init(); // Await init() if it's async
+    provider.setSelectedTab(widget.selectedTab); // Now this works
+  }
 
   void getSource() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -241,7 +243,7 @@ class FilterScreenState extends State<FilterScreen> {
   @override
   Widget build(BuildContext context) {
     final filterProvider = Provider.of<FilterProvider>(context);
-   // filterProvider.setSelectedTab(widget.selectedTab);
+    // filterProvider.setSelectedTab(widget.selectedTab);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: CustomAppBarHeader(),
@@ -891,23 +893,46 @@ class FilterScreenState extends State<FilterScreen> {
                                               overlayRadius: 14),
                                         ),
                                         child: RangeSlider(
-                                           values: filterProvider.currentRangeValues ?? RangeValues(0, 500000),
-                                            min: 0,
-                                            max: 500000,
-                                            divisions: 2000,
-                                            // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
-                                            labels: RangeLabels(
-                                              "₹${filterProvider.currentRangeValues!.start.round().toString() ?? 0.0}",
-                                              filterProvider.currentRangeValues!
-                                                          .end ==
-                                                      500000
-                                                  ? '500000'
-                                                  : "₹${filterProvider.currentRangeValues!.end.round().toString()}",
-                                            ),
-                                            onChanged: (RangeValues values) =>
-                                                filterProvider
-                                                    .setCurrentRangeValues(
-                                                        values)),
+                                          values: filterProvider
+                                                  .currentRangeValues ??
+                                              RangeValues(5000, 500000),
+                                          min: 5000,
+                                          max: 500000,
+                                          divisions:
+                                              ((500000 - 5000) / 500).round(),
+                                          // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
+                                          labels: RangeLabels(
+                                            "₹${filterProvider.currentRangeValues!.start.round().toString() ?? 0.0}",
+                                            filterProvider.currentRangeValues!
+                                                        .end ==
+                                                    500000
+                                                ? '500000'
+                                                : "₹${filterProvider.currentRangeValues!.end.round().toString()}",
+                                          ),
+                                          onChanged: (RangeValues values) {
+                                            // Snap min to increments of 500, max to increments of 1000
+                                            double snappedStart =
+                                                (values.start / 500).round() *
+                                                    500;
+                                            double snappedEnd =
+                                                (values.end / 1000).round() *
+                                                    1000;
+                                            // Ensure min is at least 5000 and doesn't exceed max
+                                            snappedStart = snappedStart.clamp(
+                                                5000, snappedEnd - 500);
+                                            snappedEnd =
+                                                snappedEnd.clamp(5000, 500000);
+                                            filterProvider
+                                                .setCurrentRangeValues(
+                                              RangeValues(
+                                                  snappedStart, snappedEnd),
+                                            );
+                                          },
+                                          // onChanged: (RangeValues values) =>
+                                          //     filterProvider
+                                          //         .setCurrentRangeValues(
+                                          //             values)
+                                        ),
                                       )
                                     : SliderTheme(
                                         data: SliderTheme.of(context).copyWith(
@@ -924,8 +949,9 @@ class FilterScreenState extends State<FilterScreen> {
                                               overlayRadius: 14),
                                         ),
                                         child: RangeSlider(
-                                           values: filterProvider.currentRangeValues1 ?? RangeValues(0, 1000000),
-
+                                            values: filterProvider
+                                                    .currentRangeValues1 ??
+                                                RangeValues(0, 1000000),
                                             min: 0,
                                             max: 1000000,
                                             divisions: 2000,
@@ -1564,8 +1590,8 @@ class FilterScreenState extends State<FilterScreen> {
                                     final isSelected =
                                         type == filterProvider.selectedDisables;
                                     return InkWell(
-                                      onTap: () => filterProvider
-                                          .setDisables(isSelected ? null : type),
+                                      onTap: () => filterProvider.setDisables(
+                                          isSelected ? null : type),
                                       // onTap: () {
                                       //   setState(() {
                                       //     if (isSelected) {
