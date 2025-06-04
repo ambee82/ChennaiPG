@@ -19,7 +19,7 @@ class _HorizontalTimelineState extends State<HorizontalTimeline> {
       stepvalue: 'Step 1',
     ),
     StepModal(
-      title: 'Post Property',
+      title: 'Find/Post Property',
       description: 'List your property or find your ideal rental.',
       icon: 'assets/My property icon.svg', //assets/Vector (6).png
       stepvalue: 'Step 2',
