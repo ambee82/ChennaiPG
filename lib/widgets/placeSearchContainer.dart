@@ -184,7 +184,7 @@ class SearchContainerState1 extends State<SearchContainer1> {
         textEditingController: _textEditingController,
         googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
-          hintText: "Enter area , landmark",
+          hintText: 'Search by city, area',
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           suffixIcon: Container(

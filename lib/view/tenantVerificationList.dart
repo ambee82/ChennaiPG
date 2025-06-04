@@ -101,7 +101,6 @@ class _VerificationTenantListScreenState
     WidgetsBinding.instance.addPostFrameCallback((_) {
       checkLoginStatus(context);
     });
-
     // Fetch verification list data
   }
 
@@ -147,13 +146,6 @@ class _VerificationTenantListScreenState
 
     print("isloggedIn====>$isLogggedin");
 
-    // if (isLogggedin) {
-    //   return null;
-    //   // if (mounted)
-    //   //   setState(() {
-    //   //     getVerificationLists(homeFilterIndex, widget.tabIndex);
-    //   //   });
-    // } else {
     if (!isLogggedin) {
       Get.to(
         LoginSignup(onBackPressed: () {
@@ -605,6 +597,11 @@ class _VerificationTenantListScreenState
                                     ),
                                     onEnroll: () => Get.to(
                                       PropertyDetails(
+                                          onRefrence: () {
+                                            _verificationFuture =
+                                                getVerificationLists(
+                                                    homeFilterIndex, tabIndex);
+                                          },
                                           next: true,
                                           propertyId: verificationItem
                                               .verification!.propertyId!,

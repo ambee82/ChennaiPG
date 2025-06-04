@@ -1089,8 +1089,8 @@ class _PropertyListingState extends State<PropertyListing>
                                   selectedPopularAreas != null
                                       ? selectedPopularAreas.clear()
                                       : '';
-                                  prefs.setStringList(
-                                      "selectedPopularAreas", []);
+                                  // prefs.setStringList(
+                                  //     "selectedPopularAreas", []);
                                 },
                                 child: Icon(
                                   Icons.close,
@@ -1202,7 +1202,7 @@ class _PropertyListingState extends State<PropertyListing>
                                 ),
                                 Center(
                                   child: Text(
-                                    "No listing found",
+                                    "Oops, nothing found. Try adjusting your filters!",
                                     style: GoogleFonts.nunito(
                                         color: Colors.black,
                                         fontSize: 16,
@@ -1598,6 +1598,7 @@ class _PropertyListingState extends State<PropertyListing>
 
     // Skip if same location and recent update
     if (_lastLocationKey == currentKey &&
+        _lastLocationUpdate != null &&
         DateTime.now().difference(_lastLocationUpdate!) <
             _locationCacheDuration) {
       return;
