@@ -608,7 +608,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         else if (widget.enrollmentData.initiate_role == 2 &&
                             widget.enrollmentData.status == 1 &&
                             widget.userType == 1 &&
-                            widget.enrollmentData.isCodeGenerated == 1)
+                            widget.enrollmentData.isCodeGenerated == 0)
                           Expanded(
                             child: InkWell(
                               onTap: () {
@@ -618,7 +618,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               },
                               child: Container(
                                 decoration: BoxDecoration(
-                                  color: Colors.white,
+                                  color: AppColors.secondary_color,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(color: AppColors.secondary_color),
                                 ),
@@ -628,7 +628,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                     style: GoogleFonts.nunito(
     fontSize: 20.px,
     fontWeight: FontWeight.w500,
-    color: AppColors.secondary_color
+    color: Colors.white
                         ,
   ),
                                   ),
@@ -675,7 +675,8 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                           ),
                         if (widget.enrollmentData.initiate_role == 2 &&
                             widget.enrollmentData.status == 1 &&
-                            widget.userType == 1)
+                            widget.userType == 1&&
+                            widget.enrollmentData.isCodeGenerated == 1)
                           Expanded(
                             child: InkWell(
                               onTap: () {

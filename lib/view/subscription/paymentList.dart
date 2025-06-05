@@ -601,17 +601,34 @@ class _PaymentListState extends State<PaymentList> {
         // isLoading = false;
         loadingStates.clear();
       });
-      modals.showCustomBottomSheet(
-        title: "Payment Successful",
-        message: '',
-        imagePath: "assets/sampleUse/sucess_tick.png",
-        onConfirm: () {
-          Get.offAll(() => NewDashBoard(
-              isRegistered: true,
-              isTenant: role == 2 ? true : false,
-              isOwner: role == 1 ? true : false));
+         modals.showbottomModal(
+        title: "Payment Successful!",
+        imagePath: "assets/addonSuccess.png",
+        message: "Your transaction was completed successfully",
+        buttonText: "View My Plan",
+        role: role,
+        onButtonPressed: () {
+          // _getAddons();
+          Get.to(
+            PaymentList(
+              isBottomMenu: false,
+            ),
+            transition: Transition.rightToLeft,
+            duration: Duration(milliseconds: 500),
+          );
         },
       );
+      // modals.showCustomBottomSheet(
+      //   title: "Payment Successful",
+      //   message: '',
+      //   imagePath: "assets/sampleUse/sucess_tick.png",
+      //   onConfirm: () {
+      //     Get.offAll(() => NewDashBoard(
+      //         isRegistered: true,
+      //         isTenant: role == 2 ? true : false,
+      //         isOwner: role == 1 ? true : false));
+      //   },
+      // );
 
       // Get.offAll(() => NewDashBoard(
       //     isRegistered: true,
@@ -643,14 +660,25 @@ class _PaymentListState extends State<PaymentList> {
         durationType, duration, planName, price);
 
     if (result["status"] == "success") {
-      modals.showCustomBottomSheet(
-        title: "Payment Failed",
-        message: '',
-        imagePath: "assets/sampleUse/failed_image.png",
-        onConfirm: () {
-          Get.back();
-        },
-      );
+      // modals.showCustomBottomSheet(
+      //   title: "Payment Failed",
+      //   message: '',
+      //   imagePath: "assets/sampleUse/failed_image.png",
+      //   onConfirm: () {
+      //     Get.back();
+      //   },
+      // );
+          modals.showbottomModal(
+      title: "Payment Failed",
+      imagePath: "assets/addon_paymentfailed.png",
+      message:
+          "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+      buttonText: "Retry",
+      role: role,
+      onButtonPressed: () {
+         Get.back();
+      },
+    );
 
       setState(() {
         loadingStates.clear();
