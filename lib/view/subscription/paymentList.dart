@@ -611,8 +611,15 @@ class _PaymentListState extends State<PaymentList> {
           // _getAddons();
           Get.to(
             PaymentList(
-              isBottomMenu: false,
+              isBottomMenu: true,
+              onDashBoardBack: () {
+                Get.offAll(() => NewDashBoard(
+                    isRegistered: true,
+                    isTenant: role == 2 ? true : false,
+                    isOwner: role == 1 ? true : false));
+              },
             ),
+            
             transition: Transition.rightToLeft,
             duration: Duration(milliseconds: 500),
           );

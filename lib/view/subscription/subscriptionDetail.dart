@@ -21,6 +21,7 @@ import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/subscription/addon_screen.dart' show AddOnScreen;
+import 'package:who_we/view/subscription/paymentList.dart';
 
 class SubscriptionDetail extends StatefulWidget {
   final int selectedIndex;
@@ -916,10 +917,34 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
       setState(() {
         isLoading = false;
       });
-      Get.offAll(() => NewDashBoard(
-          isRegistered: true,
-          isTenant: role == 2 ? true : false,
-          isOwner: role == 1 ? true : false));
+        modals.showbottomModal(
+        title: "Payment Successful!",
+        imagePath: "assets/addonSuccess.png",
+        message: "Your transaction was completed successfully",
+        buttonText: "View My Plan",
+        role: role,
+        onButtonPressed: () {
+          // _getAddons();
+          Get.to(
+            PaymentList(
+              isBottomMenu: true,
+              onDashBoardBack: () {
+                Get.offAll(() => NewDashBoard(
+                    isRegistered: true,
+                    isTenant: role == 2 ? true : false,
+                    isOwner: role == 1 ? true : false));
+              },
+            ),
+            
+            transition: Transition.rightToLeft,
+            duration: Duration(milliseconds: 500),
+          );
+        },
+      );
+      // Get.offAll(() => NewDashBoard(
+      //     isRegistered: true,
+      //     isTenant: role == 2 ? true : false,
+      //     isOwner: role == 1 ? true : false));
     } else {
       setState(() {
         isLoading = false;
@@ -946,14 +971,25 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
         durationType, duration, planName, price);
 
     if (result["status"] == "success") {
-      modals.showCustomBottomSheet(
-        title: "Payment Failed",
-        message: result["message"],
-        imagePath: "assets/sampleUse/failed_image.png",
-        onConfirm: () {
-          Get.back();
-        },
-      );
+      // modals.showCustomBottomSheet(
+      //   title: "Payment Failed",
+      //   message: result["message"],
+      //   imagePath: "assets/sampleUse/failed_image.png",
+      //   onConfirm: () {
+      //     Get.back();
+      //   },
+      // );
+            modals.showbottomModal(
+      title: "Payment Failed",
+      imagePath: "assets/addon_paymentfailed.png",
+      message:
+          "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+      buttonText: "Retry",
+      role: role,
+      onButtonPressed: () {
+         Get.back();
+      },
+    );
 
       setState(() {
         loadingStates.clear();

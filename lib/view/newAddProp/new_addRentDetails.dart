@@ -365,14 +365,17 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
 
     //  FoodSelection foodSelection = Provider.of<FoodSelection>(context, listen: false);
     return Scaffold(
-       resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: isLoading
           ? CustomLoader()
           : SingleChildScrollView(
               child: Container(
-                 decoration: const BoxDecoration(
-                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                    ),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                      colors: [Colors.white, Color(0XFFE9EEFF)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight),
+                ),
                 child: Column(
                   children: [
                     SaveLaterContainer(
@@ -406,7 +409,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                               "geTTING ARRAU BVALUES==>${selectedRoomCategories.length}");
                         },
                       ),
-                
+
                     if (isOtherSelected)
                       Padding(
                         padding: const EdgeInsets.symmetric(
@@ -445,11 +448,11 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           onlyNumbers: true,
                         ),
                       ),
-                
+
                     Visibility(
                         visible: selectedCategory == "PG",
                         child: customTextField()),
-                
+
                     Visibility(
                         visible: selectedCategory == "PG",
                         child: FoodProvidedForm(
@@ -461,17 +464,15 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                             });
                           },
                         )),
-                
+
                     if (selectedCategory != "PG")
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 16, vertical: 10),
                         child: Row(
                           children: [
-                            Text(
-                              'Monthly Rent(₹)',
-                              style: AppTextStyles.inputForm
-                            ),
+                            Text('Monthly Rent(₹)',
+                                style: AppTextStyles.inputForm),
                             Text(
                               '*',
                               style: GoogleFonts.nunito(
@@ -501,10 +502,8 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Row(
                           children: [
-                            Text(
-                              'Security Deposit(₹)',
-                            style: AppTextStyles.inputForm
-                            ),
+                            Text('Security Deposit(₹)',
+                                style: AppTextStyles.inputForm),
                             Text(
                               '*',
                               style: GoogleFonts.nunito(
@@ -529,7 +528,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           surfixText: "/-",
                         ),
                       ),
-                
+
                     // PropertyForm(
                     //     title: 'BHK type', list: bhkList, controller: bhkController),
                     // PropertyForm(
@@ -541,10 +540,8 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Row(
                           children: [
-                            Text(
-                              'Maintenance Charges(₹)',
-                             style: AppTextStyles.inputForm
-                            ),
+                            Text('Maintenance Charges(₹)',
+                                style: AppTextStyles.inputForm),
                           ],
                         ),
                       ),
@@ -596,7 +593,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         },
                         displayValue: (PropertyCategory bhk) {
                           propertyCategoryController.text = bhk.name;
-                
+
                           return bhk.name;
                         },
                         getId: (PropertyCategory furnish) => furnish.id,
@@ -614,10 +611,8 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                       alignment: Alignment.centerLeft,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: Text(
-                          'Amenities',
-                         style: AppTextStyles.inputForm
-                        ),
+                        child:
+                            Text('Amenities', style: AppTextStyles.inputForm),
                       ),
                     ),
                     Padding(
@@ -627,7 +622,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                     SizedBox(
                       height: 75,
                     )
-                   // SvgPicture.asset('assets/login_bg1.svg'),
+                    // SvgPicture.asset('assets/login_bg1.svg'),
                   ],
                 ),
               ),
@@ -642,46 +637,67 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: filteredAmenities.map((amenity) {
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Row(
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: Color(0xFFD3DBF9),
+                width: 1.5,
+              ),
+              gradient: LinearGradient(
+                colors: [
+                  Colors.white,
+                  Color(0xFFD3DBF9),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+            ),
+            child: Row(
+              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: 10,
               children: [
+                // Row(
+                //   children: [
+
+                //     SizedBox(
+                //       width: 5,
+                //     ),
+                // Text(
+                //   amenity.name,
+                //   style: AppTextStyles.stepTitle
+                // ),
+                //   ],
+                // ),
+                Checkbox(
+                  value: selectedAmenities[amenity.id] ?? false,
+                  onChanged: (bool? value) {
+                    toggleAmenity(amenity.id, value ?? false);
+                  },
+
+                  side: WidgetStateBorderSide.resolveWith(
+                    (Set<WidgetState> states) {
+                      if (states.contains(WidgetState.selected)) {
+                        return BorderSide(color: AppColors.secondary_color);
+                      }
+                      return BorderSide(
+                          width: 1.5, color: Colors.grey.withOpacity(0.8));
+                    },
+                  ),
+                  activeColor: Colors.white, // Change the box color when checked
+                  checkColor: Color(0xFF444F74), // Change the check color
+                  // hoverColor: Colors.green, // Change the color when hovering
+                ),
                 SvgPicture.network(
                   amenity.icon,
                   height: 25,
                   width: 22,
                 ),
-                SizedBox(
-                  width: 5,
-                ),
-                Text(
-                  amenity.name,
-                  style: AppTextStyles.stepTitle
-                ),
+                Text(amenity.name, style: AppTextStyles.stepTitle),
               ],
             ),
-            Checkbox(
-              value: selectedAmenities[amenity.id] ?? false,
-              onChanged: (bool? value) {
-                toggleAmenity(amenity.id, value ?? false);
-              },
-
-              side: WidgetStateBorderSide.resolveWith(
-                (Set<WidgetState> states) {
-                  if (states.contains(WidgetState.selected)) {
-                    return BorderSide(color: AppColors.secondary_color);
-                  }
-                  return BorderSide(
-                      width: 1.5, color: Colors.grey.withOpacity(0.8));
-                },
-              ),
-              activeColor: AppColors
-                  .secondary_color, // Change the box color when checked
-              checkColor: Colors.white, // Change the check color
-              // hoverColor: Colors.green, // Change the color when hovering
-            ),
-          ],
+          ),
         );
       }).toList(),
     );
