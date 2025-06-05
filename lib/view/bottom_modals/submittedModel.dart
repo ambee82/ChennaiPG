@@ -17,10 +17,12 @@ import 'package:who_we/view/tenantVerificationList.dart';
 class SubmittedModel extends StatelessWidget {
   final int? userType;
   final bool isVerify;
+  final VoidCallback? onRefrence;
   const SubmittedModel({
     super.key,
     this.userType,
     required this.isVerify,
+    this.onRefrence,
   });
 
   @override
@@ -118,7 +120,11 @@ class SubmittedModel extends StatelessWidget {
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 4,
-                    style: AppTextStyles.noteGrey16,
+                    style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 13.0,
+                      color: Colors.black,
+                    ),
                   ),
                 ),
               ],
@@ -135,8 +141,9 @@ class SubmittedModel extends StatelessWidget {
                     onTap: () async {
                       !isVerify
                           ? userType == 0
-                              ?
-                              Navigator.pushReplacement(context,   MaterialPageRoute(
+                              ? Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
                                     builder: (context) => OwnerMyEnrollments(
                                       isBottomMenu: true,
                                       homeFilterIndex: 4,
@@ -148,7 +155,8 @@ class SubmittedModel extends StatelessWidget {
                                             ))
                                       },
                                     ),
-                                  ),)
+                                  ),
+                                )
                               //  Navigator.pushAndRemoveUntil(
                               //     context,
                               //     MaterialPageRoute(
@@ -174,7 +182,17 @@ class SubmittedModel extends StatelessWidget {
                                             currentindex: 1,
                                             homeFilterIndex: 4,
                                             isBottomMenu: true,
-                                            onDashBoardBack: () => {},
+                                            onDashBoardBack: () => {
+                                              Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          NewDashBoard(
+                                                            isOwner: false,
+                                                            isRegistered: true,
+                                                            isTenant: true,
+                                                          )))
+                                            },
                                           )),
                                   (route) => route
                                       .isFirst, // This ensures Home stays in the stack
@@ -204,14 +222,14 @@ class SubmittedModel extends StatelessWidget {
                       //                 isTenant: false,
                       //               )));
                       // } else
-                      //   Navigator.push(
-                      //       context,
-                      //       MaterialPageRoute(
-                      //           builder: (context) => NewDashBoard(
-                      //                 isOwner: false,
-                      //                 isRegistered: true,
-                      //                 isTenant: true,
-                      //               )));
+                      // Navigator.push(
+                      //     context,
+                      //     MaterialPageRoute(
+                      //         builder: (context) => NewDashBoard(
+                      //               isOwner: false,
+                      //               isRegistered: true,
+                      //               isTenant: true,
+                      //             )));
                     },
                     child: Card(
                       elevation: 10.0,
@@ -245,20 +263,44 @@ class SubmittedModel extends StatelessWidget {
                   ),
                   InkWell(
                     onTap: () async {
-                      !isVerify
-                          ? Navigator.of(context, rootNavigator: true)
-                              .popUntil((route) => route.isFirst)
-                          : Navigator.pushAndRemoveUntil(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => PropertyListing(
-                                  userType: 1,
-                                  currentlocation: '',
-                                ),
-                              ),
-                              (route) => route
-                                  .isFirst, // This ensures Home stays in the stack
-                            );
+                      if (!isVerify) {
+                        if (userType == 0) {
+                          onRefrence?.call();
+                          Navigator.of(context).pop(); // closes dialog
+
+                          // Step 2: Close BottomSheet 2 (NewEnrollmentPreview)
+                          Navigator.of(context).pop(); // closes bottom sheet 2
+
+                          // Step 3: Close BottomSheet 1 (EnrollmentForm)
+                          Navigator.of(context).pop();
+                        } else {
+                          onRefrence?.call();
+                          // Close BottomSheet 3
+                          Navigator.of(context).pop();
+
+                          // Close BottomSheet 2
+                          Navigator.of(context).pop();
+
+                          // Close BottomSheet 1
+                          Navigator.of(context).pop();
+
+                          // Pop PropertyDetails Page and return to Verification Page
+                          Navigator.of(context).pop();
+                        }
+                        // closes bottom sheet 1
+                      } else {
+                        Navigator.pushAndRemoveUntil(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => PropertyListing(
+                              userType: 1,
+                              currentlocation: '',
+                            ),
+                          ),
+                          (route) => route
+                              .isFirst, // This ensures Home stays in the stack
+                        );
+                      }
                     },
                     child: Card(
                       elevation: 10.0,
@@ -396,7 +438,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
             Text(
               userType == 1
                   ? "You are successfully enrolled."
-                  : "Enrollment Accepted",
+                  : "Enrollment Form Accepted",
               textAlign: TextAlign.center,
               style: AppTextStyles.headingMedium,
             ),
@@ -406,7 +448,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
               ),
             if (userType == 0)
               Text(
-                "Note : A confirmation code has been sent to the tenant.",
+                "Note : We've sent a code to the tenant for confirmation.",
                 textAlign: TextAlign.center,
                 style: AppTextStyles.noteGrey14,
               ),

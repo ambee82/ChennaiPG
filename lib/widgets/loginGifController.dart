@@ -48,11 +48,6 @@ class _LogoGifSState extends State<LogoGifS> with TickerProviderStateMixin {
         height: 40,
       ),
       // placeholder: (context) => Image(
-      //   image: AssetImage('assets/logo/hovee.png'),
-      //   //height: 40,
-      //   width: 130,
-      // ),
-
       onFetchCompleted: () {
         gif_controller.reset();
         gif_controller.forward();
@@ -68,10 +63,6 @@ class _LogoGifSState extends State<LogoGifS> with TickerProviderStateMixin {
         //gif_controller.stop();
       },
     );
-    // : Image(
-    //     image: AssetImage('assets/logo/hovee.png'),
-    //     //height: 40,
-    //     width: 130,
-    //   );
+ 
   }
 }

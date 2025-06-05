@@ -30,7 +30,7 @@ class EnrollmentPreview extends StatefulWidget {
   final VoidCallback? onResendEnrollment;
   final VoidCallback? onResubmitEnrollment;
   final VoidCallback? onCancelEnrollment;
-    final VoidCallback? onReasonView;
+  final VoidCallback? onReasonView;
 
   const EnrollmentPreview({
     super.key,
@@ -46,7 +46,7 @@ class EnrollmentPreview extends StatefulWidget {
     this.onResendEnrollment,
     this.onResubmitEnrollment,
     this.onCancelEnrollment,
-     this.onReasonView,
+    this.onReasonView,
   });
 
   @override
@@ -107,7 +107,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                     ? Text("Enter query reason")
                     : Text(
                         "Note: If you block, the tenant cannot resubmit their enrollments.",
-                        style:AppTextStyles.heading16,
+                        style: AppTextStyles.heading16,
                         softWrap: true,
                       ),
               ),
@@ -325,60 +325,93 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                     ),
                     SizedBox(height: 10),
                     Container(
-                     
                       // decoration: BoxDecoration( color: AppColors.primary_color.withOpacity(0.5),
-                      
+
                       // borderRadius: BorderRadius.circular(10)
                       //  ),
                       padding: EdgeInsets.all(8),
                       child: Row(children: [
-                        CircleAvatar(
-                          radius: 35,
-                          backgroundColor:
-                              AppColors.secondary_color.withOpacity(0.3),
-                          child: ClipOval(
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: Container(
+                            width: 90,
+                            height: 90,
+                            decoration: BoxDecoration(),
                             child: CachedNetworkImage(
-                                fit: BoxFit.cover,
-                         width: 80,
-                                          height: 70,
                               imageUrl:
                                   "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
+                              fit: BoxFit.cover,
+                              placeholder: (context, url) =>
+                                  const CircularProgressIndicator(),
                               errorWidget: (context, url, error) =>
-                                  Icon(Icons.person),
+                                  const Icon(Icons.error),
                             ),
                           ),
                         ),
+                        // CircleAvatar(
+                        //   radius: 35,
+                        //   backgroundColor:
+                        //       AppColors.secondary_color.withOpacity(0.3),
+                        //   child: ClipOval(
+                        //     child: CachedNetworkImage(
+                        //         fit: BoxFit.cover,
+                        //  width: 80,
+                        //                   height: 70,
+                        //       imageUrl:
+                        //           "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
+                        //       errorWidget: (context, url, error) =>
+                        //           Icon(Icons.person),
+                        //     ),
+                        //   ),
+                        // ),
                         SizedBox(width: 10),
                         Expanded(
                             child: Column(
-                              
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                          Text(
-                            "${widget.enrollmentData.property!.propertyName ?? ""}",
-                            style: AppTextStyles.heading18,
-                          ),
-                          Text(
-                            "${widget.enrollmentData.property!.category ?? ""}",
-                            style: AppTextStyles.features,
-                          ),
-                          Text(
-                            "${widget.enrollmentData.property!.size ?? ""}",
-                            style: AppTextStyles.features,
-                          ),
-                          Container(
-                      
-                            width: MediaQuery.of(context).size.width * 0.6,
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                "${widget.enrollmentData.property!.location!.street ?? ""},${widget.enrollmentData.property!.location!.city ?? ""},${widget.enrollmentData.property!.location!.state ?? ""}",
-                                
-                                style: AppTextStyles.features,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                              Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text(
+      "${widget.enrollmentData.property?.propertyName ?? ""}",
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: GoogleFonts.nunito(
+        fontWeight: FontWeight.w600,
+        fontSize: 18.px,
+        color: Colors.black,
+      ),
+    ),
+    //SizedBox(height: 4),
+    Text(
+      "(${widget.enrollmentData.property?.category ?? ""})",
+      style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 15.px,
+    color: Colors.grey
+                                                            
+  )
+    ),
+  ],
+),
+
+
+                              // Text(
+                              //   "${widget.enrollmentData.property!.size ?? ""}",
+                              //   style: AppTextStyles.features,
+                              // ),
+                              Container(
+                                width: MediaQuery.of(context).size.width * 0.6,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    //"${widget.enrollmentData.property!.location!.street ?? ""},${widget.enrollmentData.property!.location!.city ?? ""},${widget.enrollmentData.property!.location!.state ?? ""}",
+                                    "${widget.enrollmentData.property!.location!.city ?? ""},${widget.enrollmentData.property!.location!.state ?? ""}",
+                                    style: AppTextStyles.features,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                        ]))
+                            ]))
                       ]),
                     ),
                     Divider(),
@@ -401,7 +434,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                       value: "${widget.enrollmentData.tenant!.email}",
                     ),
                     NewPreviewField(
-                      title: 'Phone number',
+                      title: 'Phone Number',
                       value: "${widget.enrollmentData.tenant!.mobileNo}",
                     ),
                     if (widget.isHome! &&
@@ -411,7 +444,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 .isNotEmpty ||
                         widget.enrollmentData.property!.category == "PG")
                       NewPreviewField(
-                        title: 'Employment status',
+                        title: 'Employment Status',
                         value:
                             "${widget.enrollmentData.verification!.jobStatus}",
                       ),
@@ -421,7 +454,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.occupantType!
                             .isNotEmpty)
                       NewPreviewField(
-                        title: 'Occupant type',
+                        title: 'Occupant Type',
                         value:
                             "${widget.enrollmentData.verification!.occupantType}",
                       ),
@@ -433,7 +466,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 .noOfOccupantsAdults !=
                             0)
                       NewPreviewField(
-                        title: 'No of adults',
+                        title: 'No Of Adults',
                         value:
                             "${widget.enrollmentData.verification!.noOfOccupantsAdults}",
                       ),
@@ -443,7 +476,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.noOfOccupantsKids !=
                             0)
                       NewPreviewField(
-                        title: 'No of kids',
+                        title: 'No Of Kids',
                         value:
                             "${widget.enrollmentData.verification!.noOfOccupantsKids}",
                       ),
@@ -461,7 +494,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.typesOfVehicle
                             .isNotEmpty)
                       NewPreviewField(
-                        title: 'Vehicle type ',
+                        title: 'Vehicles Owned',
                         value:
                             "${widget.enrollmentData.verification!.typesOfVehicle.join(', ')}",
                       ),
@@ -471,7 +504,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.companyName!
                             .isNotEmpty)
                       NewPreviewField(
-                        title: 'Business name',
+                        title: 'Business Name',
                         value:
                             "${widget.enrollmentData.verification!.companyName}",
                       ),
@@ -481,7 +514,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.companyType!
                             .isNotEmpty)
                       NewPreviewField(
-                        title: 'Business type',
+                        title: 'Business Type',
                         value:
                             "${widget.enrollmentData.verification!.companyType}",
                       ),
@@ -492,13 +525,13 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!
                             .officeRegistrationNumber!.isNotEmpty)
                       NewPreviewField(
-                        title: 'Business registration Number',
+                        title: 'Business Registration Number',
                         value:
                             "${widget.enrollmentData.verification!.officeRegistrationNumber}",
                       ),
                     if (widget.enrollmentData.property!.category == "PG")
                       NewPreviewField(
-                        title: 'Room type',
+                        title: 'Room Type',
                         value: "${widget.enrollmentData.room_category}",
                       ),
                     if (widget.enrollmentData.property!.category == "PG")
@@ -543,10 +576,11 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                 child: Container(
                   width: MediaQuery.of(context).size.width * 0.93,
                   height: 60,
-                  // decoration: BoxDecoration(
-                  //   color: AppColors.primary_color,
-                  //   border: Border.all(color: Colors.white),
-                  // ),
+                  //padding: const EdgeInsets.symmetric(horizontal: 10),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    border: Border.all(color: Colors.white),
+                  ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: Row(
@@ -565,11 +599,13 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                     : widget.onSubmitAcceptancecode!();
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  color: AppColors.secondary_color,
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(12)),
                                   border: Border.all(
-                                      color: AppColors.primary_color),
+                                      color: AppColors.secondary_color),
                                 ),
                                 child: Center(
                                   child: Text(
@@ -591,10 +627,13 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 widget.onSubmitAcceptancecode!();
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
-                                  //borderRadius: BorderRadius.circular(8),
-                                  //border: Border.all(color: AppColors.primary_color),
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(7)),
+                                  border: Border.all(
+                                      color: AppColors.primary_color),
                                 ),
                                 child: Center(
                                   child: Text(
@@ -617,6 +656,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 }
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
                                   color: AppColors.secondary_color,
                                   borderRadius: BorderRadius.circular(8),
@@ -658,9 +698,11 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 }
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(12)),
                                   border: Border.all(
                                       color: AppColors.primary_color),
                                 ),
@@ -681,12 +723,14 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                             child: InkWell(
                               onTap: () {
                                 Navigator.pop(context);
-                              widget.onSubmitAcceptancecode!();
+                                widget.onSubmitAcceptancecode!();
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
                                   color: AppColors.secondary_color,
-                                  borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(7)),
+                                  borderRadius: BorderRadius.only(
+                                      topRight: Radius.circular(12)),
                                   border: Border.all(
                                       color: AppColors.secondary_color),
                                 ),
@@ -711,9 +755,10 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 }
                               },
                               child: Container(
+                                padding: EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  borderRadius: BorderRadius.circular(7),
                                   border: Border.all(
                                       color: AppColors.primary_color),
                                 ),
@@ -726,11 +771,11 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               ),
                             ),
                           ),
-                        Container(
-                          color: Colors.white,
-                          height: 50,
-                          width: 0.25,
-                        ),
+                        // Container(
+                        //   color: Colors.white,
+                        //   height: 50,
+                        //   width: 0.25,
+                        // ),
                         if (widget.enrollmentData.initiate_role == 2 &&
                             widget.enrollmentData.status == 1 &&
                             widget.enrollmentData.isCodeGenerated == 0 &&
@@ -742,13 +787,22 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 widget.onReject!();
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary_color,
+                                  color: Colors.white,
+                                  border: Border.all(
+                                      color: AppColors.secondary_color),
+                                  borderRadius: BorderRadius.only(
+                                      topRight: Radius.circular(12)),
                                 ),
                                 child: Center(
                                   child: Text(
                                     'Query',
-                                    style: AppTextStyles.btnColor,
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 20.px,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.secondary_color,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -765,13 +819,21 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 widget.onReject!();
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary_color,
+                                  color: Colors.white,
+                                  border: Border.all(
+                                      color: AppColors.secondary_color),
+                                  borderRadius: BorderRadius.circular(7),
                                 ),
                                 child: Center(
                                   child: Text(
                                     'Query',
-                                    style: AppTextStyles.btnColor,
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 20.px,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.secondary_color,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -789,9 +851,12 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 }
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  borderRadius: BorderRadius.only(
+                                      topLeft: Radius.circular(12),
+                                      bottomLeft: Radius.circular(12)),
                                   border: Border.all(
                                       color: AppColors.primary_color),
                                 ),
@@ -816,6 +881,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 }
                               },
                               child: Container(
+                                width: 120,
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
                                   // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
@@ -840,9 +906,12 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                   widget.onCancelEnrollment!();
                               },
                               child: Container(
+                                //width: 120,
+                                padding: EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  borderRadius:
+                                      BorderRadius.all(Radius.circular(7)),
                                   border: Border.all(
                                       color: AppColors.primary_color),
                                 ),
@@ -855,25 +924,27 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               ),
                             ),
                           ),
-                            if (widget.enrollmentData.status == 5)
+                        if (widget.enrollmentData.status == 5)
                           Expanded(
                             child: InkWell(
                               onTap: () {
                                 Navigator.pop(context);
-                                if(widget.onReasonView != null)
-                                widget.onReasonView!();
-                               
+                                if (widget.onReasonView != null)
+                                  widget.onReasonView!();
                               },
                               child: Container(
+                                padding: const EdgeInsets.all(10),
                                 decoration: BoxDecoration(
                                   color: AppColors.primary_color,
-                                  // borderRadius: BorderRadius.only(topLeft: Radius.circular(12),bottomLeft:  Radius.circular(12)),
+                                  borderRadius: BorderRadius.circular(7),
                                   border: Border.all(
                                       color: AppColors.primary_color),
                                 ),
                                 child: Center(
                                   child: Text(
-                                  widget.enrollmentData.status == 5? 'View closed info':  'Reason',
+                                    widget.enrollmentData.status == 5
+                                        ? 'View closed info'
+                                        : 'Reason',
                                     style: AppTextStyles.btnColor,
                                   ),
                                 ),
@@ -885,6 +956,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                   ),
                 ),
               ),
+
               // Positioned(
               //   top: 5,
               //   left: MediaQuery.sizeOf(context).width * 0.35,
@@ -1055,7 +1127,7 @@ class RejectConfirmationModal extends StatelessWidget {
           Text(
             'Do you want to raise a query or reject this enrollment request?',
             textAlign: TextAlign.center,
-            style:AppTextStyles.heading16,
+            style: AppTextStyles.heading16,
           ),
           SizedBox(
             height: 15,

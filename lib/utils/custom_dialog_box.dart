@@ -17,7 +17,8 @@ class CustomDialogBox extends StatefulWidget {
       this.btnName2,
       this.onTap2,
       this.isprimaryColor,
-      this.isRegister});
+      this.isRegister,
+      this.isLogin});
   final String title1;
   final String title2;
   final String subtitle;
@@ -30,7 +31,7 @@ class CustomDialogBox extends StatefulWidget {
   final Function()? onTap2;
   final bool? isprimaryColor;
   final bool? isRegister;
-
+  final bool? isLogin;
   @override
   State<CustomDialogBox> createState() => _CustomDialogBoxState();
 }
@@ -112,17 +113,18 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                 : MediaQuery.sizeOf(context).width * 0.30,
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: widget.isLogin==null? Colors.white :AppColors.secondary_color,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppColors.secondary_color)),
+                                border: Border.all(color:  AppColors.secondary_color)),
                             child: Center(
                               child: Text(
                                 widget.btnName,
-                                style: GoogleFonts.nunito(
+                                style: widget.isLogin==null?
+                                GoogleFonts.nunito(
     fontWeight: FontWeight.w700,
     fontSize: 20,
     color: AppColors.secondary_color,
-  ),
+  ):AppTextStyles.dialogBtnName,
                               ),
                             ),
                           ),

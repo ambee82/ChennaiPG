@@ -318,6 +318,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                       textScaler: TextScaler.linear(1.2),
                       style: GoogleFonts.nunito(
                           fontWeight: FontWeight.w600,
+                          fontSize: 14,
                           color: Colors.black)),
                 ),
                 
@@ -339,7 +340,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
               Container(
                 padding: EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Color(0xffF8F8F8),
+                  color: Color(0XFFF4F6FF),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Column(
@@ -348,9 +349,13 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 5),
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SvgPicture.asset('assets/comments.svg'),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5),
+                            child: SvgPicture.asset('assets/comments.svg',color: Color(0XFFD9D9D9),),
+                          ),
                           SizedBox(width: 8),
                           SizedBox(
                             width: widthPadding * 0.8,
@@ -359,7 +364,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                               textScaleFactor: 1.1,
                               style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w500,
-                                color: Colors.black.withOpacity(.5),
+                                color: Color(0XFF2E2E2E),
                               ),
                             ),
                           ),
@@ -373,9 +378,12 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                           reviewText != ""
     ?
               Text('Comments',
-                  textScaleFactor: 1.2,
+                 // textScaleFactor: 1.2,
                   style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w700, color: Colors.black)):SizedBox.shrink(),
+    fontSize: 18,
+    color: Colors.black,
+    fontWeight: FontWeight.w700,
+  )):SizedBox.shrink(),
               SizedBox(height: MediaQuery.sizeOf(context).height * 0.010),
          
               /// Review text container

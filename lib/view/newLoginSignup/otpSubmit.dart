@@ -19,6 +19,7 @@ import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/bottom_modals/switchTenantorOwner.dart';
 import 'package:who_we/viewmodal/authProvider.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
+import 'package:who_we/widgets/gifController.dart';
 import 'package:who_we/widgets/loginGifController.dart';
 
 class OtpInputScreen extends StatefulWidget {
@@ -120,7 +121,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
     Color focusedBorderColor = AppColors.secondary_color;
-    Color fillColor = Color(0xffD9D9D9).withOpacity(0.3);
+    Color fillColor = Colors.white;
     Color borderColor = Color(0xffC7D5FF);
     var otp = Provider.of<UserProvider>(context).otp;
 
@@ -193,9 +194,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                     padding: EdgeInsets.only(top: height * 0.19),
                     child: Center(
                       child: Container(
+                        //color: Colors.amber,
                         width: width * 0.98,
                         height: widget.isPhUpdate == null
-                            ? height * 0.48
+                            ? height * 0.4
                             : height * 0.55,
                         padding: EdgeInsets.symmetric(horizontal: 10),
                         child: Stack(
@@ -205,7 +207,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                               shadowColor: Colors.white,
                               child: Container(
                                 width: width * 0.98,
-                                height: height * 0.45,
+                                height: height * 0.37,
                                 decoration: BoxDecoration(
                                   //color: Color(0XFFE9EEFF),
                                   gradient: LinearGradient(
@@ -233,85 +235,85 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                         SizedBox(
                                           height: 10,
                                         ),
-                                        LogoGifS(),
-                                        SizedBox(
-                                          height: 20,
-                                        ),
-                                        if (widget.isPhUpdate == null ||
-                                            widget.isGoogleUpdateNo == null)
-                                          Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 20),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                 widget.isLogin?
-                                                Container(
-                                                  // height: height  * 0.06,
-                                                  width: width * 0.38,
-                                                  padding: EdgeInsets.symmetric(
-                                                      vertical: 6),
+                                        LogoGif(),
+                                        // SizedBox(
+                                        //   height: 20,
+                                        // ),
+                                        // if (widget.isPhUpdate == null ||
+                                        //     widget.isGoogleUpdateNo == null)
+                                        //   Padding(
+                                        //     padding: const EdgeInsets.symmetric(
+                                        //         horizontal: 20),
+                                        //     child: Row(
+                                        //       mainAxisAlignment:
+                                        //           MainAxisAlignment.center,
+                                        //       children: [
+                                        //          widget.isLogin?
+                                        //         Container(
+                                        //           // height: height  * 0.06,
+                                        //           width: width * 0.38,
+                                        //           padding: EdgeInsets.symmetric(
+                                        //               vertical: 6),
                                     
-                                                  decoration: BoxDecoration(
-                                                      color: widget.isLogin
-                                                          ? AppColors
-                                                              .secondary_color
-                                                          : Color(0xFFD9D9D9)
-                                                              .withOpacity(0.5),
-                                                      borderRadius:
-                                                          BorderRadius.circular(4)),
-                                                  child: Center(
-                                                    child: Text(
-                                                      "Login",
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 20.0,
-                                                          color: widget.isLogin
-                                                              ? Colors.white
-                                                              : Color(0xFF000000)
-                                                                  .withOpacity(0.3),
-                                                          fontWeight:
-                                                              FontWeight.w400),
-                                                    ),
-                                                  ),
-                                                ):SizedBox.shrink(),
-                                               widget. isLogin?SizedBox.shrink():
-                                                InkWell(
-                                                  onTap: () {},
-                                                  child: Container(
-                                                    // height: height  * 0.06,
-                                                    width: width * 0.38,
-                                                    padding: EdgeInsets.symmetric(
-                                                        vertical: 6),
+                                        //           decoration: BoxDecoration(
+                                        //               color: widget.isLogin
+                                        //                   ? AppColors
+                                        //                       .secondary_color
+                                        //                   : Color(0xFFD9D9D9)
+                                        //                       .withOpacity(0.5),
+                                        //               borderRadius:
+                                        //                   BorderRadius.circular(4)),
+                                        //           child: Center(
+                                        //             child: Text(
+                                        //               "Login",
+                                        //               style: GoogleFonts.nunito(
+                                        //                   fontSize: 20.0,
+                                        //                   color: widget.isLogin
+                                        //                       ? Colors.white
+                                        //                       : Color(0xFF000000)
+                                        //                           .withOpacity(0.3),
+                                        //                   fontWeight:
+                                        //                       FontWeight.w400),
+                                        //             ),
+                                        //           ),
+                                        //         ):SizedBox.shrink(),
+                                        //        widget. isLogin?SizedBox.shrink():
+                                        //         InkWell(
+                                        //           onTap: () {},
+                                        //           child: Container(
+                                        //             // height: height  * 0.06,
+                                        //             width: width * 0.38,
+                                        //             padding: EdgeInsets.symmetric(
+                                        //                 vertical: 6),
                                     
-                                                    decoration: BoxDecoration(
-                                                        color: !widget.isLogin
-                                                            ? AppColors
-                                                                .secondary_color
-                                                            : Color(0xFFD9D9D9)
-                                                                .withOpacity(0.5),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                                4)),
-                                                    child: Center(
-                                                      child: Text(
-                                                        "Sign Up",
-                                                        style: GoogleFonts.nunito(
-                                                            fontSize: 20.0,
-                                                            color: !widget.isLogin
-                                                                ? Colors.white
-                                                                : Color(0xFF000000)
-                                                                    .withOpacity(
-                                                                        0.3),
-                                                            fontWeight:
-                                                                FontWeight.w400),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
+                                        //             decoration: BoxDecoration(
+                                        //                 color: !widget.isLogin
+                                        //                     ? AppColors
+                                        //                         .secondary_color
+                                        //                     : Color(0xFFD9D9D9)
+                                        //                         .withOpacity(0.5),
+                                        //                 borderRadius:
+                                        //                     BorderRadius.circular(
+                                        //                         4)),
+                                        //             child: Center(
+                                        //               child: Text(
+                                        //                 "Sign Up",
+                                        //                 style: GoogleFonts.nunito(
+                                        //                     fontSize: 20.0,
+                                        //                     color: !widget.isLogin
+                                        //                         ? Colors.white
+                                        //                         : Color(0xFF000000)
+                                        //                             .withOpacity(
+                                        //                                 0.3),
+                                        //                     fontWeight:
+                                        //                         FontWeight.w400),
+                                        //               ),
+                                        //             ),
+                                        //           ),
+                                        //         )
+                                        //       ],
+                                        //     ),
+                                        //   ),
                                         SizedBox(
                                           height: 20,
                                         ),
@@ -430,7 +432,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                         ),
                                         Padding(
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 8),
+                                              horizontal: 8,vertical: 5),
                                           child: Align(
                                             alignment: Alignment.centerRight,
                                             child: _isTimerRunning
@@ -440,7 +442,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                         fontSize: 16,
                                                         fontWeight: FontWeight.w500,
                                                         color: AppColors
-                                                            .textfield_color),
+                                                            .secondary_color),
                                                   )
                                                 : TextButton(
                                                     onPressed: () {
@@ -531,9 +533,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                     Colors.transparent,
                                                 builder: (context) {
                                                   return CustomDialogBox(
+                                                    isLogin: true,
                                                      isRegister: false,
                                                       title1: 'Welcome ',
-                                                      title2: 'back!',
+                                                      title2: 'back! 👋',
                                                       subtitle: 'subtitle',
                                                       btnName: 'Ok',
                                                       onTap: () {

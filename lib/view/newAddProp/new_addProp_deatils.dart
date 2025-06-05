@@ -581,7 +581,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                     
                         //commercialpropertyTypes
                         PropertyForm<PropertyCategory>(
-                          title: 'Property category',
+                          title: 'Property Category',
                           list: propertyCategory,
                           initialValue: propertyCategory.length > 0 &&
                                   propCategoryIndex != -1
@@ -636,7 +636,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         Visibility(
                           visible: categoryName == "Home",
                           child: PropertyForm<Commercial>(
-                            title: 'Property type',
+                            title: 'Property Type',
                             list: propertyTypes,
                             controller: propertyTypeController,
                             initialValue:
@@ -672,7 +672,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Row(
                             children: [
                               Text(
-                                'Property name',
+                                'Property Name',
                                 style: AppTextStyles.inputForm
                               ),
                               Text(
@@ -701,7 +701,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Row(
                             children: [
                               Text(
-                                'Short name',
+                                'Short Name',
                                style: AppTextStyles.inputForm
                               ),
                               Text(
@@ -767,10 +767,10 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                                 Text(
                                   'Built-up Area',
                                   style: GoogleFonts.nunito(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.black,
-                                  ),
+    fontSize: 16.0,
+    fontWeight: FontWeight.w600,
+    color: Color(0XFF333333),
+  )
                                 ),
                                 Text(
                                   '*',
@@ -836,7 +836,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           visible: categoryName == "Home" ||
                               categoryName == "Commercial",
                           child: PropertyForm<Furnishing>(
-                              title: 'Furnish type',
+                              title: 'Furnish Type',
                               list: furnishingTypes,
                               controller: furnishController,
                               initialValue:
@@ -849,7 +849,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         Visibility(
                           visible: categoryName == "PG",
                           child: PropertyForm<TenantType>(
-                              title: 'PG for',
+                              title: 'PG For',
                               list: prefferedgenderTypes,
                               initialValue: prefferedgenderTypes.length > 0 &&
                                       preferedGender != -1
@@ -887,7 +887,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         Visibility(
                           visible: categoryName == "Home",
                           child: PropertyForm<TenantType>(
-                              title: 'Preferred tenant type',
+                              title: 'Preferred Tenants',
                               list: tenantTypes,
                               initialValue:
                                   tenantTypes.length > 0 && tenantTypeIndex != -1
@@ -902,7 +902,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Row(
                             children: [
                               Text(
-                                'Property ID proof',
+                                'Property ID Proof',
                                style: AppTextStyles.inputForm
                               ),
                               Text(
@@ -933,7 +933,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              'Other information (If any)',
+                              'Other Information (If any)',
                               style: AppTextStyles.inputForm
                             ),
                           ),

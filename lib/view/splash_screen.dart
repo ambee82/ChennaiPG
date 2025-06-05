@@ -11,6 +11,7 @@ import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/view/onboarding_screen.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:who_we/widgets/gifController.dart';
 
 class Spalsh extends StatefulWidget {
   const Spalsh({Key? key}) : super(key: key);
@@ -230,22 +231,19 @@ class _SpalshState extends State<Spalsh> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12.0),
-                    child: Image.asset(
-                      'assets/updatedIcons/Whowe_curvededge.png',
-                      height: 70,
-                    ),
-                  ),
-                  SizedBox(
-                    width: 6,
-                  ),
+                  // ClipRRect(
+                  //   borderRadius: BorderRadius.circular(12.0),
+                  //   child: Image.asset(
+                  //     'assets/updatedIcons/Whowe_curvededge.png',
+                  //     height: 70,
+                  //   ),
+                  // ),
+                  //  LogoGif(),
+                  // SizedBox(
+                  //   width: 6,
+                  // ),
                   if (_showSecondImage == true)
-                    Image.asset(
-                      'assets/updatedIcons/hovee.png',
-                      height: 130,
-                      width: 130,
-                    ),
+                   LogoGif(),
                   if (_showSecondImage == true)
                     Text(
                       'Beta',

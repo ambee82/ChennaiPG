@@ -44,13 +44,14 @@ class modals {
                 height: 50,
                 width: 70,
                 decoration: BoxDecoration(
-                    color: AppColors.primary_color,
+                    color: Colors.white,
+                    border: Border.all(color: AppColors.secondary_color),
                     borderRadius: BorderRadius.circular(8)),
                 child: Center(
                   child: Text(
                     'No',
                     style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w500, color: Colors.white),
+                        fontWeight: FontWeight.w500, color: AppColors.secondary_color),
                   ),
                 ),
               ),

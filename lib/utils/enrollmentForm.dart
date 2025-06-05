@@ -48,7 +48,8 @@ class EnrollmentForm extends StatefulWidget {
   final TextEditingController? selectedRoomCategory;
   final String? propertyCategory;
   final int resubmitCount;
-
+  final bool? next;
+   final VoidCallback? onRefrence;
   EnrollmentForm(
       {required this.startDateController,
       required this.endDateController,
@@ -69,7 +70,7 @@ class EnrollmentForm extends StatefulWidget {
       required this.roomCategory,
       this.selectedRoomCategory,
       required this.propertyCategory,
-      required this.resubmitCount});
+      required this.resubmitCount, this.next, this.onRefrence});
 
   @override
   _EnrollmentFormState createState() => _EnrollmentFormState();
@@ -151,9 +152,9 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your second attempt. Ensure all details are correct. You have two attempts remaining.";
+        return "This is your 1st attempt. Ensure all details are correct. You have two attempts remaining.";
       case 2:
-        return "This is your third attempt. Ensure all details are correct. You have one attempt remaining.";
+        return "This is your 2nd attempt. Ensure all details are correct. You have one attempt remaining.";
       case 3:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:
@@ -270,13 +271,13 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                             SizedBox(
                               height: 7,
                             ),
-                            Text(
-                              "ID:${userDetails!.data!.userdetails!.whoweId}",
-                              style: AppTextStyles.paragraph14Black,
-                            ),
-                            SizedBox(
-                              height: 7,
-                            ),
+                            // Text(
+                            //   "ID:${userDetails!.data!.userdetails!.whoweId}",
+                            //   style: AppTextStyles.paragraph14Black,
+                            // ),
+                            // SizedBox(
+                            //   height: 7,
+                            // ),
                           ],
                         ),
                       ),
@@ -505,125 +506,132 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.89,
                       child: Text(
-                        'Note : By clicking Submit, I confirm that I have reviewed and discussed all property details with the concerned person, and I agree to proceed with the enrollment process',
+                        'Note: By clicking Submit, I confirm that I have reviewed and discussed all property details with the concerned party and agree to proceed with the enrollment process.',
                         style: AppTextStyles.paragraph14Black,
                       ),
                     ),
                   SizedBox(
                     height: 15,
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.warning_amber_outlined,
-                              size: 20,
-                              color: Color(0XFFFF9E14),
-                            ),
-                            Text(
-                              "Caution:",
-                              textAlign: TextAlign.left,
-                              style: AppTextStyles.heading16,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  SizedBox(
-                    height: 10,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Be aware of common scams:",
-                          textAlign: TextAlign.left,
-                          style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 14,
-                            color: Colors.black,
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.remove_circle_outline_outlined,
-                                size: 15,
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
-                              Text(
-                                "Enrollment fees",
-                                textAlign: TextAlign.left,
-                                style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.remove_circle_outline_outlined,
-                                size: 15,
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
-                              Text(
-                                "Property visit charges",
-                                textAlign: TextAlign.left,
-                                style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12),
-                          child: Row(
-                            children: [
-                              Icon(
-                                Icons.remove_circle_outline_outlined,
-                                size: 15,
-                              ),
-                              SizedBox(
-                                width: 5,
-                              ),
-                              Text(
-                                "Refundable enrollment deposits",
-                                textAlign: TextAlign.left,
-                                style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                  color: Colors.black,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                //    widget.next != null && widget.next!
+                //         ?SizedBox.shrink()
+                //  : Padding(
+                //     padding: const EdgeInsets.symmetric(horizontal: 4),
+                //     child: Column(
+                //       crossAxisAlignment: CrossAxisAlignment.start,
+                //       children: [
+                //         Row(
+                //           children: [
+                //             Icon(
+                //               Icons.warning_amber_outlined,
+                //               size: 20,
+                //               color: Color(0XFFFF9E14),
+                //             ),
+                //             Text(
+                //               "Caution:",
+                //               textAlign: TextAlign.left,
+                //               style: AppTextStyles.heading16,
+                //             ),
+                //           ],
+                //         ),
+                //       ],
+                //     ),
+                //   ),
+                  //   widget.next != null && widget.next!
+                  //       ?SizedBox.shrink()
+                  // :SizedBox(
+                  //   height: 10,
+                  // ),
+                  //  widget.next != null && widget.next!
+                  //       ?SizedBox.shrink()
+                  // :
+                  // Padding(
+                  //   padding: const EdgeInsets.symmetric(horizontal: 12),
+                  //   child: Column(
+                  //     crossAxisAlignment: CrossAxisAlignment.start,
+                  //     children: [
+                  //       Text(
+                  //         "Be aware of common scams:",
+                  //         textAlign: TextAlign.left,
+                  //         style: GoogleFonts.nunito(
+                  //           fontWeight: FontWeight.w600,
+                  //           fontSize: 14,
+                  //           color: Colors.black,
+                  //         ),
+                  //       ),
+                  //       Padding(
+                  //         padding: const EdgeInsets.only(left: 12),
+                  //         child: Row(
+                  //           children: [
+                  //             Icon(
+                  //               Icons.remove_circle_outline_outlined,
+                  //               size: 15,
+                  //             ),
+                  //             SizedBox(
+                  //               width: 5,
+                  //             ),
+                  //             Text(
+                  //               "Enrollment fees",
+                  //               textAlign: TextAlign.left,
+                  //               style: GoogleFonts.nunito(
+                  //                 fontWeight: FontWeight.w600,
+                  //                 fontSize: 14,
+                  //                 color: Colors.black,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //       Padding(
+                  //         padding: const EdgeInsets.only(left: 12),
+                  //         child: Row(
+                  //           children: [
+                  //             Icon(
+                  //               Icons.remove_circle_outline_outlined,
+                  //               size: 15,
+                  //             ),
+                  //             SizedBox(
+                  //               width: 5,
+                  //             ),
+                  //             Text(
+                  //               "Property visit charges",
+                  //               textAlign: TextAlign.left,
+                  //               style: GoogleFonts.nunito(
+                  //                 fontWeight: FontWeight.w600,
+                  //                 fontSize: 14,
+                  //                 color: Colors.black,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //       Padding(
+                  //         padding: const EdgeInsets.only(left: 12),
+                  //         child: Row(
+                  //           children: [
+                  //             Icon(
+                  //               Icons.remove_circle_outline_outlined,
+                  //               size: 15,
+                  //             ),
+                  //             SizedBox(
+                  //               width: 5,
+                  //             ),
+                  //             Text(
+                  //               "Refundable enrollment deposits",
+                  //               textAlign: TextAlign.left,
+                  //               style: GoogleFonts.nunito(
+                  //                 fontWeight: FontWeight.w600,
+                  //                 fontSize: 14,
+                  //                 color: Colors.black,
+                  //               ),
+                  //             ),
+                  //           ],
+                  //         ),
+                  //       ),
+                  //     ],
+                  //   ),
+                  // ),
+                 
                   SizedBox(height: 20),
                   // SingleButton(
                   //     title: "Submit",
@@ -655,6 +663,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
 
                       // _saveDates();
                       else
+                      //widget.onRefrence!();
                         widget.onSubmit();
                     },
                     child: Card(

@@ -802,15 +802,14 @@ class _VerifyContainerState extends State<VerifyContainer> {
                               Flexible(
                                 child: Row(
                                   children: [
-                                    Flexible(
-                                      child: Text(
-                                        '${widget.verification.verification!.property!.propertyName}',
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                        overflow: TextOverflow.ellipsis,
+                                    Text(
+                                      widget.verification.verification!.property!.propertyName!.length > 12
+                                          ? '${widget.verification.verification!.property!.propertyName!.substring(0, 12)}...'
+                                          : '${widget.verification.verification!.property!.propertyName}',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 14,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.w600,
                                       ),
                                     ),
                                     SizedBox(width: 4),
@@ -854,44 +853,50 @@ class _VerifyContainerState extends State<VerifyContainer> {
                               ),
                               //SizedBox(width: MediaQuery.sizeOf(context).width * 0.05,),
                               
-                                PopupMenuButton<String>(
-                                  position: PopupMenuPosition.under,
-                                  padding: EdgeInsets.all(0),
-                                  surfaceTintColor: Colors.white,
-                                  onSelected: (value) async {
-                                    if (value == "Delete") {
-                                      ////////
-                                      // _showDeleteConfirmationDialog(context);
-                                      widget.onDelete!();
-                                    }
-                                  },
-                                  icon: Icon(
-                                    Icons.more_vert,
-                                    color: Color(0XFF9291A3),
-                                  ),
-                                  itemBuilder: (context) {
-                                    return [
-                                      PopupMenuItem<String>(
-                                        value: 'Delete',
-                                        child: Container(
-                                          padding: EdgeInsets.only(left: 8),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Icon(Icons.delete),
-                                              SizedBox(
-                                                width: 5,
-                                              ),
-                                              Text('Delete')
-                                            ],
-                                          ),
-                                        ),
-                                        padding: EdgeInsets.all(0),
+                                Container(height: 40,width: 30,
+                                  //color: Colors.amber,
+                                  child: Transform.scale(
+                                    scale: 0.9,
+                                    child: PopupMenuButton<String>(
+                                      position: PopupMenuPosition.under,
+                                      padding: EdgeInsets.all(0),
+                                      surfaceTintColor: Colors.white,
+                                      onSelected: (value) async {
+                                        if (value == "Delete") {
+                                          ////////
+                                          // _showDeleteConfirmationDialog(context);
+                                          widget.onDelete!();
+                                        }
+                                      },
+                                      icon: Icon(
+                                        Icons.more_vert,
+                                        color: Color(0XFF9291A3),
                                       ),
-                                    ];
-                                  },
+                                      itemBuilder: (context) {
+                                        return [
+                                          PopupMenuItem<String>(
+                                            value: 'Delete',
+                                            child: Container(
+                                              padding: EdgeInsets.only(left: 8),
+                                              child: Row(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Icon(Icons.delete),
+                                                  SizedBox(
+                                                    width: 5,
+                                                  ),
+                                                  Text('Delete')
+                                                ],
+                                              ),
+                                            ),
+                                            padding: EdgeInsets.all(0),
+                                          ),
+                                        ];
+                                      },
+                                    ),
+                                  ),
                                 ),
                             ],
                           ),
@@ -938,7 +943,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                           ),
                                           //const SizedBox(height: 4),
                                           Text(
-                                            '${widget.verification.verification!.firstName!} ${widget.verification.verification!.lastName!}',
+                                            '${widget.verification.verification!.firstName!}',
                                             style: const TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.bold,
@@ -1013,7 +1018,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                           ),
                                           //const SizedBox(height: 4),
                                           Text(
-                                            '${widget.verification.verification!.firstName} ${widget.verification.verification!.lastName!}',
+                                            '${widget.verification.verification!.firstName}',
                                             style: const TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.bold,
@@ -1209,7 +1214,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                     .min,
                                                             crossAxisAlignment:
                                                                 CrossAxisAlignment
-                                                                    .start,
+                                                                    .center,
                                                             children: [
                                                               Padding(
                                                                 padding:
@@ -1246,7 +1251,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                             padding:
                                                                                 EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                                                                             decoration:
-                                                                                BoxDecoration(color: AppColors.primary_color.withOpacity(0.5), borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomLeft: Radius.circular(15), topRight: Radius.circular(15))),
+                                                                                BoxDecoration(color: Color(0XFFF8F8F8), borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomLeft: Radius.circular(15), topRight: Radius.circular(15))),
                                                                             child:
                                                                                 RichText(
                                                                               text: TextSpan(
@@ -1276,7 +1281,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                             child:
                                                                                 Container(
                                                                               padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                                                                              decoration: BoxDecoration(color: AppColors.secondary_color.withOpacity(0.5), borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomRight: Radius.circular(15), topRight: Radius.circular(15))),
+                                                                              decoration: BoxDecoration(color: Color(0XFFF4FAFF), borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomRight: Radius.circular(15), topRight: Radius.circular(15))),
                                                                               child: RichText(
                                                                                 text: TextSpan(
                                                                                   children: [
@@ -1293,10 +1298,10 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                           Text(
                                                                               "${formatDateTime(data.receiverdate!)}",
                                                                               style: AppTextStyles.senderdateText),
-                                                                        if (data
-                                                                            .answer!
-                                                                            .isNotEmpty)
-                                                                          Divider(),
+                                                                        // if (data
+                                                                        //     .answer!
+                                                                        //     .isNotEmpty)
+                                                                        //  // Divider(),
                                                                       ],
                                                                     ),
                                                                   );

@@ -562,8 +562,12 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                 context,
                                                 enrollmentItem.id!,
                                               );
-
+                                              if (result == 200) {
+                                        SnackBarUtils.showSuccessSnackBar(
+                                            context,
+                                            'Enrollment re-requested successfully!');
                                               Navigator.pop(context);
+                                              }
                                             },
                                             onSubmitAcceptancecode: () {
                                               showModalBottomSheet(
@@ -661,7 +665,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                                 child: Column(
                                                                   children: [
                                                                     Text(
-                                                                      "This address is already associated with an existing 'home' property. Please provide a new address for this enrollment.",
+                                                                      "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
                                                                       style: AppTextStyles
                                                                           .heading16,
                                                                     ),
@@ -693,7 +697,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                                                 decoration: BoxDecoration(color: AppColors.primary_color, borderRadius: BorderRadius.circular(12)),
                                                                                 child: Center(
                                                                                   child: Text(
-                                                                                    'Proceed to change',
+                                                                                    'Change Address',
                                                                                     style: AppTextStyles.quoteMark,
                                                                                   ),
                                                                                 ),
@@ -1097,7 +1101,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       child: Column(
                                                         children: [
                                                           Text(
-                                                            "This address is already associated with an existing 'home' property. Please provide a new address for this enrollment.",
+                                                            "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
                                                             style: AppTextStyles
                                                                 .heading16,
                                                           ),
@@ -1141,7 +1145,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                                           Center(
                                                                         child:
                                                                             Text(
-                                                                          'Proceed to change',
+                                                                          'Change Address',
                                                                           style:
                                                                               AppTextStyles.quoteMark,
                                                                         ),
@@ -1874,7 +1878,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
               Expanded(
                 child: type == 1
                     ? Text(
-                        "Need more information?",
+                        "Need more info?",
                         style: AppTextStyles.heading16,
                       )
                     : type == 2
@@ -1908,7 +1912,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                 decoration: InputDecoration(
                     errorText: errorMessage,
                     hintText: type == 1
-                        ? "Enter your query below to request clarification."
+                        ? "Ask your question here..."
                         : "Enter your reason"),
               ),
               SizedBox(

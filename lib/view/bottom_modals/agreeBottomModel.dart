@@ -64,7 +64,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                 height: 20,
               ),
 
-              Text('Share your details with\nproperty owner?',
+              Text('Share your details with the\nproperty owner?',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,

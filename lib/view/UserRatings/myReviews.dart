@@ -58,47 +58,50 @@ class _MyReviewsState extends State<MyReviews> {
   children: [
     Text(
       'My rating & reviews',
-      style: AppTextStyles.properptyName
+      style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 16.px,
+                                  color: Colors.black)
     ),
-    //Spacer(),
-    // Row(
-    //   children: [
-    //     Container(
-    //       padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    //       decoration: BoxDecoration(
-    //         color: Color(0xFF002D9C), // Deep blue background
-    //         borderRadius: BorderRadius.circular(4),
-    //       ),
-    //       child: Text(
-    //         'Q1',
-    //         style: TextStyle(
-    //           color: Colors.white,
-    //           fontWeight: FontWeight.bold,
-    //         ),
-    //       ),
-    //     ),
-    //      // SizedBox(width: 6),
-    // ...List.generate(
-    //   3,
-    //   (index) => Padding(
-    //     padding: const EdgeInsets.only(left: 6.0),
-    //     child: Container(
-    //       width: 30,
-    //       height: 30,
-    //       decoration: BoxDecoration(
-    //         color: Colors.grey.shade300,
-    //         borderRadius: BorderRadius.circular(4),
-    //       ),
-    //       child: Icon(
-    //         Icons.lock,
-    //         size: 16,
-    //         color: Colors.black54,
-    //       ),
-    //     ),
-    //   ),
-    // ),
-    //   ],
-    // ),
+    Spacer(),
+    Row(
+      children: [
+        Container(
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          decoration: BoxDecoration(
+            color: Color(0xFF002D9C), // Deep blue background
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Text(
+            'Q1',
+            style: TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+         // SizedBox(width: 6),
+    ...List.generate(
+      3,
+      (index) => Padding(
+        padding: const EdgeInsets.only(left: 6.0),
+        child: Container(
+          width: 30,
+          height: 30,
+          decoration: BoxDecoration(
+            color: Colors.grey.shade300,
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Icon(
+            Icons.lock,
+            size: 16,
+            color: Colors.black54,
+          ),
+        ),
+      ),
+    ),
+      ],
+    ),
   
   ],
 ),
@@ -246,7 +249,7 @@ class _MyReviewsState extends State<MyReviews> {
       child: Container(
       key: GlobalKey(),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          padding: const EdgeInsets.symmetric(vertical: 10),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             RatingBarIndicator(
@@ -262,7 +265,7 @@ class _MyReviewsState extends State<MyReviews> {
 
               SizedBox(height: 8),
             Container(
-              padding: EdgeInsets.all(3),
+              padding: EdgeInsets.all(7),
               decoration: BoxDecoration(
                 border: Border.all(color: Color(0XFFADADAD)
               //  AppColors.primary_color
@@ -274,7 +277,8 @@ class _MyReviewsState extends State<MyReviews> {
                 textScaleFactor: 1.0,
                 style: GoogleFonts.nunito(
                   fontWeight: FontWeight.bold,
-                  color: Colors.black
+                  color: Colors.black,
+                  fontSize: 14,
                  // AppColors.primary_color,
                 ),
               ),
@@ -287,7 +291,7 @@ class _MyReviewsState extends State<MyReviews> {
             Container(
   padding: EdgeInsets.all(12),
   decoration: BoxDecoration(
-    color: Color(0xffF8F8F8),
+    color: Color(0XFFF4F6FF),
    // border: Border.all(color: Colors.grey.shade300),
     borderRadius: BorderRadius.circular(8),
   ),
@@ -311,33 +315,34 @@ class _MyReviewsState extends State<MyReviews> {
     List.generate(
       subcategories.length,
       (index) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 2.0),
-        child: Column(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Icon(
-                //   Icons.check_circle,
-                //   color: AppColors.secondary_color,
-                //   size: 20,
-                // ),
-                 SvgPicture.asset(
-                  'assets/comments.svg',),
-                SizedBox(width: 6),
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.70,
-                  child: Text(
-                    subcategories[index],
-                    textScaleFactor: 1.1,
-                    style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500,
-                      color: Color(0XFF2E2E2E)
-                      //Colors.black.withOpacity(.5),
-                    ),
-                  ),
+            // Icon(
+            //   Icons.check_circle,
+            //   color: AppColors.secondary_color,
+            //   size: 20,
+            // ),
+             Padding(
+               padding: const EdgeInsets.symmetric(vertical: 5),
+               child: SvgPicture.asset(
+                'assets/comments.svg',color: Color(0XFFD9D9D9),height: 18,),
+             ),
+            SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                subcategories[index],
+                textScaleFactor: 1.1,
+                style: GoogleFonts.nunito(
+                  fontWeight: FontWeight.w500,
+                  color: Color(0XFF2E2E2E),
+                  fontSize: 14,
+                  //Colors.black.withOpacity(.5),
                 ),
-              ],
+              ),
             ),
           ],
         ),

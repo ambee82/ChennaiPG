@@ -522,7 +522,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                       : FeatureCard(
                                           icon: Icons.home,
                                           label: widget.furinishing == 1
-                                              ? 'Fully'
+                                              ? 'Furnished'
                                               : widget.furinishing == 2
                                                   ? 'Semi'
                                                   : 'Unfurnished'),

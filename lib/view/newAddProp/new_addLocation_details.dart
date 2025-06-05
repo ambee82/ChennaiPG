@@ -1287,6 +1287,7 @@ import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/RememberPropertyModel2.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_constance.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/new_textfield.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:geocoding/geocoding.dart';
@@ -1852,11 +1853,7 @@ void _onMapCreated(GoogleMapController controller) {
             children: [
               Text(
                 label,
-                style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black,
-                ),
+                style: AppTextStyles.inputForm
               ),
               Text(
                 mandatory,

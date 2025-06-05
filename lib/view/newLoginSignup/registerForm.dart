@@ -15,8 +15,8 @@ import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/bottom_modals/register_modal.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/viewmodal/register_view_modal.dart';
+import 'package:who_we/widgets/gifController.dart';
 import 'package:who_we/widgets/loginGifController.dart';
-
 
 // ignore: must_be_immutable
 class RegisterForm extends StatefulWidget {
@@ -93,7 +93,7 @@ class _RegisterFormState extends State<RegisterForm>
           Provider.of<RegisterViewModel>(context, listen: false);
       return SingleChildScrollView(
         child: ConstrainedBox(
-           constraints: BoxConstraints(
+          constraints: BoxConstraints(
             minHeight: MediaQuery.of(context).size.height * 0.8,
           ),
           child: Container(
@@ -109,9 +109,12 @@ class _RegisterFormState extends State<RegisterForm>
                     height: height * 0.78,
                     decoration: BoxDecoration(
                       //color: Color(0XFFE9EEFF),
-                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                      gradient: LinearGradient(
+                          colors: [Colors.white, Color(0XFFE9EEFF)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Color(0XFF91A9FF),width: 2),
+                      border: Border.all(color: Color(0XFF91A9FF), width: 2),
                     ),
                     child: SingleChildScrollView(
                       child: Column(
@@ -125,7 +128,7 @@ class _RegisterFormState extends State<RegisterForm>
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              LogoGifS(),
+                              LogoGif(),
                             ],
                           ),
                           SizedBox(
@@ -144,26 +147,22 @@ class _RegisterFormState extends State<RegisterForm>
                                     // height: height  * 0.06,
                                     width: width * 0.3,
                                     padding: EdgeInsets.symmetric(vertical: 6),
-                                    
+
                                     decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(4),
-                                      border: Border.all(
-                                        color: AppColors
-                                            .secondary_color, //AppColors.secondary_color
-                                      )
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        "Login",
-                                       //textAlign: TextAlign.center,
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.w400,
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(4),
+                                        border: Border.all(
                                           color: AppColors
-                                            .secondary_color,
-                                        )
-                                      ),
+                                              .secondary_color, //AppColors.secondary_color
+                                        )),
+                                    child: Center(
+                                      child: Text("Login",
+                                          //textAlign: TextAlign.center,
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.secondary_color,
+                                          )),
                                     ),
                                   ),
                                 ),
@@ -171,7 +170,7 @@ class _RegisterFormState extends State<RegisterForm>
                                   // height: height  * 0.06,
                                   width: width * 0.3,
                                   padding: EdgeInsets.symmetric(vertical: 6),
-                      
+
                                   decoration: BoxDecoration(
                                       color: AppColors
                                           .secondary_color, //AppColors.secondary_color
@@ -179,25 +178,23 @@ class _RegisterFormState extends State<RegisterForm>
                                   child: Center(
                                     child: Text(
                                       "Sign up",
-                                    style: AppTextStyles.loginTitle,
+                                      style: AppTextStyles.loginTitle,
                                     ),
                                   ),
                                 )
                               ],
                             ),
                           ),
-                      
-                            Padding(
-                              padding: const EdgeInsets.only(left: 20,top: 20),
-                              child: Text(
-                                      "Complete your details to get started",
-                                     style: GoogleFonts.nunito(
-                          fontSize: 14.0,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.grey,
-                        )
-                                    ),
-                            ),
+
+                          Padding(
+                            padding: const EdgeInsets.only(left: 20, top: 20),
+                            child: Text("Complete your details to get started",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 14.0,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey,
+                                )),
+                          ),
                           SizedBox(
                             height: 20,
                           ),
@@ -209,7 +206,7 @@ class _RegisterFormState extends State<RegisterForm>
                                 children: [
                                   Text(
                                     "First Name",
-                                   style: AppTextStyles.inputForm,
+                                    style: AppTextStyles.inputForm,
                                   ),
                                   Text(
                                     '*',
@@ -254,7 +251,7 @@ class _RegisterFormState extends State<RegisterForm>
                                 children: [
                                   Text(
                                     "Last Name",
-                                   style: AppTextStyles.inputForm,
+                                    style: AppTextStyles.inputForm,
                                   ),
                                   Text(
                                     '*',
@@ -299,7 +296,7 @@ class _RegisterFormState extends State<RegisterForm>
                                 children: [
                                   Text(
                                     "Date of Birth",
-                                   style: AppTextStyles.inputForm,
+                                    style: AppTextStyles.inputForm,
                                   ),
                                   Text(
                                     '*',
@@ -338,8 +335,8 @@ class _RegisterFormState extends State<RegisterForm>
                               child: Row(
                                 children: [
                                   Text(
-                                    "Phone No",
-                                   style: AppTextStyles.inputForm,
+                                    "Phone Number",
+                                    style: AppTextStyles.inputForm,
                                   ),
                                   Text('*',
                                       style: GoogleFonts.nunito(
@@ -353,7 +350,7 @@ class _RegisterFormState extends State<RegisterForm>
                           SizedBox(
                             height: 5,
                           ),
-                      
+
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: SizedBox(
@@ -363,35 +360,35 @@ class _RegisterFormState extends State<RegisterForm>
                                   Stack(
                                     alignment: Alignment.center,
                                     children: [
-                                             Stack(
-                                                    alignment: Alignment.center,
-                                                    children: [
-                                                      Container(
-                                                        width: 70,
-                                                        height: 48,
-                                                        decoration: BoxDecoration(
-                                                          color: 
-                                                          // const Color(
-                                                          //         0xffD9D9D9)
-                                                          //     .withOpacity(0.4),
-                                                          Colors.white,
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .circular(7),
-                                                                  border: Border.all(color: Color(0xffC7D5FF), width: 1.0),
-                                                        ),
-                                                      ),
-                                                      Text(
-                                                        '+91',
-                                                        style: TextStyle(
-                                                          color: Colors.black,
-                                                          fontSize: 16,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  ),
+                                      Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          Container(
+                                            width: 70,
+                                            height: 48,
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  // const Color(
+                                                  //         0xffD9D9D9)
+                                                  //     .withOpacity(0.4),
+                                                  Colors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(7),
+                                              border: Border.all(
+                                                  color: Color(0xffC7D5FF),
+                                                  width: 1.0),
+                                            ),
+                                          ),
+                                          Text(
+                                            '+91',
+                                            style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ],
                                   ),
                                   SizedBox(
@@ -402,7 +399,8 @@ class _RegisterFormState extends State<RegisterForm>
                                     child: MyNewTextField(
                                       isMobile: true,
                                       placeholder: "",
-                                      textEditingController: widget.phController,
+                                      textEditingController:
+                                          widget.phController,
                                       validator: Validators.phoneValidator,
                                       maxLength: 10,
                                       texttype: Platform.isIOS
@@ -428,7 +426,7 @@ class _RegisterFormState extends State<RegisterForm>
                                 children: [
                                   Text(
                                     "Email ID",
-                                  style: AppTextStyles.inputForm,
+                                    style: AppTextStyles.inputForm,
                                   ),
                                   Text(
                                     '*',
@@ -468,7 +466,7 @@ class _RegisterFormState extends State<RegisterForm>
                                 children: [
                                   Text(
                                     "Pincode",
-                                   style: AppTextStyles.inputForm,
+                                    style: AppTextStyles.inputForm,
                                   ),
                                   Text('*',
                                       style: GoogleFonts.nunito(
@@ -494,7 +492,7 @@ class _RegisterFormState extends State<RegisterForm>
                               showSurfix: false,
                             ),
                           ),
-                      
+                            const SizedBox(height: 5),
                           ///
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -502,7 +500,9 @@ class _RegisterFormState extends State<RegisterForm>
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 Container(
+                                 // color: Colors.black, 
                                   width: 24,
+                                   height: 28,
                                   child: Checkbox(
                                     activeColor: AppColors.secondary_color,
                                     side: WidgetStateBorderSide.resolveWith(
@@ -536,72 +536,82 @@ class _RegisterFormState extends State<RegisterForm>
                                   child: Text(
                                     'I agree to share my ID for profile verification',
                                     overflow: TextOverflow.clip,
-                                   style: GoogleFonts.nunito(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.secondary_color,
-                                  ),
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          agreeNote!?
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 22),
-                            child: Visibility(
-                              visible: agreeNote!,
-                              child: Align(
-                                alignment: Alignment.topLeft,
-                                child: Row(
-                                  children: [
-                                    Text('Select ID Proof',
-                                        style: AppTextStyles.inputForm,),
-                                    Text(
-                                      '*',
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.red.withOpacity(0.6),
+                          agreeNote!
+                              ? Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 22),
+                                  child: Visibility(
+                                    visible: agreeNote!,
+                                    child: Align(
+                                      alignment: Alignment.topLeft,
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            'Select ID Proof',
+                                            style: AppTextStyles.inputForm,
+                                          ),
+                                          Text(
+                                            '*',
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.w600,
+                                              color:
+                                                  Colors.red.withOpacity(0.6),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ):SizedBox.shrink(),
+                                  ),
+                                )
+                              : SizedBox.shrink(),
                           // SizedBox(width: 5,),
-                          agreeNote!?
-                          Visibility(
-                            visible: agreeNote!,
-                            child: const SizedBox(height: 12),
-                          ):SizedBox.shrink(),
-                          agreeNote!?
+                          agreeNote!
+                              ? Visibility(
+                                  visible: agreeNote!,
+                                  child: const SizedBox(height: 12),
+                                )
+                              : SizedBox.shrink(),
+                          agreeNote!
+                              ? Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 22),
+                                  child: Visibility(
+                                    visible: agreeNote!,
+                                    child: GovernmentIdDropdown(
+                                      onSelectionChanged: (int id) {
+                                        setState(() {
+                                          widget.selectedID(id);
+                                          _selectedID = id;
+                                        });
+                                      },
+                                    ),
+                                  ),
+                                )
+                              : SizedBox.shrink(),
+
+                          const SizedBox(height: 5),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 22),
-                            child: Visibility(
-                              visible: agreeNote!,
-                              child: GovernmentIdDropdown(
-                                onSelectionChanged: (int id) {
-                                  setState(() {
-                                    widget.selectedID(id);
-                                    _selectedID = id;
-                                  });
-                                },
-                              ),
-                            ),
-                          ):SizedBox.shrink(),
-                      
-                         // const SizedBox(height: 5),
-                         Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 14.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 14.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: <Widget>[
                                 Container(
-                                   width: 24,
+                                  width: 24,
+                                  height: 24,
                                   child: Checkbox(
-                                   focusColor : Colors.amber,
+                                    focusColor: Colors.amber,
                                     activeColor: AppColors.secondary_color,
                                     side: WidgetStateBorderSide.resolveWith(
                                       (Set<WidgetState> states) {
@@ -623,39 +633,51 @@ class _RegisterFormState extends State<RegisterForm>
                                   ),
                                 ),
                                 SizedBox(
-                                  width: 4, 
+                                  width: 4,
                                 ),
                                 Text(
                                   'Get updates on ',
-                                  style:AppTextStyles.loginWith,
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black,
+                                  ),
                                 ),
                                 Icon(FontAwesomeIcons.whatsapp,
                                     color: Colors.green),
                                 Text(
                                   ' WhatsApp',
-                                 style:AppTextStyles.loginWith,
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black,
+                                  ),
                                 ),
                               ],
                             ),
                           ),
-                          //SizedBox(height: 10,),
+                          const SizedBox(height: 5),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 25.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 18.0),
                             child: Align(
                               alignment: Alignment.centerLeft,
-                              child: 
-                              RichText(
+                              child: RichText(
                                 text: TextSpan(
                                   text: 'By continuing, you agree to our ',
-                                 style: AppTextStyles.loginWith,
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black,
+                                  ),
                                   children: [
                                     TextSpan(
                                       text: 'Terms and Conditions',
-                                     style:GoogleFonts.nunito(
-                          fontSize: 13.0,
-                          color: Color(0XFF91A9FF),
-                          decoration: TextDecoration.underline,
-                        ),
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 13.0,
+                                        color: Color(0XFF91A9FF),
+                                        decoration: TextDecoration.underline,
+                                      ),
                                       recognizer: TapGestureRecognizer()
                                         ..onTap = () {
                                           Get.to(
@@ -665,7 +687,8 @@ class _RegisterFormState extends State<RegisterForm>
                                             ),
                                             transition: Transition
                                                 .rightToLeft, // Choose from various transition options
-                                            duration: Duration(milliseconds: 500),
+                                            duration:
+                                                Duration(milliseconds: 500),
                                           );
                                         },
                                     ),
@@ -674,21 +697,21 @@ class _RegisterFormState extends State<RegisterForm>
                               ),
                             ),
                           ),
-                         // SizedBox(height: 10),
+                          // SizedBox(height: 10),
                           //  SizedBox(
                           //   height: _isKeyboardOpen
                           //       ? MediaQuery.sizeOf(context).height * 0.29
                           //       : MediaQuery.sizeOf(context).height * 0.09,
                           // ),
-                         SvgPicture.asset('assets/login_bg1.svg'),
+                          SvgPicture.asset('assets/login_bg1.svg'),
                         ],
                       ),
                     ),
                   ),
                 ),
-               // Image.asset(name)
+                // Image.asset(name)
                 Align(
-                  alignment: Alignment.bottomCenter,  
+                  alignment: Alignment.bottomCenter,
                   // bottom: 0,
                   // left: width * 0.31,
                   child: InkWell(
@@ -698,7 +721,7 @@ class _RegisterFormState extends State<RegisterForm>
                       });
                       KeyboardUtil.hideKeyboard(context);
                       await widget.onRegister();
-          
+
                       setState(() {
                         _isLoading = false;
                       });
@@ -706,32 +729,30 @@ class _RegisterFormState extends State<RegisterForm>
                     child: Card(
                       elevation: 10.0,
                       child: Container(
-                height: 53,
-                width: 130,
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
-               decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
-          color:  const Color(0XFFFF9E14),
-          border: Border.all(color:  
-           Color(0XFFFF9E14), width: 2.0),
-           boxShadow:  [
-          BoxShadow(
-              color: Colors.black.withOpacity(0.3), blurRadius: 1)
-           ]
-                ),
-                
-                child: Center(
-                  child: Text(
-                    'Continue',
-                    style:GoogleFonts.nunito(
-                fontSize: 18,
-                color: 
-           Colors.white,
-                fontWeight: FontWeight.w700,
-          )
-                  ),
-                ),
-              ),
+                        height: 53,
+                        width: 130,
+                        padding:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+                        decoration: BoxDecoration(
+                            borderRadius:
+                                const BorderRadius.all(Radius.circular(8)),
+                            color: const Color(0XFFFF9E14),
+                            border: Border.all(
+                                color: Color(0XFFFF9E14), width: 2.0),
+                            boxShadow: [
+                              BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 1)
+                            ]),
+                        child: Center(
+                          child: Text('Continue',
+                              style: GoogleFonts.nunito(
+                                fontSize: 18,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              )),
+                        ),
+                      ),
                     ),
                   ),
                 ),

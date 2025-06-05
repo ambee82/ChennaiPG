@@ -103,7 +103,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
       case 4:
         setState(() {
           value = "Query";
-          colorsCode = Colors.orange;
+          colorsCode = Color(0XFFFFD014);
           buttonValue = "Resubmit";
         });
         break;
@@ -145,8 +145,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
   Widget build(BuildContext context) {
     updateValue();
 
-    return 
-     Container(
+    return Container(
       padding: EdgeInsets.only(bottom: 8, top: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
@@ -160,8 +159,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
             shadowColor: Colors.white,
             surfaceTintColor: Colors.transparent,
             child: Container(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 color: Color(0XFFF4F6FF),
@@ -177,21 +175,20 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                     child: Container(
                       width: 100,
                       height: 110,
-                      decoration: BoxDecoration(
-                      ),
+                      decoration: BoxDecoration(),
                       child: CachedNetworkImage(
-                      imageUrl: widget.propertyImage,
-                      fit: BoxFit.cover,
-                      placeholder: (context, url) =>
-                          CircularProgressIndicator(),
-                      errorWidget: (context, url, error) => Image.asset(
-                        "assets/bottommenu/noproperty_image.png",
-                        fit: BoxFit.fill,
+                        imageUrl: widget.propertyImage,
+                        fit: BoxFit.cover,
+                        placeholder: (context, url) =>
+                            CircularProgressIndicator(),
+                        errorWidget: (context, url, error) => Image.asset(
+                          "assets/bottommenu/noproperty_image.png",
+                          fit: BoxFit.fill,
+                        ),
                       ),
-                  ),
                     ),
                   ),
-                  const SizedBox(width: 7),           
+                  const SizedBox(width: 7),
                   // Right content section
                   Expanded(
                     child: Column(
@@ -205,17 +202,27 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             Flexible(
                               child: Row(
                                 children: [
-                                  Flexible(
-                                    child: Text(
-                                       '${widget.propertyName}',
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 14,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                      overflow: TextOverflow.ellipsis,
+                                  Text(
+                                    widget.propertyName.length > 12
+                                        ? '${widget.propertyName.substring(0, 12)}...'
+                                        : '${widget.propertyName}',
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 14,
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.w600,
                                     ),
+                                    overflow: TextOverflow.ellipsis,
                                   ),
+
+                                  // Text(
+                                  //    '${widget.propertyName}',
+                                  //   style: GoogleFonts.nunito(
+                                  //     fontSize: 14,
+                                  //     color: Colors.black,
+                                  //     fontWeight: FontWeight.w600,
+                                  //   ),
+                                  //   overflow: TextOverflow.ellipsis,
+                                  // ),
                                   SizedBox(width: 4),
                                   SvgPicture.asset(
                                     'assets/home.svg',
@@ -225,304 +232,313 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 ],
                               ),
                             ),
-                           if(!widget.isEnrolled)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 8),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                    color: AppColors.secondary_color),
-                                color: Colors.white,
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 5,
-                                    backgroundColor:colorsCode,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Text(
-                                   value,
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 12,
-                                      color: Color(0XFF333333),
-                                      fontWeight: FontWeight.w500,
+                            if (!widget.isEnrolled)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                      color: AppColors.secondary_color),
+                                  color: Colors.white,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 5,
+                                      backgroundColor: colorsCode,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      value,
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 12,
+                                        color: Color(0XFF333333),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            if (widget.isEnrolled)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 8),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  border: Border.all(
+                                      color: AppColors.secondary_color),
+                                  color: Colors.white,
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    CircleAvatar(
+                                      radius: 5,
+                                      backgroundColor: Colors.green,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      'Enrolled',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 12,
+                                        color: Color(0XFF333333),
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            //SizedBox(width: MediaQuery.sizeOf(context).width * 0.05,),
+                            PopupMenuButton<String>(
+                              position: PopupMenuPosition.under,
+                              padding: EdgeInsets.all(0),
+                              surfaceTintColor: Colors.transparent,
+                              onSelected: (value) async {
+                                if (value == 'delete') {
+                                  // Implement the delete functionality here
+                                  widget.onDeleteProperty();
+                                } else if (value == 'edit') {
+                                  // Implement the edit functionality here
+                                  SharedPreferences prefs =
+                                      await SharedPreferences.getInstance();
+                                  await prefs.setInt(
+                                      'property_id', widget.propertyId);
+                                  context
+                                      .read<CategoryProvider>()
+                                      .updateCategory(widget.propertycategory!);
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) => AddPropHome(
+                                        draftStep: widget.draftstep + 1,
+                                      ),
+                                    ),
+                                  );
+                                }
+                              },
+                              itemBuilder: (BuildContext context) {
+                                if (widget.propertyStatus == 1 &&
+                                    widget.draftstep < 5) {
+                                  return [
+                                    //  if (widget.propertyStatus > 2)
+                                    //    PopupMenuItem<String>(
+                                    //      value: 'tenants',
+                                    //      child: Container(
+                                    //        padding: EdgeInsets.only(left: 8),
+                                    //        child: Row(
+                                    //          mainAxisAlignment:
+                                    //              MainAxisAlignment.start,
+                                    //          mainAxisSize: MainAxisSize.min,
+                                    //          children: [
+                                    //            Icon(Icons.remove_red_eye),
+                                    //            SizedBox(
+                                    //              width: 5,
+                                    //            ),
+                                    //            Text('View tenants')
+                                    //          ],
+                                    //        ),
+                                    //      ),
+                                    //      padding: EdgeInsets.all(0),
+                                    //    ),
+                                    PopupMenuItem<String>(
+                                      value: 'edit',
+                                      child: Container(
+                                        padding: EdgeInsets.only(left: 8),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(Icons.edit_document),
+                                            SizedBox(
+                                              width: 5,
+                                            ),
+                                            Text('Edit')
+                                          ],
+                                        ),
+                                      ),
+                                      padding: EdgeInsets.all(0),
+                                    ),
+                                    PopupMenuItem<String>(
+                                      value: 'delete',
+                                      child: Container(
+                                        padding: EdgeInsets.only(left: 8),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(Icons.delete),
+                                            SizedBox(
+                                              width: 5,
+                                            ),
+                                            Text('Delete')
+                                          ],
+                                        ),
+                                      ),
+                                      padding: EdgeInsets.all(0),
+                                    ),
+                                  ];
+                                } else {
+                                  // Otherwise, show both delete and edit options
+                                  return [
+                                    //  if (widget.propertyStatus > 2)
+                                    //    PopupMenuItem<String>(
+                                    //      value: 'tenants',
+                                    //      child: Container(
+                                    //        padding: EdgeInsets.only(left: 8),
+                                    //        child: Row(
+                                    //          mainAxisAlignment:
+                                    //              MainAxisAlignment.start,
+                                    //          mainAxisSize: MainAxisSize.min,
+                                    //          children: [
+                                    //            Icon(Icons.remove_red_eye),
+                                    //            SizedBox(
+                                    //              width: 5,
+                                    //            ),
+                                    //            Text('View tenants')
+                                    //          ],
+                                    //        ),
+                                    //      ),
+                                    //      padding: EdgeInsets.all(0),
+                                    //    ),
+                                    //  if (widget.reSubmitInfo != null &&
+                                    //      widget.reSubmitInfo!.isNotEmpty)
+                                    //    PopupMenuItem<String>(
+                                    //      value: 'query',
+                                    //      child: Container(
+                                    //        padding: EdgeInsets.only(left: 8),
+                                    //        child: Row(
+                                    //          mainAxisAlignment:
+                                    //              MainAxisAlignment.start,
+                                    //          mainAxisSize: MainAxisSize.min,
+                                    //          children: [
+                                    //            Icon(Icons.delete),
+                                    //            SizedBox(
+                                    //              width: 5,
+                                    //            ),
+                                    //            Text('Query log')
+                                    //          ],
+                                    //        ),
+                                    //      ),
+                                    //      padding: EdgeInsets.all(0),
+                                    //    ),
+                                    PopupMenuItem<String>(
+                                      value: 'delete',
+                                      child: Container(
+                                        padding: EdgeInsets.only(left: 8),
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Icon(Icons.delete),
+                                            SizedBox(
+                                              width: 5,
+                                            ),
+                                            Text('Delete')
+                                          ],
+                                        ),
+                                      ),
+                                      padding: EdgeInsets.all(0),
+                                    ),
+                                  ];
+                                }
+                              },
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 10, vertical: 8),
+                                //  decoration: BoxDecoration(
+                                //    borderRadius: BorderRadius.circular(8),
+                                //    color: Colors.white.withOpacity(0.7),
+                                //  ),
+                                child: Icon(
+                                  Icons.more_vert,
+                                  color: Color(0XFF9291A3),
+                                ),
                               ),
                             ),
-                             if (widget.isEnrolled)
-                             Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 8),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(
-                                    color: AppColors.secondary_color),
-                                color: Colors.white,
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  CircleAvatar(
-                                    radius: 5,
-                                    backgroundColor:Colors.green,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Text(
-                                   'Enrolled',
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 12,
-                                      color: Color(0XFF333333),
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            //SizedBox(width: MediaQuery.sizeOf(context).width * 0.05,),                        
-                               PopupMenuButton<String>(
-                                 position: PopupMenuPosition.under,
-                                 padding: EdgeInsets.all(0),
-                                  surfaceTintColor: Colors.transparent,
-                                 onSelected: (value) async {
-                                   if (value == 'delete') {
-                                     // Implement the delete functionality here
-                                     widget.onDeleteProperty();
-                                   } else if (value == 'edit') {
-                                     // Implement the edit functionality here
-                                     SharedPreferences prefs =
-                                         await SharedPreferences.getInstance();
-                                     await prefs.setInt(
-                                         'property_id', widget.propertyId);
-                                     context
-                                         .read<CategoryProvider>()
-                                         .updateCategory(widget.propertycategory!);
-                                     Navigator.push(
-                                       context,
-                                       MaterialPageRoute(
-                                         builder: (context) => AddPropHome(
-                                           draftStep: widget.draftstep + 1,
-                                         ),
-                                       ),
-                                     );
-                                   } 
-                                 },
-                                 itemBuilder: (BuildContext context) {
-                                   if (widget.propertyStatus == 1 &&
-                                       widget.draftstep < 5) {
-                                     return [
-                                      //  if (widget.propertyStatus > 2)
-                                      //    PopupMenuItem<String>(
-                                      //      value: 'tenants',
-                                      //      child: Container(
-                                      //        padding: EdgeInsets.only(left: 8),
-                                      //        child: Row(
-                                      //          mainAxisAlignment:
-                                      //              MainAxisAlignment.start,
-                                      //          mainAxisSize: MainAxisSize.min,
-                                      //          children: [
-                                      //            Icon(Icons.remove_red_eye),
-                                      //            SizedBox(
-                                      //              width: 5,
-                                      //            ),
-                                      //            Text('View tenants')
-                                      //          ],
-                                      //        ),
-                                      //      ),
-                                      //      padding: EdgeInsets.all(0),
-                                      //    ),
-                                       PopupMenuItem<String>(
-                                         value: 'edit',
-                                         child: Container(
-                                           padding: EdgeInsets.only(left: 8),
-                                           child: Row(
-                                             mainAxisAlignment: MainAxisAlignment.start,
-                                             mainAxisSize: MainAxisSize.min,
-                                             children: [
-                                               Icon(Icons.edit_document),
-                                               SizedBox(
-                                                 width: 5,
-                                               ),
-                                               Text('Edit')
-                                             ],
-                                           ),
-                                         ),
-                                         padding: EdgeInsets.all(0),
-                                       ),
-                                       PopupMenuItem<String>(
-                                         value: 'delete',
-                                         child: Container(
-                                           padding: EdgeInsets.only(left: 8),
-                                           child: Row(
-                                             mainAxisAlignment: MainAxisAlignment.start,
-                                             mainAxisSize: MainAxisSize.min,
-                                             children: [
-                                               Icon(Icons.delete),
-                                               SizedBox(
-                                                 width: 5,
-                                               ),
-                                               Text('Delete')
-                                             ],
-                                           ),
-                                         ),
-                                         padding: EdgeInsets.all(0),
-                                       ),
-                                     ];
-                                   } else {
-                                     // Otherwise, show both delete and edit options
-                                     return [
-                                      //  if (widget.propertyStatus > 2)
-                                      //    PopupMenuItem<String>(
-                                      //      value: 'tenants',
-                                      //      child: Container(
-                                      //        padding: EdgeInsets.only(left: 8),
-                                      //        child: Row(
-                                      //          mainAxisAlignment:
-                                      //              MainAxisAlignment.start,
-                                      //          mainAxisSize: MainAxisSize.min,
-                                      //          children: [
-                                      //            Icon(Icons.remove_red_eye),
-                                      //            SizedBox(
-                                      //              width: 5,
-                                      //            ),
-                                      //            Text('View tenants')
-                                      //          ],
-                                      //        ),
-                                      //      ),
-                                      //      padding: EdgeInsets.all(0),
-                                      //    ),
-                                      //  if (widget.reSubmitInfo != null &&
-                                      //      widget.reSubmitInfo!.isNotEmpty)
-                                      //    PopupMenuItem<String>(
-                                      //      value: 'query',
-                                      //      child: Container(
-                                      //        padding: EdgeInsets.only(left: 8),
-                                      //        child: Row(
-                                      //          mainAxisAlignment:
-                                      //              MainAxisAlignment.start,
-                                      //          mainAxisSize: MainAxisSize.min,
-                                      //          children: [
-                                      //            Icon(Icons.delete),
-                                      //            SizedBox(
-                                      //              width: 5,
-                                      //            ),
-                                      //            Text('Query log')
-                                      //          ],
-                                      //        ),
-                                      //      ),
-                                      //      padding: EdgeInsets.all(0),
-                                      //    ),
-                                       PopupMenuItem<String>(
-                                         value: 'delete',
-                                         child: Container(
-                                           padding: EdgeInsets.only(left: 8),
-                                           child: Row(
-                                             mainAxisAlignment: MainAxisAlignment.start,
-                                             mainAxisSize: MainAxisSize.min,
-                                             children: [
-                                               Icon(Icons.delete),
-                                               SizedBox(
-                                                 width: 5,
-                                               ),
-                                               Text('Delete')
-                                             ],
-                                           ),
-                                         ),
-                                         padding: EdgeInsets.all(0),
-                                       ),
-                                     ];
-                                   }
-                                 },
-                                 child: Container(
-                                   padding:
-                                       EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-                                  //  decoration: BoxDecoration(
-                                  //    borderRadius: BorderRadius.circular(8),
-                                  //    color: Colors.white.withOpacity(0.7),
-                                  //  ),
-                                   child: Icon(Icons.more_vert, color: Color(0XFF9291A3),),
-                                 ),
-                               ),
                           ],
                         ),
                         //const SizedBox(height: 4),
-                    
+
                         // Location
                         Text(
-                           '${widget.area}, ${widget.city}',
+                          '${widget.area}, ${widget.city}',
                           style: GoogleFonts.nunito(
                             fontSize: 12,
                             color: Color(0XFF333333),
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                         if(widget.propertyStatus==5)
-                        const SizedBox(height: 16),
-                        if(widget.propertyStatus==5)
-                           Column(
-                               crossAxisAlignment: CrossAxisAlignment.start,
-                               children: [
-                                 RichText(
-                                   text:  TextSpan(
-                                     style: TextStyle(fontSize: 12, color: Colors.black),
-                                     children: [
-                                       TextSpan(text: 'Current Status :'),
-                                       TextSpan(
-                                         text: 'Verification',
-                                         style: TextStyle(
-                                           color: Color(0XFFC56018),
-                                           fontWeight: FontWeight.w500,
-                                         ),
-                                       ),
-                                     ],
-                                   ),
-                                 ),
-                                 SizedBox(height: 3,),
-                                 const Text(
-                                   "View preview info",
-                                   style: TextStyle(
-                                     fontSize: 12,
-                                     color: AppColors.secondary_color,
-                                     decoration: TextDecoration.underline,
-                                   ),
-                                 ),
-                               ],
-                             ),
-                        if(widget.propertyStatus!=1 &&  widget.propertyStatus!=5)
-                        SizedBox(height: 33),
-                        if(widget.propertyStatus!=1 &&  widget.propertyStatus!=5)
-                       Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                SizedBox(
-                                    width: MediaQuery.of(context).size.width *
-                                        0.27,
-                                    child: Divider(
-                                      color: Colors.blue,
-                                      thickness: 0.5,
-                                    )),
-                                GestureDetector(
-                                  onTap: () {
-                                  widget.onViewPropertyInfo!();
-                                  },
-                                  child: Text(
-                                    "View property info",
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 12.0,
-                                      color: AppColors.secondary_color,
-                                      decoration: TextDecoration.underline,
+                        if (widget.propertyStatus == 5)
+                          const SizedBox(height: 16),
+                        if (widget.propertyStatus == 5)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RichText(
+                                text: TextSpan(
+                                  style: TextStyle(
+                                      fontSize: 12, color: Colors.black),
+                                  children: [
+                                    TextSpan(text: 'Current Status :'),
+                                    TextSpan(
+                                      text: 'Verification',
+                                      style: TextStyle(
+                                        color: Color(0XFFC56018),
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                height: 3,
+                              ),
+                              const Text(
+                                "View preview info",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppColors.secondary_color,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ],
+                          ),
+                        if (widget.propertyStatus != 1 &&
+                            widget.propertyStatus != 5)
+                          SizedBox(height: 33),
+                        if (widget.propertyStatus != 1 &&
+                            widget.propertyStatus != 5)
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.27,
+                                  child: Divider(
+                                    color: Colors.blue,
+                                    thickness: 0.5,
+                                  )),
+                              GestureDetector(
+                                onTap: () {
+                                  widget.onViewPropertyInfo!();
+                                },
+                                child: Text(
+                                  "View Property Info",
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 12.0,
+                                    color: AppColors.secondary_color,
+                                    decoration: TextDecoration.underline,
                                   ),
                                 ),
-                              ],
-                            ),
-              
-                      
+                              ),
+                            ],
+                          ),
                       ],
                     ),
                   ),
@@ -531,233 +547,248 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
             ),
           ),
           // SizedBox(height: 10),
-            // if (widget.reSubmitInfo != null &&
-            //                       widget.reSubmitInfo!.isNotEmpty && widget.propertyStatus== 4)
-                                  if (widget.propertyStatus== 4)
-         Padding(
-                  padding:
-                      const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Container(
-                          height: 40,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 10),
-                          decoration: BoxDecoration(
-                            color: Color(0XFFFFF6B1), // Light red background
-                            borderRadius: BorderRadius.circular(5),
+          // if (widget.reSubmitInfo != null &&
+          //                       widget.reSubmitInfo!.isNotEmpty && widget.propertyStatus== 4)
+          if (widget.propertyStatus == 4)
+            Padding(
+              padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 40,
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Color(0XFFFFF6B1), // Light red background
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          // Icon with circular red background
+                          Container(
+                            width: 26,
+                            height: 26,
+                            decoration: BoxDecoration(
+                              color: Color(0XFFFFCF32), // Red background
+                              shape: BoxShape.circle,
+                            ),
+                            child: Center(
+                              child: SvgPicture.asset(
+                                'assets/Vector.svg',
+                                height: 16,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              // Icon with circular red background
-                              Container(
-                                width: 26,
-                                height: 26,
-                                decoration: BoxDecoration(
-                                  color: Color(0XFFFFCF32), // Red background
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: SvgPicture.asset(
-                                    'assets/Vector.svg',
-                                    height: 16,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                              SizedBox(width: 8),
-                              // Main Text + Action Text
-                               Expanded(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Text(
-                                   'Query raised by team',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 12.0,
-                                    color: Color(0XFF000000),
-                                    fontWeight: FontWeight.bold,
-                                    //decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                showModalBottomSheet(
-                              context: context,
-                              backgroundColor: Colors.white,
-                              builder: (BuildContext context) {
-                                return Padding(
-                                  padding: const EdgeInsets.all(16.0),
-                                  child: SizedBox(
-                                    width: MediaQuery.of(context).size.width,
-                                    height: MediaQuery.of(context).size.height *
-                                        0.5,
-                                    child: SingleChildScrollView(
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                                bottom: 10),
-                                            child: Text(
-                                              "Query log",
-                                              style:AppTextStyles.userName(),
-                                            ),
-                                          ),
-                                          Column(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: widget.reSubmitInfo!
-                                                .map((data) {
-                                              return Container(
-                                                width: MediaQuery.of(context)
-                                                    .size
-                                                    .width,
-                                                child: Column(
-                                                  children: [
-                                                    Align(
-                                                      alignment:
-                                                          Alignment.centerRight,
-                                                      child: Container(
-                                                        padding: EdgeInsets
-                                                            .symmetric(
-                                                                horizontal: 12,
-                                                                vertical: 10),
-                                                        decoration: BoxDecoration(
-                                                            color: AppColors
-                                                                .primary_color
-                                                                .withOpacity(
-                                                                    0.5),
-                                                            borderRadius: BorderRadius.only(
-                                                                topLeft: Radius
-                                                                    .circular(
-                                                                        15),
-                                                                bottomLeft: Radius
-                                                                    .circular(
-                                                                        15),
-                                                                topRight: Radius
-                                                                    .circular(
-                                                                        15))),
-                                                        child: RichText(
-                                                          text: TextSpan(
-                                                            children: [
-                                                              TextSpan(
-                                                                text:
-                                                                    "${data.senderName}: ",
-                                                                 style:AppTextStyles.inputForm,
-                                                              ),
-                                                              TextSpan(
-                                                                text:
-                                                                    "${data.rejectReason}",
-                                                                 style:AppTextStyles.inputForm,
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    Align(
-                                                        alignment: Alignment
-                                                            .centerRight,
-                                                        child: Text(
-                                                            "${formatDateTime(data.senderdate!)}",
-                                                            style: AppTextStyles.noteGrey14)),
-                                                    if (data.answer!.isNotEmpty)
-                                                      SizedBox(height: 10),
-                                                    if (data.answer!.isNotEmpty)
-                                                      Align(
-                                                        alignment: Alignment
-                                                            .centerLeft,
-                                                        child: Container(
-                                                          padding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal:
-                                                                      12,
-                                                                  vertical: 10),
-                                                          decoration: BoxDecoration(
-                                                              color: AppColors
-                                                                  .secondary_color
-                                                                  .withOpacity(
-                                                                      0.5),
-                                                              borderRadius: BorderRadius.only(
-                                                                  topLeft: Radius
-                                                                      .circular(
-                                                                          15),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          15),
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          15))),
-                                                          child: RichText(
-                                                            text: TextSpan(
-                                                              children: [
-                                                                TextSpan(
-                                                                  text:
-                                                                      "${data.receiverName}: ",
-                                                                  style:
-                                                                      AppTextStyles.inputForm
-                                                                ),
-                                                                TextSpan(
-                                                                  text:
-                                                                      "${data.answer}",
-                                                                   style:
-                                                                      AppTextStyles.inputForm
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    if (data.answer!.isNotEmpty)
-                                                      Text(
-                                                          "${formatDateTime(data.receiverdate!)}",
-                                                           style:
-                                                                      AppTextStyles.noteGrey14),
-                                                    if (data.answer!.isNotEmpty)
-                                                      Divider(),
-                                                  ],
-                                                ),
-                                              );
-                                            }).toList(),
-                                          ),
-                                        ],
-                                      ),
+                          SizedBox(width: 8),
+                          // Main Text + Action Text
+                          Expanded(
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    'Query raised by team',
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 12.0,
+                                      color: Color(0XFF000000),
+                                      fontWeight: FontWeight.bold,
+                                      //decoration: TextDecoration.underline,
                                     ),
                                   ),
-                                );
-                              },
-                            );
-                          
-                                },
-                                child: Text(
-                                  "View query log",
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 10.0,
-                                    color: Color(0XFFB24224),
-                                    decoration: TextDecoration.underline,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      backgroundColor: Colors.white,
+                                      builder: (BuildContext context) {
+                                        return Padding(
+                                          padding: const EdgeInsets.all(16.0),
+                                          child: SizedBox(
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            height: MediaQuery.of(context)
+                                                    .size
+                                                    .height *
+                                                0.5,
+                                            child: SingleChildScrollView(
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            bottom: 10),
+                                                    child: Text(
+                                                      "Query log",
+                                                      style: AppTextStyles
+                                                          .userName(),
+                                                    ),
+                                                  ),
+                                                  Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: widget
+                                                        .reSubmitInfo!
+                                                        .map((data) {
+                                                      return Container(
+                                                        width: MediaQuery.of(
+                                                                context)
+                                                            .size
+                                                            .width,
+                                                        child: Column(
+                                                          children: [
+                                                            Align(
+                                                              alignment: Alignment
+                                                                  .centerRight,
+                                                              child: Container(
+                                                                padding: EdgeInsets
+                                                                    .symmetric(
+                                                                        horizontal:
+                                                                            12,
+                                                                        vertical:
+                                                                            10),
+                                                                decoration: BoxDecoration(
+                                                                    color: AppColors
+                                                                        .primary_color
+                                                                        .withOpacity(
+                                                                            0.5),
+                                                                    borderRadius: BorderRadius.only(
+                                                                        topLeft:
+                                                                            Radius.circular(
+                                                                                15),
+                                                                        bottomLeft:
+                                                                            Radius.circular(
+                                                                                15),
+                                                                        topRight:
+                                                                            Radius.circular(15))),
+                                                                child: RichText(
+                                                                  text:
+                                                                      TextSpan(
+                                                                    children: [
+                                                                      TextSpan(
+                                                                        text:
+                                                                            "${data.senderName}: ",
+                                                                        style: AppTextStyles
+                                                                            .inputForm,
+                                                                      ),
+                                                                      TextSpan(
+                                                                        text:
+                                                                            "${data.rejectReason}",
+                                                                        style: AppTextStyles
+                                                                            .inputForm,
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            Align(
+                                                                alignment: Alignment
+                                                                    .centerRight,
+                                                                child: Text(
+                                                                    "${formatDateTime(data.senderdate!)}",
+                                                                    style: AppTextStyles
+                                                                        .noteGrey14)),
+                                                            if (data.answer!
+                                                                .isNotEmpty)
+                                                              SizedBox(
+                                                                  height: 10),
+                                                            if (data.answer!
+                                                                .isNotEmpty)
+                                                              Align(
+                                                                alignment: Alignment
+                                                                    .centerLeft,
+                                                                child:
+                                                                    Container(
+                                                                  padding: EdgeInsets.symmetric(
+                                                                      horizontal:
+                                                                          12,
+                                                                      vertical:
+                                                                          10),
+                                                                  decoration: BoxDecoration(
+                                                                      color: AppColors
+                                                                          .secondary_color
+                                                                          .withOpacity(
+                                                                              0.5),
+                                                                      borderRadius: BorderRadius.only(
+                                                                          topLeft: Radius.circular(
+                                                                              15),
+                                                                          bottomRight: Radius.circular(
+                                                                              15),
+                                                                          topRight:
+                                                                              Radius.circular(15))),
+                                                                  child:
+                                                                      RichText(
+                                                                    text:
+                                                                        TextSpan(
+                                                                      children: [
+                                                                        TextSpan(
+                                                                            text:
+                                                                                "${data.receiverName}: ",
+                                                                            style:
+                                                                                AppTextStyles.inputForm),
+                                                                        TextSpan(
+                                                                            text:
+                                                                                "${data.answer}",
+                                                                            style:
+                                                                                AppTextStyles.inputForm),
+                                                                      ],
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            if (data.answer!
+                                                                .isNotEmpty)
+                                                              Text(
+                                                                  "${formatDateTime(data.receiverdate!)}",
+                                                                  style: AppTextStyles
+                                                                      .noteGrey14),
+                                                            if (data.answer!
+                                                                .isNotEmpty)
+                                                              Divider(),
+                                                          ],
+                                                        ),
+                                                      );
+                                                    }).toList(),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  },
+                                  child: Text(
+                                    "View query log",
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 10.0,
+                                      color: Color(0XFFB24224),
+                                      decoration: TextDecoration.underline,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                             ],
-                          ),
-                        ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-              
+                ],
+              ),
+            ),
+
           SizedBox(height: 10),
-          widget.propertyStatus == 7?
-          Padding(
+          widget.propertyStatus == 7
+              ? Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -793,7 +824,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             children: [
                               Flexible(
                                 child: Text(
-                                   'Your profile is rejected by owner',
+                                  'Your listing didn’t meet our criteria',
                                   style: GoogleFonts.nunito(
                                     fontSize: 12.0,
                                     color: Color(0XFF000000),
@@ -809,7 +840,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 child: Text(
                                   "View Rejection info",
                                   style: GoogleFonts.nunito(
-                                    fontSize: 10.0,
+                                    fontSize: 12.0,
                                     color: Color(0XFFB24224),
                                     decoration: TextDecoration.underline,
                                   ),
@@ -821,9 +852,10 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                       ],
                     ),
                   ),
-                ):SizedBox.shrink(),
-             widget.propertyStatus == 2?
-         Padding(
+                )
+              : SizedBox.shrink(),
+          widget.propertyStatus == 2
+              ? Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -859,7 +891,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             children: [
                               Flexible(
                                 child: Text(
-                                   'Your profile is rejected by owner',
+                                  'Your property is being reviewed by our team. We’ll notify you once it’s verified.',
                                   style: GoogleFonts.nunito(
                                     fontSize: 12.0,
                                     color: Color(0XFF000000),
@@ -868,180 +900,181 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                   ),
                                 ),
                               ),
-                             
                             ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                ):SizedBox.shrink(),
-            
+                )
+              : SizedBox.shrink(),
 
           //SizedBox(height: 10),
           // Buttons Row
-            widget.propertyStatus == 4 ? 
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Container(
-                    //color: Colors.amber,
-                    width: MediaQuery.of(context).size.width - 200,
-                    child: Text(
-                      maxLines: 2,
-                      'Respond to our query to list your property on the platform.',
-                      style: TextStyle(
-                        //fontWeight: FontWeight.w500,
-                        fontSize: 12,
+          widget.propertyStatus == 4
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 5),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        //color: Colors.amber,
+                        width: MediaQuery.of(context).size.width - 200,
+                        child: Text(
+                          maxLines: 2,
+                          'Respond to our query to list your property on the platform.',
+                          style: TextStyle(
+                            //fontWeight: FontWeight.w500,
+                            fontSize: 12,
+                          ),
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                      overflow: TextOverflow.ellipsis,
-                    ),
+                      SizedBox(width: 3),
+                      InkWell(
+                        onTap: () {
+                          widget.onResubmit!();
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: Container(
+                              height: 45,
+                              padding: EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 5),
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: AppColors.primary_color),
+                              child: Center(
+                                child: Text('Send response',
+                                    style: AppTextStyles.buttonWhite16Bold),
+                              )),
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(width: 3),
-                  InkWell(
-                    onTap: () {
-                      widget.onResubmit!();
-                    },
-                    child: Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 4),
-                      child: Container(
-                          height: 45,
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 5),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: AppColors.primary_color),
-                          child: Center(
-                            child: Text('Send response',
-                                style: AppTextStyles.buttonWhite16Bold),
-                          )),
-                    ),
-                  ),
-                ],
-              ),
-            ):SizedBox.shrink(),
-            widget.propertyStatus == 3 ? 
-            Padding(
-               padding: const EdgeInsets.symmetric(horizontal: 10.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                   SizedBox(width: 60),
-                   InkWell(
-                      onTap: () {
-                         getPropertyTenantsList(widget.propertyId);
-                      },
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 4),
-                        child: Container(
-                            height: 45,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 5),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppColors.secondary_color,width: 1.5),
-                                color: Colors.white),
-                            child: Center(
-                              child: Text('Tenant info',
-                                  style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  color: Color(0XFF0024A5),
-                  fontWeight: FontWeight.w700,
-                )),
-                            )),
-                      ),
-                    ),
-                   InkWell(
-                      onTap: () {
-                        widget.onActivateProperty!();
-                      },
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 4),
-                        child: Container(
-                            height: 45,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 5),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                color: AppColors.primary_color),
-                            child: Center(
-                              child: Text('Go Live',
-                                  style: AppTextStyles.buttonWhite16Bold),
-                            )),
-                      ),
-                    ),
-              ]),
-            ):SizedBox.shrink(),
-           widget.propertyStatus == 5 ? 
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SizedBox(width: 60),
-                   InkWell(
-                      onTap: () {
-                         getPropertyTenantsList(widget.propertyId);
-                      },
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 4),
-                        child: Container(
-                            height: 45,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 5),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: AppColors.secondary_color,width: 1.5),
-                                color: Colors.white),
-                            child: Center(
-                              child: Text('Tenant info',
-                                  style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  color: Color(0XFF0024A5),
-                  fontWeight: FontWeight.w700,
-                )),
-                            )),
-                      ),
-                    ),
-                   InkWell(
-                      onTap: () {
-                       widget.onDeactivatePropert!();
-                      },
-                      child: Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 4),
-                        child: Container(
-                            height: 45,
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 5),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: AppColors.secondary_color,width: 1.5) ,
-                                borderRadius: BorderRadius.circular(8),
-                                color: Colors.white),
-                            child: Center(
-                              child: Text('Stop live',
-                                  style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  color: Color(0XFF0024A5),
-                  fontWeight: FontWeight.w700,
-                )),
-                            )),
-                      ),
-                    ),
-              ]),
-            ):SizedBox.shrink()
+                )
+              : SizedBox.shrink(),
+          widget.propertyStatus == 3
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(width: 60),
+                        InkWell(
+                          onTap: () {
+                            getPropertyTenantsList(widget.propertyId);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                                height: 45,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                        color: AppColors.secondary_color,
+                                        width: 1.5),
+                                    color: Colors.white),
+                                child: Center(
+                                  child: Text('Tenant info',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 16,
+                                        color: Color(0XFF0024A5),
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                )),
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () {
+                            widget.onActivateProperty!();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                                height: 45,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color: AppColors.primary_color),
+                                child: Center(
+                                  child: Text('Go Live',
+                                      style: AppTextStyles.buttonWhite16Bold),
+                                )),
+                          ),
+                        ),
+                      ]),
+                )
+              : SizedBox.shrink(),
+          widget.propertyStatus == 5
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(width: 60),
+                        InkWell(
+                          onTap: () {
+                            getPropertyTenantsList(widget.propertyId);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                                height: 45,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                        color: AppColors.secondary_color,
+                                        width: 1.5),
+                                    color: Colors.white),
+                                child: Center(
+                                  child: Text('Tenant info',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 16,
+                                        color: Color(0XFF0024A5),
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                )),
+                          ),
+                        ),
+                        InkWell(
+                          onTap: () {
+                            widget.onDeactivatePropert!();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                                height: 45,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                decoration: BoxDecoration(
+                                    border: Border.all(
+                                        color: AppColors.secondary_color,
+                                        width: 1.5),
+                                    borderRadius: BorderRadius.circular(8),
+                                    color: Colors.white),
+                                child: Center(
+                                  child: Text('Stop live',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 16,
+                                        color: Color(0XFF0024A5),
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                )),
+                          ),
+                        ),
+                      ]),
+                )
+              : SizedBox.shrink()
         ],
       ),
     );
- 
-
 
     // Stack(children: [
     //   Card(
@@ -1511,10 +1544,10 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
     //                             const EdgeInsets.symmetric(horizontal: 0.0),
     //                         child: widget.selectedTab == 2
     //                             ? SizedBox.shrink()
-    //                             : 
+    //                             :
     //                              RichText(
     //                 text: TextSpan(
-    //                   children: [                    
+    //                   children: [
     //                       TextSpan(
     //                           text: "₹${widget.rentAmount}",
     //                           style: AppTextStyles.rentAmount),
@@ -1585,9 +1618,8 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
     //         ],
     //       ),
     //     ),
-    //   ), 
+    //   ),
     // ]);
-  
   }
 
   Future<void> getPropertyTenantsList(int prop_id) async {

@@ -173,25 +173,50 @@ class _PreViewSheetState extends State<PreViewSheet> {
                               
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                          Row(
-                            children: [
-                              Text(
-                                "${widget.varification.verification!.property!.propertyName ?? ""}",
-                                style: GoogleFonts.nunito(
-                                    fontSize: 18.px,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.black),
-                              ),
-                              SizedBox(width: 4),
-                               Text(
-                            "(${widget.varification.verification!.property!.category ?? ""})",
-                            style: GoogleFonts.nunito(
-                                fontSize: 14.px,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black.withOpacity(0.5)),
-                          ),
-                            ],
-                          ),
+                          // Row(
+                          //   children: [
+                          //     Text(
+                          //       "${widget.varification.verification!.property!.propertyName ?? ""}",
+                          //       style: GoogleFonts.nunito(
+                          //           fontSize: 18.px,
+                          //           fontWeight: FontWeight.w600,
+                          //           color: Colors.black),
+                          //     ),
+                          //     SizedBox(width: 4),
+                          //      Text(
+                          //   "(${widget.varification.verification!.property!.category ?? ""})",
+                          //   style: GoogleFonts.nunito(
+                          //       fontSize: 14.px,
+                          //       fontWeight: FontWeight.w600,
+                          //       color: Colors.black.withOpacity(0.5)),
+                          // ),
+                          //   ],
+                          // ),
+                                                     Column(
+  crossAxisAlignment: CrossAxisAlignment.start,
+  children: [
+    Text(
+      "${widget.varification.verification!.property!.propertyName ?? ""}",
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: GoogleFonts.nunito(
+        fontWeight: FontWeight.w600,
+        fontSize: 18.px,
+        color: Colors.black,
+      ),
+    ),
+    //SizedBox(height: 4),
+    Text(
+     "(${widget.varification.verification!.property!.category ?? ""})",
+      style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 15.px,
+    color: Colors.grey
+                                                            
+  )
+    ),
+  ],
+),
                          
                           // Text(
                           //   widget.varification.verification!.property!.category == "PG" ? "${widget.varification.verification!.property!.roomCategory ?? ""}":
@@ -230,22 +255,22 @@ class _PreViewSheetState extends State<PreViewSheet> {
                       value: widget.varification.verification!.user!.email!,
                     ),
                     NewPreviewField(
-                      title: 'Phone number',
+                      title: 'Phone Number',
                       value: widget.varification.verification!.user!.mobileNo!,
                     ),
                     if (widget.tabIndex == 1 || widget.tabIndex == 3)
                       NewPreviewField(
-                        title: 'Employment status',
+                        title: 'Employment Status',
                         value: widget.varification.verification!.jobStatus!,
                       ),
                     if (widget.tabIndex == 1)
                       NewPreviewField(
-                        title: 'Occupant type',
+                        title: 'Occupant Type',
                         value: widget.varification.verification!.occupantType!,
                       ),
                     if (widget.tabIndex == 3)
                       NewPreviewField(
-                        title: 'Room type',
+                        title: 'Room Type',
                         value: widget.varification.verification!.roomcategory!
                             .join(", "),
                       ),
@@ -256,7 +281,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                       ),
                     if (widget.tabIndex == 1)
                       NewPreviewField(
-                        title: 'No of adults',
+                        title: 'No Of Adults',
                         value: widget
                             .varification.verification!.noOfOccupantsAdults!
                             .toString(),
@@ -266,9 +291,9 @@ class _PreViewSheetState extends State<PreViewSheet> {
                             .toString()
                             .isNotEmpty &&
                         widget.varification.verification!.noOfOccupantsKids !=
-                            null)
+                            null && widget.varification.verification!.noOfOccupantsKids! > 0)
                       NewPreviewField(
-                        title: 'No of kids',
+                        title: 'No Of Kids',
                         value: widget
                             .varification.verification!.noOfOccupantsKids!
                             .toString(),
@@ -284,7 +309,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     //   ),
                     if (widget.tabIndex == 1)
                       NewPreviewField(
-                        title: 'Food preference',
+                        title: 'Food Preference',
                         value: widget
                             .varification.verification!.dietaryPreference!,
                       ),
@@ -293,19 +318,19 @@ class _PreViewSheetState extends State<PreViewSheet> {
                             .join(', ')
                             .isNotEmpty)
                       NewPreviewField(
-                        title: 'Vehicle type',
+                        title: 'Vehicles Owned',
                         value: widget.varification.verification!.typesOfVehicle
                             .join(', '),
                       ),
                     if (widget.tabIndex == 2)
                       NewPreviewField(
-                        title: 'Business name',
+                        title: 'Business Name',
                         value:
                             "${widget.varification.verification!.companyName}",
                       ),
                     if (widget.tabIndex == 2)
                       NewPreviewField(
-                        title: 'Business type',
+                        title: 'Business Type',
                         value:
                             "${widget.varification.verification!.companyType}",
                       ),
@@ -328,7 +353,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                                 .additionalInformation !=
                             null)
                       NewPreviewField(
-                        title: 'Additional info',
+                        title: 'Additional Info',
                         value: widget
                             .varification.verification!.additionalInformation!,
                       ),
@@ -432,117 +457,164 @@ class _PreViewSheetState extends State<PreViewSheet> {
               if (widget.varification.verification!.status == 0)
                 Container(
                   height: 60,
-                  decoration: BoxDecoration(
-                      color: AppColors.primary_color,
-                      borderRadius: BorderRadius.circular(8)),
+                  // decoration: BoxDecoration(
+                  //     color: AppColors.primary_color,
+                  //     borderRadius: BorderRadius.circular(8)),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      InkWell(
-                        onTap: () {
-                          Navigator.pop(context);
-                          widget.onAccept();
-                        } /*() {
-                              showDialog(
-                                  barrierDismissible: false,
-                                  context: context,
-                                  builder: (context) {
-                                    return CustomDialogBox(
-                                      title1: ' Are you sure you want to ',
-                                      title2: "accept ?",
-                                      subtitle:
-                                          "Note: Manual punching can be available only for tutor",
-                                      btnName: "Yes",
-                                      onTap: () async {
-                                        Navigator.pop(context);
-                                        Navigator.pop(context);
-                                        var result = await onAcceptVerification(
-                                            widget.varification.verificationId!,
-                                            context);
-                                        if (result == 200) {
-                                          print(
-                                              "getting true while after onaccept");
-                                          // Navigator.pop(context);
-                                          await showModalBottomSheet(
-                                            context: context,
-                                            isDismissible: false,
-                                            enableDrag: false,
-                                            builder: (context) => SubmittedModel(
-                                              type: 0,
-                                              tabIndex: widget.tabIndex,
-                                            ),
-                                          );
-                                        }
-                                      },
-                                      icon: const Icon(
-                                        Icons.info,
-                                        color: Colors.white,
-                                      ),
-                                      btnName2: 'No',
-                                      onTap2: () {
-                                        Navigator.pop(context);
-                                      },
-                                      color: AppColors.secondary_color,
-                                      singleBtn: false,
-                                    );
-                                  });
-          
-                              // Navigator.pop(context);
-                              // widget.onAccept();
-                            }*/
-                        ,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal:
-                                  MediaQuery.sizeOf(context).width * 0.12,
-                              vertical:
-                                  MediaQuery.sizeOf(context).height * 0.015),
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: AppColors.primary_color),
-                          child: Center(
-                            child: Text(
-                              'Accept',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.white,
-                              ),
-                            ),
+                      Expanded(
+                        child: InkWell(
+                          onTap: () {
+                            Navigator.pop(context);
+                            widget.onAccept();
+                          } /*() {
+                                showDialog(
+                                    barrierDismissible: false,
+                                    context: context,
+                                    builder: (context) {
+                                      return CustomDialogBox(
+                                        title1: ' Are you sure you want to ',
+                                        title2: "accept ?",
+                                        subtitle:
+                                            "Note: Manual punching can be available only for tutor",
+                                        btnName: "Yes",
+                                        onTap: () async {
+                                          Navigator.pop(context);
+                                          Navigator.pop(context);
+                                          var result = await onAcceptVerification(
+                                              widget.varification.verificationId!,
+                                              context);
+                                          if (result == 200) {
+                                            print(
+                                                "getting true while after onaccept");
+                                            // Navigator.pop(context);
+                                            await showModalBottomSheet(
+                                              context: context,
+                                              isDismissible: false,
+                                              enableDrag: false,
+                                              builder: (context) => SubmittedModel(
+                                                type: 0,
+                                                tabIndex: widget.tabIndex,
+                                              ),
+                                            );
+                                          }
+                                        },
+                                        icon: const Icon(
+                                          Icons.info,
+                                          color: Colors.white,
+                                        ),
+                                        btnName2: 'No',
+                                        onTap2: () {
+                                          Navigator.pop(context);
+                                        },
+                                        color: AppColors.secondary_color,
+                                        singleBtn: false,
+                                      );
+                                    });
+                                  
+                                // Navigator.pop(context);
+                                // widget.onAccept();
+                              }*/
+                          ,
+                          child: 
+                          // Container(
+                          //   padding: EdgeInsets.symmetric(
+                          //       horizontal:
+                          //           MediaQuery.sizeOf(context).width * 0.12,
+                          //       vertical:
+                          //           MediaQuery.sizeOf(context).height * 0.015),
+                          //   decoration: BoxDecoration(
+                          //           color: AppColors.secondary_color,
+                          //           borderRadius: BorderRadius.only(topLeft: Radius.circular(12)),
+                          //           border: Border.all(
+                          //               color: AppColors.secondary_color),
+                          //         ),
+                          //   child: Center(
+                          //     child: Text(
+                          //       'Accept',
+                          //       style: GoogleFonts.nunito(
+                          //         fontSize: 16,
+                          //         fontWeight: FontWeight.w700,
+                          //         color: Colors.white,
+                          //       ),
+                          //     ),
+                          //   ),
+                          // ),
+                          Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: MediaQuery.sizeOf(context).width * 0.12,
+                            vertical: MediaQuery.sizeOf(context).height * 0.015),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.only(topLeft: Radius.circular(12.0),),
+                            color: AppColors.secondary_color,
+                            border: Border.all(color: AppColors.secondary_color,width: 1.5),),
+                        child: Center(
+                          child: Text(
+                            'Accept',
+                            style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w500,
+                                 fontSize: 16,
+                                color: Colors.white),
                           ),
                         ),
                       ),
-                      Container(
-                        height: 40,
-                        width: 2.0,
-                        color: Colors.white,
+                        ),
                       ),
-                      InkWell(
-                          onTap: () async {
-                            Navigator.pop(context);
-
-                            widget.onReject();
-                          },
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal:
-                                    MediaQuery.sizeOf(context).width * 0.12,
-                                vertical:
-                                    MediaQuery.sizeOf(context).height * 0.015),
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(8),
-                                border:
-                                    Border.all(color: AppColors.primary_color)),
-                            child: Center(
-                              child: Text(
-                                'Query',
-                                style: GoogleFonts.nunito(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.white),
-                              ),
+                      // Container(
+                      //   height: 40,
+                      //   width: 2.0,
+                      //   color: Colors.white,
+                      // ),
+                      Expanded(
+                        child: InkWell(
+                            onTap: () async {
+                              Navigator.pop(context);
+                        
+                              widget.onReject();
+                            },
+                            child: 
+                            // Container(
+                            //   padding: EdgeInsets.symmetric(
+                            //       horizontal:
+                            //           MediaQuery.sizeOf(context).width * 0.12,
+                            //       vertical:
+                            //           MediaQuery.sizeOf(context).height * 0.015),
+                            //   decoration: BoxDecoration(
+                            //         color: Colors.white,
+                            //         borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
+                            //         border: Border.all(color: AppColors.secondary_color),
+                            //       ),
+                            //   child: Center(
+                            //     child: Text(
+                            //       'Query',
+                            //       style: GoogleFonts.nunito(
+                            //           fontSize: 16,
+                            //           fontWeight: FontWeight.w700,
+                            //           color: AppColors.secondary_color),
+                            //     ),
+                            //   ),
+                            // )
+                            Container(
+                        padding: EdgeInsets.symmetric(
+                            horizontal: MediaQuery.sizeOf(context).width * 0.12,
+                            vertical: MediaQuery.sizeOf(context).height * 0.015),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                            borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
+                            border: Border.all(color: AppColors.secondary_color)),
+                        child: Center(
+                          child: Text(
+                           'Query',
+                            style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 20.px,
+                                color: AppColors.secondary_color),
+                          ),
+                        ),
+                      ),
                             ),
-                          )),
+                      ),
                     ],
                   ),
                 )
@@ -664,6 +736,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                           ),
                           builder: (BuildContext context) {
                             return EnrollmentForm(
+                              next: widget.next,
                               startDateController: _startDate,
                               endDateController: _endDate,
                               planTypeController: _planType,
@@ -935,6 +1008,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
             backgroundColor: Colors.transparent,
             builder: (context) {
               return NewEnrollmentPreview(
+                onRefrence: widget.onRefrence,
                   selectedRoomCatyegory: _selectedRoomCategoryType.text,
                   previewDetails: value,
                   userType: 0,

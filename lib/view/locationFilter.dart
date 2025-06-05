@@ -42,7 +42,7 @@ class _LocationFilterState extends State<LocationFilter> {
           googleAPIKey: AppConstants().googleMapApk,
         
           inputDecoration: InputDecoration(
-            hintText: "Search by City, Location, landmark",
+            hintText: "Search by City or location",
             border: InputBorder.none,
             enabledBorder: InputBorder.none,
             suffixIcon: Container(

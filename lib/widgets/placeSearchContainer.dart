@@ -57,7 +57,7 @@ class SearchContainerState extends State<SearchContainer> {
         textEditingController: _textEditingController,
         googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
-          hintText: "Search by City, Location, landmark",
+          hintText: "Search by City or location",
           hintStyle: GoogleFonts.nunito(
             color: Colors.black,
             fontSize: 12,
@@ -184,7 +184,7 @@ class SearchContainerState1 extends State<SearchContainer1> {
         textEditingController: _textEditingController,
         googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
-          hintText: 'Search by city, area',
+          hintText: 'Search by City or location',
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           suffixIcon: Container(

@@ -524,7 +524,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         onReasonView: () {
                                           String rejectMsg =
                                               enrollmentItem.rejectReason!;
-
+                                             String cancelMsg =
+                                            enrollmentItem.cancelReason ?? "";
                                           showDialog(
                                             context: context,
                                             builder: (context) {
@@ -558,9 +559,17 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                         .withOpacity(0.2),
                                                   ),
                                                   child: SingleChildScrollView(
-                                                    child: Text("$rejectMsg",
-                                                        style: AppTextStyles
-                                                            .heading16),
+                                                    child: Text(
+                                                    enrollmentItem.status == 5
+                                                        ? cancelMsg
+                                                        : rejectMsg,
+                                                    style: GoogleFonts.nunito(
+                                                      color: Colors.black,
+                                                      fontSize: 16,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                    ),
+                                                  ),
                                                   ),
                                                 ),
                                                 actions: <Widget>[
@@ -1312,6 +1321,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         .then((value) {
       if (value == 200) {
         _enrollmentFuture = getEnrollmentLists(0, currentIndex);
+         SnackBarUtils.showSuccessSnackBar(
+            context, "Enrollment re-requested successfully!");
         if (!isResubmit)
           showModalBottomSheet(
               // useRootNavigator: true,

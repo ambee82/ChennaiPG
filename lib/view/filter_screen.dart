@@ -1600,7 +1600,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 height: 25,
                               ),
                               Text(
-                                'Is physical accessibility available?',
+                                'Show only physically accessible properties?',
                                 style: GoogleFonts.nunito(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w500,
@@ -2317,7 +2317,7 @@ class AvailabilityTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       //height: 40,
-      width: 118,
+      width: 98,
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: isSelected

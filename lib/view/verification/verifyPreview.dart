@@ -313,9 +313,9 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your first attempt. Please review all details carefully before submitting. You have 2 attempts remaining.";
+        return "This is your 1st attempt. Please review all details carefully before submitting. You have 2 attempts remaining.";
       case 2:
-        return "This is your second attempt. Please review all details carefully before submitting. You have one attempt remaining.";
+        return "This is your 2nd attempt. Please review all details carefully before submitting. You have one attempt remaining.";
       case 3:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:
@@ -374,7 +374,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 isResubmit: widget.isResubmit,
                                 selectedValue: jobStatus,
                                 title:
-                                    'Employment status', // add result to jobStatus var
+                                    'Employment Status', // add result to jobStatus var
                                 isMandatory: true,
                                 list: jobTypesList,
                                 controller: jobStatusController,
@@ -398,7 +398,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                             vertical: 5.0),
                                         child: Row(
                                           children: [
-                                            Text('Room type',
+                                            Text('Room Type',
                                                 style: AppTextStyles.wowId()),
                                             Text(
                                               '*',
@@ -450,186 +450,175 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           ),
                                           readOnly: true,
                                           onTap: widget.isResubmit == true
-      ? null // 👈 prevent opening bottom sheet
-      :
-                                          () async {
-                                            final result =
-                                                await showModalBottomSheet(
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return StatefulBuilder(
-                                                  builder: (BuildContext
-                                                          context,
-                                                      StateSetter setState) {
-                                                    return Padding(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 20,
-                                                              vertical: 30),
-                                                      child: Stack(
-                                                        clipBehavior: Clip.none,
-                                                        alignment:
-                                                            Alignment.topCenter,
-                                                        children: [
-                                                          Container(
-                                                            padding:
-                                                                EdgeInsets.only(
-                                                              top: 35,
-                                                            ),
-                                                            color: Colors
-                                                                .transparent,
-                                                            child: Container(
-                                                              padding: EdgeInsets
-                                                                  .only(top: 8),
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                  14,
-                                                                ),
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
-                                                              child: Column(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .min,
-                                                                children: [
-                                                                  SizedBox(
-                                                                    height: MediaQuery.sizeOf(context)
-                                                                            .height *
-                                                                        0.03,
+                                              ? null // 👈 prevent opening bottom sheet
+                                              : () async {
+                                                  final result =
+                                                      await showModalBottomSheet(
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    context: context,
+                                                    builder:
+                                                        (BuildContext context) {
+                                                      return StatefulBuilder(
+                                                        builder: (BuildContext
+                                                                context,
+                                                            StateSetter
+                                                                setState) {
+                                                          return Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical:
+                                                                        30),
+                                                            child: Stack(
+                                                              clipBehavior:
+                                                                  Clip.none,
+                                                              alignment:
+                                                                  Alignment
+                                                                      .topCenter,
+                                                              children: [
+                                                                Container(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .only(
+                                                                    top: 35,
                                                                   ),
-                                                                  ListView
-                                                                      .builder(
-                                                                    shrinkWrap:
-                                                                        true,
-                                                                    physics:
-                                                                        NeverScrollableScrollPhysics(),
-                                                                    itemCount: widget.propertyroomCategry !=
-                                                                            null
-                                                                        ? widget
-                                                                            .propertyroomCategry!
-                                                                            .length
-                                                                        : roomCategoryTypes
-                                                                            .length,
-                                                                    itemBuilder:
-                                                                        (context,
-                                                                            index) {
-                                                                      final item =
-                                                                          roomCategoryTypes[
-                                                                              index];
-                                                                      bool
-                                                                          isChecked =
-                                                                          selectedRoomCategories
-                                                                              .contains(item.name);
-                                                                      print(
-                                                                          "getting same value==>${selectedRoomCategories}");
-                                                                      return Theme(
-                                                                        data: ThemeData(
-                                                                            visualDensity:
-                                                                                VisualDensity(horizontal: -4, vertical: -4)),
-                                                                        child:
-                                                                            CheckboxListTile(
-                                                                          activeColor:
-                                                                              AppColors.secondary_color,
-                                                                          checkColor:
-                                                                              Colors.white,
-                                                                          controlAffinity:
-                                                                              ListTileControlAffinity.leading,
-                                                                          title:
-                                                                              Text(
-                                                                            item.name,
-                                                                            style:
-                                                                                GoogleFonts.nunito(
-                                                                              fontSize: 18,
-                                                                              fontWeight: FontWeight.w500,
-                                                                              color: Colors.black,
-                                                                            ),
-                                                                          ),
-                                                                          value:
-                                                                              isChecked,
-                                                                          onChanged:
-                                                                              (bool? value) {
-                                                                            setState(() {
-                                                                              if (value!) {
-                                                                                print("getting values==>${value}");
-                                                                                selectedRoomCategories.add(item.name);
-                                                                                // Add to your list
-                                                                              } else {
-                                                                                selectedRoomCategories.remove(item.name);
-                                                                                // selectedValues.remove(item);
-                                                                                // vehicles_types.remove(item); // Remove from your list
-                                                                              }
-                                                                              roomCategoryController.text = selectedRoomCategories.toList().join(', ');
-                                                                            });
+                                                                  color: Colors
+                                                                      .transparent,
+                                                                  child:
+                                                                      Container(
+                                                                    padding: EdgeInsets
+                                                                        .only(
+                                                                            top:
+                                                                                8),
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      borderRadius:
+                                                                          BorderRadius
+                                                                              .circular(
+                                                                        14,
+                                                                      ),
+                                                                      color: Colors
+                                                                          .white,
+                                                                    ),
+                                                                    child:
+                                                                        Column(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .min,
+                                                                      children: [
+                                                                        SizedBox(
+                                                                          height:
+                                                                              MediaQuery.sizeOf(context).height * 0.03,
+                                                                        ),
+                                                                        ListView
+                                                                            .builder(
+                                                                          shrinkWrap:
+                                                                              true,
+                                                                          physics:
+                                                                              NeverScrollableScrollPhysics(),
+                                                                          itemCount: widget.propertyroomCategry != null
+                                                                              ? widget.propertyroomCategry!.length
+                                                                              : roomCategoryTypes.length,
+                                                                          itemBuilder:
+                                                                              (context, index) {
+                                                                            final item =
+                                                                                roomCategoryTypes[index];
+                                                                            bool
+                                                                                isChecked =
+                                                                                selectedRoomCategories.contains(item.name);
+                                                                            print("getting same value==>${selectedRoomCategories}");
+                                                                            return Theme(
+                                                                              data: ThemeData(visualDensity: VisualDensity(horizontal: -4, vertical: -4)),
+                                                                              child: CheckboxListTile(
+                                                                                activeColor: AppColors.secondary_color,
+                                                                                checkColor: Colors.white,
+                                                                                controlAffinity: ListTileControlAffinity.leading,
+                                                                                title: Text(
+                                                                                  item.name,
+                                                                                  style: GoogleFonts.nunito(
+                                                                                    fontSize: 18,
+                                                                                    fontWeight: FontWeight.w500,
+                                                                                    color: Colors.black,
+                                                                                  ),
+                                                                                ),
+                                                                                value: isChecked,
+                                                                                onChanged: (bool? value) {
+                                                                                  setState(() {
+                                                                                    if (value!) {
+                                                                                      print("getting values==>${value}");
+                                                                                      selectedRoomCategories.add(item.name);
+                                                                                      // Add to your list
+                                                                                    } else {
+                                                                                      selectedRoomCategories.remove(item.name);
+                                                                                      // selectedValues.remove(item);
+                                                                                      // vehicles_types.remove(item); // Remove from your list
+                                                                                    }
+                                                                                    roomCategoryController.text = selectedRoomCategories.toList().join(', ');
+                                                                                  });
+                                                                                },
+                                                                              ),
+                                                                            );
                                                                           },
                                                                         ),
-                                                                      );
-                                                                    },
+                                                                      ],
+                                                                    ),
                                                                   ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Positioned(
-                                                            top: 0,
-                                                            left: MediaQuery.sizeOf(
-                                                                        context)
-                                                                    .width *
-                                                                0.35,
-                                                            child:
-                                                                GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.pop(
-                                                                    context);
-                                                              },
-                                                              child: Material(
-                                                                color: Colors
-                                                                    .transparent,
-                                                                child: Card(
-                                                                  shape:
-                                                                      StadiumBorder(),
-                                                                  elevation:
-                                                                      10.0,
+                                                                ),
+                                                                Positioned(
+                                                                  top: 0,
+                                                                  left: MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width *
+                                                                      0.35,
                                                                   child:
-                                                                      CircleAvatar(
-                                                                    radius: 30,
-                                                                    backgroundColor:
-                                                                        Colors
-                                                                            .white,
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      Navigator.pop(
+                                                                          context);
+                                                                    },
                                                                     child:
-                                                                        CircleAvatar(
-                                                                      radius:
-                                                                          20,
-                                                                      backgroundColor: AppColors
-                                                                          .secondary_color
-                                                                          .withOpacity(
-                                                                              0.8),
+                                                                        Material(
+                                                                      color: Colors
+                                                                          .transparent,
                                                                       child:
-                                                                          Icon(
-                                                                        Icons
-                                                                            .close,
-                                                                        color: Colors
-                                                                            .white,
+                                                                          Card(
+                                                                        shape:
+                                                                            StadiumBorder(),
+                                                                        elevation:
+                                                                            10.0,
+                                                                        child:
+                                                                            CircleAvatar(
+                                                                          radius:
+                                                                              30,
+                                                                          backgroundColor:
+                                                                              Colors.white,
+                                                                          child:
+                                                                              CircleAvatar(
+                                                                            radius:
+                                                                                20,
+                                                                            backgroundColor:
+                                                                                AppColors.secondary_color.withOpacity(0.8),
+                                                                            child:
+                                                                                Icon(
+                                                                              Icons.close,
+                                                                              color: Colors.white,
+                                                                            ),
+                                                                          ),
+                                                                        ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ),
-                                                              ),
+                                                              ],
                                                             ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
+                                                          );
+                                                        },
+                                                      );
+                                                    },
+                                                  );
+                                                },
                                         ),
                                       ),
                                     ],
@@ -648,7 +637,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                             vertical: 5.0),
                                         child: Row(
                                           children: [
-                                            Text('Room type',
+                                            Text('Room Type',
                                                 style: AppTextStyles.wowId()),
                                             Text(
                                               '*',
@@ -700,186 +689,175 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           ),
                                           readOnly: true,
                                           onTap: widget.isResubmit == true
-      ? null // 👈 prevent opening bottom sheet
-      :
-                                          () async {
-                                            final result =
-                                                await showModalBottomSheet(
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return StatefulBuilder(
-                                                  builder: (BuildContext
-                                                          context,
-                                                      StateSetter setState) {
-                                                    return Padding(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 20,
-                                                              vertical: 30),
-                                                      child: Stack(
-                                                        clipBehavior: Clip.none,
-                                                        alignment:
-                                                            Alignment.topCenter,
-                                                        children: [
-                                                          Container(
-                                                            padding:
-                                                                EdgeInsets.only(
-                                                              top: 35,
-                                                            ),
-                                                            color: Colors
-                                                                .transparent,
-                                                            child: Container(
-                                                              padding: EdgeInsets
-                                                                  .only(top: 8),
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                  14,
-                                                                ),
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
-                                                              child: Column(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .min,
-                                                                children: [
-                                                                  SizedBox(
-                                                                    height: MediaQuery.sizeOf(context)
-                                                                            .height *
-                                                                        0.03,
+                                              ? null // 👈 prevent opening bottom sheet
+                                              : () async {
+                                                  final result =
+                                                      await showModalBottomSheet(
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    context: context,
+                                                    builder:
+                                                        (BuildContext context) {
+                                                      return StatefulBuilder(
+                                                        builder: (BuildContext
+                                                                context,
+                                                            StateSetter
+                                                                setState) {
+                                                          return Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical:
+                                                                        30),
+                                                            child: Stack(
+                                                              clipBehavior:
+                                                                  Clip.none,
+                                                              alignment:
+                                                                  Alignment
+                                                                      .topCenter,
+                                                              children: [
+                                                                Container(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .only(
+                                                                    top: 35,
                                                                   ),
-                                                                  ListView
-                                                                      .builder(
-                                                                    shrinkWrap:
-                                                                        true,
-                                                                    physics:
-                                                                        NeverScrollableScrollPhysics(),
-                                                                    itemCount: widget.propertyroomCategry !=
-                                                                            null
-                                                                        ? widget
-                                                                            .propertyroomCategry!
-                                                                            .length
-                                                                        : roomCategoryTypes
-                                                                            .length,
-                                                                    itemBuilder:
-                                                                        (context,
-                                                                            index) {
-                                                                      final item =
-                                                                          widget
-                                                                              .propertyroomCategry![index];
-                                                                      bool
-                                                                          isChecked =
-                                                                          selectedRoomCategories
-                                                                              .contains(item);
-                                                                      print(
-                                                                          "getting same value==>${selectedRoomCategories}");
-                                                                      return Theme(
-                                                                        data: ThemeData(
-                                                                            visualDensity:
-                                                                                VisualDensity(horizontal: -4, vertical: -4)),
-                                                                        child:
-                                                                            CheckboxListTile(
-                                                                          activeColor:
-                                                                              AppColors.secondary_color,
-                                                                          checkColor:
-                                                                              Colors.white,
-                                                                          controlAffinity:
-                                                                              ListTileControlAffinity.leading,
-                                                                          title:
-                                                                              Text(
-                                                                            item,
-                                                                            style:
-                                                                                GoogleFonts.nunito(
-                                                                              fontSize: 18,
-                                                                              fontWeight: FontWeight.w500,
-                                                                              color: Colors.black,
-                                                                            ),
-                                                                          ),
-                                                                          value:
-                                                                              isChecked,
-                                                                          onChanged:
-                                                                              (bool? value) {
-                                                                            setState(() {
-                                                                              if (value!) {
-                                                                                print("getting values==>${value}");
-                                                                                selectedRoomCategories.add(item);
-                                                                                // Add to your list
-                                                                              } else {
-                                                                                selectedRoomCategories.remove(item);
-                                                                                // selectedValues.remove(item);
-                                                                                // vehicles_types.remove(item); // Remove from your list
-                                                                              }
-                                                                              roomCategoryController.text = selectedRoomCategories.toList().join(', ');
-                                                                            });
+                                                                  color: Colors
+                                                                      .transparent,
+                                                                  child:
+                                                                      Container(
+                                                                    padding: EdgeInsets
+                                                                        .only(
+                                                                            top:
+                                                                                8),
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      borderRadius:
+                                                                          BorderRadius
+                                                                              .circular(
+                                                                        14,
+                                                                      ),
+                                                                      color: Colors
+                                                                          .white,
+                                                                    ),
+                                                                    child:
+                                                                        Column(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .min,
+                                                                      children: [
+                                                                        SizedBox(
+                                                                          height:
+                                                                              MediaQuery.sizeOf(context).height * 0.03,
+                                                                        ),
+                                                                        ListView
+                                                                            .builder(
+                                                                          shrinkWrap:
+                                                                              true,
+                                                                          physics:
+                                                                              NeverScrollableScrollPhysics(),
+                                                                          itemCount: widget.propertyroomCategry != null
+                                                                              ? widget.propertyroomCategry!.length
+                                                                              : roomCategoryTypes.length,
+                                                                          itemBuilder:
+                                                                              (context, index) {
+                                                                            final item =
+                                                                                widget.propertyroomCategry![index];
+                                                                            bool
+                                                                                isChecked =
+                                                                                selectedRoomCategories.contains(item);
+                                                                            print("getting same value==>${selectedRoomCategories}");
+                                                                            return Theme(
+                                                                              data: ThemeData(visualDensity: VisualDensity(horizontal: -4, vertical: -4)),
+                                                                              child: CheckboxListTile(
+                                                                                activeColor: AppColors.secondary_color,
+                                                                                checkColor: Colors.white,
+                                                                                controlAffinity: ListTileControlAffinity.leading,
+                                                                                title: Text(
+                                                                                  item,
+                                                                                  style: GoogleFonts.nunito(
+                                                                                    fontSize: 18,
+                                                                                    fontWeight: FontWeight.w500,
+                                                                                    color: Colors.black,
+                                                                                  ),
+                                                                                ),
+                                                                                value: isChecked,
+                                                                                onChanged: (bool? value) {
+                                                                                  setState(() {
+                                                                                    if (value!) {
+                                                                                      print("getting values==>${value}");
+                                                                                      selectedRoomCategories.add(item);
+                                                                                      // Add to your list
+                                                                                    } else {
+                                                                                      selectedRoomCategories.remove(item);
+                                                                                      // selectedValues.remove(item);
+                                                                                      // vehicles_types.remove(item); // Remove from your list
+                                                                                    }
+                                                                                    roomCategoryController.text = selectedRoomCategories.toList().join(', ');
+                                                                                  });
+                                                                                },
+                                                                              ),
+                                                                            );
                                                                           },
                                                                         ),
-                                                                      );
-                                                                    },
+                                                                      ],
+                                                                    ),
                                                                   ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Positioned(
-                                                            top: 0,
-                                                            left: MediaQuery.sizeOf(
-                                                                        context)
-                                                                    .width *
-                                                                0.35,
-                                                            child:
-                                                                GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.pop(
-                                                                    context);
-                                                              },
-                                                              child: Material(
-                                                                color: Colors
-                                                                    .transparent,
-                                                                child: Card(
-                                                                  shape:
-                                                                      StadiumBorder(),
-                                                                  elevation:
-                                                                      10.0,
+                                                                ),
+                                                                Positioned(
+                                                                  top: 0,
+                                                                  left: MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width *
+                                                                      0.35,
                                                                   child:
-                                                                      CircleAvatar(
-                                                                    radius: 30,
-                                                                    backgroundColor:
-                                                                        Colors
-                                                                            .white,
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      Navigator.pop(
+                                                                          context);
+                                                                    },
                                                                     child:
-                                                                        CircleAvatar(
-                                                                      radius:
-                                                                          20,
-                                                                      backgroundColor: AppColors
-                                                                          .secondary_color
-                                                                          .withOpacity(
-                                                                              0.8),
+                                                                        Material(
+                                                                      color: Colors
+                                                                          .transparent,
                                                                       child:
-                                                                          Icon(
-                                                                        Icons
-                                                                            .close,
-                                                                        color: Colors
-                                                                            .white,
+                                                                          Card(
+                                                                        shape:
+                                                                            StadiumBorder(),
+                                                                        elevation:
+                                                                            10.0,
+                                                                        child:
+                                                                            CircleAvatar(
+                                                                          radius:
+                                                                              30,
+                                                                          backgroundColor:
+                                                                              Colors.white,
+                                                                          child:
+                                                                              CircleAvatar(
+                                                                            radius:
+                                                                                20,
+                                                                            backgroundColor:
+                                                                                AppColors.secondary_color.withOpacity(0.8),
+                                                                            child:
+                                                                                Icon(
+                                                                              Icons.close,
+                                                                              color: Colors.white,
+                                                                            ),
+                                                                          ),
+                                                                        ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ),
-                                                              ),
+                                                              ],
                                                             ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
+                                                          );
+                                                        },
+                                                      );
+                                                    },
+                                                  );
+                                                },
                                         ),
                                       ),
                                     ],
@@ -930,7 +908,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 NewverifyFormField(
                                   isResubmit: widget.isResubmit,
                                   title:
-                                      'Occupant type', // add result to occupantType var
+                                      'Occupant Type', // add result to occupantType var
                                   isMandatory: true,
                                   list: occupantTypesList,
                                   selectedValue: "",
@@ -954,7 +932,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
-                                          'No of occupants',
+                                          'No Of Occupants',
                                           style: GoogleFonts.nunito(
                                             fontWeight: FontWeight.w500,
                                             fontSize: 14.px,
@@ -987,8 +965,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                     isResubmit: widget.isResubmit,
                                     title: 'Adults',
                                     count: adultCount,
-                                    onIncrement: 
-                                    () {
+                                    onIncrement: () {
                                       setState(() {
                                         adultCount++;
                                       });
@@ -1066,7 +1043,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 NewverifyFormField(
                                   isResubmit: widget.isResubmit,
                                   title:
-                                      'Food preference', // add result to occupantType var
+                                      'Food Preference', // add result to occupantType var
                                   isMandatory: true,
                                   list: dietList,
                                   controller: dietController,
@@ -1091,7 +1068,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                         padding: const EdgeInsets.symmetric(
                                             vertical: 5.0),
                                         child: Text(
-                                          'Vehicle type ', //Vechicle Type
+                                          'Vehicles Owned', //Vechicle Type
                                           style: GoogleFonts.nunito(
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
@@ -1138,178 +1115,171 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           ),
                                           readOnly: true,
                                           onTap: widget.isResubmit == true
-      ? null // 👈 prevent opening bottom sheet
-      :
-                                          () async {
-                                            final result =
-                                                await showModalBottomSheet(
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return StatefulBuilder(
-                                                  builder: (BuildContext
-                                                          context,
-                                                      StateSetter setState) {
-                                                    return Padding(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 20,
-                                                              vertical: 30),
-                                                      child: Stack(
-                                                        clipBehavior: Clip.none,
-                                                        alignment:
-                                                            Alignment.topCenter,
-                                                        children: [
-                                                          Container(
-                                                            padding:
-                                                                EdgeInsets.only(
-                                                              top: 35,
-                                                            ),
-                                                            color: Colors
-                                                                .transparent,
-                                                            child: Container(
-                                                              padding: EdgeInsets
-                                                                  .only(top: 8),
-                                                              decoration:
-                                                                  BoxDecoration(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                  14,
-                                                                ),
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
-                                                              child: Column(
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .min,
-                                                                children: [
-                                                                  SizedBox(
-                                                                    height: MediaQuery.sizeOf(context)
-                                                                            .height *
-                                                                        0.03,
+                                              ? null // 👈 prevent opening bottom sheet
+                                              : () async {
+                                                  final result =
+                                                      await showModalBottomSheet(
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    context: context,
+                                                    builder:
+                                                        (BuildContext context) {
+                                                      return StatefulBuilder(
+                                                        builder: (BuildContext
+                                                                context,
+                                                            StateSetter
+                                                                setState) {
+                                                          return Padding(
+                                                            padding: EdgeInsets
+                                                                .symmetric(
+                                                                    horizontal:
+                                                                        20,
+                                                                    vertical:
+                                                                        30),
+                                                            child: Stack(
+                                                              clipBehavior:
+                                                                  Clip.none,
+                                                              alignment:
+                                                                  Alignment
+                                                                      .topCenter,
+                                                              children: [
+                                                                Container(
+                                                                  padding:
+                                                                      EdgeInsets
+                                                                          .only(
+                                                                    top: 35,
                                                                   ),
-                                                                  ListView
-                                                                      .builder(
-                                                                    shrinkWrap:
-                                                                        true,
-                                                                    physics:
-                                                                        NeverScrollableScrollPhysics(),
-                                                                    itemCount:
-                                                                        vehicleList
-                                                                            .length,
-                                                                    itemBuilder:
-                                                                        (context,
-                                                                            index) {
-                                                                      final item =
-                                                                          vehicleList[
-                                                                              index];
-                                                                      bool
-                                                                          isChecked =
-                                                                          selectedValues
-                                                                              .contains(item);
-                                                                      return Theme(
-                                                                        data: ThemeData(
-                                                                            visualDensity:
-                                                                                VisualDensity(horizontal: -4, vertical: -4)),
-                                                                        child:
-                                                                            CheckboxListTile(
-                                                                          activeColor:
-                                                                              AppColors.secondary_color,
-                                                                          checkColor:
-                                                                              Colors.white,
-                                                                          controlAffinity:
-                                                                              ListTileControlAffinity.leading,
-                                                                          title:
-                                                                              Text(
-                                                                            item,
-                                                                            style:
-                                                                                GoogleFonts.nunito(
-                                                                              fontSize: 18,
-                                                                              fontWeight: FontWeight.w500,
-                                                                              color: Colors.black,
-                                                                            ),
-                                                                          ),
-                                                                          value:
-                                                                              isChecked,
-                                                                          onChanged:
-                                                                              (bool? value) {
-                                                                            setState(() {
-                                                                              if (value!) {
-                                                                                selectedValues.add(item);
-                                                                                vehicles_types.add(item); // Add to your list
-                                                                              } else {
-                                                                                selectedValues.remove(item);
-                                                                                vehicles_types.remove(item); // Remove from your list
-                                                                              }
-                                                                              vehicleController.text = selectedValues.toList().join(', ');
-                                                                            });
+                                                                  color: Colors
+                                                                      .transparent,
+                                                                  child:
+                                                                      Container(
+                                                                    padding: EdgeInsets
+                                                                        .only(
+                                                                            top:
+                                                                                8),
+                                                                    decoration:
+                                                                        BoxDecoration(
+                                                                      borderRadius:
+                                                                          BorderRadius
+                                                                              .circular(
+                                                                        14,
+                                                                      ),
+                                                                      color: Colors
+                                                                          .white,
+                                                                    ),
+                                                                    child:
+                                                                        Column(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .min,
+                                                                      children: [
+                                                                        SizedBox(
+                                                                          height:
+                                                                              MediaQuery.sizeOf(context).height * 0.03,
+                                                                        ),
+                                                                        ListView
+                                                                            .builder(
+                                                                          shrinkWrap:
+                                                                              true,
+                                                                          physics:
+                                                                              NeverScrollableScrollPhysics(),
+                                                                          itemCount:
+                                                                              vehicleList.length,
+                                                                          itemBuilder:
+                                                                              (context, index) {
+                                                                            final item =
+                                                                                vehicleList[index];
+                                                                            bool
+                                                                                isChecked =
+                                                                                selectedValues.contains(item);
+                                                                            return Theme(
+                                                                              data: ThemeData(visualDensity: VisualDensity(horizontal: -4, vertical: -4)),
+                                                                              child: CheckboxListTile(
+                                                                                activeColor: AppColors.secondary_color,
+                                                                                checkColor: Colors.white,
+                                                                                controlAffinity: ListTileControlAffinity.leading,
+                                                                                title: Text(
+                                                                                  item,
+                                                                                  style: GoogleFonts.nunito(
+                                                                                    fontSize: 18,
+                                                                                    fontWeight: FontWeight.w500,
+                                                                                    color: Colors.black,
+                                                                                  ),
+                                                                                ),
+                                                                                value: isChecked,
+                                                                                onChanged: (bool? value) {
+                                                                                  setState(() {
+                                                                                    if (value!) {
+                                                                                      selectedValues.add(item);
+                                                                                      vehicles_types.add(item); // Add to your list
+                                                                                    } else {
+                                                                                      selectedValues.remove(item);
+                                                                                      vehicles_types.remove(item); // Remove from your list
+                                                                                    }
+                                                                                    vehicleController.text = selectedValues.toList().join(', ');
+                                                                                  });
+                                                                                },
+                                                                              ),
+                                                                            );
                                                                           },
                                                                         ),
-                                                                      );
-                                                                    },
+                                                                      ],
+                                                                    ),
                                                                   ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Positioned(
-                                                            top: 0,
-                                                            left: MediaQuery.sizeOf(
-                                                                        context)
-                                                                    .width *
-                                                                0.35,
-                                                            child:
-                                                                GestureDetector(
-                                                              onTap: () {
-                                                                Navigator.pop(
-                                                                    context);
-                                                              },
-                                                              child: Material(
-                                                                color: Colors
-                                                                    .transparent,
-                                                                child: Card(
-                                                                  shape:
-                                                                      StadiumBorder(),
-                                                                  elevation:
-                                                                      10.0,
+                                                                ),
+                                                                Positioned(
+                                                                  top: 0,
+                                                                  left: MediaQuery.sizeOf(
+                                                                              context)
+                                                                          .width *
+                                                                      0.35,
                                                                   child:
-                                                                      CircleAvatar(
-                                                                    radius: 30,
-                                                                    backgroundColor:
-                                                                        Colors
-                                                                            .white,
+                                                                      GestureDetector(
+                                                                    onTap: () {
+                                                                      Navigator.pop(
+                                                                          context);
+                                                                    },
                                                                     child:
-                                                                        CircleAvatar(
-                                                                      radius:
-                                                                          20,
-                                                                      backgroundColor: AppColors
-                                                                          .secondary_color
-                                                                          .withOpacity(
-                                                                              0.5),
+                                                                        Material(
+                                                                      color: Colors
+                                                                          .transparent,
                                                                       child:
-                                                                          Icon(
-                                                                        Icons
-                                                                            .close,
-                                                                        color: Colors
-                                                                            .white,
+                                                                          Card(
+                                                                        shape:
+                                                                            StadiumBorder(),
+                                                                        elevation:
+                                                                            10.0,
+                                                                        child:
+                                                                            CircleAvatar(
+                                                                          radius:
+                                                                              30,
+                                                                          backgroundColor:
+                                                                              Colors.white,
+                                                                          child:
+                                                                              CircleAvatar(
+                                                                            radius:
+                                                                                20,
+                                                                            backgroundColor:
+                                                                                AppColors.secondary_color.withOpacity(0.5),
+                                                                            child:
+                                                                                Icon(
+                                                                              Icons.close,
+                                                                              color: Colors.white,
+                                                                            ),
+                                                                          ),
+                                                                        ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ),
-                                                              ),
+                                                              ],
                                                             ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
+                                                          );
+                                                        },
+                                                      );
+                                                    },
+                                                  );
+                                                },
                                         ),
                                       ),
                                     ],
@@ -1319,7 +1289,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               SizedBox(
                                 height: 10,
                               ),
-                              Text('Additional information (if any)',
+                              Text('Additional Information (if any)',
                                   style: GoogleFonts.nunito(
                                       fontWeight: FontWeight.w500,
                                       fontSize: 14.px,
@@ -1334,45 +1304,42 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                   SizedBox(
                                     // height: 50,
                                     child: TextFormField(
-                                      textInputAction: TextInputAction.done,
-                                      initialValue: additionalInformation,
-                                       enabled: widget.isResubmit == false,
-                                      maxLines: 3,
-                                      onChanged:
-                                       (value) {
-                                        setState(() {
-                                          additionalInformation = value;
-                                        });
-                                      },
-                                      inputFormatters: [
-                                        FilteringTextInputFormatter.allow(
-                                            RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
-                                      ],
-                                      decoration: InputDecoration(
-                                        fillColor: Colors.white,
-                                        filled: true,
-                                        hintText: "Enter here...",
-                                        border: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              color: Color(0XFFC7D5FF)),
-                                        ),
-                                        enabledBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              color: Color(0XFFC7D5FF)),
-                                        ),
-                                        focusedBorder: OutlineInputBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(5),
-                                          borderSide: const BorderSide(
-                                              color: Color(0XFFC7D5FF),
-                                              width: 2),
-                                        ),
-                                      ),
-                                    ),
+  textInputAction: TextInputAction.done,
+  initialValue: additionalInformation,
+  enabled: widget.isResubmit == false, // Only editable when isResubmit is false
+  maxLines: 3,
+  onChanged: (value) {
+    setState(() {
+      additionalInformation = value;
+    });
+  },
+  inputFormatters: [
+    FilteringTextInputFormatter.allow(
+        RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+  ],
+  decoration: InputDecoration(
+    fillColor: Colors.white,
+    filled: true,
+    hintText: "Enter here...",
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(5),
+      borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(5),
+      borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(5),
+      borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+    ),
+    disabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(5),
+      borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 1.5), // Grey border for disabled state
+    ),
+  ),
+)
+
                                   ),
                                 ],
                               ),
@@ -1383,7 +1350,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 ),
                               if (widget.isResubmit != null &&
                                   widget.isResubmit!)
-                                Text('Resubmit reason (if any)',
+                                Text('Resubmit Reason (if any)',
                                     style: GoogleFonts.nunito(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14.px,
@@ -1536,7 +1503,8 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                         Radius.circular(8)),
                                     color: AppColors.secondary_color,
                                     border: Border.all(
-                                        color: AppColors.secondary_color, width: 2.0),
+                                        color: AppColors.secondary_color,
+                                        width: 2.0),
                                     boxShadow: [
                                       BoxShadow(
                                           color: Colors.black.withOpacity(0.3),
@@ -1624,7 +1592,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
     required int count,
     required VoidCallback onIncrement,
     required VoidCallback onDecrement,
-     bool? isResubmit,
+    bool? isResubmit,
   }) {
     return Column(
       children: [

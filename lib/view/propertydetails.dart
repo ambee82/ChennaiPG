@@ -19,6 +19,7 @@ import 'package:who_we/modal/addEnrollResponseModal.dart';
 import 'package:who_we/modal/nearByfacilityModal.dart';
 import 'package:who_we/modal/propertyDetailModal.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
+import 'package:who_we/modal/verificationModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
@@ -44,13 +45,14 @@ class PropertyDetails extends StatefulWidget {
   final int? verificationId;
   final bool? next;
   final String rating;
+  final VoidCallback? onRefrence;
   PropertyDetails(
       {super.key,
       required this.propertyId,
       required this.userType,
       this.verificationId,
       this.next,
-      required this.rating});
+      required this.rating, this.onRefrence});
 
   @override
   State<PropertyDetails> createState() => _PropertyDetailsState();
@@ -281,7 +283,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
     return outputDate;
   }
 
-  static Future<void> postEnrollment(
+   void postEnrollment(
       BuildContext context,
       String startDate,
       endDate,
@@ -314,6 +316,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
           backgroundColor: Colors.transparent,
           builder: (context) {
             return NewEnrollmentPreview(
+              onRefrence: widget.onRefrence,
               qrFlow: isQR,
               previewDetails: value,
               userType: 1,
@@ -344,7 +347,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
               child: Column(
                 children: [
                   Text(
-                    "This address is already associated with an existing 'home' property. Please provide a new address for this enrollment.",
+                    "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
                     style: AppTextStyles.heading14BlackMedium,
                   ),
                   SizedBox(
@@ -384,7 +387,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                   borderRadius: BorderRadius.circular(12)),
                               child: Center(
                                 child: Text(
-                                  'Proceed to change',
+                                  'Change Address',
                                   style: GoogleFonts.nunito(
                                       fontWeight: FontWeight.w500,
                                       fontSize: 20.px,
@@ -430,6 +433,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
       print(e);
     }
   }
+
+
+
 
   void _showQrCodeBottomSheet(
       BuildContext context, String qrCodeUrl, String propertyName) {
@@ -992,6 +998,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                             backgroundColor: Colors.transparent,
                             builder: (BuildContext context) {
                               return EnrollmentForm(
+                                onRefrence: widget.onRefrence,
                                 startDateController: _startDate,
                                 endDateController: _endDate,
                                 planTypeController: _planType,
@@ -2081,7 +2088,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                               icon: 'assets/funrishing1.svg',
                                               label:propertyDetail!.furnishing ==
                                                           1
-                                                      ? 'Fully'
+                                                      ? ''
                                                       : propertyDetail!
                                                                   .furnishing ==
                                                               2
@@ -2238,7 +2245,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                                     .bold),
                                                       ),
                                                       TextSpan(
-                                                        text: '/ month',
+                                                        text: '/ Month',
                                                         style: TextStyle(
                                                             color: Color(
                                                                 0XFF4D4B49),
@@ -3667,7 +3674,7 @@ class FeatureCard1 extends StatelessWidget {
                       height: 14, width: 14, color: Color(0XFFF3751C))
                   : SvgPicture.network(
                       icon,
-                      height: 16,
+                      height: 18,
                       width: 16,
                     ),
               SizedBox(width: 4),

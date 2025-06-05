@@ -143,7 +143,8 @@ class WebService {
       } 
       else if (response.statusCode == 400) {
          final Map<String, dynamic> responseData = json.decode(response.body);
-        SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
+        //SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
+         SnackBarUtils.showErrorSnackBar(context, responseData['message']);
         return LoginResponse.fromJson(responseData);
       }
       else {
@@ -151,8 +152,8 @@ class WebService {
         final Map<String, dynamic> responseData = json.decode(response.body);
         // final modal = ErrorModal.fromJson(responseData);
         // ToastUtil.show(responseData['message'], 0);
-
-        SnackBarUtils.showErrorSnackBar(context, responseData['message']);
+       SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
+        //SnackBarUtils.showErrorSnackBar(context, responseData['message']);
 
         throw Exception('Failed to login: ${response.body}');
       }
@@ -2023,8 +2024,7 @@ class WebService {
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
        Logger().d(responseData);
-        SnackBarUtils.showSuccessSnackBar(
-            context, "Enrollment re-requested successfully!");
+       
         return TenantMyEnrollments.fromJson(responseData);
       } else {
         throw Exception("error");
@@ -2193,8 +2193,8 @@ class WebService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        SnackBarUtils.showSuccessSnackBar(
-            context, "Enrollment re-requested successfully!");
+        // SnackBarUtils.showSuccessSnackBar(
+        //     context, "Enrollment re-requested successfully!");
 
         return response.statusCode;
       } else {

@@ -79,9 +79,9 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your second attempt. Ensure all details are correct. You have two attempts remaining.";
+        return "This is your 1st attempt. Ensure all details are correct. You have two attempts remaining.";
       case 2:
-        return "This is your third attempt. Ensure all details are correct. You have one attempt remaining.";
+        return "This is your 2nd attempt. Ensure all details are correct. You have one attempt remaining.";
       case 3:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:
@@ -147,7 +147,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
-                          title: 'Business name',
+                          title: 'Business Name',
                           hintText: 'Enter here...',
                           controller: bnameController,
                           keyPadType: TextInputType.name,
@@ -156,7 +156,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
-                          title: 'Business type',
+                          title: 'Business Type',
                           hintText: 'Enter here...',
                           controller: btypeController,
                           keyPadType: TextInputType.name,
@@ -165,7 +165,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
-                          title: 'Business registration number',
+                          title: 'Business Registration Number',
                           hintText: 'Enter here...',
                           controller: bnumberController,
                           keyPadType: TextInputType.streetAddress,
@@ -174,7 +174,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
-                          title: 'Additional information (if any)',
+                          title: 'Additional Information (if any)',
                           hintText: 'Enter here...',
                           controller: binfoController,
                           keyPadType: TextInputType.text,
@@ -188,7 +188,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         if (widget.isResubmit != null && widget.isResubmit!)
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: Text('Resubmit reason (if any)',
+                            child: Text('Resubmit Reason (if any)',
                                 style: AppTextStyles.stepTitle),
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)

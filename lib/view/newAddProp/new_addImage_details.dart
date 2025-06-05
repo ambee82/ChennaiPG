@@ -303,37 +303,42 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
     return Scaffold(
       backgroundColor: Color.fromARGB(255, 244, 246, 255),
       bottomNavigationBar: selectedCategory != "PG"
-          ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5.0,vertical: 30),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Checkbox(
-                    value: isChecked,
-                    checkColor: Colors.white,
-                    activeColor: AppColors.secondary_color,
-                    onChanged: (bool? value) {
-                      setState(() {
-                        isChecked = value!;
-                        if (isChecked) {
-                          //_saveForLaterUse();
-                        } else {
-                          print("getting true");
-                          //_removeLaterUse();
-                        }
-                      });
-                    },
-                  ),
-                  Flexible(
-                    child: Text(
-                      "Save for later",
-                      style: AppTextStyles.properptyType
+          ? SizedBox(
+            height: 70,
+           // color: Colors.amber,
+            child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5.0,vertical: 20),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Checkbox(
+                      value: isChecked,
+                      checkColor: Colors.white,
+                      activeColor: AppColors.secondary_color,
+                       visualDensity: VisualDensity.compact,
+                      onChanged: (bool? value) {
+                        setState(() {
+                          isChecked = value!;
+                          if (isChecked) {
+                            //_saveForLaterUse();
+                          } else {
+                            print("getting true");
+                            //_removeLaterUse();
+                          }
+                        });
+                      },
                     ),
-                  ),
-                ],
+                    Flexible(
+                      child: Text(
+                        "Save for later",
+                        style: AppTextStyles.properptyType
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            )
+          )
           : null,
       body: SingleChildScrollView(
         child: Container(
@@ -592,10 +597,18 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                         fillColor: Color.fromRGBO(217, 217, 217, 0.2),
                         filled: true,
                         hintText: "Enter here...",
-                        enabledBorder: OutlineInputBorder(
-                          borderSide: BorderSide.none,
-                          borderRadius: BorderRadius.circular(12.0),
-                        ),
+                                  border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(5),
+    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+  ),
                       ),
                     ),
                   ),

@@ -473,10 +473,10 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                      Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8),
                       child: Text(
-                      'How hovee Rent works',
+                      'How hovee Rent works?',
                       style: GoogleFonts.nunito(
                           fontWeight: FontWeight.w600,
-                          fontSize: 16.px,
+                          fontSize: 18.px,
                           color: Colors.black,
                         )
                                         ),
@@ -508,19 +508,16 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
         children: [
          RichText(
       text: TextSpan(
-        style: const TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 14,
-          color: Color(0xff50350E),
-        ),
+        style: GoogleFonts.nunito(
+              color: Color(0XFF50350E), fontSize: 14, fontWeight: FontWeight.w600),
         children: [
-          const TextSpan(text: "List Your Property. "),
+          const TextSpan(text: "List Your Property. " ),
           TextSpan(
             text: "Welcome your next tenant",
-            style: const TextStyle(
-              fontWeight: FontWeight.w400,
+            style: GoogleFonts.nunito(
+              fontWeight: FontWeight.w600,
               fontSize: 14,
-              color: Color(0xff50350E),
+              color: Color(0XFF50350E),
               decoration: TextDecoration.underline,
             ),
             recognizer: TapGestureRecognizer()
@@ -919,20 +916,13 @@ class SampleHeader extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      AnimatedTextKit(
-                        pause: Duration(milliseconds: 500),
-                        repeatForever: true,
-                        isRepeatingAnimation: true,
-                        animatedTexts: [
-                          TypewriterAnimatedText(
-                            'Search by City, Location, landmark',
-                            speed: Duration(milliseconds: 300),
-                          ),
-                        ],
-                        onTap: () {
-                          print("Tap Event");
-                        },
-                      ),
+                       Text(
+                      'Search by City or location',
+                      style: TextStyle(
+                          color: Colors.grey[500],
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500),
+                    ),
                       Container(
                         //
                         decoration: BoxDecoration(
@@ -1023,7 +1013,10 @@ class SampleHeader extends StatelessWidget {
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? AppColors.secondary_color : Colors.white,
+          color: selected ? 
+          label!='PG' ? AppColors.secondary_color 
+          :Color(0XFF3656C8) 
+          : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: selected
               ? Border.all(color: AppColors.secondary_color)

@@ -19,6 +19,7 @@ import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/viewmodal/login_view_modal.dart';
+import 'package:who_we/widgets/gifController.dart';
 import 'package:who_we/widgets/loginGifController.dart';
 
 import '../../utils/updatedToastUtils.dart';
@@ -227,7 +228,7 @@ class _LoginFormState extends State<LoginForm> {
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: Container(
         width: width * 0.9,
-        height: height * 0.72,
+        height: height * 0.73,
         //color: Colors.amber,
         child: Stack(
           children: [
@@ -236,7 +237,7 @@ class _LoginFormState extends State<LoginForm> {
               shadowColor: Colors.white,
               child: Container(
                 width: width * 0.9,
-                height: height * 0.61,
+                height: height * 0.63,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                       colors: [Colors.white, Color(0XFFE9EEFF)],
@@ -258,7 +259,7 @@ class _LoginFormState extends State<LoginForm> {
                         SizedBox(
                           height: 10,
                         ),
-                        LogoGifS(),
+                        LogoGif(),
                         SizedBox(
                           height: 20,
                         ),
@@ -476,7 +477,11 @@ class _LoginFormState extends State<LoginForm> {
                             child: RichText(
                               text: TextSpan(
                                 text: 'By continuing, you agree to our ',
-                                style: AppTextStyles.loginWith,
+                                style: GoogleFonts.nunito(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black,
+                                  ),
                                 children: [
                                   TextSpan(
                                     text: 'Terms and Conditions',
@@ -505,7 +510,7 @@ class _LoginFormState extends State<LoginForm> {
                         ),
 
                         SizedBox(
-                          height: 20,
+                          height: 30,
                         )
                       ],
                     ),

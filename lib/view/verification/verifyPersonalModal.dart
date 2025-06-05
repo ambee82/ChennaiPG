@@ -167,11 +167,11 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                             value: '${userDetails!.userDetails.email}',
                           ),
                           NewPreviewField(
-                            title: 'Phone number',
+                            title: 'Phone Number',
                             value: '${userDetails!.userDetails.mobileNo}',
                           ),
                           NewPreviewField(
-                            title: 'Door no',
+                            title: 'Door No',
                             value: '${userDetails!.address.address1}',
                           ),
                           NewPreviewField(
@@ -194,28 +194,28 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                             height: 10,
                           ),
 
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: GestureDetector(
-                              onTap: () {
-                                 Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => WebViewLoader(
-                loadUrl: helpsupport,
-                isBottomMenu: false,
-              ),
-            ),
-          );
-                              },
-                              child: Text("Need help? Contact Support",style: GoogleFonts.nunito(
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 12,
-                                      color: AppColors.secondary_color,
-                                      decoration: TextDecoration.underline
-                                    )),
-                            ),
-                          ),
+          //                 Align(
+          //                   alignment: Alignment.centerRight,
+          //                   child: GestureDetector(
+          //                     onTap: () {
+          //                        Navigator.push(
+          //   context,
+          //   MaterialPageRoute(
+          //     builder: (context) => WebViewLoader(
+          //       loadUrl: helpsupport,
+          //       isBottomMenu: false,
+          //     ),
+          //   ),
+          // );
+          //                     },
+          //                     child: Text("Need help? Contact Support",style: GoogleFonts.nunito(
+          //                             fontWeight: FontWeight.w600,
+          //                             fontSize: 12,
+          //                             color: AppColors.secondary_color,
+          //                             decoration: TextDecoration.underline
+          //                           )),
+          //                   ),
+          //                 ),
                           
                 
                         // SvgPicture.asset('assets/login_bg1.svg'),

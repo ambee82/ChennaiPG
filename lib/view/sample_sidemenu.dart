@@ -147,7 +147,7 @@ class _SideMenuState extends State<SideMenu> {
                           width: 120,
                           decoration: BoxDecoration(
                               border:
-                                  Border.all(color: AppColors.primary_color),
+                                  Border.all(color: AppColors.secondary_color),
                               // color: AppColors.primary_color,
                               borderRadius: BorderRadius.circular(12.0)),
                           child: Center(
@@ -156,7 +156,7 @@ class _SideMenuState extends State<SideMenu> {
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 20,
-                                  color: AppColors.primary_color),
+                                  color: AppColors.secondary_color),
                             ),
                           ),
                         ),
@@ -175,7 +175,7 @@ class _SideMenuState extends State<SideMenu> {
                           decoration: BoxDecoration(
                               border:
                                   Border.all(color: AppColors.secondary_color),
-                              // color: AppColors.secondary_color,
+                              color: AppColors.secondary_color,
                               borderRadius: BorderRadius.circular(12.0)),
                           child: Center(
                             child: Text(
@@ -183,7 +183,7 @@ class _SideMenuState extends State<SideMenu> {
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w500,
                                   fontSize: 20,
-                                  color: AppColors.secondary_color),
+                                  color: Colors.white),
                             ),
                           ),
                         ),
@@ -996,110 +996,110 @@ class _SideMenuState extends State<SideMenu> {
                     ),
                   ),
                 ),
-                if (widget.isOwner || widget.isTenant)
-                  Card(
-                    color: Colors.white,
-                    surfaceTintColor: Colors.white,
-                    elevation: 10.0,
-                    child: Container(
-                      width: MediaQuery.of(context).size.width * 0.8,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            Text('Change Role',
-                                style: GoogleFonts.nunito(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w400,
-                                    color: Colors.black)),
-                            InkWell(
-                              // hoverColor: Col,
-                              onTap: () => _switchTenantOrOwner(context),
-                              child: Container(
-                                padding: EdgeInsets.all(8.0),
-                                decoration: BoxDecoration(
-                                    gradient: widget.isTenant
-                                        ? LinearGradient(
-                                            colors: [
-                                              Color.fromRGBO(68, 96, 197, 1),
-                                              Color.fromRGBO(161, 216, 255, 1),
-                                            ], // Define the colors for the gradient
-                                            begin: Alignment
-                                                .topLeft, // Starting point of the gradient
-                                            end: Alignment
-                                                .bottomRight, // Ending point of the gradient
-                                          )
-                                        : LinearGradient(
-                                            colors: [
-                                              AppColors.primary_color,
-                                              AppColors.primary_color
-                                                  .withOpacity(0.5),
-                                            ], // Define the colors for the gradient
-                                            begin: Alignment
-                                                .topLeft, // Starting point of the gradient
-                                            end: Alignment
-                                                .bottomRight, // Ending point of the gradient
-                                          ),
-                                    // border: Border.all(color: AppColors.primary_color),
-                                    borderRadius: BorderRadius.circular(8.0),
-                                    boxShadow: [
-                                      BoxShadow(
-                                          offset: Offset(2, 1),
-                                          color: Colors.white,
-                                          blurRadius: 10,
-                                          spreadRadius: 1),
-                                      BoxShadow(
-                                          offset: Offset(-2, -1),
-                                          color: Colors.grey.shade300,
-                                          blurRadius: 10,
-                                          spreadRadius: 1)
-                                    ]),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    Image.asset(
-                                      "assets/icons/lender.png",
-                                      height: 18,
-                                      width: 18,
-                                    ),
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    if (widget.isTenant)
-                                      Text(
-                                        'Tenant',
-                                        style: GoogleFonts.nunito(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w700,
-                                            color: Colors.white),
-                                      )
-                                    else
-                                      Text(
-                                        'Owner',
-                                        style: GoogleFonts.nunito(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.w700,
-                                            color: Colors.white),
-                                      ),
-                                    //
-                                    SizedBox(
-                                      width: 20,
-                                    ),
-                                    Image.asset(
-                                      "assets/icons/droparrow.png",
-                                      height: 25,
-                                      width: 25,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
+                // if (widget.isOwner || widget.isTenant)
+                //   Card(
+                //     color: Colors.white,
+                //     surfaceTintColor: Colors.white,
+                //     elevation: 10.0,
+                //     child: Container(
+                //       width: MediaQuery.of(context).size.width * 0.8,
+                //       child: Padding(
+                //         padding: const EdgeInsets.symmetric(vertical: 6.0),
+                //         child: Row(
+                //           mainAxisAlignment: MainAxisAlignment.spaceAround,
+                //           children: [
+                //             Text('Change Role',
+                //                 style: GoogleFonts.nunito(
+                //                     fontSize: 16,
+                //                     fontWeight: FontWeight.w400,
+                //                     color: Colors.black)),
+                //             InkWell(
+                //               // hoverColor: Col,
+                //               onTap: () => _switchTenantOrOwner(context),
+                //               child: Container(
+                //                 padding: EdgeInsets.all(8.0),
+                //                 decoration: BoxDecoration(
+                //                     gradient: widget.isTenant
+                //                         ? LinearGradient(
+                //                             colors: [
+                //                               Color.fromRGBO(68, 96, 197, 1),
+                //                               Color.fromRGBO(161, 216, 255, 1),
+                //                             ], // Define the colors for the gradient
+                //                             begin: Alignment
+                //                                 .topLeft, // Starting point of the gradient
+                //                             end: Alignment
+                //                                 .bottomRight, // Ending point of the gradient
+                //                           )
+                //                         : LinearGradient(
+                //                             colors: [
+                //                               AppColors.primary_color,
+                //                               AppColors.primary_color
+                //                                   .withOpacity(0.5),
+                //                             ], // Define the colors for the gradient
+                //                             begin: Alignment
+                //                                 .topLeft, // Starting point of the gradient
+                //                             end: Alignment
+                //                                 .bottomRight, // Ending point of the gradient
+                //                           ),
+                //                     // border: Border.all(color: AppColors.primary_color),
+                //                     borderRadius: BorderRadius.circular(8.0),
+                //                     boxShadow: [
+                //                       BoxShadow(
+                //                           offset: Offset(2, 1),
+                //                           color: Colors.white,
+                //                           blurRadius: 10,
+                //                           spreadRadius: 1),
+                //                       BoxShadow(
+                //                           offset: Offset(-2, -1),
+                //                           color: Colors.grey.shade300,
+                //                           blurRadius: 10,
+                //                           spreadRadius: 1)
+                //                     ]),
+                //                 child: Row(
+                //                   crossAxisAlignment: CrossAxisAlignment.center,
+                //                   children: [
+                //                     Image.asset(
+                //                       "assets/icons/lender.png",
+                //                       height: 18,
+                //                       width: 18,
+                //                     ),
+                //                     SizedBox(
+                //                       width: 5,
+                //                     ),
+                //                     if (widget.isTenant)
+                //                       Text(
+                //                         'Tenant',
+                //                         style: GoogleFonts.nunito(
+                //                             fontSize: 16,
+                //                             fontWeight: FontWeight.w700,
+                //                             color: Colors.white),
+                //                       )
+                //                     else
+                //                       Text(
+                //                         'Owner',
+                //                         style: GoogleFonts.nunito(
+                //                             fontSize: 16,
+                //                             fontWeight: FontWeight.w700,
+                //                             color: Colors.white),
+                //                       ),
+                //                     //
+                //                     SizedBox(
+                //                       width: 20,
+                //                     ),
+                //                     Image.asset(
+                //                       "assets/icons/droparrow.png",
+                //                       height: 25,
+                //                       width: 25,
+                //                     ),
+                //                   ],
+                //                 ),
+                //               ),
+                //             ),
+                //           ],
+                //         ),
+                //       ),
+                //     ),
+                //   ),
                 ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
@@ -1129,7 +1129,7 @@ class _SideMenuState extends State<SideMenu> {
                                         CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "Want to Rent Out Your Property?",
+                                        "Want to rent out your property?",
                                         style: TextStyle(
                                           fontWeight: FontWeight.w600,
                                           fontSize: 14,
@@ -1157,7 +1157,7 @@ class _SideMenuState extends State<SideMenu> {
                                                 BorderRadius.circular(6),
                                           ),
                                           child: Text(
-                                            "Add Your Listing Today!",
+                                            "Add your listing today!",
                                             style: TextStyle(
                                               color: Colors.white,
                                               fontSize: 12,

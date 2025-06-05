@@ -1317,11 +1317,15 @@ class RemoveVerificationModal extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.primary_color)),
+                        border: Border.all(color: AppColors.secondary_color)),
                     child: Center(
                       child: Text(
                         "Cancel",
-                        style: AppTextStyles.subPlanName(size: 16),
+                        style: GoogleFonts.nunito(
+        fontWeight: FontWeight.w700,
+        fontSize: 16,
+        color: AppColors.secondary_color,
+      ),
                       ),
                     ),
                   ),
@@ -1336,7 +1340,7 @@ class RemoveVerificationModal extends StatelessWidget {
                     // width: ,
                     padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
-                      color: AppColors.primary_color,
+                      color: AppColors.secondary_color,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(

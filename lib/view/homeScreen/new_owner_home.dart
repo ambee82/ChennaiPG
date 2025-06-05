@@ -641,11 +641,11 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 14.0, vertical: 8),
-                      child: Text('How hovee Rent works',
+                          horizontal: 14.0, vertical: 10),
+                      child: Text('How hovee Rent works?',
                           style: GoogleFonts.nunito(
                             fontWeight: FontWeight.w600,
-                            fontSize: 16.px,
+                            fontSize: 18.px,
                             color: Colors.black,
                           )),
                     ),
@@ -682,19 +682,19 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                     children: [
                       RichText(
                         text: TextSpan(
-                          style: const TextStyle(
+                          style: GoogleFonts.nunito(
                             fontWeight: FontWeight.w600,
                             fontSize: 14,
-                            color: Color(0xff50350E),
+                            color: Color(0XFF50350E),
                           ),
                           children: [
                             const TextSpan(text: "List Your Property. "),
                             TextSpan(
                                 text: "Welcome your next tenant",
-                                style: const TextStyle(
+                                style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14,
-                                  color: Color(0xff50350E),
+                                  color: Color(0XFF50350E),
                                   decoration: TextDecoration.underline,
                                 ),
                                 recognizer: TapGestureRecognizer()

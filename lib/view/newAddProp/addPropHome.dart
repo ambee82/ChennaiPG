@@ -279,16 +279,16 @@ class _AddPropHomeState extends State<AddPropHome> {
                             ),
                           ),
                         ),
-                        currentIndex != 4
-                            ? Positioned(
-                                bottom: 30,
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 8.0),
-                                  child:
-                                      SvgPicture.asset('assets/login_bg1.svg'),
-                                ))
-                            : SizedBox.shrink(),
+                        // currentIndex != 4
+                        //     ? Positioned(
+                        //         bottom: 30,
+                        //         child: Padding(
+                        //           padding: const EdgeInsets.symmetric(
+                        //               horizontal: 8.0),
+                        //           child:
+                        //               SvgPicture.asset('assets/login_bg1.svg'),
+                        //         ))
+                        //     : SizedBox.shrink(),
                         Align(
                           alignment: Alignment.bottomCenter,
                           // bottom: 0,
@@ -517,7 +517,7 @@ class SubmittedModel extends StatelessWidget {
                     height: 20,
                   ),
                   Text(
-                    'Thanks for submitting your details.',
+                    'Thanks for submitting!',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w500,
@@ -528,18 +528,18 @@ class SubmittedModel extends StatelessWidget {
                   SizedBox(
                     height: 20,
                   ),
-                  Text(
-                    'Your Property Is Live for Review!',
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 20.px,
-                      color: Colors.black,
-                    ),
-                  ),
-                  SizedBox(
-                    height: 10,
-                  ),
+                  // Text(
+                  //   'Your Property Is Live for Review!',
+                  //   textAlign: TextAlign.center,
+                  //   style: GoogleFonts.nunito(
+                  //     fontWeight: FontWeight.w500,
+                  //     fontSize: 20.px,
+                  //     color: Colors.black,
+                  //   ),
+                  // ),
+                  // SizedBox(
+                  //   height: 10,
+                  // ),
                   // Text('Thank You',
                   //     style: GoogleFonts.nunito(
                   //         fontWeight: FontWeight.w500,

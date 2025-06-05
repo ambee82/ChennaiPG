@@ -489,7 +489,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         child: InputTextField(
                           prefixtext: '₹',
                           hintText: '',
-                          surfixText: "/month",
+                          surfixText: "/Month",
                           keyboardType: TextInputType.number,
                           controller: rentController,
                           prefix: true,
@@ -559,7 +559,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           keyboardType: TextInputType.number,
                           controller: maintenanceController,
                           prefix: true,
-                          surfixText: "/month",
+                          surfixText: "/Month",
                           onlyNumbers: true,
                         ),
                       ),

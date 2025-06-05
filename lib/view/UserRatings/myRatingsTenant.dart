@@ -266,7 +266,8 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                               child: Text(' See all',
                                   //textScaler: TextScaler.linear(1.20),
                                   style: GoogleFonts.nunito(
-                                      fontWeight: FontWeight.w700,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 16,
                                       color: AppColors.secondary_color)),
                             )
                           ],
@@ -360,46 +361,46 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                          ),
                         ]),
 
-                        // Padding(
-                        //   padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                        //   child: Container(
-                        //     margin: EdgeInsets.symmetric(vertical: 16),
-                        //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        //     decoration: BoxDecoration(
-                        //       color: Color(0xFFFFF3E0), // light orange background
-                        //       borderRadius: BorderRadius.circular(40), // pill shape
-                        //     ),
-                        //     child: Row(
-                        //       mainAxisSize: MainAxisSize.min,
-                        //       children: [
-                        //         // Icon circle
-                        //         Container(
-                        //           width: 36,
-                        //           height: 36,
-                        //           decoration: BoxDecoration(
-                        //             color: Color(0xFFFF9E14), // orange icon background
-                        //             shape: BoxShape.circle,
-                        //           ),
-                        //           child: Center(
-                        //             child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
-                        //           ),
-                        //         ),
-                        //         SizedBox(width: 12),
-                        //         // Text
-                        //         Expanded(
-                        //           child: Text(
-                        //             'Next quarter rating (Q2) will open on Mar 21, 2025',
-                        //             style: TextStyle(
-                        //               fontSize: 13,
-                        //               fontWeight: FontWeight.bold,
-                        //               color: Colors.black,
-                        //             ),
-                        //           ),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ),
-                        // )
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                          child: Container(
+                            margin: EdgeInsets.symmetric(vertical: 16),
+                            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            decoration: BoxDecoration(
+                              color: Color(0xFFFFF3E0), // light orange background
+                              borderRadius: BorderRadius.circular(40), // pill shape
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Icon circle
+                                Container(
+                                  width: 36,
+                                  height: 36,
+                                  decoration: BoxDecoration(
+                                    color: Color(0xFFFF9E14), // orange icon background
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Center(
+                                    child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
+                                  ),
+                                ),
+                                SizedBox(width: 12),
+                                // Text
+                                Expanded(
+                                  child: Text(
+                                    'Next quarter rating (Q2) will open on Mar 21, 2025',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
 
                     ],
                   ),

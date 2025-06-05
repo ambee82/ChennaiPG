@@ -63,7 +63,7 @@ class _SwitchToState extends State<SwitchTo> {
             SizedBox(
               height: 10,
             ),
-            Text('Who are you?',
+            Text('Let us know who you are',
                 style: AppTextStyles.selectRole,),
             SizedBox(
               height: 10,

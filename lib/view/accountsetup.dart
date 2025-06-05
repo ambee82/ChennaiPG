@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -421,16 +422,16 @@ class _AccountSetUpState extends State<AccountSetUp> {
                 ),
                 child: Row(
                   children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12.0),
-                      child: Image.asset(
-                          'assets/updatedIcons/Whowe_curvededge.png'),
-                    ),
-                    SizedBox(
-                      width: 6,
-                    ),
-                    Image.asset(
-                      'assets/updatedIcons/hovee.png',
+                    // ClipRRect(
+                    //   borderRadius: BorderRadius.circular(12.0),
+                    //   child: Image.asset(
+                    //       'assets/updatedIcons/Whowe_curvededge.png'),
+                    // ),
+                    // SizedBox(
+                    //   width: 6,
+                    // ),
+                    SvgPicture.asset(
+                       'assets/hovee Rent complete logo.svg',
                       height: 60,
                       width: 97,
                     ),

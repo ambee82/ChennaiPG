@@ -33,7 +33,7 @@ class _LogoGifState extends State<LogoGif> with TickerProviderStateMixin {
         // !gifCompleted
         //         ?
         Gif(
-      image: AssetImage('assets/logo/hovee_rent_ V2.gif'),
+      image: AssetImage('assets/hovee Rent loader.gif'),
       height: 50,
       width: 150,
 
@@ -43,7 +43,8 @@ class _LogoGifState extends State<LogoGif> with TickerProviderStateMixin {
       duration: const Duration(seconds: 3),
       autostart: Autostart.no,
       placeholder: (context) => SvgPicture.asset(
-        'assets/logo/hovee_rent_Logo.svg',
+        'assets/hovee Rent complete logo.svg',
+        //'assets/hovee Rent loader.svg',
         width: 130,
         height: 40,
       ),

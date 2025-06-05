@@ -432,6 +432,11 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     );
   }
 
+  void _refreshVerification() {
+  _verificationFuture = getVerificationLists(1, tabIndex);
+  setState(() {});
+}
+
   Widget _buildGridOptions() {
     return GridView.builder(
       padding: EdgeInsets.symmetric(horizontal: 10),

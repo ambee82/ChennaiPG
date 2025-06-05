@@ -173,20 +173,25 @@ class _RatingProfileState extends State<RatingProfile> {
                   children: [
                     Text("${widget.name}",
                         style: GoogleFonts.nunito(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black
                         )),
                           RichText(
                           text: TextSpan(
                             children: [
                               TextSpan(
                                 text: "ID : ",
-                                style: AppTextStyles.wowId()
+                                style:GoogleFonts.nunito(
+        fontWeight: FontWeight.w400,
+        fontSize: 16,
+        color: Colors.black,
+      )
                               ),
                               TextSpan(
                                 text: "${widget.wowId}",
                                     style: GoogleFonts.nunito(
-                          fontSize: 13,
+                          fontSize: 16,
                           color: Colors.grey[600],
                         )
                               ),
@@ -223,7 +228,7 @@ class _RatingProfileState extends State<RatingProfile> {
                    SizedBox(height: 8),
               Text('${widget.ratedUser} Ratings',
                   style: GoogleFonts.nunito(
-                    fontSize: 13,
+                    fontSize: 14,
                     color: Colors.grey[600],
                   )),
                 ],
@@ -234,13 +239,13 @@ class _RatingProfileState extends State<RatingProfile> {
 
           SizedBox(height: 12),
 
-          // Description
+         // Description
           Align(
             alignment: Alignment.centerLeft,
             child: Text(
               "Happy customer reward tracker",
               style: GoogleFonts.nunito(
-                  fontSize: 14, fontWeight: FontWeight.w500),
+                  fontSize: 16, fontWeight: FontWeight.w500),
             ),
           ),
 
@@ -338,7 +343,7 @@ class _RatingProfileState extends State<RatingProfile> {
               ),
             ],
           ),
-       SizedBox(height: 8),
+      SizedBox(height: 8),
           ],
       ),
     );

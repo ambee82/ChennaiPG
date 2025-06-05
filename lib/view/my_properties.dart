@@ -171,9 +171,9 @@ class _MyPropertiesState extends State<MyProperties>
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 10,horizontal: 6),
+                        padding: EdgeInsets.symmetric(vertical: 10,horizontal: 16),
                         child: Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             TabBarUtils(
                               onTabSelected: (int index) {
@@ -190,33 +190,33 @@ class _MyPropertiesState extends State<MyProperties>
                               // icon_02: 'assets/icons/hovee_rent_address.svg',
                               currentIndex: selectedIndex + 1,
                             ),
-                            GestureDetector(
-                          onTap: () {
-                            //filterDialog(context);
-                          },
-                          child: Container(
-                            padding: EdgeInsets.all(5),
-                            //width: 50,
-                            height: ScreenUtils.calculateHeightPercentage(
-                                context, 338),
-                            decoration: BoxDecoration(
-                              //color:  AppColors.secondary_color,
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
-                                color:
-                                    AppColors.secondary_color.withOpacity(.5),
-                                width: 1,
-                              ),
-                            ),
-                            child:
-                                //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
-                                SvgPicture.asset(
-                              'assets/filter.svg',
-                              // height: 30,
-                              width: 30,
-                            ),
-                          ),
-                        ),
+                        //     GestureDetector(
+                        //   onTap: () {
+                        //     //filterDialog(context);
+                        //   },
+                        //   child: Container(
+                        //     padding: EdgeInsets.all(5),
+                        //     //width: 50,
+                        //     height: ScreenUtils.calculateHeightPercentage(
+                        //         context, 338),
+                        //     decoration: BoxDecoration(
+                        //       //color:  AppColors.secondary_color,
+                        //       borderRadius: BorderRadius.circular(10),
+                        //       border: Border.all(
+                        //         color:
+                        //             AppColors.secondary_color.withOpacity(.5),
+                        //         width: 1,
+                        //       ),
+                        //     ),
+                        //     child:
+                        //         //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                        //         SvgPicture.asset(
+                        //       'assets/filter.svg',
+                        //       // height: 30,
+                        //       width: 30,
+                        //     ),
+                        //   ),
+                        // ),
                           ],
                         ),
                       ),
@@ -472,9 +472,20 @@ class _MyPropertiesState extends State<MyProperties>
                             title1: 'Are you sure you want to stop',
                             title2: '\nthis property from being live?',
                             subtitle: 'subtitle',
-                            btnName: 'Yes',
+                            btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            // onTap2: () => Navigator.of(context).pop(true),
+                            icon: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                            ),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
                               await WebService.deActivateProperty(home.id!)
                                   .then((value) {
                                 if (value == 200) {
@@ -487,17 +498,6 @@ class _MyPropertiesState extends State<MyProperties>
                                               )));
                                 }
                               });
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "No",
-                            onTap2: () {
-                              Navigator.pop(context);
                             },
                           );
                         });
@@ -525,10 +525,21 @@ class _MyPropertiesState extends State<MyProperties>
                             title1: 'Are you sure you want to',
                             title2: '\nMake this property live?',
                             subtitle: 'subtitle',
-                            btnName: 'Yes',
+                            btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
                               // Navigator.of(context).pop();
+                              Navigator.pop(context);
+                            },
+                            // onTap2: () => Navigator.of(context).pop(true),
+                            icon: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                            ),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
                               int value =
                                   await WebService.activateProperty(home.id!,context);
                                
@@ -541,17 +552,6 @@ class _MyPropertiesState extends State<MyProperties>
                                               tabs: 0,
                                             )));
                               }
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "No",
-                            onTap2: () {
-                              Navigator.pop(context);
                             },
                           );
                         });
@@ -763,10 +763,21 @@ class _MyPropertiesState extends State<MyProperties>
                             title1: 'Are you sure you want to stop',
                             title2: '\nThis property from being live?',
                             subtitle: 'subtitle',
-                            btnName: 'Yes',
+                            btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
-                              await WebService.deActivateProperty(
+                               Navigator.pop(context);
+                            },
+                            // onTap2: () => Navigator.of(context).pop(true),
+                            icon: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                            ),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
+                             await WebService.deActivateProperty(
                                       commercial.id!)
                                   .then((value) {
                                 if (value == 200) {
@@ -779,17 +790,6 @@ class _MyPropertiesState extends State<MyProperties>
                                               )));
                                 }
                               });
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "No",
-                            onTap2: () {
-                              Navigator.pop(context);
                             },
                           );
                         });
@@ -806,10 +806,21 @@ class _MyPropertiesState extends State<MyProperties>
                             title1: 'Are you sure you want to',
                             title2: '\nmake this property live?',
                             subtitle: 'subtitle',
-                            btnName: 'Yes',
+                            btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
                               // Navigator.of(context).pop();
+                               Navigator.pop(context);
+                            },
+                            // onTap2: () => Navigator.of(context).pop(true),
+                            icon: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                            ),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
                               int value = await WebService.activateProperty(
                                   commercial.id!,context);
 
@@ -822,17 +833,6 @@ class _MyPropertiesState extends State<MyProperties>
                                               tabs: 1,
                                             )));
                               }
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "No",
-                            onTap2: () {
-                              Navigator.pop(context);
                             },
                           );
                         });
@@ -941,7 +941,7 @@ class _MyPropertiesState extends State<MyProperties>
                   city: payingGuest.location!.city ?? "",
                   sqft: payingGuest.pgRent.isEmpty
                       ? ""
-                      : "₹${payingGuest.pgRent.first..split('-')[0]} /month",
+                      : "₹${payingGuest.pgRent.first..split('-')[0]} /Month",
                   propertyStatus: payingGuest.status!,
                   propertyType: payingGuest.roomCategory.join(',').toString(),
                   draftstep: payingGuest.draftstep!,
@@ -1047,9 +1047,20 @@ class _MyPropertiesState extends State<MyProperties>
                             title1: 'Are you sure you want to stop',
                             title2: '\nThis property from being live?',
                             subtitle: 'subtitle',
-                            btnName: 'Yes',
+                            btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
+                              Navigator.pop(context);
+                            },
+                            // onTap2: () => Navigator.of(context).pop(true),
+                            icon: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                            ),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
                               await WebService.deActivateProperty(
                                       payingGuest.id!)
                                   .then((value) {
@@ -1063,17 +1074,6 @@ class _MyPropertiesState extends State<MyProperties>
                                               )));
                                 }
                               });
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "No",
-                            onTap2: () {
-                              Navigator.pop(context);
                             },
                           );
                         });
@@ -1090,11 +1090,22 @@ class _MyPropertiesState extends State<MyProperties>
                             title1: 'Are you sure you want to',
                             title2: '\nmake this property live?',
                             subtitle: 'subtitle',
-                            btnName: 'Yes',
+                            btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
                               // Navigator.of(context).pop();
-                              int value = await WebService.activateProperty(
+                             Navigator.pop(context);
+                            },
+                            // onTap2: () => Navigator.of(context).pop(true),
+                            icon: Icon(
+                              Icons.check,
+                              color: Colors.white,
+                            ),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
+                               int value = await WebService.activateProperty(
                                   payingGuest.id!,context);
 
                               if (value == 200) {
@@ -1106,17 +1117,6 @@ class _MyPropertiesState extends State<MyProperties>
                                               tabs: 2,
                                             )));
                               }
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "No",
-                            onTap2: () {
-                              Navigator.pop(context);
                             },
                           );
                         });
@@ -1223,13 +1223,14 @@ class DeleteConfirmationDialog extends StatelessWidget {
             height: 50,
             width: 70,
             decoration: BoxDecoration(
-                color: AppColors.primary_color,
+                color: Colors.white,
+                border: Border.all(color: AppColors.secondary_color),
                 borderRadius: BorderRadius.circular(8)),
             child: Center(
               child: Text(
                 'No',
                 style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500, color: Colors.white),
+                    fontWeight: FontWeight.w500, color: AppColors.secondary_color),
               ),
             ),
           ),

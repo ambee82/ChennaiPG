@@ -358,7 +358,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         .length >
                                     0)
                               NewPreviewField(
-                                title: "Vehicle type ",
+                                title: "Vehicles Owned",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['types_of_vehicle'].join(', ')}",
                               ),
