@@ -874,7 +874,7 @@ class SampleHeader extends StatelessWidget {
                           ),
                         )),
                     SizedBox(
-                      width: 5,
+                      width: 3,
                     ),
                     LogoGif()
                   ],

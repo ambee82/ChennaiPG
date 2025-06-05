@@ -358,9 +358,9 @@ class _AddPropHomeState extends State<AddPropHome> {
                               elevation: 10.0,
                               child: Container(
                                 height: 53,
-                                width: 130,
+                                width: 150,
                                 padding: EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 0),
+                                    horizontal: 12, vertical: 0),
                                 decoration: BoxDecoration(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(8)),

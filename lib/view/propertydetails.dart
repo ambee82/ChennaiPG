@@ -1834,7 +1834,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                               ),
                                         if (propertyDetail!.size != null)
                                           Text(
-                                              "Built-up Area : ${propertyDetail!.size!.replaceAll("sqft", "Sq.ft")}",
+                                              "Built-up Area : ${propertyDetail!.size!}",
                                               style: TextStyle(
                                                   fontWeight: FontWeight.bold,
                                                   color: Colors.black,
@@ -2073,7 +2073,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                           children: [
                                           FeatureCardCommerical(
                                                     icon:'assets/sqft.svg' ,
-                                                    label: "${propertyDetail!.size!.replaceAll('sqft', '').trim()}",
+                                                    label: "${propertyDetail!.size!}",
                                                     type: "Sq.ft",
                                                   ),
                                            SizedBox(width: 2),
@@ -3752,11 +3752,11 @@ class FeatureCardCommerical extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 12.px, color: Colors.black,fontWeight: FontWeight.bold)):SizedBox.shrink(),
-          Text(type, 
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(fontSize: 10.px, color: Colors.black,fontWeight: FontWeight.bold)),
+          // Text(type, 
+          // textAlign: TextAlign.center,
+          // maxLines: 2,
+          // overflow: TextOverflow.ellipsis,
+          // style: TextStyle(fontSize: 10.px, color: Colors.black,fontWeight: FontWeight.bold)),
         ],
       ),
     );

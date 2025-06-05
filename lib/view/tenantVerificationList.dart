@@ -597,11 +597,11 @@ class _VerificationTenantListScreenState
                                     ),
                                     onEnroll: () => Get.to(
                                       PropertyDetails(
-                                          onRefrence: () {
-                                            _verificationFuture =
-                                                getVerificationLists(
-                                                    homeFilterIndex, tabIndex);
-                                          },
+                                          // onRefrence: () {
+                                          //   _verificationFuture =
+                                          //       getVerificationLists(
+                                          //           homeFilterIndex, tabIndex);
+                                          // },
                                           next: true,
                                           propertyId: verificationItem
                                               .verification!.propertyId!,

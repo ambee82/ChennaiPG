@@ -378,8 +378,9 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   ];
 
   String selectedTab = "Home";
+  int selectedTabIndex = 1;
 
-  void _onTabTap(String label) {
+  void _onTabTap(String label,int index) {
     if (label != "Home") {
       // Navigator.push(
       //     context,
@@ -388,6 +389,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
     }
     setState(() {
       selectedTab = label;
+      selectedTabIndex = index;
     });
   }
 
@@ -568,6 +570,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                         builder: (context) => PropertyListing(
                           userType: 1,
                           currentlocation: cityName!,
+                          selectedtab: selectedTabIndex,
                         ),
                       ),
                     );
@@ -1216,7 +1219,7 @@ class SampleHeader extends StatelessWidget {
   final String? Subname, colorCode, image;
   final Map<String, dynamic>? verificationCount;
   final String selectedTab;
-  final Function(String) onTabTap;
+  final Function(String,int) onTabTap;
   @override
   Widget build(BuildContext context) {
     double roundedValue;
@@ -1264,7 +1267,7 @@ class SampleHeader extends StatelessWidget {
                           ),
                         )),
                     SizedBox(
-                      width: 5,
+                      width: 3,
                     ),
                     LogoGif()
                   ],
@@ -1338,19 +1341,19 @@ class SampleHeader extends StatelessWidget {
                   image: 'assets/Home_Icon_before_selection.svg',
                     label: "Home",
                     selected: selectedTab == "Home",
-                    onTap: () => onTabTap("Home"),
+                    onTap: () => onTabTap("Home",1),
                   ),
                   _buildTab(
                     image: 'assets/Commercial_Icon_before_selection.svg',
                     label: "Commercial",
                     selected: selectedTab == "Commercial",
-                    onTap: () => onTabTap("Commercial"),
+                    onTap: () => onTabTap("Commercial",2),
                   ),
                   _buildTab(
                     image: 'assets/PG_Icon_before_selection.svg',
                     label: "PG",
                     selected: selectedTab == "PG",
-                    onTap: () => onTabTap("PG"),
+                    onTap: () => onTabTap("PG",3),
                   ),
                 ],
               ),
@@ -1361,8 +1364,8 @@ class SampleHeader extends StatelessWidget {
             InkWell(
               onTap: searchOnTap,
               child: Container(
-                height: 60,
-                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                height: 50,
+                padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
                   color: Colors.white,
@@ -1408,18 +1411,15 @@ class SampleHeader extends StatelessWidget {
                       //
                       decoration: BoxDecoration(
                         color: AppColors.secondary_color,
-                        borderRadius: BorderRadius.circular(4),
+                        borderRadius: BorderRadius.circular(6),
                       ),
-                      padding: EdgeInsets.all(5),
-                      child: Transform.scale(
-                        scale: 1,
-                        child: SvgPicture.asset(
-                          'assets/sidemenu/Search icon.svg',
-                          height: 24,
-                          width: 24,
-                          color: Colors.white,
-                          // You can use this to color the SVG, if needed
-                        ),
+                      padding: EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+                      child: SvgPicture.asset(
+                        'assets/sidemenu/Search icon.svg',
+                        height: 30,
+                        width: 30,
+                        color: Colors.white,
+                        // You can use this to color the SVG, if needed
                       ),
                     )
                     // Image.asset(

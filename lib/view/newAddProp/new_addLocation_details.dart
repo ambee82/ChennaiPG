@@ -1316,8 +1316,8 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
   TextEditingController searchController = TextEditingController();
 
   String? selectedCategory;
-  double latitudeL = 0.0;
-  double longitudeL = 0.0;
+  double latitudeL = 11.1271;
+  double longitudeL = 78.6569;
   int? propertyId;
  Marker? marker;
  late GoogleMapController mapController;
@@ -1355,7 +1355,7 @@ void _onMapCreated(GoogleMapController controller) {
   @override
   void initState() {
     super.initState();
-    if (!widget.isresubmit!) _getLocation();
+    // if (!widget.isresubmit!) _getLocation();
     getSource();
   }
 
@@ -1510,6 +1510,8 @@ void _onMapCreated(GoogleMapController controller) {
   void getSource() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     int? propertyid = await prefs.getInt('property_id');
+    mapController
+        .animateCamera(CameraUpdate.newLatLng(LatLng(latitudeL, longitudeL)));
     setState(() {
       propertyId = propertyid;
     });
@@ -1628,6 +1630,27 @@ void _onMapCreated(GoogleMapController controller) {
                       onTapped: showRememberList,
                       padding: 12,
                     ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 10),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              _getLocation();
+                            },
+                            child: Text("Use my current location",
+                                style: GoogleFonts.nunito(
+                                    fontSize: 10,
+                                    decoration: TextDecoration.underline,
+                                    
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.secondary_color)),
+                          ),
+                        ],
+                      ),
+                    ),
+
                    // SizedBox(height: 10),
                      placesAutoCompleteTextField(),
                     // Padding(

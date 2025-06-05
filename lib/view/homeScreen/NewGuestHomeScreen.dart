@@ -779,7 +779,7 @@ class SampleHeader extends StatelessWidget {
                       ),
                     )),
                 SizedBox(
-                  width: 5,
+                  width: 3,
                 ),
                 LogoGif(),
               ],
@@ -893,7 +893,7 @@ class SampleHeader extends StatelessWidget {
               child: InkWell(
                 onTap: searchOnTap,
                 child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.white,
