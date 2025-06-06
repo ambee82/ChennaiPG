@@ -60,7 +60,7 @@ class SearchContainerState extends State<SearchContainer> {
           hintText: "Search by City or location",
           hintStyle: GoogleFonts.nunito(
             color: Colors.black,
-            fontSize: 12,
+            fontSize: 14,
             fontWeight: FontWeight.w400
           ),
           border: InputBorder.none,

@@ -1287,13 +1287,13 @@ class RemoveVerificationModal extends StatelessWidget {
           SizedBox(
             height: 15,
           ),
-          Text(
-            'Rating confirmation',
-            style: AppTextStyles.heading18,
-          ),
-          SizedBox(
-            height: 10,
-          ),
+          // Text(
+          //   'Rating confirmation',
+          //   style: AppTextStyles.heading18,
+          // ),
+          // SizedBox(
+          //   height: 10,
+          // ),
           Text(
             'Are you sure you want to submit this rating?',
             textAlign: TextAlign.center,

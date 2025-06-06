@@ -676,7 +676,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         next: true,
                                         propertyId: verificationItem
                                             .verification!.propertyId!,
-                                        userType: 1, rating: 0.toString()
+                                        userType: 0, rating: 0.toString()
                                       ),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
@@ -888,18 +888,6 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         if (verificationItem.verification!
                                                 .property!.view_status ==
                                             true) {
-                                          // Show snackbar or toast if button should be hidden
-                                          // modals.showCustomBottomSheet(
-                                          //   title: verificationItem.verification!
-                                          //           .property!.message ??
-                                          //       '',
-                                          //   message: '',
-                                          //   imagePath:
-                                          //       "assets/sampleUse/sucess_tick.png",
-                                          //   onConfirm: () {
-
-                                          //   },
-                                          // );
                                           SnackBarUtils.showErrorSnackBar(
                                               context,
                                               verificationItem.verification!
@@ -956,6 +944,16 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         }
                                       },
                                       onReject: () async {
+                                        if (verificationItem.verification!
+                                                .property!.view_status ==
+                                            true) {
+                                          SnackBarUtils.showErrorSnackBar(
+                                              context,
+                                              verificationItem.verification!
+                                                      .property!.message ??
+                                                  '');
+                                          return; // Exit early
+                                        } else {
                                         var status;
                                         String? reason =
                                             await _showRejectionReasonDialog(
@@ -980,8 +978,19 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                             // );
                                           }
                                         }
+                                        }
                                       },
                                       onRejectPermanently: () async {
+                                        if (verificationItem.verification!
+                                                .property!.view_status ==
+                                            true) {
+                                          SnackBarUtils.showErrorSnackBar(
+                                              context,
+                                              verificationItem.verification!
+                                                      .property!.message ??
+                                                  '');
+                                          return; // Exit early
+                                        } else {
                                         var status;
                                         String? reason =
                                             await _showRejectionReasonDialog(
@@ -1006,6 +1015,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                               ),
                                             );
                                           }
+                                        }
                                         }
                                       },
                                       onEnroll: () {

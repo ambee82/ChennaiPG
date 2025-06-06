@@ -105,7 +105,7 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
   ),
                 fillColor: Colors.white,
                 filled: true,
-                hintText: "--- Select ---",
+                hintText: "Select",
                 suffixIcon: Icon(Icons.keyboard_arrow_down, color: Color(0XFFC7D5FF),),
               ),
               readOnly: true,
@@ -495,7 +495,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                     children: selectedValues.isEmpty
                         ? [
                             Text(
-                              "--- Select ---",
+                              "Select",
                               style:AppTextStyles.dropDownValue()
                             ),
                             SizedBox(

@@ -499,7 +499,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 height: 3,
                               ),
                               const Text(
-                                "View preview info",
+                                "View Property Info",
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: AppColors.secondary_color,

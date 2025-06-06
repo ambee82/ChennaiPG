@@ -187,26 +187,26 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                   value: "${widget.previewDetails.data!.tenantdetails!.email}",
                 ),
                 NewPreviewField(
-                  title: "Phone number",
+                  title: "Phone Number",
                   value:
                       "${widget.previewDetails.data!.tenantdetails!.mobileNo}",
                 ),
                 ////home
                 if (widget.isHome || widget.category == "PG")
                   NewPreviewField(
-                    title: "Employment status",
+                    title: "Employment Status",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.jobStatus}",
                   ),
                 if (widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Occupant type",
+                    title: "Occupant Type",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.occupantType}",
                   ),
                 if (widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "No of adults",
+                    title: "No Of Adults",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsAdults}",
                   ),
@@ -221,7 +221,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                             .noOfOccupantsKids! >
                         0)
                   NewPreviewField(
-                    title: "No of kids",
+                    title: "No Of Kids",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsKids}",
                   ),
@@ -233,7 +233,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 //   ),
                 if (widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Food preference",
+                    title: "Food Preference",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.dietaryPreference}",
                   ),
@@ -250,13 +250,13 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                   ),
                 if (!widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Business name",
+                    title: "Business Name",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.companyName}",
                   ),
                 if (!widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Business type",
+                    title: "Business Type",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.companyType}",
                   ),
@@ -273,7 +273,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                   ),
                 if (widget.category == "PG")
                   NewPreviewField(
-                    title: "Room type",
+                    title: "Room Type",
                     value: widget.selectedRoomCatyegory != null &&
                             widget.selectedRoomCatyegory!.isNotEmpty
                         ? widget.selectedRoomCatyegory!

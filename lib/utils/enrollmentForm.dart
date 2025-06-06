@@ -425,7 +425,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                   if (widget.propertyCategory == "PG")
                     NewverifyFormField(
                       titleColor: Colors.black,
-                      title: 'Room type', // add result to occupantType var
+                      title: 'Room Type', // add result to occupantType var
                       isMandatory: true,
                       list: widget.roomCategory,
                       controller: widget.selectedRoomCategory!,

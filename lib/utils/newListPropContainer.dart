@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get_connect/http/src/utils/utils.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -505,10 +506,10 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                    widget.selectedTab == 1?
                                   FeatureCard1(
                                     title: 'Bed rooms',
-                                      icon: Icons.bed_outlined,
+                                      icon: 'assets/bed.svg',
                                       label: '${widget.bedrooms}'):SizedBox.shrink(),
                                   SizedBox(
-                                    width: 10,
+                                    width: 4,
                                   ),
                                 //  if( widget.selectedTab == 2)
                                 //   FeatureCard(
@@ -520,7 +521,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                   widget.category=='PG'
                                       ? SizedBox.shrink()
                                       : FeatureCard(
-                                          icon: Icons.home,
+                                          icon: 'assets/furniching.svg',
                                           label: widget.furinishing == 1
                                               ? 'Furnished'
                                               : widget.furinishing == 2
@@ -803,7 +804,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
 }
 
 class FeatureCard extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String label;
   final String? title;
   const FeatureCard({required this.icon, required this.label,this.title});
@@ -825,7 +826,11 @@ class FeatureCard extends StatelessWidget {
                   color: Colors.black,
                   fontWeight: FontWeight.bold)),
           SizedBox(width: 4),
-          Icon(icon, size: 18, color: Colors.orange),
+           SvgPicture.asset(
+                      icon,
+                      height: 20,
+                      width: 20,
+                    ),
         ],
       ),
     );
@@ -834,7 +839,7 @@ class FeatureCard extends StatelessWidget {
 
 
 class FeatureCard1 extends StatelessWidget {
-  final IconData icon;
+  final String icon;
   final String label;
   final String? title;
   const FeatureCard1({required this.icon, required this.label,this.title});
@@ -857,7 +862,11 @@ class FeatureCard1 extends StatelessWidget {
                   color: Colors.black,
                   fontWeight: FontWeight.bold)),
           SizedBox(width: 4),
-          Icon(icon, size: 18, color: Colors.orange),
+           SvgPicture.asset(
+                      icon,
+                      height: 20,
+                      width: 20,
+                    ),
         ],
       ),
     );

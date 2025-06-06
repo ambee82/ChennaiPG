@@ -487,7 +487,7 @@ class _LoginFormState extends State<LoginForm> {
                                     text: 'Terms and Conditions',
                                     style: GoogleFonts.nunito(
                                       fontSize: 13.0,
-                                      color: Color(0XFF91A9FF),
+                                      color: Color(0XFF3659D7),
                                       decoration: TextDecoration.underline,
                                     ),
                                     recognizer: TapGestureRecognizer()

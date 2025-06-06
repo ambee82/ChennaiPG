@@ -15,10 +15,14 @@ class CustomLoader extends StatelessWidget {
       child: Center(
         child:    ClipRRect(
                     borderRadius: BorderRadius.circular(12.0),
-                    child: Image.asset(
-                      'assets/updatedIcons/Whowe_curvededge.png',
-                      height: 70,
+                    child: 
+                    Image.asset(
+                      'assets/hovee Rent app logo.png',
+                      height: 75,
                     ),
+          //           SvgPicture.asset(
+          // height: 40,
+          // 'assets/hovee Rent complete logo.svg',)
                   ),
         // child: SizedBox(
           

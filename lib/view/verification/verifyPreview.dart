@@ -112,13 +112,13 @@ class _VerifyPreviewState extends State<VerifyPreview>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     setState(() {
-      vehicleController.text = "--select--";
-      dietController.text = "--select--";
-      physicalChallengeController.text = "--select--";
-      jobStatusController.text = "--select--";
-      occupantTypeController.text = "--select--";
-      roomCategoryController.text = "--select--";
-      genderController.text = "--select--";
+      vehicleController.text = "select";
+      dietController.text = "select";
+      physicalChallengeController.text = "select";
+      jobStatusController.text = "select";
+      occupantTypeController.text = "select";
+      roomCategoryController.text = "select";
+      genderController.text = "select";
     });
     print("getting category add verification===>${widget.category}");
     if (widget.category != null && widget.category == "PG") getSourcedata();

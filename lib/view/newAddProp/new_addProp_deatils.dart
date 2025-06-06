@@ -1890,7 +1890,7 @@ class _SaveLaterContainerState extends State<SaveLaterContainer> {
                       _isButtonDisabled ? Colors.grey : Colors.white,
                   border: Border.all(
                     width: 1.5,
-                    color: AppColors.secondary_color,
+                    color: Color(0XFF082693),
                   ),
                   ),
               child: Center(
@@ -1898,20 +1898,20 @@ class _SaveLaterContainerState extends State<SaveLaterContainer> {
                   'Import from existing listing',
                   style: GoogleFonts.nunito(
     fontSize: 16,
-    color: AppColors.secondary_color,
-    fontWeight: FontWeight.w700,
+    color: Color(0XFF082693),
+    fontWeight: FontWeight.w500,
   )
                 ),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Icon(
-                Icons.keyboard_arrow_down,
-                size: 27,
-                color: AppColors.secondary_color,
-              ),
-            )
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(horizontal: 8),
+            //   child: Icon(
+            //     Icons.keyboard_arrow_down,
+            //     size: 27,
+            //     color: AppColors.secondary_color,
+            //   ),
+            // )
           ],
         ),
       ),

@@ -989,7 +989,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
           backgroundColor: const Color(0xffFF9E14),
         ),
         onPressed: () {
-           widget.next != null && widget.next! ?
+          //  widget.next != null && widget.next! ?
          // Navigator.pop(context);
                         showModalBottomSheet(
                             isDismissible: true,
@@ -1047,8 +1047,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 propertyCategory: propertyDetail!.category,
                                 resubmitCount: 0,
                               );
-                            }):
-          _verifyBottomModal(context);
+                            });
+          //_verifyBottomModal(context);
         },
         child: Text(
           widget.next != null && widget.next! ? 'Next' : 'Enroll now',
@@ -1879,7 +1879,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                               label:
                                                   propertyDetail!.furnishing ==
                                                           1
-                                                      ? 'Fully'
+                                                      ? ''
                                                       : propertyDetail!
                                                                   .furnishing ==
                                                               2
@@ -2062,7 +2062,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                   child: Container(
                                     //height: 99,
                                     padding: EdgeInsets.symmetric(
-                                        horizontal: 15, vertical: 8),
+                                        horizontal: 10, vertical: 8),
                                     //width: MediaQuery.of(context).size.width * 0.47,
                                     decoration: BoxDecoration(
                                         border: Border.all(
@@ -2081,7 +2081,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                           FeatureCardCommerical(
                                                     icon:'assets/sqft.svg' ,
                                                     label: "${propertyDetail!.size!}",
-                                                    type: "Sq.ft",
+                                                    type: "",
                                                   ),
                                            SizedBox(width: 2),
                                             FeatureCardCommerical(
@@ -3669,10 +3669,11 @@ class FeatureCard1 extends StatelessWidget {
             //mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              label.isNotEmpty || label != ''
-                  ? SvgPicture.asset(icon,
-                      height: 14, width: 14, color: Color(0XFFF3751C))
-                  : SvgPicture.network(
+              // label.isNotEmpty || label != ''
+              //     ? SvgPicture.asset(icon,
+              //         height: 14, width: 14, color: Color(0XFFF3751C))
+              //     : 
+                  SvgPicture.asset(
                       icon,
                       height: 18,
                       width: 16,
@@ -3736,6 +3737,7 @@ class FeatureCardCommerical extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 55,
+      height: 92,
       padding: EdgeInsets.all(2),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -3744,11 +3746,11 @@ class FeatureCardCommerical extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
            SvgPicture.asset(
                   icon,
-                  height: 50,
+                  height: 40,
                   width: 16,
                   //color: Colors.amber,
                 ),
@@ -3759,11 +3761,11 @@ class FeatureCardCommerical extends StatelessWidget {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 12.px, color: Colors.black,fontWeight: FontWeight.bold)):SizedBox.shrink(),
-          // Text(type, 
-          // textAlign: TextAlign.center,
-          // maxLines: 2,
-          // overflow: TextOverflow.ellipsis,
-          // style: TextStyle(fontSize: 10.px, color: Colors.black,fontWeight: FontWeight.bold)),
+          Text(type, 
+          textAlign: TextAlign.center,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 10.px, color: Colors.black,fontWeight: FontWeight.bold)),
         ],
       ),
     );

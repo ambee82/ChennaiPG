@@ -81,7 +81,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                 color: widget.isprimaryColor != null &&
                                         widget.isprimaryColor!
                                     ? Colors.black
-                                    : widget.color,
+                                    : Colors.black,
                                 fontSize: 20,
                                 fontWeight: FontWeight.w400),
                           )
