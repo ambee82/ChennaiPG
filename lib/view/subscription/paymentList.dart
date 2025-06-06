@@ -604,7 +604,7 @@ class _PaymentListState extends State<PaymentList> {
          modals.showbottomModal(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
-        message: "Your transaction was completed successfully",
+        message: "Your transaction is completed sucessfully",
         buttonText: "View My Plan",
         role: role,
         onButtonPressed: () {

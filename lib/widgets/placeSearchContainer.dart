@@ -52,7 +52,7 @@ class SearchContainerState extends State<SearchContainer> {
     Container(
       height: ScreenUtils.calculateHeightPercentage(context, 420),
       width: widget.width,
-      padding: EdgeInsets.symmetric(horizontal: 5),
+      padding: EdgeInsets.symmetric(horizontal: 5,vertical: 2),
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: _textEditingController,
         googleAPIKey: AppConstants().googleMapApk,
@@ -60,7 +60,7 @@ class SearchContainerState extends State<SearchContainer> {
           hintText: "Search by City or location",
           hintStyle: GoogleFonts.nunito(
             color: Colors.black,
-            fontSize: 14,
+            fontSize: 15,
             fontWeight: FontWeight.w400
           ),
           border: InputBorder.none,

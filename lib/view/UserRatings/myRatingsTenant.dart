@@ -158,7 +158,7 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                         horizontal: 14,
                       ),
                       child: Text(
-                        'My ratings',
+                        'My Ratings',
                         style: GoogleFonts.nunito(
                             fontSize: 20, fontWeight: FontWeight.w600),
                       ),
@@ -242,7 +242,7 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Enrolled properties',
+                              'My Enrolled Properties',
                               //textScaler: TextScaler.linear(1.40),
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,

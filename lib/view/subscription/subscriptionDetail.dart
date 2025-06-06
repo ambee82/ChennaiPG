@@ -912,7 +912,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
         paymentId, durationType, duration, planName, context);
     Logger().d(result);
     if (result["status"] == "success") {
-      SnackBarUtils.showSuccessSnackBar(context, result["message"]);
+     // SnackBarUtils.showSuccessSnackBar(context, result["message"]);
       Logger().d(userDetails!.roleDetails.role);
       setState(() {
         isLoading = false;
@@ -920,7 +920,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
         modals.showbottomModal(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
-        message: "Your transaction was completed successfully",
+        message: "Your transaction is completed sucessfully",
         buttonText: "View My Plan",
         role: role,
         onButtonPressed: () {

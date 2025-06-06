@@ -3,12 +3,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:dialog_flowtter/dialog_flowtter.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/routes/transitions_type.dart';
+import 'package:get/route_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
+import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/chat_screen/customer_chat_screen.dart';
 import 'package:who_we/view/chat_screen/message_module.dart';
 
@@ -41,7 +45,7 @@ class ChatScreenState extends State<CustomerChat> {
   double longitudeL = 0.0;
    bool _isLoading = false;
     String? cityName = "";
-
+  String? mobileNo = "";
   @override
   void initState() {
     super.initState();
@@ -137,6 +141,7 @@ class ChatScreenState extends State<CustomerChat> {
         firstName = value.data!.userdetails!.firstName!;
         lastname = value.data!.userdetails!.lastName!;
         wowId = value.data!.userdetails!.whoweId!;
+        mobileNo =value .data!.userdetails!.mobileNo ?? "";
    prefs.setInt("subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
       });
       print('profileimage=====>$profileImage');
@@ -254,7 +259,17 @@ class ChatScreenState extends State<CustomerChat> {
                       ),
                       onPressed: () {
                         if (text == "Chat with us") {
-                         startChat(context);
+                       //  startChat(context);
+                   String  helpsupport=  'https://hoveerent.com/public/redirect-to-web?is_login=true&mobile_no=${mobileNo}';
+                       Get.to(
+            WebViewLoader(
+              loadUrl: helpsupport,
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
                         } else {
                           sendMessage(text);
                         }

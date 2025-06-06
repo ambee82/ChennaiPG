@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -330,7 +331,11 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                       children: [
                         Text(
                           'My Enrollments',
-                          style: AppTextStyles.heading18,
+                          style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 20.px,
+    color: Colors.black,
+  )
                         ),
                         // GestureDetector(
                         //   onTap: () {
@@ -395,7 +400,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12.0),
                                   child: Image.asset(
-                                    'assets/updatedIcons/Whowe_curvededge.png',
+                                    'assets/hovee app logo.png',
                                     height: 70,
                                   ),
                                 ),
@@ -2055,14 +2060,15 @@ class RejectConfirmationModal extends StatelessWidget {
                     padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: AppColors.primary_color)),
+                        color: AppColors.secondary_color,
+                        border: Border.all(color: AppColors.secondary_color)),
                     child: Center(
                       child: Text(
                         "Query",
                         style: GoogleFonts.nunito(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: AppColors.primary_color),
+                            color: Colors.white),
                       ),
                     ),
                   ),
@@ -2079,8 +2085,9 @@ class RejectConfirmationModal extends StatelessWidget {
                     // width: ,
                     padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
-                      color: AppColors.primary_color,
+                      color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: AppColors.secondary_color),
                     ),
                     child: Center(
                       child: Text(
@@ -2088,7 +2095,7 @@ class RejectConfirmationModal extends StatelessWidget {
                         style: GoogleFonts.nunito(
                             fontSize: 16,
                             fontWeight: FontWeight.w700,
-                            color: Colors.white),
+                            color: AppColors.secondary_color),
                       ),
                     ),
                   ),

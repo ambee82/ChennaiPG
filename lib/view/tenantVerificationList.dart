@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/verificationModal.dart';
@@ -414,7 +415,11 @@ class _VerificationTenantListScreenState
                           children: [
                             Text(
                               'My Verifications',
-                              style: AppTextStyles.heading18,
+                              style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 20.px,
+    color: Colors.black,
+  ),
                             ),
                             if (verificationCount != null)
                               Container(
@@ -507,7 +512,7 @@ class _VerificationTenantListScreenState
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(12.0),
                                       child: Image.asset(
-                                        'assets/updatedIcons/Whowe_curvededge.png',
+                                       'assets/hovee app logo.png',
                                         height: 70,
                                       ),
                                     ),

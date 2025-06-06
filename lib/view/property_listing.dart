@@ -98,7 +98,8 @@ class _PropertyListingState extends State<PropertyListing>
   List<PropertyListView> pgList = [];
   Set<PropertyListView> selectedList = {};
   Future<List<PropertyListView>>? propertyListData;
-  TextEditingController controller = TextEditingController();
+  late TextEditingController controller;
+  //TextEditingController controller = TextEditingController();
   TextEditingController controllerPropertyName = TextEditingController();
   int? userId;
   final ScrollController _scrollController = ScrollController();
@@ -113,7 +114,7 @@ class _PropertyListingState extends State<PropertyListing>
   List<PlaceInfo> nearbyPlaces = [];
   String? nearByPlaceName;
 
-  String _lastLocationKey = '';
+  String? _lastLocationKey = '';
   final _locationCacheDuration = Duration(minutes: 5);
   DateTime? _lastLocationUpdate;
   Map<String, List<String>> _locationCache = {};
@@ -145,6 +146,7 @@ class _PropertyListingState extends State<PropertyListing>
   @override
   void initState() {
     super.initState();
+     controller = TextEditingController();
     Logger().d("propertyType==>${widget.userType}");
 
     loadBHKData();
@@ -551,21 +553,33 @@ class _PropertyListingState extends State<PropertyListing>
       {"id": 3, "name": "Property 3", "lat": 34.0522, "long": -118.2437},
     ];
 
+    @override
+void dispose() {
+  controller.dispose();
+  super.dispose();
+}
+
+
     final filterProvider = Provider.of<FilterProvider>(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: CustomAppBarHeader(
         showLocation: true,
-        onLocation: ()async {
-             await filterProvider.clearAllFilter();
-                        //searchContainerKey.currentState?.clearSearch();
-                        similarLocalities.clear();
-                        selectedPopularAreas.clear();
-                        setState(() {
-                          propertyListData = widget.userType == 1
-                              ? getSearchedProperty()
-                              : getSearchedPropertyGuest();
-                        });
+        onLocation: () async {
+          controller.clear();
+          await filterProvider.clearAllFilter();
+          similarLocalities.clear();
+          selectedPopularAreas.clear();
+
+          // Reset location cache
+          _lastLocationKey = null;
+          _lastLocationUpdate = null;
+
+          setState(() {
+            propertyListData = widget.userType == 1
+                ? getSearchedProperty()
+                : getSearchedPropertyGuest();
+          });
           // if (propertyLocations.isNotEmpty) {
           //   Get.delete<PropertyMapController>(); // Remove the old controller
           //   Get.to(() => PropertyMapScreen(properties: propertyLocations));
@@ -575,7 +589,7 @@ class _PropertyListingState extends State<PropertyListing>
         },
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -600,7 +614,7 @@ class _PropertyListingState extends State<PropertyListing>
             ),
             const SizedBox(height: 10),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 TabBarUtils(
                   onTabSelected: (int index) {
@@ -627,6 +641,8 @@ class _PropertyListingState extends State<PropertyListing>
                     }
                   },
                   child: Container(
+                    height: 40,
+                    width: 48,
                       padding: EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -637,26 +653,26 @@ class _PropertyListingState extends State<PropertyListing>
                         ),
                       ),
                       child: Column(children: [
-                        SvgPicture.asset("assets/propertyLocation.svg"),
+                        SvgPicture.asset("assets/propertyLocation.svg",height: 20,),
                         Text("Map view",
                             style: GoogleFonts.nunito(
-                                fontSize: 10,
+                                fontSize: 7,
                                 color: AppColors.secondary_color)),
                       ])),
                 ),
                 // Expanded(
                 //   child: IconButton(
-                      // onPressed: () async {
-                      //   await filterProvider.clearAllFilter();
-                      //   //searchContainerKey.currentState?.clearSearch();
-                      //   similarLocalities.clear();
-                      //   selectedPopularAreas.clear();
-                      //   setState(() {
-                      //     propertyListData = widget.userType == 1
-                      //         ? getSearchedProperty()
-                      //         : getSearchedPropertyGuest();
-                      //   });
-                      // },
+                // onPressed: () async {
+                //   await filterProvider.clearAllFilter();
+                //   //searchContainerKey.currentState?.clearSearch();
+                //   similarLocalities.clear();
+                //   selectedPopularAreas.clear();
+                //   setState(() {
+                //     propertyListData = widget.userType == 1
+                //         ? getSearchedProperty()
+                //         : getSearchedPropertyGuest();
+                //   });
+                // },
                 //       icon: Icon(
                 //         Icons.refresh_outlined,
                 //         color: AppColors.secondary_color,
@@ -666,11 +682,11 @@ class _PropertyListingState extends State<PropertyListing>
             ),
             const SizedBox(height: 12),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Container(
                   width: 40,
-                 
+
                   // color: Colors.amber,
                   child: PopupMenuButton<String>(
                     icon: Icon(
@@ -678,7 +694,6 @@ class _PropertyListingState extends State<PropertyListing>
                       color: AppColors.secondary_color,
                       size: 30,
                     ),
-                    
                     position: PopupMenuPosition.under,
                     padding: EdgeInsets.all(0),
                     surfaceTintColor: Colors.white,
@@ -698,27 +713,33 @@ class _PropertyListingState extends State<PropertyListing>
                           height: 30,
                           child: Container(
                             padding: EdgeInsets.only(left: 8),
-                          
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.remove_red_eye,color: AppColors.secondary_color,),
+                                Icon(
+                                  Icons.remove_red_eye,
+                                  color: AppColors.secondary_color,
+                                ),
                                 SizedBox(
                                   width: 5,
                                 ),
                                 if (isLocation)
-                                  Text('Search by property name',style: GoogleFonts.nunito(
-                                      fontSize: 14,
-                                      color: AppColors.secondary_color,
-                                      fontWeight: FontWeight.w400
-                                  ),)
+                                  Text(
+                                    'Search by property name',
+                                    style: GoogleFonts.nunito(
+                                        fontSize: 14,
+                                        color: AppColors.secondary_color,
+                                        fontWeight: FontWeight.w400),
+                                  )
                                 else
-                                  Text('Search by location',style: GoogleFonts.nunito(
-                                      fontSize: 14,
-                                      color: AppColors.secondary_color,
-                                      fontWeight: FontWeight.w400
-                                  ),),
+                                  Text(
+                                    'Search by location',
+                                    style: GoogleFonts.nunito(
+                                        fontSize: 14,
+                                        color: AppColors.secondary_color,
+                                        fontWeight: FontWeight.w400),
+                                  ),
                               ],
                             ),
                           ),
@@ -733,7 +754,7 @@ class _PropertyListingState extends State<PropertyListing>
                   SearchContainer(
                     key: searchContainerKey,
                     controller: controller,
-                    width: MediaQuery.of(context).size.width * 0.72,
+                    width: MediaQuery.of(context).size.width * 0.69,
                     onLocationLatLng: (p0, p1) {
                       _updateSelectedPopularArea(p0, p1);
                       _updateSimilarLocalities(p0, p1);
@@ -932,12 +953,17 @@ class _PropertyListingState extends State<PropertyListing>
                   Container(
                     width: MediaQuery.of(context).size.width * 0.69,
                     height: ScreenUtils.calculateHeightPercentage(context, 380),
-                    padding: EdgeInsets.symmetric(horizontal: 5),
+                    padding: EdgeInsets.symmetric(horizontal: 5,vertical: 0),
                     child: TextFormField(
                       controller: controllerPropertyName,
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
                         hintText: "Search by property name, address ",
+                        hintStyle: GoogleFonts.nunito(
+            color: Colors.black,
+            fontSize: 15,
+            fontWeight: FontWeight.w400
+          ),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10.0),
                           borderSide: BorderSide(color: Colors.amber),
@@ -1009,7 +1035,7 @@ class _PropertyListingState extends State<PropertyListing>
                   },
                   child: Container(
                     padding: EdgeInsets.all(5),
-                    width: 50,
+                    width: 48,
                     height: ScreenUtils.calculateHeightPercentage(context, 355),
                     decoration: BoxDecoration(
                       //color:  AppColors.secondary_color,

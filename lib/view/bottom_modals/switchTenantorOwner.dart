@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/route_manager.dart';
 
 import 'package:provider/provider.dart';
@@ -53,11 +54,11 @@ class _SwitchToState extends State<SwitchTo> {
         // width: 324,
         child: Column(
           children: [
-            Image.asset(
+            SvgPicture.asset(
               widget.isOwner != null && widget.isOwner!
-                  ? 'assets/icons/switchrole_owner_4x.png'
-                  : 'assets/icons/switchrole_tenant_4x.png',
-              height: 130,
+                  ? 'assets/Switch_role.svg'
+                  : 'assets/Switch_role.svg',
+              height: 120,
               width: 250,
             ),
             SizedBox(

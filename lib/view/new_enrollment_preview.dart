@@ -302,21 +302,18 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                       "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.endDate!)}",
                 ),
 
-                SizedBox(height: 70),
+                SizedBox(height: 40),
               ],
             ),
           ),
           
           Positioned(
             bottom: 0,
+            right: 0,
+            left: 0,
             child: Container(
-              height: 55,
-              width: MediaQuery.of(context).size.width * 0.92,
-              // color: Colors.black,
-
-              // decoration: BoxDecoration(
-              //     color: AppColors.secondary_color,
-              //     borderRadius: BorderRadius.circular(8)),
+              height: 60,
+              //width: MediaQuery.of(context).size.width * 0.9,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [

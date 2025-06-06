@@ -218,10 +218,25 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                                         Color.fromRGBO(217, 217, 217, 0.2),
                                     filled: true,
                                     hintText: "Enter here...",
-                                    enabledBorder: OutlineInputBorder(
-                                      borderSide: BorderSide.none,
-                                      borderRadius: BorderRadius.circular(12.0),
-                                    ),
+                                      border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF)),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF)),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF),
+                                                width: 2),
+                                          ),
                                   ),
                                 ),
                               ),

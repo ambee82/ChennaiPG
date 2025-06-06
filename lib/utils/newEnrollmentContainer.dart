@@ -294,7 +294,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     RichText(
                                       text: TextSpan(
                                         style: TextStyle(
-                                            fontSize: 12, color: Colors.black),
+                                            fontSize: 12, color: Colors.black,fontWeight: FontWeight.w500),
                                         children: [
                                           TextSpan(
                                               text: !widget.tenant
@@ -306,7 +306,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                 : '${widget.enrollData.OwnerFirstName}',
                                             style: TextStyle(
                                               color: Colors.orange,
-                                              fontWeight: FontWeight.w500,
+                                              fontWeight: FontWeight.w600,
                                             ),
                                           ),
                                         ],
@@ -321,6 +321,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                         fontSize: 12,
                                         color: AppColors.secondary_color,
                                         decoration: TextDecoration.underline,
+                                        fontWeight: FontWeight.w500
                                       ),
                                     ),
                                   ],
@@ -930,7 +931,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                     ),
                     child: Center(
                       child: Text(
-                        'Query Limit: ${4 - widget.resubmitCount}',
+                        'Query Limit: ${widget.resubmitCount}',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.nunito(
                           fontSize: 10,
@@ -1352,7 +1353,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 ? widget.onGenarateCode!
                                 : () {},
                             // width: 130,
-                            text: 'Re-request',
+                            text: 'Resent',
                             isPrimary: false,
                           ),
                         ],
@@ -1666,7 +1667,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           onTap: widget.onGenarateCode != null
                               ? widget.onGenarateCode!
                               : () {},
-                          text: 'Re-request ',
+                          text: 'Resent',
                           isPrimary: false),
                     ],
                   ),

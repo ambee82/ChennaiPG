@@ -537,7 +537,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'Properties type',
+                                      'Property Type',
                                       style: AppTextStyles.heading14BlackMedium,
                                     ),
                                     const SizedBox(height: 6),
@@ -785,7 +785,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "Price range",
+                                      "Price Range",
                                       style: GoogleFonts.nunito(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14,
@@ -1174,7 +1174,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 1)
                                 Text(
-                                  'Tenants Type',
+                                  'Preferred Tenants',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 1)
@@ -1230,7 +1230,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! != 3)
                                 Text(
-                                  'Furnishing type ',
+                                  'Furnishing Type ',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! != 3)
@@ -1287,7 +1287,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'Room type',
+                                  'Room Type',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1350,7 +1350,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'PG type',
+                                  'PG Type',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1411,7 +1411,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'Food preference',
+                                  'Food Preference',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1473,7 +1473,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 Align(
                                   alignment: Alignment.centerLeft,
                                   child: Text(
-                                    'Price range',
+                                    'Price Range',
                                     style: AppTextStyles.wowId(),
                                   ),
                                 ),
@@ -1651,7 +1651,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (widget.userType == 1)
                                 Text(
-                                  'Search property by rating',
+                                  'Search Property By Rating',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (widget.userType == 1)
@@ -1751,7 +1751,7 @@ class FilterScreenState extends State<FilterScreen> {
                                           Align(
                                             alignment: Alignment.centerLeft,
                                             child: Text(
-                                              'Built-up area',
+                                              'Built-up Area',
                                               style: AppTextStyles
                                                   .heading14BlackMedium,
                                             ),
@@ -1947,7 +1947,7 @@ class FilterScreenState extends State<FilterScreen> {
                                           ),
                                           Align(
                                             alignment: Alignment.centerLeft,
-                                            child: Text('Facing',
+                                            child: Text('Property Facing',
                                                 style: AppTextStyles
                                                     .heading14BlackMedium),
                                           ),
@@ -2018,7 +2018,7 @@ class FilterScreenState extends State<FilterScreen> {
                                           ),
                                           Align(
                                             alignment: Alignment.centerLeft,
-                                            child: Text('Property age',
+                                            child: Text('Property Age',
                                                 style: AppTextStyles
                                                     .heading14BlackMedium),
                                           ),

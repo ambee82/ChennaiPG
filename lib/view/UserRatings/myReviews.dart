@@ -57,7 +57,7 @@ class _MyReviewsState extends State<MyReviews> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
   children: [
     Text(
-      'My rating & reviews',
+      'My Rating & Reviews',
       style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 16.px,

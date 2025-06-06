@@ -49,7 +49,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
   int _verificationOwnerLimit = 0;
   bool isViewHistory = false;
   bool isViewAddon = false;
-  String helpsupport = "";
+  String helpsupport = "https://hoveerent.com/public/enquiry";
   @override
   void initState() {
     super.initState();
@@ -67,7 +67,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? user_details = prefs.getString('user_details') ?? '';
     setState(() {
-      helpsupport = prefs.getString('helpsupport') ?? '';
+     // helpsupport = prefs.getString('helpsupport') ?? '';
     });
 
     if (user_details.isNotEmpty) {
@@ -212,7 +212,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                       fontWeight: FontWeight.w600,
                                       color: Colors.black)),
                               Text(
-                                  "View your current plan, add more features, or upgrade for additional benefits.",
+                                  "Check your current plan details, compare features, and upgrade for more access and benefits.",
                                   style: GoogleFonts.nunito(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w500,
@@ -1116,7 +1116,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                 children: [
                                                   RichText(
                                                     text: TextSpan(
-                                                      text: 'Next Renewal: ',
+                                                      text: 'Expires On: ',
                                                       style: GoogleFonts.nunito(
                                                           fontSize: 12,
                                                           fontWeight:
@@ -1436,7 +1436,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                 "assets/contctus_addon.png",
                               ),
                               Text(
-                                "Need help in deciding ? ",
+                                "Let us help you decide?",
                                 style: GoogleFonts.nunito(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -1510,7 +1510,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
       modals.showbottomModal(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
-        message: "Your transaction was completed successfully",
+        message: "Your transaction is completed sucessfully",
         buttonText: "View My Plan",
         role: role,
         onButtonPressed: () {

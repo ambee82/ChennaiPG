@@ -357,7 +357,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                         value: widget
                             .varification.verification!.additionalInformation!,
                       ),
-                    SizedBox(height: 40),
+                    SizedBox(height: 25),
                     // SvgPicture.asset('assets/login_bg1.svg'),
                     // SizedBox(height: 10),
                   ],
@@ -450,7 +450,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
           ),
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -798,9 +798,8 @@ class _PreViewSheetState extends State<PreViewSheet> {
                         elevation: 10.0,
                         child: Container(
                   height: 53,
-                  width:  widget.next != null && widget.next!
-                        ?140 :150,
-                  padding: EdgeInsets.symmetric(horizontal: 25, vertical: 0),
+                  width:  MediaQuery.of(context).size.width,
+                  padding: EdgeInsets.all(10),
                  decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(8)),
             color:  const Color(0XFFFF9E14),
@@ -816,7 +815,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     child: Text(
                      widget.next != null && widget.next!
                         ? "Next"
-                        : "Enroll now",
+                        : "Enroll Now",
                       style:GoogleFonts.nunito(
                   fontSize: 18,
                   color: 

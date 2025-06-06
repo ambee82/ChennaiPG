@@ -937,7 +937,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                             'Tenant info',
                                             style: TextStyle(
                                               fontSize: 10,
-                                              color: Colors.black87,
+                                              color: Colors.black,
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
@@ -945,8 +945,8 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                           Text(
                                             '${widget.verification.verification!.firstName!}',
                                             style: const TextStyle(
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
                                               color: Color(0xFFF57C00),
                                             ),
                                           ),
@@ -1012,7 +1012,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                             'Owner info',
                                             style: TextStyle(
                                               fontSize: 10,
-                                              color: Colors.black87,
+                                              color: Colors.black,
                                               fontWeight: FontWeight.w500,
                                             ),
                                           ),
@@ -1020,8 +1020,8 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                           Text(
                                             '${widget.verification.verification!.firstName}',
                                             style: const TextStyle(
-                                              fontSize: 10,
-                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w600,
                                               color: Color(0xFFF57C00),
                                             ),
                                           ),
@@ -1606,7 +1606,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                   borderRadius: BorderRadius.circular(5),
                                   color: AppColors.primary_color),
                               child: Center(
-                                child: Text('Enroll now',
+                                child: Text('Enroll Now',
                                     style: AppTextStyles.buttonWhite16Bold),
                               ),
                             ),
@@ -1788,7 +1788,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                   borderRadius: BorderRadius.circular(5),
                                   color: AppColors.primary_color),
                               child: Center(
-                                child: Text('Enroll now',
+                                child: Text('Enroll Now',
                                     style: AppTextStyles.buttonWhite16Bold),
                               ),
                             ),

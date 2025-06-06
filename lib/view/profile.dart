@@ -35,7 +35,6 @@ import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import '../utils/validators.dart';
 
-
 class CustomCacheManager {
   static final instance = CacheManager(
     Config(
@@ -278,7 +277,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
   );
 
   _getProfileData() async {
-     SharedPreferences prefs = await SharedPreferences.getInstance();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       _isLoading = true;
       if (widget.tabValue != null) {
@@ -295,7 +294,8 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
         CustomCacheManager.instance.emptyCache();
       });
       setState(() {
-        prefs.setInt("subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
+        prefs.setInt(
+            "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
         _isLoading = false;
       });
     });
@@ -420,8 +420,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
               });
             },
             isProfile: true,
-            title:
-                'Upload the ID proof you selected during registration.',
+            title: 'Upload the ID proof you selected during registration.',
           );
         });
   }
@@ -434,8 +433,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
     final screen_width = MediaQuery.of(context).size.width;
 
     return Scaffold(
-      appBar: CustomAppBarHeader(
-          ),
+      appBar: CustomAppBarHeader(),
       body: _isLoading
           ? CustomLoader()
           : GestureDetector(
@@ -459,10 +457,68 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                     ? NeverScrollableScrollPhysics()
                     : AlwaysScrollableScrollPhysics(),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: Column(
                     children: [
                       // Icon(Icons.remove),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0, vertical: 14),
+                        child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('My Profile',
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 20,
+                                    color: Colors.black,
+                                  )),
+                              isLoading
+                                  ? SizedBox(
+                                      width: MediaQuery.of(context).size.width,
+                                      child: CustomLoader())
+                                  : GestureDetector(
+                                      onTap: () {
+                                        _isNonEdit
+                                            ? _fileUploadBottomModal(context)
+                                            : _updateProfile(context);
+                                      },
+                                      child: Container(
+                                          padding: const EdgeInsets.all(8.0),
+                                          decoration: BoxDecoration(
+                                              color: Color(0XFFD0DBFF),
+                                              borderRadius: BorderRadius.all(
+                                                  Radius.circular(5))),
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Icon(
+                                                Icons.edit_square,
+                                                color: Color(0XFF0024A5),
+                                                size: 20,
+                                              ),
+                                              SizedBox(
+                                                width: 5,
+                                              ),
+                                              Text(
+                                                _isLoading
+                                                    ? "......"
+                                                    : !_isNonEdit
+                                                        ? "Update"
+                                                        : "Edit Profile",
+                                                style: GoogleFonts.nunito(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 14,
+                                                  color:
+                                                      AppColors.secondary_color,
+                                                ),
+                                              )
+                                            ],
+                                          )),
+                                    )
+                            ]),
+                      ),
                       Container(
                         color: Colors.white,
                         height: screen_height * 0.13,
@@ -470,12 +526,11 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                           child: Stack(
                             children: [
                               CircleAvatar(
-                                  radius: 55,
-                  backgroundColor:Colors.grey.withOpacity(0.75),
-
+                                radius: 55,
+                                backgroundColor: Colors.grey.withOpacity(0.75),
                                 child: CircleAvatar(
-                                  backgroundColor:
-                                      AppColors.secondary_color.withOpacity(0.8),
+                                  backgroundColor: AppColors.secondary_color
+                                      .withOpacity(0.8),
                                   radius: 50,
                                   backgroundImage: _image != null
                                       ? FileImage(_image!) as ImageProvider
@@ -502,22 +557,6 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                                 ),
                                               ),
                                             )
-                                          //  CachedNetworkImage(
-                                          // imageUrl: viewprofile!.data!.userdetails!
-                                          //         .profileImages ?? "",
-                                          //     cacheManager:
-                                          //         CustomCacheManager.instance,
-                                          //     placeholder: (context, url) =>
-                                          //         CircularProgressIndicator(),
-                                          //     errorWidget: (context, url, error) =>
-                                          //         Icon(Icons.error),
-                                          //     imageBuilder:
-                                          //         (context, imageProvider) =>
-                                          //             CircleAvatar(
-                                          //       radius: 50,
-                                          //       backgroundImage: imageProvider,
-                                          //     ),
-                                          //   )
                                           : Icon(
                                               Icons.person,
                                               color: Colors.white,
@@ -525,20 +564,6 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       : null,
                                 ),
                               ),
-                              // CircleAvatar(
-                              //   backgroundColor: Colors.grey[40],
-                              //   // foregroundColor:Colors.white ,
-
-                              //   radius: 50,
-                              //   backgroundImage: _image != null
-                              //       ? FileImage(_image!) as ImageProvider
-                              //       : viewprofile!.data!.userdetails!.profileImages != null && viewprofile!.data!.userdetails!.profileImages!.isNotEmpty
-                              //           ? CachedNetworkImageProvider(profileImage!, cacheManager: CustomCacheManager.instance,)
-                              //           : null,
-                              //   child: (_image == null && viewprofile!.data!.userdetails!.profileImages == "")
-                              //       ? Icon(Icons.person)
-                              //       : null,
-                              // ),
                               if (!_isNonEdit)
                                 Positioned(
                                   bottom: 0,
@@ -571,23 +596,23 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                       Center(
                         child: Text(
                           "${widget.role} Profile",
-                         style: AppTextStyles.userName(),
+                          style: AppTextStyles.userName(),
                         ),
                       ),
                       SizedBox(
                         height: 10,
                       ),
                       Center(
-                        child:     RichText(
+                        child: RichText(
                           text: TextSpan(
                             children: [
                               TextSpan(
                                 text: "ID : ",
-                               style: AppTextStyles.heading14BlackMedium,
+                                style: AppTextStyles.heading14BlackMedium,
                               ),
                               TextSpan(
                                 text: "$_wowId",
-                                 style: AppTextStyles.heading14BlackMedium,
+                                style: AppTextStyles.heading14BlackMedium,
                               ),
                             ],
                           ),
@@ -603,7 +628,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                       SizedBox(
                         height: 10,
                       ),
-                      TabBarUtils(
+                      TabBarUtils1(
                         onTabSelected: (int index) {
                           setState(() {
                             _selectedTab = index;
@@ -619,454 +644,514 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                       SizedBox(
                         height: 10,
                       ),
-                      _selectedTab == 1
-                          ? Column(
-                              children: [
-                                UnderlineTextField(
-                                  initialValue: _firstname,
-                                  doNotAllowSpecialChars: true,
-                                  isEdit: true,
-                                  // controller: _controllerFirstName,
-                                  labelText: 'First Name',
-                                  onchanged: (String value) {
-                                    setState(() {
-                                      _firstname = value;
-                                    });
-                                  },
-                                  texttype: TextInputType.name,
-                                  showSurfix: false,
+                      Card(
+                        elevation: 10.0,
+                        shadowColor: Colors.white,
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 14),
+                          decoration: BoxDecoration(
+                              color: Color(0XFFF9FAFF),
+                              //       gradient: LinearGradient(
+                              // colors: [Color(0XFFC8CEED), Color(0XFFC8CEED)],
+                              // begin: Alignment.topLeft,
+                              // end: Alignment.bottomRight),
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Color(0XFF000000).withOpacity(0.4),
+                                  spreadRadius: 0,
+                                  blurRadius: 4,
+                                  offset: Offset(
+                                      0, 2), // changes position of shadow
                                 ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                UnderlineTextField(
-                                  initialValue: _lastname,
-                                  showSurfix: false,
-                                  doNotAllowSpecialChars: true,
-                                  isEdit: true,
-                                  // controller: _controllerFirstName,
-                                  labelText: 'Last Name',
-                                  texttype: TextInputType.name,
-                                  onchanged: (String value) {
-                                    setState(() {
-                                      _lastname = value;
-                                    });
-                                  },
-                                ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                UnderlineTextField(
-                                  initialValue: _emailController.text,
-                                  showSurfix: false,
-                                  isEdit: _isNonEdit,
-                                  doNotAllowSpecialChars: true,
-                                  // controller: _controllerFirstName,
-                                  labelText: 'Email ID',
-                                  textEditingController: _emailController,
-                                  // onchanged: (String value) {
-                                  //   setState(() {
-                                  //     _email = value;
-                                  //   });
-                                  // },
-                                  texttype: TextInputType.emailAddress,
-                                  // showValidator: (value) {
-                                  //   if (value == null || value.isEmpty) {
-                                  //     return 'Please enter some text';
-                                  //   }
-                                  //   return null;
-                                  // },
-                                ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                UnderlineTextField(
-                                  initialValue: _dOB,
-                                  isEdit: true,
-                                  showSurfix: false,
-                                  isDatePicker: !_isNonEdit ? true : false,
-                                  validator: Validators.birthDateValidator,
-                                  // controller: _controllerFirstName,
-                                  less18Years: true,
-                                  labelText: 'Date of Birth',
-                                  onchanged: (String value) {
-                                    print('value12345=====>${value}');
-
-                                    DateTime parsedDate =
-                                        DateFormat("dd | MM | yyyy")
-                                            .parse(value);
-
-                                    String formattedDOB =
-                                        DateFormat('dd-MM-yyyy')
-                                            .format(parsedDate);
-                                    _dOB = "${formattedDOB}";
-
-                                    // _dOB = value;
-                                    setState(() {});
-                                  },
-                                  onDatePick: (String value) {
-                                    DateTime parsedDate =
-                                        DateFormat("dd | MM | yyyy")
-                                            .parse(value);
-
-                                    String formattedDOB =
-                                        DateFormat('dd-MM-yyyy')
-                                            .format(parsedDate);
-                                    _dOB = "${formattedDOB}";
-                                    //_dOB = value;
-                                    setState(() {});
-                                  },
-                                  texttype: TextInputType.datetime,
-                                ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                UnderlineTextField(
-                                  initialValue: _mobile,
-                                  isEdit: true,
-                                  showSurfix: true,
-                                  labelText: 'Phone Number',
-                                  onchanged: (String value) {},
-                                  texttype: TextInputType.phone,
-                                  onMobileEdit: _triggerOtp,
-                                  // onDatePick:  _triggerOtp() ,
-                                ),
-                                // SizedBox(
-                                //   height: 10,
-                                // ),
-                                // UnderlineTextField(
-                                //   initialValue: _idProof,
-                                //   showSurfix: false,
-                                //   isEdit: _isNonEdit,
-                                //   // controller: _controllerFirstName,
-                                //   labelText: 'ID proof',
-                                //   onchanged: (String value) {
-                                //     setState(() {
-                                //       _idProof = value;
-                                //     });
-                                //   },
-                                //   texttype: TextInputType.emailAddress,
-                                // ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                UnderlineTextField(
-                                  showSurfix: false,
-                                  initialValue: _pincodeController.text,
-                                  isEdit: _isNonEdit,
-                                  textEditingController: _pincodeController,
-                                  onlyNumbers: true,
-                                  maxChars: 10,
-                                  // controller: _controllerFirstName,
-                                  labelText: 'Pincode',
-                                  // onchanged: (String value) {
-                                  //   setState(() {
-                                  //     _pincode = value;
-                                  //   });
-                                  // },
-                                  texttype: TextInputType.number,
-                                ),
-                                SizedBox(
-                                  height: 10,
-                                ),
-                                UnderlineTextField(
-                                  showSurfix: false,
-                                  initialValue: governmentProof,
-                                  isEdit: true,
-                                  // controller: _controllerFirstName,
-                                  labelText: 'ID Proof',
-                                  onchanged: (String value) {
-                                    // setState(() {
-                                    //   _pincode = value;
-                                    // });
-                                  },
-                                  texttype: TextInputType.emailAddress,
-                                )
-                              ],
-                            )
-                          : _selectedTab == 2
+                              ]),
+                          child: _selectedTab == 1
                               ? Column(
                                   children: [
-                                    Visibility(
-                                        visible: !_isNonEdit,
-                                        child: Column(
-                                          children: [
-                                            placesAutoCompleteTextField(),
-                                            SizedBox(
-                                              height: 10,
-                                            ),
-                                            Stack(
-                                              children: [
-                                                Container(
-                                                  height:
-                                                      MediaQuery.sizeOf(context)
-                                                              .height *
-                                                          0.25,
-                                                  width: MediaQuery.of(context)
-                                                      .size
-                                                      .width,
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.white,
-                                                    border: Border.all(
-                                                      color: AppColors
-                                                          .secondary_color
-                                                          .withOpacity(0.3),
-                                                      width: 1,
-                                                    ),
-                                                    borderRadius:
-                                                        BorderRadius.all(
-                                                            Radius.circular(
-                                                                8.0)),
-                                                  ),
-                                                  child: ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.all(
-                                                            Radius.circular(
-                                                                8.0)),
-                                                    child: GoogleMap(
-                                                      initialCameraPosition:
-                                                          _initialPosition,
-                                                      mapType: MapType.normal,
-                                                      onMapCreated:
-                                                          _onMapCreated,
-                                                      zoomGesturesEnabled: true,
-                                                      scrollGesturesEnabled:
-                                                          true,
-                                                      compassEnabled: true,
-                                                      rotateGesturesEnabled:
-                                                          true,
-                                                      mapToolbarEnabled: true,
-                                                      tiltGesturesEnabled: true,
-                                                      gestureRecognizers: <Factory<
-                                                          OneSequenceGestureRecognizer>>[
-                                                        new Factory<
-                                                            OneSequenceGestureRecognizer>(
-                                                          () =>
-                                                              new EagerGestureRecognizer(),
-                                                        ),
-                                                      ].toSet(),
-                                                      zoomControlsEnabled:
-                                                          false, // Disable default zoom controls
-                                                      markers: marker != null
-                                                          ? {marker!}
-                                                          : {},
-                                                      onTap: (LatLng position) {
-                                                        setState(() {
-                                                          marker = Marker(
-                                                            markerId: MarkerId(
-                                                                'selected-location'),
-                                                            position: position,
-                                                            draggable: true,
-                                                            onDragEnd:
-                                                                _onMarkerDragEnd,
-                                                          );
-                                                          _updateLocationDetails(
-                                                              position.latitude,
-                                                              position
-                                                                  .longitude);
-                                                        });
-                                                      },
-                                                    ),
-                                                  ),
-                                                ),
-                                                Positioned(
-                                                  top: 10,
-                                                  right: 10,
-                                                  child: Column(
-                                                    children: [
-                                                      FloatingActionButton(
-                                                        backgroundColor:
-                                                            AppColors
-                                                                .secondary_color,
-                                                        onPressed: () {
-                                                          _zoomIn();
-                                                        },
-                                                        child: Icon(
-                                                          Icons.zoom_in,
-                                                          color: Colors.white,
-                                                        ),
-                                                        mini: true,
-                                                      ),
-                                                      SizedBox(height: 10),
-                                                      FloatingActionButton(
-                                                        backgroundColor:
-                                                            AppColors
-                                                                .secondary_color,
-                                                        onPressed: () {
-                                                          _zoomOut();
-                                                        },
-                                                        child: Icon(
-                                                          Icons.zoom_out,
-                                                          color: Colors.white,
-                                                        ),
-                                                        mini: true,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        )),
                                     UnderlineTextField(
-                                      showSurfix: false,
-                                      initialValue: _address1Controller.text,
-                                      isEdit: _isNonEdit,
-                                      textEditingController:
-                                          _address1Controller,
+                                      initialValue: _firstname,
+                                      doNotAllowSpecialChars: true,
+                                      isEdit: true,
                                       // controller: _controllerFirstName,
-                                      labelText: 'Door No',
-                                      // onchanged: (String value) {
-                                      //   setState(() {
-                                      //     _address1 = value;
-                                      //   });
-                                      // },
-                                      doNotAllowSpecialChars: false,
-                                      texttype: TextInputType.streetAddress,
+                                      labelText: 'First Name',
+                                      onchanged: (String value) {
+                                        setState(() {
+                                          _firstname = value;
+                                        });
+                                      },
+                                      texttype: TextInputType.name,
+                                      showSurfix: false,
                                     ),
                                     SizedBox(
                                       height: 10,
                                     ),
                                     UnderlineTextField(
-                                      initialValue: _address2Controller.text,
+                                      initialValue: _lastname,
+                                      showSurfix: false,
+                                      doNotAllowSpecialChars: true,
+                                      isEdit: true,
+                                      // controller: _controllerFirstName,
+                                      labelText: 'Last Name',
+                                      texttype: TextInputType.name,
+                                      onchanged: (String value) {
+                                        setState(() {
+                                          _lastname = value;
+                                        });
+                                      },
+                                    ),
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    UnderlineTextField(
+                                      initialValue: _emailController.text,
                                       showSurfix: false,
                                       isEdit: _isNonEdit,
-                                      textEditingController:
-                                          _address2Controller,
+                                      doNotAllowSpecialChars: true,
                                       // controller: _controllerFirstName,
-                                      labelText: 'Street',
-                                      texttype: TextInputType.streetAddress,
+                                      labelText: 'Email ID',
+                                      textEditingController: _emailController,
                                       // onchanged: (String value) {
                                       //   setState(() {
-                                      //     _address2 = value;
+                                      //     _email = value;
                                       //   });
+                                      // },
+                                      texttype: TextInputType.emailAddress,
+                                      // showValidator: (value) {
+                                      //   if (value == null || value.isEmpty) {
+                                      //     return 'Please enter some text';
+                                      //   }
+                                      //   return null;
                                       // },
                                     ),
                                     SizedBox(
                                       height: 10,
                                     ),
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.45,
-                                          child: UnderlineTextField(
-                                            showSurfix: false,
-                                            initialValue: _cityController.text,
-                                            isEdit: _isNonEdit,
-                                            textEditingController:
-                                                _cityController,
-                                            // controller: _controllerFirstName,
-                                            labelText: 'City',
-                                            // onchanged: (String value) {
-                                            //   setState(() {
-                                            //     _city = value;
-                                            //   });
-                                            // },
-                                            texttype:
-                                                TextInputType.streetAddress,
-                                          ),
-                                        ),
-                                        SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width *
-                                              0.45,
-                                          child: UnderlineTextField(
-                                            initialValue: _stateController.text,
-                                            isEdit: _isNonEdit,
-                                            showSurfix: false,
-                                            textEditingController:
-                                                _stateController,
-                                            // controller: _controllerFirstName,
-                                            labelText: 'State',
-                                            texttype:
-                                                TextInputType.streetAddress,
-                                            // onchanged: (String value) {
-                                            //   setState(() {
-                                            //     _state = value;
-                                            //   });
-                                            // },
-                                          ),
-                                        )
-                                      ],
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
                                     UnderlineTextField(
-                                      initialValue: _countryController.text,
-                                      isEdit: _isNonEdit,
+                                      initialValue: _dOB,
+                                      isEdit: true,
                                       showSurfix: false,
-                                      textEditingController: _countryController,
+                                      isDatePicker: !_isNonEdit ? true : false,
+                                      validator: Validators.birthDateValidator,
                                       // controller: _controllerFirstName,
-                                      labelText: 'Country',
-                                      // onchanged: (String value) {
-                                      //   setState(() {
-                                      //     _country = value;
-                                      //   });
-                                      // },
-                                      texttype: TextInputType.streetAddress,
+                                      less18Years: true,
+                                      labelText: 'Date of Birth',
+                                      onchanged: (String value) {
+                                        print('value12345=====>${value}');
+
+                                        DateTime parsedDate =
+                                            DateFormat("dd | MM | yyyy")
+                                                .parse(value);
+
+                                        String formattedDOB =
+                                            DateFormat('dd-MM-yyyy')
+                                                .format(parsedDate);
+                                        _dOB = "${formattedDOB}";
+
+                                        // _dOB = value;
+                                        setState(() {});
+                                      },
+                                      onDatePick: (String value) {
+                                        DateTime parsedDate =
+                                            DateFormat("dd | MM | yyyy")
+                                                .parse(value);
+
+                                        String formattedDOB =
+                                            DateFormat('dd-MM-yyyy')
+                                                .format(parsedDate);
+                                        _dOB = "${formattedDOB}";
+                                        //_dOB = value;
+                                        setState(() {});
+                                      },
+                                      texttype: TextInputType.datetime,
                                     ),
                                     SizedBox(
                                       height: 10,
                                     ),
                                     UnderlineTextField(
-                                      initialValue: _pincodeAController.text,
-                                      isEdit: _isNonEdit,
+                                      initialValue: _mobile,
+                                      isEdit: true,
+                                      showSurfix: true,
+                                      labelText: 'Phone Number',
+                                      onchanged: (String value) {},
+                                      texttype: TextInputType.phone,
+                                      onMobileEdit: _triggerOtp,
+                                      // onDatePick:  _triggerOtp() ,
+                                    ),
+                                    // SizedBox(
+                                    //   height: 10,
+                                    // ),
+                                    // UnderlineTextField(
+                                    //   initialValue: _idProof,
+                                    //   showSurfix: false,
+                                    //   isEdit: _isNonEdit,
+                                    //   // controller: _controllerFirstName,
+                                    //   labelText: 'ID proof',
+                                    //   onchanged: (String value) {
+                                    //     setState(() {
+                                    //       _idProof = value;
+                                    //     });
+                                    //   },
+                                    //   texttype: TextInputType.emailAddress,
+                                    // ),
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    UnderlineTextField(
                                       showSurfix: false,
-                                      textEditingController:
-                                          _pincodeAController,
+                                      initialValue: _pincodeController.text,
+                                      isEdit: _isNonEdit,
+                                      textEditingController: _pincodeController,
+                                      onlyNumbers: true,
+                                      maxChars: 10,
                                       // controller: _controllerFirstName,
                                       labelText: 'Pincode',
                                       // onchanged: (String value) {
                                       //   setState(() {
-                                      //     _pincodeA = value;
+                                      //     _pincode = value;
                                       //   });
                                       // },
                                       texttype: TextInputType.number,
                                     ),
+                                    SizedBox(
+                                      height: 10,
+                                    ),
+                                    UnderlineTextField(
+                                      showSurfix: false,
+                                      initialValue: governmentProof,
+                                      isEdit: true,
+                                      // controller: _controllerFirstName,
+                                      labelText: 'ID Proof',
+                                      onchanged: (String value) {
+                                        // setState(() {
+                                        //   _pincode = value;
+                                        // });
+                                      },
+                                      texttype: TextInputType.emailAddress,
+                                    )
                                   ],
                                 )
-                              : UnderlineTextField(
-                                  initialValue: _mobile,
-                                  isEdit: false,
-                                  showSurfix: false,
-                                  // controller: _controllerFirstName,
-                                  labelText: 'Phone Number',
-                                  onchanged: (String value) {},
-                                  texttype: TextInputType.phone,
-                                ),
+                              : _selectedTab == 2
+                                  ? Column(
+                                      children: [
+                                        Visibility(
+                                            visible: !_isNonEdit,
+                                            child: Column(
+                                              children: [
+                                                placesAutoCompleteTextField(),
+                                                SizedBox(
+                                                  height: 10,
+                                                ),
+                                                Stack(
+                                                  children: [
+                                                    Container(
+                                                      height: MediaQuery.sizeOf(
+                                                                  context)
+                                                              .height *
+                                                          0.25,
+                                                      width:
+                                                          MediaQuery.of(context)
+                                                              .size
+                                                              .width,
+                                                      decoration: BoxDecoration(
+                                                        color: Colors.white,
+                                                        border: Border.all(
+                                                          color: AppColors
+                                                              .secondary_color
+                                                              .withOpacity(0.3),
+                                                          width: 1,
+                                                        ),
+                                                        borderRadius:
+                                                            BorderRadius.all(
+                                                                Radius.circular(
+                                                                    8.0)),
+                                                      ),
+                                                      child: ClipRRect(
+                                                        borderRadius:
+                                                            BorderRadius.all(
+                                                                Radius.circular(
+                                                                    8.0)),
+                                                        child: GoogleMap(
+                                                          initialCameraPosition:
+                                                              _initialPosition,
+                                                          mapType:
+                                                              MapType.normal,
+                                                          onMapCreated:
+                                                              _onMapCreated,
+                                                          zoomGesturesEnabled:
+                                                              true,
+                                                          scrollGesturesEnabled:
+                                                              true,
+                                                          compassEnabled: true,
+                                                          rotateGesturesEnabled:
+                                                              true,
+                                                          mapToolbarEnabled:
+                                                              true,
+                                                          tiltGesturesEnabled:
+                                                              true,
+                                                          gestureRecognizers:
+                                                              <Factory<
+                                                                  OneSequenceGestureRecognizer>>[
+                                                            new Factory<
+                                                                OneSequenceGestureRecognizer>(
+                                                              () =>
+                                                                  new EagerGestureRecognizer(),
+                                                            ),
+                                                          ].toSet(),
+                                                          zoomControlsEnabled:
+                                                              false, // Disable default zoom controls
+                                                          markers:
+                                                              marker != null
+                                                                  ? {marker!}
+                                                                  : {},
+                                                          onTap: (LatLng
+                                                              position) {
+                                                            setState(() {
+                                                              marker = Marker(
+                                                                markerId: MarkerId(
+                                                                    'selected-location'),
+                                                                position:
+                                                                    position,
+                                                                draggable: true,
+                                                                onDragEnd:
+                                                                    _onMarkerDragEnd,
+                                                              );
+                                                              _updateLocationDetails(
+                                                                  position
+                                                                      .latitude,
+                                                                  position
+                                                                      .longitude);
+                                                            });
+                                                          },
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Positioned(
+                                                      top: 10,
+                                                      right: 10,
+                                                      child: Column(
+                                                        children: [
+                                                          FloatingActionButton(
+                                                            backgroundColor:
+                                                                AppColors
+                                                                    .secondary_color,
+                                                            onPressed: () {
+                                                              _zoomIn();
+                                                            },
+                                                            child: Icon(
+                                                              Icons.zoom_in,
+                                                              color:
+                                                                  Colors.white,
+                                                            ),
+                                                            mini: true,
+                                                          ),
+                                                          SizedBox(height: 10),
+                                                          FloatingActionButton(
+                                                            backgroundColor:
+                                                                AppColors
+                                                                    .secondary_color,
+                                                            onPressed: () {
+                                                              _zoomOut();
+                                                            },
+                                                            child: Icon(
+                                                              Icons.zoom_out,
+                                                              color:
+                                                                  Colors.white,
+                                                            ),
+                                                            mini: true,
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
+                                            )),
+                                        UnderlineTextField(
+                                          showSurfix: false,
+                                          initialValue:
+                                              _address1Controller.text,
+                                          isEdit: _isNonEdit,
+                                          textEditingController:
+                                              _address1Controller,
+                                          // controller: _controllerFirstName,
+                                          labelText: 'Door No',
+                                          // onchanged: (String value) {
+                                          //   setState(() {
+                                          //     _address1 = value;
+                                          //   });
+                                          // },
+                                          doNotAllowSpecialChars: false,
+                                          texttype: TextInputType.streetAddress,
+                                        ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        UnderlineTextField(
+                                          initialValue:
+                                              _address2Controller.text,
+                                          showSurfix: false,
+                                          isEdit: _isNonEdit,
+                                          textEditingController:
+                                              _address2Controller,
+                                          // controller: _controllerFirstName,
+                                          labelText: 'Street',
+                                          texttype: TextInputType.streetAddress,
+                                          // onchanged: (String value) {
+                                          //   setState(() {
+                                          //     _address2 = value;
+                                          //   });
+                                          // },
+                                        ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            SizedBox(
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.5,
+                                              child: UnderlineTextField(
+                                                showSurfix: false,
+                                                initialValue:
+                                                    _cityController.text,
+                                                isEdit: _isNonEdit,
+                                                textEditingController:
+                                                    _cityController,
+                                                // controller: _controllerFirstName,
+                                                labelText: 'City',
+                                                // onchanged: (String value) {
+                                                //   setState(() {
+                                                //     _city = value;
+                                                //   });
+                                                // },
+                                                texttype:
+                                                    TextInputType.streetAddress,
+                                              ),
+                                            ),
+                                            SizedBox(
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width *
+                                                  0.33,
+                                              child: UnderlineTextField(
+                                                initialValue:
+                                                    _stateController.text,
+                                                isEdit: _isNonEdit,
+                                                showSurfix: false,
+                                                textEditingController:
+                                                    _stateController,
+                                                // controller: _controllerFirstName,
+                                                labelText: 'State',
+                                                texttype:
+                                                    TextInputType.streetAddress,
+                                                // onchanged: (String value) {
+                                                //   setState(() {
+                                                //     _state = value;
+                                                //   });
+                                                // },
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        UnderlineTextField(
+                                          initialValue: _countryController.text,
+                                          isEdit: _isNonEdit,
+                                          showSurfix: false,
+                                          textEditingController:
+                                              _countryController,
+                                          // controller: _controllerFirstName,
+                                          labelText: 'Country',
+                                          // onchanged: (String value) {
+                                          //   setState(() {
+                                          //     _country = value;
+                                          //   });
+                                          // },
+                                          texttype: TextInputType.streetAddress,
+                                        ),
+                                        SizedBox(
+                                          height: 10,
+                                        ),
+                                        UnderlineTextField(
+                                          initialValue:
+                                              _pincodeAController.text,
+                                          isEdit: _isNonEdit,
+                                          showSurfix: false,
+                                          textEditingController:
+                                              _pincodeAController,
+                                          // controller: _controllerFirstName,
+                                          labelText: 'Pincode',
+                                          // onchanged: (String value) {
+                                          //   setState(() {
+                                          //     _pincodeA = value;
+                                          //   });
+                                          // },
+                                          texttype: TextInputType.number,
+                                        ),
+                                      ],
+                                    )
+                                  : UnderlineTextField(
+                                      initialValue: _mobile,
+                                      isEdit: false,
+                                      showSurfix: false,
+                                      // controller: _controllerFirstName,
+                                      labelText: 'Phone Number',
+                                      onchanged: (String value) {},
+                                      texttype: TextInputType.phone,
+                                    ),
+                        ),
+                      ),
                       SizedBox(
-                        height: 20,
+                        height: 10,
+                      ),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        child: Align(
+                          alignment: Alignment.bottomLeft,
+                          child: Text(
+                              'Note : You can’t edit first name, last name and ID proof',
+                              style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 12,
+                                color: Color(0XFF626262),
+                              )),
+                        ),
+                      ),
+
+                      SizedBox(
+                        height: 30,
                       ),
                     ],
                   ),
                 ),
               ),
             ),
-      bottomNavigationBar: isLoading
-          ? SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: CustomLoader())
-          : Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              child: CustomButtons(
-                  title:_isLoading
-          ? "......": !_isNonEdit ? "Update" : "Edit Profile",
-                  buttonTypeOutline: false,
-                  borderPriColor: false,
-                  onPress: () {
-                    _isNonEdit
-                        ? _fileUploadBottomModal(context)
-                        : _updateProfile(context);
-                  },
-                  buttonfullwidth: true),
-            ),
+      // bottomNavigationBar: isLoading
+      //     ? SizedBox(
+      //         width: MediaQuery.of(context).size.width,
+      //         child: CustomLoader())
+      //     : Padding(
+      //         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      //         child: CustomButtons(
+      //             title:_isLoading
+      //     ? "......": !_isNonEdit ? "Update" : "Edit Profile",
+      //             buttonTypeOutline: false,
+      //             borderPriColor: false,
+      //             onPress: () {
+      // _isNonEdit
+      //     ? _fileUploadBottomModal(context)
+      //     : _updateProfile(context);
+      //             },
+      //             buttonfullwidth: true),
+      //       ),
     );
   }
 
@@ -1388,7 +1473,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
               backgroundColor: Colors.transparent,
               builder: (context) {
                 return CustomDialogBox(
-                   isRegister: false,
+                    isRegister: false,
                     title1: 'Phone number',
                     title2: '\nupdated successfully',
                     subtitle: 'subtitle',
@@ -1517,6 +1602,7 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
                 GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w700),
           ),
         ),
+        SizedBox(height: 5),
         !widget.isEdit
             ? KeyboardActions(
                 disableScroll: true,
@@ -1629,7 +1715,8 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
       controller: widget.textEditingController != null
           ? widget.textEditingController
           : TextEditingController(text: widget.initialValue ?? ""),
-      style: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w500),
+      style: GoogleFonts.nunito(
+          fontSize: 16, fontWeight: FontWeight.w500, color: Color(0XFF515151)),
       keyboardType: widget.texttype,
       readOnly: widget.isEdit,
       onChanged: (value) {
@@ -1644,7 +1731,21 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
       inputFormatters: _inputFormatters,
       focusNode: _focusNode,
       decoration: InputDecoration(
-        contentPadding: EdgeInsets.symmetric(vertical: 5),
+        filled: true,
+        fillColor: Color(0XFFE3E5EB),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: const BorderSide(color: Color(0XFFC0C7DB)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: const BorderSide(color: Color(0XFFC0C7DB)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(5),
+          borderSide: const BorderSide(color: Color(0XFFC0C7DB), width: 2),
+        ),
+        contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
         suffixIcon: widget.showSurfix
             ? IconButton(
                 icon: Icon(Icons.edit_square),

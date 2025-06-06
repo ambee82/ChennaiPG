@@ -151,11 +151,11 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
 
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
-      case 1:
+      case 3:
         return "This is your 1st attempt. Ensure all details are correct. You have two attempts remaining.";
       case 2:
         return "This is your 2nd attempt. Ensure all details are correct. You have one attempt remaining.";
-      case 3:
+      case 1:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.
@@ -482,10 +482,25 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                             fillColor: Color.fromRGBO(217, 217, 217, 0.2),
                             filled: true,
                             hintText: "Enter here...",
-                            enabledBorder: OutlineInputBorder(
-                              borderSide: BorderSide.none,
-                              borderRadius: BorderRadius.circular(12.0),
-                            ),
+                              border: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF)),
+                                          ),
+                                          enabledBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF)),
+                                          ),
+                                          focusedBorder: OutlineInputBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(5),
+                                            borderSide: const BorderSide(
+                                                color: Color(0XFFC7D5FF),
+                                                width: 2),
+                                          ),
                           ),
                         ),
                       ],

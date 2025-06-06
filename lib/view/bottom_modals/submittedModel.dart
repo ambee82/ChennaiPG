@@ -62,7 +62,10 @@ class SubmittedModel extends StatelessWidget {
               height: 20,
             ),
             Text(
-              "Profile Submitted Successfully!",
+              !isVerify
+                  ?
+              "Enrollment Submitted!"
+              :'Profile Submitted Successfully!',
               style: GoogleFonts.nunito(
                 fontWeight: FontWeight.w600,
                 fontSize: 16.0, // or 24.px if using extension
@@ -113,10 +116,12 @@ class SubmittedModel extends StatelessWidget {
                 Container(
                   width: MediaQuery.of(context).size.width * .8,
                   child: Text(
-                    'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
-                    // userType == 1
-                    //     ? " Note : We'll notify you once the owner reviews your request."
-                    //     : " Note : You'll be notified when the tenant accepts.",
+                    //'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
+                   !isVerify
+                  ?  userType == 1
+                        ? " Note : We'll notify you once the owner reviews your request."
+                        : " Note : You'll be notified when the tenant accepts."
+                        :'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 4,
@@ -202,10 +207,20 @@ class SubmittedModel extends StatelessWidget {
                               MaterialPageRoute(
                                 builder: (context) =>
                                     VerificationTenantListScreen(
-                                  isBottomMenu: false,
+                                  isBottomMenu: true,
                                   homeFilterIndex: 4,
                                   tabIndex: 1,
-                                  onDashBoardBack: () {},
+                                  onDashBoardBack: () {
+                                    Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          NewDashBoard(
+                                                            isOwner: false,
+                                                            isRegistered: true,
+                                                            isTenant: true,
+                                                          )));
+                                  },
                                 ),
                               ),
                               (route) => route

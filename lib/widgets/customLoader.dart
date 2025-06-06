@@ -17,7 +17,7 @@ class CustomLoader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12.0),
                     child: 
                     Image.asset(
-                      'assets/hovee Rent app logo.png',
+                      'assets/hovee app logo.png',
                       height: 75,
                     ),
           //           SvgPicture.asset(

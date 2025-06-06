@@ -1051,7 +1051,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
           //_verifyBottomModal(context);
         },
         child: Text(
-          widget.next != null && widget.next! ? 'Next' : 'Enroll now',
+          widget.next != null && widget.next! ? 'Next' : 'Enroll Now',
           style: GoogleFonts.nunito(
             color: Colors.white,
             fontWeight: FontWeight.w600,

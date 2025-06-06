@@ -94,7 +94,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                         horizontal: 14,
                       ),
                       child: Text(
-                        'My ratings',
+                        'My Ratings',
                         style: AppTextStyles.subscriptionTitle1,
                       ),
                     ),
@@ -180,7 +180,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'Enrolled properties',
+                              'My Enrolled Properties',
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 16.px,

@@ -467,7 +467,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 15),
-                    child: TabBarUtils(
+                    child: TabBarUtils1(
                       onTabSelected: (int index) {
                         setState(() {
                           currentIndex = index;

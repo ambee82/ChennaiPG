@@ -62,7 +62,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(' My enrolled properties',
+                    Text('My Enrolled Properties',
                         textScaler: TextScaler.linear(1.40),
                         style: GoogleFonts.nunito(
                             fontWeight: FontWeight.w700, color: Colors.black)),

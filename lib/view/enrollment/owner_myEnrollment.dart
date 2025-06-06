@@ -9,6 +9,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart'
     show SharedPreferences;
 import 'package:url_launcher/url_launcher.dart';
@@ -98,7 +99,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
     type: MaskAutoCompletionType.eager,
     filter: {"#": RegExp(r'[0-9]')},
   );
-
+ 
+ Enrolling? enrollmentItem;
+ final int roleType= 0;
   @override
   void initState() {
     // TODO: implement initState
@@ -387,7 +390,11 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                       children: [
                         Text(
                           'My Enrollments',
-                          style: AppTextStyles.homeHeading,
+                          style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 20.px,
+    color: Colors.black,
+  ),
                         ),
                         // GestureDetector(
                         //   onTap: () {
@@ -454,7 +461,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12.0),
                                   child: Image.asset(
-                                    'assets/updatedIcons/Whowe_curvededge.png',
+                                   'assets/hovee app logo.png',
                                     height: 70,
                                   ),
                                 ),
@@ -512,7 +519,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                   NeverScrollableScrollPhysics(), // Prevent inner scrolling
                               shrinkWrap: true,
                               itemBuilder: (context, index) {
-                                var enrollmentItem = currentList[index];
+                                 enrollmentItem = currentList[index];
                                 return InkWell(
                                   onTap: () {
                                     showModalBottomSheet(
@@ -523,9 +530,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       builder: (context) => EnrollmentPreview(
                                         onReasonView: () {
                                           String rejectMsg =
-                                              enrollmentItem.rejectReason!;
+                                              enrollmentItem!.rejectReason!;
                                              String cancelMsg =
-                                            enrollmentItem.cancelReason ?? "";
+                                            enrollmentItem!.cancelReason ?? "";
                                           showDialog(
                                             context: context,
                                             builder: (context) {
@@ -541,7 +548,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   children: [
                                                     Expanded(
                                                       child: Text(
-                                                          "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                          "${enrollmentItem!.status == 0 || enrollmentItem!.status == 1 || enrollmentItem!.status == 3 ? "Detail query" : enrollmentItem!.status == 5 ? "Closed reason" : "Rejected reason"}",
                                                           style: AppTextStyles
                                                               .heading16),
                                                     ),
@@ -560,7 +567,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   ),
                                                   child: SingleChildScrollView(
                                                     child: Text(
-                                                    enrollmentItem.status == 5
+                                                    enrollmentItem!.status == 5
                                                         ? cancelMsg
                                                         : rejectMsg,
                                                     style: GoogleFonts.nunito(
@@ -599,7 +606,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                           if (reason != null &&
                                               reason.isNotEmpty) {
                                             onCancelEnrollment(
-                                                enrollmentItem.id!,
+                                                enrollmentItem!.id!,
                                                 reason,
                                                 currentindex);
                                           }
@@ -625,14 +632,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                       await _showRejectionReasonDialog(
                                                     context,
                                                     1,
-                                                    enrollmentItem.id!,
+                                                    enrollmentItem!.id!,
                                                   );
                                                   //onRejection
                                                   if (reason != null &&
                                                       reason.isNotEmpty) {
                                                     onRejection(
                                                         1,
-                                                        enrollmentItem.id!,
+                                                        enrollmentItem!.id!,
                                                         reason);
                                                   }
                                                 }, onRejectPermanently:
@@ -641,14 +648,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                       await _showRejectionReasonDialog(
                                                     context,
                                                     3,
-                                                    enrollmentItem.id!,
+                                                    enrollmentItem!.id!,
                                                   );
                                                   //onRejection
                                                   if (reason != null &&
                                                       reason.isNotEmpty) {
                                                     onRejection(
                                                         2,
-                                                        enrollmentItem.id!,
+                                                        enrollmentItem!.id!,
                                                         reason);
                                                   }
                                                 });
@@ -671,52 +678,52 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                 return RemoveVerificationModal(
                                                   onAccept: () {
                                                     onGenerateCode(
-                                                        enrollmentItem.id!,
+                                                        enrollmentItem!.id!,
                                                         currentindex,
-                                                        enrollmentItem
+                                                        enrollmentItem!
                                                                 .isCodeGenerated !=
                                                             0);
                                                   },
-                                                  isResend: enrollmentItem
+                                                  isResend: enrollmentItem!
                                                           .isCodeGenerated !=
                                                       0,
                                                 );
                                               });
                                         },
-                                        isResubmit: enrollmentItem
+                                        isResubmit: enrollmentItem!
                                             .rejectReason!.isNotEmpty,
-                                        enrollmentData: enrollmentItem,
+                                        enrollmentData: enrollmentItem!,
                                         userType: 0,
                                         filterType: currentindex == 1
                                             ? homeFilterIndex
                                             : commercialFilterIndex,
                                         isShowBottom:
-                                            enrollmentItem.initiate_role != 2,
+                                            enrollmentItem!.initiate_role != 2,
                                         isHome:
                                             currentindex == 1 ? true : false,
                                         onResubmitEnrollment: () {
                                           print(
                                               "printn outside ethew enrololmebnt condey");
                                           DateTime startdate = DateTime.parse(
-                                              enrollmentItem.startDate
+                                              enrollmentItem!.startDate
                                                   .toString());
                                           String formattedStartDate =
                                               DateFormat('dd | MM | yyyy')
                                                   .format(startdate);
                                           DateTime enddate = DateTime.parse(
-                                              enrollmentItem.endDate
+                                              enrollmentItem!.endDate
                                                   .toString());
                                           String formattedendDate =
                                               DateFormat('dd | MM | yyyy')
                                                   .format(enddate);
                                           print(
-                                              "12334455==>${enrollmentItem.room_category}");
+                                              "12334455==>${enrollmentItem!.room_category}");
                                           setState(() {
                                             _startDate.text =
                                                 formattedStartDate;
                                             _endDate.text = formattedendDate;
                                             _selectedRoomCategoryType.text =
-                                                enrollmentItem.room_category! ??
+                                                enrollmentItem!.room_category! ??
                                                     "";
                                           });
                                           showModalBottomSheet(
@@ -769,13 +776,13 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                           .showErrorSnackBar(
                                                               context,
                                                               "Please select the end date");
-                                                    } else if (enrollmentItem
+                                                    } else if (enrollmentItem!
                                                                 .status ==
                                                             3 &&
                                                         _selectedRoomCategoryType
                                                                 .text ==
                                                             "" &&
-                                                        enrollmentItem.property!
+                                                        enrollmentItem!.property!
                                                                 .category ==
                                                             "PG") {
                                                       SnackBarUtils
@@ -789,37 +796,37 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                               _startDate.text),
                                                           convertDateString(
                                                               _endDate.text),
-                                                          enrollmentItem
+                                                          enrollmentItem!
                                                               .verification!
                                                               .id!,
                                                           1,
                                                           _rejectReason.text,
                                                           true,
-                                                          enrollmentItem
+                                                          enrollmentItem!
                                                               .property!
                                                               .category!,
                                                           _selectedRoomCategoryType
                                                               .text,
-                                                          enrollmentItem
+                                                          enrollmentItem!
                                                                   .resubmitcount ??
                                                               0);
                                                     }
                                                   },
                                                   isChecked: _isChecked,
-                                                  verificationId: enrollmentItem
+                                                  verificationId: enrollmentItem!
                                                       .verification!.id!,
                                                   profileImage: '',
                                                   profileName: '',
                                                   wowId: '',
                                                   ratings: 0.0,
                                                   userRated: '',
-                                                  roomCategory: enrollmentItem
+                                                  roomCategory: enrollmentItem!
                                                       .verification!
                                                       .roomcategory!,
                                                   propertyCategory:
-                                                      enrollmentItem
+                                                      enrollmentItem!
                                                           .property!.category,
-                                                  resubmitCount: enrollmentItem
+                                                  resubmitCount: enrollmentItem!
                                                           .resubmitcount ??
                                                       0,
                                                 );
@@ -832,27 +839,27 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       onRejectPermanently: () async {
                                         String? reason =
                                             await _showRejectionReasonDialog(
-                                                context, 3, enrollmentItem.id!);
+                                                context, 3, enrollmentItem!.id!);
                                         //onRejection
                                         if (reason != null &&
                                             reason.isNotEmpty) {
                                           onRejection(
-                                              2, enrollmentItem.id!, reason);
+                                              2, enrollmentItem!.id!, reason);
                                         }
                                       },
                                       onCallUser: () {
                                         _makePhoneCall(
-                                            '${enrollmentItem.mobileNumber}');
+                                            '${enrollmentItem!.mobileNumber}');
                                       },
                                       onChat: () => onChat(
                                           ownerId:
-                                              enrollmentItem.ownerId.toString(),
-                                          tenantId: enrollmentItem.tenantId
+                                              enrollmentItem!.ownerId.toString(),
+                                          tenantId: enrollmentItem!.tenantId
                                               .toString()),
-                                      enrollData: enrollmentItem,
+                                      enrollData: enrollmentItem!,
                                       roleType: 0,
                                       reSubmitInfo:
-                                          enrollmentItem.resubmitInfoList,
+                                          enrollmentItem!.resubmitInfoList,
                                       oncancelEnrollment: () async {
                                         String? reason =
                                             await _showRejectionReasonDialog(
@@ -860,30 +867,30 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
 
                                         if (reason != null &&
                                             reason.isNotEmpty) {
-                                          onCancelEnrollment(enrollmentItem.id!,
+                                          onCancelEnrollment(enrollmentItem!.id!,
                                               reason, currentindex);
                                         }
                                       },
-                                      isResubmit: enrollmentItem
+                                      isResubmit: enrollmentItem!
                                           .rejectReason!.isNotEmpty,
                                       onPostRating: () {
                                         Get.to(
                                           PostRatings(
-                                            propertyImage: enrollmentItem
+                                            propertyImage: enrollmentItem!
                                                 .property!.media[0].filePath!,
-                                            propertyType: enrollmentItem
+                                            propertyType: enrollmentItem!
                                                 .property!.propertyType!.type!,
-                                            shortName: enrollmentItem
+                                            shortName: enrollmentItem!
                                                 .property!.shortName!,
-                                            area: enrollmentItem
+                                            area: enrollmentItem!
                                                 .property!.location!.street!,
-                                            city: enrollmentItem
+                                            city: enrollmentItem!
                                                 .property!.location!.city!,
-                                            enrollmentId: enrollmentItem.id!,
+                                            enrollmentId: enrollmentItem!.id!,
                                             userType: 0,
-                                            enrollData: enrollmentItem,
+                                            enrollData: enrollmentItem!,
                                             size:
-                                                enrollmentItem.property!.size ??
+                                                enrollmentItem!.property!.size ??
                                                     "",
                                           ),
                                           transition: Transition
@@ -918,7 +925,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       },
                                       onResubmitReason: () {
                                         String rejectMsg =
-                                            enrollmentItem.rejectReason!;
+                                            enrollmentItem!.rejectReason!;
                                         showDialog(
                                           context: context,
                                           builder: (context) {
@@ -956,13 +963,13 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                               return RemoveVerificationModal(
                                                 onAccept: () {
                                                   onGenerateCode(
-                                                      enrollmentItem.id!,
+                                                      enrollmentItem!.id!,
                                                       currentindex,
-                                                      enrollmentItem
+                                                      enrollmentItem!
                                                               .isCodeGenerated !=
                                                           0);
                                                 },
-                                                isResend: enrollmentItem
+                                                isResend: enrollmentItem!
                                                         .isCodeGenerated !=
                                                     0,
                                               );
@@ -970,7 +977,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       },
                                       onResendEnrollment: () async {
                                         await WebService.resendEnrollmentTenant(
-                                                context, enrollmentItem.id!)
+                                                context, enrollmentItem!.id!)
                                             .then((value) {
                                           if (value == 200) {
                                             _enrollmentFuture =
@@ -984,9 +991,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       },
                                       onReasonView: () {
                                         String rejectMsg =
-                                            enrollmentItem.rejectReason ?? "";
+                                            enrollmentItem!.rejectReason ?? "";
                                         String cancelMsg =
-                                            enrollmentItem.cancelReason ?? "";
+                                            enrollmentItem!.cancelReason ?? "";
                                         showDialog(
                                           context: context,
                                           builder: (context) {
@@ -1002,7 +1009,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                 children: [
                                                   Expanded(
                                                     child: Text(
-                                                      "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                      "${enrollmentItem!.status == 0 || enrollmentItem!.status == 1 || enrollmentItem!.status == 3 ? "Detail query" : enrollmentItem!.status == 5 ? "Closed reason" : "Rejected reason"}",
                                                       style: GoogleFonts.nunito(
                                                         color: Colors.black,
                                                         fontSize: 16,
@@ -1035,7 +1042,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                       // ),
                                                       // ),
                                                       Text(
-                                                    enrollmentItem.status == 5
+                                                    enrollmentItem!.status == 5
                                                         ? cancelMsg
                                                         : rejectMsg,
                                                     style: GoogleFonts.nunito(
@@ -1070,12 +1077,12 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         var status;
                                         String? reason =
                                             await _showRejectionReasonDialog(
-                                                context, 1, enrollmentItem.id!);
+                                                context, 1, enrollmentItem!.id!);
                                         //onRejection
                                         if (reason != null &&
                                             reason.isNotEmpty) {
                                           onRejection(
-                                              1, enrollmentItem.id!, reason);
+                                              1, enrollmentItem!.id!, reason);
                                         }
                                         // showModalBottomSheet(
                                         //     // useRootNavigator: true,
@@ -1124,23 +1131,23 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         print(
                                             "printn insid ethew enrololmebnt condey");
                                         DateTime startdate = DateTime.parse(
-                                            enrollmentItem.startDate
+                                            enrollmentItem!.startDate
                                                 .toString());
                                         String formattedStartDate =
                                             DateFormat('dd | MM | yyyy')
                                                 .format(startdate);
                                         DateTime enddate = DateTime.parse(
-                                            enrollmentItem.endDate.toString());
+                                            enrollmentItem!.endDate.toString());
                                         String formattedendDate =
                                             DateFormat('dd | MM | yyyy')
                                                 .format(enddate);
                                         print(
-                                            "getting the room vcategory==>${enrollmentItem.room_category}");
+                                            "getting the room vcategory==>${enrollmentItem!.room_category}");
                                         setState(() {
                                           _startDate.text = formattedStartDate;
                                           _endDate.text = formattedendDate;
                                           _selectedRoomCategoryType.text =
-                                              enrollmentItem.room_category ??
+                                              enrollmentItem!.room_category ??
                                                   "";
                                         });
                                         showModalBottomSheet(
@@ -1186,13 +1193,13 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     SnackBarUtils.showErrorSnackBar(
                                                         context,
                                                         "Please select the end date");
-                                                  } else if (enrollmentItem
+                                                  } else if (enrollmentItem!
                                                               .status ==
                                                           3 &&
                                                       _selectedRoomCategoryType
                                                               .text ==
                                                           "" &&
-                                                      enrollmentItem.property!
+                                                      enrollmentItem!.property!
                                                               .category ==
                                                           "PG") {
                                                     SnackBarUtils.showErrorSnackBar(
@@ -1205,22 +1212,22 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                             _startDate.text),
                                                         convertDateString(
                                                             _endDate.text),
-                                                        enrollmentItem
+                                                        enrollmentItem!
                                                             .verification!.id!,
                                                         1,
                                                         _rejectReason.text,
                                                         true,
-                                                        enrollmentItem.property!
+                                                        enrollmentItem!.property!
                                                             .category!,
                                                         _selectedRoomCategoryType
                                                             .text,
-                                                        enrollmentItem
+                                                        enrollmentItem!
                                                                 .resubmitcount ??
                                                             0);
                                                   }
                                                 },
                                                 isChecked: _isChecked,
-                                                verificationId: enrollmentItem
+                                                verificationId: enrollmentItem!
                                                     .verification!.id!,
                                                 profileImage: '',
                                                 profileName: '',
@@ -1229,12 +1236,12 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                 selectedRoomCategory:
                                                     _selectedRoomCategoryType,
                                                 userRated: '',
-                                                roomCategory: enrollmentItem
+                                                roomCategory: enrollmentItem!
                                                     .verification!
                                                     .roomcategory!,
-                                                propertyCategory: enrollmentItem
+                                                propertyCategory: enrollmentItem!
                                                     .property!.category,
-                                                resubmitCount: enrollmentItem
+                                                resubmitCount: enrollmentItem!
                                                         .resubmitcount ??
                                                     0,
                                               );
@@ -1248,7 +1255,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                               'Are you sure you want to delete this item?',
                                           onDelete: () async {
                                             // Your delete logic here
-                                            deleteEnrollment(enrollmentItem.id!,
+                                            deleteEnrollment(enrollmentItem!.id!,
                                                 currentindex);
                                             // ScaffoldMessenger.of(context)
                                             //     .showSnackBar(
@@ -1260,7 +1267,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       },
                                       tenant: false,
                                       resubmitCount:
-                                          enrollmentItem.resubmitcount!),
+                                          enrollmentItem!.resubmitcount!),
                                 );
                               },
                               separatorBuilder: (context, index) =>
@@ -1321,7 +1328,12 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         .then((value) {
       if (value == 200) {
         _enrollmentFuture = getEnrollmentLists(0, currentIndex);
-         SnackBarUtils.showSuccessSnackBar(
+      //  enrollmentItem!.initiate_role == 2 &&
+      //                           enrollmentItem!.status == 1 &&
+                                roleType == 0 ?
+           SnackBarUtils.showSuccessSnackBar(
+            context, "Code resent successfully!")
+        : SnackBarUtils.showSuccessSnackBar(
             context, "Enrollment re-requested successfully!");
         if (!isResubmit)
           showModalBottomSheet(

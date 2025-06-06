@@ -433,9 +433,9 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   }
 
   void _refreshVerification() {
-  _verificationFuture = getVerificationLists(1, tabIndex);
-  setState(() {});
-}
+    _verificationFuture = getVerificationLists(1, tabIndex);
+    setState(() {});
+  }
 
   Widget _buildGridOptions() {
     return GridView.builder(
@@ -516,7 +516,11 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                         children: [
                           Text(
                             'My Verifications',
-                            style: AppTextStyles.heading18,
+                            style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20.px,
+                              color: Colors.black,
+                            ),
                           ),
                           if (verificationCount != null)
                             Container(
@@ -525,8 +529,9 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                   horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(6),
-                                color: Color.fromARGB(255, 255, 212, 177),
-                                border: Border.all(color: Color(0XFF4C2C17)),
+                                color: Color(0XFFFFE1C9),
+                                border: Border.all(
+                                    color: Color(0XFF4C2C17), width: 1),
                               ),
                               child: Column(
                                 children: [
@@ -540,8 +545,11 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                       SizedBox(width: 4),
                                       Text(
                                           "Verification limit : ${verificationCount['verificationRemainingCount'] ?? '0'} / ${verificationCount['verificationTotalCount'] ?? '0'}",
-                                          style:
-                                              AppTextStyles.subscriptionHeading)
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 12.px,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(0XFF472813),
+                                          ))
                                     ],
                                   ), // Replace with your icon
                                   //  SizedBox(height: 4),
@@ -612,7 +620,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12.0),
                                   child: Image.asset(
-                                    'assets/updatedIcons/Whowe_curvededge.png',
+                                   'assets/hovee app logo.png',
                                     height: 70,
                                   ),
                                 ),
@@ -672,16 +680,16 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                     return VerifyContainer(
                                       onViewPropertyInfo: () async {
                                         Get.to(
-                                      PropertyDetails(
-                                        next: true,
-                                        propertyId: verificationItem
-                                            .verification!.propertyId!,
-                                        userType: 0, rating: 0.toString()
-                                      ),
-                                      transition: Transition
-                                          .rightToLeft, // Choose from various transition options
-                                      duration: Duration(milliseconds: 500),
-                                    );
+                                          PropertyDetails(
+                                              next: true,
+                                              propertyId: verificationItem
+                                                  .verification!.propertyId!,
+                                              userType: 0,
+                                              rating: 0.toString()),
+                                          transition: Transition
+                                              .rightToLeft, // Choose from various transition options
+                                          duration: Duration(milliseconds: 500),
+                                        );
                                         // if (verificationItem.verification!
                                         //         .property!.view_status ==
                                         //     true) {
@@ -900,7 +908,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                               context: context,
                                               builder: (context) {
                                                 return CustomDialogBox(
-                                                   isRegister: false,
+                                                    isRegister: false,
                                                     title1:
                                                         'Do you want to accept this request?',
                                                     title2: "",
@@ -908,7 +916,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                         "Note: Manual punching can be available only for tutor",
                                                     btnName: "No",
                                                     onTap: () async {
-                                                       print(
+                                                      print(
                                                           "qqqqqqqqqqqqqqqq3");
                                                       Navigator.pop(context);
                                                     },
@@ -918,7 +926,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                     ),
                                                     btnName2: 'Yes',
                                                     onTap2: () async {
-                                                     Navigator.pop(context);
+                                                      Navigator.pop(context);
 
                                                       final value =
                                                           await onAcceptVerification(
@@ -954,30 +962,31 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                   '');
                                           return; // Exit early
                                         } else {
-                                        var status;
-                                        String? reason =
-                                            await _showRejectionReasonDialog(
-                                                context, 1);
-                                        if (reason != null &&
-                                            reason.isNotEmpty) {
-                                          status = await onRejectVerification(
-                                            verificationItem.verification!.id!,
-                                            context,
-                                            reason,
-                                            tabIndex,
-                                          );
-                                          if (status == 200) {
-                                            // showModalBottomSheet(
-                                            //   enableDrag: false,
-                                            //   context: context,
-                                            //   builder: (context) =>
-                                            //       SubmittedModel(
-                                            //     type: 1,
-                                            //     tabIndex: tabIndex,
-                                            //   ),
-                                            // );
+                                          var status;
+                                          String? reason =
+                                              await _showRejectionReasonDialog(
+                                                  context, 1);
+                                          if (reason != null &&
+                                              reason.isNotEmpty) {
+                                            status = await onRejectVerification(
+                                              verificationItem
+                                                  .verification!.id!,
+                                              context,
+                                              reason,
+                                              tabIndex,
+                                            );
+                                            if (status == 200) {
+                                              // showModalBottomSheet(
+                                              //   enableDrag: false,
+                                              //   context: context,
+                                              //   builder: (context) =>
+                                              //       SubmittedModel(
+                                              //     type: 1,
+                                              //     tabIndex: tabIndex,
+                                              //   ),
+                                              // );
+                                            }
                                           }
-                                        }
                                         }
                                       },
                                       onRejectPermanently: () async {
@@ -991,31 +1000,32 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                   '');
                                           return; // Exit early
                                         } else {
-                                        var status;
-                                        String? reason =
-                                            await _showRejectionReasonDialog(
-                                                context, 2);
-                                        if (reason != null &&
-                                            reason.isNotEmpty) {
-                                          status =
-                                              await onRejectPermanentVerification(
-                                            verificationItem.verification!.id!,
-                                            context,
-                                            reason,
-                                            tabIndex,
-                                          );
-                                          if (status == 200) {
-                                            showModalBottomSheet(
-                                              enableDrag: false,
-                                              context: context,
-                                              builder: (context) =>
-                                                  SubmittedModel(
-                                                type: 1,
-                                                tabIndex: tabIndex,
-                                              ),
+                                          var status;
+                                          String? reason =
+                                              await _showRejectionReasonDialog(
+                                                  context, 2);
+                                          if (reason != null &&
+                                              reason.isNotEmpty) {
+                                            status =
+                                                await onRejectPermanentVerification(
+                                              verificationItem
+                                                  .verification!.id!,
+                                              context,
+                                              reason,
+                                              tabIndex,
                                             );
+                                            if (status == 200) {
+                                              showModalBottomSheet(
+                                                enableDrag: false,
+                                                context: context,
+                                                builder: (context) =>
+                                                    SubmittedModel(
+                                                  type: 1,
+                                                  tabIndex: tabIndex,
+                                                ),
+                                              );
+                                            }
                                           }
-                                        }
                                         }
                                       },
                                       onEnroll: () {
@@ -1044,7 +1054,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                       context: context,
                                                       builder: (context) {
                                                         return CustomDialogBox(
-                                                           isRegister: false,
+                                                            isRegister: false,
                                                             title1:
                                                                 ' Are you sure you want to ',
                                                             title2: "accept ?",
@@ -1236,7 +1246,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                         context: context,
                                                         builder: (context) {
                                                           return CustomDialogBox(
-                                                             isRegister: false,
+                                                              isRegister: false,
                                                               title1:
                                                                   'Do you want to accept this request?',
                                                               title2: "",
@@ -1244,7 +1254,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                                   "Note: Manual punching can be available only for tutor",
                                                               btnName: "No",
                                                               onTap: () async {
-                                                             print(
+                                                                print(
                                                                     "qqqqqqqqqqqqqqqq3");
                                                                 Navigator.pop(
                                                                     context);
@@ -1256,7 +1266,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                               ),
                                                               btnName2: 'Yes',
                                                               onTap2: () async {
-                                                                   Navigator.pop(
+                                                                Navigator.pop(
                                                                     context);
 
                                                                 final value =

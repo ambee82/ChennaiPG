@@ -1003,7 +1003,7 @@ class _PostRatingsState extends State<PostRatings> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     mainAxisAlignment:
-                                        MainAxisAlignment.spaceAround,
+                                        MainAxisAlignment.start,
                                     children: [
                                       Container(
                                         height: 26,
@@ -1050,6 +1050,7 @@ class _PostRatingsState extends State<PostRatings> {
                                           ),
                                         ),
                                       ),
+                                      SizedBox(width: 4),
                                       SizedBox(
                                           width: MediaQuery.of(context)
                                                   .size
@@ -1066,7 +1067,7 @@ class _PostRatingsState extends State<PostRatings> {
                                     ],
                                   ),
                                 );
-
+                          
                                 /*ListTile(
                             minVerticalPadding: 0.0,
                             minLeadingWidth: 2.0,
