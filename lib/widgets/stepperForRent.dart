@@ -336,7 +336,7 @@ Widget build(BuildContext context) {
 
   Container(
    //color: Colors.amber,
-    height: 135,
+    height: 145,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: FixedTimeline.tileBuilder(

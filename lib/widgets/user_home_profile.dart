@@ -530,17 +530,20 @@ class UserProfileCard extends StatelessWidget {
         child: CircleAvatar(
           radius: 33,
           backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(45),
-            child: CachedNetworkImage(
-              imageUrl: profileImage,
-              fit: BoxFit.cover,
-              errorWidget: (context, url, error) => Icon(
-                Icons.person,
-                color: Colors.white,
-              ),
-            ),
-          ),
+            backgroundImage: CachedNetworkImageProvider(
+                                            profileImage! ??
+                                                        ""),
+          // child: ClipRRect(
+          //   borderRadius: BorderRadius.circular(45),
+          //   child: CachedNetworkImage(
+          //     imageUrl: profileImage,
+          //     fit: BoxFit.cover,
+          //     errorWidget: (context, url, error) => Icon(
+          //       Icons.person,
+          //       color: Colors.white,
+          //     ),
+          //   ),
+          // ),
         ));
   }
 }

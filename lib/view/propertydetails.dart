@@ -1587,7 +1587,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                   ),
                                   propertyDetail!.propertyType != null
                                       ? Text(
-                                          "- an ${propertyDetail!.propertyType!.type}",
+                                          "${propertyDetail!.propertyType!.type}",
                                           style: TextStyle(color: Colors.black))
                                       : SizedBox.shrink(),
                                 ],
