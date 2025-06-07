@@ -73,7 +73,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
     },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_accepted.svg',
-      'title': 'Processed'
+       'title': 'Enrolled'
     },
     {'icon': 'assets/updatedIcons/hovee_rent_app_query.svg', 'title': 'Query'},
     {

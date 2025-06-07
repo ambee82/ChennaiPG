@@ -81,7 +81,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   List<Map<String, dynamic>> options = [
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_pending.svg',
-      'title': 'Pending'
+      'title': 'Processing'
     },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_accepted.svg',
