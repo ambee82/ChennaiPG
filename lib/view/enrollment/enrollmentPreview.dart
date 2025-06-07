@@ -561,7 +561,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                           "${DateFormat('dd-MM-yyyy').format(DateTime.parse(widget.enrollmentData.endDate!))}",
                     ),
                     SizedBox(
-                      height: 40,
+                      height: 80,
                     ),
 
                     //                 Padding(

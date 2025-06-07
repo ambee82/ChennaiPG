@@ -57,6 +57,42 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:370743326679:android:80bd9ed30662b403fc7d92",
+        "android_client_info": {
+          "package_name": "com.shersi.who_we"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "370743326679-bvm9oqcqja0o9k635d77ahaokipg1em5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCW1PT4p2DYv2KSOputrUA6hpLFc1h14o4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "370743326679-bvm9oqcqja0o9k635d77ahaokipg1em5.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "370743326679-2aoel2muel4h8v3cmtq1fcmssa7vkl26.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.whoWe"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

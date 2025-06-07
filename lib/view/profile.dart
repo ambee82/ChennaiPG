@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -544,18 +545,22 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                                   .profileImages!.isNotEmpty
                                           ? CircleAvatar(
                                               radius: 50,
+                                              backgroundImage: CachedNetworkImageProvider(
+                                            viewprofile!
+                                                            .data!
+                                                            .userdetails!
+                                                            .profileImages ??
+                                                        ""),
                                               child: ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(50),
-                                                child: Hero(
-                                                  tag: 'profile-hero',
-                                                  child: Image.network(
-                                                      viewprofile!
-                                                              .data!
-                                                              .userdetails!
-                                                              .profileImages ??
-                                                          ""),
-                                                ),
+                                                // child: Image.network(
+                                                    // viewprofile!
+                                                    //         .data!
+                                                    //         .userdetails!
+                                                    //         .profileImages ??
+                                                    //     "",
+                                                //     fit: BoxFit.fitWidth),
                                               ),
                                             )
                                           : Icon(

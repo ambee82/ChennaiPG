@@ -412,7 +412,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               child: Center(
                                 child: Text(
                                   'Cancel',
-                                  style: AppTextStyles.buttonText,
+                                 style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 20.px,
+                                      color: Colors.white),
                                 ),
                               ),
                             ),

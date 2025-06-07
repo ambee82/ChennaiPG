@@ -51,21 +51,23 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyCW1PT4p2DYv2KSOputrUA6hpLFc1h14o4',
-    appId: '1:370743326679:android:b56ed6a14f4f1b4afc7d92',
+    appId: '1:370743326679:android:80bd9ed30662b403fc7d92',
     messagingSenderId: '370743326679',
     projectId: 'hoveerent-1ad82',
+    databaseURL: 'https://hoveerent-1ad82-default-rtdb.firebaseio.com',
     storageBucket: 'hoveerent-1ad82.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyCkJsa0pwNwhrfLS0SSOHZFymmjKziimm8',
-    appId: '1:370743326679:ios:011a9b8685d7f77ffc7d92',
+    appId: '1:370743326679:ios:0d663d5b55e2ee80fc7d92',
     messagingSenderId: '370743326679',
     projectId: 'hoveerent-1ad82',
+    databaseURL: 'https://hoveerent-1ad82-default-rtdb.firebaseio.com',
     storageBucket: 'hoveerent-1ad82.firebasestorage.app',
-    androidClientId: '370743326679-0i8t7v9trofsvd7vji44lpl04frcg35r.apps.googleusercontent.com',
-    iosClientId: '370743326679-boaf77sl04gu4u7enf2cls700i057h0c.apps.googleusercontent.com',
-    iosBundleId: 'com.hovee.rent',
+    androidClientId: '370743326679-a0qmrp0f6ruipcol04vo194d11po0tmj.apps.googleusercontent.com',
+    iosClientId: '370743326679-qq201g5uu3a93r978rp17s16q1qnjg9k.apps.googleusercontent.com',
+    iosBundleId: 'com.shersi.hoveerentios',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(

@@ -416,10 +416,10 @@ class _VerificationTenantListScreenState
                             Text(
                               'My Verifications',
                               style: GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 20.px,
-    color: Colors.black,
-  ),
+                                fontWeight: FontWeight.w600,
+                                fontSize: 20.px,
+                                color: Colors.black,
+                              ),
                             ),
                             if (verificationCount != null)
                               Container(
@@ -512,7 +512,7 @@ class _VerificationTenantListScreenState
                                     child: ClipRRect(
                                       borderRadius: BorderRadius.circular(12.0),
                                       child: Image.asset(
-                                       'assets/hovee app logo.png',
+                                        'assets/hovee app logo.png',
                                         height: 70,
                                       ),
                                     ),

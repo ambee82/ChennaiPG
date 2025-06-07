@@ -26,7 +26,6 @@ doc/api/
 .flutter-plugins
 .flutter-plugins-dependencies
 
-
 # Flutter/Dart/Pub related
 .dart_tool/
 .flutter-plugins
@@ -82,8 +81,10 @@ windows/flutter/ephemeral/
 linux/.dart_tool/
 linux/flutter/ephemeral/
 
-
 #custom
 windows/flutter/
 macos/Flutter/
 linux/flutter/
+
+# FVM Version Cache
+.fvm/
