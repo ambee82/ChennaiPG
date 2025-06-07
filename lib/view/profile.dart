@@ -473,11 +473,12 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                     fontSize: 20,
                                     color: Colors.black,
                                   )),
-                              isLoading
-                                  ? SizedBox(
-                                      width: MediaQuery.of(context).size.width,
-                                      child: CustomLoader())
-                                  : GestureDetector(
+                              // isLoading
+                              //     ? SizedBox(
+                              //         width: MediaQuery.of(context).size.width,
+                              //         child: CustomLoader())
+                              //     :
+                                   GestureDetector(
                                       onTap: () {
                                         _isNonEdit
                                             ? _fileUploadBottomModal(context)
@@ -536,7 +537,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       ? FileImage(_image!) as ImageProvider
                                       : null,
                                   child: _image == null
-                                      ? (viewprofile!.data!.userdetails!
+                                      ? (viewprofile != null && viewprofile!.data!.userdetails!
                                                       .profileImages !=
                                                   null &&
                                               viewprofile!.data!.userdetails!
@@ -708,6 +709,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       showSurfix: false,
                                       isEdit: _isNonEdit,
                                       doNotAllowSpecialChars: true,
+                                      fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                       // controller: _controllerFirstName,
                                       labelText: 'Email ID',
                                       textEditingController: _emailController,
@@ -735,6 +737,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       validator: Validators.birthDateValidator,
                                       // controller: _controllerFirstName,
                                       less18Years: true,
+                                         fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                       labelText: 'Date of Birth',
                                       onchanged: (String value) {
                                         print('value12345=====>${value}');
@@ -773,6 +776,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       isEdit: true,
                                       showSurfix: true,
                                       labelText: 'Phone Number',
+                                         fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                       onchanged: (String value) {},
                                       texttype: TextInputType.phone,
                                       onMobileEdit: _triggerOtp,
@@ -804,6 +808,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       textEditingController: _pincodeController,
                                       onlyNumbers: true,
                                       maxChars: 10,
+                                         fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                       // controller: _controllerFirstName,
                                       labelText: 'Pincode',
                                       // onchanged: (String value) {
@@ -976,6 +981,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                               _address1Controller,
                                           // controller: _controllerFirstName,
                                           labelText: 'Door No',
+                                             fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                           // onchanged: (String value) {
                                           //   setState(() {
                                           //     _address1 = value;
@@ -994,6 +1000,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                           isEdit: _isNonEdit,
                                           textEditingController:
                                               _address2Controller,
+                                                 fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                           // controller: _controllerFirstName,
                                           labelText: 'Street',
                                           texttype: TextInputType.streetAddress,
@@ -1022,6 +1029,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                                 isEdit: _isNonEdit,
                                                 textEditingController:
                                                     _cityController,
+                                                       fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                                 // controller: _controllerFirstName,
                                                 labelText: 'City',
                                                 // onchanged: (String value) {
@@ -1049,6 +1057,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                                 labelText: 'State',
                                                 texttype:
                                                     TextInputType.streetAddress,
+                                                       fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                                 // onchanged: (String value) {
                                                 //   setState(() {
                                                 //     _state = value;
@@ -1069,6 +1078,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                               _countryController,
                                           // controller: _controllerFirstName,
                                           labelText: 'Country',
+                                             fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                           // onchanged: (String value) {
                                           //   setState(() {
                                           //     _country = value;
@@ -1086,6 +1096,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                           showSurfix: false,
                                           textEditingController:
                                               _pincodeAController,
+                                                 fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
                                           // controller: _controllerFirstName,
                                           labelText: 'Pincode',
                                           // onchanged: (String value) {
@@ -1282,7 +1293,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
       if (_pickedFile != null) {
         try {
           setState(() {
-            isLoading = true;
+            _isLoading = true;
             profileImage = "";
           });
 
@@ -1320,18 +1331,19 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                     widget.tabValue != null ? enrollmentId : 0,
                     _pincodeAController.text)
                 .then((value) {
-              setState(() {
-                isLoading = false;
-              });
+              
               if (value == 200) {
                 setState(() {
                   _image = null;
+                  _isLoading = false;
                 });
                 SnackBarUtils.showSuccessSnackBar(
                     context, "Profile updated succesfully!");
                 if (widget.tabValue != null) {
+             
                   Navigator.pop(context, true);
                 } else {
+           
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
@@ -1341,6 +1353,9 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                     ),
                   );
                 }
+                     setState(() {
+                isLoading = false;
+              });
               } else {
                 print('error ===${value}');
                 print("true");
@@ -1519,6 +1534,7 @@ class UnderlineTextField extends StatefulWidget {
   final bool? less18Years;
   final int? maxChars;
   final bool? onlyNumbers;
+  final Color? fillColor;
   // final showValidator;
 
   UnderlineTextField({
@@ -1539,6 +1555,7 @@ class UnderlineTextField extends StatefulWidget {
     this.textEditingController,
     this.maxChars,
     this.onlyNumbers,
+    this.fillColor = const Color(0XFFE3E5EB),
     // this.showValidator,
   });
 
@@ -1610,9 +1627,9 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
                   _focusNode,
                   widget.texttype,
                 ),
-                child: _buildTextFormField(),
+                child: _buildTextFormField(widget.fillColor!),
               )
-            : _buildTextFormField(),
+            : _buildTextFormField(widget.fillColor!),
       ],
     );
     // return Column(
@@ -1709,7 +1726,7 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
     // );
   }
 
-  Widget _buildTextFormField() {
+  Widget _buildTextFormField(Color fillcolor) {
     return TextFormField(
       textInputAction: TextInputAction.done,
       controller: widget.textEditingController != null
@@ -1732,7 +1749,7 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
       focusNode: _focusNode,
       decoration: InputDecoration(
         filled: true,
-        fillColor: Color(0XFFE3E5EB),
+        fillColor: fillcolor,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(5),
           borderSide: const BorderSide(color: Color(0XFFC0C7DB)),
