@@ -252,6 +252,9 @@ class _LoginFormState extends State<LoginForm> {
                 ),
                 child: Stack(
                   children: [
+                      Positioned(
+                        bottom: 0,
+                        child: SvgPicture.asset('assets/login_bg1.svg')),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -514,9 +517,7 @@ class _LoginFormState extends State<LoginForm> {
                         )
                       ],
                     ),
-                    Positioned(
-                        bottom: 0,
-                        child: SvgPicture.asset('assets/login_bg1.svg'))
+                  
                   ],
                 ),
               ),
