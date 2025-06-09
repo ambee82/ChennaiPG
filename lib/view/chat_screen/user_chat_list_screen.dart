@@ -60,7 +60,17 @@ class _ChatListScreenState extends State<ChatListScreen> {
           .doc(chatId)
           .get();
       if (chatDoc.exists) {
-        chats.add(chatDoc.data() as Map<String, dynamic>);
+        // chats.add(chatDoc.data() as Map<String, dynamic>);
+          Map<String, dynamic> chatData = chatDoc.data() as Map<String, dynamic>;
+        // CHANGE: Added query to fetch unread message count
+        QuerySnapshot unreadMessages = await FirebaseFirestore.instance
+            .collection('messages')
+            .where('chatId', isEqualTo: chatId)
+            .where('receiverWowId', isEqualTo: widget.myWowId)
+            .where('read', isEqualTo: false)
+            .get();
+        chatData['unreadCount'] = unreadMessages.docs.length;
+        chats.add(chatData);
       }
     }
 
@@ -90,6 +100,29 @@ class _ChatListScreenState extends State<ChatListScreen> {
   Future<int?> getUserRole() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getInt('user_role'); // Returns 1 for Owner, 2 for Tenant
+  }
+
+    // CHANGE: Added method to mark messages as read
+  Future<void> _markMessagesAsRead(String chatId) async {
+    try {
+      QuerySnapshot unreadMessages = await FirebaseFirestore.instance
+          .collection('messages')
+          .where('chatId', isEqualTo: chatId)
+          .where('receiverWowId', isEqualTo: widget.myWowId)
+          .where('read', isEqualTo: false)
+          .get();
+
+      WriteBatch batch = FirebaseFirestore.instance.batch();
+      for (var doc in unreadMessages.docs) {
+        batch.update(doc.reference, {'read': true});
+      }
+      await batch.commit();
+    } catch (e) {
+      print('Error marking messages as read: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to mark messages as read')),
+      );
+    }
   }
 
   @override
@@ -133,6 +166,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                     String otherWowId = chat['tenantWowId'] == widget.myWowId
                         ? chat['ownerWowId']
                         : chat['tenantWowId'];
+                          int unreadCount = chat['unreadCount'] ?? 0;
 
                     return FutureBuilder<Map<String, dynamic>>(
                       future: _getUser(otherWowId),
@@ -229,14 +263,47 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                   '${user['firstName']} ${user['lastName']}'),
                               subtitle: Text(
                                   lastmessageType),
-                              trailing: Text(
-                                lastMessage['timestamp'] != null
-                                    ? DateFormat('hh:mm a').format(
-                                        (lastMessage['timestamp'] as Timestamp)
-                                            .toDate())
-                                    : '',
+                                   // CHANGE: Modified trailing to include unread count badge
+                              trailing: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (unreadCount > 0)
+                                    Container(
+                                      padding: EdgeInsets.all(6),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primary_color,
+                                        shape: BoxShape.circle,
+                                      ),
+                                      child: Text(
+                                        '$unreadCount',
+                                        style: GoogleFonts.nunito(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ),
+                                  SizedBox(width: 8),
+                                  Text(
+                                    lastMessage['timestamp'] != null
+                                        ? DateFormat('hh:mm a').format(
+                                            (lastMessage['timestamp']
+                                                    as Timestamp)
+                                                .toDate())
+                                        : '',
+                                  ),
+                                ],
                               ),
+                              // trailing: Text(
+                              //   lastMessage['timestamp'] != null
+                              //       ? DateFormat('hh:mm a').format(
+                              //           (lastMessage['timestamp'] as Timestamp)
+                              //               .toDate())
+                              //       : '',
+                              // ),
                               onTap: () {
+                                 // CHANGE: Added call to mark messages as read
+                                _markMessagesAsRead(chat['chatId']);
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(

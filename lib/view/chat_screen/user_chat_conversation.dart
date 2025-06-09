@@ -48,6 +48,9 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   late final ScrollController _scrollController;
   Future<Map<String, dynamic>>? _otherUserFuture;
 
+    // CHANGE: Added state variable to store other user's WowId
+  String? _otherWowId;
+
   final _recorder = AudioRecorder();
   final AudioPlayer _audioPlayer = AudioPlayer();
   String? _audioPath;
@@ -82,6 +85,7 @@ bool _isDownloading = false;
     _scrollToBottom();
     _otherUserFuture = _getOtherUser();
     _initAudioPlayer();
+     _markMessagesAsRead();
   }
 
   void _initAudioPlayer() {
@@ -122,6 +126,8 @@ bool _isDownloading = false;
           'chatId': widget.chatId,
           'senderWowId': widget.myWowId,
           'message': message,
+             // CHANGE: Added receiverWowId and read fields
+          'receiverWowId': _otherWowId,
           'messageType': 'text',
           'timestamp': FieldValue.serverTimestamp(),
           'status': 'delivered',
@@ -188,13 +194,17 @@ bool _isDownloading = false;
       }
 
       var chat = chatDoc.data() as Map<String, dynamic>;
-      String otherWowId = chat['tenantWowId'] == widget.myWowId
+      // String otherWowId = chat['tenantWowId'] == widget.myWowId
+      //     ? chat['ownerWowId']
+      //     : chat['tenantWowId'];
+           // CHANGE: Store otherWowId in state
+      _otherWowId = chat['tenantWowId'] == widget.myWowId
           ? chat['ownerWowId']
           : chat['tenantWowId'];
 
       DocumentSnapshot userDoc = await FirebaseFirestore.instance
           .collection('appuser')
-          .doc(otherWowId)
+          .doc(_otherWowId)
           .get();
       if (!userDoc.exists) {
         throw Exception('User document does not exist');
@@ -204,6 +214,29 @@ bool _isDownloading = false;
     } catch (e) {
       print('Error fetching other user: $e');
       return {};
+    }
+  }
+
+    // CHANGE: Added method to mark messages as read
+  Future<void> _markMessagesAsRead() async {
+    try {
+      QuerySnapshot unreadMessages = await FirebaseFirestore.instance
+          .collection('messages')
+          .where('chatId', isEqualTo: widget.chatId)
+          .where('receiverWowId', isEqualTo: widget.myWowId)
+          .where('read', isEqualTo: false)
+          .get();
+
+      WriteBatch batch = FirebaseFirestore.instance.batch();
+      for (var doc in unreadMessages.docs) {
+        batch.update(doc.reference, {'read': true});
+      }
+      await batch.commit();
+    } catch (e) {
+      print('Error marking messages as read: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to mark messages as read')),
+      );
     }
   }
 
@@ -317,6 +350,8 @@ bool _isDownloading = false;
       await FirebaseFirestore.instance.collection('messages').add({
         'chatId': widget.chatId,
         'senderWowId': widget.myWowId,
+          // CHANGE: Added receiverWowId and read fields
+        'receiverWowId': _otherWowId,
         'fileUrl': fileUrl,
         'fileName': fileName,
         'messageType': messageType,
