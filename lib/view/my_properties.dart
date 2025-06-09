@@ -470,7 +470,7 @@ class _MyPropertiesState extends State<MyProperties>
                           return CustomDialogBox(
                              isRegister: false,
                             title1: 'Are you sure you want to stop',
-                            title2: '\nthis property from being live?',
+                            title2: 'this property from being live?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -761,7 +761,7 @@ class _MyPropertiesState extends State<MyProperties>
                           return CustomDialogBox(
                              isRegister: false,
                             title1: 'Are you sure you want to stop',
-                            title2: '\nThis property from being live?',
+                            title2: 'this property from being live?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -1045,7 +1045,7 @@ class _MyPropertiesState extends State<MyProperties>
                           return CustomDialogBox(
                              isRegister: false,
                             title1: 'Are you sure you want to stop',
-                            title2: '\nThis property from being live?',
+                            title2: 'this property from being live?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -1070,7 +1070,7 @@ class _MyPropertiesState extends State<MyProperties>
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
-                                                tabs: 1,
+                                                tabs: 2,
                                               )));
                                 }
                               });

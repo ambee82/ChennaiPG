@@ -249,10 +249,12 @@ class _LoginSignupState extends State<LoginSignup> {
       SnackBarUtils.showErrorSnackBar(
           context, "Please accept the checkbox to proceed");
       return;
-    } else if (_selectedId == 0) {
-      SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
-      return;
-    } else {
+    } 
+    // else if (_selectedId == 0) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
+    //   return;
+    // } 
+    else {
       await viewModal
           .register(
         _controllerFirstName.text,

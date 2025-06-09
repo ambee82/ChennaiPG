@@ -524,27 +524,44 @@ class UserProfileCard extends StatelessWidget {
   }
 
   Widget _buildProfileImage() {
-    return CircleAvatar(
-        radius: 38,
-        backgroundColor: Colors.grey.withOpacity(0.75),
-        child: CircleAvatar(
-          radius: 33,
-          backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-            backgroundImage: CachedNetworkImageProvider(
-                                            profileImage! ??
-                                                        ""),
-          // child: ClipRRect(
-          //   borderRadius: BorderRadius.circular(45),
-          //   child: CachedNetworkImage(
-          //     imageUrl: profileImage,
-          //     fit: BoxFit.cover,
-          //     errorWidget: (context, url, error) => Icon(
-          //       Icons.person,
-          //       color: Colors.white,
-          //     ),
-          //   ),
-          // ),
-        ));
+    return  CircleAvatar(
+                    radius: 38,
+                    backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                    child: ClipOval(
+                      child: CachedNetworkImage(
+                        fit: BoxFit.cover,
+                         width: 66,
+                                          height: 70,
+                        imageUrl:profileImage,
+                                     errorWidget: (context, url, error) => Icon(
+                Icons.person,
+                color: Colors.white,
+              ),
+                      ),
+                    ),
+                  );
+    // CircleAvatar(
+    //     radius: 38,
+    //     backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+    //     // child: CircleAvatar(
+    //     //   radius: 33,
+    //     //   backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+    //     //     backgroundImage: CachedNetworkImageProvider(
+    //     //                                     profileImage! ??
+    //     //                                                 ""),
+    //     // ),
+    //       child: ClipOval(
+    //         child: CachedNetworkImage(
+    //           imageUrl: profileImage,
+    //           fit: BoxFit.cover,
+              // errorWidget: (context, url, error) => Icon(
+              //   Icons.person,
+              //   color: Colors.white,
+              // ),
+    //         ),
+    //       ),
+        
+    //     );
   }
 }
 

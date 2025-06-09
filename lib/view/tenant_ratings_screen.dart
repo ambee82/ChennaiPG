@@ -113,46 +113,42 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                         child: Center(
                           child: CircleAvatar(
                             radius: 40,
-                            backgroundColor: Colors.grey.withOpacity(0.6),
-                            child: CircleAvatar(
-                              radius: 35,
-                              backgroundColor:
-                                  AppColors.secondary_color.withOpacity(0.3),
-                              // backgroundImage: CachedNetworkImageProvider(url),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(50),
-                                child: Builder(
-                                  builder: (context) {
-                                    final imageUrl = ratingDetailsResponse !=
-                                                null &&
-                                            ratingDetailsResponse[
-                                                            'user_details'][0]
-                                                        ['tenant']
-                                                    ['profile_images'] !=
-                                                null &&
-                                            ratingDetailsResponse[
-                                                            'user_details'][0]
-                                                        ['tenant']
-                                                    ['profile_images'] !=
-                                                ""
-                                        ? "${ratingDetailsResponse['user_details'][0]['tenant']['profile_images']}"
-                                        : null;
-
-                                    if (imageUrl == null || imageUrl.isEmpty) {
-                                      return Icon(
-                                          Icons.person_4); // Default widget
-                                    } else {
-                                      return CachedNetworkImage(
-                                        imageUrl: imageUrl,
-                                        fit: BoxFit.cover,
-                                        placeholder: (context, url) =>
-                                            CircularProgressIndicator(),
-                                        errorWidget: (context, url, error) =>
-                                            Icon(Icons.person_4),
-                                      );
-                                    }
-                                  },
-                                ),
+                             backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(50),
+                              child: Builder(
+                                builder: (context) {
+                                  final imageUrl = ratingDetailsResponse !=
+                                              null &&
+                                          ratingDetailsResponse[
+                                                          'user_details'][0]
+                                                      ['tenant']
+                                                  ['profile_images'] !=
+                                              null &&
+                                          ratingDetailsResponse[
+                                                          'user_details'][0]
+                                                      ['tenant']
+                                                  ['profile_images'] !=
+                                              ""
+                                      ? "${ratingDetailsResponse['user_details'][0]['tenant']['profile_images']}"
+                                      : null;
+                            
+                                  if (imageUrl == null || imageUrl.isEmpty) {
+                                    return Icon(
+                                        Icons.person_4,color: Colors.white); // Default widget
+                                  } else {
+                                    return CachedNetworkImage(
+                                      imageUrl: imageUrl,
+                                      fit: BoxFit.cover,
+                                      width: 80,
+                                      height: 80,
+                                      placeholder: (context, url) =>
+                                          CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          Icon(Icons.person_4,color: Colors.white,),
+                                    );
+                                  }
+                                },
                               ),
                             ),
                           ),
@@ -189,7 +185,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                             //     Colors.white),
                             if (ratingDetailsResponse != null)
                               NewPreviewField(
-                                title: "Phone number",
+                                title: "Phone Number",
                                 value:
                                     "${ratingDetailsResponse['user_details'][0]['tenant']['mobile_no']}",
                               ),
@@ -205,7 +201,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['companyName'] !=
                                     null)
                               NewPreviewField(
-                                title: "Business name",
+                                title: "Business Name",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['companyName']}",
                               ),
@@ -215,7 +211,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['companyType'] !=
                                     null)
                               NewPreviewField(
-                                title: "Business type",
+                                title: "Business Type",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['companyType']}",
                               ),
@@ -226,7 +222,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['OfficeRegistrationNumber'] !=
                                     null)
                               NewPreviewField(
-                                title: "Business registration number",
+                                title: "Business Registration Number",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['OfficeRegistrationNumber']}",
                               ),
@@ -243,7 +239,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         .length >
                                     0)
                               NewPreviewField(
-                                title: "Additional information",
+                                title: "Additional Information",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['additional_information']}",
                               ),
@@ -256,7 +252,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['job_status'] !=
                                     "")
                               NewPreviewField(
-                                title: "Employment status",
+                                title: "Employment Status",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['job_status']}",
                               ),
@@ -273,7 +269,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['occupant_type'] !=
                                     "")
                               NewPreviewField(
-                                title: "Occupant type",
+                                title: "Occupant Type",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['occupant_type']}",
                               ),
@@ -290,7 +286,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['no_of_occupants_adults'] !=
                                     0)
                               NewPreviewField(
-                                title: "No of adults",
+                                title: "No Of Adults",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_adults']}",
                               ),
@@ -307,7 +303,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['no_of_occupants_kids'] !=
                                     0)
                               NewPreviewField(
-                                title: "No of kids",
+                                title: "No Of Kids",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
                               ),
@@ -340,7 +336,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['dietary_preference'] !=
                                     "")
                               NewPreviewField(
-                                title: "Food preference",
+                                title: "Food Preference",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
                               ),
@@ -400,18 +396,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                             //   Color(0xffF2F2F2),
                             // ),
 
-                            if (ratingDetailsResponse['rating_details'] != null)
-                              Padding(
-                                padding:
-                                    const EdgeInsets.only(top: 20, bottom: 10),
-                                child: Text(
-                                  "Ratings & Reviews",
-                                  style: GoogleFonts.nunito(
-                                      fontSize: 17.px,
-                                      fontWeight: FontWeight.w700,
-                                      color: Colors.black.withOpacity(0.75)),
-                                ),
-                              ),
+                            
 
                             if (ratingDetailsResponse['rating_details'] != null)
                               _historyReviewsLists(),
@@ -436,6 +421,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
       );
     } else
       return HistoryContainer(
+       ratingDetailsResponse: ratingDetailsResponse,
         tenantFullName:
             "${ratingDetailsResponse['user_details'][0]['tenant']['first_name']} ${ratingDetailsResponse['user_details'][0]['tenant']['last_name']}",
         profileImage:

@@ -470,10 +470,12 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
     } else if (!_agreeNote) {
       SnackBarUtils.showErrorSnackBar(context, "Please accept the note");
       return;
-    } else if (_selectedID == 0) {
-      SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
-      return;
-    } else
+    } 
+    // else if (_selectedID == 0) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
+    //   return;
+    // } 
+    else
       await widget.viewModal
           .register(
               _controllerFirstName.text,

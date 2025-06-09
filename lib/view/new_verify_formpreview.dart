@@ -357,7 +357,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                         value: widget
                             .varification.verification!.additionalInformation!,
                       ),
-                    SizedBox(height: 25),
+                    SizedBox(height:35)
                     // SvgPicture.asset('assets/login_bg1.svg'),
                     // SizedBox(height: 10),
                   ],

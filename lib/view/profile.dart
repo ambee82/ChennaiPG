@@ -554,13 +554,6 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                               child: ClipRRect(
                                                 borderRadius:
                                                     BorderRadius.circular(50),
-                                                // child: Image.network(
-                                                    // viewprofile!
-                                                    //         .data!
-                                                    //         .userdetails!
-                                                    //         .profileImages ??
-                                                    //     "",
-                                                //     fit: BoxFit.fitWidth),
                                               ),
                                             )
                                           : Icon(

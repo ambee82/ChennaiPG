@@ -302,7 +302,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                       "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.endDate!)}",
                 ),
 
-                SizedBox(height: 40),
+                SizedBox(height: 50),
               ],
             ),
           ),

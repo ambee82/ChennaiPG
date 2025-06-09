@@ -127,7 +127,7 @@ class _FileUploadState extends State<FileUpload> {
                 '${widget.title}',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.nunito(
-                    fontSize: 20, fontWeight: FontWeight.w400),
+                    fontSize: 18,fontWeight: FontWeight.w400),
               ),
               SizedBox(
                 height: 10,

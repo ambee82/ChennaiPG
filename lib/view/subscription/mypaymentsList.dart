@@ -133,7 +133,7 @@ class _MyPaymentsState extends State<MyPayments> {
                                   margin: const EdgeInsets.only(bottom: 10),
                                   padding: const EdgeInsets.all(10),
                                   decoration: BoxDecoration(
-                                      color: Colors.white,
+                                      color: Color(0XFFF4F6FF),
                                       borderRadius: BorderRadius.circular(12),
                                       boxShadow: [
                                         BoxShadow(
@@ -237,13 +237,13 @@ class _MyPaymentsState extends State<MyPayments> {
           Text(title,
               style: GoogleFonts.nunito(
                   fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w600,
                   color: Colors.black)),
           const Spacer(),
           Text(value,
               style: GoogleFonts.nunito(
                   fontSize: 16,
-                  fontWeight: FontWeight.w700,
+                  fontWeight: FontWeight.w500,
                   color: Colors.black.withOpacity(0.5))),
         ],
       ),

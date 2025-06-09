@@ -813,8 +813,19 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       ),
                                     ),
                                     SizedBox(width: 4),
+                                     widget.verification.verification!.property!.category=='Home'?
                                     SvgPicture.asset(
                                       'assets/home.svg',
+                                      height: 20,
+                                      width: 20,
+                                    )
+                                    : widget.verification.verification!.property!.category=='Commercial'?
+                                     SvgPicture.asset(
+                                      'assets/Commercial_Icon_before_selection.svg',
+                                      height: 20,
+                                      width: 20,
+                                    ): SvgPicture.asset(
+                                      'assets/PG_Icon_before_selection.svg',
                                       height: 20,
                                       width: 20,
                                     )

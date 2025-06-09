@@ -153,11 +153,22 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                             .clip, // prevent double ellipsis
                                       ),
                                       SizedBox(width: 2),
-                                      SvgPicture.asset(
-                                        'assets/home.svg',
-                                        height: 20,
-                                        width: 20,
-                                      )
+                                      widget.enrollData.property!.category=='Home'?
+                                    SvgPicture.asset(
+                                      'assets/home.svg',
+                                      height: 20,
+                                      width: 20,
+                                    )
+                                    : widget.enrollData.property!.category=='Commercial'?
+                                     SvgPicture.asset(
+                                      'assets/Commercial_Icon_before_selection.svg',
+                                      height: 20,
+                                      width: 20,
+                                    ): SvgPicture.asset(
+                                      'assets/PG_Icon_before_selection.svg',
+                                      height: 20,
+                                      width: 20,
+                                    )
                                     ],
                                   ),
                                 ),

@@ -83,6 +83,7 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
     // Logger().d(paymentDetail.id);
     // Logger().d(paymentDetail.method);
     return Scaffold(
+      backgroundColor: Color(0XFFF4F6FF),
       appBar: CustomAppBarHeader(),
       body: SingleChildScrollView(
         child: Padding(

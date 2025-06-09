@@ -603,7 +603,7 @@ class _RegisterFormState extends State<RegisterForm>
                           const SizedBox(height: 5),
                           Padding(
                             padding:
-                                const EdgeInsets.symmetric(horizontal: 14.0),
+                                const EdgeInsets.symmetric(horizontal: 15.0),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.start,
                               children: <Widget>[
@@ -704,6 +704,12 @@ class _RegisterFormState extends State<RegisterForm>
                           //       : MediaQuery.sizeOf(context).height * 0.09,
                           // ),
                           SvgPicture.asset('assets/login_bg1.svg'),
+                           //SizedBox(height: 10),
+                           SizedBox(
+                            height: _isKeyboardOpen
+                                ? MediaQuery.sizeOf(context).height * 0.29
+                                : MediaQuery.sizeOf(context).height * 0.0,
+                          ),
                         ],
                       ),
                     ),

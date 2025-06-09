@@ -155,8 +155,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
           viewprofile = value;
           profileImage = value.data!.userdetails!.profileImages!;
           name = value.data!.userdetails!.firstName! +
-              " " +
-              value.data!.userdetails!.lastName!;
+              " " ;
           wowId = value.data!.userdetails!.whoweId!;
           firstName = value.data!.userdetails!.firstName!;
           lastname = value.data!.userdetails!.lastName!;

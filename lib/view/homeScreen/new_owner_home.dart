@@ -133,8 +133,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
         firstNmae = value.data!.userdetails!.firstName!;
         lastName = value.data!.userdetails!.lastName!;
         name = value.data!.userdetails!.firstName! +
-            " " +
-            value.data!.userdetails!.lastName!;
+            " " ;
         wowId = value.data!.userdetails!.whoweId!;
         userCount = value.data!.userdetails!.userCount;
         overallRatings = value.data!.userdetails!.overallRating;

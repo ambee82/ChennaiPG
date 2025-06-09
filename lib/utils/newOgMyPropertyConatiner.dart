@@ -224,11 +224,22 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                   //   overflow: TextOverflow.ellipsis,
                                   // ),
                                   SizedBox(width: 4),
-                                  SvgPicture.asset(
-                                    'assets/home.svg',
-                                    height: 20,
-                                    width: 20,
-                                  )
+                                  widget.propertycategory=='Home'?
+                                    SvgPicture.asset(
+                                      'assets/home.svg',
+                                      height: 20,
+                                      width: 20,
+                                    )
+                                    :  widget.propertycategory=='Commercial'?
+                                     SvgPicture.asset(
+                                      'assets/Commercial_Icon_before_selection.svg',
+                                      height: 20,
+                                      width: 20,
+                                    ): SvgPicture.asset(
+                                      'assets/PG_Icon_before_selection.svg',
+                                      height: 20,
+                                      width: 20,
+                                    )
                                 ],
                               ),
                             ),
@@ -479,22 +490,22 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              RichText(
-                                text: TextSpan(
-                                  style: TextStyle(
-                                      fontSize: 12, color: Colors.black),
-                                  children: [
-                                    TextSpan(text: 'Current Status :'),
-                                    TextSpan(
-                                      text: 'Verification',
-                                      style: TextStyle(
-                                        color: Color(0XFFC56018),
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
+                              // RichText(
+                              //   text: TextSpan(
+                              //     style: TextStyle(
+                              //         fontSize: 12, color: Colors.black),
+                              //     children: [
+                              //       TextSpan(text: 'Current Status :'),
+                              //       TextSpan(
+                              //         text: 'Verification',
+                              //         style: TextStyle(
+                              //           color: Color(0XFFC56018),
+                              //           fontWeight: FontWeight.w500,
+                              //         ),
+                              //       ),
+                              //     ],
+                              //   ),
+                              // ),
                               SizedBox(
                                 height: 3,
                               ),
@@ -1069,6 +1080,43 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 )),
                           ),
                         ),
+                      ]),
+                )
+              : SizedBox.shrink(),
+               widget.propertyStatus == 6
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                  child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(width: 60),
+                        InkWell(
+                          onTap: () {
+                            getPropertyTenantsList(widget.propertyId);
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                                height: 45,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                        color: AppColors.secondary_color,
+                                        width: 1.5),
+                                    color: Colors.white),
+                                child: Center(
+                                  child: Text('Tenant info',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 16,
+                                        color: Color(0XFF0024A5),
+                                        fontWeight: FontWeight.w700,
+                                      )),
+                                )),
+                          ),
+                        ),
+                       
                       ]),
                 )
               : SizedBox.shrink()
