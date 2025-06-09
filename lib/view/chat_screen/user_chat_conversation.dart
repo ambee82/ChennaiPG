@@ -131,6 +131,8 @@ bool _isDownloading = false;
           'messageType': 'text',
           'timestamp': FieldValue.serverTimestamp(),
           'status': 'delivered',
+            // CHANGE: Added read field explicitly for text messages
+          'read': false,
         });
         _messageController.clear();
       } catch (e) {
