@@ -113,7 +113,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         List.filled(options.length, true);
     homeFilterIndex = 5;
     commercialFilterIndex = widget.homeFilterIndex;
-    pgFilterIndex = widget.homeFilterIndex;
+    pgFilterIndex =5;
     if (widget.currentIndex != null) {
       currentindex = widget.currentIndex!;
     }
@@ -1561,6 +1561,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
       selectedIndex = index;
       homeFilterIndex = index;
       commercialFilterIndex = index;
+      pgFilterIndex = index;
     });
     Navigator.pop(context);
   }
