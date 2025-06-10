@@ -359,6 +359,7 @@ bool _isDownloading = false;
         'messageType': messageType,
         'timestamp': FieldValue.serverTimestamp(),
         'status': 'delivered',
+         'read': false,
       });
       _scrollToBottom();
     } catch (e) {
