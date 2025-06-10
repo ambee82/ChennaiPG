@@ -356,53 +356,124 @@ class _ChatListScreenState extends State<ChatListScreen> {
   UserData? userDetails;
 
   // CHANGE: Added Stream for real-time chat updates
+  // Stream<List<Map<String, dynamic>>> _getChatsStream() {
+  //   return FirebaseFirestore.instance
+  //       .collection('userchats')
+  //       .where('ownerWowId', isEqualTo: widget.myWowId)
+  //       .snapshots()
+  //       .asyncMap((ownerSnapshot) async {
+  //     List<Map<String, dynamic>> chats = [];
+
+  //     // Fetch tenant chats
+  //     QuerySnapshot tenantSnapshot = await FirebaseFirestore.instance
+  //         .collection('userchats')
+  //         .where('tenantWowId', isEqualTo: widget.myWowId)
+  //         .get();
+
+  //     // Combine owner and tenant chats
+  //     Set<String> uniqueChatIds = {};
+  //     for (var doc in ownerSnapshot.docs) {
+  //       uniqueChatIds.add(doc.id);
+  //     }
+  //     for (var doc in tenantSnapshot.docs) {
+  //       uniqueChatIds.add(doc.id);
+  //     }
+
+  //     // Fetch chat data and unread counts
+  //     for (var chatId in uniqueChatIds) {
+  //       DocumentSnapshot chatDoc = await FirebaseFirestore.instance
+  //           .collection('userchats')
+  //           .doc(chatId)
+  //           .get();
+  //       if (chatDoc.exists) {
+  //         Map<String, dynamic> chatData = chatDoc.data() as Map<String, dynamic>;
+  //         // CHANGE: Added logging for unread count query
+  //         QuerySnapshot unreadMessages = await FirebaseFirestore.instance
+  //             .collection('messages')
+  //             .where('chatId', isEqualTo: chatId)
+  //             .where('receiverWowId', isEqualTo: widget.myWowId)
+  //             .where('read', isEqualTo: false)
+  //             .get();
+  //         print('Unread count for chat $chatId: ${unreadMessages.docs.length}'); // Debug log
+  //         chatData['unreadCount'] = unreadMessages.docs.length;
+  //         chats.add(chatData);
+  //       }
+  //     }
+
+  //     return chats;
+  //   });
+  // }
+
   Stream<List<Map<String, dynamic>>> _getChatsStream() {
-    return FirebaseFirestore.instance
+  return FirebaseFirestore.instance
+      .collection('userchats')
+      .where('ownerWowId', isEqualTo: widget.myWowId)
+      .snapshots()
+      .asyncMap((ownerSnapshot) async {
+    List<Map<String, dynamic>> chats = [];
+
+    // Fetch tenant chats
+    QuerySnapshot tenantSnapshot = await FirebaseFirestore.instance
         .collection('userchats')
-        .where('ownerWowId', isEqualTo: widget.myWowId)
-        .snapshots()
-        .asyncMap((ownerSnapshot) async {
-      List<Map<String, dynamic>> chats = [];
+        .where('tenantWowId', isEqualTo: widget.myWowId)
+        .get();
 
-      // Fetch tenant chats
-      QuerySnapshot tenantSnapshot = await FirebaseFirestore.instance
+    // Combine owner and tenant chats
+    Set<String> uniqueChatIds = {};
+    for (var doc in ownerSnapshot.docs) {
+      uniqueChatIds.add(doc.id);
+    }
+    for (var doc in tenantSnapshot.docs) {
+      uniqueChatIds.add(doc.id);
+    }
+
+    // Fetch chat data and unread counts
+    for (var chatId in uniqueChatIds) {
+      DocumentSnapshot chatDoc = await FirebaseFirestore.instance
           .collection('userchats')
-          .where('tenantWowId', isEqualTo: widget.myWowId)
+          .doc(chatId)
           .get();
+      if (chatDoc.exists) {
+        Map<String, dynamic> chatData = chatDoc.data() as Map<String, dynamic>;
 
-      // Combine owner and tenant chats
-      Set<String> uniqueChatIds = {};
-      for (var doc in ownerSnapshot.docs) {
-        uniqueChatIds.add(doc.id);
-      }
-      for (var doc in tenantSnapshot.docs) {
-        uniqueChatIds.add(doc.id);
-      }
-
-      // Fetch chat data and unread counts
-      for (var chatId in uniqueChatIds) {
-        DocumentSnapshot chatDoc = await FirebaseFirestore.instance
-            .collection('userchats')
-            .doc(chatId)
+        // Fetch unread count with a stream to react to changes
+        QuerySnapshot unreadMessages = await FirebaseFirestore.instance
+            .collection('messages')
+            .where('chatId', isEqualTo: chatId)
+            .where('receiverWowId', isEqualTo: widget.myWowId)
+            .where('read', isEqualTo: false)
             .get();
-        if (chatDoc.exists) {
-          Map<String, dynamic> chatData = chatDoc.data() as Map<String, dynamic>;
-          // CHANGE: Added logging for unread count query
-          QuerySnapshot unreadMessages = await FirebaseFirestore.instance
-              .collection('messages')
-              .where('chatId', isEqualTo: chatId)
-              .where('receiverWowId', isEqualTo: widget.myWowId)
-              .where('read', isEqualTo: false)
-              .get();
-          print('Unread count for chat $chatId: ${unreadMessages.docs.length}'); // Debug log
-          chatData['unreadCount'] = unreadMessages.docs.length;
-          chats.add(chatData);
-        }
-      }
+        print('Unread count for chat $chatId: ${unreadMessages.docs.length}');
+        chatData['unreadCount'] = unreadMessages.docs.length;
 
-      return chats;
+        // Fetch last message timestamp for sorting
+        QuerySnapshot lastMessage = await FirebaseFirestore.instance
+            .collection('messages')
+            .where('chatId', isEqualTo: chatId)
+            .orderBy('timestamp', descending: true)
+            .limit(1)
+            .get();
+        if (lastMessage.docs.isNotEmpty) {
+          chatData['lastMessageTimestamp'] =
+              lastMessage.docs.first['timestamp'];
+        }
+        chats.add(chatData);
+      }
+    }
+
+    // Sort chats by last message timestamp (most recent first)
+    chats.sort((a, b) {
+      Timestamp? aTime = a['lastMessageTimestamp'];
+      Timestamp? bTime = b['lastMessageTimestamp'];
+      if (aTime == null && bTime == null) return 0;
+      if (aTime == null) return 1;
+      if (bTime == null) return -1;
+      return bTime.compareTo(aTime);
     });
-  }
+
+    return chats;
+  });
+}
 
   Future<Map<String, dynamic>> _getLastMessage(String chatId) async {
     QuerySnapshot messages = await FirebaseFirestore.instance
@@ -633,6 +704,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                             myWowId: widget.myWowId),
                                   ),
                                 );
+                                setState(() {});
                               },
                             );
                           },

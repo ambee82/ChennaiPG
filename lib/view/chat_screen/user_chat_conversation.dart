@@ -928,7 +928,8 @@ Future<void> _downloadAndOpenFile(String url) async {
           leadingWidth: 50,
           automaticallyImplyLeading: false,
           leading: IconButton(
-              onPressed: () {
+              onPressed: () async{
+                await _markMessagesAsRead();
                 Get.back();
               },
               icon: Icon(Icons.arrow_back, color: Colors.white)),

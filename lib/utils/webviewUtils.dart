@@ -105,9 +105,9 @@
 //   @override
 //   Widget build(BuildContext context) {
 //     return Scaffold(
-      // appBar: CustomAppBarHeader(
-      //     // isBottomMenu: widget.isBottomMenu,
-      //     ),
+//       appBar: CustomAppBarHeader(
+//           // isBottomMenu: widget.isBottomMenu,
+//           ),
 //       body: !_isLoading
 //           ? WebViewWidget(controller: _controller)
 //           : Center(
@@ -178,8 +178,10 @@
 // }
 
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:logger/logger.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 
@@ -187,20 +189,28 @@ class WebViewLoader extends StatefulWidget {
   final String loadUrl;
   final bool isBottomMenu;
 
-  const WebViewLoader({super.key, required this.loadUrl, required this.isBottomMenu});
+  const WebViewLoader({
+    super.key,
+    required this.loadUrl,
+    required this.isBottomMenu,
+  });
 
   @override
   State<WebViewLoader> createState() => _WebViewLoaderState();
 }
 
 class _WebViewLoaderState extends State<WebViewLoader> {
+  final GlobalKey webViewKey = GlobalKey();
   InAppWebViewController? _controller;
   bool _isLoading = true;
+  PullToRefreshController? _pullToRefreshController;
 
   @override
   void initState() {
+    Logger().i(widget.loadUrl);
     super.initState();
-    requestPermissions(); // Request permissions at startup
+    requestPermissions();
+    _initPullToRefresh();
   }
 
   Future<void> requestPermissions() async {
@@ -208,83 +218,105 @@ class _WebViewLoaderState extends State<WebViewLoader> {
       Permission.storage,
       Permission.camera,
       Permission.photos,
+      Permission.microphone,
     ].request();
+  }
+
+  void _initPullToRefresh() {
+    _pullToRefreshController = PullToRefreshController(
+      settings: PullToRefreshSettings(
+        color: Colors.blue,
+      ),
+      onRefresh: () async {
+        if (defaultTargetPlatform == TargetPlatform.android) {
+          _controller?.reload();
+        } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+          _controller?.loadUrl(
+            urlRequest: URLRequest(url: await _controller?.getUrl()),
+          );
+        }
+      },
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-         appBar: CustomAppBarHeader(
-          // isBottomMenu: widget.isBottomMenu,
-          ),
+      appBar: CustomAppBarHeader(
+        // isBottomMenu: widget.isBottomMenu,
+      ),
       body: Stack(
         children: [
           InAppWebView(
+            key: webViewKey,
             initialUrlRequest: URLRequest(url: WebUri(widget.loadUrl)),
-            initialOptions: InAppWebViewGroupOptions(
-              crossPlatform: InAppWebViewOptions(
-                javaScriptEnabled: true,
-                transparentBackground: true,
-                useShouldOverrideUrlLoading: true,
-                useOnLoadResource: true,
-              ),
-              android: AndroidInAppWebViewOptions(
-                useHybridComposition: true,
-              ),
-              ios: IOSInAppWebViewOptions(
-                allowsInlineMediaPlayback: true,
-                allowsBackForwardNavigationGestures: true,
-              ),
+            initialSettings: InAppWebViewSettings(
+              isInspectable: kDebugMode,
+              mediaPlaybackRequiresUserGesture: false,
+              allowsInlineMediaPlayback: true,
+              iframeAllow: "camera; microphone",
+              iframeAllowFullscreen: true,
+              javaScriptEnabled: true,
+              transparentBackground: true,
+              useShouldOverrideUrlLoading: true,
             ),
+            pullToRefreshController: _pullToRefreshController,
             onWebViewCreated: (controller) {
               _controller = controller;
-
-              // Add JavaScript handler (equivalent to addJavaScriptChannel)
               controller.addJavaScriptHandler(
                 handlerName: 'Toaster',
                 callback: (args) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(args.isNotEmpty ? args[0].toString() : 'Message received')),
+                    SnackBar(
+                      content: Text(
+                        args.isNotEmpty ? args[0].toString() : 'Message received',
+                      ),
+                    ),
                   );
                 },
               );
             },
             onLoadStart: (controller, url) {
+              setState(() => _isLoading = true);
               debugPrint('Page started loading: $url');
-              setState(() {
-                _isLoading = true;
-              });
             },
-            onLoadStop: (controller, url) {
+            onLoadStop: (controller, url) async {
+              setState(() => _isLoading = false);
+              _pullToRefreshController?.endRefreshing();
               debugPrint('Page finished loading: $url');
-              setState(() {
-                _isLoading = false;
-              });
             },
             onProgressChanged: (controller, progress) {
+              if (progress == 100) {
+                _pullToRefreshController?.endRefreshing();
+              }
               debugPrint('WebView is loading (progress: $progress%)');
             },
-            onLoadError: (controller, url, code, message) {
-              debugPrint('''
-WebView Error:
-  code: $code
-  message: $message
-  url: $url
-              ''');
+            onReceivedError: (controller, request, error) {
+              _pullToRefreshController?.endRefreshing();
+              debugPrint('WebView Error: ${error.description}');
             },
             onLoadHttpError: (controller, url, statusCode, description) {
-              debugPrint('''
-HTTP Error:
-  statusCode: $statusCode
-  description: $description
-  url: $url
-              ''');
+              debugPrint('HTTP Error $statusCode: $description');
             },
-            // Handle file uploads
             androidOnPermissionRequest: (controller, origin, resources) async {
               return PermissionRequestResponse(
                 resources: resources,
                 action: PermissionRequestResponseAction.GRANT,
+              );
+            },
+            shouldOverrideUrlLoading: (controller, navigationAction) async {
+              var uri = navigationAction.request.url!;
+              
+              if (!["http", "https", "file", "about"].contains(uri.scheme)) {
+                // Handle other schemes if needed
+                return NavigationActionPolicy.CANCEL;
+              }
+              return NavigationActionPolicy.ALLOW;
+            },
+            onPermissionRequest: (controller, request) async {
+              return PermissionResponse(
+                resources: request.resources,
+                action: PermissionResponseAction.GRANT,
               );
             },
           ),
@@ -292,67 +324,31 @@ HTTP Error:
             const Center(child: CircularProgressIndicator()),
         ],
       ),
-      floatingActionButton: favoriteButton(),
-    );
-  }
-
-  Widget favoriteButton() {
-    return FloatingActionButton(
-      onPressed: () async {
-        final url = await _controller?.getUrl();
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Favorited ${url?.toString() ?? 'unknown'}')),
-          );
-        }
-      },
-      child: const Icon(Icons.favorite),
-    );
-  }
-}
-
-class NavigationControls extends StatelessWidget {
-  const NavigationControls({super.key, this.webViewController});
-
-  final InAppWebViewController? webViewController;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: <Widget>[
-        IconButton(
-          icon: const Icon(Icons.arrow_back_ios),
-          onPressed: () async {
-            if (await webViewController?.canGoBack() ?? false) {
-              await webViewController?.goBack();
-            } else {
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('No back history item')),
-                );
-              }
-            }
-          },
-        ),
-        IconButton(
-          icon: const Icon(Icons.arrow_forward_ios),
-          onPressed: () async {
-            if (await webViewController?.canGoForward() ?? false) {
-              await webViewController?.goForward();
-            } else {
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('No forward history item')),
-                );
-              }
-            }
-          },
-        ),
-        IconButton(
-          icon: const Icon(Icons.replay),
-          onPressed: () => webViewController?.reload(),
-        ),
-      ],
+      // floatingActionButton: Column(
+      //   mainAxisAlignment: MainAxisAlignment.end,
+      //   children: [
+      //     FloatingActionButton(
+      //       heroTag: 'favorite',
+      //       onPressed: () async {
+      //         final url = await _controller?.getUrl();
+      //         if (mounted) {
+      //           ScaffoldMessenger.of(context).showSnackBar(
+      //             SnackBar(
+      //               content: Text('Favorited ${url?.toString() ?? 'unknown'}'),
+      //             ),
+      //           );
+      //         }
+      //       },
+      //       child: const Icon(Icons.favorite),
+      //     ),
+      //     const SizedBox(height: 16),
+      //     FloatingActionButton(
+      //       heroTag: 'refresh',
+      //       onPressed: () => _controller?.reload(),
+      //       child: const Icon(Icons.refresh),
+      //     ),
+      //   ],
+      // ),
     );
   }
 }
