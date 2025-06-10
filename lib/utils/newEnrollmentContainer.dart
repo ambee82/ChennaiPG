@@ -305,7 +305,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     RichText(
                                       text: TextSpan(
                                         style: TextStyle(
-                                            fontSize: 12, color: Colors.black,fontWeight: FontWeight.w500),
+                                            fontSize: 12, color: Colors.black,fontWeight: FontWeight.bold),
                                         children: [
                                           TextSpan(
                                               text: !widget.tenant
@@ -315,9 +315,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                             text: !widget.tenant
                                                 ? '${widget.enrollData.OwnerFirstName}'
                                                 : '${widget.enrollData.OwnerFirstName}',
-                                            style: TextStyle(
+                                            style: GoogleFonts.nunito(
                                               color: Colors.orange,
-                                              fontWeight: FontWeight.w600,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12
                                             ),
                                           ),
                                         ],
@@ -942,7 +943,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                     ),
                     child: Center(
                       child: Text(
-                        'Query Limit: ${widget.resubmitCount}',
+                        'Query Limit: ${ 4 - widget.resubmitCount}',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.nunito(
                           fontSize: 10,

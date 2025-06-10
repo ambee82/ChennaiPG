@@ -947,17 +947,17 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                           const Text(
                                             'Tenant info',
                                             style: TextStyle(
-                                              fontSize: 10,
+                                              fontSize: 12,
                                               color: Colors.black,
-                                              fontWeight: FontWeight.w500,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                           //const SizedBox(height: 4),
                                           Text(
                                             '${widget.verification.verification!.firstName!}',
                                             style: const TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w600,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
                                               color: Color(0xFFF57C00),
                                             ),
                                           ),
@@ -1022,17 +1022,17 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                           const Text(
                                             'Owner info',
                                             style: TextStyle(
-                                              fontSize: 10,
+                                              fontSize: 12,
                                               color: Colors.black,
-                                              fontWeight: FontWeight.w500,
+                                              fontWeight: FontWeight.bold,
                                             ),
                                           ),
                                           //const SizedBox(height: 4),
                                           Text(
                                             '${widget.verification.verification!.firstName}',
                                             style: const TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w600,
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold,
                                               color: Color(0xFFF57C00),
                                             ),
                                           ),

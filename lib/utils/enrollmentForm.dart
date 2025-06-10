@@ -151,11 +151,11 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
 
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
-      case 3:
+      case 1:
         return "This is your 1st attempt. Ensure all details are correct. You have two attempts remaining.";
       case 2:
         return "This is your 2nd attempt. Ensure all details are correct. You have one attempt remaining.";
-      case 1:
+      case 3:
         return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.

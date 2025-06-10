@@ -858,7 +858,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                                 color: AppColors.primary_color,
                                 borderRadius: BorderRadius.only(
                                     topLeft: Radius.circular(12),
-                                    bottomLeft: Radius.circular(12)),
+                                    topRight: Radius.circular(12)),
                                 border: Border.all(
                                     color: AppColors.primary_color),
                               ),

@@ -901,12 +901,12 @@ class _PostRatingsState extends State<PostRatings> {
                         //   //   style: TextStyle(fontSize: 48),
                         //   // ),
                         // ),
-                        Image.asset(
-                          'assets/rating_star.jpg',
-                          height: 100,
-                          width: 100,
-                          fit: BoxFit.cover,
-                        ),
+                       if (baseRating >= 0 && baseRating <= 5)
+      Image.asset(
+        getEmojiForRating(baseRating.toInt()),
+        height: 80,
+        width: 80,
+      ),
                         SizedBox(height: 16),
 
                         // Rating bar
@@ -1005,51 +1005,61 @@ class _PostRatingsState extends State<PostRatings> {
                                     mainAxisAlignment:
                                         MainAxisAlignment.start,
                                     children: [
-                                      Container(
-                                        height: 26,
-                                        width: 26,
-                                        padding: EdgeInsets.all(4),
-                                        decoration: BoxDecoration(
-                                          color: Color(
-                                              0xFF64CE3D), // green background
-                                          border: Border.all(
-                                            color: Color(
-                                                0xFF2D7812), // dark green border
-                                            width: 2,
-                                          ),
-                                          borderRadius:
-                                              BorderRadius.circular(4),
-                                        ),
-                                        child: Theme(
-                                          data: Theme.of(context).copyWith(
-                                            unselectedWidgetColor: Colors
-                                                .transparent, // Remove default grey
-                                            checkboxTheme: CheckboxThemeData(
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(4)),
-                                              side: BorderSide
-                                                  .none, // Remove Checkbox default border
-                                            ),
-                                          ),
-                                          child: Checkbox(
-                                            checkColor: Color(0xff2D7812),
-                                            fillColor:
-                                                MaterialStateProperty.all(
-                                                    Color(0xFF64CE3D)),
-                                            value: selectedCheckboxes[
-                                                    subcategory.id] ??
-                                                false,
-                                            onChanged: (bool? value) {
-                                              setState(() {
-                                                selectedCheckboxes[
-                                                    subcategory.id!] = value!;
-                                                updateFinalRating();
-                                              });
-                                            },
-                                          ),
-                                        ),
-                                      ),
+Container(
+  height: 28,
+  width: 28,
+  padding: EdgeInsets.all(4),
+  decoration: BoxDecoration(
+    color: selectedCheckboxes[subcategory.id] ?? false
+        ? Color(0xFF64CE3D) // green when selected
+        : Colors.white,     // white when unselected
+    border: Border.all(
+      color: Color(0xFF2D7812),
+      width: 2,
+    ),
+    borderRadius: BorderRadius.circular(4),
+  ),
+  child: GestureDetector(
+    onTap: () {
+      setState(() {
+        final currentValue = selectedCheckboxes[subcategory.id] ?? false;
+        selectedCheckboxes[subcategory.id!] = !currentValue;
+        updateFinalRating();
+      });
+    },
+    child: selectedCheckboxes[subcategory.id] ?? false
+        ? Theme(
+            data: Theme.of(context).copyWith(
+              unselectedWidgetColor: Colors.transparent,
+              checkboxTheme: CheckboxThemeData(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4)),
+                side: BorderSide.none,
+              ),
+            ),
+            child: Checkbox(
+              checkColor: Color(0xff2D7812),
+              fillColor: MaterialStateProperty.all(Color(0xFF64CE3D)),
+              value: true,
+              onChanged: (bool? value) {
+                setState(() {
+                  selectedCheckboxes[subcategory.id!] = value!;
+                  updateFinalRating();
+                });
+              },
+            ),
+          )
+        : Center(
+            child: Icon(
+              Icons.close_rounded,
+              color: Color(0XFF444444),
+              size: 18,
+            ),
+          ),
+  ),
+),
+
+
                                       SizedBox(width: 4),
                                       SizedBox(
                                           width: MediaQuery.of(context)
@@ -1261,6 +1271,24 @@ class _PostRatingsState extends State<PostRatings> {
         return q;
     }
   }
+
+  String getEmojiForRating(int rating) {
+  switch (rating) {
+    case 0:
+      return 'assets/sad.png'; // Replace with your actual image path
+    case 1:
+      return 'assets/poor.jpg';
+    case 2:
+      return 'assets/avg.jpg';
+    case 3:
+      return 'assets/good.jpg';
+    case 4:
+      return 'assets/rating_star.jpg';
+    default:
+      return '';
+  }
+}
+
 }
 
 class RemoveVerificationModal extends StatelessWidget {

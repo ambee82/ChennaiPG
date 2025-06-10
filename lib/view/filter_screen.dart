@@ -1529,12 +1529,18 @@ class FilterScreenState extends State<FilterScreen> {
                                                 prefixText: "₹",
                                                 hintStyle: TextStyle(
                                                     color: Color(0XFF6676B0)),
-                                                border: OutlineInputBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey))),
+                                                          border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: Color(0XFF6676B0)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: Color(0XFF6676B0)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: Color(0XFF6676B0), width: 2),
+  ),),
                                           ),
                                         ),
                                       ),
@@ -1583,13 +1589,18 @@ class FilterScreenState extends State<FilterScreen> {
                                                     EdgeInsets.symmetric(
                                                         vertical: 5,
                                                         horizontal: 5),
-                                                border: OutlineInputBorder(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12),
-                                                    borderSide: BorderSide(
-                                                        color: Color(
-                                                            0XFF6676B0)))),
+                                                          border: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: Color(0XFF6676B0)),
+  ),
+  enabledBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: Color(0XFF6676B0)),
+  ),
+  focusedBorder: OutlineInputBorder(
+    borderRadius: BorderRadius.circular(12),
+    borderSide: const BorderSide(color: Color(0XFF6676B0), width: 2),
+  ),),
                                           ),
                                         ),
                                       ),

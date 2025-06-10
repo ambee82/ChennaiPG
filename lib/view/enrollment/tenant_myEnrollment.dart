@@ -65,7 +65,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
   late int homeFilterIndex;
   late int commercialFilterIndex;
   late int pgFilterIndex;
-  int selectedIndex = 4;
+  int selectedIndex = 5;
 
   bool isLoading = false;
   Commercial? homeEnrollmentList;
@@ -82,17 +82,18 @@ class _MyEnrollmentsState extends State<MyEnrollments>
     },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_query.svg',
-      'title': 'Query',
+      'title': 'Queried',
     },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Rejected'
     },
-    {'icon': 'assets/updatedIcons/hovee_rent_app_pending.svg', 'title': 'All'},
+    
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Closed'
-    }
+    },
+    {'icon': 'assets/updatedIcons/hovee_rent_app_pending.svg', 'title': 'All'},
   ];
   late TextEditingController _startDate;
   late TextEditingController _endDate;
@@ -109,6 +110,8 @@ class _MyEnrollmentsState extends State<MyEnrollments>
   bool _isLoading = true;
 
   UserData? userDetails;
+
+ late List<bool> selectedStatuses;
 
   void getLoggedin(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -175,8 +178,10 @@ class _MyEnrollmentsState extends State<MyEnrollments>
   @override
   void initState() {
     super.initState();
+     selectedStatuses =
+        List.filled(options.length, true);
     currentindex = widget.currentindex;
-    homeFilterIndex = widget.homeFilterIndex;
+    homeFilterIndex = 5;
     commercialFilterIndex = widget.homeFilterIndex;
     pgFilterIndex = widget.homeFilterIndex;
 
@@ -265,9 +270,9 @@ class _MyEnrollmentsState extends State<MyEnrollments>
       case 3: // No-Action
         return enrollmentList.rejectedPermanently;
       case 4: // All
-        return enrollmentList.all;
-      case 5:
         return enrollmentList.cancel;
+      case 5:
+        return enrollmentList.all;
       default:
         return [];
     }
@@ -363,7 +368,8 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                         ),
                                                                                      GestureDetector(
                                       onTap: () {
-                                     filterDialog(context);
+                                    // filterDialog(context);
+                                    showTopRightFilterDialog(context);
                                       },
                                       child: Container(
                     padding: EdgeInsets.all(5),
@@ -1487,107 +1493,176 @@ class _MyEnrollmentsState extends State<MyEnrollments>
   }
 
   void filterDialog(BuildContext context) {
-    showModalBottomSheet(
-      isDismissible: false,
-      enableDrag: false,
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Container(
-          padding: EdgeInsets.only(top: 30),
-          width: MediaQuery.of(context).size.width,
-          child: Dialog(
-            backgroundColor: Colors.transparent,
-            surfaceTintColor: Colors.transparent,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-            child: Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.topCenter,
-              children: [
-                Container(
-                  padding: EdgeInsets.only(top: 60),
-                  color: Colors.transparent,
-                  child: Container(
-                    padding: EdgeInsets.all(15),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          height: 280,
-                          child: Stack(
-                            alignment: Alignment.bottomCenter,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 36),
-                                child: _buildGridOptions(),
-                              ),
-                              // GestureDetector(
-                              //   onTap: () {
-                              //     onFilterTapped(4);
-                              //   },
-                              //   child: Container(
-                              //     width: double.infinity,
-                              //     height: 50,
-                              //     margin: EdgeInsets.symmetric(horizontal: 9),
-                              //     decoration: BoxDecoration(
-                              //       borderRadius: BorderRadius.circular(8),
-                              //       color: selectedIndex == 4
-                              //           ? AppColors.primary_color
-                              //               .withOpacity(0.3)
-                              //           : AppColors.secondary_color
-                              //               .withOpacity(0.25),
-                              //     ),
-                              //     child:
-                              //         Center(child: Text(options[4]['title'])),
-                              //   ),
-                              // ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 15,
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.pop(context);
-                    },
-                    child: Material(
-                      color: Colors.transparent,
-                      child: Card(
-                        shape: StadiumBorder(),
-                        elevation: 10.0,
-                        child: CircleAvatar(
-                          radius: 40,
-                          backgroundColor: Colors.white,
-                          child: CircleAvatar(
-                            radius: 30,
-                            backgroundColor:
+    // showModalBottomSheet(
+    //   isDismissible: false,
+    //   enableDrag: false,
+    //   context: context,
+    //   backgroundColor: Colors.transparent,
+    //   builder: (context) {
+    //     return Container(
+    //       padding: EdgeInsets.only(top: 30),
+    //       width: MediaQuery.of(context).size.width,
+    //       child: Dialog(
+    //         backgroundColor: Colors.transparent,
+    //         surfaceTintColor: Colors.transparent,
+    //         shape:
+    //             RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+    //         child: Stack(
+    //           clipBehavior: Clip.none,
+    //           alignment: Alignment.topCenter,
+    //           children: [
+    //             Container(
+    //               padding: EdgeInsets.only(top: 60),
+    //               color: Colors.transparent,
+    //               child: Container(
+    //                 padding: EdgeInsets.all(15),
+    //                 decoration: BoxDecoration(
+    //                   color: Colors.white,
+    //                   borderRadius: BorderRadius.circular(8),
+    //                 ),
+    //                 child: Column(
+    //                   mainAxisSize: MainAxisSize.min,
+    //                   children: [
+    //                     Container(
+    //                       height: 280,
+    //                       child: Stack(
+    //                         alignment: Alignment.bottomCenter,
+    //                         children: [
+    //                           Padding(
+    //                             padding: const EdgeInsets.only(top: 36),
+    //                             child: _buildGridOptions(),
+    //                           ),
+    //                           // GestureDetector(
+    //                           //   onTap: () {
+    //                           //     onFilterTapped(4);
+    //                           //   },
+    //                           //   child: Container(
+    //                           //     width: double.infinity,
+    //                           //     height: 50,
+    //                           //     margin: EdgeInsets.symmetric(horizontal: 9),
+    //                           //     decoration: BoxDecoration(
+    //                           //       borderRadius: BorderRadius.circular(8),
+    //                           //       color: selectedIndex == 4
+    //                           //           ? AppColors.primary_color
+    //                           //               .withOpacity(0.3)
+    //                           //           : AppColors.secondary_color
+    //                           //               .withOpacity(0.25),
+    //                           //     ),
+    //                           //     child:
+    //                           //         Center(child: Text(options[4]['title'])),
+    //                           //   ),
+    //                           // ),
+    //                         ],
+    //                       ),
+    //                     ),
+    //                   ],
+    //                 ),
+    //               ),
+    //             ),
+    //             Positioned(
+    //               top: 15,
+    //               child: GestureDetector(
+    //                 onTap: () {
+    //                   Navigator.pop(context);
+    //                 },
+    //                 child: Material(
+    //                   color: Colors.transparent,
+    //                   child: Card(
+    //                     shape: StadiumBorder(),
+    //                     elevation: 10.0,
+    //                     child: CircleAvatar(
+    //                       radius: 40,
+    //                       backgroundColor: Colors.white,
+    //                       child: CircleAvatar(
+    //                         radius: 30,
+    //                         backgroundColor:
+    //                             AppColors.secondary_color.withOpacity(0.5),
+    //                         child: Icon(
+    //                           Icons.close,
+    //                           color: Colors.white,
+    //                         ),
+    //                       ),
+    //                     ),
+    //                   ),
+    //                 ),
+    //               ),
+    //             ),
+    //           ],
+    //         ),
+    //       ),
+    //     );
+    //   },
+    // );
+   
+
+  }
+
+  void showTopRightFilterDialog(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierDismissible: true,
+    builder: (BuildContext context) {
+      return Align(
+        alignment: Alignment.topRight,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 170, right: 10), // Position near top-right
+          child: Material(
+            borderRadius: BorderRadius.circular(7),
+            child: Container(
+              width: MediaQuery.of(context).size.width * 0.53,
+              height: 270,
+              decoration: BoxDecoration(
+               color: Color(0XFFEEF1FF),
+                borderRadius: BorderRadius.circular(7),
+              ),
+              child: StatefulBuilder(
+                builder: (BuildContext context, StateSetter setModalState) {
+                  return Column(
+                    children: List.generate(options.length, (index) {
+                      return Container(
+                        height: 40,
+                        child: Transform.scale(
+                          scale: 1.0,
+                          child: CheckboxListTile(
+                            activeColor:
                                 AppColors.secondary_color.withOpacity(0.5),
-                            child: Icon(
-                              Icons.close,
-                              color: Colors.white,
+                            value: index == selectedIndex,
+                            onChanged: (value) {
+                              onFilterTapped(index);
+                              //Navigator.pop(context); // Close after selection
+                            },
+                            title: Row(
+                              children: [
+                                if (options[index]['icon'] != '')
+                                  SvgPicture.asset(
+                                    options[index]['icon'],
+                                    height: 24,
+                                    width: 24,
+                                  ),
+                                if (options[index]['icon'] != '')
+                                  SizedBox(width: 10),
+                                Text(options[index]['title'],style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500,  
+                              fontSize: 14,
+                              color: Colors.black,
+                            )),
+                              ],
                             ),
+                            controlAffinity: ListTileControlAffinity.leading,
                           ),
                         ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+                      );
+                    }),
+                  );
+                },
+              ),
             ),
           ),
-        );
-      },
-    );
-  }
+        ),
+      );
+    },
+  );
+}
 
 //   Future<void> onChat(
 //       {required String ownerId, required String tenantId}) async {
