@@ -903,6 +903,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                             ),
                                             SizedBox(height: 10),
                                             Row(
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               mainAxisAlignment:
                                                   MainAxisAlignment
                                                       .spaceBetween,
@@ -973,6 +974,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                   ),
                                                 ),
                                                 Container(
+                                                  height: 53,
                                                   padding: EdgeInsets.all(8),
                                                   decoration: BoxDecoration(
                                                     color: Colors.white,
@@ -1002,38 +1004,50 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                       SvgPicture.asset(
                                                           'assets/verification_addon.svg'),
                                                       SizedBox(width: 5),
-                                                      RichText(
-                                                          text: TextSpan(
-                                                        text:
-                                                            'Verification\nLimit',
+                                                       Text(
+                                                         'Verification\nLimit : ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
                                                         style:
                                                             GoogleFonts.nunito(
-                                                                fontSize: 12,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color: Color(
-                                                                    0xFF333333)),
-                                                        children: [
-                                                          TextSpan(
-                                                            text:
-                                                                ' ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
-                                                            style: GoogleFonts.nunito(
-                                                                fontSize: 12,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color: AppColors
-                                                                    .secondary_color),
-                                                          )
-                                                        ],
-                                                      )),
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.w600,
+                                                          color:
+                                                              Color(0xFF333333),
+                                                        ),
+                                                      ),
+                                                      // RichText(
+                                                      //     text: TextSpan(
+                                                      //   text:
+                                                      //       'Verification\nLimit',
+                                                      //   style:
+                                                      //       GoogleFonts.nunito(
+                                                      //           fontSize: 12,
+                                                      //           fontWeight:
+                                                      //               FontWeight
+                                                      //                   .w500,
+                                                      //           color: Color(
+                                                      //               0xFF333333)),
+                                                      //   children: [
+                                                      //     TextSpan(
+                                                      //       text:
+                                                      //           ' ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
+                                                      //       style: GoogleFonts.nunito(
+                                                      //           fontSize: 12,
+                                                      //           fontWeight:
+                                                      //               FontWeight
+                                                      //                   .w500,
+                                                      //           color: AppColors
+                                                      //               .secondary_color),
+                                                      //     )
+                                                      //   ],
+                                                      // )),
                                                     ],
                                                   ),
                                                 ),
                                                 if (isOwner)
                                                   Expanded(
                                                     child: Container(
+                                                      height: 53,
                                                       padding:
                                                           EdgeInsets.all(8),
                                                       decoration: BoxDecoration(
@@ -1337,10 +1351,10 @@ class _AddOnScreenState extends State<AddOnScreen> {
                         visible: isViewHistory,
                         child: SizedBox(
                           height: isOwner
-                              ? MediaQuery.of(context).size.height * 0.37
-                              : MediaQuery.of(context).size.height * 0.33,
+                              ? MediaQuery.of(context).size.height * 0.38
+                              : MediaQuery.of(context).size.height * 0.34,
                           child: ListView.separated(
-                            shrinkWrap: true,
+                            //shrinkWrap: true,
                             scrollDirection: Axis.horizontal,
                             controller: _scrollController,
                             physics: const AlwaysScrollableScrollPhysics(),
@@ -1358,7 +1372,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                 );
                               }
                               return Container(
-                                width: MediaQuery.of(context).size.width * 0.9,
+                                width: MediaQuery.of(context).size.width * 0.88,
                                 padding: const EdgeInsets.symmetric(
                                   vertical: 12,
                                   horizontal: 12,

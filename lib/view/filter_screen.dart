@@ -1530,15 +1530,15 @@ class FilterScreenState extends State<FilterScreen> {
                                                 hintStyle: TextStyle(
                                                     color: Color(0XFF6676B0)),
                                                           border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(8),
     borderSide: const BorderSide(color: Color(0XFF6676B0)),
   ),
   enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(8),
     borderSide: const BorderSide(color: Color(0XFF6676B0)),
   ),
   focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(8),
     borderSide: const BorderSide(color: Color(0XFF6676B0), width: 2),
   ),),
                                           ),
@@ -1590,15 +1590,15 @@ class FilterScreenState extends State<FilterScreen> {
                                                         vertical: 5,
                                                         horizontal: 5),
                                                           border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(8),
     borderSide: const BorderSide(color: Color(0XFF6676B0)),
   ),
   enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(8),
     borderSide: const BorderSide(color: Color(0XFF6676B0)),
   ),
   focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
+    borderRadius: BorderRadius.circular(8),
     borderSide: const BorderSide(color: Color(0XFF6676B0), width: 2),
   ),),
                                           ),
