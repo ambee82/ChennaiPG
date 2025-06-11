@@ -530,9 +530,10 @@ class UserProfileCard extends StatelessWidget {
                     child: ClipOval(
                       child: CachedNetworkImage(
                         fit: BoxFit.cover,
-                         width: 66,
+                         width: 70,
                                           height: 70,
-                        imageUrl:profileImage,
+                        imageUrl:"${profileImage
+}?v=${DateTime.now().millisecondsSinceEpoch}",
                                      errorWidget: (context, url, error) => Icon(
                 Icons.person,
                 color: Colors.white,

@@ -644,68 +644,73 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                   lastMessage['message'] ?? 'No messages yet';
                             }
 
-                            return ListTile(
-                              leading: CircleAvatar(
-                                radius: 22,
-                                backgroundColor: AppColors.secondary_color,
-                                child: CircleAvatar(
-                                  radius: 20,
-                                  backgroundColor: Colors.white,
-                                  child: ClipOval(
-                                    child: CachedNetworkImage(
-                                      imageUrl: user['profilePhotoUrl'],
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.person),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              title: Text(
-                                  '${user['firstName']} ${user['lastName']}'),
-                              subtitle: Text(lastMessageType),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  if (unreadCount > 0)
-                                    Container(
-                                      padding: EdgeInsets.all(6),
-                                      decoration: BoxDecoration(
-                                        color: AppColors.secondary_color,
-                                        shape: BoxShape.circle,
-                                      ),
-                                      child: Text(
-                                        '$unreadCount',
-                                        style: GoogleFonts.nunito(
-                                          color: Colors.white,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.bold,
+                            return Column(
+                              children: [
+                                ListTile(
+                                  leading: CircleAvatar(
+                                    radius: 22,
+                                    backgroundColor: AppColors.secondary_color,
+                                    child: CircleAvatar(
+                                      radius: 20,
+                                      backgroundColor: Colors.white,
+                                      child: ClipOval(
+                                        child: CachedNetworkImage(
+                                          imageUrl: user['profilePhotoUrl'],
+                                          errorWidget: (context, url, error) =>
+                                              Icon(Icons.person),
                                         ),
                                       ),
                                     ),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    lastMessage['timestamp'] != null
-                                        ? DateFormat('hh:mm a').format(
-                                            (lastMessage['timestamp']
-                                                    as Timestamp)
-                                                .toDate())
-                                        : '',
                                   ),
-                                ],
-                              ),
-                              onTap: () {
-                                _markMessagesAsRead(chat['chatId']);
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        ChatConversationScreen(
-                                            chatId: chat['chatId'],
-                                            myWowId: widget.myWowId),
+                                  title: Text(
+                                      '${user['firstName']} ${user['lastName']}'),
+                                  subtitle: Text(lastMessageType),
+                                  trailing: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (unreadCount > 0)
+                                        Container(
+                                          padding: EdgeInsets.all(6),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.secondary_color,
+                                            shape: BoxShape.circle,
+                                          ),
+                                          child: Text(
+                                            '$unreadCount',
+                                            style: GoogleFonts.nunito(
+                                              color: Colors.white,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      SizedBox(width: 8),
+                                      Text(
+                                        lastMessage['timestamp'] != null
+                                            ? DateFormat('hh:mm a').format(
+                                                (lastMessage['timestamp']
+                                                        as Timestamp)
+                                                    .toDate())
+                                            : '',
+                                      ),
+                                    ],
                                   ),
-                                );
-                                setState(() {});
-                              },
+                                  onTap: () {
+                                    _markMessagesAsRead(chat['chatId']);
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            ChatConversationScreen(
+                                                chatId: chat['chatId'],
+                                                myWowId: widget.myWowId),
+                                      ),
+                                    );
+                                    setState(() {});
+                                  },
+                                ),
+                                 Divider(),
+                              ],
                             );
                           },
                         );

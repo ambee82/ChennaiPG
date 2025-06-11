@@ -1,6 +1,6 @@
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -24,6 +24,11 @@ class _MyPaymentsState extends State<MyPayments> {
   List<Datum> paymentList = [];
   List<Datum> filteredList = [];
   String selectedFilter = "All"; // Default filter
+  Map<String, bool> selectedFilters = {
+    "All": false,
+    "Paid": true,
+    "Failed": false,
+  };
   @override
   void initState() {
     super.initState();
@@ -60,147 +65,186 @@ class _MyPaymentsState extends State<MyPayments> {
     });
   }
 
+  void _showFilterMenu(BuildContext context) async {
+  final RenderBox overlay =
+      Overlay.of(context).context.findRenderObject() as RenderBox;
+
+  final RelativeRect position = RelativeRect.fromLTRB(
+    MediaQuery.of(context).size.width - 150, // distance from left
+    kToolbarHeight + 30,                     // distance from top (below AppBar)
+    10,                                      // distance from right
+    0,                                       // distance from bottom
+  );
+
+  String? result = await showMenu<String>(
+    context: context,
+    position: position,
+    items: [
+      PopupMenuItem<String>(
+        enabled: false,
+        padding: EdgeInsets.zero,
+        child: StatefulBuilder(
+          builder: (context, setState) {
+            return Container(
+              width: 100,   // Set desired width
+              height: 140,  // Set desired height
+          // color:    Color(0XFFEEF1FF),
+              child: SingleChildScrollView( // In case list grows
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: ["All", "Paid", "Failed"].map((status) {
+                    return CheckboxListTile(
+                      activeColor: AppColors.secondary_color.withOpacity(0.5),
+                      title: Text(status,
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500,  
+                              fontSize: 14,
+                              color: Colors.black,
+                            )),
+                      value: selectedFilter == status,
+                      onChanged: (bool? selected) {
+                        Navigator.pop(context, status);
+                      },
+                      controlAffinity: ListTileControlAffinity.leading,
+                      contentPadding: EdgeInsets.zero,
+                      dense: true,
+                    );
+                  }).toList(),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    ],
+  );
+
+  if (result != null) {
+    _filterPayments(result);
+  }
+}
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: CustomAppBarHeader(),
         body: isLoading
             ? const CustomLoader()
-            : filteredList.isEmpty
-                ? buildNoListingFoundView()
-                : SingleChildScrollView(
-                    padding: EdgeInsets.symmetric(
-                        horizontal: MediaQuery.sizeOf(context).width * 0.024),
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+            : SingleChildScrollView(
+                padding: EdgeInsets.symmetric(
+                    horizontal: MediaQuery.sizeOf(context).width * 0.024),
+                child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'My payments',
-                                style: GoogleFonts.nunito(
-                                    fontSize: 20, fontWeight: FontWeight.w600),
-                              ),
-                              PopupMenuButton<String>(
-                                onSelected: _filterPayments,
-                                itemBuilder: (BuildContext context) {
-                                  return ["All", "Paid", "Failed"]
-                                      .map((String choice) =>
-                                          PopupMenuItem<String>(
-                                            value: choice,
-                                            child: Text(choice,
-                                                style: GoogleFonts.nunito(
-                                                    fontSize: 16)),
-                                          ))
-                                      .toList();
-                                },
-                                icon: Icon(Icons.filter_list,
-                                    color: Colors.black),
-                              )
-                            ],
+                          Text(
+                            'My payments',
+                            style: GoogleFonts.nunito(
+                                fontSize: 20, fontWeight: FontWeight.w600),
                           ),
-                          const SizedBox(height: 10),
-                          ListView.builder(
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            itemCount: filteredList.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              Logger().i(filteredList[index].purchaseDate);
-                              Color parsedColor;
-                              if (filteredList[index]
-                                  .colorCode!
-                                  .contains("#")) {
-                                parsedColor = Color(int.parse(
-                                    filteredList[index]
-                                        .colorCode!
-                                        .replaceFirst("#", "0xff")));
-                              } else {
-                                parsedColor = Color(int.parse(
-                                    "0x" + filteredList[index].colorCode!));
-                              }
-                              return InkWell(
-                                onTap: () {
-                                  Get.to(
-                                    MyPaymentDetailScreen(
-                                      paymentDetail: filteredList[index],
-                                    ),
-                                    transition: Transition.rightToLeft,
-                                    duration: Duration(milliseconds: 500),
-                                  );
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.only(bottom: 10),
-                                  padding: const EdgeInsets.all(10),
-                                  decoration: BoxDecoration(
+                          IconButton(
+                            icon: Icon(Icons.filter_list, color: Colors.black),
+                            onPressed: () => _showFilterMenu(context),
+                          )
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      filteredList.isEmpty
+                          ? buildNoListingFoundView()
+                          : ListView.builder(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemCount: filteredList.length,
+                              itemBuilder: (BuildContext context, int index) {
+                                Logger().i(filteredList[index].purchaseDate);
+                                Color parsedColor;
+                                if (filteredList[index]
+                                    .colorCode!
+                                    .contains("#")) {
+                                  parsedColor = Color(int.parse(
+                                      filteredList[index]
+                                          .colorCode!
+                                          .replaceFirst("#", "0xff")));
+                                } else {
+                                  parsedColor = Color(int.parse(
+                                      "0x" + filteredList[index].colorCode!));
+                                }
+                                return InkWell(
+                                  onTap: () {
+                                    Get.to(
+                                      MyPaymentDetailScreen(
+                                        paymentDetail: filteredList[index],
+                                      ),
+                                      transition: Transition.rightToLeft,
+                                      duration: Duration(milliseconds: 500),
+                                    );
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
                                       color: Color(0XFFF4F6FF),
                                       borderRadius: BorderRadius.circular(12),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.grey.withOpacity(0.5),
-                                          spreadRadius: 2,
-                                          blurRadius: 5,
-                                          offset: const Offset(0, 3),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          child: Container(
+                                              color: parsedColor,
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.15,
+                                              child: SvgPicture.asset(
+                                                filteredList[index].name ==
+                                                        'Bronze'
+                                                    ? 'assets/bronze_plan.svg'
+                                                    : filteredList[index]
+                                                                .name ==
+                                                            'Silver'
+                                                        ? 'assets/sliver_plan.svg'
+                                                        : 'assets/gold_plan.svg',
+                                                // height: 70,
+                                                fit: BoxFit.contain,
+                                              )),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              _buildPaymentItem("Plan name",
+                                                  filteredList[index].name),
+                                              _buildPaymentItem("Price",
+                                                  "₹ ${filteredList[index].price}"),
+                                              if (filteredList[index]
+                                                  .purchaseDate!
+                                                  .isNotEmpty)
+                                                _buildPaymentItem(
+                                                    "Payment date",
+                                                    DateFormat("d MMM yyyy")
+                                                        .format(DateTime.parse(
+                                                            filteredList[index]
+                                                                    .purchaseDate ??
+                                                                ""))),
+                                              _buildPaymentItem("Status",
+                                                  filteredList[index].status),
+                                            ],
+                                          ),
                                         ),
                                       ],
-                                      border: Border.all(
-                                          color: AppColors.secondary_color)),
-                                  child: Row(
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(10),
-                                        child: Container(
-                                            color: parsedColor,
-                                            height: MediaQuery.of(context)
-                                                    .size
-                                                    .height *
-                                                0.15,
-                                            child: CachedNetworkImage(
-                                              imageUrl: "imageUrl",
-                                              // height: 100,
-                                              width: 100,
-                                              fit: BoxFit.fill,
-                                              color: Colors.white,
-                                              errorWidget:
-                                                  (context, url, error) =>
-                                                      const Icon(
-                                                Icons.shopping_bag_outlined,
-                                                color: Colors.white,
-                                              ),
-                                            )),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            _buildPaymentItem("Plan name",
-                                                filteredList[index].name),
-                                            _buildPaymentItem("Price",
-                                                "₹ ${filteredList[index].price}"),
-                                            if (filteredList[index]
-                                                .purchaseDate!
-                                                .isNotEmpty)
-                                              _buildPaymentItem(
-                                                  "Payment date",
-                                                  DateFormat("d MMM yyyy")
-                                                      .format(DateTime.parse(
-                                                          filteredList[index]
-                                                                  .purchaseDate ??
-                                                              ""))),
-                                            _buildPaymentItem("Status",
-                                                filteredList[index].status),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                                    ),
                                   ),
-                                ),
-                              );
-                            },
-                          )
-                        ])));
+                                );
+                              },
+                            )
+                    ])));
   }
 
   Widget buildNoListingFoundView() {

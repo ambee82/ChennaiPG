@@ -1,6 +1,7 @@
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
@@ -100,17 +101,27 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                     radius: 50,
                     backgroundColor: AppColors.secondary_color,
                     child: CircleAvatar(
-                      radius: 45,
+                      radius: 47,
                       backgroundColor: Colors.white,
-                      child: CachedNetworkImage(
-                        imageUrl: "",
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(
-                          Icons.shopping_bag_outlined,
-                        ),
-                      ),
+                      child: 
+                      // CachedNetworkImage(
+                      //   imageUrl: "",
+                      //   fit: BoxFit.cover,
+                      //   placeholder: (context, url) =>
+                      //       CircularProgressIndicator(),
+                      //   errorWidget: (context, url, error) => Icon(
+                      //     Icons.shopping_bag_outlined,
+                      //   ),
+                      // ),
+                       SvgPicture.asset(
+                                              paymentDetail.name == 'Bronze' ?
+                                               'assets/bronze_plan.svg' 
+                                               :paymentDetail.name == 'Silver' ?
+                                              'assets/sliver_plan.svg'
+                                              :'assets/gold_plan.svg',
+                                               height: 60,
+                                              //fit: BoxFit.contain,
+                                            )
                     )),
               ),
               SizedBox(

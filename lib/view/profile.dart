@@ -528,41 +528,50 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                           child: Stack(
                             children: [
                               CircleAvatar(
-                                radius: 55,
-                                backgroundColor: Colors.grey.withOpacity(0.75),
-                                child: CircleAvatar(
-                                  backgroundColor: AppColors.secondary_color
-                                      .withOpacity(0.8),
-                                  radius: 50,
-                                  backgroundImage: _image != null
-                                      ? FileImage(_image!) as ImageProvider
-                                      : null,
-                                  child: _image == null
-                                      ? (viewprofile != null && viewprofile!.data!.userdetails!
-                                                      .profileImages !=
-                                                  null &&
-                                              viewprofile!.data!.userdetails!
-                                                  .profileImages!.isNotEmpty
-                                          ? CircleAvatar(
-                                              radius: 50,
-                                              backgroundImage: CachedNetworkImageProvider(
-                                            viewprofile!
-                                                            .data!
-                                                            .userdetails!
-                                                            .profileImages ??
-                                                        ""),
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                    BorderRadius.circular(50),
-                                              ),
-                                            )
-                                          : Icon(
-                                              Icons.person,
-                                              color: Colors.white,
-                                            ))
-                                      : null,
-                                ),
-                              ),
+  radius: 55,
+  backgroundColor: Colors.grey.withOpacity(0.75),
+  child: CircleAvatar(
+    backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+    radius: 50,
+    child: _buildProfileImage(),
+  ),
+),
+                              // CircleAvatar(
+                              //   radius: 55,
+                              //   backgroundColor: Colors.grey.withOpacity(0.75),
+                              //   child: CircleAvatar(
+                              //     backgroundColor: AppColors.secondary_color
+                              //         .withOpacity(0.8),
+                              //     radius: 50,
+                              //     backgroundImage: _image != null
+                              //         ? FileImage(_image!) as ImageProvider
+                              //         : null,
+                              //     child: _image == null
+                              //         ? (viewprofile != null && viewprofile!.data!.userdetails!
+                              //                         .profileImages !=
+                              //                     null &&
+                              //                 viewprofile!.data!.userdetails!
+                              //                     .profileImages!.isNotEmpty
+                              //             ? CircleAvatar(
+                              //                 radius: 50,
+                              //                 backgroundImage: CachedNetworkImageProvider(
+                              //               viewprofile!
+                              //                               .data!
+                              //                               .userdetails!
+                              //                               .profileImages ??
+                              //                           ""),
+                              //                 child: ClipRRect(
+                              //                   borderRadius:
+                              //                       BorderRadius.circular(50),
+                              //                 ),
+                              //               )
+                              //             : Icon(
+                              //                 Icons.person,
+                              //                 color: Colors.white,
+                              //               ))
+                              //         : null,
+                              //   ),
+                              // ),
                               if (!_isNonEdit)
                                 Positioned(
                                   bottom: 0,
@@ -1373,6 +1382,36 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
       }
     }
   }
+
+  Widget _buildProfileImage() {
+  // Priority 1: Newly selected image
+  if (_image != null) {
+    return ClipOval(
+      //borderRadius: BorderRadius.circular(50),
+      child: Image.file(_image!, fit: BoxFit.cover,
+      height: 100,
+        width: 90,),
+    );
+  }
+  
+  // Priority 2: Existing profile image from API
+  if (viewprofile?.data?.userdetails?.profileImages?.isNotEmpty ?? false) {
+    return ClipOval(
+      //borderRadius: BorderRadius.circular(50),
+      child: CachedNetworkImage(
+       imageUrl: "${viewprofile!.data!.userdetails!.profileImages}?v=${DateTime.now().millisecondsSinceEpoch}",
+        fit: BoxFit.cover,
+        height: 100,
+        width: 90,
+        placeholder: (context, url) => CircularProgressIndicator(),
+        errorWidget: (context, url, error) => Icon(Icons.person),
+      ),
+    );
+  }
+  
+  // Default: Person icon
+  return Icon(Icons.person, color: Colors.white);
+}
 
   //
   void showPhoneNumberDialog(BuildContext context) {
