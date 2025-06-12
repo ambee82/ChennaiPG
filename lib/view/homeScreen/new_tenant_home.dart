@@ -12,6 +12,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:logger/logger.dart';
+import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -38,6 +39,7 @@ import 'package:who_we/view/propertydetails.dart';
 import 'package:who_we/view/sample_sidemenu.dart';
 import 'package:who_we/view/verification/verifyPersonalModal.dart';
 import 'package:who_we/view/wishList.dart';
+import 'package:who_we/viewmodal/searchFilter_view_modal.dart';
 import 'package:who_we/widgets/caraousalLoader.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import 'package:who_we/widgets/favouritresIcon.dart';
@@ -524,6 +526,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
     final activeBanners = homeBanners
         .where((banner) => banner.isActive == 1 && banner.category == "app")
         .toList();
+        final filterProvider = Provider.of<FilterProvider>(context);
     return Scaffold(
       key: _scaffoldKey,
       floatingActionButton: FloatingActionButton(
@@ -569,7 +572,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                         builder: (context) => PropertyListing(
                           userType: 1,
                           currentlocation: cityName!,
-                          selectedtab: selectedTabIndex,
+                          selectedtab: filterProvider.selectedTab,
                         ),
                       ),
                     );
@@ -1221,6 +1224,7 @@ class SampleHeader extends StatelessWidget {
   final Function(String,int) onTabTap;
   @override
   Widget build(BuildContext context) {
+     final filterProvider = Provider.of<FilterProvider>(context);
     double roundedValue;
     try {
       double doubleValue = double.parse(userRating.toString());

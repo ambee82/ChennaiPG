@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class FilterProvider with ChangeNotifier {
   int _selectedTab = 1;
+  bool? _isFilter = false;
 
   int? _propertyType;
   int? _bhkType;
@@ -78,6 +79,7 @@ class FilterProvider with ChangeNotifier {
   Map<int, bool> get selectedAmenities => _selectedAmenities;
   List<String>? _selectedPopularAreas;
 List<String>? get selectedPopularAreas => _selectedPopularAreas;
+bool? get isFilter => _isFilter;
   Future<void> init() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _propertyType = prefs.getInt('selectedPropertyType');
@@ -199,6 +201,10 @@ List<String>? get selectedPopularAreas => _selectedPopularAreas;
                 ? "PG"
                 : "";
     // clearFilters(); // Clear filters when switching tabs
+    notifyListeners();
+  }
+  void setIsFilter(bool? isFilter) {
+    _isFilter = isFilter;
     notifyListeners();
   }
 

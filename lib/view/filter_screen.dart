@@ -287,6 +287,7 @@ class FilterScreenState extends State<FilterScreen> {
                 InkWell(
                   onTap: () async {
                     await filterProvider.saveFilter();
+                     filterProvider.setIsFilter(true);
                     Navigator.pop(context);
                     Navigator.pushReplacement(
                       context,
@@ -295,7 +296,7 @@ class FilterScreenState extends State<FilterScreen> {
                           selectedtab: filterProvider.selectedTab,
                           userType: widget.userType,
                           currentlocation: widget.currentLocation,
-                          isFilter: true,
+                          isFilter: filterProvider.isFilter,
                         ),
                       ),
                     );

@@ -149,7 +149,7 @@ class _PropertyListingState extends State<PropertyListing>
   void initState() {
     super.initState();
     controller = TextEditingController();
-    Logger().d("propertyType==>${widget.userType}");
+    Logger().d("propertyType==>${widget.category}");
 
     loadBHKData();
   }
@@ -425,6 +425,7 @@ class _PropertyListingState extends State<PropertyListing>
   void loadBHKData() async {
     setState(() {
       _selectedTab = widget.selectedtab ?? 1;
+      // isFilter = Filter;
     });
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -546,6 +547,7 @@ class _PropertyListingState extends State<PropertyListing>
   }
 
   String _selectedDistrict = 'Chennai'; // Default to current locality
+  bool isFilter =  false;
   final List<String> _tamilNaduDistricts = [
     "Ariyalur",
     "Chengalpattu",
@@ -623,6 +625,9 @@ class _PropertyListingState extends State<PropertyListing>
             propertyListData = widget.userType == 1
                 ? getSearchedProperty()
                 : getSearchedPropertyGuest();
+                isFilter= false;
+                filterProvider.setIsFilter(false);
+
           });
           // if (propertyLocations.isNotEmpty) {
           //   Get.delete<PropertyMapController>(); // Remove the old controller
@@ -740,6 +745,7 @@ class _PropertyListingState extends State<PropertyListing>
                   title_02: "Commercial",
                   title_03: "PG",
                   currentIndex: _selectedTab,
+                  isFilter: filterProvider.isFilter,
                 ),
                 InkWell(
                   onTap: () {
