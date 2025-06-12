@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
@@ -32,6 +33,7 @@ import 'package:who_we/viewmodal/searchFilter_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import 'package:who_we/widgets/new_search_screen.dart';
 import 'package:who_we/widgets/placeSearchContainer.dart';
+import 'package:dropdown_search/dropdown_search.dart';
 
 class PropertyListing extends StatefulWidget {
   dynamic propertyType;
@@ -146,7 +148,7 @@ class _PropertyListingState extends State<PropertyListing>
   @override
   void initState() {
     super.initState();
-     controller = TextEditingController();
+    controller = TextEditingController();
     Logger().d("propertyType==>${widget.userType}");
 
     loadBHKData();
@@ -543,6 +545,48 @@ class _PropertyListingState extends State<PropertyListing>
     await prefs.setStringList("selectedRoomcategoriesTypes", []);
   }
 
+  String _selectedDistrict = 'Chennai'; // Default to current locality
+  final List<String> _tamilNaduDistricts = [
+    "Ariyalur",
+    "Chengalpattu",
+    "Chennai",
+    "Coimbatore",
+    "Cuddalore",
+    "Dharmapuri",
+    "Dindigul",
+    "Erode",
+    "Kallakurichi",
+    "Kanchipuram",
+    "Kanyakumari",
+    "Karur",
+    "Krishnagiri",
+    "Madurai",
+    "Mayiladuthurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Nilgiris",
+    "Perambalur",
+    "Pudukkottai",
+    "Ramanathapuram",
+    "Ranipet",
+    "Salem",
+    "Sivaganga",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "Thoothukudi",
+    "Tiruchirappalli",
+    "Tirunelveli",
+    "Tirupathur",
+    "Tiruppur",
+    "Tiruvallur",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Viluppuram",
+    "Virudhunagar"
+  ];
+
   @override
   Widget build(BuildContext context) {
     // final PropertyMapController lcontroller =
@@ -554,11 +598,10 @@ class _PropertyListingState extends State<PropertyListing>
     ];
 
     @override
-void dispose() {
-  controller.dispose();
-  super.dispose();
-}
-
+    void dispose() {
+      controller.dispose();
+      super.dispose();
+    }
 
     final filterProvider = Provider.of<FilterProvider>(context);
     return Scaffold(
@@ -566,7 +609,7 @@ void dispose() {
       appBar: CustomAppBarHeader(
         showLocation: true,
         onLocation: () async {
-          controller.clear();
+          KeyboardUtil.hideKeyboard(context);
           await filterProvider.clearAllFilter();
           similarLocalities.clear();
           selectedPopularAreas.clear();
@@ -576,6 +619,7 @@ void dispose() {
           _lastLocationUpdate = null;
 
           setState(() {
+            controller.clear();
             propertyListData = widget.userType == 1
                 ? getSearchedProperty()
                 : getSearchedPropertyGuest();
@@ -594,24 +638,93 @@ void dispose() {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 5),
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Choose localities in ',
-                    style: TextStyle(fontSize: 12, color: Colors.black87),
-                  ),
-                  TextSpan(
-                    text: 'Chennai',
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: AppColors.secondary_color,
-                      fontWeight: FontWeight.bold,
+            Row(
+              children: [
+                Text(
+                  'Choose localities in ',
+                  style: TextStyle(fontSize: 12, color: Colors.black87),
+                ),
+                SizedBox(
+                  width: 150, // Adjust width to fit your layout
+                  child: DropdownSearch<String>(
+                    popupProps: PopupProps.menu(
+                      showSearchBox: true,
+
+                      constraints: BoxConstraints(
+                          maxHeight: 400), // Moved constraints here
+                      searchFieldProps: TextFieldProps(
+                        decoration: InputDecoration(
+                          hintText: 'Search districts...',
+                          hintStyle: GoogleFonts.nunito(
+                            fontSize: 12,
+                            color: Colors.grey,
+                          ),
+                          border: OutlineInputBorder(
+                            borderSide:
+                                BorderSide(color: AppColors.secondary_color),
+                          ),
+                        ),
+                      ),
+                      fit: FlexFit.tight,
+                      showSelectedItems: true,
                     ),
+                    decoratorProps: DropDownDecoratorProps(
+                      decoration: InputDecoration(
+                          border: InputBorder.none,
+                          fillColor: Colors.white,
+                          filled: true),
+                      textAlign: TextAlign.center,
+                      textAlignVertical: TextAlignVertical.center,
+                    ),
+                    items: (f, cs) => _tamilNaduDistricts,
+                    selectedItem: _selectedDistrict,
+                    onChanged: (String? newValue) {
+                      if (newValue != null) {
+                        setState(() {
+                          _selectedDistrict = newValue;
+                          controller
+                              .clear(); // Clear search when district changes
+                          similarLocalities.clear();
+                          selectedPopularAreas.clear();
+                          selectedPopularAreas.add(_selectedDistrict);
+                          propertyListData = widget.userType == 1
+                              ? getSearchedProperty()
+                              : getSearchedPropertyGuest();
+                        });
+                      }
+                    },
+                    dropdownBuilder: (context, String? selectedItem) {
+                      return Text(
+                        selectedItem ?? 'Select a district',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.secondary_color,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      );
+                    },
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
+            // Text.rich(
+            //   TextSpan(
+            //     children: [
+            //       TextSpan(
+            //         text: 'Choose localities in ',
+            //         style: TextStyle(fontSize: 12, color: Colors.black87),
+            //       ),
+            //       TextSpan(
+            //         text: 'Chennai ',
+            //         style: TextStyle(
+            //           fontSize: 12,
+            //           color: AppColors.secondary_color,
+            //           fontWeight: FontWeight.bold,
+            //         ),
+            //       ),
+            //     ],
+            //   ),
+            // ),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -641,8 +754,8 @@ void dispose() {
                     }
                   },
                   child: Container(
-                    height: 40,
-                    width: 48,
+                      height: 40,
+                      width: 48,
                       padding: EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         color: Colors.white,
@@ -653,11 +766,13 @@ void dispose() {
                         ),
                       ),
                       child: Column(children: [
-                        SvgPicture.asset("assets/propertyLocation.svg",height: 20,),
+                        SvgPicture.asset(
+                          "assets/propertyLocation.svg",
+                          height: 20,
+                        ),
                         Text("Map view",
                             style: GoogleFonts.nunito(
-                                fontSize: 7,
-                                color: AppColors.secondary_color)),
+                                fontSize: 7, color: AppColors.secondary_color)),
                       ])),
                 ),
                 // Expanded(
@@ -755,6 +870,7 @@ void dispose() {
                     key: searchContainerKey,
                     controller: controller,
                     width: MediaQuery.of(context).size.width * 0.69,
+                    selectedDistrict: _selectedDistrict,
                     onLocationLatLng: (p0, p1) {
                       _updateSelectedPopularArea(p0, p1);
                       _updateSimilarLocalities(p0, p1);
@@ -953,17 +1069,16 @@ void dispose() {
                   Container(
                     width: MediaQuery.of(context).size.width * 0.69,
                     height: ScreenUtils.calculateHeightPercentage(context, 380),
-                    padding: EdgeInsets.symmetric(horizontal: 5,vertical: 0),
+                    padding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
                     child: TextFormField(
                       controller: controllerPropertyName,
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
                         hintText: "Search by property name, address ",
                         hintStyle: GoogleFonts.nunito(
-            color: Colors.black,
-            fontSize: 15,
-            fontWeight: FontWeight.w400
-          ),
+                            color: Colors.black,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w400),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10.0),
                           borderSide: BorderSide(color: Colors.amber),

@@ -2139,7 +2139,7 @@ class WebService {
         throw Exception("error");
       }
     } catch (e) {
-      throw Exception("error");
+      throw Exception("error=== $e");
     }
   }
 
@@ -3302,6 +3302,74 @@ static Future<String> _getNeighborhood(double lat, double lng) async {
     throw Exception("Request failed: $e");
   }
 }
+
+
+static Future<bool> isLocationInDistrict(double lat, double lng, String district) async {
+    // Google Maps Geocoding API endpoint
+    String apiKey = AppConstants().googleMapApk; // Ensure this is your Google Maps API key
+    final String url =
+        'https://maps.googleapis.com/maps/api/geocode/json?latlng=$lat,$lng&key=$apiKey';
+
+    try {
+      // Make HTTP GET request to the Geocoding API
+      final response = await http.get(Uri.parse(url));
+
+      // Check if the request was successful
+      if (response.statusCode == 200) {
+        // Parse the JSON response
+        final Map<String, dynamic> data = jsonDecode(response.body);
+
+        Logger().d('Geocoding API response: $data');
+
+        // Check if the API returned a valid response
+        if (data['status'] == 'OK' && data['results'] != null && data['results'].isNotEmpty) {
+          // Get the first result (most relevant)
+          final List<dynamic> addressComponents = data['results'][0]['address_components'];
+
+          // Normalize the district name for comparison
+          final String districtLower = district.toLowerCase();
+          final String districtWithDistrict = '$districtLower district'; // e.g., "chennai district"
+
+          // Check each address component for the district
+          for (var component in addressComponents) {
+            final List<String> types = List<String>.from(component['types']);
+            // Check for locality, sublocality, neighborhood, or administrative_area_level_2
+            if (types.contains('locality') ||
+                types.contains('sublocality') ||
+                types.contains('neighborhood') ||
+                types.contains('administrative_area_level_2') ||
+                types.contains('administrative_area_level_1')) {
+              final String longName = component['long_name']?.toLowerCase() ?? '';
+              final String shortName = component['short_name']?.toLowerCase() ?? '';
+
+              // Check if the component matches the district or district with "district" suffix
+              if (longName == districtLower ||
+                  shortName == districtLower ||
+                  longName == districtWithDistrict ||
+                  shortName == districtWithDistrict ||
+                  longName.contains(districtLower) ||
+                  shortName.contains(districtLower)) {
+                return true; // District found in the address components
+              }
+            }
+          }
+          // If no matching district is found
+          return false;
+        }
+        // If API response is invalid
+        print('Geocoding API returned invalid response: ${data['status']}');
+        return false;
+      } else {
+        // Handle HTTP error (e.g., 403 Forbidden, 429 Too Many Requests)
+        print('Geocoding API error: ${response.statusCode} - ${response.body}');
+        return false;
+      }
+    } catch (e) {
+      // Handle network or parsing errors
+      print('Error in isLocationInDistrict: $e');
+      return false;
+    }
+  }
 
   // Future<PropertyListModal?> searchProperties(
   //     {required Map<String, dynamic> payload}) async {
