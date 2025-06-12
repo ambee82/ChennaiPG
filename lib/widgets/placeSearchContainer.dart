@@ -54,6 +54,7 @@ class SearchContainerState extends State<SearchContainer> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: Colors.white,
         title: Text('Invalid Location'),
         content:
             Text('Please select another locality in ${widget.selectedDistrict}.'),
@@ -76,34 +77,44 @@ class SearchContainerState extends State<SearchContainer> {
     return Container(
       height: ScreenUtils.calculateHeightPercentage(context, 420),
       width: widget.width,
-      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+      padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: _textEditingController,
         googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
+          contentPadding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
           hintText: "Search by City or location",
           hintStyle: GoogleFonts.nunito(
               color: Colors.black, fontSize: 15, fontWeight: FontWeight.w400),
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
-          suffixIcon: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4),
-              color: AppColors.secondary_color,
-            ),
-            margin: EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-            padding: EdgeInsets.all(8),
-            child: SizedBox(
-              height: 18,
-              width: 18,
-              child: SvgPicture.asset(
-                'assets/sidemenu/Search icon.svg',
-                // height: 18,
-                // width: 18,
-                color: Colors.white,
-              ),
-            ),
+          suffixIcon: Transform.scale(
+            scale: 0.5,
+            child: SvgPicture.asset(
+                    'assets/sidemenu/Search icon.svg',
+                    // height: 18,
+                    // width: 18,
+                    color: Colors.grey,
+                  ),
           ),
+          // Container(
+          //   decoration: BoxDecoration(
+          //     borderRadius: BorderRadius.circular(4),
+          //     color: AppColors.secondary_color,
+          //   ),
+          //   margin: EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+          //   padding: EdgeInsets.all(8),
+          //   child: SizedBox(
+          //     height: 18,
+          //     width: 18,
+          //     child: SvgPicture.asset(
+          //       'assets/sidemenu/Search icon.svg',
+          //       // height: 18,
+          //       // width: 18,
+          //       color: Colors.white,
+          //     ),
+          //   ),
+          // ),
         ),
 
         debounceTime: 1000,
@@ -160,7 +171,7 @@ class SearchContainerState extends State<SearchContainer> {
         },
         // seperatedBuilder: Divider(),
         showError: true,
-        containerHorizontalPadding: 10,
+        containerHorizontalPadding: 4,
         itemBuilder: (context, index, Prediction prediction) {
           return Container(
             padding: EdgeInsets.only(left: 10, top: 5, bottom: 5),
@@ -171,8 +182,9 @@ class SearchContainerState extends State<SearchContainer> {
                 Text(prediction.description ?? "",
                     style: GoogleFonts.nunito(
                         color: Colors.black,
-                        fontSize: 16,
+                        fontSize: 14,
                         fontWeight: FontWeight.w600)),
+                         Divider(color: Colors.grey.shade300, thickness: 0.5),
                 // Text(city!, style:GoogleFonts.nunito(color: Colors.grey,fontSize: 14,fontWeight: FontWeight.w400)),
               ],
             ),

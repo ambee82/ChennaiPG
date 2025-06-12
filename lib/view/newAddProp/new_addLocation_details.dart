@@ -2149,6 +2149,26 @@ void _onMapCreated(GoogleMapController controller) {
           _focusNode.unfocus();
           // KeyboardUtil.hideKeyboard(context);
         },
+         showError: true,
+        containerHorizontalPadding: 0,
+        itemBuilder: (context, index, Prediction prediction) {
+          return Container(
+            padding: EdgeInsets.only(left: 10, top: 5, bottom: 5),
+            color: Colors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(prediction.description ?? "",
+                    style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600)),
+                // Text(city!, style:GoogleFonts.nunito(color: Colors.grey,fontSize: 14,fontWeight: FontWeight.w400)),
+                Divider(color: Colors.grey.shade300, thickness: 0.5),
+              ],
+            ),
+          );
+        },
         focusNode: _focusNode,
       ),
     );

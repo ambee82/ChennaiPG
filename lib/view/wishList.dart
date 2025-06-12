@@ -272,7 +272,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
             height: 200, width: 200),
         Text(
           'No favourite items',
-         style: AppTextStyles.paragraph14Black,
+          style: AppTextStyles.paragraph14Black,
         ),
       ],
     );
@@ -296,7 +296,9 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                 userType: 1,
                 verificationId: property.propertyVerifications.isNotEmpty
                     ? property.propertyVerifications.first.id ?? 0
-                    : 0, rating: 0.toString()
+                    : 0,
+                rating:
+                    propertyListItems[index].property!.averageRating.toString(),
               ),
             ),
           ),
@@ -325,12 +327,17 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                       .isNotEmpty
                   ? propertyListItems[index].propertyVerifications[0].status!
                   : 0,
-              maintainanceAmt: '0',
+              maintainanceAmt: propertyListItems[index].property!.averageRating.toString(),
               userrCount: 0,
               selectedTab:
                   propertyListItems[index].property!.category == "Home" ? 1 : 2,
-                  propertyName:  '', bedrooms:  propertyListItems[index].property!.bedrooms.toString() ?? '', bathrooms: '',rating:  0, furinishing:  propertyListItems[index].property!.furnishing ?? 0, category: category!,
-
+              propertyName: '',
+              bedrooms:
+                  propertyListItems[index].property!.bedrooms.toString() ?? '',
+              bathrooms: '',
+              rating: propertyListItems[index].property!.averageRating.toString(),
+              furinishing: propertyListItems[index].property!.furnishing ?? 0,
+              category: category!,
             ),
           ),
         );

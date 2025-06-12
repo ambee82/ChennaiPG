@@ -1663,10 +1663,8 @@ class _PropertyListingState extends State<PropertyListing>
                                         propertyName: name ?? '',
                                         bedrooms: property.bedrooms!.toString(),
                                         bathrooms: property.bathrooms ?? '0',
-                                        rating: int.tryParse(
-                                                property.overallrating ??
-                                                    '0') ??
-                                            0,
+                                        rating: 
+                                                property.overallrating.toString(),
                                         furinishing: property.furnishing ?? 0,
                                         category: '${property.category}',
                                       ),
