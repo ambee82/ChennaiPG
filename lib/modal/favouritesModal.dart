@@ -220,7 +220,7 @@ class Media {
 }
 
 class Property {
-  Property({
+  Property( {
     required this.id,
     required this.userId,
     required this.tenantId,
@@ -263,6 +263,7 @@ class Property {
     this.pgdeposit,
     this.pgbedrooms,
     this.foodcategory,
+   required this.averageRating,
   });
 
   final int? id;
@@ -307,8 +308,10 @@ class Property {
   final String? pgdeposit;
   final String? pgbedrooms;
   final String? foodcategory;
+  final String averageRating;
 
   factory Property.fromJson(Map<String, dynamic> json) {
+   //final averageRating = json["average_rating"];
     return Property(
       id: json["id"],
       userId: json["user_id"],
@@ -353,6 +356,8 @@ class Property {
       pgdeposit: json["pg_deposit"] ?? "",
       pgbedrooms: json["pg_bedrooms"] ?? "",
       foodcategory: json["food_category"] ?? "",
+      averageRating: json["average_rating"]?.toString() ?? "",
+      //averageRating: (averageRating is num) ? averageRating.toDouble() : 0.0,
     );
   }
 }

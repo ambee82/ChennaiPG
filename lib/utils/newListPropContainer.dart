@@ -26,8 +26,8 @@ class NewListPropContainer extends StatefulWidget {
   Function()? verification;
   final String buttonValue, propertyName, bedrooms, bathrooms;
   final String? bhkType, nearByPlaceName;
-  final int selectedTab, rating, furinishing;
-  final String category;
+  final int selectedTab,  furinishing;
+  final String category,rating;
   NewListPropContainer(
       {super.key,
       required this.isEnroll,

@@ -1230,6 +1230,26 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
           // KeyboardUtil.hideKeyboard(context);
         },
         focusNode: _focusNode,
+         showError: true,
+        containerHorizontalPadding: 0,
+        itemBuilder: (context, index, Prediction prediction) {
+          return Container(
+            padding: EdgeInsets.only(left: 10, top: 5, bottom: 5),
+            color: Colors.white,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(prediction.description ?? "",
+                    style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600)),
+                // Text(city!, style:GoogleFonts.nunito(color: Colors.grey,fontSize: 14,fontWeight: FontWeight.w400)),
+                Divider(color: Colors.grey.shade300, thickness: 0.5),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -1387,10 +1407,11 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
   // Priority 1: Newly selected image
   if (_image != null) {
     return ClipOval(
-      //borderRadius: BorderRadius.circular(50),
+      //borderRadius: BorderRadius.circular(80),
       child: Image.file(_image!, fit: BoxFit.cover,
       height: 100,
-        width: 90,),
+      width: 100
+    ),
     );
   }
   

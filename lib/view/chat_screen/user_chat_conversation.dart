@@ -91,6 +91,14 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     _otherUserFuture = _getOtherUser();
     _initAudioPlayer();
     _markMessagesAsRead();
+     _otherUserFuture!.then((user) {
+    if (mounted) {
+      setState(() {
+        firstName = user['firstName'] ?? "";
+        lastName = user['lastName'] ?? "";
+      });
+    }
+  });
   }
 
   void _initAudioPlayer() {
@@ -1096,7 +1104,8 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
               var user = snapshot.data!;
               bool isOnline = user['isOnline'] ?? false;
               String? lastSeen = _formatTimestamp(user['lastSeen'] ?? "");
-
+            //  firstName = user['firstName'] ?? "";
+            //   lastName = user['lastName'] ?? "";
               return Container(
                 width: double.infinity,
                 color: Color(0XFFB4C4FF), // Light blue background
@@ -1203,9 +1212,15 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                                     : MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.end,
                                 children: [
+                                  
                                   if (!isMe) ...[
+                                    firstName!=null && lastName!=null ?
                                     _buildProfileIcon(
-                                        '${firstName} ${lastName}'),
+                                        '${firstName} ${lastName}'):Container(
+                            width: 50,
+                            height: 12,
+                            color: Colors.grey.shade300,
+                          ),
                                     SizedBox(width: 8),
                                   ],
                                   if (messageType == 'attachment' &&
