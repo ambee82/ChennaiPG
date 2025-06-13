@@ -418,117 +418,117 @@ class FilterScreenState extends State<FilterScreen> {
                                 SizedBox(
                                   height: 10,
                                 ),
-                              if (filterProvider.selectedTab == 3)
-                                SizedBox(
-                                  height: 10,
-                                ),
-                              Text('Choose Localities',
-                                  style: AppTextStyles.heading14BlackMedium),
-                              SizedBox(
-                                height: 6,
-                              ),
-                              SearchContainer1(
-                                key: searchContainerKey,
-                                controller: controller,
-                                width: MediaQuery.of(context).size.width * 0.98,
-                                onLocationLatLng: (p0, p1) {
-                                  _updateSelectedPopularArea(p0, p1);
-                                  _updateSimilarLocalities(p0, p1);
-                                },
-                              ),
-                              if (selectedPopularAreas.isNotEmpty)
-                                SizedBox(
-                                  height: 10,
-                                ),
-                              if (selectedPopularAreas.isNotEmpty)
-                                Text('Choose Localities',
-                                    style: AppTextStyles.heading14BlackMedium),
-                              SizedBox(
-                                height: 6,
-                              ),
-                              if (selectedPopularAreas.isNotEmpty)
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 10),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      // Container(
-                                      //   padding: EdgeInsets.all(8),
-                                      //   decoration: BoxDecoration(
-                                      //       borderRadius:
-                                      //           BorderRadius.circular(7),
-                                      //       color: AppColors.secondary_color),
-                                      //   child: Text('Add more',
-                                      //       style: GoogleFonts.nunito(
-                                      //         fontSize: 15.0,
-                                      //         fontWeight: FontWeight.w600,
-                                      //         color: Colors.white,
-                                      //       )),
-                                      // ),
-                                      SizedBox(
-                                        width: 10,
-                                      ),
-                                      Container(
-                                        child: Wrap(
-                                          spacing:
-                                              10, // Space between items in the main axis
-                                          runSpacing:
-                                              10, // Space between rows (wraps)
-                                          children: selectedPopularAreas.map(
-                                            (area) {
-                                              int index = selectedPopularAreas
-                                                  .indexOf(area);
-                                              return Container(
-                                                padding: EdgeInsets.all(8),
-                                                decoration: BoxDecoration(
-                                                  color: AppColors
-                                                      .secondary_color
-                                                      .withOpacity(0.3),
-                                                  borderRadius:
-                                                      BorderRadius.circular(15),
-                                                ),
-                                                child: Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Text("$area"),
-                                                    SizedBox(
-                                                      width: 5,
-                                                    ),
-                                                    InkWell(
-                                                      onTap: () async {
-                                                        setState(() {
-                                                          selectedPopularAreas
-                                                              .removeAt(index);
-                                                          if (index == 0) {
-                                                            similarLocalities
-                                                                .clear();
-                                                          }
-                                                        });
-                                                        // Save updated list to SharedPreferences
-                                                        SharedPreferences
-                                                            prefs =
-                                                            await SharedPreferences
-                                                                .getInstance();
-                                                        prefs.setStringList(
-                                                            "selectedPopularAreas",
-                                                            selectedPopularAreas);
-                                                      },
-                                                      child: Icon(
-                                                        Icons.close,
-                                                        size: 18,
-                                                      ),
-                                                    )
-                                                  ],
-                                                ),
-                                              );
-                                            },
-                                          ).toList(),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                              // if (filterProvider.selectedTab == 3)
+                              //   SizedBox(
+                              //     height: 10,
+                              //   ),
+                              // Text('Choose Localities',
+                              //     style: AppTextStyles.heading14BlackMedium),
+                              // SizedBox(
+                              //   height: 6,
+                              // ),
+                              // SearchContainer1(
+                              //   key: searchContainerKey,
+                              //   controller: controller,
+                              //   width: MediaQuery.of(context).size.width * 0.98,
+                              //   onLocationLatLng: (p0, p1) {
+                              //     _updateSelectedPopularArea(p0, p1);
+                              //     _updateSimilarLocalities(p0, p1);
+                              //   },
+                              // ),
+                              // if (selectedPopularAreas.isNotEmpty)
+                              //   SizedBox(
+                              //     height: 10,
+                              //   ),
+                              // if (selectedPopularAreas.isNotEmpty)
+                              //   Text('Choose Localities',
+                              //       style: AppTextStyles.heading14BlackMedium),
+                              // SizedBox(
+                              //   height: 6,
+                              // ),
+                              // if (selectedPopularAreas.isNotEmpty)
+                              //   Padding(
+                              //     padding: const EdgeInsets.only(top: 10),
+                              //     child: Row(
+                              //       mainAxisAlignment: MainAxisAlignment.start,
+                              //       children: [
+                              //         // Container(
+                              //         //   padding: EdgeInsets.all(8),
+                              //         //   decoration: BoxDecoration(
+                              //         //       borderRadius:
+                              //         //           BorderRadius.circular(7),
+                              //         //       color: AppColors.secondary_color),
+                              //         //   child: Text('Add more',
+                              //         //       style: GoogleFonts.nunito(
+                              //         //         fontSize: 15.0,
+                              //         //         fontWeight: FontWeight.w600,
+                              //         //         color: Colors.white,
+                              //         //       )),
+                              //         // ),
+                              //         SizedBox(
+                              //           width: 10,
+                              //         ),
+                              //         Container(
+                              //           child: Wrap(
+                              //             spacing:
+                              //                 10, // Space between items in the main axis
+                              //             runSpacing:
+                              //                 10, // Space between rows (wraps)
+                              //             children: selectedPopularAreas.map(
+                              //               (area) {
+                              //                 int index = selectedPopularAreas
+                              //                     .indexOf(area);
+                              //                 return Container(
+                              //                   padding: EdgeInsets.all(8),
+                              //                   decoration: BoxDecoration(
+                              //                     color: AppColors
+                              //                         .secondary_color
+                              //                         .withOpacity(0.3),
+                              //                     borderRadius:
+                              //                         BorderRadius.circular(15),
+                              //                   ),
+                              //                   child: Row(
+                              //                     mainAxisSize:
+                              //                         MainAxisSize.min,
+                              //                     children: [
+                              //                       Text("$area"),
+                              //                       SizedBox(
+                              //                         width: 5,
+                              //                       ),
+                              //                       InkWell(
+                              //                         onTap: () async {
+                              //                           setState(() {
+                              //                             selectedPopularAreas
+                              //                                 .removeAt(index);
+                              //                             if (index == 0) {
+                              //                               similarLocalities
+                              //                                   .clear();
+                              //                             }
+                              //                           });
+                              //                           // Save updated list to SharedPreferences
+                              //                           SharedPreferences
+                              //                               prefs =
+                              //                               await SharedPreferences
+                              //                                   .getInstance();
+                              //                           prefs.setStringList(
+                              //                               "selectedPopularAreas",
+                              //                               selectedPopularAreas);
+                              //                         },
+                              //                         child: Icon(
+                              //                           Icons.close,
+                              //                           size: 18,
+                              //                         ),
+                              //                       )
+                              //                     ],
+                              //                   ),
+                              //                 );
+                              //               },
+                              //             ).toList(),
+                              //           ),
+                              //         ),
+                              //       ],
+                              //     ),
+                              //   ),
                               if (filterProvider.selectedTab! != 3)
                                 SizedBox(
                                   height: 10,

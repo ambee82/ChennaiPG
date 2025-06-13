@@ -260,7 +260,7 @@ class ChatScreenState extends State<CustomerChat> {
                       onPressed: () {
                         if (text == "Chat with us") {
                        //  startChat(context);
-                   String  helpsupport=  'https://hoveerent.com/public/redirect-to-web?is_login=true&mobile_no=${mobileNo}';
+                   String  helpsupport=  'https://hoveerent.com/redirect-to-web?is_login=true&mobile_no=${mobileNo}';
                        Get.to(
             WebViewLoader(
               loadUrl: helpsupport,

@@ -178,6 +178,17 @@
 // }
 
 
+// // import 'package:flutter/foundation.dart';
+// // import 'package:flutter/material.dart';
+// // import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+// // import 'package:logger/logger.dart';
+// // import 'package:permission_handler/permission_handler.dart';
+// // import 'package:who_we/utils/appbarUtils.dart';
+
+
+
+
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -209,7 +220,9 @@ class _WebViewLoaderState extends State<WebViewLoader> {
   void initState() {
     Logger().i(widget.loadUrl);
     super.initState();
-    requestPermissions();
+    if (widget.isBottomMenu) {
+    requestPermissions(); // 👈 Only call when isBottomMenu is true
+  }
     _initPullToRefresh();
   }
 

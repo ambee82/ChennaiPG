@@ -2538,8 +2538,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                   ),
 
                                 //assets/bed.svg
-                                if (propertyDetail!.category == "Home" ||
-                                    propertyDetail!.category == "PG")
+                                // if (propertyDetail!.category == "Home" ||
+                                //     propertyDetail!.category == "PG")
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [

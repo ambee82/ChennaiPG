@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:get/get.dart';
@@ -649,14 +648,42 @@ class _PropertyListingState extends State<PropertyListing>
                   'Choose localities in ',
                   style: TextStyle(fontSize: 12, color: Colors.black87),
                 ),
-                SizedBox(
+                Container(
                   width: 150, // Adjust width to fit your layout
-                  child: DropdownSearch<String>(
+                  child:
+                   DropdownSearch<String>(
                     popupProps: PopupProps.menu(
                       showSearchBox: true,
-
+                        menuProps: MenuProps(
+      backgroundColor: Color(0XFFF4F6FF), // 👈 Set your desired color
+    ),
+                     itemBuilder: (context, item, isDisabled, isSelected) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+         
+          Container(
+            //color: Color(0XFFEEF1FF),
+            height: 40,
+            child: Center(
+              child: Text(
+                    item,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isSelected ? AppColors.secondary_color : Colors.black,
+                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    ),
+                  ),
+            ),
+          ),
+          Divider(
+            height: 1,
+            thickness: 1,
+            color: Colors.grey.shade300,
+          ),
+        ],
+      ),
                       constraints: BoxConstraints(
-                          maxHeight: 400), // Moved constraints here
+                          maxHeight: 300), // Moved constraints here
                       searchFieldProps: TextFieldProps(
                         decoration: InputDecoration(
                           hintText: 'Search districts...',
@@ -667,6 +694,7 @@ class _PropertyListingState extends State<PropertyListing>
                           border: OutlineInputBorder(
                             borderSide:
                                 BorderSide(color: AppColors.secondary_color),
+                                borderRadius: BorderRadius.circular(7)
                           ),
                         ),
                       ),
