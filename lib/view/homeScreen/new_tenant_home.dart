@@ -90,7 +90,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   Map<String, dynamic>? postPropertyCount;
 
   int currentNearbyIndex = 0;
-    final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
   double _scrollProgress = 0.0;
 
   Future<int> fetchPostFav(int propertyId) async {
@@ -106,7 +106,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
         _currentPage = _pageController.page!.round();
       });
     });
-      _scrollController.addListener(() {
+    _scrollController.addListener(() {
       if (_scrollController.hasClients) {
         double maxScroll = _scrollController.position.maxScrollExtent;
         double currentScroll = _scrollController.position.pixels;
@@ -156,8 +156,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
         setState(() {
           viewprofile = value;
           profileImage = value.data!.userdetails!.profileImages!;
-          name = value.data!.userdetails!.firstName! +
-              " " ;
+          name = value.data!.userdetails!.firstName! + " ";
           wowId = value.data!.userdetails!.whoweId!;
           firstName = value.data!.userdetails!.firstName!;
           lastname = value.data!.userdetails!.lastName!;
@@ -334,7 +333,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   void dispose() {
     // Ensure you dispose the video controller when the widget is disposed
     routeOwnerObserver.unsubscribe(this);
-     _scrollController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -381,16 +380,18 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   String selectedTab = "Home";
   int selectedTabIndex = 1;
 
-  void _onTabTap(String label,int index) {
+  void _onTabTap(String label, int index) {
     if (label != "Home") {
       // Navigator.push(
       //     context,
       //     MaterialPageRoute(
       //         builder: (context) => LoginSignup())); // Navigate to Login page
     }
+    //  final filterProvider = Provider.of<FilterProvider>(context);
     setState(() {
       selectedTab = label;
       selectedTabIndex = index;
+      // filterProvider.setSelectedTab(index);
     });
   }
 
@@ -526,7 +527,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
     final activeBanners = homeBanners
         .where((banner) => banner.isActive == 1 && banner.category == "app")
         .toList();
-        final filterProvider = Provider.of<FilterProvider>(context);
+    final filterProvider = Provider.of<FilterProvider>(context);
     return Scaffold(
       key: _scaffoldKey,
       floatingActionButton: FloatingActionButton(
@@ -620,7 +621,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                     );
                   },
                   favouritesCount: favouritesCount,
-                  selectedTab: selectedTab,
+                  selectedTab: filterProvider.category ?? selectedTab,
                   onTabTap: _onTabTap,
                 ),
                 SizedBox(
@@ -694,30 +695,32 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8),
-                      child: Text(
-                      'How hovee Rent works?',
-                      style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18.px,
-                          color: Colors.black,
-                        )
-                                        ),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14.0, vertical: 8),
+                      child: Text('How hovee Rent works?',
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18.px,
+                            color: Colors.black,
+                          )),
                     ),
                     Container(
-                      padding: EdgeInsets.symmetric(horizontal: 14,vertical: 0),
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 14, vertical: 0),
                       //height: MediaQuery.of(context).size.height * 0.120,
                       decoration: BoxDecoration(
                         color: Color(0XFFF3F6FF),
-                           image: DecorationImage(
-                            //    colorFilter: ColorFilter.mode(
-                            //   Colors.white.withOpacity(0.1), // Adjust opacity to make it lighter
-                            //   BlendMode.srcATop,
-                            // ),
-                                  image: AssetImage("assets/home_bg.jpg",),
-                                 // fit: BoxFit.contain,
-                                ),
+                        image: DecorationImage(
+                          //    colorFilter: ColorFilter.mode(
+                          //   Colors.white.withOpacity(0.1), // Adjust opacity to make it lighter
+                          //   BlendMode.srcATop,
+                          // ),
+                          image: AssetImage(
+                            "assets/home_bg.jpg",
+                          ),
+                          // fit: BoxFit.contain,
                         ),
+                      ),
                       child: HorizontalTimeline(),
                     ),
                   ],
@@ -775,7 +778,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
                                 shrinkWrap: true,
-                                 controller: _scrollController,
+                                controller: _scrollController,
                                 itemBuilder: (context, index) {
                                   final property = nearByProperties[index];
                                   currentNearbyIndex = index;
@@ -910,7 +913,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                                     .property!
                                                     .isFavorite = 1;
                                             });
-                                            setState((){});
+                                            setState(() {});
                                             // _getHomeData();
                                             // Get.offAll(() => NewDashBoard(
                                             //       isRegistered: true,
@@ -1016,7 +1019,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                               itemCount: nearByProperties.length,
                               currentPage: currentNearbyIndex,
                               userType: 2,
-                                    progresss: _scrollProgress,
+                              progresss: _scrollProgress,
                             ),
                           ),
                           SizedBox(height: 10),
@@ -1091,7 +1094,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(15),
                     child: Image.asset(
-                       "assets/App-Bottom-Design_final.png",
+                      "assets/App-Bottom-Design_final.png",
                       width: MediaQuery.of(context).size.width,
                       fit: BoxFit.fill,
                     ),
@@ -1221,10 +1224,10 @@ class SampleHeader extends StatelessWidget {
   final String? Subname, colorCode, image;
   final Map<String, dynamic>? verificationCount;
   final String selectedTab;
-  final Function(String,int) onTabTap;
+  final Function(String, int) onTabTap;
   @override
   Widget build(BuildContext context) {
-     final filterProvider = Provider.of<FilterProvider>(context);
+    final filterProvider = Provider.of<FilterProvider>(context);
     double roundedValue;
     try {
       double doubleValue = double.parse(userRating.toString());
@@ -1341,22 +1344,48 @@ class SampleHeader extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   _buildTab(
-                  image: 'assets/Home_Icon_before_selection.svg',
+                    image: 'assets/Home_Icon_before_selection.svg',
                     label: "Home",
                     selected: selectedTab == "Home",
-                    onTap: () => onTabTap("Home",1),
+                    onTap: () async {
+                      onTabTap("Home", 1);
+                      filterProvider.setSelectedTab(1);
+                      if (selectedTab != "Home") {
+                        await filterProvider.clearAllFilter();
+                        filterProvider.setIsFilter(false);
+
+                      
+                         filterProvider.setSelectedTab(1);
+                      }
+                    },
                   ),
                   _buildTab(
                     image: 'assets/Commercial_Icon_before_selection.svg',
                     label: "Commercial",
                     selected: selectedTab == "Commercial",
-                    onTap: () => onTabTap("Commercial",2),
+                    onTap: () async {
+                      onTabTap("Commercial", 2);
+                      filterProvider.setSelectedTab(2);
+                      if (selectedTab != "Commercial") {
+                        await filterProvider.clearAllFilter();
+                        filterProvider.setIsFilter(false);
+                             filterProvider.setSelectedTab(2);
+                      }
+                    },
                   ),
                   _buildTab(
                     image: 'assets/PG_Icon_before_selection.svg',
                     label: "PG",
                     selected: selectedTab == "PG",
-                    onTap: () => onTabTap("PG",3),
+                    onTap: () async {
+                      onTabTap("PG", 3);
+                      filterProvider.setSelectedTab(3);
+                      if (selectedTab != "PG") {
+                        await filterProvider.clearAllFilter();
+                        filterProvider.setIsFilter(false);
+                             filterProvider.setSelectedTab(3);
+                      }
+                    },
                   ),
                 ],
               ),
@@ -1510,10 +1539,11 @@ class SampleHeader extends StatelessWidget {
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? 
-          label!='PG' ? AppColors.secondary_color 
-          :Color(0XFF3656C8) 
-          : Colors.white,
+          color: selected
+              ? label != 'PG'
+                  ? AppColors.secondary_color
+                  : Color(0XFF3656C8)
+              : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: selected
               ? Border.all(color: AppColors.secondary_color)
@@ -1540,7 +1570,10 @@ class SampleHeader extends StatelessWidget {
             //           .secondary_color, // Use AppColors.secondary_color if needed
             //   size: 20,
             // ),
-              SvgPicture.asset(image,color: selected ? Colors.white : AppColors.secondary_color,),
+            SvgPicture.asset(
+              image,
+              color: selected ? Colors.white : AppColors.secondary_color,
+            ),
             const SizedBox(width: 6),
             Text(
               label,

@@ -767,6 +767,7 @@ class _PropertyListingState extends State<PropertyListing>
                     setState(() {
                       _selectedTab = index;
                       print("getting value for selected tab==>${index}");
+                       filterProvider.setSelectedTab(index);
                     });
                   },
                   title_01: "Home",
