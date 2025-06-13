@@ -91,14 +91,14 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     _otherUserFuture = _getOtherUser();
     _initAudioPlayer();
     _markMessagesAsRead();
-     _otherUserFuture!.then((user) {
-    if (mounted) {
-      setState(() {
-        firstName = user['firstName'] ?? "";
-        lastName = user['lastName'] ?? "";
-      });
-    }
-  });
+    _otherUserFuture!.then((user) {
+      if (mounted) {
+        setState(() {
+          firstName = user['firstName'] ?? "";
+          lastName = user['lastName'] ?? "";
+        });
+      }
+    });
   }
 
   void _initAudioPlayer() {
@@ -955,16 +955,16 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
       child: Scaffold(
         // appBar: AppBar(
         //   backgroundColor: AppColors.secondary_color,
-          // surfaceTintColor: Colors.white,
-          // leadingWidth: 50,
-          // automaticallyImplyLeading: false,
-          // leading: IconButton(
-          //     onPressed: () async {
-          //       await _markMessagesAsRead();
-          //       Get.back();
-          //     },
-          //     icon: Icon(Icons.arrow_back, color: Colors.white)),
-          // centerTitle: false,
+        // surfaceTintColor: Colors.white,
+        // leadingWidth: 50,
+        // automaticallyImplyLeading: false,
+        // leading: IconButton(
+        //     onPressed: () async {
+        //       await _markMessagesAsRead();
+        //       Get.back();
+        //     },
+        //     icon: Icon(Icons.arrow_back, color: Colors.white)),
+        // centerTitle: false,
         //   title: FutureBuilder<Map<String, dynamic>>(
         //     future: _otherUserFuture,
         //     builder: (context, snapshot) {
@@ -1039,128 +1039,129 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
         //     },
         //   ),
         // ),
-         appBar: PreferredSize(
-    preferredSize: Size.fromHeight(135), // Custom height
-    child: AppBar(
-      automaticallyImplyLeading: true,
-      backgroundColor: Colors.white,
-      centerTitle: true,
-      elevation: 0,
-         surfaceTintColor: Colors.white,
-          leadingWidth: 50,
-          leading: IconButton(
-              onPressed: () async {
-                await _markMessagesAsRead();
-                Get.back();
-              },
-              icon: Icon(Icons.arrow_back, color: Colors.black)),
-               title: SvgPicture.asset(
-          height: 35,
-          'assets/hovee Rent complete logo.svg',),
-      flexibleSpace: Column(
-        children: [
-          // Top Section: Back + hovee + rent
-          Spacer(),
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(135), // Custom height
+          child: AppBar(
+            automaticallyImplyLeading: true,
+            backgroundColor: Colors.white,
+            centerTitle: true,
+            elevation: 0,
+            surfaceTintColor: Colors.white,
+            leadingWidth: 50,
+            leading: IconButton(
+                onPressed: () async {
+                  await _markMessagesAsRead();
+                  Get.back();
+                },
+                icon: Icon(Icons.arrow_back, color: Colors.black)),
+            title: SvgPicture.asset(
+              height: 35,
+              'assets/hovee Rent complete logo.svg',
+            ),
+            flexibleSpace: Column(
+              children: [
+                // Top Section: Back + hovee + rent
+                Spacer(),
 
-          // Bottom Section: User Info
-          FutureBuilder<Map<String, dynamic>>(
-            future: _otherUserFuture,
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        backgroundColor: Colors.grey.shade300,
-                        radius: 24,
-                      ),
-                      SizedBox(width: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 100,
-                            height: 12,
-                            color: Colors.grey.shade300,
-                          ),
-                          SizedBox(height: 6),
-                          Container(
-                            width: 60,
-                            height: 10,
-                            color: Colors.grey.shade200,
-                          ),
-                        ],
-                      )
-                    ],
-                  ),
-                );
-              }
-
-              if (snapshot.hasError || !snapshot.hasData) {
-                return SizedBox(height: 60);
-              }
-
-              var user = snapshot.data!;
-              bool isOnline = user['isOnline'] ?? false;
-              String? lastSeen = _formatTimestamp(user['lastSeen'] ?? "");
-            //  firstName = user['firstName'] ?? "";
-            //   lastName = user['lastName'] ?? "";
-              return Container(
-                width: double.infinity,
-                color: Color(0XFFB4C4FF), // Light blue background
-                padding: EdgeInsets.all(12),
-                child: Row(
-                  children: [
-                    CircleAvatar(
-                      radius: 24,
-                      backgroundColor: Colors.white,
-                      child: ClipOval(
-                        child: CachedNetworkImage(
-                          imageUrl: user['profilePhotoUrl'] ?? "",
-                          errorWidget: (context, url, error) =>
-                              Icon(Icons.person),
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
+                // Bottom Section: User Info
+                FutureBuilder<Map<String, dynamic>>(
+                  future: _otherUserFuture,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Row(
                           children: [
-                            Text(
-                              '${user['firstName'] ?? ""} ${user['lastName'] ?? ""}',
-                              style: GoogleFonts.nunito(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                color: Colors.black,
-                              ),
+                            CircleAvatar(
+                              backgroundColor: Colors.grey.shade300,
+                              radius: 24,
                             ),
-                            // SizedBox(width: 4),
-                            // Icon(Icons.home, color: Colors.blue, size: 16),
+                            SizedBox(width: 10),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width: 100,
+                                  height: 12,
+                                  color: Colors.grey.shade300,
+                                ),
+                                SizedBox(height: 6),
+                                Container(
+                                  width: 60,
+                                  height: 10,
+                                  color: Colors.grey.shade200,
+                                ),
+                              ],
+                            )
                           ],
                         ),
-                        Text(
-                          isOnline
-                              ? 'Online'
-                              : 'last seen ${lastSeen ?? "Unknown"}',
-                          style: GoogleFonts.nunito(
-                            color: Color(0XFF686F8B),
-                            fontSize: 13,
+                      );
+                    }
+
+                    if (snapshot.hasError || !snapshot.hasData) {
+                      return SizedBox(height: 60);
+                    }
+
+                    var user = snapshot.data!;
+                    bool isOnline = user['isOnline'] ?? false;
+                    String? lastSeen = _formatTimestamp(user['lastSeen'] ?? "");
+                    //  firstName = user['firstName'] ?? "";
+                    //   lastName = user['lastName'] ?? "";
+                    return Container(
+                      width: double.infinity,
+                      color: Color(0XFFB4C4FF), // Light blue background
+                      padding: EdgeInsets.all(12),
+                      child: Row(
+                        children: [
+                          CircleAvatar(
+                            radius: 24,
+                            backgroundColor: Colors.white,
+                            child: ClipOval(
+                              child: CachedNetworkImage(
+                                imageUrl: user['profilePhotoUrl'] ?? "",
+                                errorWidget: (context, url, error) =>
+                                    Icon(Icons.person),
+                              ),
+                            ),
                           ),
-                        ),
-                      ],
-                    ),
-                  ],
+                          SizedBox(width: 10),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    '${user['firstName'] ?? ""} ${user['lastName'] ?? ""}',
+                                    style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                  // SizedBox(width: 4),
+                                  // Icon(Icons.home, color: Colors.blue, size: 16),
+                                ],
+                              ),
+                              Text(
+                                isOnline
+                                    ? 'Online'
+                                    : 'last seen ${lastSeen ?? "Unknown"}',
+                                style: GoogleFonts.nunito(
+                                  color: Color(0XFF686F8B),
+                                  fontSize: 13,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
-              );
-            },
+              ],
+            ),
           ),
-        ],
-      ),
-    ),
-  ),
+        ),
         body: Column(
           children: [
             Expanded(
@@ -1206,50 +1207,112 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                                 ? CrossAxisAlignment.end
                                 : CrossAxisAlignment.start,
                             children: [
-                              Row(
-                                mainAxisAlignment: isMe
-                                    ? MainAxisAlignment.end
-                                    : MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  
-                                  if (!isMe) ...[
-                                    firstName!=null && lastName!=null ?
-                                    _buildProfileIcon(
-                                        '${firstName} ${lastName}'):Container(
-                            width: 50,
-                            height: 12,
-                            color: Colors.grey.shade300,
-                          ),
-                                    SizedBox(width: 8),
-                                  ],
-                                  if (messageType == 'attachment' &&
-                                      fileUrl != null)
-                                    _buildFileAttachment(
-                                        fileUrl, fileName, isMe)
-                                  else if (messageType == 'voice' &&
-                                      voiceUrl != null)
-                                    _buildVoiceMessage(voiceUrl, isMe)
-                                  else
-                                    _buildTextMessage(messageText ?? '', isMe),
-                                  if (isMe) ...[
-                                    SizedBox(width: 8),
-                                    _buildProfileIcon('Me'),
-                                  ],
-                                ],
-                              ),
                               Padding(
-                                padding: EdgeInsets.only(
-                                  top: 2,
-                                  left: !isMe ? 50 : 0.0,
-                                  right: !isMe ? 0.0 : 50,
-                                ),
-                                child: Text(
-                                  _formatTimestamp(message['timestamp']),
-                                  style: GoogleFonts.nunito(
-                                      color: Colors.grey, fontSize: 12),
+                                padding: const EdgeInsets.all(8.0),
+                                child: Row(
+                                  mainAxisAlignment: isMe
+                                      ? MainAxisAlignment.end
+                                      : MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    if (!isMe)
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 0),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            if (messageType == 'attachment' &&
+                                                fileUrl != null)
+                                              _buildFileAttachment(
+                                                  fileUrl, fileName, isMe)
+                                            else if (messageType == 'voice' &&
+                                                voiceUrl != null)
+                                              _buildVoiceMessage(voiceUrl, isMe)
+                                            else
+                                              _buildTextMessage(
+                                                  messageText ?? '', isMe),
+                                            SizedBox(height: 4),
+                                            Row(children: [
+                                              // 👇 Profile icon below message
+                                              firstName != null &&
+                                                      lastName != null
+                                                  ? _buildProfileIcon(
+                                                      '${firstName}')
+                                                  : Container(
+                                                      width: 50,
+                                                      height: 12,
+                                                      color:
+                                                          Colors.grey.shade300,
+                                                    ),
+                                              Text(
+                                                _formatTimestamp(
+                                                    message['timestamp']),
+                                                style: GoogleFonts.nunito(
+                                                  color: Colors.grey,
+                                                  fontSize: 12,
+                                                ),
+                                              ),
+                                            ])
+                                          ],
+                                        ),
+                                      )
+                                    else
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(left: 8.0),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.end,
+                                          children: [
+                                            if (messageType == 'attachment' &&
+                                                fileUrl != null)
+                                              _buildFileAttachment(
+                                                  fileUrl, fileName, isMe)
+                                            else if (messageType == 'voice' &&
+                                                voiceUrl != null)
+                                              _buildVoiceMessage(voiceUrl, isMe)
+                                            else
+                                              _buildTextMessage(
+                                                  messageText ?? '', isMe),
+
+                                            SizedBox(height: 4),
+
+                                            // 👇 Profile icon below message for sender (Me)
+                                            Row(
+                                              children: [
+                                                _buildProfileIcon('Me'),
+                                                Text(
+                                                  _formatTimestamp(
+                                                      message['timestamp']),
+                                                  style: GoogleFonts.nunito(
+                                                    color: Colors.grey,
+                                                    fontSize: 12,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                  ],
                                 ),
                               ),
+                              // Padding(
+                              //   padding: EdgeInsets.only(
+                              //     top: 0,
+                              //     left: !isMe ? 10 : 0.0,
+                              //     right: !isMe ? 0.0 : 10,
+                              //   ),
+                              //   child: Text(
+                              //     _formatTimestamp(message['timestamp']),
+                              //     style: GoogleFonts.nunito(
+                              //       color: Colors.grey,
+                              //       fontSize: 12,
+                              //     ),
+                              //   ),
+                              // ),
                             ],
                           ),
                         ),
@@ -1375,7 +1438,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                           ),
                         ),
                         Container(
-                           width: 36,
+                          width: 36,
                           //color: Colors.amber,
                           child: IconButton(
                             icon: Icon(
