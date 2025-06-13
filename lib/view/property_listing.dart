@@ -546,7 +546,7 @@ class _PropertyListingState extends State<PropertyListing>
   }
 
   String _selectedDistrict = 'Chennai'; // Default to current locality
-  bool isFilter =  false;
+  bool isFilter = false;
   final List<String> _tamilNaduDistricts = [
     "Ariyalur",
     "Chengalpattu",
@@ -624,9 +624,8 @@ class _PropertyListingState extends State<PropertyListing>
             propertyListData = widget.userType == 1
                 ? getSearchedProperty()
                 : getSearchedPropertyGuest();
-                isFilter= false;
-                filterProvider.setIsFilter(false);
-
+            isFilter = false;
+            filterProvider.setIsFilter(false);
           });
           // if (propertyLocations.isNotEmpty) {
           //   Get.delete<PropertyMapController>(); // Remove the old controller
@@ -650,38 +649,42 @@ class _PropertyListingState extends State<PropertyListing>
                 ),
                 Container(
                   width: 150, // Adjust width to fit your layout
-                  child:
-                   DropdownSearch<String>(
+                  child: DropdownSearch<String>(
                     popupProps: PopupProps.menu(
                       showSearchBox: true,
-                        menuProps: MenuProps(
-      backgroundColor: Color(0XFFF4F6FF), // 👈 Set your desired color
-    ),
-                     itemBuilder: (context, item, isDisabled, isSelected) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-         
-          Container(
-            //color: Color(0XFFEEF1FF),
-            height: 40,
-            child: Center(
-              child: Text(
-                    item,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: isSelected ? AppColors.secondary_color : Colors.black,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                    ),
-                  ),
-            ),
-          ),
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: Colors.grey.shade300,
-          ),
-        ],
-      ),
+                      menuProps: MenuProps(
+                        backgroundColor:
+                            Color(0XFFF4F6FF), // 👈 Set your desired color
+                      ),
+                      itemBuilder: (context, item, isDisabled, isSelected) =>
+                          Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            //color: Color(0XFFEEF1FF),
+                            height: 40,
+                            child: Center(
+                              child: Text(
+                                item,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isSelected
+                                      ? AppColors.secondary_color
+                                      : Colors.black,
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
+                                ),
+                              ),
+                            ),
+                          ),
+                          Divider(
+                            height: 1,
+                            thickness: 1,
+                            color: Colors.grey.shade300,
+                          ),
+                        ],
+                      ),
                       constraints: BoxConstraints(
                           maxHeight: 300), // Moved constraints here
                       searchFieldProps: TextFieldProps(
@@ -692,10 +695,9 @@ class _PropertyListingState extends State<PropertyListing>
                             color: Colors.grey,
                           ),
                           border: OutlineInputBorder(
-                            borderSide:
-                                BorderSide(color: AppColors.secondary_color),
-                                borderRadius: BorderRadius.circular(7)
-                          ),
+                              borderSide:
+                                  BorderSide(color: AppColors.secondary_color),
+                              borderRadius: BorderRadius.circular(7)),
                         ),
                       ),
                       fit: FlexFit.tight,
@@ -767,7 +769,7 @@ class _PropertyListingState extends State<PropertyListing>
                     setState(() {
                       _selectedTab = index;
                       print("getting value for selected tab==>${index}");
-                       filterProvider.setSelectedTab(index);
+                      filterProvider.setSelectedTab(index);
                     });
                   },
                   title_01: "Home",
@@ -1248,31 +1250,32 @@ class _PropertyListingState extends State<PropertyListing>
                                 width: 5,
                               ),
                               InkWell(
-                                onTap: () async {
-                                  setState(() async {
-                                    selectedPopularAreas.removeAt(index);
-                                    propertyListData =
-                                        widget.userType == 1 && isLogggedin
-                                            ? getSearchedProperty()
-                                            : getSearchedPropertyGuest();
+  onTap: () async {
+    // Remove the tapped item and update the state
+    setState(() {
+      selectedPopularAreas.removeAt(index); // ✅ Remove only the selected index
 
-                                    if (index == 0) {
-                                      similarLocalities.clear();
-                                    }
-                                  });
-                                  SharedPreferences prefs =
-                                      await SharedPreferences.getInstance();
-                                  selectedPopularAreas != null
-                                      ? selectedPopularAreas.clear()
-                                      : '';
-                                  // prefs.setStringList(
-                                  //     "selectedPopularAreas", []);
-                                },
-                                child: Icon(
-                                  Icons.close,
-                                  size: 18,
-                                ),
-                              )
+      // Optionally clear similarLocalities only if first item is removed
+      if (index == 0) {
+        similarLocalities.clear();
+      }
+
+      // Refresh property list data based on user type
+      propertyListData = widget.userType == 1 && isLogggedin
+          ? getSearchedProperty()
+          : getSearchedPropertyGuest();
+    });
+
+    // Optionally update SharedPreferences
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList("selectedPopularAreas", selectedPopularAreas);
+  },
+  child: Icon(
+    Icons.close,
+    size: 18,
+  ),
+)
+
                             ],
                           ),
                         );
@@ -1698,8 +1701,8 @@ class _PropertyListingState extends State<PropertyListing>
                                         propertyName: name ?? '',
                                         bedrooms: property.bedrooms!.toString(),
                                         bathrooms: property.bathrooms ?? '0',
-                                        rating: 
-                                                property.overallrating.toString(),
+                                        rating:
+                                            property.overallrating.toString(),
                                         furinishing: property.furnishing ?? 0,
                                         category: '${property.category}',
                                       ),
