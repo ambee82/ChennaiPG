@@ -168,9 +168,13 @@ class _PropertyListingState extends State<PropertyListing>
     widget.minPrice = await prefs.getInt('selectedMinPrice') == null
         ? "0"
         : await prefs.getInt('selectedMinPrice').toString();
+        widget.category == 'Home' ?
     widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
         ? "0"
-        : await prefs.getInt('selectedMaxPrice').toString();
+        : await prefs.getInt('selectedMaxPrice').toString()
+        : widget.maxPrice = await prefs.getInt('selectedMaxPrice1') == null
+        ? "0"
+        : await prefs.getInt('selectedMaxPrice1').toString();
     widget.category = await prefs.getString('selectedCategory');
     //selectedRange = prefs.getString('selectedRange') ?? "";
     widget.rating = await prefs.getInt('selectedRating') ?? 0;
@@ -302,9 +306,13 @@ class _PropertyListingState extends State<PropertyListing>
     widget.minPrice = await prefs.getInt('selectedMinPrice') == null
         ? ""
         : await prefs.getInt('selectedMinPrice').toString();
+         widget.category == 'Home' ?
     widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
         ? ""
-        : await prefs.getInt('selectedMaxPrice').toString();
+        : await prefs.getInt('selectedMaxPrice').toString()
+        :  widget.maxPrice = await prefs.getInt('selectedMaxPrice1') == null
+        ? ""
+        : await prefs.getInt('selectedMaxPrice1').toString();
     widget.category = await prefs.getString('selectedCategory');
     //selectedRange = prefs.getString('selectedRange') ?? "";
     widget.rating = await prefs.getInt('selectedRating') ?? 0;
@@ -521,6 +529,7 @@ class _PropertyListingState extends State<PropertyListing>
     await prefs.setInt('selectedAvailability', -1);
     await prefs.setInt('selectedMinPrice', 0);
     await prefs.setInt('selectedMaxPrice', 1000000);
+    await prefs.setInt('selectedMaxPrice1', 1000000);
     await prefs.setString('selectedCategory', "");
     // await prefs.setString('selectedRange', selectedRange);
     await prefs.setString('selectedDisabled', "");

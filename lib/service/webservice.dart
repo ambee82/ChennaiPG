@@ -2959,7 +2959,8 @@ static Future<String> _getNeighborhood(double lat, double lng) async {
       "razorpay_payment_id": paymentId,
       "duration_type": durationType,
       "duration": duration,
-      "plan_name": planname
+      "plan_name": planname,
+      "device":"mobile"
     });
     print("gettyijg the hgaeder==>${data}");
 
