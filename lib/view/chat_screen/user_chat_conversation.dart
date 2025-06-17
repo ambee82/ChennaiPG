@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart'
     show CancelToken, Dio, DioException, DioExceptionType;
@@ -13,6 +14,7 @@ import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart' show Logger;
 import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart' show AppColors;
 import 'package:firebase_storage/firebase_storage.dart';
@@ -21,7 +23,7 @@ import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:open_file/open_file.dart';
 import 'package:share_plus/share_plus.dart';
-
+import 'package:http/http.dart' as http;
 // void main() {
 //   WidgetsFlutterBinding.ensureInitialized();
 
@@ -148,6 +150,12 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
           'read': false,
         });
         _messageController.clear();
+          // ✅ Send push notification after sending message
+      await _sendNotification(
+        userId: _otherWowId!, // receiver ID
+        title: "New Message Received",
+        body: message,
+      );
       } catch (e) {
         print('Error sending message: $e');
         ScaffoldMessenger.of(context).showSnackBar(
@@ -272,6 +280,41 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
       }
     });
   }
+
+  Future<void> _sendNotification({
+  required String userId,
+  required String title,
+  required String body,
+}) async {
+  final url = Uri.parse('https://hoveerent.com/api/public/api/send-notification');
+
+  final payload = {
+    'userId': userId,
+    'title': title,
+    'body': body,
+  };
+   SharedPreferences prefs = await SharedPreferences.getInstance();
+   var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+  try {
+    final response = await http.post(
+      url,
+      headers: headers,
+      body: jsonEncode(payload),
+    );
+
+    if (response.statusCode == 200) {
+      print('Notification sent successfully');
+    } else {
+      print('Failed to send notification: ${response.statusCode} ${response.body}');
+    }
+  } catch (e) {
+    print('Notification error: $e');
+  }
+}
+
 
   @override
   void dispose() {
