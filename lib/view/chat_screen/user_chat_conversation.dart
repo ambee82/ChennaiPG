@@ -427,6 +427,11 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
         'status': 'delivered',
         'read': false,
       });
+        await _sendNotification(
+        userId: _otherWowId!, // receiver ID
+        title: "New Message Received",
+        body: messageType,
+      );
       _scrollToBottom();
     } catch (e) {
       Logger().e("Error sending message with attachment: $e");
