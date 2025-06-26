@@ -339,7 +339,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       if (isSelectedFoodProvider == true && (foodProvider.isEmpty)) {
         print('gettin bvaluye rae ');
         SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the Food preference check box.');
+            context, 'Please select the Food Type check box.');
         return Future.value(-1);
       } else if (isOtherSelected && rentController.text.isEmpty) {
         SnackBarUtils.showErrorSnackBar(
@@ -347,7 +347,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
         return Future.value(-1);
       } else if (isSelectedFoodProvider == true && selectedMeals == null) {
         SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the Food preference.');
+            context, 'Please select the Food Type.');
         return Future.value(-1);
       }
       // print("getting pauload for the opg moidule==>${generatePayload()}");
@@ -1571,7 +1571,7 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Food preference',
+                'Food Type',
                 style: GoogleFonts.nunito(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -1651,7 +1651,7 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Veg/Non-veg Food preference',
+                          Text('Veg/Non-veg Food Type',
                               style: GoogleFonts.nunito(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

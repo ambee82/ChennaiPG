@@ -120,7 +120,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
     return Stack(
       children: [
         Container(
-          height: MediaQuery.of(context).size.height * 0.8,
+          height: MediaQuery.of(context).size.height * 0.65,
           width: MediaQuery.of(context).size.width * 0.90,
           margin: EdgeInsets.only(
             top: MediaQuery.of(context).size.height * 0.05,
@@ -160,36 +160,36 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                           NewPreviewField(
                             title: 'Name',
                             value:
-                                '${userDetails!.userDetails.firstName ?? ""} ${userDetails!.userDetails.lastName}',
+                                '${viewprofile!.data!.userdetails!.firstName ?? ""} ${viewprofile!.data!.userdetails!.lastName}',
                           ),
-                          NewPreviewField(
-                            title: 'Email ID',
-                            value: '${userDetails!.userDetails.email}',
-                          ),
-                          NewPreviewField(
-                            title: 'Phone Number',
-                            value: '${userDetails!.userDetails.mobileNo}',
-                          ),
-                          NewPreviewField(
-                            title: 'Door No',
-                            value: '${userDetails!.address.address1}',
-                          ),
+                          // NewPreviewField(
+                          //   title: 'Email ID',
+                          //   value: '${userDetails!.userDetails.email}',
+                          // ),
+                          // NewPreviewField(
+                          //   title: 'Phone Number',
+                          //   value: '${userDetails!.userDetails.mobileNo}',
+                          // ),
+                          // NewPreviewField(
+                          //   title: 'Door No',
+                          //   value: '${userDetails!.address.address1}',
+                          // ),
                           NewPreviewField(
                             title: 'Street/ Area',
-                            value: '${userDetails!.address.address2}',
+                            value: '${viewprofile!.data!.locationdetails!.address2}',
                           ),
                           NewPreviewField(
                             title: 'City / Town',
-                            value: '${userDetails!.address.city}',
+                            value: '${viewprofile!.data!.locationdetails!.city}',
                           ),
                           NewPreviewField(
                             title: 'State',
-                            value: '${userDetails!.address.state}',
+                            value: '${viewprofile!.data!.locationdetails!.state}',
                           ),
-                          NewPreviewField(
-                            title: 'Pincode',
-                            value: '${userDetails!.userDetails.pincode}',
-                          ),
+                          // NewPreviewField(
+                          //   title: 'Pincode',
+                          //   value: '${userDetails!.userDetails.pincode}',
+                          // ),
                           SizedBox(
                             height: 10,
                           ),
@@ -239,7 +239,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                                 return CommercialVerifyForm(
                                   propertyId: widget.propertyId,
                                   isResubmit: widget.isResubmit,
-                                  userId: userDetails!.userDetails.id!,
+                                  userId: viewprofile!.data!.userdetails!.id!,
                                   savedVerification: savedverification != null
                                       ? savedverification
                                       : null,
@@ -272,7 +272,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                                   //   _agreeBottomModel(context);
                                   // },
                                   propertyId: widget.propertyId,
-                                  userId: userDetails!.userDetails.id!,
+                                  userId: viewprofile!.data!.userdetails!.id!,
                                   savedVerification: savedverification != null
                                       ? savedverification
                                       : null,

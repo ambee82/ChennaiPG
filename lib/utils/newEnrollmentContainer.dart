@@ -1317,7 +1317,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         children: [
                           Container(
                             padding: EdgeInsets.all(5),
-                            width: MediaQuery.of(context).size.width - 200,
+                            width: MediaQuery.of(context).size.width - 170,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
                               color: Color(0XFFD9DADB),
@@ -1343,7 +1343,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 Flexible(
                                   child: Text(
                                     maxLines: 2,
-                                    'No response yet? You can re-request enrollment.',
+                                    'No response from tenant yet? You can re-request enrollment.',
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                         color: Colors.black,
@@ -1385,9 +1385,9 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                   2 &&
                                               widget.enrollData.status == 1 &&
                                               widget.roleType == 0,
-                                      onTap: widget.onGenarateCode != null
-                                          ? widget.onGenarateCode!
-                                          : () {},
+                                      onTap: widget.onSubmitAcceptancecode != null
+                                    ? widget.onSubmitAcceptancecode!
+                                    : () {},
                                       width: 100,
                                       text: 'Accept',
                                       isPrimary: false,
@@ -1431,19 +1431,19 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
-                            Container(
-                              //color: Colors.amber,
-                              width: MediaQuery.of(context).size.width - 265,
-                              child: Text(
-                                maxLines: 2,
-                                'Enter code to enroll',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 11,
-                                ),
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
+                            // Container(
+                            //   //color: Colors.amber,
+                            //   width: MediaQuery.of(context).size.width - 265,
+                            //   child: Text(
+                            //     maxLines: 2,
+                            //     'Enter code to enroll',
+                            //     style: TextStyle(
+                            //       fontWeight: FontWeight.bold,
+                            //       fontSize: 11,
+                            //     ),
+                            //     overflow: TextOverflow.ellipsis,
+                            //   ),
+                            // ),
                             _buildVisibility(
                                 visible: widget.enrollData.status == 1 &&
                                     widget.roleType == 1 &&
@@ -1451,7 +1451,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 onTap: widget.onSubmitAcceptancecode != null
                                     ? widget.onSubmitAcceptancecode!
                                     : () {},
-                                text: 'Enter Code',
+                                text: 'Accept',
                                 isPrimary: false,
                                 width: 110),
                             widget.enrollData.initiate_role == 1 &&
@@ -1481,7 +1481,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         children: [
                           Container(
                             padding: EdgeInsets.all(5),
-                            width: MediaQuery.of(context).size.width - 200,
+                            width: MediaQuery.of(context).size.width - 170,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
                               color: Color(0XFFD9DADB),
@@ -1508,7 +1508,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 Flexible(
                                   child: Text(
                                     maxLines: 2,
-                                    'No response yet? You can re-request enrollment.',
+                                    'No response from owner yet? You can re-request enrollment.',
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
                                         color: Colors.black,
@@ -1636,7 +1636,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         decoration: BoxDecoration(
                             color: Color(0XFFD9DADB),
                             borderRadius: BorderRadius.circular(7)),
-                        width: MediaQuery.of(context).size.width - 200,
+                        width: MediaQuery.of(context).size.width - 160,
                         child: Row(
                           children: [
                             Container(
@@ -1658,7 +1658,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                             Flexible(
                               child: Text(
                                 maxLines: 2,
-                                'No response yet? You can re-request enrollment.',
+                                'No response from tenant yet? You can re-request enrollment.',
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                     color: Colors.black,
@@ -1679,7 +1679,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           onTap: widget.onGenarateCode != null
                               ? widget.onGenarateCode!
                               : () {},
-                          text: 'Resent',
+                          text: 'Re-request',
                           isPrimary: false),
                     ],
                   ),

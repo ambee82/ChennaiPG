@@ -147,11 +147,13 @@ class Category {
     required this.starRating,
     required this.category,
     required this.subcategories,
+    required this.title
   });
 
   final int? id;
   final int? starRating;
   final String? category;
+   final String? title;
   final List<Subcategory> subcategories;
 
   factory Category.fromJson(Map<String, dynamic> json) {
@@ -159,6 +161,7 @@ class Category {
       id: json["id"],
       starRating: json["star_rating"],
       category: json["category"],
+      title: json["title"],
       subcategories: json["subcategories"] == null
           ? []
           : List<Subcategory>.from(
@@ -171,6 +174,7 @@ class Category {
         "star_rating": starRating,
         "category": category,
         "subcategories": subcategories.map((x) => x.toJson()).toList(),
+        "title": title
       };
 }
 

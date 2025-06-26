@@ -200,7 +200,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          _buildUserTypeSection(),
+                          //_buildUserTypeSection(),
                           Row(
                             children:
                                 List.generate(_tabController.length, (index) {
@@ -356,7 +356,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
   }
 
   Widget _buildHeader() {
-    return Text('My Properties | Reviews',
+    return Text('Property Ratings & Feedback',
         style: AppTextStyles.heading18BlackBold);
   }
 

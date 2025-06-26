@@ -415,7 +415,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
       SnackBarUtils.showErrorSnackBar(context, 'Please select the community.');
       return Future.value(-1);
     } else if (_pickedFile == null) {
-      SnackBarUtils.showErrorSnackBar(context, 'Please select the id proof.');
+      SnackBarUtils.showErrorSnackBar(context, 'Please select the id type.');
     }
     //  else if (propertyDisscriptionController.text.isEmpty) {
     //   SnackBarUtils.showErrorSnackBar(
@@ -546,7 +546,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
               });
             },
             title:
-                'Submit your ID proof for property verification', //'Upload the ID proof you have selected \nduring registration process'
+                'Submit your ID type for property verification', //'Upload the ID proof you have selected \nduring registration process'
           );
         });
   }
@@ -902,7 +902,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Row(
                             children: [
                               Text(
-                                'Property ID Proof',
+                                'Property ID Type',
                                style: AppTextStyles.inputForm
                               ),
                               Text(
@@ -921,7 +921,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: InputTextField(
                             onTap: () => _fileUploadBottomModal(context),
                             readOnly: true,
-                            hintText: 'Tap here for attach id proof',
+                            hintText: 'Tap here for attach id type',
                             keyboardType: TextInputType.text,
                             controller: idProofController,
                             prefix: false,

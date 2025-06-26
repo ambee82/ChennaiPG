@@ -180,7 +180,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'My Enrolled Properties',
+                              'My Listed Properties',
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 16.px,

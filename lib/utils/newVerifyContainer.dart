@@ -32,7 +32,8 @@ class VerifyContainer extends StatefulWidget {
       required this.viewIcon,
       required this.resubmitCount,
       this.onRejectPermanently,
-      this.onViewPropertyInfo});
+      this.onViewPropertyInfo,
+      this.onCallUser});
 
   final bool tenant;
   final String title;
@@ -54,7 +55,7 @@ class VerifyContainer extends StatefulWidget {
   final VoidCallback? onDelete;
   final bool viewIcon;
   final int resubmitCount;
-
+  final VoidCallback? onCallUser;
   @override
   State<VerifyContainer> createState() => _VerifyContainerState();
 }
@@ -986,19 +987,33 @@ class _VerifyContainerState extends State<VerifyContainer> {
                             
                                 //const SizedBox(width: ),
                             
-                               GestureDetector(
-                              onTap: () {
-                              widget.onViewPropertyInfo!();
-                              },
-                              child: Text(
-                                "View property info",
-                                style: GoogleFonts.nunito(
-                                  fontSize: 12.0,
-                                  color: AppColors.secondary_color,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ),
+                               Column(
+                                 children: [
+                                    _buildVisibilityButton(
+                                    visible: widget.verification.verification!.status == 1,
+                                    onTap: () {
+                                      widget.onCallUser!();
+                                    },
+                                    text: widget.tenant
+                                        ? 'Call Owner'
+                                        : 'Call Tenant',
+                                    isPrimary: false,
+                                  ),
+                                   GestureDetector(
+                                                                 onTap: () {
+                                                                 widget.onViewPropertyInfo!();
+                                                                 },
+                                                                 child: Text(
+                                    "View property info",
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 12.0,
+                                      color: AppColors.secondary_color,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                                                 ),
+                                                               ),
+                                 ],
+                               ),
                               ],
                             ),
                           if (widget.tenant &&
@@ -1838,5 +1853,55 @@ class _VerifyContainerState extends State<VerifyContainer> {
       default:
         return Colors.grey;
     }
+  }
+
+    Widget _buildVisibilityButton({
+    required bool visible,
+    required VoidCallback? onTap,
+    required String text,
+    bool isPrimary = true,
+    double? width,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2),
+      child: Visibility(
+        visible: visible,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: 0,
+            ),
+            child: Container(
+              //height: 40,
+              width: width,
+              padding: EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+              decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  color: isPrimary ? Colors.white : const Color(0XFFFF9E14),
+                  border: Border.all(
+                      color: isPrimary
+                          ? AppColors.secondary_color
+                          : Color(0XFFFF9E14),
+                      width: 2.0),
+                  boxShadow: [
+                    BoxShadow(
+                        color: Colors.black.withOpacity(0.3), blurRadius: 1)
+                  ]),
+
+              child: Center(
+                child: Text(text,
+                    style: GoogleFonts.nunito(
+                      fontSize: 14,
+                      color:
+                          isPrimary ? AppColors.secondary_color : Colors.white,
+                      fontWeight: FontWeight.w700,
+                    )),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

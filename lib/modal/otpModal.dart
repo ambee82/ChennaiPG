@@ -39,9 +39,9 @@ class UserData {
   factory UserData.fromJson(Map<String, dynamic> json) {
     return UserData(
       token: json['token'] ?? "",
-      userDetails: UserDetails.fromJson(json['userdetails']),
-      roleDetails: RoleDetails.fromJson(json['roledetails']),
-      address: Address.fromJson(json['address']),
+      userDetails: UserDetails.fromJson(json['userdetails'] ?? {}),
+      roleDetails: RoleDetails.fromJson(json['roledetails'] ?? {}),
+      address: Address.fromJson(json['address'] ?? {}),
     );
   }
 }
@@ -95,8 +95,8 @@ class UserDetails {
       subscriptionPlanId: json['subscription_plan_id'] ?? 0,
       isVerified: json['is_verified'] ?? 0,
       isActive: json['is_active'] ?? 0,
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      createdAt: json['created_at'] ?? "",
+      updatedAt: json['updated_at'] ?? "",
       governmentProof: json['government_proof'] ?? 1,
     );
   }

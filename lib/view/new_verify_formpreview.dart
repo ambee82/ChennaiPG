@@ -6,10 +6,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/propertyDetailModal.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/modal/verificationModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/new_preview_field.dart';
@@ -26,6 +29,7 @@ class PreViewSheet extends StatefulWidget {
   final Function getVerificationLists;
   final bool? next;
  VoidCallback onRefrence;
+ final PropertyDetail? propertyDetail;
   PreViewSheet(
       {super.key,
       required this.onAccept,
@@ -35,7 +39,8 @@ class PreViewSheet extends StatefulWidget {
       required this.tabIndex,
       required this.getVerificationLists,
       this.next,
-      required this.onRefrence});
+      required this.onRefrence,
+      this.propertyDetail});
 
   @override
   State<PreViewSheet> createState() => _PreViewSheetState();
@@ -252,12 +257,13 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     ),
                     NewPreviewField(
                       title: 'Email ID',
-                      value: widget.varification.verification!.user!.email!,
+                      value: widget.varification.verification!.user!.email ?? "",
                     ),
+                    widget.varification.verification!.status == 1?
                     NewPreviewField(
                       title: 'Phone Number',
                       value: widget.varification.verification!.user!.mobileNo!,
-                    ),
+                    ):SizedBox.shrink(),
                     if (widget.tabIndex == 1 || widget.tabIndex == 3)
                       NewPreviewField(
                         title: 'Employment Status',
@@ -293,7 +299,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                         widget.varification.verification!.noOfOccupantsKids !=
                             null && widget.varification.verification!.noOfOccupantsKids! > 0)
                       NewPreviewField(
-                        title: 'No Of Kids',
+                        title: 'Children',
                         value: widget
                             .varification.verification!.noOfOccupantsKids!
                             .toString(),
@@ -309,7 +315,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     //   ),
                     if (widget.tabIndex == 1)
                       NewPreviewField(
-                        title: 'Food Preference',
+                        title: 'Food Type',
                         value: widget
                             .varification.verification!.dietaryPreference!,
                       ),
@@ -345,7 +351,9 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     NewPreviewField(
                       title: 'Address',
                       value:
-                          "${widget.varification.verification!.user!.address1 ?? ""}, ${widget.varification.verification!.user!.address2 ?? ""}, ${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}",
+                             widget.varification.verification!.status == 1?
+                          "${widget.varification.verification!.user!.address1 ?? ""}, ${widget.varification.verification!.user!.address2 ?? ""}, ${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}"
+                          :"${widget.varification.verification!.user!.address2 ?? ""},${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}",
                     ),
                     if (widget.varification.verification!.additionalInformation!
                             .isNotEmpty &&
@@ -622,104 +630,12 @@ class _PreViewSheetState extends State<PreViewSheet> {
                       widget.varification.verification!.enrollmentList,
                       widget.varification.verification!.id) &&
                   widget.varification.verification!.status! == 1)
-                // CustomButtons(
-                //     title: widget.next != null && widget.next!
-                //         ? "Next"
-                //         : "Enroll now",
-                //     buttonTypeOutline: false,
-                //     borderPriColor: false,
-                //     onPress: () {
-                //       _planType.clear();
-                //       _startDate.clear();
-                //       _endDate.clear();
-
-                //       showModalBottomSheet(
-                //           barrierColor: Colors.black.withOpacity(0.8),
-                //           // useRootNavigator: true,
-                //           isDismissible: false,
-                //           context: context,
-                //           isScrollControlled: true,
-                //           backgroundColor: Colors.transparent,
-
-                //           // backgroundColor: Colors.white,
-                //           // context: context,
-                //           // showDragHandle: true,
-                //           // isScrollControlled: true,
-                //           // useSafeArea: true,
-                //           shape: const RoundedRectangleBorder(
-                //             borderRadius: BorderRadius.vertical(
-                //               top: Radius.circular(
-                //                 0.0,
-                //               ),
-                //             ), // Set border radius
-                //           ),
-                //           builder: (BuildContext context) {
-                //             return EnrollmentForm(
-                //               startDateController: _startDate,
-                //               endDateController: _endDate,
-                //               planTypeController: _planType,
-                //               dateFormatter: _dateFormatter,
-                //               dateValidator: birthDateValidator,
-                //               onCheckboxChanged: _handleCheckboxChanged,
-                //               onSubmit: () {
-                //                 print(
-                //                     "Status: ${widget.varification.verification!.status}");
-                //                 print(
-                //                     "Selected Room Category: ${widget.varification.verification!.property!.category}");
-                //                 if (_startDate.text == "" ||
-                //                     _endDate.text == "") {
-                //                   SnackBarUtils.showErrorSnackBar(context,
-                //                       "Please fill the required fields");
-                //                 } else if (widget.varification.verification!
-                //                             .status ==
-                //                         1 &&
-                //                     _selectedRoomCategoryType.text.isEmpty &&
-                //                     widget.varification.verification!.property!
-                //                             .category ==
-                //                         "PG") {
-                //                   print(
-                //                       "Showing SnackBar for empty room category");
-                //                   SnackBarUtils.showErrorSnackBar(
-                //                       context, "Please choose the Room type");
-                //                 } else {
-                //                   postEnrollment(
-                //                       context,
-                //                       _startDate.text,
-                //                       _endDate.text,
-                //                       widget.varification.verification!.id!,
-                //                       1,
-                //                       _selectedRoomCategoryType.text,
-                //                       widget.varification.verification!
-                //                           .property!.category!);
-                //                 }
-                //               },
-                //               isChecked: _isChecked,
-                //               verificationId:
-                //                   widget.varification.verificationId!,
-                //               profileImage: '',
-                //               profileName: '',
-                //               wowId: '',
-                //               ratings: 0.0,
-                //               userRated: '',
-                //               roomCategory: widget
-                //                       .varification.verification!.roomcategory
-                //                       ?.cast<String>() ??
-                //                   [],
-                //               selectedRoomCategory: _selectedRoomCategoryType,
-                //               propertyCategory: widget.varification
-                //                   .verification!.property!.category,
-                //               resubmitCount: 0,
-                //             );
-                //           });
-                //     },
-                //     buttonfullwidth: true)
-              
                InkWell(
                       onTap: () async {
                            _planType.clear();
                       _startDate.clear();
                       _endDate.clear();
-
+                    if ( widget.next != null && widget.next!){
                       showModalBottomSheet(
                           barrierColor: Colors.black.withOpacity(0.8),
                           // useRootNavigator: true,
@@ -792,7 +708,104 @@ class _PreViewSheetState extends State<PreViewSheet> {
                                   .verification!.property!.category,
                               resubmitCount: 0,
                             );
-                          });  
+                          });
+                    }
+                    else{
+
+                    
+                           final parentContext = Navigator.of(context, rootNavigator: true).context;
+                                          showAccountConfirmationDialog(
+                                              context: parentContext,
+                                              title: 'Choose Enrollment Method',
+                                              content:
+                                                  "Please select how you'd like to proceed with enrollment",
+                                              onQrCodeSetup: () async {
+                                               // Navigator.pop(context);
+                                                _showQrCodeBottomSheet(
+                                                  parentContext,
+                                                 widget. propertyDetail!.qrImageList
+                                                          .isNotEmpty
+                                                      ? "${widget.propertyDetail!.qrImageList.first.qrImage}"
+                                                      : "",
+                                                 widget. propertyDetail!.propertyName,
+                                                );
+                                              },
+                                              onAccountSetup: () async {
+                      showModalBottomSheet(
+                          barrierColor: Colors.black.withOpacity(0.8),
+                          // useRootNavigator: true,
+                          isDismissible: false,
+                          context: context,
+                          isScrollControlled: true,
+                          backgroundColor: Colors.transparent,
+                          shape: const RoundedRectangleBorder(
+                            borderRadius: BorderRadius.vertical(
+                              top: Radius.circular(
+                                0.0,
+                              ),
+                            ), // Set border radius
+                          ),
+                          builder: (BuildContext context) {
+                            return EnrollmentForm(
+                              next: widget.next,
+                              startDateController: _startDate,
+                              endDateController: _endDate,
+                              planTypeController: _planType,
+                              dateFormatter: _dateFormatter,
+                              dateValidator: birthDateValidator,
+                              onCheckboxChanged: _handleCheckboxChanged,
+                              onSubmit: () {
+                                print(
+                                    "Status: ${widget.varification.verification!.status}");
+                                print(
+                                    "Selected Room Category: ${widget.varification.verification!.property!.category}");
+                                if (_startDate.text == "" ||
+                                    _endDate.text == "") {
+                                  SnackBarUtils.showErrorSnackBar(context,
+                                      "Please fill the required fields");
+                                } else if (widget.varification.verification!
+                                            .status ==
+                                        1 &&
+                                    _selectedRoomCategoryType.text.isEmpty &&
+                                    widget.varification.verification!.property!
+                                            .category ==
+                                        "PG") {
+                                  print(
+                                      "Showing SnackBar for empty room category");
+                                  SnackBarUtils.showErrorSnackBar(
+                                      context, "Please choose the Room type");
+                                } else {
+                                  postEnrollment(
+                                      context,
+                                      _startDate.text,
+                                      _endDate.text,
+                                      widget.varification.verification!.id!,
+                                      1,
+                                      _selectedRoomCategoryType.text,
+                                      widget.varification.verification!
+                                          .property!.category!);
+                                }
+                              },
+                              isChecked: _isChecked,
+                              verificationId:
+                                  widget.varification.verificationId!,
+                              profileImage: '',
+                              profileName: '',
+                              wowId: '',
+                              ratings: 0.0,
+                              userRated: '',
+                              roomCategory: widget
+                                      .varification.verification!.roomcategory
+                                      ?.cast<String>() ??
+                                  [],
+                              selectedRoomCategory: _selectedRoomCategoryType,
+                              propertyCategory: widget.varification
+                                  .verification!.property!.category,
+                              resubmitCount: 0,
+                            );
+                          });
+                                              });
+                    }
                       },
                       child: Card(
                         elevation: 10.0,
@@ -1068,6 +1081,122 @@ class _PreViewSheetState extends State<PreViewSheet> {
           enrollmentList[i].status! > 0) return true;
     }
     return false;
+  }
+
+    static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+    required VoidCallback onQrCodeSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                    onQrCodeSetup(); // Call the onDelete callback
+                  },
+                  child: Container(
+                    height: 50,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: AppColors.primary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        'QR Code',
+                        style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                    onAccountSetup(); // Call the onDelete callback
+                  },
+                  child: Container(
+                    height: 50,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: AppColors.secondary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        'Form Type',
+                        style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+    void _showQrCodeBottomSheet(
+      BuildContext context, String qrCodeUrl, String propertyName) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      builder: (context) {
+        return SizedBox(
+          width: MediaQuery.of(context).size.width,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 16),
+              Text(
+                "${propertyName}",
+                style: AppTextStyles.submissionMessage,
+              ),
+              CachedNetworkImage(
+                imageUrl: qrCodeUrl,
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) => Icon(Icons.error),
+                width: 200,
+                height: 200,
+              ),
+              SizedBox(height: 16),
+              Text(
+                "Scan QR to enroll",
+                style: AppTextStyles.iconTextStyle,
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              ElevatedButton.icon(
+                onPressed: () {
+                  Share.share(qrCodeUrl, subject: 'QR Code');
+                },
+                icon: Icon(Icons.share),
+                label: Text('Share'),
+              ),
+              SizedBox(height: 16),
+              SizedBox(height: 16),
+              SizedBox(height: 16),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
 

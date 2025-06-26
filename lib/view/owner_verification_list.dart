@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:ai_barcode_scanner/ai_barcode_scanner.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -7,10 +8,15 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/propertyDetailModal.dart';
+import 'package:who_we/modal/tenantMyEnrollmentsModal.dart' show Enrolling;
 import 'package:who_we/modal/verificationModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -89,7 +95,10 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
       'icon': 'assets/updatedIcons/hovee_rent_app_accepted.svg',
       'title': 'Accepted'
     },
-    {'icon': 'assets/updatedIcons/hovee_rent_app_query.svg', 'title': 'Queried'},
+    {
+      'icon': 'assets/updatedIcons/hovee_rent_app_query.svg',
+      'title': 'Queried'
+    },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Rejected'
@@ -104,6 +113,11 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
 // last one is "Select all"
 
+ // Pending? verificationItem;
+
+  late TextEditingController _selectedRoommCategoryType;
+
+  static PropertyDetail? propertyDetail;
   @override
   void initState() {
     super.initState();
@@ -336,6 +350,27 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     }
   }
 
+  bool checkEnrolled(List<Enrolling> enrollmentList, int? verification_id) {
+  if (enrollmentList.isEmpty) return false;
+
+  for (int i = 0; i < enrollmentList.length; i++) {
+    bool conditionMatched = enrollmentList[i].verificationId == verification_id &&
+                            enrollmentList[i].status! > 0;
+
+    print(
+      "Checking index $i => "
+      "verificationId: ${enrollmentList[i].verificationId}, "
+      "status: ${enrollmentList[i].status}, "
+      "result: $conditionMatched",
+    );
+
+    if (conditionMatched) return true;
+  }
+
+  return false;
+}
+
+
   // void filterDialog(BuildContext context) {
   //   showModalBottomSheet(
   //     isDismissible: false,
@@ -441,72 +476,74 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   // }
 
   void showTopRightFilterDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder: (BuildContext context) {
-      return Align(
-        alignment: Alignment.topRight,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 170, right: 10), // Position near top-right
-          child: Material(
-            borderRadius: BorderRadius.circular(7),
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.53,
-              height: 225,
-              decoration: BoxDecoration(
-                color: Color(0XFFEEF1FF),
-                borderRadius: BorderRadius.circular(7),
-              ),
-              child: StatefulBuilder(
-                builder: (BuildContext context, StateSetter setModalState) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: List.generate(options.length, (index) {
-                      return Container(
-                        height: 40,
-                        child: Transform.scale(
-                          scale: 1.0,
-                          child: CheckboxListTile(
-                            activeColor:
-                                AppColors.secondary_color.withOpacity(0.5),
-                            value: index == selectedIndex,
-                            onChanged: (value) {
-                              onFilterTapped(index);
-                              //Navigator.pop(context); // Close after selection
-                            },
-                            title: Row(
-                              children: [
-                                if (options[index]['icon'] != '')
-                                  SvgPicture.asset(
-                                    options[index]['icon'],
-                                    height: 24,
-                                    width: 24,
-                                  ),
-                                if (options[index]['icon'] != '')
-                                  SizedBox(width: 10),
-                                Text(options[index]['title'],style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,  
-                              fontSize: 14,
-                              color: Colors.black,
-                            )),
-                              ],
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: const EdgeInsets.only(
+                top: 170, right: 10), // Position near top-right
+            child: Material(
+              borderRadius: BorderRadius.circular(7),
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.53,
+                height: 225,
+                decoration: BoxDecoration(
+                  color: Color(0XFFEEF1FF),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter setModalState) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: List.generate(options.length, (index) {
+                        return Container(
+                          height: 40,
+                          child: Transform.scale(
+                            scale: 1.0,
+                            child: CheckboxListTile(
+                              activeColor:
+                                  AppColors.secondary_color.withOpacity(0.5),
+                              value: index == selectedIndex,
+                              onChanged: (value) {
+                                onFilterTapped(index);
+                                //Navigator.pop(context); // Close after selection
+                              },
+                              title: Row(
+                                children: [
+                                  if (options[index]['icon'] != '')
+                                    SvgPicture.asset(
+                                      options[index]['icon'],
+                                      height: 24,
+                                      width: 24,
+                                    ),
+                                  if (options[index]['icon'] != '')
+                                    SizedBox(width: 10),
+                                  Text(options[index]['title'],
+                                      style: GoogleFonts.nunito(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                        color: Colors.black,
+                                      )),
+                                ],
+                              ),
+                              controlAffinity: ListTileControlAffinity.leading,
                             ),
-                            controlAffinity: ListTileControlAffinity.leading,
                           ),
-                        ),
-                      );
-                    }),
-                  );
-                },
+                        );
+                      }),
+                    );
+                  },
+                ),
               ),
             ),
           ),
-        ),
-      );
-    },
-  );
-}
+        );
+      },
+    );
+  }
 
   void _refreshVerification() {
     _verificationFuture = getVerificationLists(1, tabIndex);
@@ -752,13 +789,51 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                       NeverScrollableScrollPhysics(), // Prevent inner scrolling
                                   shrinkWrap: true,
                                   itemBuilder: (context, index) {
-                                    var verificationItem = currentList[index];
+                                 final   verificationItem = currentList[index];
+
                                     return VerifyContainer(
+                                      onCallUser: () async {
+                                        //  _makePhoneCall(
+                                        //   verificationItem.verification!.user!.mobileNo!);
+                                        showDialog(
+                                            barrierDismissible: false,
+                                            context: context,
+                                            builder: (context) {
+                                              return CustomDialogBox(
+                                                  isRegister: true,
+                                                  title1: 'Call Notice',
+                                                  title2: "",
+                                                  subtitle:
+                                                      "Note: Charges may apply for this call.",
+                                                  btnName: "Cancel",
+                                                  onTap: () async {
+                                                    print("qqqqqqqqqqqqqqqq3");
+                                                    Navigator.pop(context);
+                                                  },
+                                                  icon: const Icon(
+                                                    Icons.info,
+                                                    color: Colors.white,
+                                                  ),
+                                                  btnName2: 'Continue',
+                                                  onTap2: () async {
+                                                    Navigator.pop(context);
+
+                                                    _makePhoneCall(
+                                                        verificationItem!
+                                                            .verification!
+                                                            .user!
+                                                            .mobileNo!);
+                                                  },
+                                                  color:
+                                                      AppColors.secondary_color,
+                                                  singleBtn: false);
+                                            });
+                                      },
                                       onViewPropertyInfo: () async {
                                         Get.to(
                                           PropertyDetails(
                                               next: true,
-                                              propertyId: verificationItem
+                                              propertyId: verificationItem!
                                                   .verification!.propertyId!,
                                               userType: 0,
                                               rating: 0.toString()),
@@ -964,17 +1039,19 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         // }
                                       },
                                       title: "",
-                                      verification: verificationItem,
+                                      verification: verificationItem!,
                                       tenant: false,
-                                      isResubmit: verificationItem.verification!
-                                          .rejectReason.isNotEmpty,
+                                      isResubmit: verificationItem!
+                                          .verification!
+                                          .rejectReason
+                                          .isNotEmpty,
                                       onAccept: () {
-                                        if (verificationItem.verification!
+                                        if (verificationItem!.verification!
                                                 .property!.view_status ==
                                             true) {
                                           SnackBarUtils.showErrorSnackBar(
                                               context,
-                                              verificationItem.verification!
+                                              verificationItem!.verification!
                                                       .property!.message ??
                                                   '');
                                           return; // Exit early
@@ -1006,7 +1083,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
                                                       final value =
                                                           await onAcceptVerification(
-                                                        verificationItem
+                                                        verificationItem!
                                                             .verification!.id!,
                                                         context,
                                                         tabIndex,
@@ -1028,12 +1105,12 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         }
                                       },
                                       onReject: () async {
-                                        if (verificationItem.verification!
+                                        if (verificationItem!.verification!
                                                 .property!.view_status ==
                                             true) {
                                           SnackBarUtils.showErrorSnackBar(
                                               context,
-                                              verificationItem.verification!
+                                              verificationItem!.verification!
                                                       .property!.message ??
                                                   '');
                                           return; // Exit early
@@ -1045,7 +1122,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                           if (reason != null &&
                                               reason.isNotEmpty) {
                                             status = await onRejectVerification(
-                                              verificationItem
+                                              verificationItem!
                                                   .verification!.id!,
                                               context,
                                               reason,
@@ -1066,12 +1143,12 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         }
                                       },
                                       onRejectPermanently: () async {
-                                        if (verificationItem.verification!
+                                        if (verificationItem!.verification!
                                                 .property!.view_status ==
                                             true) {
                                           SnackBarUtils.showErrorSnackBar(
                                               context,
-                                              verificationItem.verification!
+                                              verificationItem!.verification!
                                                       .property!.message ??
                                                   '');
                                           return; // Exit early
@@ -1084,7 +1161,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                               reason.isNotEmpty) {
                                             status =
                                                 await onRejectPermanentVerification(
-                                              verificationItem
+                                              verificationItem!
                                                   .verification!.id!,
                                               context,
                                               reason,
@@ -1105,398 +1182,455 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         }
                                       },
                                       onEnroll: () {
-                                        if (verificationItem.verification!
+                                        getPropertyDetail(verificationItem!
+                                            .verification!.property!.id!);
+                                        if (verificationItem!.verification!
                                                 .property!.view_status ==
                                             true) {
                                           SnackBarUtils.showErrorSnackBar(
                                               context,
-                                              verificationItem.verification!
+                                              verificationItem!.verification!
                                                       .property!.message ??
                                                   '');
                                           return; // Exit early
                                         } else {
-                                          showModalBottomSheet(
-                                            isDismissible: false,
-                                            context: context,
-                                            isScrollControlled: true,
-                                            backgroundColor: Colors.transparent,
-                                            builder: (context) {
-                                              return PreViewSheet(
-                                                next: true,
-                                                varification: verificationItem,
-                                                onAccept: () async {
-                                                  showDialog(
-                                                      barrierDismissible: false,
-                                                      context: context,
-                                                      builder: (context) {
-                                                        return CustomDialogBox(
-                                                            isRegister: false,
-                                                            title1:
-                                                                ' Are you sure you want to ',
-                                                            title2: "accept ?",
-                                                            subtitle:
-                                                                "Note: Manual punching can be available only for tutor",
-                                                            btnName: "Yes",
-                                                            onTap: () async {
-                                                              Navigator.pop(
-                                                                  context);
-
-                                                              final value =
-                                                                  await onAcceptVerification(
-                                                                verificationItem
-                                                                    .verification!
-                                                                    .id!,
-                                                                context,
-                                                                tabIndex,
-                                                              );
-
-                                                              if (value ==
-                                                                  200) {
-                                                                _showBottomSheet(
-                                                                    tabIndex);
-
-                                                                _verificationFuture =
-                                                                    getVerificationLists(
-                                                                        1,
-                                                                        tabIndex);
-                                                              }
-                                                            },
-                                                            icon: const Icon(
-                                                              Icons.info,
-                                                              color:
-                                                                  Colors.white,
-                                                            ),
-                                                            btnName2: 'No',
-                                                            onTap2: () {
-                                                              print(
-                                                                  "qqqqqqqqqqqqqqqq3");
-                                                              Navigator.pop(
-                                                                  context);
-                                                            },
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                            singleBtn: false);
-                                                      });
-                                                },
-                                                onReject: () {
-                                                  showModalBottomSheet(
-                                                      // useRootNavigator: true,
-                                                      barrierColor: Colors.black
-                                                          .withOpacity(0.8),
-                                                      context: context,
-                                                      isScrollControlled: true,
-                                                      shape:
-                                                          const RoundedRectangleBorder(
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .vertical(
-                                                          top: Radius.circular(
-                                                              0.0),
-                                                        ), // Set border radius
-                                                      ),
-                                                      builder: (BuildContext
-                                                          context) {
-                                                        return RejectConfirmationModal(
-                                                          onReject: () async {
-                                                            var status;
-                                                            String? reason =
-                                                                await _showRejectionReasonDialog(
-                                                                    context, 1);
-                                                            if (reason !=
-                                                                    null &&
-                                                                reason
-                                                                    .isNotEmpty) {
-                                                              status =
-                                                                  await onRejectVerification(
-                                                                verificationItem
-                                                                    .verification!
-                                                                    .id!,
-                                                                context,
-                                                                reason,
-                                                                tabIndex,
-                                                              );
-                                                              if (status ==
-                                                                  200) {
-                                                                showModalBottomSheet(
-                                                                  enableDrag:
-                                                                      false,
-                                                                  context:
-                                                                      context,
-                                                                  builder:
-                                                                      (context) =>
-                                                                          SubmittedModel(
-                                                                    type: 1,
-                                                                    tabIndex:
-                                                                        tabIndex,
-                                                                  ),
-                                                                );
-                                                              }
-                                                            }
-                                                          },
-                                                          onRejectPermanently:
-                                                              () async {
-                                                            var status;
-                                                            String? reason =
-                                                                await _showRejectionReasonDialog(
-                                                                    context, 2);
-                                                            if (reason !=
-                                                                    null &&
-                                                                reason
-                                                                    .isNotEmpty) {
-                                                              status =
-                                                                  await onRejectPermanentVerification(
-                                                                verificationItem
-                                                                    .verification!
-                                                                    .id!,
-                                                                context,
-                                                                reason,
-                                                                tabIndex,
-                                                              );
-                                                              if (status ==
-                                                                  200) {
-                                                                showModalBottomSheet(
-                                                                  enableDrag:
-                                                                      false,
-                                                                  context:
-                                                                      context,
-                                                                  builder:
-                                                                      (context) =>
-                                                                          SubmittedModel(
-                                                                    type: 1,
-                                                                    tabIndex:
-                                                                        tabIndex,
-                                                                  ),
-                                                                );
-                                                              }
-                                                            }
-                                                          },
-                                                        );
-                                                      });
-                                                },
-                                                tabIndex: tabIndex,
-                                                getVerificationLists:
-                                                    getVerificationLists,
-                                                onRefrence: () {
-                                                  _verificationFuture =
-                                                      getVerificationLists(
-                                                          homeFilterIndex,
-                                                          tabIndex);
-                                                },
-                                              );
-                                            },
-                                          );
-                                        }
-                                      },
-                                      onTap: () async {
-                                        if (verificationItem.verification!
-                                                .property!.view_status ==
-                                            true) {
-                                          SnackBarUtils.showErrorSnackBar(
-                                              context,
-                                              verificationItem.verification!
-                                                      .property!.message ??
-                                                  '');
-                                          return; // Exit early
-                                        } else {
-                                          final value = await onMarkedView(
-                                              verificationItem
-                                                  .verification!.id!,
-                                              verificationItem
-                                                  .verification!.propertyId,
-                                              context);
-                                          if (value == 200) {
-                                            showModalBottomSheet(
-                                              isDismissible: false,
-                                              context: context,
-                                              isScrollControlled: true,
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              builder: (context) {
-                                                return PreViewSheet(
-                                                  varification:
-                                                      verificationItem,
-                                                  onAccept: () async {
-                                                    showDialog(
-                                                        barrierDismissible:
-                                                            false,
-                                                        context: context,
-                                                        builder: (context) {
-                                                          return CustomDialogBox(
-                                                              isRegister: false,
-                                                              title1:
-                                                                  'Do you want to accept this request?',
-                                                              title2: "",
-                                                              subtitle:
-                                                                  "Note: Manual punching can be available only for tutor",
-                                                              btnName: "No",
-                                                              onTap: () async {
-                                                                print(
-                                                                    "qqqqqqqqqqqqqqqq3");
-                                                                Navigator.pop(
-                                                                    context);
-                                                              },
-                                                              icon: const Icon(
-                                                                Icons.info,
-                                                                color: Colors
-                                                                    .white,
-                                                              ),
-                                                              btnName2: 'Yes',
-                                                              onTap2: () async {
-                                                                Navigator.pop(
-                                                                    context);
-
-                                                                final value =
-                                                                    await onAcceptVerification(
-                                                                  verificationItem
-                                                                      .verification!
-                                                                      .id!,
-                                                                  context,
-                                                                  tabIndex,
-                                                                );
-
-                                                                if (value ==
-                                                                    200) {
-                                                                  _showBottomSheet(
-                                                                      tabIndex);
-
-                                                                  _verificationFuture =
-                                                                      getVerificationLists(
-                                                                          1,
-                                                                          tabIndex);
-                                                                }
-                                                              },
-                                                              color: AppColors
-                                                                  .secondary_color,
-                                                              singleBtn: false);
-                                                        });
-                                                  },
-                                                  onReject: () {
-                                                    showModalBottomSheet(
-                                                        // useRootNavigator: true,
-                                                        barrierColor: Colors
-                                                            .black
-                                                            .withOpacity(0.8),
-                                                        context: context,
-                                                        isScrollControlled:
-                                                            true,
-                                                        shape:
-                                                            const RoundedRectangleBorder(
-                                                          borderRadius:
-                                                              BorderRadius
-                                                                  .vertical(
-                                                            top:
-                                                                Radius.circular(
-                                                                    0.0),
-                                                          ), // Set border radius
-                                                        ),
-                                                        builder: (BuildContext
-                                                            context) {
-                                                          return RejectConfirmationModal(
-                                                            onReject: () async {
-                                                              var status;
-                                                              String? reason =
-                                                                  await _showRejectionReasonDialog(
-                                                                      context,
-                                                                      1);
-                                                              if (reason !=
-                                                                      null &&
-                                                                  reason
-                                                                      .isNotEmpty) {
-                                                                status =
-                                                                    await onRejectVerification(
-                                                                  verificationItem
-                                                                      .verification!
-                                                                      .id!,
-                                                                  context,
-                                                                  reason,
-                                                                  tabIndex,
-                                                                );
-                                                                if (status ==
-                                                                    200) {
-                                                                  showModalBottomSheet(
-                                                                    enableDrag:
-                                                                        false,
-                                                                    context:
-                                                                        context,
-                                                                    builder:
-                                                                        (context) =>
-                                                                            SubmittedModel(
-                                                                      type: 1,
-                                                                      tabIndex:
-                                                                          tabIndex,
-                                                                    ),
-                                                                  );
-                                                                }
-                                                              }
-                                                            },
-                                                            onRejectPermanently:
-                                                                () async {
-                                                              var status;
-                                                              String? reason =
-                                                                  await _showRejectionReasonDialog(
-                                                                      context,
-                                                                      2);
-                                                              if (reason !=
-                                                                      null &&
-                                                                  reason
-                                                                      .isNotEmpty) {
-                                                                status =
-                                                                    await onRejectPermanentVerification(
-                                                                  verificationItem
-                                                                      .verification!
-                                                                      .id!,
-                                                                  context,
-                                                                  reason,
-                                                                  tabIndex,
-                                                                );
-                                                                if (status ==
-                                                                    200) {
-                                                                  showModalBottomSheet(
-                                                                    enableDrag:
-                                                                        false,
-                                                                    context:
-                                                                        context,
-                                                                    builder:
-                                                                        (context) =>
-                                                                            SubmittedModel(
-                                                                      type: 1,
-                                                                      tabIndex:
-                                                                          tabIndex,
-                                                                    ),
-                                                                  );
-                                                                }
-                                                              }
-                                                            },
-                                                          );
-                                                        });
-                                                  },
-                                                  tabIndex: tabIndex,
-                                                  getVerificationLists:
-                                                      getVerificationLists,
-                                                  onRefrence: () {
-                                                    _verificationFuture =
-                                                        getVerificationLists(
-                                                            homeFilterIndex,
-                                                            tabIndex);
-                                                  },
+                                           final parentContext = Navigator.of(context, rootNavigator: true).context;
+                                          showAccountConfirmationDialog(
+                                              context: parentContext,
+                                              title: 'Choose Enrollment Method',
+                                              content:
+                                                  "Please select how you'd like to proceed with enrollment",
+                                              onQrCodeSetup: () async {
+                                               // Navigator.pop(context);
+                                                _showQrCodeBottomSheet(
+                                                  parentContext,
+                                                  propertyDetail!.qrImageList
+                                                          .isNotEmpty
+                                                      ? "${propertyDetail!.qrImageList.first.qrImage}"
+                                                      : "",
+                                                  propertyDetail!.propertyName,
                                                 );
                                               },
-                                            );
-                                          }
+                                              onAccountSetup: () async {
+                                                showModalBottomSheet(
+                                                  isDismissible: false,
+                                                  context: parentContext,
+                                                  isScrollControlled: true,
+                                                  backgroundColor:
+                                                      Colors.transparent,
+                                                  builder: (context) {
+                                                    return PreViewSheet(
+                                                      propertyDetail: propertyDetail,
+                                                      next: true,
+                                                      varification:
+                                                          verificationItem!,
+                                                      onAccept: () async {
+                                                        showDialog(
+                                                            barrierDismissible:
+                                                                false,
+                                                            context: parentContext,
+                                                            builder: (context) {
+                                                              return CustomDialogBox(
+                                                                  isRegister:
+                                                                      false,
+                                                                  title1:
+                                                                      ' Are you sure you want to ',
+                                                                  title2:
+                                                                      "accept ?",
+                                                                  subtitle:
+                                                                      "Note: Manual punching can be available only for tutor",
+                                                                  btnName:
+                                                                      "Yes",
+                                                                  onTap:
+                                                                      () async {
+                                                                    Navigator.pop(
+                                                                        context);
+
+                                                                    final value =
+                                                                        await onAcceptVerification(
+                                                                      verificationItem!
+                                                                          .verification!
+                                                                          .id!,
+                                                                      context,
+                                                                      tabIndex,
+                                                                    );
+
+                                                                    if (value ==
+                                                                        200) {
+                                                                      _showBottomSheet(
+                                                                          tabIndex);
+
+                                                                      _verificationFuture =
+                                                                          getVerificationLists(
+                                                                              1,
+                                                                              tabIndex);
+                                                                    }
+                                                                  },
+                                                                  icon:
+                                                                      const Icon(
+                                                                    Icons.info,
+                                                                    color: Colors
+                                                                        .white,
+                                                                  ),
+                                                                  btnName2:
+                                                                      'No',
+                                                                  onTap2: () {
+                                                                    print(
+                                                                        "qqqqqqqqqqqqqqqq3");
+                                                                    Navigator.pop(
+                                                                        context);
+                                                                  },
+                                                                  color: AppColors
+                                                                      .secondary_color,
+                                                                  singleBtn:
+                                                                      false);
+                                                            });
+                                                      },
+                                                      onReject: () {
+                                                        showModalBottomSheet(
+                                                            // useRootNavigator: true,
+                                                            barrierColor: Colors
+                                                                .black
+                                                                .withOpacity(
+                                                                    0.8),
+                                                            context: parentContext,
+                                                            isScrollControlled:
+                                                                true,
+                                                            shape:
+                                                                const RoundedRectangleBorder(
+                                                              borderRadius:
+                                                                  BorderRadius
+                                                                      .vertical(
+                                                                top: Radius
+                                                                    .circular(
+                                                                        0.0),
+                                                              ), // Set border radius
+                                                            ),
+                                                            builder:
+                                                                (BuildContext
+                                                                    context) {
+                                                              return RejectConfirmationModal(
+                                                                onReject:
+                                                                    () async {
+                                                                  var status;
+                                                                  String?
+                                                                      reason =
+                                                                      await _showRejectionReasonDialog(
+                                                                          context,
+                                                                          1);
+                                                                  if (reason !=
+                                                                          null &&
+                                                                      reason
+                                                                          .isNotEmpty) {
+                                                                    status =
+                                                                        await onRejectVerification(
+                                                                      verificationItem!
+                                                                          .verification!
+                                                                          .id!,
+                                                                      context,
+                                                                      reason,
+                                                                      tabIndex,
+                                                                    );
+                                                                    if (status ==
+                                                                        200) {
+                                                                      showModalBottomSheet(
+                                                                        enableDrag:
+                                                                            false,
+                                                                        context:
+                                                                            context,
+                                                                        builder:
+                                                                            (context) =>
+                                                                                SubmittedModel(
+                                                                          type:
+                                                                              1,
+                                                                          tabIndex:
+                                                                              tabIndex,
+                                                                        ),
+                                                                      );
+                                                                    }
+                                                                  }
+                                                                },
+                                                                onRejectPermanently:
+                                                                    () async {
+                                                                  var status;
+                                                                  String?
+                                                                      reason =
+                                                                      await _showRejectionReasonDialog(
+                                                                          context,
+                                                                          2);
+                                                                  if (reason !=
+                                                                          null &&
+                                                                      reason
+                                                                          .isNotEmpty) {
+                                                                    status =
+                                                                        await onRejectPermanentVerification(
+                                                                      verificationItem!
+                                                                          .verification!
+                                                                          .id!,
+                                                                      context,
+                                                                      reason,
+                                                                      tabIndex,
+                                                                    );
+                                                                    if (status ==
+                                                                        200) {
+                                                                      showModalBottomSheet(
+                                                                        enableDrag:
+                                                                            false,
+                                                                        context:
+                                                                            context,
+                                                                        builder:
+                                                                            (context) =>
+                                                                                SubmittedModel(
+                                                                          type:
+                                                                              1,
+                                                                          tabIndex:
+                                                                              tabIndex,
+                                                                        ),
+                                                                      );
+                                                                    }
+                                                                  }
+                                                                },
+                                                              );
+                                                            });
+                                                      },
+                                                      tabIndex: tabIndex,
+                                                      getVerificationLists:
+                                                          getVerificationLists,
+                                                      onRefrence: () {
+                                                        _verificationFuture =
+                                                            getVerificationLists(
+                                                                homeFilterIndex,
+                                                                tabIndex);
+                                                      },
+                                                    );
+                                                  },
+                                                );
+                                              });
                                         }
+                                        ;
+                                      },
+                                      onTap: () async {
+                                      
+                                        if (verificationItem!.verification!
+                                                .property!.view_status ==
+                                            true) {
+                                          SnackBarUtils.showErrorSnackBar(
+                                              context,
+                                              verificationItem!.verification!
+                                                      .property!.message ??
+                                                  '');
+                                          return; // Exit early
+                                        } else {
+ 
+                                            final value = await onMarkedView(
+                                                verificationItem!
+                                                    .verification!.id!,
+                                                verificationItem!
+                                                    .verification!.propertyId,
+                                                context);
+                                            if (value == 200) {
+                                              showModalBottomSheet(
+                                                isDismissible: false,
+                                                context: context,
+                                                isScrollControlled: true,
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                                builder: (context) {
+                                                  return PreViewSheet(
+                                                    propertyDetail: propertyDetail,
+                                                    varification:
+                                                        verificationItem!,
+                                                    onAccept: () async {
+                                                      showDialog(
+                                                          barrierDismissible:
+                                                              false,
+                                                          context: context,
+                                                          builder: (context) {
+                                                            return CustomDialogBox(
+                                                                isRegister:
+                                                                    false,
+                                                                title1:
+                                                                    'Do you want to accept this request?',
+                                                                title2: "",
+                                                                subtitle:
+                                                                    "Note: Manual punching can be available only for tutor",
+                                                                btnName: "No",
+                                                                onTap:
+                                                                    () async {
+                                                                  print(
+                                                                      "qqqqqqqqqqqqqqqq3");
+                                                                  Navigator.pop(
+                                                                      context);
+                                                                },
+                                                                icon:
+                                                                    const Icon(
+                                                                  Icons.info,
+                                                                  color: Colors
+                                                                      .white,
+                                                                ),
+                                                                btnName2: 'Yes',
+                                                                onTap2:
+                                                                    () async {
+                                                                  Navigator.pop(
+                                                                      context);
+
+                                                                  final value =
+                                                                      await onAcceptVerification(
+                                                                    verificationItem!
+                                                                        .verification!
+                                                                        .id!,
+                                                                    context,
+                                                                    tabIndex,
+                                                                  );
+
+                                                                  if (value ==
+                                                                      200) {
+                                                                    _showBottomSheet(
+                                                                        tabIndex);
+
+                                                                    _verificationFuture =
+                                                                        getVerificationLists(
+                                                                            1,
+                                                                            tabIndex);
+                                                                  }
+                                                                },
+                                                                color: AppColors
+                                                                    .secondary_color,
+                                                                singleBtn:
+                                                                    false);
+                                                          });
+                                                    },
+                                                    onReject: () {
+                                                      showModalBottomSheet(
+                                                          // useRootNavigator: true,
+                                                          barrierColor: Colors
+                                                              .black
+                                                              .withOpacity(0.8),
+                                                          context: context,
+                                                          isScrollControlled:
+                                                              true,
+                                                          shape:
+                                                              const RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .vertical(
+                                                              top: Radius
+                                                                  .circular(
+                                                                      0.0),
+                                                            ), // Set border radius
+                                                          ),
+                                                          builder: (BuildContext
+                                                              context) {
+                                                            return RejectConfirmationModal(
+                                                              onReject:
+                                                                  () async {
+                                                                var status;
+                                                                String? reason =
+                                                                    await _showRejectionReasonDialog(
+                                                                        context,
+                                                                        1);
+                                                                if (reason !=
+                                                                        null &&
+                                                                    reason
+                                                                        .isNotEmpty) {
+                                                                  status =
+                                                                      await onRejectVerification(
+                                                                    verificationItem!
+                                                                        .verification!
+                                                                        .id!,
+                                                                    context,
+                                                                    reason,
+                                                                    tabIndex,
+                                                                  );
+                                                                  if (status ==
+                                                                      200) {
+                                                                    showModalBottomSheet(
+                                                                      enableDrag:
+                                                                          false,
+                                                                      context:
+                                                                          context,
+                                                                      builder:
+                                                                          (context) =>
+                                                                              SubmittedModel(
+                                                                        type: 1,
+                                                                        tabIndex:
+                                                                            tabIndex,
+                                                                      ),
+                                                                    );
+                                                                  }
+                                                                }
+                                                              },
+                                                              onRejectPermanently:
+                                                                  () async {
+                                                                var status;
+                                                                String? reason =
+                                                                    await _showRejectionReasonDialog(
+                                                                        context,
+                                                                        2);
+                                                                if (reason !=
+                                                                        null &&
+                                                                    reason
+                                                                        .isNotEmpty) {
+                                                                  status =
+                                                                      await onRejectPermanentVerification(
+                                                                    verificationItem!
+                                                                        .verification!
+                                                                        .id!,
+                                                                    context,
+                                                                    reason,
+                                                                    tabIndex,
+                                                                  );
+                                                                  if (status ==
+                                                                      200) {
+                                                                    showModalBottomSheet(
+                                                                      enableDrag:
+                                                                          false,
+                                                                      context:
+                                                                          context,
+                                                                      builder:
+                                                                          (context) =>
+                                                                              SubmittedModel(
+                                                                        type: 1,
+                                                                        tabIndex:
+                                                                            tabIndex,
+                                                                      ),
+                                                                    );
+                                                                  }
+                                                                }
+                                                              },
+                                                            );
+                                                          });
+                                                    },
+                                                    tabIndex: tabIndex,
+                                                    getVerificationLists:
+                                                        getVerificationLists,
+                                                    onRefrence: () {
+                                                      _verificationFuture =
+                                                          getVerificationLists(
+                                                              homeFilterIndex,
+                                                              tabIndex);
+                                                    },
+                                                  );
+                                                },
+                                              );
+                                            }
+                                            ;
+                                          }
+                                        
                                       },
                                       onViewReson: () => _showMessage(
-                                          verificationItem.verification!
+                                          verificationItem!.verification!
                                                           .status ==
                                                       2 ||
-                                                  verificationItem.verification!
+                                                  verificationItem!
+                                                          .verification!
                                                           .status ==
                                                       0
                                               ? "Detail query"
                                               : "Rejected reason",
-                                          verificationItem
+                                          verificationItem!
                                               .verification!.rejectReason),
-                                      reSubmitInfo: verificationItem
+                                      reSubmitInfo: verificationItem!
                                           .verification!.resubmitInfoList,
                                       onDelete: () {
                                         modals.showDeleteConfirmationDialog(
@@ -1507,7 +1641,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                           onDelete: () async {
                                             // Your delete logic here
                                             deleteVerification(
-                                                verificationItem
+                                                verificationItem!
                                                     .verificationId!,
                                                 tabIndex,
                                                 homeFilterIndex);
@@ -1521,21 +1655,21 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                       },
                                       onViewRejectionMessage: () =>
                                           _showMessage(
-                                              verificationItem.verification!
+                                              verificationItem!.verification!
                                                               .status ==
                                                           2 ||
-                                                      verificationItem
+                                                      verificationItem!
                                                               .verification!
                                                               .status ==
                                                           0
                                                   ? "Detail query"
                                                   : "Rejected reason",
-                                              verificationItem
+                                              verificationItem!
                                                   .verification!.rejectReason),
-                                      viewIcon: verificationItem.verification!
+                                      viewIcon: verificationItem!.verification!
                                               .property!.view_status ??
                                           false,
-                                      resubmitCount: verificationItem
+                                      resubmitCount: verificationItem!
                                               .verification!.resubmitcount ??
                                           0,
                                     );
@@ -2070,16 +2204,15 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     );
   }
 
- void onFilterTapped(int index) {
-  setState(() {
-    selectedIndex = index;
-    homeFilterIndex = index;
-    commercialFilterIndex = index;
-    pgFilterIndex = index;
-  });
-  Navigator.pop(context);
-}
-
+  void onFilterTapped(int index) {
+    setState(() {
+      selectedIndex = index;
+      homeFilterIndex = index;
+      commercialFilterIndex = index;
+      pgFilterIndex = index;
+    });
+    Navigator.pop(context);
+  }
 
   void _showBottomSheet(tabIndex) {
     showModalBottomSheet(
@@ -2147,6 +2280,151 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
       },
     );
   }
+
+  void _makePhoneCall(String number) async {
+    String phoneNumber = 'tel:+91$number'; // Replace with your phone number
+    // ignore: deprecated_member_use
+    if (await canLaunch(phoneNumber)) {
+      // ignore: deprecated_member_use
+      await launch(phoneNumber);
+    } else {
+      throw 'Could not launch $phoneNumber';
+    }
+  }
+
+  static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+    required VoidCallback onQrCodeSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                    onQrCodeSetup(); // Call the onDelete callback
+                  },
+                  child: Container(
+                    height: 50,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: AppColors.primary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        'QR Code',
+                        style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                    onAccountSetup(); // Call the onDelete callback
+                  },
+                  child: Container(
+                    height: 50,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: AppColors.secondary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        'Form Type',
+                        style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+
+
+  Future<void> getPropertyDetail(int id) async {
+    setState(() {
+      _isLoading = true;
+    });
+    await WebService.propertyDetail(id).then((value) {
+      print("getting values==>getting values");
+      setState(() {
+        propertyDetail = value;
+        _isLoading = false;
+      });
+      Logger().d("propertyDetail==>${propertyDetail}");
+    });
+  }
+
+  void _showQrCodeBottomSheet(
+      BuildContext context, String qrCodeUrl, String propertyName) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      builder: (context) {
+        return SizedBox(
+          width: MediaQuery.of(context).size.width,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(height: 16),
+              Text(
+                "${propertyName}",
+                style: AppTextStyles.submissionMessage,
+              ),
+              CachedNetworkImage(
+                imageUrl: qrCodeUrl,
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) => Icon(Icons.error),
+                width: 200,
+                height: 200,
+              ),
+              SizedBox(height: 16),
+              Text(
+                "Scan QR to enroll",
+                style: AppTextStyles.iconTextStyle,
+              ),
+              SizedBox(
+                height: 10,
+              ),
+              ElevatedButton.icon(
+                onPressed: () {
+                  Share.share(qrCodeUrl, subject: 'QR Code');
+                },
+                icon: Icon(Icons.share),
+                label: Text('Share'),
+              ),
+              SizedBox(height: 16),
+              SizedBox(height: 16),
+              SizedBox(height: 16),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+   
 }
 
 class VerificationContainer extends StatefulWidget {

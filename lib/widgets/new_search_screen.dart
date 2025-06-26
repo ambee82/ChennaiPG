@@ -1337,7 +1337,7 @@ class NewSearchState extends State<NewSearch> {
                             height: 25,
                           ),
                         if (_selectedTab == 3)
-                          Text('Food preference',
+                          Text('Food Type',
                               style: GoogleFonts.nunito(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,

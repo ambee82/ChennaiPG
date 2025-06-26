@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -30,6 +32,7 @@ import 'package:who_we/utils/keyboardActionUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/textFieldUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
+import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/otpSubmit.dart';
 import 'package:who_we/viewmodal/viewProfile_view_modal.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
@@ -49,7 +52,8 @@ class CustomCacheManager {
 class Profile extends StatefulWidget {
   final String role;
   final int? tabValue;
-  Profile({super.key, required this.role, this.tabValue});
+  final bool? isAccount;
+  Profile({super.key, required this.role, this.tabValue,this.isAccount});
 
   @override
   State<Profile> createState() => _ProfileState();
@@ -98,8 +102,10 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
   bool _isMapInteracting = false;
   double _mapHeight = 250.0;
   FocusNode _focusNode = FocusNode();
-
+  int? selectedId ;
   // CustomSegmentedController? _controller ;
+   bool _visible = true;
+  late Timer _timer;
 
   @override
   void initState() {
@@ -169,6 +175,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
 
   Future<void> _updateLocationDetails(double lat, double lng) async {
     try {
+       print('Latitude: $lat, Longitude: $lng');
       List<Placemark>? placemarks = await placemarkFromCoordinates(lat, lng);
 
       if (placemarks.isNotEmpty) {
@@ -204,6 +211,14 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
         _pincodeAController.clear();
       });
     }
+  }
+
+    @override
+  void dispose() {
+    if (_wowId == null) {
+      _timer.cancel();
+    }
+    super.dispose();
   }
 
   Future<void> _getLocation() async {
@@ -302,34 +317,52 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
     });
   }
 
-  void _onDataBindUserDetails(ViewProfileResponse value) {
+  Future<void> _onDataBindUserDetails(ViewProfileResponse value) async {
     final userdetails = value.data!.userdetails;
     final addressDetails = value.data!.locationdetails;
-
+   SharedPreferences prefs = await SharedPreferences.getInstance();
     setState(() {
       userId = userdetails!.id!;
       profileImage = userdetails.profileImages;
       _firstname = "${userdetails.firstName}";
       _lastname = "${userdetails.lastName}";
-      _emailController.text = "${userdetails.email}";
-      governmentProof = "${userdetails.governmentProof!.name}";
-      DateTime dobDate = DateTime.parse(userdetails.dob!);
+      userdetails.email!=null?_emailController.text="${userdetails.email}": '';
+      //_emailController.text = "${userdetails.email}";
+      // governmentProof = "${userdetails.governmentProof!.name ?? ""}";
+      // DateTime dobDate = DateTime.parse(userdetails.dob! ?? "");
 
-      String formattedDOB = DateFormat('dd-MM-yyyy').format(dobDate);
-      _dOB = "${formattedDOB}";
-      // _mobile = "${userdetails.mobileNo}";
-      _pincodeController.text = "${userdetails.pincode}";
-      _idProof = '${userdetails.governmentProofImage}';
-      _wowId = '${userdetails.whoweId}';
-
-      _address1Controller.text = "${addressDetails!.address1}";
-      _address2Controller.text = "${addressDetails.address2}";
-      _cityController.text = "${addressDetails.city}";
-      _stateController.text = "${addressDetails.state}";
-      _countryController.text = "${addressDetails.country}";
-      _mobile = "${userdetails.mobileNo}";
-      _pincodeAController.text = "${addressDetails.pincode}";
+      // String formattedDOB = DateFormat('dd-MM-yyyy').format(dobDate);
+      // _dOB = "${formattedDOB}";
+      // // _mobile = "${userdetails.mobileNo}";
+      // _pincodeController.text = "${userdetails.pincode ?? ""}";
+      // _idProof = '${userdetails.governmentProofImage ?? ""}';
+      selectedId!=null?
+      _idProof= selectedId.toString()
+      :selectedId=0;
+      _wowId = '${userdetails.whoweId   ?? ""}';
+       addressDetails!.address1!=null?
+      _address1Controller.text = "${addressDetails!.address1}":'';
+      addressDetails.address2!=null?
+      _address2Controller.text = "${addressDetails.address2}":'';
+      addressDetails.city!=null?
+      _cityController.text = "${addressDetails.city}":'';
+      addressDetails.state!=null?
+      _stateController.text = "${addressDetails.state}":'';
+      addressDetails.country!=null?
+      _countryController.text = "${addressDetails.country}":'';
+      userdetails.mobileNo!=null?
+      _mobile = "${userdetails.mobileNo}":'';
+      addressDetails.pincodeL!=null?
+      _pincodeAController.text = "${addressDetails.pincodeL}":'';
+        prefs.setString('user_details', jsonEncode(userdetails));
     });
+     if (_wowId == null) {
+      _timer = Timer.periodic(Duration(milliseconds: 500), (timer) {
+        setState(() {
+          _visible = !_visible;
+        });
+      });
+    }
   }
 
   Future<void> _getImage(ImageSource source) async {
@@ -401,6 +434,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
   }
 
   void _fileUploadBottomModal(BuildContext context) {
+      
     showModalBottomSheet(
         // useRootNavigator: true,
         barrierColor: Colors.black.withOpacity(0.8),
@@ -411,7 +445,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
               top: Radius.circular(0.0)), // Set border radius
         ),
         builder: (BuildContext context) {
-          return FileUpload(
+          return FileUpload1(
             onFilePicked: (file) {
               _getLocation();
               setState(() {
@@ -420,8 +454,17 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                 _isNonEdit = false;
               });
             },
+             onIdSelected: (id) {
+          // Store the selected ID when it changes
+         // selectedId = id;
+          // You can also store it in your state if needed
+          setState(() {
+             selectedId = id; // Uncomment if you have this variable in your state
+          });
+        },
             isProfile: true,
-            title: 'Upload the ID proof you selected during registration.',
+            title: 'Upload Your ID Proof',
+            title1: 'Please upload the ID that you selected here!',
           );
         });
   }
@@ -610,29 +653,56 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                       SizedBox(
                         height: 10,
                       ),
-                      Center(
-                        child: RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "ID : ",
-                                style: AppTextStyles.heading14BlackMedium,
-                              ),
-                              TextSpan(
-                                text: "$_wowId",
-                                style: AppTextStyles.heading14BlackMedium,
-                              ),
-                            ],
-                          ),
-                        ),
-                        // child: Text(
-                        //   "${_wowId}",
-                        //   style: GoogleFonts.nunito(
-                        //       fontSize: 16,
-                        //       fontWeight: FontWeight.w700,
-                        //       color: AppColors.primary_color),
-                        // ),
-                      ),
+                       _wowId == null || _wowId == ""
+          ? AnimatedOpacity(
+              opacity: _visible ? 1.0 : 0.0,
+              duration: Duration(milliseconds: 500),
+              child: Text(
+                "Waiting for ID...",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.red,
+                ),
+              ),
+            )
+          : RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: "ID : ",
+                    style: AppTextStyles.heading14BlackMedium,
+                  ),
+                  TextSpan(
+                    text: "$_wowId",
+                    style: AppTextStyles.heading14BlackMedium,
+                  ),
+                ],
+              ),
+            ),
+                      // Center(
+                      //   child: RichText(
+                      //     text: TextSpan(
+                      //       children: [
+                      //         TextSpan(
+                      //           text: "ID : ",
+                      //           style: AppTextStyles.heading14BlackMedium,
+                      //         ),
+                      //         TextSpan(
+                      //           text: "$_wowId",
+                      //           style: AppTextStyles.heading14BlackMedium,
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      //   // child: Text(
+                      //   //   "${_wowId}",
+                      //   //   style: GoogleFonts.nunito(
+                      //   //       fontSize: 16,
+                      //   //       fontWeight: FontWeight.w700,
+                      //   //       color: AppColors.primary_color),
+                      //   // ),
+                      // ),
                       SizedBox(
                         height: 10,
                       ),
@@ -736,48 +806,48 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                     SizedBox(
                                       height: 10,
                                     ),
-                                    UnderlineTextField(
-                                      initialValue: _dOB,
-                                      isEdit: true,
-                                      showSurfix: false,
-                                      isDatePicker: !_isNonEdit ? true : false,
-                                      validator: Validators.birthDateValidator,
-                                      // controller: _controllerFirstName,
-                                      less18Years: true,
-                                         fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
-                                      labelText: 'Date of Birth',
-                                      onchanged: (String value) {
-                                        print('value12345=====>${value}');
+                                    // UnderlineTextField(
+                                    //   initialValue: _dOB,
+                                    //   isEdit: true,
+                                    //   showSurfix: false,
+                                    //   isDatePicker: !_isNonEdit ? true : false,
+                                    //   validator: Validators.birthDateValidator,
+                                    //   // controller: _controllerFirstName,
+                                    //   less18Years: true,
+                                    //      fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
+                                    //   labelText: 'Date of Birth',
+                                    //   onchanged: (String value) {
+                                    //     print('value12345=====>${value}');
 
-                                        DateTime parsedDate =
-                                            DateFormat("dd | MM | yyyy")
-                                                .parse(value);
+                                    //     DateTime parsedDate =
+                                    //         DateFormat("dd | MM | yyyy")
+                                    //             .parse(value);
 
-                                        String formattedDOB =
-                                            DateFormat('dd-MM-yyyy')
-                                                .format(parsedDate);
-                                        _dOB = "${formattedDOB}";
+                                    //     String formattedDOB =
+                                    //         DateFormat('dd-MM-yyyy')
+                                    //             .format(parsedDate);
+                                    //     _dOB = "${formattedDOB}";
 
-                                        // _dOB = value;
-                                        setState(() {});
-                                      },
-                                      onDatePick: (String value) {
-                                        DateTime parsedDate =
-                                            DateFormat("dd | MM | yyyy")
-                                                .parse(value);
+                                    //     // _dOB = value;
+                                    //     setState(() {});
+                                    //   },
+                                    //   onDatePick: (String value) {
+                                    //     DateTime parsedDate =
+                                    //         DateFormat("dd | MM | yyyy")
+                                    //             .parse(value);
 
-                                        String formattedDOB =
-                                            DateFormat('dd-MM-yyyy')
-                                                .format(parsedDate);
-                                        _dOB = "${formattedDOB}";
-                                        //_dOB = value;
-                                        setState(() {});
-                                      },
-                                      texttype: TextInputType.datetime,
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
+                                    //     String formattedDOB =
+                                    //         DateFormat('dd-MM-yyyy')
+                                    //             .format(parsedDate);
+                                    //     _dOB = "${formattedDOB}";
+                                    //     //_dOB = value;
+                                    //     setState(() {});
+                                    //   },
+                                    //   texttype: TextInputType.datetime,
+                                    // ),
+                                    // SizedBox(
+                                    //   height: 10,
+                                    // ),
                                     UnderlineTextField(
                                       initialValue: _mobile,
                                       isEdit: true,
@@ -808,39 +878,39 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                     SizedBox(
                                       height: 10,
                                     ),
-                                    UnderlineTextField(
-                                      showSurfix: false,
-                                      initialValue: _pincodeController.text,
-                                      isEdit: _isNonEdit,
-                                      textEditingController: _pincodeController,
-                                      onlyNumbers: true,
-                                      maxChars: 10,
-                                         fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
-                                      // controller: _controllerFirstName,
-                                      labelText: 'Pincode',
-                                      // onchanged: (String value) {
-                                      //   setState(() {
-                                      //     _pincode = value;
-                                      //   });
-                                      // },
-                                      texttype: TextInputType.number,
-                                    ),
-                                    SizedBox(
-                                      height: 10,
-                                    ),
-                                    UnderlineTextField(
-                                      showSurfix: false,
-                                      initialValue: governmentProof,
-                                      isEdit: true,
-                                      // controller: _controllerFirstName,
-                                      labelText: 'ID Proof',
-                                      onchanged: (String value) {
-                                        // setState(() {
-                                        //   _pincode = value;
-                                        // });
-                                      },
-                                      texttype: TextInputType.emailAddress,
-                                    )
+                                    // UnderlineTextField(
+                                    //   showSurfix: false,
+                                    //   initialValue: _pincodeController.text,
+                                    //   isEdit: _isNonEdit,
+                                    //   textEditingController: _pincodeController,
+                                    //   onlyNumbers: true,
+                                    //   maxChars: 10,
+                                    //      fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
+                                    //   // controller: _controllerFirstName,
+                                    //   labelText: 'Pincode',
+                                    //   // onchanged: (String value) {
+                                    //   //   setState(() {
+                                    //   //     _pincode = value;
+                                    //   //   });
+                                    //   // },
+                                    //   texttype: TextInputType.number,
+                                    // ),
+                                    // SizedBox(
+                                    //   height: 10,
+                                    // ),
+                                    // UnderlineTextField(
+                                    //   showSurfix: false,
+                                    //   initialValue: governmentProof,
+                                    //   isEdit: true,
+                                    //   // controller: _controllerFirstName,
+                                    //   labelText: 'ID Proof',
+                                    //   onchanged: (String value) {
+                                    //     // setState(() {
+                                    //     //   _pincode = value;
+                                    //     // });
+                                    //   },
+                                    //   texttype: TextInputType.emailAddress,
+                                    // )
                                   ],
                                 )
                               : _selectedTab == 2
@@ -1130,19 +1200,19 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                         height: 10,
                       ),
 
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                        child: Align(
-                          alignment: Alignment.bottomLeft,
-                          child: Text(
-                              'Note : You can’t edit first name, last name and ID proof',
-                              style: GoogleFonts.nunito(
-                                fontWeight: FontWeight.w500,
-                                fontSize: 12,
-                                color: Color(0XFF626262),
-                              )),
-                        ),
-                      ),
+                      // Padding(
+                      //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                      //   child: Align(
+                      //     alignment: Alignment.bottomLeft,
+                      //     child: Text(
+                      //         'Note : You can’t edit first name, last name and ID proof',
+                      //         style: GoogleFonts.nunito(
+                      //           fontWeight: FontWeight.w500,
+                      //           fontSize: 12,
+                      //           color: Color(0XFF626262),
+                      //         )),
+                      //   ),
+                      // ),
 
                       SizedBox(
                         height: 30,
@@ -1304,9 +1374,8 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
     } else if (Validators.emailValidator(_emailController.text) != null) {
       SnackBarUtils.showErrorSnackBar(
           context, '${Validators.emailValidator(_emailController.text)}');
-    } else if (_pincodeController.text.trim() == "") {
-      SnackBarUtils.showErrorSnackBar(context, 'Pincode is required');
-    } else if (_address1Controller.text.trim() == "") {
+    } 
+    else if (_address1Controller.text.trim() == "") {
       SnackBarUtils.showErrorSnackBar(context, 'Door number is required');
     } else if (_address2Controller.text.trim() == "") {
       SnackBarUtils.showErrorSnackBar(context, 'Street name is required');
@@ -1316,36 +1385,20 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
       SnackBarUtils.showErrorSnackBar(context, 'State name is required');
     } else if (_countryController.text.trim() == "") {
       SnackBarUtils.showErrorSnackBar(context, 'City name is required');
-    } else {
+    } 
+    else {
       if (_pickedFile != null) {
         try {
           setState(() {
             _isLoading = true;
             profileImage = "";
           });
-
-          DateTime dateTime = DateFormat('dd-MM-yyyy').parse(_dOB);
-
-          String formattedDate = DateFormat('yyyy-MM-dd').format(dateTime);
-
-          if (Validators.birthDateValidatorSignup(DateFormat('dd-MM-yyyy')
-                  .format(DateTime.parse(dateTime.toString().split(' ')[0]))
-                  .toString()) !=
-              null) {
-            SnackBarUtils.showErrorSnackBar(context,
-                "$formattedDate ${Validators.birthDateValidatorSignup(DateFormat('dd-MM-yyyy').format(DateTime.parse(dateTime.toString().split(' ')[0])).toString())}");
-            setState(() {
-              isLoading = false;
-            });
-            return;
-          } else {
-            print('formatteddate===>${formattedDate}');
             await WebService.editProfile(
                     _firstname,
                     _mobile,
                     _emailController.text,
                     _lastname,
-                    formattedDate,
+                    '',
                     _pincodeController.text,
                     _address1Controller.text,
                     _address2Controller.text,
@@ -1370,7 +1423,13 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
              
                   Navigator.pop(context, true);
                 } else {
-           
+                  widget.isAccount==true?         Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => NewDashBoard(
+                              isRegistered: true,
+                              isTenant: true,
+                              isOwner: false))):
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
@@ -1388,7 +1447,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                 print("true");
               }
             });
-          }
+         // }
         } catch (ex) {
           SnackBarUtils.showErrorSnackBar(context, "Something went wrong");
           setState(() {

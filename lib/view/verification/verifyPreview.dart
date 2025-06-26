@@ -948,13 +948,13 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                         )
                                       ],
                                     ),
-                                    Text(
-                                      'Above 18 years',
-                                      style: GoogleFonts.nunito(
-                                          color: AppColors.secondary_color,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500),
-                                    )
+                                    // Text(
+                                    //   'Above 18 years',
+                                    //   style: GoogleFonts.nunito(
+                                    //       color: AppColors.secondary_color,
+                                    //       fontSize: 12,
+                                    //       fontWeight: FontWeight.w500),
+                                    // )
                                   ],
                                 ),
                               if (!_isPG)
@@ -986,20 +986,20 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               //       height: 10,
                               //     ),
                               //   ),
-                              if (!_isPG)
-                                Visibility(
-                                  visible: ocupantType == 'Family',
-                                  child: Align(
-                                    alignment: Alignment.centerRight,
-                                    child: Text(
-                                      'Below 18 years',
-                                      style: GoogleFonts.nunito(
-                                          color: AppColors.secondary_color,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500),
-                                    ),
-                                  ),
-                                ),
+                              // if (!_isPG)
+                              //   Visibility(
+                              //     visible: ocupantType == 'Family',
+                              //     child: Align(
+                              //       alignment: Alignment.centerRight,
+                              //       child: Text(
+                              //         'Below 18 years',
+                              //         style: GoogleFonts.nunito(
+                              //             color: AppColors.secondary_color,
+                              //             fontSize: 12,
+                              //             fontWeight: FontWeight.w500),
+                              //       ),
+                              //     ),
+                              //   ),
                               if (!_isPG)
                                 Visibility(
                                   visible: ocupantType == 'Family',
@@ -1008,7 +1008,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                         vertical: 10.0),
                                     child: _buildCounterWidget(
                                       isResubmit: widget.isResubmit,
-                                      title: 'Kids',
+                                      title: 'Children',
                                       count: kidsCount,
                                       onIncrement: () {
                                         setState(() {
@@ -1043,7 +1043,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 NewverifyFormField(
                                   isResubmit: widget.isResubmit,
                                   title:
-                                      'Food Preference', // add result to occupantType var
+                                      'Food Type', // add result to occupantType var
                                   isMandatory: true,
                                   list: dietList,
                                   controller: dietController,
@@ -1479,7 +1479,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                     context, "Enter the number of adults");
                               } else if (!_isPG && dietryPrefrence == "") {
                                 SnackBarUtils.showErrorSnackBar(context,
-                                    "Please select the Food preference");
+                                    "Please select the Food Type");
                               } else if (_isPG &&
                                   selectedRoomCategories.isEmpty) {
                                 SnackBarUtils.showErrorSnackBar(context,
@@ -1659,7 +1659,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                 ],
               ),
               Container(
-                width: 80,
+                width: 85,
                 padding: EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: Color(0XFFDBE3FF),

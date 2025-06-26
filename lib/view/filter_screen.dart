@@ -1412,7 +1412,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'Food Preference',
+                                  'Food Type',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)

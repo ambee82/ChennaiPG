@@ -199,11 +199,11 @@ class _LoginSignupState extends State<LoginSignup> {
   _onRegisterValidate(BuildContext context, RegisterViewModel viewModal) async {
     final firstNameIsValid = _controllerFirstName.text.isNotEmpty;
     final lastNameIsValid = _controllerLastName.text.isNotEmpty;
-    final dobIsValid = _controllerDOB.text.isNotEmpty;
+    //final dobIsValid = _controllerDOB.text.isNotEmpty;
     final mobileIsValid = _controllerMobile.text.isNotEmpty;
-    final emailIsValid = _controllerEmail.text.isNotEmpty;
-    final pincodeIsValid = _controllerPincode.text.isNotEmpty &&
-        _controllerPincode.text.length == 6;
+    // final emailIsValid = _controllerEmail.text.isNotEmpty;
+    // final pincodeIsValid = _controllerPincode.text.isNotEmpty &&
+    //     _controllerPincode.text.length == 6;
 
     // if (!firstNameIsValid &&
     //     !lastNameIsValid &&
@@ -226,30 +226,34 @@ class _LoginSignupState extends State<LoginSignup> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the last name.");
 
       return;
-    } else if (!dobIsValid) {
-      SnackBarUtils.showErrorSnackBar(context, "Please select the DOB.");
-      return;
-    } else if (Validators.birthDateValidatorSignup(_controllerDOB.text) !=
-        null) {
-      SnackBarUtils.showErrorSnackBar(context,
-          "${Validators.birthDateValidatorSignup(_controllerDOB.text)}");
-      return;
-    } else if (!mobileIsValid) {
+    } 
+    // else if (!dobIsValid) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please select the DOB.");
+    //   return;
+    // } 
+    // else if (Validators.birthDateValidatorSignup(_controllerDOB.text) !=
+    //     null) {
+    //   SnackBarUtils.showErrorSnackBar(context,
+    //       "${Validators.birthDateValidatorSignup(_controllerDOB.text)}");
+    //   return;
+   // }
+     else if (!mobileIsValid) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please enter the mobile number.");
 
       return;
-    } else if (!emailIsValid) {
-      SnackBarUtils.showErrorSnackBar(context, "Please enter the email.");
-      return;
-    } else if (!pincodeIsValid) {
-      SnackBarUtils.showErrorSnackBar(context, "Please enter the pincode.");
-      return;
-    } else if (!_agreeNote) {
-      SnackBarUtils.showErrorSnackBar(
-          context, "Please accept the checkbox to proceed");
-      return;
     } 
+    // else if (!emailIsValid) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please enter the email.");
+    //   return;
+    // } else if (!pincodeIsValid) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please enter the pincode.");
+    //   return;
+    // } else if (!_agreeNote) {
+    //   SnackBarUtils.showErrorSnackBar(
+    //       context, "Please accept the checkbox to proceed");
+    //   return;
+    // } 
     // else if (_selectedId == 0) {
     //   SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
     //   return;
@@ -297,7 +301,12 @@ class _LoginSignupState extends State<LoginSignup> {
           //               otp: viewModal.registerResponse!.data!.otp!.toString(),
           //               isLogin: false,
           //             )));
-        } else {
+        } 
+        else if( viewModal.registerResponse?.statuscode==204){
+          SnackBarUtils.showErrorSnackBar(context,
+              viewModal.registerResponse!.message.toString());
+      }
+        else {
           SnackBarUtils.showErrorSnackBar(
               context, "Email or phone number may already exists.");
         }

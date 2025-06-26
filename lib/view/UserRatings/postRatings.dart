@@ -57,7 +57,7 @@ class _PostRatingsState extends State<PostRatings> {
   double finalRating = 0.0;
   bool isLoading = false;
   String selectedQuarter = "Q1"; // default selected
-
+ String title = '';
   @override
   void initState() {
     super.initState();
@@ -84,10 +84,11 @@ class _PostRatingsState extends State<PostRatings> {
       final datum = ratingCategory.firstWhere(
           (d) => d.starRating == rating.toInt(),
           orElse: () =>
-              Category(id: 0, starRating: 0, category: '', subcategories: []));
+              Category(id: 0, starRating: 0, category: '', subcategories: [],title: ''));
       setState(() {
         selectedSubcategories = datum.subcategories;
         categoryName = datum.category!;
+        title = datum.title!;
         selectedCheckboxes = {
           for (var subcategory in selectedSubcategories) subcategory.id!: true
         };
@@ -884,7 +885,7 @@ class _PostRatingsState extends State<PostRatings> {
 
                         // Feedback title
                         Text(
-                          "How was your experience with ${userdetail!.owner!.firstName}?",
+                          "How was your experience with ${widget.userType == 0 ? "Tenant" : "Owner"}?",
                           style: TextStyle(
                               fontSize: 16, fontWeight: FontWeight.bold),
                           textAlign: TextAlign.center,
@@ -988,6 +989,14 @@ class _PostRatingsState extends State<PostRatings> {
                           SizedBox(
                             height: 10,
                           ),
+
+                           Padding(
+                             padding: const EdgeInsets.only(left: 8.0),
+                             child: Text(
+                                        '$title',
+                                        style: AppTextStyles.heading18BlackBold,
+                                      ),
+                           ),
                           ListView.builder(
                               // padding: EdgeInsets.all(8),
                               shrinkWrap: true,
@@ -1260,13 +1269,13 @@ Container(
   String getFullQuarterName(String q) {
     switch (q) {
       case "Q1":
-        return "1 Quarter";
+        return "1st Quarter";
       case "Q2":
-        return "2 Quarter";
+        return "2nd Quarter";
       case "Q3":
-        return "3 Quarter";
+        return "3rd Quarter";
       case "Q4":
-        return "4 Quarter";
+        return "4th Quarter";
       default:
         return q;
     }

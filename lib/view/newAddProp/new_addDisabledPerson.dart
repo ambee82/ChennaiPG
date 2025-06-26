@@ -183,7 +183,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     SizedBox(
                         width: MediaQuery.of(context).size.width * 0.7,
                         child: Text(
-                          "Is your property accessible for tenants with disabilities?",
+                          "Can tenants with mobility challenges easily access your property?",
                           overflow: TextOverflow.clip,
                          style: GoogleFonts.nunito(
       fontSize: 16.0,

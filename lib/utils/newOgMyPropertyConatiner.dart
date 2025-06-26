@@ -330,8 +330,8 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 }
                               },
                               itemBuilder: (BuildContext context) {
-                                if (widget.propertyStatus == 1 &&
-                                    widget.draftstep < 5) {
+                                // if (widget.propertyStatus == 1 && widget.propertyStatus == 3 && widget.propertyStatus == 5 && widget.propertyStatus == 6 &&
+                                //     widget.draftstep < 5) {
                                   return [
                                     //  if (widget.propertyStatus > 2)
                                     //    PopupMenuItem<String>(
@@ -392,71 +392,71 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                       padding: EdgeInsets.all(0),
                                     ),
                                   ];
-                                } else {
-                                  // Otherwise, show both delete and edit options
-                                  return [
-                                    //  if (widget.propertyStatus > 2)
-                                    //    PopupMenuItem<String>(
-                                    //      value: 'tenants',
-                                    //      child: Container(
-                                    //        padding: EdgeInsets.only(left: 8),
-                                    //        child: Row(
-                                    //          mainAxisAlignment:
-                                    //              MainAxisAlignment.start,
-                                    //          mainAxisSize: MainAxisSize.min,
-                                    //          children: [
-                                    //            Icon(Icons.remove_red_eye),
-                                    //            SizedBox(
-                                    //              width: 5,
-                                    //            ),
-                                    //            Text('View tenants')
-                                    //          ],
-                                    //        ),
-                                    //      ),
-                                    //      padding: EdgeInsets.all(0),
-                                    //    ),
-                                    //  if (widget.reSubmitInfo != null &&
-                                    //      widget.reSubmitInfo!.isNotEmpty)
-                                    //    PopupMenuItem<String>(
-                                    //      value: 'query',
-                                    //      child: Container(
-                                    //        padding: EdgeInsets.only(left: 8),
-                                    //        child: Row(
-                                    //          mainAxisAlignment:
-                                    //              MainAxisAlignment.start,
-                                    //          mainAxisSize: MainAxisSize.min,
-                                    //          children: [
-                                    //            Icon(Icons.delete),
-                                    //            SizedBox(
-                                    //              width: 5,
-                                    //            ),
-                                    //            Text('Query log')
-                                    //          ],
-                                    //        ),
-                                    //      ),
-                                    //      padding: EdgeInsets.all(0),
-                                    //    ),
-                                    PopupMenuItem<String>(
-                                      value: 'delete',
-                                      child: Container(
-                                        padding: EdgeInsets.only(left: 8),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(Icons.delete),
-                                            SizedBox(
-                                              width: 5,
-                                            ),
-                                            Text('Delete')
-                                          ],
-                                        ),
-                                      ),
-                                      padding: EdgeInsets.all(0),
-                                    ),
-                                  ];
-                                }
+                                // } else {
+                                //   // Otherwise, show both delete and edit options
+                                //   return [
+                                //     //  if (widget.propertyStatus > 2)
+                                //     //    PopupMenuItem<String>(
+                                //     //      value: 'tenants',
+                                //     //      child: Container(
+                                //     //        padding: EdgeInsets.only(left: 8),
+                                //     //        child: Row(
+                                //     //          mainAxisAlignment:
+                                //     //              MainAxisAlignment.start,
+                                //     //          mainAxisSize: MainAxisSize.min,
+                                //     //          children: [
+                                //     //            Icon(Icons.remove_red_eye),
+                                //     //            SizedBox(
+                                //     //              width: 5,
+                                //     //            ),
+                                //     //            Text('View tenants')
+                                //     //          ],
+                                //     //        ),
+                                //     //      ),
+                                //     //      padding: EdgeInsets.all(0),
+                                //     //    ),
+                                //     //  if (widget.reSubmitInfo != null &&
+                                //     //      widget.reSubmitInfo!.isNotEmpty)
+                                //     //    PopupMenuItem<String>(
+                                //     //      value: 'query',
+                                //     //      child: Container(
+                                //     //        padding: EdgeInsets.only(left: 8),
+                                //     //        child: Row(
+                                //     //          mainAxisAlignment:
+                                //     //              MainAxisAlignment.start,
+                                //     //          mainAxisSize: MainAxisSize.min,
+                                //     //          children: [
+                                //     //            Icon(Icons.delete),
+                                //     //            SizedBox(
+                                //     //              width: 5,
+                                //     //            ),
+                                //     //            Text('Query log')
+                                //     //          ],
+                                //     //        ),
+                                //     //      ),
+                                //     //      padding: EdgeInsets.all(0),
+                                //     //    ),
+                                //     PopupMenuItem<String>(
+                                //       value: 'delete',
+                                //       child: Container(
+                                //         padding: EdgeInsets.only(left: 8),
+                                //         child: Row(
+                                //           mainAxisAlignment:
+                                //               MainAxisAlignment.start,
+                                //           mainAxisSize: MainAxisSize.min,
+                                //           children: [
+                                //             Icon(Icons.delete),
+                                //             SizedBox(
+                                //               width: 5,
+                                //             ),
+                                //             Text('Delete')
+                                //           ],
+                                //         ),
+                                //       ),
+                                //       padding: EdgeInsets.all(0),
+                                //     ),
+                                //   ];
+                                // }
                               },
                               child: Container(
                                 padding: EdgeInsets.symmetric(

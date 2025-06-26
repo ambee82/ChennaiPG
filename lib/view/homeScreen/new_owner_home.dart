@@ -11,6 +11,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:logger/logger.dart';
+import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -24,6 +25,7 @@ import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/enrollList.dart';
+import 'package:who_we/view/accountsetup.dart';
 
 import 'package:who_we/view/bottom_modals/switchTenantorOwner.dart';
 import 'package:who_we/view/chat_screen/chat_screen.dart';
@@ -31,6 +33,7 @@ import 'package:who_we/view/newAddProp/addPropHome.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/notification_screen.dart';
 import 'package:who_we/view/sample_sidemenu.dart';
+import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/widgets/caraousalLoader.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import 'package:who_we/widgets/gifController.dart';
@@ -62,6 +65,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
   String? wowId = "";
   String? firstNmae = "";
   String? lastName = "";
+   String? email;
   List<OwnerBanner> homeBanners = [];
   Myproperty? myproperties;
   String? cityName = "";
@@ -132,6 +136,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
         profileImage = value.data!.userdetails!.profileImages! ?? "";
         firstNmae = value.data!.userdetails!.firstName!;
         lastName = value.data!.userdetails!.lastName!;
+        email = value.data!.userdetails!.email!;
         name = value.data!.userdetails!.firstName! +
             " " ;
         wowId = value.data!.userdetails!.whoweId!;
@@ -457,6 +462,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   dob: viewprofile!.data!.userdetails!.dob,
                   verificationCount: verificationCount,
                   postPropertyCount: postPropertyCount,
+                  email: email,
                   searchOnTap: () {
                     // _searchBottomModal(context);
                   },
@@ -803,6 +809,7 @@ class SampleHeader extends StatelessWidget {
     required this.image,
     this.verificationCount,
     this.postPropertyCount,
+    this.email,
   });
   final String userShortName;
   final String name;
@@ -827,6 +834,7 @@ class SampleHeader extends StatelessWidget {
   final String? Subname, colorCode, image;
   final Map<String, dynamic>? verificationCount;
   final Map<String, dynamic>? postPropertyCount;
+  final String? email;
   @override
   Widget build(BuildContext context) {
     double roundedValue;
@@ -949,6 +957,7 @@ class SampleHeader extends StatelessWidget {
               onTap: () async {
                 SharedPreferences prefs = await SharedPreferences.getInstance();
                 await prefs.remove('property_id');
+                 email!=null?
 
                 Get.to(
                   AddPropHome(
@@ -957,7 +966,27 @@ class SampleHeader extends StatelessWidget {
                   transition: Transition
                       .rightToLeft, // Choose from various transition options
                   duration: Duration(milliseconds: 500),
-                );
+                )
+                :  showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );;
               },
               child: Container(
                 height: 50,
@@ -1084,6 +1113,48 @@ class SampleHeader extends StatelessWidget {
         ),
       ),
     ]);
+  }
+
+  static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Complete Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Widget _buildOption({

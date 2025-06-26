@@ -441,9 +441,9 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                             BlendMode.srcATop,
                           ),
                           image: AssetImage(
-                            planList[index].name == 'Bronze'
+                            planList[index].name == 'Basic'
                                 ? "assets/SP_Basic_BG.png"
-                                : planList[index].name == 'Silver'
+                                : planList[index].name == 'Plus'
                                     ? "assets/SP_Plus_BG.png"
                                     : "assets/SP_Premium_BG.png",
                           ),
@@ -451,18 +451,18 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                         ),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                            color: planList[index].name == 'Bronze'
+                            color: planList[index].name == 'Basic'
                                 ? Color(0XFFEBAA77)
-                                : planList[index].name == 'Silver'
+                                : planList[index].name == 'Plus'
                                     ? Color(0XFFD5D4D4)
                                     : Color(0XFFF0E37F),
                             width: 2),
-                        gradient: planList[index].name == 'Bronze'
+                        gradient: planList[index].name == 'Basic'
                             ? LinearGradient(
                                 colors: [Color(0XFFFFFFFF), Color(0XFFFFE2CB)],
                                 begin: Alignment.topCenter,
                                 end: Alignment.bottomCenter)
-                            : planList[index].name == 'Silver'
+                            : planList[index].name == 'Plus'
                                 ? LinearGradient(
                                     colors: [
                                         Color(0XFFFFFFFF),
@@ -527,13 +527,13 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
 
                           // Center Illustration
                           Image.asset(
-                            planList[index].name == 'Bronze'
+                            planList[index].name == 'Basic'
                                 ? 'assets/Subcription plan_Basic.png'
-                                : planList[index].name == 'Silver'
+                                : planList[index].name == 'Plus'
                                     ? 'assets/Subcription plan_Plus.png'
                                     : 'assets/Subcription plan_Premium (1).png', // replace with actual image URL
                             height: 175,
-                            width: planList[index].name == 'Gold' ? 220 : 175,
+                            width: planList[index].name == 'Premium' ? 220 : 175,
                             //fit: BoxFit.fill,
                           ),
 

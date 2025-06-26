@@ -199,7 +199,7 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                               myratings!.userDetails!.profileImages != null
                                   ? myratings!.userDetails!.profileImages!
                                   : "",
-                          wowId: myratings!.userDetails!.whoweId!,
+                          wowId: myratings!.userDetails!.whoweId ?? "",
                           name:
                               "${myratings!.userDetails!.firstName} ${myratings!.userDetails!.lastName}",
                           starRating: myratings!.ratingDetails!.rating!,
@@ -242,7 +242,7 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'My Enrolled Properties',
+                              'My Listed Properties',
                               //textScaler: TextScaler.linear(1.40),
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,

@@ -202,11 +202,11 @@ class _MyPaymentsState extends State<MyPayments> {
                                                   0.15,
                                               child: SvgPicture.asset(
                                                 filteredList[index].name ==
-                                                        'Bronze'
+                                                        'Basic'
                                                     ? 'assets/bronze_plan.svg'
                                                     : filteredList[index]
                                                                 .name ==
-                                                            'Silver'
+                                                            'Plus'
                                                         ? 'assets/sliver_plan.svg'
                                                         : 'assets/gold_plan.svg',
                                                 // height: 70,

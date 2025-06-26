@@ -172,7 +172,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 Align(
                   alignment: Alignment.topCenter,
                   child: Text(
-                    'Enrollment Preview',
+                    'Tenancy Enrollment Preview',
                     style: AppTextStyles.heading18,
                   ),
                 ),
@@ -221,7 +221,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                             .noOfOccupantsKids! >
                         0)
                   NewPreviewField(
-                    title: "No Of Kids",
+                    title: "Children",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsKids}",
                   ),
@@ -233,7 +233,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 //   ),
                 if (widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Food Preference",
+                    title: "Food Type",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.dietaryPreference}",
                   ),
@@ -289,15 +289,15 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 NewPreviewField(
                   title: "Address",
                   value:
-                      "${widget.previewDetails.data!.tenantdetails!.address1},\n${widget.previewDetails.data!.tenantdetails!.address2}, ${widget.previewDetails.data!.tenantdetails!.city},\n${widget.previewDetails.data!.tenantdetails!.state} - ${widget.previewDetails.data!.tenantdetails!.pincode}",
+                      "${widget.previewDetails.data!.tenantdetails!.address1},\n${widget.previewDetails.data!.tenantdetails!.address2}, ${widget.previewDetails.data!.tenantdetails!.city},\n${widget.previewDetails.data!.tenantdetails!.state}",
                 ),
                 NewPreviewField(
-                  title: "Enrollment start date",
+                  title: "Tenancy Enrollment start date",
                   value:
                       "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.startDate!)}", //formatDateString(originalDate)  widget.previewDetails.data!.enrollmentdetails!.startDate
                 ),
                 NewPreviewField(
-                  title: "Enrollment end date",
+                  title: "Tenancy Enrollment end date",
                   value:
                       "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.endDate!)}",
                 ),
@@ -397,7 +397,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                                     context,
                                     enrollmentPreview!.enrollmentdetails!.id!,
                                     false,
-                                    true)
+                                    true,1)
                                 .then((value) {
                               if (value == 200) {
                                 showModalBottomSheet(
@@ -566,7 +566,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
           children: [
             CustomTextField(
               placeholder: 'Enter start date',
-              title: 'Enrollment start date',
+              title: 'Tenancy Enrollment start date',
               showSurfix: false,
               validator: birthDateValidator,
               texttype: TextInputType.datetime,
@@ -590,7 +590,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
             ),
             CustomTextField(
               placeholder: 'Bronze',
-              title: 'Enrollment plan',
+              title: 'Tenancy Enrollment plan',
               showSurfix: false,
               validator: (value) {
                 return '';

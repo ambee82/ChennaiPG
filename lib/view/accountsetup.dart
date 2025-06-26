@@ -228,18 +228,18 @@ class _AccountSetUpState extends State<AccountSetUp> {
 
       // _dobcontroller.text =
       //     widget.otpViewModal.otpResponse!.data.userDetails.dob;
-      DateTime parsedDate =
-          DateTime.parse(widget.otpViewModal.otpResponse!.data.userDetails.dob);
+      // DateTime parsedDate =
+      //     DateTime.parse(widget.otpViewModal.otpResponse!.data.userDetails.dob);
 
-      String formattedDate = DateFormat('dd | MM | yyyy').format(parsedDate);
-      _dobcontroller.text = formattedDate;
+      // String formattedDate = DateFormat('dd | MM | yyyy').format(parsedDate);
+      // _dobcontroller.text = formattedDate;
       // if (widget.otpViewModal.otpResponse?.data.userDetails.dob != null) {
 
       // }
       _phcontroller.text =
           widget.otpViewModal.otpResponse!.data.userDetails.mobileNo;
-      _pincodecontroller.text =
-          widget.otpViewModal.otpResponse!.data.userDetails.pincode;
+      // _pincodecontroller.text =
+      //     widget.otpViewModal.otpResponse!.data.userDetails.pincode;
     });
   }
 
@@ -414,7 +414,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
             children: [
               Container(
                 height: 40,
-                // width: 110,
+               // width: 110,
                 padding: EdgeInsets.symmetric(horizontal: 5),
                 decoration: BoxDecoration(
                   color: Colors.white,
@@ -432,7 +432,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                     // ),
                     SvgPicture.asset(
                        'assets/hovee Rent complete logo.svg',
-                      height: 60,
+                       height: 60,
                       width: 97,
                     ),
                   ],
@@ -440,6 +440,50 @@ class _AccountSetUpState extends State<AccountSetUp> {
               ),
             ],
           ),
+          // actions: [
+            // GestureDetector(
+            //   onTap: () {
+            //            if (widget.type == 1) {
+            //                Navigator.pushReplacement(
+            //                     context,
+            //                     MaterialPageRoute(
+            //                         builder: (context) => NewDashBoard(
+            //                               isRegistered: true,
+            //                               isTenant: true,
+            //                               isOwner: false,
+            //                             )));
+            //                 } else {
+            //                    Navigator.pushReplacement(
+            //                     context,
+            //                     MaterialPageRoute(
+            //                         builder: (context) => NewDashBoard(
+            //                               isRegistered: true,
+            //                               isTenant: false,
+            //                               isOwner: true,
+            //                             )));
+                             
+            //                 }
+            //   },
+            //   child: Padding(
+            //     padding: const EdgeInsets.all(10),
+            //     child: Row(
+            //       children: [
+            //         Text(
+            //           'Skip',
+            //           style: GoogleFonts.nunito(
+            //             fontSize: 16,
+            //             fontWeight: FontWeight.w600,
+            //             color: AppColors.secondary_color,
+            //           ),
+            //         ),
+            //         Icon(
+            //           Icons.skip_next_outlined,
+            //           color: AppColors.secondary_color,
+            //         ),
+            //       ],
+            //     ),
+            //             ),
+            // )],
         ),
         body: GestureDetector(
           onVerticalDragUpdate: (details) {
@@ -464,6 +508,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               child: Column(
+               // mainAxisAlignment: M.center,
                 children: [
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: 15),
@@ -484,328 +529,388 @@ class _AccountSetUpState extends State<AccountSetUp> {
                   if (currentIndex == 1)
                     Column(
                       children: [
-                        customSetUpField2(
-                          "First name",
-                          "Last name",
-                          setUpField(
-                            'John',
-                            false,
-                            MediaQuery.sizeOf(context).width * .42,
-                            "chandru",
-                            _firstNamecontroller,
-                            false,
-                            TextInputType.name,
-                            null,
-                            null,
-                            true,
-                            false,
-                            false,
-                          ),
-                          setUpField(
-                            'Cena',
-                            false,
-                            MediaQuery.sizeOf(context).width * .42,
-                            "chandru",
-                            _secondNamecontroller,
-                            false,
-                            TextInputType.name,
-                            null,
-                            null,
-                            true,
-                            false,
-                            false,
-                          ),
-                        ),
-                        customSetUpField1(
-                          'Email ID',
-                          setUpField(
-                              'johncena@gmail.com',
-                              googlenumberLoader ?? false,
-                              MediaQuery.sizeOf(context).width,
-                              "chandru",
-                              _emailcontroller,
-                              false,
-                              TextInputType.name,
-                              null,
-                              Validators.emailValidator,
-                              false,
-                              false,
-                              true),
-                        ),
-                        customSetUpField1(
-                            'Date of birth',
-                            CustomField(
-                                title: 'enter state',
-                                readOnly: true,
-                                width: MediaQuery.sizeOf(context).width,
-                                initialValue: _dobcontroller.text,
-                                controller: _dobcontroller,
-                                isSuffix: true,
-                                textType: TextInputType.number,
-                                maxLength: null,
-                                validator: Validators.birthDateValidatorSignup)
-                            // setUpField(
-                            //     '12/12/2023',
-                            //     false,
-                            //     MediaQuery.sizeOf(context).width,
-                            //     "chandru",
-                            //     _dobcontroller,
-                            //     true,
-                            //     TextInputType.number,
-                            //     null,
-                            //     Validators.birthDateValidator),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            customSetUpField1(
+                              "First name",
+                              
+                              setUpField(
+                                'John',
+                                false,
+                                MediaQuery.sizeOf(context).width,
+                                "chandru",
+                                _firstNamecontroller,
+                                false,
+                                TextInputType.name,
+                                null,
+                                null,
+                                true,
+                                false,
+                                false,
+                              ),
+                             
                             ),
-                        SizedBox(
-                          child: Column(
-                            children: [
-                              Container(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                             customSetUpField1(
+                            "Last name",
+                             setUpField(
+                                'Cena',
+                                false,
+                                MediaQuery.sizeOf(context).width,
+                                "chandru",
+                                _secondNamecontroller,
+                                false,
+                                TextInputType.name,
+                                null,
+                                null,
+                                true,
+                                false,
+                                false,
+                              ),
+                             ),
+                            customSetUpField1(
+                              'Email ID',
+                              setUpField(
+                                  'johncena@gmail.com',
+                                  googlenumberLoader ?? false,
+                                  MediaQuery.sizeOf(context).width,
+                                  "chandru",
+                                  _emailcontroller,
+                                  false,
+                                  TextInputType.name,
+                                  null,
+                                  Validators.emailValidator,
+                                  false,
+                                  false,
+                                  true),
+                            ),
+                            // customSetUpField1(
+                            //     'Date of birth',
+                            //     CustomField(
+                            //         title: 'enter state',
+                            //         readOnly: true,
+                            //         width: MediaQuery.sizeOf(context).width,
+                            //         initialValue: _dobcontroller.text,
+                            //         controller: _dobcontroller,
+                            //         isSuffix: true,
+                            //         textType: TextInputType.number,
+                            //         maxLength: null,
+                            //         validator: Validators.birthDateValidatorSignup)
+                            //     // setUpField(
+                            //     //     '12/12/2023',
+                            //     //     false,
+                            //     //     MediaQuery.sizeOf(context).width,
+                            //     //     "chandru",
+                            //     //     _dobcontroller,
+                            //     //     true,
+                            //     //     TextInputType.number,
+                            //     //     null,
+                            //     //     Validators.birthDateValidator),
+                            //     ),
+                            SizedBox(
+                              child: Column(
+                                children: [
+                                  Container(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Text(
-                                          "Phone no",
-                                         style: AppTextStyles.inputForm,
-                                        ),
-                                        Text(
-                                          "*",
-                                          style: GoogleFonts.nunito(
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 15.px,
-                                              color: Colors.red),
+                                        Row(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "Phone number",
+                                             style: AppTextStyles.inputForm,
+                                            ),
+                                            Text(
+                                              "*",
+                                              style: GoogleFonts.nunito(
+                                                  fontWeight: FontWeight.w400,
+                                                  fontSize: 15.px,
+                                                  color: Colors.red),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
-                                  ],
-                                ),
-                              ),
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 10),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Stack(
-                                      alignment: Alignment.center,
+                                  ),
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 10),
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
-                                        Container(
-                                          width:
-                                              70, // Ensure the Container has a width
-                                          height:
-                                              46, // Make the height same as the parent SizedBox
-                                          decoration: BoxDecoration(
-                                            color:
-                                                Colors.black.withOpacity(0.1),
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
+                                        Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Container(
+                                              width:
+                                                  70, // Ensure the Container has a width
+                                              height:
+                                                  46, // Make the height same as the parent SizedBox
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    Colors.black.withOpacity(0.1),
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                            ),
+                                            CountryCodePicker(
+                                              onChanged: print,
+                                              countryList: country_codes,
+                                              initialSelection:
+                                                  'IN', // Changed to 'IN' for India
+                                              favorite: [
+                                                '+91'
+                                              ], // Added '+91' for India as favorite
+                                              showCountryOnly: false,
+                                              showOnlyCountryWhenClosed: false,
+                                              alignLeft: false,
+                                              showFlag: false,
+                                              padding: EdgeInsets.all(
+                                                  0), // Add padding if needed
+                                              textStyle: TextStyle(
+                                                  color: Colors
+                                                      .black), // Adjust text style if needed
+                                            ),
+                                          ],
+                                        ),
+                                        SizedBox(
+                                          width: 4,
+                                        ),
+                                        Expanded(
+                                          // Use Expanded to fill the remaining space
+                                          // child: MyNewTextField(
+                                          //   isMobile: true,
+                                          //   placeholder: "",
+                                          //   textEditingController: _phcontroller,
+                                          //   validator: Validators.phoneValidator,
+                                          //   maxLength: 10,
+                                          //   texttype: TextInputType.number,
+                                          //   showSurfix: false,
+                                          //   fillcolor: Colors.black.withOpacity(0.1),
+                                          //   borderRadius: 8,
+                                          // ),
+                        
+                                          child: customSetUpField1(
+                                            '',
+                                            setUpField(
+                                                '000',
+                                                googlenumberLoader ?? false,
+                                                MediaQuery.sizeOf(context).width,
+                                                "00000",
+                                                _phcontroller,
+                                                false,
+                                                TextInputType.number,
+                                                10,
+                                                Validators.phoneValidator,
+                                                false,
+                                                true,
+                                                false,
+                                                verticalPadding: 0,
+                                                isGoogleSignin:
+                                                    widget.isGoogleLogin ?? false),
                                           ),
                                         ),
-                                        CountryCodePicker(
-                                          onChanged: print,
-                                          countryList: country_codes,
-                                          initialSelection:
-                                              'IN', // Changed to 'IN' for India
-                                          favorite: [
-                                            '+91'
-                                          ], // Added '+91' for India as favorite
-                                          showCountryOnly: false,
-                                          showOnlyCountryWhenClosed: false,
-                                          alignLeft: false,
-                                          showFlag: false,
-                                          padding: EdgeInsets.all(
-                                              0), // Add padding if needed
-                                          textStyle: TextStyle(
-                                              color: Colors
-                                                  .black), // Adjust text style if needed
-                                        ),
                                       ],
                                     ),
-                                    SizedBox(
-                                      width: 4,
-                                    ),
-                                    Expanded(
-                                      // Use Expanded to fill the remaining space
-                                      // child: MyNewTextField(
-                                      //   isMobile: true,
-                                      //   placeholder: "",
-                                      //   textEditingController: _phcontroller,
-                                      //   validator: Validators.phoneValidator,
-                                      //   maxLength: 10,
-                                      //   texttype: TextInputType.number,
-                                      //   showSurfix: false,
-                                      //   fillcolor: Colors.black.withOpacity(0.1),
-                                      //   borderRadius: 8,
-                                      // ),
-
-                                      child: customSetUpField1(
-                                        '',
-                                        setUpField(
-                                            '000',
-                                            googlenumberLoader ?? false,
-                                            MediaQuery.sizeOf(context).width,
-                                            "00000",
-                                            _phcontroller,
-                                            false,
-                                            TextInputType.number,
-                                            10,
-                                            Validators.phoneValidator,
-                                            false,
-                                            true,
-                                            false,
-                                            verticalPadding: 0,
-                                            isGoogleSignin:
-                                                widget.isGoogleLogin ?? false),
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-                        // customSetUpField1(
-                        //   'Phone no',
-                        //   setUpField(
-                        //       '1234567890',
-                        //       false,
-                        //       MediaQuery.sizeOf(context).width,
-                        //       "chandru",
-                        //       _phcontroller,
-                        //       false,
-                        //       TextInputType.number,
-                        //       10,
-                        //       Validators.phoneValidator,
-                        //       false,
-                        //       true,
-                        //       false),
-                        // ),
-                        customSetUpField1(
-                          'Pincode',
-                          setUpField(
-                              '123456',
-                              false,
-                              MediaQuery.sizeOf(context).width,
-                              "chandru",
-                              _pincodecontroller,
-                              false,
-                              TextInputType.number,
-                              6,
-                              Validators.pincodeValidator,
-                              false,
-                              true,
-                              false),
-                        ),
-
-                        //  Row(
-                        //    crossAxisAlignment: CrossAxisAlignment.start,
-                        //    mainAxisAlignment: MainAxisAlignment.start,
-                        //    children: [
-                        //      Checkbox(
-                        //        activeColor: AppColors.secondary_color,
-                        //        value: agreeNote,
-                        //        onChanged: (value) {
-                        //          setState(() {
-                        //            agreeNote = value;
-                        //            // widget.onchanged(value!);
-                        //          });
-                        //        },
-                        //      ),
-                        //      Padding(
-                        //        padding:
-                        //            const EdgeInsets.symmetric(vertical: 10.0),
-                        //        child: SizedBox(
-                        //          width: MediaQuery.of(context).size.width * 0.65,
-                        //          child: Text(
-                        //            'I allow to submit ID proof to update profile info',
-                        //            overflow: TextOverflow.clip,
-                        //            style: GoogleFonts.nunito(fontSize: 16),
-                        //          ),
-                        //        ),
-                        //      ),
-                        //    ],
-                        //  ),
-                        //    Visibility(
-                        //      visible: agreeNote!,
-                        //      child: Row(
-                        //       mainAxisAlignment: MainAxisAlignment.start,
-                        //        children: [
-                        //          Text('ID proof',
-                        //              style: GoogleFonts.nunito(
-                        //                  fontSize: 19.0,
-                        //                  color:
-                        //                      Color(0xFF000000).withOpacity(0.6),
-                        //                  fontWeight: FontWeight.w600)),
-                        //          Text('*',
-                        //              style: GoogleFonts.nunito(
-                        //                  fontSize: 18,
-                        //                  fontWeight: FontWeight.w600,
-                        //                  color: Colors.red.withOpacity(0.6))),
-                        //        ],
-                        //      ),
-                        //    ),
-                        //     Visibility(
-                        //       visible: agreeNote!,
-                        //       child: const SizedBox(height: 12)),
-                        //          Padding(
-                        //     padding: const EdgeInsets.symmetric(horizontal: 20),
-                        //     child: Visibility(
-                        //       visible: agreeNote!,
-                        // child: GovernmentIdDropdown(
-                        //   onSelectionChanged: (int id) {
-                        //     print('qwertyuiopasdfghjklzxcvbnm=====>${id}');
-                        //     setState(() {
-                        //       // widget.selectedID(id);
-                        //       _selectedID = id;
-                        //     });
-                        //   },
-                        // ),
-                        //     ),
-                        //   ),
-
-                        const SizedBox(height: 18),
-
-                        InkWell(
-                          onTap: () {
-                            _validatePersonal(context);
-                          },
-                          child: Container(
-                            width: MediaQuery.of(context).size.width,
-                            height: 60,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(8),
-                              color: AppColors.secondary_color,
                             ),
-                            child: Center(
-                                child: Text(
-                              'Next',
-                              style:AppTextStyles.buttonWhite16Bold
-                            )),
-                          ),
+                            // customSetUpField1(
+                            //   'Phone no',
+                            //   setUpField(
+                            //       '1234567890',
+                            //       false,
+                            //       MediaQuery.sizeOf(context).width,
+                            //       "chandru",
+                            //       _phcontroller,
+                            //       false,
+                            //       TextInputType.number,
+                            //       10,
+                            //       Validators.phoneValidator,
+                            //       false,
+                            //       true,
+                            //       false),
+                            // ),
+                            // customSetUpField1(
+                            //   'Pincode',
+                            //   setUpField(
+                            //       '123456',
+                            //       false,
+                            //       MediaQuery.sizeOf(context).width,
+                            //       "chandru",
+                            //       _pincodecontroller,
+                            //       false,
+                            //       TextInputType.number,
+                            //       6,
+                            //       Validators.pincodeValidator,
+                            //       false,
+                            //       true,
+                            //       false),
+                            // ),
+                        
+                            //  Row(
+                            //    crossAxisAlignment: CrossAxisAlignment.start,
+                            //    mainAxisAlignment: MainAxisAlignment.start,
+                            //    children: [
+                            //      Checkbox(
+                            //        activeColor: AppColors.secondary_color,
+                            //        value: agreeNote,
+                            //        onChanged: (value) {
+                            //          setState(() {
+                            //            agreeNote = value;
+                            //            // widget.onchanged(value!);
+                            //          });
+                            //        },
+                            //      ),
+                            //      Padding(
+                            //        padding:
+                            //            const EdgeInsets.symmetric(vertical: 10.0),
+                            //        child: SizedBox(
+                            //          width: MediaQuery.of(context).size.width * 0.65,
+                            //          child: Text(
+                            //            'I allow to submit ID proof to update profile info',
+                            //            overflow: TextOverflow.clip,
+                            //            style: GoogleFonts.nunito(fontSize: 16),
+                            //          ),
+                            //        ),
+                            //      ),
+                            //    ],
+                            //  ),
+                            //    Visibility(
+                            //      visible: agreeNote!,
+                            //      child: Row(
+                            //       mainAxisAlignment: MainAxisAlignment.start,
+                            //        children: [
+                            //          Text('ID proof',
+                            //              style: GoogleFonts.nunito(
+                            //                  fontSize: 19.0,
+                            //                  color:
+                            //                      Color(0xFF000000).withOpacity(0.6),
+                            //                  fontWeight: FontWeight.w600)),
+                            //          Text('*',
+                            //              style: GoogleFonts.nunito(
+                            //                  fontSize: 18,
+                            //                  fontWeight: FontWeight.w600,
+                            //                  color: Colors.red.withOpacity(0.6))),
+                            //        ],
+                            //      ),
+                            //    ),
+                            //     Visibility(
+                            //       visible: agreeNote!,
+                            //       child: const SizedBox(height: 12)),
+                            //          Padding(
+                            //     padding: const EdgeInsets.symmetric(horizontal: 20),
+                            //     child: Visibility(
+                            //       visible: agreeNote!,
+                            // child: GovernmentIdDropdown(
+                            //   onSelectionChanged: (int id) {
+                            //     print('qwertyuiopasdfghjklzxcvbnm=====>${id}');
+                            //     setState(() {
+                            //       // widget.selectedID(id);
+                            //       _selectedID = id;
+                            //     });
+                            //   },
+                            // ),
+                            //     ),
+                            //   ),
+                        
+                            const SizedBox(height: 18),
+                        
+                            InkWell(
+                              onTap: () {
+                                _validatePersonal(context);
+                              },
+                              child: Container(
+                                width: MediaQuery.of(context).size.width,
+                                height: 60,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: AppColors.secondary_color,
+                                ),
+                                child: Center(
+                                    child: Text(
+                                  'Next',
+                                  style:AppTextStyles.buttonWhite16Bold
+                                )),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 7,
+                            ),
+                           
+                        
+                            // TextField(
+                            //   decoration: InputDecoration(
+                            //       hintText: "testyu",
+                            //       labelText: "Label",
+                            //       border: OutlineInputBorder(),
+                            //       floatingLabelBehavior: FloatingLabelBehavior.auto),
+                            // )
+                          ],
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SizedBox(
-                          width: MediaQuery.sizeOf(context).width,
-                          child: Text(
-                            'Note: To receive offers, gifts, and services correctly, please enter the address as shown in your documents.',
-                            textAlign: TextAlign.left,
-                            style: AppTextStyles.notes,
-                          ),
-                        ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        // TextField(
-                        //   decoration: InputDecoration(
-                        //       hintText: "testyu",
-                        //       labelText: "Label",
-                        //       border: OutlineInputBorder(),
-                        //       floatingLabelBehavior: FloatingLabelBehavior.auto),
-                        // )
+                           Align(
+      alignment: Alignment.bottomCenter,
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: GestureDetector(
+          onTap: () {
+            if (widget.type == 1) {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => NewDashBoard(
+                    isRegistered: true,
+                    isTenant: true,
+                    isOwner: false,
+                  )));
+            } else {
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => NewDashBoard(
+                    isRegistered: true,
+                    isTenant: false,
+                    isOwner: true,
+                  )));
+            }
+          },
+          child: Container(
+            padding: EdgeInsets.all(10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Skip',
+                  style: GoogleFonts.nunito(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.secondary_color,
+                  ),
+                ),
+                SizedBox(width: 4),
+                Icon(
+                  Icons.skip_next_outlined,
+                  color: AppColors.secondary_color,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    ),
+        SizedBox(
+                              width: MediaQuery.sizeOf(context).width,
+                              child: Text(
+                                'Note: To receive offers, gifts, and services correctly, please enter the address as shown in your documents.',
+                                textAlign: TextAlign.left,
+                                style: AppTextStyles.notes,
+                              ),
+                            ),
+                           
                       ],
                     ),
                   if (currentIndex == 2)
@@ -1066,55 +1171,55 @@ class _AccountSetUpState extends State<AccountSetUp> {
                             //        false,
                             //     TextInputType.number,6,_dummyFunction),
                             ),
-                        customSetUpField1(
-                          'ID proof',
-                          Container(
-                            // height: 60,
-                            padding: EdgeInsets.only(top: 10),
-                            child: GovernmentIdDropdown(
-                              selectedId: _selectedID,
-                              fillcolor: Colors.black.withOpacity(0.1),
-                              onSelectionChanged: (int id) {
-                                setState(() {
-                                  // widget.selectedID(id);
-                                  _selectedID = id;
-                                });
-                              },
-                            ),
-                          ),
-                        ),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            Container(
-                              color: Colors.white,
-                              width: 30,
-                              child: Checkbox(
-                                activeColor: AppColors.secondary_color,
-                                value: agreeNote,
-                                onChanged: (value) {
-                                  setState(() {
-                                    agreeNote = value;
-                                    // widget.onchanged(value!);
-                                  });
-                                },
-                              ),
-                            ),
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(vertical: 10.0),
-                              child: SizedBox(
-                                width: MediaQuery.of(context).size.width * 0.65,
-                                child: Text(
-                                  'I confirm that the information provided matches my submitted ID.',
-                                  overflow: TextOverflow.clip,
-                                  style: AppTextStyles.loginWith,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                        // customSetUpField1(
+                        //   'ID proof',
+                        //   Container(
+                        //     // height: 60,
+                        //     padding: EdgeInsets.only(top: 10),
+                        //     child: GovernmentIdDropdown(
+                        //       selectedId: _selectedID,
+                        //       fillcolor: Colors.black.withOpacity(0.1),
+                        //       onSelectionChanged: (int id) {
+                        //         setState(() {
+                        //           // widget.selectedID(id);
+                        //           _selectedID = id;
+                        //         });
+                        //       },
+                        //     ),
+                        //   ),
+                        // ),
+                        // Row(
+                        //   crossAxisAlignment: CrossAxisAlignment.start,
+                        //   mainAxisAlignment: MainAxisAlignment.start,
+                        //   children: [
+                        //     Container(
+                        //       color: Colors.white,
+                        //       width: 30,
+                        //       child: Checkbox(
+                        //         activeColor: AppColors.secondary_color,
+                        //         value: agreeNote,
+                        //         onChanged: (value) {
+                        //           setState(() {
+                        //             agreeNote = value;
+                        //             // widget.onchanged(value!);
+                        //           });
+                        //         },
+                        //       ),
+                        //     ),
+                        //     Padding(
+                        //       padding:
+                        //           const EdgeInsets.symmetric(vertical: 10.0),
+                        //       child: SizedBox(
+                        //         width: MediaQuery.of(context).size.width * 0.65,
+                        //         child: Text(
+                        //           'I confirm that the information provided matches my submitted ID.',
+                        //           overflow: TextOverflow.clip,
+                        //           style: AppTextStyles.loginWith,
+                        //         ),
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),
                         SizedBox(
                           height: 10,
                         ),
@@ -1179,13 +1284,16 @@ class _AccountSetUpState extends State<AccountSetUp> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the first name");
     } else if (!lastNameIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the last name");
-    } else if (!dobIsValid) {
-      SnackBarUtils.showErrorSnackBar(context, "Please enter the DOB ");
-    } else if (Validators.birthDateValidatorSignup(_dobcontroller.text) !=
-        null) {
-      SnackBarUtils.showErrorSnackBar(context,
-          "${Validators.birthDateValidatorSignup(_dobcontroller.text)}");
-    } else if (!mobileIsValid) {
+    } 
+    // else if (!dobIsValid) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please enter the DOB ");
+    // } 
+    // else if (Validators.birthDateValidatorSignup(_dobcontroller.text) !=
+    //     null) {
+    //   SnackBarUtils.showErrorSnackBar(context,
+    //       "${Validators.birthDateValidatorSignup(_dobcontroller.text)}");
+    // } 
+    else if (!mobileIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the phone no");
     } else if (mobileIsValid && await checkPhone(_phcontroller.text)) {
       SnackBarUtils.showErrorSnackBar(
@@ -1194,12 +1302,15 @@ class _AccountSetUpState extends State<AccountSetUp> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the email ID");
     } else if (emailIsValid && await checkEmail(_emailcontroller.text)) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter a valid email");
-    } else if (_pincodecontroller.text.isEmpty) {
-      SnackBarUtils.showErrorSnackBar(context, "Please enter the pincode");
-    } else if (_pincodecontroller.text.length != 6) {
-      SnackBarUtils.showErrorSnackBar(
-          context, "Please enter the valid pincode"); //phoneValidator
-    } else if (widget.isGoogleLogin! &&
+    } 
+    // else if (_pincodecontroller.text.isEmpty) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please enter the pincode");
+    // } 
+    // else if (_pincodecontroller.text.length != 6) {
+    //   SnackBarUtils.showErrorSnackBar(
+    //       context, "Please enter the valid pincode"); //phoneValidator
+    // } 
+    else if (widget.isGoogleLogin! &&
        !isnumberVerified) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please verify the phone number");
@@ -1243,12 +1354,15 @@ class _AccountSetUpState extends State<AccountSetUp> {
     } else if (_controllerPincode.text.length != 6) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please enter the valid pincode"); //phoneValidator
-    } else if (_selectedID == 0) {
-      SnackBarUtils.showErrorSnackBar(context, "Please select the id proof");
-    } else if (!agreeNote!) {
-      SnackBarUtils.showErrorSnackBar(
-          context, "Please select the check box to proceed");
-    } else {
+    } 
+    // else if (_selectedID == 0) {
+    //   SnackBarUtils.showErrorSnackBar(context, "Please select the id proof");
+    // } 
+    // else if (!agreeNote!) {
+    //   SnackBarUtils.showErrorSnackBar(
+    //       context, "Please select the check box to proceed");
+    // } 
+    else {
       _updateAddress(context);
     }
   }
@@ -1286,8 +1400,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
               builder: (context) {
                 return CustomDialogBox(
                    isRegister: false,
-                    title1: 'Address added',
-                    title2: 'successfully!',
+                    title1: 'Address added successfully!',
+                    title2: '',
                     subtitle: 'subtitle',
                     btnName: 'Ok!',
                     onTap: () {
@@ -1470,7 +1584,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
           setState(() {
             _isValid = validator == null || validator(value) == null;
           });
-          controller.text = value;
+         // controller.text = value;
         },
         
         decoration: InputDecoration(

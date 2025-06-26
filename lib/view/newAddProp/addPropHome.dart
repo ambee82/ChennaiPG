@@ -454,10 +454,6 @@ class _AddPropHomeState extends State<AddPropHome> {
   }
 
   Future<bool> _onWillPop() async {
-    // print("aaaaaaaaaaaaaaaaaaaaaaaaaaaa1");
-    // print("current index===>${currentIndex}");
-    // print("widget.draftStep ===>${widget.draftStep}");
-    // print("aaaaaaaaaaaaaaaaaaaaaaaaaaaa2");
     if (currentIndex == 0) {
       return true; // If it's the first tab, navigate back
     } else {

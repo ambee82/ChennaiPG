@@ -303,7 +303,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['no_of_occupants_kids'] !=
                                     0)
                               NewPreviewField(
-                                title: "No Of Kids",
+                                title: "Children",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
                               ),
@@ -336,7 +336,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['dietary_preference'] !=
                                     "")
                               NewPreviewField(
-                                title: "Food Preference",
+                                title: "Food Type",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
                               ),
@@ -376,7 +376,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                             // ),
                             if (ratingDetailsResponse != null)
                               NewPreviewField(
-                                title: "Enrollment start date",
+                                title: "Tenancy Enrollment start date",
                                 value:
                                     "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['start_date'].toString()))}",
                               ),
@@ -386,7 +386,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                             //     Colors.white),
                             if (ratingDetailsResponse != null)
                               NewPreviewField(
-                                title: "Enrollment end date",
+                                title: "Tenancy Enrollment end date",
                                 value:
                                     "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['end_date']))}",
                               ),

@@ -94,19 +94,20 @@ class _RegisterFormState extends State<RegisterForm>
       return SingleChildScrollView(
         child: ConstrainedBox(
           constraints: BoxConstraints(
-            minHeight: MediaQuery.of(context).size.height * 0.8,
+            minHeight: MediaQuery.of(context).size.height * 0.7,
           ),
           child: Container(
             width: width * 0.9,
             height: height * 0.82,
-            //color: Colors.amber,
+            //height: 120,
+           // color: Colors.amber,
             child: Stack(
               children: [
                 Card(
                   elevation: 10.0,
                   child: Container(
                     width: width * 0.9,
-                    height: height * 0.78,
+                     height: height * 0.78,
                     decoration: BoxDecoration(
                       //color: Color(0XFFE9EEFF),
                       gradient: LinearGradient(
@@ -285,46 +286,46 @@ class _RegisterFormState extends State<RegisterForm>
                               showSurfix: false,
                             ),
                           ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 20),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Row(
-                                children: [
-                                  Text(
-                                    "Date of Birth",
-                                    style: AppTextStyles.inputForm,
-                                  ),
-                                  Text(
-                                    '*',
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.red.withOpacity(0.6),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: MyNewTextField(
-                              isMobile: false,
-                              placeholder: "",
-                              validator: Validators.birthDateValidatorSignup,
-                              textEditingController: widget.dobController,
-                              texttype: TextInputType.datetime,
-                              showSurfix: true,
-                              readOnly: true,
-                            ),
-                          ),
+                          // SizedBox(
+                          //   height: 10,
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.only(left: 20),
+                          //   child: Align(
+                          //     alignment: Alignment.centerLeft,
+                          //     child: Row(
+                          //       children: [
+                          //         Text(
+                          //           "Date of Birth",
+                          //           style: AppTextStyles.inputForm,
+                          //         ),
+                          //         Text(
+                          //           '*',
+                          //           style: GoogleFonts.nunito(
+                          //             fontSize: 18,
+                          //             fontWeight: FontWeight.w600,
+                          //             color: Colors.red.withOpacity(0.6),
+                          //           ),
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
+                          // SizedBox(
+                          //   height: 5,
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.symmetric(horizontal: 20),
+                          //   child: MyNewTextField(
+                          //     isMobile: false,
+                          //     placeholder: "",
+                          //     validator: Validators.birthDateValidatorSignup,
+                          //     textEditingController: widget.dobController,
+                          //     texttype: TextInputType.datetime,
+                          //     showSurfix: true,
+                          //     readOnly: true,
+                          //   ),
+                          // ),
                           SizedBox(
                             height: 10,
                           ),
@@ -415,192 +416,192 @@ class _RegisterFormState extends State<RegisterForm>
                               ),
                             ),
                           ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 20),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Row(
-                                children: [
-                                  Text(
-                                    "Email ID",
-                                    style: AppTextStyles.inputForm,
-                                  ),
-                                  Text(
-                                    '*',
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.red.withOpacity(0.6),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: MyNewTextField(
-                              isMobile: false,
-                              placeholder: "",
-                              validator: Validators.emailValidator,
-                              textEditingController: widget.emailController,
-                              texttype: TextInputType.emailAddress,
-                              showSurfix: false,
-                              doNotAllowSpecialChars: true,
-                            ),
-                          ),
-                          SizedBox(
-                            height: 10,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(left: 20),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: Row(
-                                children: [
-                                  Text(
-                                    "Pincode",
-                                    style: AppTextStyles.inputForm,
-                                  ),
-                                  Text('*',
-                                      style: GoogleFonts.nunito(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w600,
-                                          color: Colors.red.withOpacity(0.6))),
-                                ],
-                              ),
-                            ),
-                          ),
-                          SizedBox(
-                            height: 5,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: MyNewTextField(
-                              isMobile: true,
-                              placeholder: "",
-                              validator: Validators.pincodeValidator,
-                              textEditingController: widget.pincodeController,
-                              maxLength: 6,
-                              texttype: TextInputType.number,
-                              showSurfix: false,
-                            ),
-                          ),
-                            const SizedBox(height: 5),
-                          ///
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Container(
-                                 // color: Colors.black, 
-                                  width: 24,
-                                   height: 28,
-                                  child: Checkbox(
-                                    activeColor: AppColors.secondary_color,
-                                    side: WidgetStateBorderSide.resolveWith(
-                                      (Set<WidgetState> states) {
-                                        if (states
-                                            .contains(WidgetState.selected)) {
-                                          return BorderSide(
-                                              color: AppColors.secondary_color);
-                                        }
-                                        return BorderSide(
-                                            width: 1.5,
-                                            color:
-                                                Colors.grey.withOpacity(0.8));
-                                      },
-                                    ),
-                                    value: agreeNote,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        agreeNote = value;
-                                        widget.onchanged(value!);
-                                      });
-                                    },
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: 4,
-                                ),
-                                SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.7,
-                                  child: Text(
-                                    'I agree to share my ID for profile verification',
-                                    overflow: TextOverflow.clip,
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          agreeNote!
-                              ? Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 22),
-                                  child: Visibility(
-                                    visible: agreeNote!,
-                                    child: Align(
-                                      alignment: Alignment.topLeft,
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            'Select ID Proof',
-                                            style: AppTextStyles.inputForm,
-                                          ),
-                                          Text(
-                                            '*',
-                                            style: GoogleFonts.nunito(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w600,
-                                              color:
-                                                  Colors.red.withOpacity(0.6),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                )
-                              : SizedBox.shrink(),
-                          // SizedBox(width: 5,),
-                          agreeNote!
-                              ? Visibility(
-                                  visible: agreeNote!,
-                                  child: const SizedBox(height: 12),
-                                )
-                              : SizedBox.shrink(),
-                          agreeNote!
-                              ? Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 22),
-                                  child: Visibility(
-                                    visible: agreeNote!,
-                                    child: GovernmentIdDropdown(
-                                      onSelectionChanged: (int id) {
-                                        setState(() {
-                                          widget.selectedID(id);
-                                          _selectedID = id;
-                                        });
-                                      },
-                                    ),
-                                  ),
-                                )
-                              : SizedBox.shrink(),
+                          // SizedBox(
+                          //   height: 10,
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.only(left: 20),
+                          //   child: Align(
+                          //     alignment: Alignment.centerLeft,
+                          //     child: Row(
+                          //       children: [
+                          //         Text(
+                          //           "Email ID",
+                          //           style: AppTextStyles.inputForm,
+                          //         ),
+                          //         Text(
+                          //           '*',
+                          //           style: GoogleFonts.nunito(
+                          //             fontSize: 18,
+                          //             fontWeight: FontWeight.w600,
+                          //             color: Colors.red.withOpacity(0.6),
+                          //           ),
+                          //         ),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
+                          // SizedBox(
+                          //   height: 5,
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.symmetric(horizontal: 20),
+                          //   child: MyNewTextField(
+                          //     isMobile: false,
+                          //     placeholder: "",
+                          //     validator: Validators.emailValidator,
+                          //     textEditingController: widget.emailController,
+                          //     texttype: TextInputType.emailAddress,
+                          //     showSurfix: false,
+                          //     doNotAllowSpecialChars: true,
+                          //   ),
+                          // ),
+                          // SizedBox(
+                          //   height: 10,
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.only(left: 20),
+                          //   child: Align(
+                          //     alignment: Alignment.centerLeft,
+                          //     child: Row(
+                          //       children: [
+                          //         Text(
+                          //           "Pincode",
+                          //           style: AppTextStyles.inputForm,
+                          //         ),
+                          //         Text('*',
+                          //             style: GoogleFonts.nunito(
+                          //                 fontSize: 18,
+                          //                 fontWeight: FontWeight.w600,
+                          //                 color: Colors.red.withOpacity(0.6))),
+                          //       ],
+                          //     ),
+                          //   ),
+                          // ),
+                          // SizedBox(
+                          //   height: 5,
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.symmetric(horizontal: 20),
+                          //   child: MyNewTextField(
+                          //     isMobile: true,
+                          //     placeholder: "",
+                          //     validator: Validators.pincodeValidator,
+                          //     textEditingController: widget.pincodeController,
+                          //     maxLength: 6,
+                          //     texttype: TextInputType.number,
+                          //     showSurfix: false,
+                          //   ),
+                          // ),
+                          //   const SizedBox(height: 5),
+                          // ///
+                          // Padding(
+                          //   padding: const EdgeInsets.symmetric(horizontal: 15),
+                          //   child: Row(
+                          //     crossAxisAlignment: CrossAxisAlignment.center,
+                          //     children: [
+                          //       Container(
+                          //        // color: Colors.black, 
+                          //         width: 24,
+                          //          height: 28,
+                          //         child: Checkbox(
+                          //           activeColor: AppColors.secondary_color,
+                          //           side: WidgetStateBorderSide.resolveWith(
+                          //             (Set<WidgetState> states) {
+                          //               if (states
+                          //                   .contains(WidgetState.selected)) {
+                          //                 return BorderSide(
+                          //                     color: AppColors.secondary_color);
+                          //               }
+                          //               return BorderSide(
+                          //                   width: 1.5,
+                          //                   color:
+                          //                       Colors.grey.withOpacity(0.8));
+                          //             },
+                          //           ),
+                          //           value: agreeNote,
+                          //           onChanged: (value) {
+                          //             setState(() {
+                          //               agreeNote = value;
+                          //               widget.onchanged(value!);
+                          //             });
+                          //           },
+                          //         ),
+                          //       ),
+                          //       SizedBox(
+                          //         width: 4,
+                          //       ),
+                          //       SizedBox(
+                          //         width:
+                          //             MediaQuery.of(context).size.width * 0.7,
+                          //         child: Text(
+                          //           'I agree to share my ID for profile verification',
+                          //           overflow: TextOverflow.clip,
+                          //           style: GoogleFonts.nunito(
+                          //             fontSize: 12,
+                          //             fontWeight: FontWeight.w500,
+                          //             color: Colors.black,
+                          //           ),
+                          //         ),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+                          // agreeNote!
+                          //     ? Padding(
+                          //         padding: const EdgeInsets.symmetric(
+                          //             horizontal: 22),
+                          //         child: Visibility(
+                          //           visible: agreeNote!,
+                          //           child: Align(
+                          //             alignment: Alignment.topLeft,
+                          //             child: Row(
+                          //               children: [
+                          //                 Text(
+                          //                   'Select ID Proof',
+                          //                   style: AppTextStyles.inputForm,
+                          //                 ),
+                          //                 Text(
+                          //                   '*',
+                          //                   style: GoogleFonts.nunito(
+                          //                     fontSize: 18,
+                          //                     fontWeight: FontWeight.w600,
+                          //                     color:
+                          //                         Colors.red.withOpacity(0.6),
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             ),
+                          //           ),
+                          //         ),
+                          //       )
+                          //     : SizedBox.shrink(),
+                          // // SizedBox(width: 5,),
+                          // agreeNote!
+                          //     ? Visibility(
+                          //         visible: agreeNote!,
+                          //         child: const SizedBox(height: 12),
+                          //       )
+                          //     : SizedBox.shrink(),
+                          // agreeNote!
+                          //     ? Padding(
+                          //         padding: const EdgeInsets.symmetric(
+                          //             horizontal: 22),
+                          //         child: Visibility(
+                          //           visible: agreeNote!,
+                                    // child: GovernmentIdDropdown(
+                                    //   onSelectionChanged: (int id) {
+                                    //     setState(() {
+                                    //       widget.selectedID(id);
+                                    //       _selectedID = id;
+                                    //     });
+                                    //   },
+                                    // ),
+                          //         ),
+                          //       )
+                          //     : SizedBox.shrink(),
 
-                          const SizedBox(height: 5),
+                          const SizedBox(height: 8),
                           Padding(
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 15.0),

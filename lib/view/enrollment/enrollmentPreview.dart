@@ -319,7 +319,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                     ),
                     Center(
                       child: Text(
-                        "Enrollment preview",
+                        "Tenancy Enrollment preview",
                         style: AppTextStyles.subscriptionTitle1,
                       ),
                     ),
@@ -476,7 +476,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.noOfOccupantsKids !=
                             0)
                       NewPreviewField(
-                        title: 'No Of Kids',
+                        title: 'Children',
                         value:
                             "${widget.enrollmentData.verification!.noOfOccupantsKids}",
                       ),
@@ -548,15 +548,15 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                     NewPreviewField(
                       title: 'Address',
                       value:
-                          "${widget.enrollmentData.tenant!.address1},\n${widget.enrollmentData.tenant!.address2}, ${widget.enrollmentData.tenant!.city},\n${widget.enrollmentData.tenant!.state} - ${widget.enrollmentData.tenant!.pincode}",
+                          "${widget.enrollmentData.tenant!.address1},\n${widget.enrollmentData.tenant!.address2}, ${widget.enrollmentData.tenant!.city},\n${widget.enrollmentData.tenant!.state}",
                     ),
                     NewPreviewField(
-                      title: 'Enrollment start date',
+                      title: 'Tenancy Enrollment start date',
                       value:
                           "${DateFormat('dd-MM-yyyy').format(DateTime.parse(widget.enrollmentData.startDate!))}",
                     ),
                     NewPreviewField(
-                      title: 'Enrollment end date',
+                      title: 'Tenancy Enrollment end date',
                       value:
                           "${DateFormat('dd-MM-yyyy').format(DateTime.parse(widget.enrollmentData.endDate!))}",
                     ),
@@ -593,9 +593,9 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                           child: InkWell(
                             onTap: () {
                               Navigator.pop(context);
-                              widget.userType == 0
-                                  ? widget.onGenarateCode!()
-                                  : widget.onSubmitAcceptancecode!();
+                              // widget.userType == 0
+                              //     ? widget.onGenarateCode!():
+                                   widget.onSubmitAcceptancecode!();
                             },
                             child: Container(
                               width: 120,
@@ -637,7 +637,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               ),
                               child: Center(
                                 child: Text(
-                                  'Enter code',
+                                  'Accept',
                                   style: AppTextStyles.btnColor,
                                 ),
                               ),
@@ -739,7 +739,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               ),
                               child: Center(
                                 child: Text(
-                                  'Enter code',
+                                  'Accept',
                                   style: AppTextStyles.btnColor,
                                 ),
                               ),
@@ -769,7 +769,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               ),
                               child: Center(
                                 child: Text(
-                                  'Resent',
+                                  'Re-request',
                                   style: AppTextStyles.btnColor,
                                 ),
                               ),
@@ -967,7 +967,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
 
   void onGenerateCode() async {
     await WebService.onGenerateCodeOwner(
-            context, widget.enrollmentData.id!, false, false)
+            context, widget.enrollmentData.id!, false, false,1)
         .then((value) {
       if (value == 200) {
         showModalBottomSheet(

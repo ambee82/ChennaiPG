@@ -1,22 +1,30 @@
 import 'dart:convert';
 
+import 'package:ai_barcode_scanner/ai_barcode_scanner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/addEnrollResponseModal.dart';
+import 'package:who_we/modal/tenantMyEnrollmentsModal.dart' show Enrolling;
 import 'package:who_we/modal/verificationModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
+import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/newVerifyContainer.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
+import 'package:who_we/view/new_enrollment_preview.dart';
+import 'package:who_we/view/profile.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import '../utils/buttonUtils.dart';
@@ -86,6 +94,29 @@ class _VerificationTenantListScreenState
   Future<Verificationlist>? _verificationFuture;
   Map<String, dynamic> verificationCount = {};
   late List<bool> selectedStatuses;
+ // late TextEditingController _selectedRoommCategoryType;
+ Pending? verificationItemList;
+   final _dateFormatter = MaskTextInputFormatter(
+    mask: '## | ## | ####',
+    type: MaskAutoCompletionType.eager,
+    filter: {"#": RegExp(r'[0-9]')},
+  );
+
+  static String? birthDateValidator(String? value) {
+    print("value getting====>${value}");
+    if (value == null || value.isEmpty) {
+      return 'Date is required';
+    }
+
+  }
+
+   void _handleCheckboxChanged(bool value) {
+    setState(() {
+      _isChecked = value;
+    });
+  }
+
+  
   @override
   void initState() {
     super.initState();
@@ -139,6 +170,7 @@ class _VerificationTenantListScreenState
     _startDate.dispose();
     _endDate.dispose();
     _planType.dispose();
+    _selectedRoomCategoryType.dispose();
     super.dispose();
   }
 
@@ -445,6 +477,16 @@ class _VerificationTenantListScreenState
     );
   }
 
+   checkEnrolled(List<Enrolling> enrollmentList, int? verification_id) {
+    if (enrollmentList.length == 0) return false;
+
+    for (int i = 0; i < enrollmentList.length; i++) {
+      if (enrollmentList[i].verificationId == verification_id &&
+          enrollmentList[i].status! > 0) return true;
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -636,14 +678,15 @@ class _VerificationTenantListScreenState
                                     NeverScrollableScrollPhysics(), // Prevent inner scrolling
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
-                                  var verificationItem = currentList[index];
-
+                                final   verificationItem = currentList[index];
+                               verificationItemList =verificationItem;
+                                
                                   return VerifyContainer(
                                     onViewPropertyInfo: () {
                                       Get.to(
                                         PropertyDetails(
                                             next: true,
-                                            propertyId: verificationItem
+                                            propertyId: verificationItem!
                                                 .verification!.propertyId!,
                                             userType: 1,
                                             rating: 0.toString()),
@@ -653,15 +696,17 @@ class _VerificationTenantListScreenState
                                       );
                                     },
                                     title: "",
-                                    verification: verificationItem,
+                                    verification: verificationItem!,
                                     tenant: true,
-                                    isResubmit: verificationItem
+                                    isResubmit: verificationItem!
                                         .verification!.rejectReason.isNotEmpty,
-                                    reSubmitInfo: verificationItem
+                                    reSubmitInfo: verificationItem!
                                         .verification!.resubmitInfoList,
-                                    onTap: () => Get.to(
+                                    onTap: () =>           
+ Get.to(
                                       PropertyDetails(
-                                          propertyId: verificationItem
+                                          next: false,
+                                          propertyId: verificationItem!
                                               .verification!.propertyId!,
                                           userType: 1,
                                           rating: 0.toString()),
@@ -669,44 +714,83 @@ class _VerificationTenantListScreenState
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),
                                     ),
-                                    onEnroll: () => Get.to(
+                                    onEnroll: () => 
+                                    verificationItem!
+                                              .verification!.allowEnrollment==true?
+                                  
+                                      showAccountConfirmationDialog(
+              context: context,
+              title: 'Choose Enrollment Method',
+              content: "Please select how you'd like to proceed with enrollment",
+              onQrCodeSetup: () async {
+                 Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => AiBarcodeScanner(
+                        onDispose: () {
+                          debugPrint("Barcode scanner disposed!");
+                        },
+                        controller: MobileScannerController(
+                            detectionSpeed: DetectionSpeed.noDuplicates,
+                            facing: CameraFacing.back),
+                        onDetect: (p0) async {
+                          print("1234567890===>${p0.barcodes.first.rawValue}");
+                          await onscan(p0.barcodes.first.rawValue!, context);
+                          Navigator.pop(context);
+                         
+                        },
+                      ),
+                    ),
+                  );
+              },
+              onAccountSetup: () async {
+                  Get.to(
                                       PropertyDetails(
-                                          // onRefrence: () {
-                                          //   _verificationFuture =
-                                          //       getVerificationLists(
-                                          //           homeFilterIndex, tabIndex);
-                                          // },
                                           next: true,
-                                          propertyId: verificationItem
+                                          propertyId: verificationItem!
                                               .verification!.propertyId!,
                                           userType: 1,
                                           rating: 0.toString()),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),
-                                    ),
+                                    );
+              },
+            )
+                                    :  
+              //                       SnackBarUtils.showErrorSnackBar(
+              // context,  verificationItem
+              //                                 .verification!.allowEnrollmentReason!),
+                                                showDeleteConfirmationDialog(
+              context: context,
+              title: 'Enrollment restricted',
+              content:
+                  verificationItem!.verification!.allowEnrollmentReason!,
+              // onDelete: () async {
+              //    Navigator.of(context).pop(); 
+              // },
+            ),
                                     onResendVerification: () =>
                                         resendVerification(
-                                            verificationItem.verificationId!),
+                                            verificationItem!.verificationId!),
                                     onViewRejectionMessage: () => _showMessage(
-                                        verificationItem.verification!.status ==
+                                        verificationItem!.verification!.status ==
                                                     2 ||
-                                                verificationItem
+                                                verificationItem!
                                                         .verification!.status ==
                                                     0
                                             ? "Detail query"
                                             : "Rejected reason",
-                                        verificationItem
+                                        verificationItem!
                                             .verification!.rejectReason),
                                     onResubmitVerifiaction: () =>
                                         _verifyBottomModal(
                                             context,
-                                            verificationItem
+                                            verificationItem!
                                                 .verification!.propertyId!,
-                                            verificationItem.verification!
+                                            verificationItem!.verification!
                                                 .property!.category!,
-                                            verificationItem.verificationId!,
-                                            verificationItem.verification!
+                                            verificationItem!.verificationId!,
+                                            verificationItem!.verification!
                                                     .resubmitcount ??
                                                 0,
                                             tabIndex),
@@ -718,7 +802,7 @@ class _VerificationTenantListScreenState
                                             'Are you sure you want to delete this item?',
                                         onDelete: () {
                                           deleteVerification(
-                                              verificationItem.verificationId!,
+                                              verificationItem!.verificationId!,
                                               tabIndex,
                                               homeFilterIndex);
                                           // Your delete logic here
@@ -730,10 +814,10 @@ class _VerificationTenantListScreenState
                                         },
                                       );
                                     },
-                                    viewIcon: verificationItem.verification!
+                                    viewIcon: verificationItem!.verification!
                                             .property!.view_status ??
                                         false,
-                                    resubmitCount: verificationItem
+                                    resubmitCount: verificationItem!
                                             .verification!.resubmitcount ??
                                         0,
                                   );
@@ -1462,5 +1546,369 @@ class _VerificationTenantListScreenState
     });
 
     Navigator.pop(context);
+  }
+
+    static Future<void> showDeleteConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Container(
+                height: 50,
+                width: 80,
+                decoration: BoxDecoration(
+                    color: AppColors.primary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Oaky',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+     static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+    required VoidCallback onQrCodeSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                    onQrCodeSetup(); // Call the onDelete callback
+                  },
+                  child: Container(
+                    height: 50,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: AppColors.primary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        'QR Code',
+                        style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+                   InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 100,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Form Type',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+              ],
+            ),
+         
+          ],
+        );
+      },
+    );
+  }
+
+    static String convertDateString(String inputDate) {
+    DateFormat inputFormat = DateFormat('dd | MM | yyyy');
+    DateFormat outputFormat = DateFormat('yyyy-MM-dd');
+
+    DateTime dateTime = inputFormat.parse(inputDate);
+
+    String outputDate = outputFormat.format(dateTime);
+
+    return outputDate;
+  }
+
+  Future<void> onscan(String value, BuildContext scanContext) async {
+
+    print("Values getting from scanner: $value");
+
+    // Ensure URL parsing works correctly
+    try {
+      final uri = Uri.parse(value);
+      final segments = uri.pathSegments;
+
+      if (segments.length >= 6) {
+        final verificationId = segments[3].split('-')[1];
+        final acceptanceCode = segments[4].split('-')[1];
+        final userId = segments[5].split('-')[1];
+
+        print("verificationId===>: $verificationId");
+        print("acceptanceCode====>: $acceptanceCode");
+        print("userId>>>>>: $userId");
+        SharedPreferences prefs = await SharedPreferences.getInstance();
+
+        await prefs.remove("acceptance_code");
+        await prefs.setString('acceptance_code', acceptanceCode);
+
+        // Close the scanner screen
+        Navigator.pop(context);
+
+        // Show the bottom modal sheet with the enrollment form
+        await showModalBottomSheet(
+            isDismissible: true,
+            context: context,
+            isScrollControlled: true,
+            backgroundColor: Colors.transparent,
+            builder: (BuildContext context) {
+              return EnrollmentForm(
+                startDateController: _startDate,
+                endDateController: _endDate,
+                planTypeController: _planType,
+                dateFormatter: _dateFormatter,
+                dateValidator: birthDateValidator,
+                onCheckboxChanged: _handleCheckboxChanged,
+                onSubmit: () {
+                  if (_startDate.text == "") {
+                    SnackBarUtils.showErrorSnackBar(
+                        context, "Please select the start date");
+                  } else if (_endDate.text == "") {
+                    SnackBarUtils.showErrorSnackBar(
+                        context, "Please select the end date");
+                  } else if ( verificationItemList!.verification!.property!.category == "PG" &&
+                      _selectedRoomCategoryType.text.isEmpty) {
+                    SnackBarUtils.showErrorSnackBar(
+                        context, "Please select the Room type");
+                  } else {
+                    print("getting values===>${_startDate.text}");
+                    print("getting values===>${_endDate.text}");
+                    postEnrollment(
+                        context,
+                        _startDate.text,
+                        _endDate.text,
+                        int.parse("${verificationId}"),
+                        true,
+                        acceptanceCode,
+                       verificationItemList!.verification!.property!.category!,
+                        _selectedRoomCategoryType.text);
+                  }
+                },
+                isChecked: _isChecked,
+                verificationId: verificationItemList!.verification!.id,
+                profileImage: '',
+                profileName: '',
+                wowId: '',
+                ratings: 0.0,
+                userRated: '',
+                roomCategory: verificationItemList!.verification!.roomcategory!,
+                selectedRoomCategory: _selectedRoomCategoryType,
+                propertyCategory: verificationItemList!.verification!.property!.category,
+                resubmitCount: 0,
+              );
+            });
+      } else {
+        print("Error: Unexpected URI structure.");
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Unexpected URI structure.')));
+      }
+    } catch (e) {
+      print("Error parsing URI: $e");
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('Error parsing the QR code.')));
+    }
+  }
+
+
+  void postEnrollment(
+      BuildContext context,
+      String startDate,
+      endDate,
+      int verificationId,
+      bool isQR,
+      String acceptanceCode,
+      String propertryCategory,
+      String selectedRoomCategory) async {
+    print("valuesssgetting===>${propertryCategory}");
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    try {
+      final value = await WebService.addEnrollment(
+          context,
+          convertDateString(startDate),
+          convertDateString(endDate),
+          verificationId,
+          acceptanceCode,
+          isQR,
+          propertryCategory,
+          "",
+          selectedRoomCategory);
+      if (value is TenantEnrollResponse) {
+        await prefs
+            .setStringList("EnrollmentStartandEnddate", [startDate, endDate]);
+        showModalBottomSheet(
+          isDismissible: false,
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) {
+            return NewEnrollmentPreview(
+              onRefrence: () {},
+              qrFlow: isQR,
+              previewDetails: value,
+              userType: 1,
+              isHome: verificationItemList!.verification!.property!.category == "Home" ? true : false,
+              tenantProfile: "",
+              category: propertryCategory,
+              selectedRoomCatyegory: selectedRoomCategory,
+            );
+          },
+        );
+      } else if (value == 202) {
+        showModalBottomSheet(
+          isDismissible: false,
+          context: context,
+          isScrollControlled: true,
+          backgroundColor: Colors.transparent,
+          builder: (context) {
+            return Container(
+              padding: EdgeInsets.symmetric(
+                vertical: 20,
+                horizontal: 20,
+              ),
+              width: double.infinity,
+              height: 240,
+              decoration: BoxDecoration(
+                color: Colors.white,
+              ),
+              child: Column(
+                children: [
+                  Text(
+                    "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
+                    style: AppTextStyles.heading14BlackMedium,
+                  ),
+                  SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    height: 112,
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () async {
+                              //Navigator.pop(context);
+                              print("getting1234567890");
+                              bool? isAddressUpdated = await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      Profile(role: "Tenant", tabValue: 2),
+                                ),
+                              );
+                              if (isAddressUpdated!) {
+                                postEnrollment(
+                                    context,
+                                    startDate,
+                                    endDate,
+                                    verificationId,
+                                    isQR,
+                                    acceptanceCode,
+                                    propertryCategory,
+                                    selectedRoomCategory);
+                              }
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                  color: AppColors.primary_color,
+                                  borderRadius: BorderRadius.circular(12)),
+                              child: Center(
+                                child: Text(
+                                  'Change Address',
+                                  style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 20.px,
+                                      color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(
+                          height: 12,
+                        ),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              Navigator.pop(context);
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                  color: AppColors.primary_color,
+                                  borderRadius: BorderRadius.circular(12)),
+                              child: Center(
+                                child: Text(
+                                  'Cancel',
+                                 style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 20.px,
+                                      color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        );
+      } else {
+        print("unexpectedError");
+      }
+    } catch (e) {
+      print(e);
+    }
   }
 }

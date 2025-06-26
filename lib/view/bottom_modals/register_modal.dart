@@ -315,7 +315,7 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
                         SizedBox(
                           width: MediaQuery.of(context).size.width * 0.70,
                           child: Text(
-                            'I allow to submit ID proof to edit profile info',
+                            'I allow to submit ID type to edit profile info',
                             overflow: TextOverflow.clip,
                             style: GoogleFonts.nunito(fontSize: 16),
                           ),
@@ -327,7 +327,7 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
                       visible: _agreeNote,
                       child: Align(
                         alignment: Alignment.topLeft,
-                        child: Text('ID proof',
+                        child: Text('ID Type',
                             style: GoogleFonts.nunito(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,
@@ -538,7 +538,7 @@ class _GovernmentIdDropdownState extends State<GovernmentIdDropdown> {
         .toList();
 
     // Remove the "Select ID proof" item (based on name or ID)
-    proofs.removeWhere((item) => item.name == 'Select Id Proof');
+    proofs.removeWhere((item) => item.name == 'Select ID Type');
 
     setState(() {
       _governmentProofs = proofs;

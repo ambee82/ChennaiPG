@@ -377,7 +377,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
       String uniqueFileName =
           '${DateTime.now().millisecondsSinceEpoch}_$fileName';
       String fileType = fileName.split('.').last.toLowerCase();
-      String messageType = 'attachment';
+      String messageType = 'Attachment';
 
       // Determine storage path based on file type
       String storagePath = 'chat_attachments/${widget.chatId}/$uniqueFileName';

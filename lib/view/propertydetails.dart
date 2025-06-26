@@ -11,15 +11,18 @@ import 'package:icons_plus/icons_plus.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/addEnrollResponseModal.dart';
 import 'package:who_we/modal/nearByfacilityModal.dart';
+import 'package:who_we/modal/otpModal.dart';
 import 'package:who_we/modal/propertyDetailModal.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/modal/verificationModal.dart';
+import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
@@ -29,12 +32,14 @@ import 'package:who_we/utils/newListPropContainer.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:who_we/view/accountsetup.dart';
 import 'package:who_we/view/bottom_modals/verifyBottommodel.dart';
 import 'package:who_we/view/new_enrollment_preview.dart';
 import 'package:who_we/view/profile.dart';
 import 'package:who_we/view/property_listing.dart';
 import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/view/verification/verifyPersonalModal.dart';
+import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import '../widgets/360degreeImageCapture.dart';
 import 'package:share_plus/share_plus.dart';
@@ -102,6 +107,14 @@ class _PropertyDetailsState extends State<PropertyDetails>
 
   Map<String, List<PlaceInfo>> _placesCache = {};
 
+   bool isLoading = false;
+
+     String helpsupport = "";
+
+     ViewProfileResponse? viewprofile;
+
+     UserData? userDetails;
+
   static String? birthDateValidator(String? value) {
     print("value getting====>${value}");
     if (value == null || value.isEmpty) {
@@ -157,6 +170,36 @@ class _PropertyDetailsState extends State<PropertyDetails>
     _selectedRoommCategoryType = TextEditingController();
     getCurrentUserId();
     getPropertyDetail();
+    getViewProfileData();
+  }
+
+  Future<void> getViewProfileData() async {
+    setState(() {
+      isLoading = true;
+    });
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    String? user_details = await prefs.getString('user_details');
+     helpsupport = prefs.getString("help-and-support")! ?? "";
+    await WebService.viewProfile(context).then((value) {
+      setState(() {
+        viewprofile = value;
+
+        if (widget.verificationId != null && widget.verificationId != 0) {
+         // gettenantVerificationList();
+        } else {
+          isLoading = false;
+        }
+      });
+    });
+
+    if (user_details != null) {
+      setState(() {
+        userDetails = UserData.fromJson(jsonDecode(user_details));
+
+        // userDetails = Data.fromJson(jsonMap);
+      });
+    }
   }
 
   getCurrentUserId() async {
@@ -603,7 +646,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 width: 5,
                               ),
                               Text(
-                                "Enrollment fees",
+                                "Tenancy Enrollment fees",
                                 textAlign: TextAlign.left,
                                 style: AppTextStyles.heading16,
                               ),
@@ -764,9 +807,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
           resubmitText: false,
           onNext: () {
             Navigator.pop(context);
-            // ignore: invalid_use_of_protected_member
-            // print("context======${context.widget.debugDescribeChildren()}");
-            showModalBottomSheet(
+          // if (viewprofile!.data!.userdetails!.email != null && viewprofile!.data!.userdetails!.email!.trim().isNotEmpty) {
+               showModalBottomSheet(
               backgroundColor: Colors.transparent,
               context: contexts,
               isScrollControlled: true,
@@ -784,6 +826,33 @@ class _PropertyDetailsState extends State<PropertyDetails>
                 );
               },
             );
+  // Show bottom sheet
+// } else {
+  //SnackBarUtils.showErrorSnackBar(contexts, "Please account setup to continue.");
+  // final parentContext = Navigator.of(context, rootNavigator: true).context;
+  // showAccountConfirmationDialog(
+  //             context: parentContext,
+  //             title: 'Profile Setup Incomplete',
+  //             content:
+  //                 'Please complete your profile to continue',
+  //             onAccountSetup: () async {
+  //                Navigator.pushReplacement(
+  //                         parentContext,
+  //                         MaterialPageRoute(
+  //                             builder: (context) => AccountSetUp(
+  //                                   otpViewModal: Provider.of<OtpViewModal>(
+  //                                       parentContext,
+  //                                       listen: false),
+  //                                   type: 1,
+  //                                   isGoogleLogin:  false,
+  //                                   userData: {},
+
+  //                                 )));
+  //             },
+  //           );
+         
+//}
+            
           },
         );
       },
@@ -943,13 +1012,38 @@ class _PropertyDetailsState extends State<PropertyDetails>
           backgroundColor: const Color(0xffFF9E14),
         ),
         onPressed: () {
-          if (propertyDetail!.verificationLimit!.limitReached! == false) {
+         
+           if (viewprofile!.data!.userdetails!.email == null){
+              final parentContext = Navigator.of(context, rootNavigator: true).context;
+  showAccountConfirmationDialog(
+              context: parentContext,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          parentContext,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        parentContext,
+                                        listen: false),
+                                    type: 1,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );
+          }
+          else  if (propertyDetail!.verificationLimit!.limitReached! == false) {
             _verificationBottomModal(
               context,
               propertyDetail!.id,
               propertyDetail!.category,
             );
-          } else {
+          }
+           else {
   showDeleteConfirmationDialog(
               context: context,
               title: 'Choose a plan',
@@ -994,6 +1088,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
         onPressed: () {
           //  widget.next != null && widget.next! ?
          // Navigator.pop(context);
+
+                     widget.next != null && widget.next! ?
+
                         showModalBottomSheet(
                             isDismissible: true,
                             context: context,
@@ -1050,7 +1147,91 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 propertyCategory: propertyDetail!.category,
                                 resubmitCount: 0,
                               );
+                            })
+                            :                                     showAccountConfirmationDialog1(
+              context: context,
+              title: 'Choose Enrollment Method',
+              content: "Please select how you'd like to proceed with enrollment",
+              onQrCodeSetup: () async {
+                 Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (context) => AiBarcodeScanner(
+                        onDispose: () {
+                          debugPrint("Barcode scanner disposed!");
+                        },
+                        controller: MobileScannerController(
+                            detectionSpeed: DetectionSpeed.noDuplicates,
+                            facing: CameraFacing.back),
+                        onDetect: (p0) async {
+                          print("1234567890===>${p0.barcodes.first.rawValue}");
+                          await onscan(p0.barcodes.first.rawValue!, context);
+                          Navigator.pop(context);
+                         
+                        },
+                      ),
+                    ),
+                  );
+              },
+              onAccountSetup: () async {
+                showModalBottomSheet(
+                            isDismissible: true,
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (BuildContext context) {
+                              return EnrollmentForm(
+                                onRefrence: widget.onRefrence,
+                                startDateController: _startDate,
+                                endDateController: _endDate,
+                                planTypeController: _planType,
+                                dateFormatter: _dateFormatter,
+                                dateValidator: birthDateValidator,
+                                onCheckboxChanged: _handleCheckboxChanged,
+                                onSubmit: () {
+                                  if (_startDate.text == "") {
+                                    SnackBarUtils.showErrorSnackBar(context,
+                                        "Please select the start date");
+                                  } else if (_endDate.text == "") {
+                                    SnackBarUtils.showErrorSnackBar(
+                                        context, "Please select the end date");
+                                  } else if (propertyDetail!.category == "PG" &&
+                                      _selectedRoommCategoryType.text.isEmpty) {
+                                    SnackBarUtils.showErrorSnackBar(
+                                        context, "Please select the Room type");
+                                  } else {
+                                    if (propertyDetail!
+                                        .propertyVerifications.isNotEmpty)
+                                      postEnrollment(
+                                          context,
+                                          _startDate.text,
+                                          _endDate.text,
+                                          propertyDetail!
+                                              .propertyVerifications.first.id!,
+                                          false,
+                                          "",
+                                          propertyDetail!.category,
+                                          _selectedRoommCategoryType.text);
+                                  }
+                                },
+                                isChecked: _isChecked,
+                                verificationId: widget.verificationId,
+                                profileImage: '',
+                                profileName: '',
+                                wowId: '',
+                                ratings: 0.0,
+                                userRated: '',
+                                roomCategory:
+                                    propertyDetail!.roomCategory!.isNotEmpty
+                                        ? propertyDetail!.roomCategory!
+                                        : [],
+                                selectedRoomCategory:
+                                    _selectedRoommCategoryType,
+                                propertyCategory: propertyDetail!.category,
+                                resubmitCount: 0,
+                              );
                             });
+              },
+            );;
           //_verifyBottomModal(context);
         },
         child: Text(
@@ -1116,6 +1297,48 @@ class _PropertyDetailsState extends State<PropertyDetails>
                 child: Center(
                   child: Text(
                     'Upgrade Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+   static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Complete Now',
                     style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w500, color: Colors.white),
                   ),
@@ -2702,15 +2925,15 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                               color: Colors.black,
                                             ),
                                           ),
-                                          const SizedBox(height: 4),
-                                          Text(
-                                            "Mail: ${propertyDetail!.user!.email ?? ""}",
-                                            style: GoogleFonts.nunito(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w500,
-                                              color: Color(0xff262626),
-                                            ),
-                                          ),
+                                          // const SizedBox(height: 4),
+                                          // Text(
+                                          //   "Mail: ${propertyDetail!.user!.email ?? ""}",
+                                          //   style: GoogleFonts.nunito(
+                                          //     fontSize: 12,
+                                          //     fontWeight: FontWeight.w500,
+                                          //     color: Color(0xff262626),
+                                          //   ),
+                                          // ),
                                           const SizedBox(height: 2),
                                           Text(
                                             "Ph: +91${propertyDetail!.user!.mobileNo ?? ""}",
@@ -2723,6 +2946,17 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                         ],
                                       ),
                                     ),
+                                    IconButton(
+  icon: Image.asset(
+    'assets/whatsapp_images.png', // Use your WhatsApp icon asset
+    width: 30,
+    height: 30,
+  ),
+  onPressed: () {
+    _openWhatsAppChat('91${propertyDetail!.user!.mobileNo}');
+  },
+),
+
                                     ElevatedButton(
                                       onPressed: () {
                                         _makePhoneCall(
@@ -2907,7 +3141,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                           padding: EdgeInsets.symmetric(
                               horizontal: 15.0, vertical: 5.0),
                           child: Text(
-                            'Nearest public facilities',
+                            'Nearby facilities',
                             style: GoogleFonts.nunito(
                                 fontSize: 16.0, fontWeight: FontWeight.w600),
                           ),
@@ -3004,7 +3238,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 15.0, vertical: 5.0),
                                 child: Text(
-                                  'Facilities for Physically Challenged',
+                                  'Accessibility Features',
                                   style: AppTextStyles.properptyName,
                                 ),
                               ),
@@ -3099,7 +3333,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       ],
                                       color: Colors.orange.shade50),
                                   child: Text(
-                                    "${propertyDetail!.location.address}, ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
+                                    "${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
                                     style: GoogleFonts.nunito(
                                         color: Colors.black, fontSize: 12),
                                   ),
@@ -3145,17 +3379,18 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       //         propertyDetail!.propertyVerifications
                                       //                 .first.status ==
                                       //             1
-                                      // ? Text(
-                                      //     "${propertyDetail!.location.address}, ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
-                                      //     style: GoogleFonts.nunito(
-                                      //         color: Colors.black, fontSize: 12),
-                                      //   )
-                                      //     :
+                                      // ? 
                                       Text(
-                                    "${propertyDetail!.location.area}, ${propertyDetail!.location.city}",
-                                    style: GoogleFonts.nunito(
-                                        color: Colors.black, fontSize: 12),
-                                  ),
+                                          " ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
+                                          style: GoogleFonts.nunito(
+                                              color: Colors.black, fontSize: 12),
+                                        )
+                                      //     :
+                                  //     Text(
+                                  //   "${propertyDetail!.location.area}, ${propertyDetail!.location.city}",
+                                  //   style: GoogleFonts.nunito(
+                                  //       color: Colors.black, fontSize: 12),
+                                  // ),
                                 ),
                                 if (propertyDetail!.location.landmark != null &&
                                     propertyDetail!
@@ -3453,7 +3688,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
   }
 
   void _makePhoneCall(String number) async {
-    String phoneNumber = 'tel:+$number'; // Replace with your phone number
+    String phoneNumber = 'tel:+91$number'; // Replace with your phone number
     // ignore: deprecated_member_use
     if (await canLaunch(phoneNumber)) {
       // ignore: deprecated_member_use
@@ -3542,6 +3777,87 @@ class _PropertyDetailsState extends State<PropertyDetails>
       return category; // fallback to original if unrecognized
     }
   }
+
+  void _openWhatsAppChat(String phoneNumber) async {
+  final url = Uri.parse("https://wa.me/$phoneNumber");
+  if (await canLaunchUrl(url)) {
+    await launchUrl(url, mode: LaunchMode.externalApplication);
+  } else {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("Could not open WhatsApp")),
+    );
+  }
+}
+
+ static Future<void> showAccountConfirmationDialog1({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+    required VoidCallback onQrCodeSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop(); // Close the dialog
+                    onQrCodeSetup(); // Call the onDelete callback
+                  },
+                  child: Container(
+                    height: 50,
+                    width: 100,
+                    decoration: BoxDecoration(
+                        color: AppColors.primary_color,
+                        borderRadius: BorderRadius.circular(8)),
+                    child: Center(
+                      child: Text(
+                        'QR Code',
+                        style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500, color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ),
+                   InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 100,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Form Type',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+              ],
+            ),
+         
+          ],
+        );
+      },
+    );
+  }
+
 }
 
 class NewReviewContainer extends StatelessWidget {

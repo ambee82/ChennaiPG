@@ -57,7 +57,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
               Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                height: MediaQuery.sizeOf(context).height * 0.28,
+                height: MediaQuery.sizeOf(context).height * 0.26,
                 width: MediaQuery.sizeOf(context).width * 0.9,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -99,7 +99,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                           fontSize: 16,
                           fontWeight: FontWeight.w400),
                     ),
-                    const SizedBox(height: 30),
+                    const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: !widget.singleBtn
                           ? MainAxisAlignment.spaceBetween
@@ -113,18 +113,18 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                 : MediaQuery.sizeOf(context).width * 0.30,
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                color: widget.isLogin==null? Colors.white :AppColors.secondary_color,
+                                color:  AppColors.secondary_color ,
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(color:  AppColors.secondary_color)),
                             child: Center(
                               child: Text(
                                 widget.btnName,
-                                style: widget.isLogin==null?
+                                style: 
                                 GoogleFonts.nunito(
     fontWeight: FontWeight.w700,
     fontSize: 20,
-    color: AppColors.secondary_color,
-  ):AppTextStyles.dialogBtnName,
+    color: Colors.white,
+  )
                               ),
                             ),
                           ),

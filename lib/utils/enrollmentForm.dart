@@ -311,7 +311,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       child: Row(
                         children: [
                           Text(
-                            "Enrollment start date",
+                            "Tenancy Enrollment start date",
                             style: AppTextStyles.depositText,
                           ),
                           Text(
@@ -356,7 +356,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       child: Row(
                         children: [
                           Text(
-                            "Enrollment end date",
+                            "Tenancy Enrollment end date",
                             style: AppTextStyles.depositText,
                           ),
                           Text(
@@ -380,16 +380,50 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       readOnly: true,
                       isMobile: false,
                       placeholder: "Select a date",
-                      startDate: getStartDate(),
+                      startDate: getStartDate()?.add(Duration(days: 7)),
+
                       validator: Validators.birthDateValidator,
                       textEditingController: widget.endDateController,
                       texttype: TextInputType.datetime,
                       showSurfix: true,
                       toChanged: (value) {
-                        setState(() {
-                          widget.endDateController.text = value;
-                        });
-                      },
+  DateTime? startDate;
+  DateTime? selectedEndDate;
+
+  try {
+    startDate = DateTime.parse(widget.startDateController.text);
+    selectedEndDate = DateTime.parse(value);
+
+    final difference = selectedEndDate.difference(startDate).inDays;
+
+    if (difference >= 7) {
+      setState(() {
+        widget.endDateController.text = value;
+      });
+    } else {
+      // Show error (e.g., using a Snackbar or Toast)
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text("End date must be at least 7 days after start date"),
+          backgroundColor: Colors.red,
+        ),
+      );
+      // Clear invalid date if needed
+      setState(() {
+        widget.endDateController.clear();
+      });
+    }
+  } catch (e) {
+    // Handle format or null error
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text("Please select a valid start date first."),
+        backgroundColor: Colors.red,
+      ),
+    );
+  }
+},
+
                     ),
                   ),
                   SizedBox(

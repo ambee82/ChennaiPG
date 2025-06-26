@@ -170,6 +170,8 @@ class Verification {
     required this.resubmitInfoList,
     required this.resubmitcount,
     this.firstName, this.lastName,
+    required this.allowEnrollment,
+   this.allowEnrollmentReason
   });
 
   final int? id;
@@ -191,7 +193,7 @@ class Verification {
   final DateTime? updatedAt;
   final int? status;
   final String rejectReason;
-  final List<dynamic>? roomcategory;
+  final List<String>? roomcategory;
   final String? gender;
   final int? resubmitcount;
 
@@ -200,6 +202,8 @@ class Verification {
   final List<ResubmitInfo> resubmitInfoList;
   final User? user;
   final String? firstName,lastName;
+  final bool allowEnrollment;
+  final String? allowEnrollmentReason;
   factory Verification.fromJson(Map<String, dynamic> json) {
     return Verification(
         id: json["id"],
@@ -237,7 +241,9 @@ class Verification {
         gender: json["gender"] ?? "",
         resubmitcount: json["resubmit_count"] ?? "",
         firstName: json["first_name"] ?? "",
-        lastName: json["last_name"] ?? "");
+        lastName: json["last_name"] ?? "",
+        allowEnrollment: json["allow_enrollment"] ?? true,
+        allowEnrollmentReason: json["allow_enrollment_message"] ?? "");
   }
 
   Map<String, dynamic> toJson() => {
@@ -258,7 +264,8 @@ class Verification {
         "reject_reason": rejectReason,
         "property": property?.toJson(),
         "first_name": firstName,
-        "last_name": lastName
+        "last_name": lastName,
+        "allow_enrollment": allowEnrollment
       };
 }
 
@@ -796,3 +803,4 @@ class User {
         "longitude": longitude,
       };
 }
+

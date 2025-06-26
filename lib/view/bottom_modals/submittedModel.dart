@@ -453,7 +453,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
             Text(
               userType == 1
                   ? "You are successfully enrolled."
-                  : "Enrollment Form Accepted",
+                  : "Your Property is enrolled.",
               textAlign: TextAlign.center,
               style: AppTextStyles.headingMedium,
             ),
@@ -461,12 +461,12 @@ class EnrollSuccessPopUp extends StatelessWidget {
               SizedBox(
                 height: 15,
               ),
-            if (userType == 0)
-              Text(
-                "Note : We've sent a code to the tenant for confirmation.",
-                textAlign: TextAlign.center,
-                style: AppTextStyles.noteGrey14,
-              ),
+            // if (userType == 0)
+            //   Text(
+            //     "Note : We've sent a code to the tenant for confirmation.",
+            //     textAlign: TextAlign.center,
+            //     style: AppTextStyles.noteGrey14,
+            //   ),
             SizedBox(
               height: 15,
             ),

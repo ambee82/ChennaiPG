@@ -109,21 +109,6 @@ class _OnBoardingState extends State<OnBoarding> {
                           ),
                         ),
                       ),
-
-                      // SizedBox(
-                      //     height:
-                      //         ScreenUtils.calculateHeightPercentage(context, 12)
-                      //             .h),
-                      // SizedBox(
-                      //   height: 8,
-                      // ),
-
-                      // Text(
-                      //   splashList[_currentPage].subtext +" rent",
-                      //   textScaler: TextScaler.linear(1.1),
-                      //   style: GoogleFonts.nunito(fontWeight: FontWeight.w500),
-                      //   textAlign: TextAlign.center,
-                      // ),
                       SizedBox(
                           height:
                               ScreenUtils.calculateHeightPercentage(context, 16)

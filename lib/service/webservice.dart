@@ -266,9 +266,9 @@ class WebService {
       int governmentproof,
       BuildContext context,
       String pincodel) async {
-    DateTime parsedDate = DateFormat('dd | MM | yyyy').parse(dob);
+    // DateTime parsedDate = DateFormat('dd | MM | yyyy').parse(dob);
 
-    String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
+    // String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     try {
       var headers = {
@@ -280,13 +280,13 @@ class WebService {
             first_name.substring(0, 1).toUpperCase() + first_name.substring(1),
         "last_name":
             last_name.substring(0, 1).toUpperCase() + last_name.substring(1),
-        "dob": formattedDate,
+        //"dob": formattedDate,
         "mobile_no": mobile_no
             .replaceAll(RegExp(r'\+91|\(|\)'), '')
             .replaceAll(RegExp(r'\D'), '')
             .substring(0, 10),
         "email": email,
-        "pincode": pincode,
+        "pincode": pincodel,
         "governmentproof": governmentproof,
         "role": 1,
         "address1": address1,
@@ -294,13 +294,14 @@ class WebService {
         "city": city,
         "state": state,
         "country": country,
-        "pincode_l": pincodel
+        "pincode_l": pincodel,
       });
 
       final response = await http.post(Uri.parse('${baseUrl}addAddress'),
           body: data, headers: headers);
+           Logger().d("data==>${data}");
       Logger().d("data==>${response.body}");
-
+     
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
 
@@ -333,9 +334,9 @@ class WebService {
       int governmentproof,
       BuildContext context,
       bool whatsVerify) async {
-    DateTime parsedDate = DateFormat('dd | MM | yyyy').parse(dob);
+    // DateTime parsedDate = DateFormat('dd | MM | yyyy').parse(dob);
 
-    String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
+    // String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? fcmToken = await prefs.getString("FCM_TOKEN");
@@ -349,14 +350,14 @@ class WebService {
             first_name.substring(0, 1).toUpperCase() + first_name.substring(1),
         "last_name":
             last_name.substring(0, 1).toUpperCase() + last_name.substring(1),
-        "dob": formattedDate,
+       // "dob": '',
         "mobile_no": mobile_no
             .replaceAll(RegExp(r'\+91|\(|\)'), '')
             .replaceAll(RegExp(r'\D'), '')
             .substring(0, 10),
-        "email": email,
-        "pincode": pincode,
-        "governmentproof": governmentproof,
+        // "email": email,
+        // "pincode": pincode,
+        // "governmentproof": governmentproof,
         "terms_accepted": true,
         "w_verify": whatsVerify,
         if (fcmToken != null) "fcm_token": fcmToken
@@ -370,7 +371,8 @@ class WebService {
         final Map<String, dynamic> responseData = json.decode(response.body);
          Logger().d(responseData);
         return RegisterModal.fromJson(responseData);
-      } else {
+      }
+       else {
         final Map<String, dynamic> responseData = json.decode(response.body);
         final modal = ErrorResponse.fromJson(responseData);
         if (modal.message.email != null && modal.message.mobileNo != null) {
@@ -2035,7 +2037,7 @@ class WebService {
   }
 
   static Future<int> onGenerateCodeOwner(BuildContext context, int enrollmentId,
-      bool isResubmit, bool? isinitiated) async {
+      bool isResubmit, bool? isinitiated,int role,) async {
     // [bool? isResubmit= false,bool? isinitiated =  false]
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.remove("acceptance_code");
@@ -2048,8 +2050,9 @@ class WebService {
       "enrollment_id": enrollmentId,
       if (isResubmit) "resubmit": "resubmitted",
       if (isinitiated!) "initiated": "Initiated",
+    "submit_type": role == 2 ? "accept" : ""
     });
-
+   Logger().d(data);
     try {
       final response = await http.post(
           Uri.parse('${baseUrl}generateAcceptanceCode'),
@@ -2063,6 +2066,7 @@ class WebService {
         // acceptance_code
         // SnackBarUtils.showSuccessSnackBar(
         //     context, "You'll be notified on acceptance");
+       
         return response.statusCode;
       } else {
         final Map<String, dynamic> responseData = json.decode(response.body);
@@ -2218,7 +2222,7 @@ class WebService {
     };
     var data = json.encode(
         {"enrollment_id": enrollmentId, "acceptance_code": "$submitcode"});
-
+   Logger().d(data);  
     try {
       final response = await http.post(
           Uri.parse('${baseUrl}submitAcceptanceCode'),
@@ -2386,7 +2390,8 @@ class WebService {
     };
     var data = json.encode({
       "enrollment_id": enrollmentId,
-      if (isResubmit != null && isResubmit) "resubmit": "resubmitted"
+      if (isResubmit != null && isResubmit) "resubmit": "resubmitted",
+      //"submit_type": "accept"
     });
 
     try {

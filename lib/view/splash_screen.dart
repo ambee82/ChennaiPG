@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/view/authServiceScreen.dart';
 import 'package:who_we/view/onboarding_screen.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/widgets/gifController.dart';
@@ -155,14 +156,6 @@ class _SpalshState extends State<Spalsh> {
             .map((e) => e.toJson())
             .toList(); //tenantType
         String jsonSubscription = jsonEncode(plansMap);
-        // print('jsonSubscription=====123456=====>${jsonSubscription}');
-
-        // List<Map<String, dynamic>> faqCategories = appConfigResponse
-        //     .data.
-        //     .map((type) => type.toJson())
-        //     .toList(); //tenantType
-        // print('faqCategories===>${faqCategories[0]}');
-        // String faqListTypes = jsonEncode(faqCategories);
         List<Map<String, dynamic>> splashList =
             appConfigResponse.data.splash.map((type) => type.toJson()).toList();
              print('spalsh=====123456=====>${splashList.length}');
@@ -207,7 +200,15 @@ class _SpalshState extends State<Spalsh> {
     setState(() {
       _isLoading = false; // Set loading state to false when loading ends
     });
+    bool? isLogin = prefs.getBool("isLoggedIn");
 
+      if (isLogin != null && isLogin) {
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => AuthServiceScreen()),
+          (route) => false,
+        ); //SampleAuthCheck
+      } else
     Get.off(
       OnBoarding(),
       transition:

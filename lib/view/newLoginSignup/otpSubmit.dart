@@ -596,9 +596,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                               builder: (context) {
                                                 return CustomDialogBox(
                                                   isRegister: true,
-                                                    title1: 'Registered successfully!',
-                                                    title2: '',
-                                                    subtitle: 'Your hov ID has been sent to your email',
+                                                    title1: 'Registered',
+                                                    title2: 'successful!',
+                                                    subtitle: '',
                                                     btnName: 'Ok',
                                                     onTap: () {
                                                       Navigator.pop(context);
