@@ -198,7 +198,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
                       // _buildUserTypeSection(),
                       const SizedBox(height: 10),
                       Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           //_buildUserTypeSection(),
                           Row(

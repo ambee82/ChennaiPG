@@ -264,42 +264,71 @@ class _MyReviewsState extends State<MyReviews> {
               ),
 
               SizedBox(height: 8),
-            Container(
-              padding: EdgeInsets.all(7),
-              decoration: BoxDecoration(
-                border: Border.all(color: Color(0XFFADADAD)
-              //  AppColors.primary_color
-                ),
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: Text(
-                latestReview.category ?? "",
-                textScaleFactor: 1.0,
-                style: GoogleFonts.nunito(
+            // Container(
+            //   padding: EdgeInsets.all(7),
+            //   decoration: BoxDecoration(
+            //     border: Border.all(color: Color(0XFFADADAD)
+            //   //  AppColors.primary_color
+            //     ),
+            //     borderRadius: BorderRadius.circular(8),
+            //   ),
+            //   child: Text(
+            //     latestReview.category ?? "",
+            //     textScaleFactor: 1.0,
+            //     style: GoogleFonts.nunito(
+            //       fontWeight: FontWeight.bold,
+            //       color: Colors.black,
+            //       fontSize: 14,
+            //      // AppColors.primary_color,
+            //     ),
+            //   ),
+            // ),
+            // SizedBox(height: 15),
+            // ..._buildSubcategoryList(
+            //   latestReview.subcategory ?? [],
+            //   context,
+            // ),
+//             Container(
+//   padding: EdgeInsets.all(12),
+//   decoration: BoxDecoration(
+//     color: Color(0XFFF4F6FF),
+//    // border: Border.all(color: Colors.grey.shade300),
+//     borderRadius: BorderRadius.circular(8),
+//   ),
+//   child: Column(
+//     crossAxisAlignment: CrossAxisAlignment.start,
+//     children: _buildSubcategoryList(latestReview.subcategory ?? [], context),
+//   ),
+// ),
+
+Container(
+  padding: EdgeInsets.all(8),
+  decoration: BoxDecoration(
+    color: Color(0XFFF4F6FF),
+    borderRadius: BorderRadius.circular(8),
+  ),
+  child: Theme(
+    data: Theme.of(context).copyWith(dividerColor: Colors.transparent), // Removes lines
+    child: ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: EdgeInsets.only(top: 0),
+      initiallyExpanded: true, // optional
+      title: Text(
+        latestReview.category ?? "",
+        style: GoogleFonts.nunito(
                   fontWeight: FontWeight.bold,
                   color: Colors.black,
                   fontSize: 14,
                  // AppColors.primary_color,
                 ),
-              ),
-            ),
-            SizedBox(height: 15),
-            // ..._buildSubcategoryList(
-            //   latestReview.subcategory ?? [],
-            //   context,
-            // ),
-            Container(
-  padding: EdgeInsets.all(12),
-  decoration: BoxDecoration(
-    color: Color(0XFFF4F6FF),
-   // border: Border.all(color: Colors.grey.shade300),
-    borderRadius: BorderRadius.circular(8),
-  ),
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: _buildSubcategoryList(latestReview.subcategory ?? [], context),
+      ),
+      trailing: Icon(Icons.keyboard_arrow_up, color: Color(0XFF2E2E2E)), // matches the arrow in image
+      children: _buildSubcategoryList(latestReview.subcategory ?? [], context),
+    ),
   ),
 ),
+
+
 
           ]),
         ),
@@ -308,47 +337,40 @@ class _MyReviewsState extends State<MyReviews> {
   }
 
   List<Widget> _buildSubcategoryList(
-    List<String> subcategories,
-    BuildContext context,
-  ) {
-    return 
-    List.generate(
-      subcategories.length,
-      (index) => Padding(
-        padding: const EdgeInsets.symmetric(vertical: 5),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Icon(
-            //   Icons.check_circle,
-            //   color: AppColors.secondary_color,
-            //   size: 20,
-            // ),
-             Padding(
-               padding: const EdgeInsets.symmetric(vertical: 5),
-               child: SvgPicture.asset(
-                'assets/comments.svg',color: Color(0XFFD9D9D9),height: 18,),
-             ),
-            SizedBox(width: 6),
-            Flexible(
-              child: Text(
-                subcategories[index],
-                textScaleFactor: 1.1,
-                style: GoogleFonts.nunito(
-                  fontWeight: FontWeight.w500,
-                  color: Color(0XFF2E2E2E),
-                  fontSize: 14,
-                  //Colors.black.withOpacity(.5),
-                ),
+  List<String> subcategories,
+  BuildContext context,
+) {
+  return List.generate(
+    subcategories.length,
+    (index) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SvgPicture.asset(
+            'assets/comments.svg',
+            color: Color(0XFFD9D9D9),
+            height: 18,
+            width: 18,
+          ),
+          SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              subcategories[index],
+              style: GoogleFonts.nunito(
+                fontWeight: FontWeight.w500,
+                fontSize: 14,
+                color: Color(0XFF2E2E2E),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
+
+
 }
 
 //

@@ -1100,8 +1100,19 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                           ));
                                 },
                                 child: EnrollmentContainer(
-                                  onRejectPermanently: () => {
-                                    
+                                  onRejectPermanently: ()  async {
+                                                   String? reason =
+                                                await _showRejectionReasonDialog(
+                                              context,
+                                              3,
+                                              enrollmentItem.id!,
+                                            );
+                                            if (reason != null &&
+                                                reason.isNotEmpty) {
+                                              onRejection(2, enrollmentItem.id!,
+                                                  reason);
+                                            }
+                                         
                                   },
                                   onCallUser: (){
                                      showDialog(
@@ -1607,22 +1618,8 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                       },
                                     );
                                   },
-                                  onReject: () {
-                                    showModalBottomSheet(
-                                        // useRootNavigator: true,
-                                        barrierColor:
-                                            Colors.black.withOpacity(0.8),
-                                        context: context,
-                                        isScrollControlled: true,
-                                        shape: const RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.vertical(
-                                              top: Radius.circular(
-                                                  0.0)), // Set border radius
-                                        ),
-                                        builder: (BuildContext context) {
-                                          return RejectConfirmationModal(
-                                              onReject: () async {
-                                            String? reason =
+                                  onReject: () async {
+                                       String? reason =
                                                 await _showRejectionReasonDialog(
                                               context,
                                               1,
@@ -1634,20 +1631,46 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                               onRejection(1, enrollmentItem.id!,
                                                   reason);
                                             }
-                                          }, onRejectPermanently: () async {
-                                            String? reason =
-                                                await _showRejectionReasonDialog(
-                                              context,
-                                              3,
-                                              enrollmentItem.id!,
-                                            );
-                                            if (reason != null &&
-                                                reason.isNotEmpty) {
-                                              onRejection(2, enrollmentItem.id!,
-                                                  reason);
-                                            }
-                                          });
-                                        });
+                                    // showModalBottomSheet(
+                                    //     // useRootNavigator: true,
+                                    //     barrierColor:
+                                    //         Colors.black.withOpacity(0.8),
+                                    //     context: context,
+                                    //     isScrollControlled: true,
+                                    //     shape: const RoundedRectangleBorder(
+                                    //       borderRadius: BorderRadius.vertical(
+                                    //           top: Radius.circular(
+                                    //               0.0)), // Set border radius
+                                    //     ),
+                                    //     builder: (BuildContext context) {
+                                    //       return RejectConfirmationModal(
+                                    //           onReject: () async {
+                                    //         String? reason =
+                                    //             await _showRejectionReasonDialog(
+                                    //           context,
+                                    //           1,
+                                    //           enrollmentItem.id!,
+                                    //         );
+                                    //         print("reason==========>${reason}");
+                                    //         if (reason != null &&
+                                    //             reason.isNotEmpty) {
+                                    //           onRejection(1, enrollmentItem.id!,
+                                    //               reason);
+                                    //         }
+                                    //       }, onRejectPermanently: () async {
+                                          //   String? reason =
+                                          //       await _showRejectionReasonDialog(
+                                          //     context,
+                                          //     3,
+                                          //     enrollmentItem.id!,
+                                          //   );
+                                          //   if (reason != null &&
+                                          //       reason.isNotEmpty) {
+                                          //     onRejection(2, enrollmentItem.id!,
+                                          //         reason);
+                                          //   }
+                                          // });
+                                    //     });
                                   },
                                   onResubmit: () {
                                     DateTime startdate = DateTime.parse(

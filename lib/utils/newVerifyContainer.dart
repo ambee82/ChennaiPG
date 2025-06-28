@@ -33,7 +33,8 @@ class VerifyContainer extends StatefulWidget {
       required this.resubmitCount,
       this.onRejectPermanently,
       this.onViewPropertyInfo,
-      this.onCallUser});
+      this.onCallUser,
+      this.onViewTenantRatings});
 
   final bool tenant;
   final String title;
@@ -47,6 +48,7 @@ class VerifyContainer extends StatefulWidget {
   final Function()? onTap;
   final Function()? onRejectPermanently;
   final Function()? onViewPropertyInfo;
+  final Function()? onViewTenantRatings;
   final VoidCallback? onViewReson;
   final VoidCallback? onEnroll;
   final VoidCallback? onTenantEnroll;
@@ -928,7 +930,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                           // Tenant Info + Button
                           if (!widget.tenant)
                             Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 // Tenant info card
@@ -988,6 +990,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                 //const SizedBox(width: ),
                             
                                Column(
+                               // mainAxisAlignment: MainAxisAlignment.spaceAround,
                                  children: [
                                     _buildVisibilityButton(
                                     visible: widget.verification.verification!.status == 1,
@@ -999,6 +1002,29 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                         : 'Call Tenant',
                                     isPrimary: false,
                                   ),
+                                    if (!widget.tenant && widget.verification.verification!.status == 0)
+                                        GestureDetector(
+                                                                 onTap: () {
+                                                                 widget.onViewTenantRatings!();
+                                                                 },
+                                                                 child: Text(
+                                    "View Tenant Reviews",
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 12.0,
+                                      color: AppColors.secondary_color,
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                                                 ),
+                                                               ),
+                        //  _buildVisibilityButton(
+                        //             visible: !widget.tenant && widget.verification.verification!.status == 0,
+                        //             onTap: () {
+                        //               widget.onViewTenantRatings!();
+                        //             },
+                        //             text: 'View Tenant Ratings',
+                        //             isPrimary: false,
+                        //           ),
+                                                               SizedBox(height: 15),
                                    GestureDetector(
                                                                  onTap: () {
                                                                  widget.onViewPropertyInfo!();
@@ -1120,6 +1146,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                 ),
                               ],
                             ),
+                     
                         ],
                       ),
                     ),

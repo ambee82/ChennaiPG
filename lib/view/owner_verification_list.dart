@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ai_barcode_scanner/ai_barcode_scanner.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/route_manager.dart';
@@ -288,16 +289,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
   Future<Verificationlist> getVerificationLists(
       int navigatevalue, int tabvalue) async {
-    // setState(() {
-    //   tabIndex = tabvalue;
-    //   homeFilterIndex = navigatevalue;
-    //   commercialFilterIndex = navigatevalue;
-    //   pgFilterIndex = navigatevalue;
-    // });
-
-    // return await WebService.getVerificationListOwner();
-
-    var result = await getEnrollmentListWithRetry();
+    var result = await getEnrollmentList();
 
     // Update state once the result is available
     setState(() {
@@ -310,21 +302,34 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     return result;
   }
 
-  Future<Verificationlist> getEnrollmentListWithRetry(
-      {int retryCount = 3,
-      Duration retryDelay = const Duration(seconds: 2)}) async {
-    for (int attempt = 0; attempt < retryCount; attempt++) {
-      try {
-        return await WebService.getVerificationListOwner();
-      } catch (e) {
-        if (attempt == retryCount - 1) {
-          throw Exception("Max retry attempts reached");
-        }
-        await Future.delayed(retryDelay);
-      }
-    }
-    throw Exception("Failed after retrying");
+//   Future<Verificationlist> getEnrollmentListWithRetry(
+//       {int retryCount = 3,
+//       Duration retryDelay = const Duration(seconds: 2)}) async {
+// for (int attempt = 0; attempt < retryCount; attempt++) {
+//   try {
+//     print("Attempt ${attempt + 1}");
+//     return await WebService.getVerificationListOwner();
+//   } catch (e) {
+//     print("Error on attempt ${attempt + 1}: $e");
+//     if (attempt == retryCount - 1) {
+//       throw Exception("Max retry attempts reached");
+//     }
+//     await Future.delayed(retryDelay);
+//   }
+// }
+
+//     throw Exception("Failed after retrying");
+//   }
+
+Future<Verificationlist> getEnrollmentList() async {
+  try {
+    return await WebService.getVerificationListOwner();
+  } catch (e) {
+    print("❌ Error fetching verification list: $e");
+    throw Exception("Failed to fetch verification list");
   }
+}
+
 
   List<Pending> getFilteredVerificationList(
       Commercial verificationList, int filterIndex) {
@@ -545,10 +550,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     );
   }
 
-  void _refreshVerification() {
-    _verificationFuture = getVerificationLists(1, tabIndex);
-    setState(() {});
-  }
+
 
   Widget _buildGridOptions() {
     return GridView.builder(
@@ -792,6 +794,10 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                  final   verificationItem = currentList[index];
 
                                     return VerifyContainer(
+                                      onViewTenantRatings: () {
+                                        _showTeantRatingsBottomSheet(context, verificationItem.verification!);
+
+                                      },
                                       onCallUser: () async {
                                         //  _makePhoneCall(
                                         //   verificationItem.verification!.user!.mobileNo!);
@@ -2424,7 +2430,243 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     );
   }
 
-   
+
+void _showTeantRatingsBottomSheet(
+    BuildContext context, Verification ratingData) {
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.white,
+    builder: (context) {
+      return SizedBox(
+        //height: MediaQuery.of(context).size.height  ,
+        width: MediaQuery.of(context).size.width,
+        child: _buildAutoCategory(context, ratingData),
+      );
+    },
+  );
+}
+
+
+Widget _buildAutoCategory(
+  BuildContext context,
+  Verification tenantRatingData,
+) {
+  return IntrinsicHeight(
+    child: Padding(
+      padding: const EdgeInsets.all(10),
+      child: tenantRatingData.tenantRating!=null && tenantRatingData.tenantRating!=0?
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(height: 10),
+          Center(
+            child: Text(
+              "Ratings & Reviews",
+              style: AppTextStyles.submissionMessage,
+            ),
+          ),
+          SizedBox(height: 10),
+                   Row(
+            children: [
+              // Profile Image
+                        CircleAvatar(
+            backgroundColor: Colors.grey.withOpacity(0.75),
+             radius: 30,
+            child: CircleAvatar(
+       
+              backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+              child:tenantRatingData.user!.profileImages==null || tenantRatingData.user!.profileImages!.isEmpty
+                  ? Center(
+                      child: Icon(Icons.person, color: Colors.white),
+                    )
+                  : null,
+              backgroundImage:tenantRatingData.user!.profileImages!=null && tenantRatingData.user!.profileImages!.isNotEmpty
+                  ? CachedNetworkImageProvider("${tenantRatingData.user!.profileImages!}")
+                  : null,
+              radius: 30,
+            ),
+          ),
+              SizedBox(width: 12),
+      
+              // Name & ID & Ratings
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text("${tenantRatingData.user!.firstName!}",
+                        style: GoogleFonts.nunito(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black
+                        )),
+      //                     RichText(
+      //                     text: TextSpan(
+      //                       children: [
+      //                         TextSpan(
+      //                           text: "ID : ",
+      //                           style:GoogleFonts.nunito(
+      //   fontWeight: FontWeight.w400,
+      //   fontSize: 16,
+      //   color: Colors.black,
+      // )
+      //                         ),
+      //                         TextSpan(
+      //                           text: "${tenantRatingData.user!.whoweId!}",
+      //                               style: GoogleFonts.nunito(
+      //                     fontSize: 16,
+      //                     color: Colors.grey[600],
+      //                   )
+      //                         ),
+      //                       ],
+      //                     ),
+      //                   ),
+                    // Text("${widget.wowId}",
+                        // style: GoogleFonts.nunito(
+                        //   fontSize: 13,
+                        //   color: Colors.grey[600],
+                        // )),
+                  ],
+                ),
+              ),
+      
+              // Rating Box
+              Column(
+                children: [
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Row(
+                      children: [
+                        Text("${tenantRatingData.tenantRatingDetails?.rating}",
+                            style: TextStyle(color: Colors.white, fontSize: 14)),
+                        SizedBox(width: 4),
+                        Icon(Icons.star, color: Colors.white, size: 16),
+                      ],
+                    ),
+                  ),
+                   SizedBox(height: 8),
+                ],
+              ),
+             
+            ],
+          ),
+          SizedBox(height: 8),
+       RatingBarIndicator(
+        rating: (tenantRatingData.tenantRatingDetails?.rating ?? 0).toDouble(),
+        itemBuilder: (context, index) => const Icon(
+          Icons.star,
+          color: Colors.amber,
+        ),
+        itemCount: 5,
+        itemSize: 30.0,
+        direction: Axis.horizontal,
+      ),
+      
+          const SizedBox(height: 8),
+      
+          // Heading Text
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0XFFADADAD)),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              tenantRatingData.tenantRatingHeading!,
+              style: GoogleFonts.nunito(
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+                fontSize: 14,
+              ),
+            ),
+          ),
+          const SizedBox(height: 7),
+      
+          // Subcategories List
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0XFFF4F6FF),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _buildSubcategoryList(
+                tenantRatingData.tenantRatingSubcategories!,
+              ),
+            ),
+          ),
+          SizedBox(height: 15),
+          tenantRatingData.tenantRatingDetails!.reviews!=null && tenantRatingData.tenantRatingDetails!.reviews!=""?
+          Text('Comments',
+                 // textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+          fontSize: 18,
+          color: Colors.black,
+          fontWeight: FontWeight.w500,
+        )):SizedBox.shrink(),
+        tenantRatingData.tenantRatingDetails!.reviews!=null && tenantRatingData.tenantRatingDetails!.reviews!=""?
+          Container(
+                padding: EdgeInsets.symmetric(
+                    horizontal: MediaQuery.of(context).size.width * 0.04,
+                    vertical: MediaQuery.of(context).size.height * 0.02),
+                width: MediaQuery.of(context).size.width,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade200,
+                  borderRadius: BorderRadius.circular(12.0),
+                ),
+                child: Text(
+                  tenantRatingData.tenantRatingDetails!.reviews!,
+                  textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.w400, color: Colors.black),
+                ),
+              ):SizedBox.shrink(),
+      
+               SizedBox(height: 10),
+        ],
+      ):Center(child: Text('No reviews found',style: GoogleFonts.nunito(color: Colors.black,fontSize: 18,fontWeight: FontWeight.w500),)),
+    ),
+  );
+}
+
+List<Widget> _buildSubcategoryList(List<TenantRatingSubcategories> subcategories) {
+  return List.generate(
+    subcategories.length,
+    (index) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: SvgPicture.asset(
+              'assets/comments.svg',
+              color: const Color(0XFFD9D9D9),
+              height: 18,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              subcategories[index].subcategory!,
+              style: GoogleFonts.nunito(
+                fontWeight: FontWeight.w500,
+                color: const Color(0XFF2E2E2E),
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+
 }
 
 class VerificationContainer extends StatefulWidget {

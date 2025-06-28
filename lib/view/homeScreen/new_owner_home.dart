@@ -136,9 +136,9 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
         profileImage = value.data!.userdetails!.profileImages! ?? "";
         firstNmae = value.data!.userdetails!.firstName!;
         lastName = value.data!.userdetails!.lastName!;
-        email = value.data!.userdetails!.email!;
-        name = value.data!.userdetails!.firstName! +
-            " " ;
+        value.data!.userdetails!.email!=null?email=value.data!.userdetails!.email:"";
+        //        email = value.data!.userdetails!.email!;
+        name = value.data!.userdetails!.firstName!;
         wowId = value.data!.userdetails!.whoweId!;
         userCount = value.data!.userdetails!.userCount;
         overallRatings = value.data!.userdetails!.overallRating;

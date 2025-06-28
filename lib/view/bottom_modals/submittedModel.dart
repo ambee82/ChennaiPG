@@ -441,7 +441,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
               child: Lottie.network(
                   'https://lottie.host/92277dc8-2264-40cc-a4c3-3ebb5dab0aff/EHaXD5T2JY.json'),
             ),
-            if (userType == 1)
+           // if (userType == 1)
               Text(
                 'Congratulations!!!',
                 textAlign: TextAlign.center,

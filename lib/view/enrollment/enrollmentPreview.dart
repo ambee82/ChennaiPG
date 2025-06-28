@@ -710,7 +710,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                               ),
                               child: Center(
                                 child: Text(
-                                  'Resent',
+                                  'Re-request',
                                   style: AppTextStyles.btnColor,
                                 ),
                               ),

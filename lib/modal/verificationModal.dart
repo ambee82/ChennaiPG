@@ -171,7 +171,11 @@ class Verification {
     required this.resubmitcount,
     this.firstName, this.lastName,
     required this.allowEnrollment,
-   this.allowEnrollmentReason
+   this.allowEnrollmentReason,
+     this.tenantRating,
+    this.tenantRatingDetails,
+     this.tenantRatingSubcategories,
+     this.tenantRatingHeading,
   });
 
   final int? id;
@@ -204,6 +208,10 @@ class Verification {
   final String? firstName,lastName;
   final bool allowEnrollment;
   final String? allowEnrollmentReason;
+  int? tenantRating;
+  TenantRatingDetails? tenantRatingDetails;
+  List<TenantRatingSubcategories>? tenantRatingSubcategories;
+  String? tenantRatingHeading;
   factory Verification.fromJson(Map<String, dynamic> json) {
     return Verification(
         id: json["id"],
@@ -236,14 +244,28 @@ class Verification {
             ? []
             : List<ResubmitInfo>.from(
                 json["resubmitinfo"]!.map((x) => ResubmitInfo.fromJson(x))),
-        roomcategory:
-            json["room_category"] == null ? [] : json["room_category"],
+       roomcategory: json["room_category"] == null
+    ? []
+    : List<String>.from(json["room_category"].map((x) => x.toString())),
+
         gender: json["gender"] ?? "",
         resubmitcount: json["resubmit_count"] ?? "",
         firstName: json["first_name"] ?? "",
         lastName: json["last_name"] ?? "",
         allowEnrollment: json["allow_enrollment"] ?? true,
-        allowEnrollmentReason: json["allow_enrollment_message"] ?? "");
+        allowEnrollmentReason: json["allow_enrollment_message"] ?? "",
+        tenantRating: json["tenant_rating"] ?? 0,
+        tenantRatingDetails: json["tenant_rating_details"] == null
+            ? null
+            : TenantRatingDetails.fromJson(json["tenant_rating_details"]),
+        tenantRatingSubcategories: json["tenant_rating_subcategories"] == null
+            ? []
+            : List<TenantRatingSubcategories>.from(
+                json["tenant_rating_subcategories"]!
+                    .map((x) => TenantRatingSubcategories.fromJson(x))),
+        tenantRatingHeading: json["tenant_rating_heading"] ?? "",
+        );
+            
   }
 
   Map<String, dynamic> toJson() => {
@@ -265,7 +287,11 @@ class Verification {
         "property": property?.toJson(),
         "first_name": firstName,
         "last_name": lastName,
-        "allow_enrollment": allowEnrollment
+        "allow_enrollment": allowEnrollment,
+        'tenant_rating': tenantRating,
+        'tenant_rating_details': tenantRatingDetails?.toJson(),
+        'tenant_rating_subcategories': tenantRatingSubcategories,
+        'tenant_rating_heading': tenantRatingHeading
       };
 }
 
@@ -804,3 +830,51 @@ class User {
       };
 }
 
+
+
+class TenantRatingDetails {
+  num? rating;
+  String? reviews;
+
+  TenantRatingDetails({this.rating, this.reviews});
+
+  TenantRatingDetails.fromJson(Map<String, dynamic> json) {
+   rating = json['rating'] is num ? json['rating'] : null;
+    reviews = json['reviews'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['rating'] = this.rating;
+    data['reviews'] = this.reviews;
+    return data;
+  }
+}
+class TenantRatingSubcategories {
+  int? id;
+  int? categoryId;
+  String? subcategory;
+  int? points;
+  String? type;
+
+  TenantRatingSubcategories(
+      {this.id, this.categoryId, this.subcategory, this.points, this.type});
+
+  TenantRatingSubcategories.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    categoryId = json['category_id'];
+    subcategory = json['subcategory'];
+    points = json['points'];
+    type = json['type'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['category_id'] = this.categoryId;
+    data['subcategory'] = this.subcategory;
+    data['points'] = this.points;
+    data['type'] = this.type;
+    return data;
+  }
+}

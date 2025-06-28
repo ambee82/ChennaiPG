@@ -499,7 +499,21 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       context: context,
                                       builder: (context) => EnrollmentPreview(
                                         onSubmitAcceptancecode: () async {
-                                           final parentContext = Navigator.of(context, rootNavigator: true).context;
+                                       showModalBottomSheet(
+                                            // useRootNavigator: true,
+                                            barrierColor:
+                                                Colors.black.withOpacity(0.8),
+                                            context: context,
+                                            isScrollControlled: true,
+                                            shape: const RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                      0.0)), // Set border radius
+                                            ),
+                                            builder: (BuildContext context) {
+                                              return RemoveVerificationModal(
+                                                onAccept: () async {
+  final parentContext = Navigator.of(context, rootNavigator: true).context;
                                           int statuscode = await WebService
                                                   .submitAcceptanceCode(
                                                       parentContext,
@@ -652,6 +666,13 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   },
                                                 );
                                               };
+                                                },
+                                                isResend: currentList[index]
+                                                        .isCodeGenerated !=
+                                                    0,
+                                              );
+                                            });
+                                  
                                         },
                                         onReasonView: () {
                                           String rejectMsg =
@@ -787,33 +808,36 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                               });
                                         },
                                         onGenarateCode: () {
-                                          showModalBottomSheet(
-                                              // useRootNavigator: true,
-                                              barrierColor:
-                                                  Colors.black.withOpacity(0.8),
-                                              context: context,
-                                              isScrollControlled: true,
-                                              shape:
-                                                  const RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.vertical(
-                                                    top: Radius.circular(
-                                                        0.0)), // Set border radius
-                                              ),
-                                              builder: (BuildContext context) {
-                                                return RemoveVerificationModal(
-                                                  onAccept: () {
-                                                    onGenerateCode(
-                                                        currentList[index].id!,
-                                                        currentindex,
-                                                        currentList[index]
-                                                                .isCodeGenerated !=
-                                                            0);
-                                                  },
-                                                  isResend: currentList[index]
-                                                          .isCodeGenerated !=
-                                                      0,
-                                                );
-                                              });
+                                          // showModalBottomSheet(
+                                          //     // useRootNavigator: true,
+                                          //     barrierColor:
+                                          //         Colors.black.withOpacity(0.8),
+                                          //     context: context,
+                                          //     isScrollControlled: true,
+                                          //     shape:
+                                          //         const RoundedRectangleBorder(
+                                          //       borderRadius: BorderRadius.vertical(
+                                          //           top: Radius.circular(
+                                          //               0.0)), // Set border radius
+                                          //     ),
+                                          //     builder: (BuildContext context) {
+                                          //       return RemoveVerificationModal(
+                                          //         onAccept: () {
+                                          //           onGenerateCode(
+                                          //               currentList[index].id!,
+                                          //               currentindex,
+                                          //               currentList[index]
+                                          //                       .isCodeGenerated !=
+                                          //                   0);
+                                          //         },
+                                          //         isResend: currentList[index]
+                                          //                 .isCodeGenerated !=
+                                          //             0,
+                                          //       );
+                                          //     });
+                                          SnackBarUtils.showSuccessSnackBar(
+                                            context,
+                                            'Enrollment re-requested successfully!');
                                         },
                                         isResubmit: currentList[index]
                                             .rejectReason!.isNotEmpty,
@@ -962,9 +986,24 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                   },
                                   child: EnrollmentContainer(
                                      onSubmitAcceptancecode: () async {
-                                   int statuscode = await WebService
+                                           showModalBottomSheet(
+                                            // useRootNavigator: true,
+                                            barrierColor:
+                                                Colors.black.withOpacity(0.8),
+                                            context: context,
+                                            isScrollControlled: true,
+                                            shape: const RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.vertical(
+                                                  top: Radius.circular(
+                                                      0.0)), // Set border radius
+                                            ),
+                                            builder: (BuildContext context) {
+                                              return RemoveVerificationModal(
+                                                onAccept: () async {
+                                                      final parentContext = Navigator.of(context, rootNavigator: true).context;
+                                          int statuscode = await WebService
                                                   .submitAcceptanceCode(
-                                                      context,
+                                                      parentContext,
                                                      currentList[index].id!,
                                                       '');
                                               print(
@@ -978,7 +1017,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                         .withOpacity(
                                                       0.8,
                                                     ),
-                                                    context: context,
+                                                    context: parentContext,
                                                     isScrollControlled: true,
                                                     isDismissible: false,
                                                     enableDrag: false,
@@ -1005,7 +1044,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     "getting status code==>${"qwe"}");
                                                 showModalBottomSheet(
                                                   isDismissible: false,
-                                                  context: context,
+                                                  context: parentContext,
                                                   isScrollControlled: true,
                                                   backgroundColor:
                                                       Colors.transparent,
@@ -1114,6 +1153,13 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   },
                                                 );
                                               };
+                                                },
+                                                isResend: currentList[index]
+                                                        .isCodeGenerated !=
+                                                    0,
+                                              );
+                                            });
+                                  
                                      },
                                       onRejectPermanently: () async {
                                         String? reason =
@@ -1261,32 +1307,35 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         );
                                       },
                                       onGenarateCode: () {
-                                        showModalBottomSheet(
-                                            // useRootNavigator: true,
-                                            barrierColor:
-                                                Colors.black.withOpacity(0.8),
-                                            context: context,
-                                            isScrollControlled: true,
-                                            shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.vertical(
-                                                  top: Radius.circular(
-                                                      0.0)), // Set border radius
-                                            ),
-                                            builder: (BuildContext context) {
-                                              return RemoveVerificationModal(
-                                                onAccept: () {
-                                                  onGenerateCode(
-                                                      currentList[index].id!,
-                                                      currentindex,
-                                                      currentList[index]
-                                                              .isCodeGenerated !=
-                                                          0);
-                                                },
-                                                isResend: currentList[index]
-                                                        .isCodeGenerated !=
-                                                    0,
-                                              );
-                                            });
+                                        // showModalBottomSheet(
+                                        //     // useRootNavigator: true,
+                                        //     barrierColor:
+                                        //         Colors.black.withOpacity(0.8),
+                                        //     context: context,
+                                        //     isScrollControlled: true,
+                                        //     shape: const RoundedRectangleBorder(
+                                        //       borderRadius: BorderRadius.vertical(
+                                        //           top: Radius.circular(
+                                        //               0.0)), // Set border radius
+                                        //     ),
+                                        //     builder: (BuildContext context) {
+                                        //       return RemoveVerificationModal(
+                                        //         onAccept: () {
+                                        //           onGenerateCode(
+                                        //               currentList[index].id!,
+                                        //               currentindex,
+                                        //               currentList[index]
+                                        //                       .isCodeGenerated !=
+                                        //                   0);
+                                        //         },
+                                        //         isResend: currentList[index]
+                                        //                 .isCodeGenerated !=
+                                        //             0,
+                                        //       );
+                                        //     });
+                                        SnackBarUtils.showSuccessSnackBar(
+                                            context,
+                                            'Enrollment re-requested successfully!');
                                       },
                                       onResendEnrollment: () async {
                                         await WebService.resendEnrollmentTenant(

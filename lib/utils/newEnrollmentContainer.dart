@@ -1365,7 +1365,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 ? widget.onGenarateCode!
                                 : () {},
                             // width: 130,
-                            text: 'Resent',
+                            text: 'Re-request',
                             isPrimary: false,
                           ),
                         ],
@@ -1467,6 +1467,15 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     isPrimary: true,
                                   )
                                 : SizedBox.shrink(),
+                                 _buildVisibility(
+                                visible:   widget.enrollData.initiate_role == 1 &&
+                                            widget.enrollData.status == 1 &&
+                                            widget.roleType == 1,
+                                onTap: widget.onRejectPermanently!,
+                                text: 'Reject',
+                                isPrimary: true,
+                                width: 100,
+                              ),
                           ],
                         ),
                       )
