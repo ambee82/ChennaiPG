@@ -41,6 +41,7 @@ import 'package:who_we/modal/registerModal.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
 import 'package:who_we/modal/userPlanList.dart';
 import 'package:who_we/modal/verificationModal.dart';
+import 'package:who_we/modal/verification_autoFillList_model.dart';
 import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/utils/app_constance.dart';
@@ -3389,6 +3390,36 @@ static Future<bool> isLocationInDistrict(double lat, double lng, String district
   //   var response = await http.post(Uri.parse("${baseUrl}properties/search"),
   //       headers: headers, body: payload_data);
   // }
+
+
+static Future<VerificationAutoFillListModel> getSavedVerificationDetails(
+  BuildContext context,
+) async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  var headers = {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer ${prefs.getString('user_token')}'
+  };
+
+  try {
+    final response = await http.get(
+      Uri.parse('${baseUrl}autoFillList'),
+      headers: headers,
+    );
+
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> responseData = json.decode(response.body);
+
+      // ✅ Pass the full map, not responseData["data"]
+      return VerificationAutoFillListModel.fromJson(responseData);
+    } else {
+      throw Exception('Failed to fetch data: ${response.body}');
+    }
+  } catch (e) {
+    throw Exception('Failed to fetch data: $e');
+  }
+}
+
 }
 
 class HomePropertyPayload {
@@ -3542,4 +3573,6 @@ class PgPropertyPayload {
       "property_id": property_id,
     };
   }
+
+
 }

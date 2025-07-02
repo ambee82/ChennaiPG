@@ -835,18 +835,21 @@ class User {
 class TenantRatingDetails {
   num? rating;
   String? reviews;
+  String? date;
 
-  TenantRatingDetails({this.rating, this.reviews});
+  TenantRatingDetails({this.rating, this.reviews, this.date});
 
   TenantRatingDetails.fromJson(Map<String, dynamic> json) {
    rating = json['rating'] is num ? json['rating'] : null;
     reviews = json['reviews'];
+    date = json['created_at'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['rating'] = this.rating;
     data['reviews'] = this.reviews;
+    data['created_at'] = this.date;
     return data;
   }
 }

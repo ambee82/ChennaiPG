@@ -1116,7 +1116,25 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 )),
                           ),
                         ),
-                       
+                       InkWell(
+                          onTap: () {
+                            widget.onActivateProperty!();
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 4),
+                            child: Container(
+                                height: 45,
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color: AppColors.primary_color),
+                                child: Center(
+                                  child: Text('Go Live',
+                                      style: AppTextStyles.buttonWhite16Bold),
+                                )),
+                          ),
+                        ),
                       ]),
                 )
               : SizedBox.shrink()

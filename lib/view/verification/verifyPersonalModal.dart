@@ -12,6 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/otpModal.dart';
 import 'package:who_we/modal/savedVerificationDetailsModal.dart';
+import 'package:who_we/modal/verification_autoFillList_model.dart';
 import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -60,12 +61,14 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
   bool isLoading = false;
   VerificationlistS? savedverification;
   String helpsupport = "";
-
+  SavedVerificationData? savedVerificationData;
+   bool isLoading1 = false;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    getViewProfileData();
+    
+     getViewProfileData();
   }
 
   Future<void> getViewProfileData() async {
@@ -79,9 +82,10 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
     await WebService.viewProfile(context).then((value) {
       setState(() {
         viewprofile = value;
-
+ getSavedVerificationList();
         if (widget.verificationId != null && widget.verificationId != 0) {
           gettenantVerificationList();
+         
         } else {
           isLoading = false;
         }
@@ -115,6 +119,27 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
     }
   }
 
+    Future<void> getSavedVerificationList() async {
+    try {
+      setState(() {
+      isLoading1 = true;
+    });
+      await WebService.getSavedVerificationDetails(
+              context)
+          .then((value) {
+        setState(() {
+          savedVerificationData = value.data!;
+          isLoading1 = false;
+        });
+      });
+    } catch (e) {
+      setState(() {
+        isLoading1 = false;
+      });
+      print(e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -132,7 +157,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
               Radius.circular(8),
             ),
           ),
-          child: isLoading
+          child: isLoading 
               ? Center(
                   child: CustomLoader(),
                 )
@@ -245,6 +270,9 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                                       : null,
                                   resubmitCount: widget.resubmitCount,
                                   onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+                                  commercial: savedVerificationData!.commercial != null
+                                      ? savedVerificationData!.commercial
+                                      : null,
                                 );
                               },
                             );
@@ -278,6 +306,9 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                                       : null,
                                   resubmitCount: widget.resubmitCount,
                                   onReSubmitCalculation:()=> widget.isResubmit! ? widget.onResubmitCalculation!() : null,
+                                  savedVerificationData: savedVerificationData != null
+                                      ? savedVerificationData
+                                      : null,
                                 );
                               },
                             );

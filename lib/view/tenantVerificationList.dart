@@ -685,7 +685,10 @@ class _VerificationTenantListScreenState
                                     onViewPropertyInfo: () {
                                       Get.to(
                                         PropertyDetails(
-                                            next: true,
+                                            msg: verificationItem.verification!.allowEnrollmentReason!,
+                                        status: verificationItem
+                                              .verification!.allowEnrollment,
+                                            next: false,
                                             propertyId: verificationItem!
                                                 .verification!.propertyId!,
                                             userType: 1,
@@ -705,6 +708,9 @@ class _VerificationTenantListScreenState
                                     onTap: () =>           
  Get.to(
                                       PropertyDetails(
+                                        msg: verificationItem.verification!.allowEnrollmentReason!,
+                                        status: verificationItem
+                                              .verification!.allowEnrollment,
                                           next: false,
                                           propertyId: verificationItem!
                                               .verification!.propertyId!,
@@ -745,6 +751,9 @@ class _VerificationTenantListScreenState
               onAccountSetup: () async {
                   Get.to(
                                       PropertyDetails(
+                                         msg: verificationItem.verification!.allowEnrollmentReason!,
+                                        status: verificationItem
+                                              .verification!.allowEnrollment,
                                           next: true,
                                           propertyId: verificationItem!
                                               .verification!.propertyId!,
@@ -762,7 +771,7 @@ class _VerificationTenantListScreenState
               //                                 .verification!.allowEnrollmentReason!),
                                                 showDeleteConfirmationDialog(
               context: context,
-              title: 'Enrollment restricted',
+              title: 'Action Not Allowed',
               content:
                   verificationItem!.verification!.allowEnrollmentReason!,
               // onDelete: () async {
@@ -1575,7 +1584,7 @@ class _VerificationTenantListScreenState
                     borderRadius: BorderRadius.circular(8)),
                 child: Center(
                   child: Text(
-                    'Oaky',
+                    'Got it',
                     style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w500, color: Colors.white),
                   ),

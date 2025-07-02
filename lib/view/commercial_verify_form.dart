@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/savedVerificationDetailsModal.dart';
+import 'package:who_we/modal/verification_autoFillList_model.dart';
 import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -22,6 +23,7 @@ class CommercialVerifyForm extends StatefulWidget {
   final bool? isResubmit;
   final int resubmitCount;
   final VoidCallback? onReSubmitCalculation;
+  final Home? commercial;
   const CommercialVerifyForm(
       {super.key,
       required this.propertyId,
@@ -29,7 +31,8 @@ class CommercialVerifyForm extends StatefulWidget {
       this.savedVerification,
       this.isResubmit,
       this.onReSubmitCalculation,
-      required this.resubmitCount});
+      required this.resubmitCount,
+      this.commercial});
 
   @override
   State<CommercialVerifyForm> createState() => _CommercialVerifyFormState();
@@ -49,17 +52,23 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
   void initState() {
     super.initState();
     getViewProfileData();
-    if (widget.savedVerification != null) setData();
+    if (widget.commercial != null) setData();
   }
 
   Future<void> setData() async {
     setState(() {
-      bnameController.text = widget.savedVerification!.companyName ?? "";
-      btypeController.text = widget.savedVerification!.companyType ?? "";
+      widget.commercial!.companyName!=null ?  bnameController.text = widget.commercial!.companyName!:
+      bnameController.text = widget.commercial!.companyName ?? "";
+       widget.commercial!.companyType!=null ?
+      btypeController.text = widget.commercial!.companyType! :
+      btypeController.text = widget.commercial!.companyType ?? "";
+       widget.commercial!.officeRegistrationNumber!=null ?
+         bnumberController.text = widget.commercial!.officeRegistrationNumber!:
       bnumberController.text =
-          widget.savedVerification!.officeRegistrationNumber ?? "";
-      binfoController.text =
-          widget.savedVerification!.additionalInformation ?? "";
+          widget.commercial!.officeRegistrationNumber ?? "";
+           widget.commercial!.additionalInformation!=null ?
+      binfoController.text =  widget.commercial!.additionalInformation!:
+         binfoController.text =  widget.commercial!.additionalInformation ?? "";
     });
   }
 

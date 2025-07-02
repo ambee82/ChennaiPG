@@ -89,7 +89,6 @@ class _MyEnrollmentsState extends State<MyEnrollments>
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Rejected'
     },
-    
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Closed'
@@ -112,14 +111,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
 
   UserData? userDetails;
 
- late List<bool> selectedStatuses;
+  late List<bool> selectedStatuses;
 
   void getLoggedin(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     isLogggedin = prefs.getBool('isLoggedIn');
     print("getting islog==>${isLogggedin}");
     if (isLogggedin == false || isLogggedin == null) {
-       Get.to(
+      Get.to(
         LoginSignup(onBackPressed: () {
           Get.off(
             NewDashBoard(
@@ -179,8 +178,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
   @override
   void initState() {
     super.initState();
-     selectedStatuses =
-        List.filled(options.length, true);
+    selectedStatuses = List.filled(options.length, true);
     currentindex = widget.currentindex;
     homeFilterIndex = 5;
     commercialFilterIndex = widget.homeFilterIndex;
@@ -335,14 +333,12 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          'My Enrollments',
-                          style: GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 20.px,
-    color: Colors.black,
-  )
-                        ),
+                        Text('My Enrollments',
+                            style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20.px,
+                              color: Colors.black,
+                            )),
                         // GestureDetector(
                         //   onTap: () {
                         //     // Show dropdown menu for filter options
@@ -367,32 +363,34 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                           title_03: "PG",
                           currentIndex: currentindex,
                         ),
-                                                                                     GestureDetector(
-                                      onTap: () {
-                                    // filterDialog(context);
-                                    showTopRightFilterDialog(context);
-                                      },
-                                      child: Container(
-                    padding: EdgeInsets.all(5),
-                    //width: 50,
-                    height: ScreenUtils.calculateHeightPercentage(context, 338),
-                    decoration: BoxDecoration(
-                           //color:  AppColors.secondary_color,
-                            borderRadius: BorderRadius.circular(10),
-                                 border: Border.all(
-                            color: AppColors.secondary_color.withOpacity(.5),
-                            width: 1,
+                        GestureDetector(
+                          onTap: () {
+                            // filterDialog(context);
+                            showTopRightFilterDialog(context);
+                          },
+                          child: Container(
+                            padding: EdgeInsets.all(5),
+                            //width: 50,
+                            height: ScreenUtils.calculateHeightPercentage(
+                                context, 338),
+                            decoration: BoxDecoration(
+                              //color:  AppColors.secondary_color,
+                              borderRadius: BorderRadius.circular(10),
+                              border: Border.all(
+                                color:
+                                    AppColors.secondary_color.withOpacity(.5),
+                                width: 1,
+                              ),
+                            ),
+                            child:
+                                //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                                SvgPicture.asset(
+                              'assets/filter.svg',
+                              // height: 30,
+                              width: 30,
+                            ),
                           ),
-                          ),
-                    child: 
-                    //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
-                    SvgPicture.asset(
-                      'assets/filter.svg',
-                      // height: 30,
-                      width: 30,
-                    ),
-                                      ),
-                                    ),
+                        ),
                       ],
                     ),
                     SizedBox(height: 10),
@@ -478,10 +476,10 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                       backgroundColor: Colors.transparent,
                                       builder: (context) => EnrollmentPreview(
                                             onReasonView: () {
-                                               String rejectMsg =
-                                          enrollmentItem.rejectReason!;
-                                      String cancelMsg =
-                                          enrollmentItem.cancelReason!;
+                                              String rejectMsg =
+                                                  enrollmentItem.rejectReason!;
+                                              String cancelMsg =
+                                                  enrollmentItem.cancelReason!;
 
                                               showDialog(
                                                 context: context,
@@ -523,11 +521,13 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       child:
                                                           SingleChildScrollView(
                                                         child: Text(
-                                                         (rejectMsg
-                                                              .trim()
-                                                              .isNotEmpty || rejectMsg!="")
-                                                      ? rejectMsg
-                                                      : cancelMsg,
+                                                          (rejectMsg
+                                                                      .trim()
+                                                                      .isNotEmpty ||
+                                                                  rejectMsg !=
+                                                                      "")
+                                                              ? rejectMsg
+                                                              : cancelMsg,
                                                           style: AppTextStyles
                                                               .heading16,
                                                         ),
@@ -575,163 +575,181 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                 enrollmentItem.id!,
                                               );
                                               if (result == 200) {
-                                        SnackBarUtils.showSuccessSnackBar(
-                                            context,
-                                            'Enrollment re-requested successfully!');
-                                              Navigator.pop(context);
+                                                SnackBarUtils.showSuccessSnackBar(
+                                                    context,
+                                                    'Enrollment re-requested successfully!');
+                                                Navigator.pop(context);
                                               }
                                             },
                                             onSubmitAcceptancecode: () async {
-                                               final parentContext = Navigator.of(context, rootNavigator: true).context;
-                                                
-                                               int statuscode =
-                                                            await WebService
-                                                                .submitAcceptanceCode(
-                                                                    parentContext,
-                                                                    enrollmentItem
-                                                                        .id!,
-                                                                    '');
+                                              if (enrollmentItem
+                                                  .allowEnrollment == true) {
+                                                final parentContext =
+                                                    Navigator.of(context,
+                                                            rootNavigator: true)
+                                                        .context;
 
-                                                        if (statuscode == 200) {
-                                                         
+                                                int statuscode =
+                                                    await WebService
+                                                        .submitAcceptanceCode(
+                                                            parentContext,
+                                                            enrollmentItem.id!,
+                                                            '');
 
-                                                          showModalBottomSheet(
-                                                              barrierColor: Colors
-                                                                  .black
-                                                                  .withOpacity(
-                                                                0.8,
-                                                              ),
-                                                              context: parentContext,
-                                                              isScrollControlled:
-                                                                  true,
-                                                              isDismissible:
-                                                                  false,
-                                                              enableDrag: false,
-                                                              shape:
-                                                                  const RoundedRectangleBorder(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .vertical(
-                                                                  top: Radius
-                                                                      .circular(
-                                                                    0.0,
-                                                                  ),
-                                                                ), // Set border radius
-                                                              ),
-                                                              builder:
-                                                                  (BuildContext
-                                                                      context) {
-                                                                return EnrollSuccessPopUp(
-                                                                  userType: 1,
-                                                                );
-                                                              });
-                                                              // Navigator.pop(
-                                                              // context);
-                                                          enrollmentFuture =
-                                                              getEnrollmentLists(
-                                                                  1,
-                                                                  currentindex);
-                                                        } else if (statuscode ==
-                                                            201) {
-                                                          showModalBottomSheet(
-                                                            isDismissible:
-                                                                false,
-                                                            context: parentContext,
-                                                            isScrollControlled:
-                                                                true,
-                                                            backgroundColor:
-                                                                Colors
-                                                                    .transparent,
-                                                            builder: (context) {
-                                                              return Container(
-                                                                padding: EdgeInsets
-                                                                    .symmetric(
-                                                                  vertical: 20,
-                                                                  horizontal:
-                                                                      20,
-                                                                ),
-                                                                width: double
-                                                                    .infinity,
-                                                                height: 240,
-                                                                decoration:
-                                                                    BoxDecoration(
-                                                                  color: Colors
-                                                                      .white,
-                                                                ),
-                                                                child: Column(
-                                                                  children: [
-                                                                    Text(
-                                                                      "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
-                                                                      style: AppTextStyles
-                                                                          .heading16,
-                                                                    ),
-                                                                    SizedBox(
-                                                                      height:
-                                                                          20,
-                                                                    ),
-                                                                    Container(
-                                                                      height:
-                                                                          112,
+                                                if (statuscode == 200) {
+                                                  showModalBottomSheet(
+                                                      barrierColor: Colors.black
+                                                          .withOpacity(
+                                                        0.8,
+                                                      ),
+                                                      context: parentContext,
+                                                      isScrollControlled: true,
+                                                      isDismissible: false,
+                                                      enableDrag: false,
+                                                      shape:
+                                                          const RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .vertical(
+                                                          top: Radius.circular(
+                                                            0.0,
+                                                          ),
+                                                        ), // Set border radius
+                                                      ),
+                                                      builder: (BuildContext
+                                                          context) {
+                                                        return EnrollSuccessPopUp(
+                                                          userType: 1,
+                                                        );
+                                                      });
+                                                  // Navigator.pop(
+                                                  // context);
+                                                  enrollmentFuture =
+                                                      getEnrollmentLists(
+                                                          1, currentindex);
+                                                } else if (statuscode == 201) {
+                                                  showModalBottomSheet(
+                                                    isDismissible: false,
+                                                    context: parentContext,
+                                                    isScrollControlled: true,
+                                                    backgroundColor:
+                                                        Colors.transparent,
+                                                    builder: (context) {
+                                                      return Container(
+                                                        padding: EdgeInsets
+                                                            .symmetric(
+                                                          vertical: 20,
+                                                          horizontal: 20,
+                                                        ),
+                                                        width: double.infinity,
+                                                        height: 240,
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Colors.white,
+                                                        ),
+                                                        child: Column(
+                                                          children: [
+                                                            Text(
+                                                              "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
+                                                              style:
+                                                                  AppTextStyles
+                                                                      .heading16,
+                                                            ),
+                                                            SizedBox(
+                                                              height: 20,
+                                                            ),
+                                                            Container(
+                                                              height: 112,
+                                                              child: Column(
+                                                                children: [
+                                                                  Expanded(
+                                                                    child:
+                                                                        InkWell(
+                                                                      onTap:
+                                                                          () async {
+                                                                        Navigator.pop(
+                                                                            context);
+
+                                                                        bool?
+                                                                            isAddressUpdated =
+                                                                            await Navigator.push(
+                                                                          context,
+                                                                          MaterialPageRoute(
+                                                                            builder: (context) =>
+                                                                                Profile(role: "Tenant", tabValue: 2),
+                                                                          ),
+                                                                        );
+                                                                        if (isAddressUpdated !=
+                                                                                null &&
+                                                                            isAddressUpdated) {}
+                                                                      },
                                                                       child:
-                                                                          Column(
-                                                                        children: [
-                                                                          Expanded(
-                                                                            child:
-                                                                                InkWell(
-                                                                              onTap: () async {
-                                                                                Navigator.pop(context);
-
-                                                                                bool? isAddressUpdated = await Navigator.push(
-                                                                                  context,
-                                                                                  MaterialPageRoute(
-                                                                                    builder: (context) => Profile(role: "Tenant", tabValue: 2),
-                                                                                  ),
-                                                                                );
-                                                                                if (isAddressUpdated != null && isAddressUpdated) {
-                                                                                }
-                                                                              },
-                                                                              child: Container(
-                                                                                decoration: BoxDecoration(color: AppColors.primary_color, borderRadius: BorderRadius.circular(12)),
-                                                                                child: Center(
-                                                                                  child: Text(
-                                                                                    'Change Address',
-                                                                                    style: AppTextStyles.quoteMark,
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                            ),
+                                                                          Container(
+                                                                        decoration: BoxDecoration(
+                                                                            color:
+                                                                                AppColors.primary_color,
+                                                                            borderRadius: BorderRadius.circular(12)),
+                                                                        child:
+                                                                            Center(
+                                                                          child:
+                                                                              Text(
+                                                                            'Change Address',
+                                                                            style:
+                                                                                AppTextStyles.quoteMark,
                                                                           ),
-                                                                          SizedBox(
-                                                                            height:
-                                                                                12,
-                                                                          ),
-                                                                          Expanded(
-                                                                            child:
-                                                                                InkWell(
-                                                                              onTap: () {
-                                                                                Navigator.pop(context);
-                                                                              },
-                                                                              child: Container(
-                                                                                decoration: BoxDecoration(color: AppColors.primary_color, borderRadius: BorderRadius.circular(12)),
-                                                                                child: Center(
-                                                                                  child: Text(
-                                                                                    'Cancel',
-                                                                                    style: AppTextStyles.quoteMark,
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                            ),
-                                                                          ),
-                                                                        ],
+                                                                        ),
                                                                       ),
                                                                     ),
-                                                                  ],
-                                                                ),
-                                                              );
-                                                            },
-                                                          );
-                                                        }
-
+                                                                  ),
+                                                                  SizedBox(
+                                                                    height: 12,
+                                                                  ),
+                                                                  Expanded(
+                                                                    child:
+                                                                        InkWell(
+                                                                      onTap:
+                                                                          () {
+                                                                        Navigator.pop(
+                                                                            context);
+                                                                      },
+                                                                      child:
+                                                                          Container(
+                                                                        decoration: BoxDecoration(
+                                                                            color:
+                                                                                AppColors.primary_color,
+                                                                            borderRadius: BorderRadius.circular(12)),
+                                                                        child:
+                                                                            Center(
+                                                                          child:
+                                                                              Text(
+                                                                            'Cancel',
+                                                                            style:
+                                                                                AppTextStyles.quoteMark,
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+                                                }
+                                              } else {
+                                                showDeleteConfirmationDialog(
+                                                  context: context,
+                                                  title: 'Action Not Allowed',
+                                                  content: enrollmentItem!
+                                                      .allowEnrollmentReason!,
+                                                  // onDelete: () async {
+                                                  //    Navigator.of(context).pop();
+                                                  // },
+                                                );
+                                              }
 
                                               // showModalBottomSheet(
                                               //     // useRootNavigator: true,
@@ -900,9 +918,10 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                               //         },
                                               //       );
                                               //     });
-                                           
                                             },
                                             onReject: () {
+                                              enrollmentItem
+                                                  .allowEnrollment == true?
                                               showModalBottomSheet(
                                                   // useRootNavigator: true,
                                                   barrierColor: Colors.black
@@ -950,7 +969,15 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                             reason);
                                                       }
                                                     });
-                                                  });
+                                                  }) :         showDeleteConfirmationDialog(
+                                                  context: context,
+                                                  title: 'Action Not Allowed',
+                                                  content: enrollmentItem!
+                                                      .allowEnrollmentReason!,
+                                                  // onDelete: () async {
+                                                  //    Navigator.of(context).pop();
+                                                  // },
+                                                );;
                                             },
                                             onResubmitEnrollment: () {
                                               DateTime startdate =
@@ -1100,56 +1127,56 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                           ));
                                 },
                                 child: EnrollmentContainer(
-                                  onRejectPermanently: ()  async {
-                                                   String? reason =
-                                                await _showRejectionReasonDialog(
-                                              context,
-                                              3,
-                                              enrollmentItem.id!,
-                                            );
-                                            if (reason != null &&
-                                                reason.isNotEmpty) {
-                                              onRejection(2, enrollmentItem.id!,
-                                                  reason);
-                                            }
-                                         
+                                  onRejectPermanently: () async {
+                                    String? reason =
+                                        await _showRejectionReasonDialog(
+                                      context,
+                                      3,
+                                      enrollmentItem.id!,
+                                    );
+                                    if (reason != null && reason.isNotEmpty) {
+                                      onRejection(
+                                          2, enrollmentItem.id!, reason);
+                                    }
                                   },
-                                  onCallUser: (){
-                                     showDialog(
-                                              barrierDismissible: false,
-                                              context: context,
-                                              builder: (context) {
-                                                return CustomDialogBox(
-                                                    isRegister: true,
-                                                    title1:
-                                                        'Call Notice',
-                                                    title2: "",
-                                                    subtitle:
-                                                        "Note: Charges may apply for this call.",
-                                                    btnName: "Cancel",
-                                                    onTap: () async {
-                                                      print(
-                                                          "qqqqqqqqqqqqqqqq3");
-                                                      Navigator.pop(context);
-                                                    },
-                                                    icon: const Icon(
-                                                      Icons.info,
-                                                      color: Colors.white,
-                                                    ),
-                                                    btnName2: 'Continue',
-                                                    onTap2: () async {
-                                                      Navigator.pop(context);
+                                  onCallUser: () {
+                                    _makePhoneCall(
+                                        '${currentList[index].mobileNumber}');
+                                    //  showDialog(
+                                    //           barrierDismissible: false,
+                                    //           context: context,
+                                    //           builder: (context) {
+                                    //             return CustomDialogBox(
+                                    //                 isRegister: true,
+                                    //                 title1:
+                                    //                     'Call Notice',
+                                    //                 title2: "",
+                                    //                 subtitle:
+                                    //                     "Note: Charges may apply for this call.",
+                                    //                 btnName: "Cancel",
+                                    //                 onTap: () async {
+                                    //                   print(
+                                    //                       "qqqqqqqqqqqqqqqq3");
+                                    //                   Navigator.pop(context);
+                                    //                 },
+                                    //                 icon: const Icon(
+                                    //                   Icons.info,
+                                    //                   color: Colors.white,
+                                    //                 ),
+                                    //                 btnName2: 'Continue',
+                                    //                 onTap2: () async {
+                                    //                   Navigator.pop(context);
 
-                                                       _makePhoneCall(
-                                                          '${currentList[index]
-                                                              .mobileNumber}');
-                                                    },
-                                                    color: AppColors
-                                                        .secondary_color,
-                                                    singleBtn: false);
-                                              });
-                                    },
-                                   resubmitCount: enrollmentItem.resubmitcount!,
+                                    //                    _makePhoneCall(
+                                    //                       '${currentList[index]
+                                    //                           .mobileNumber}');
+                                    //                 },
+                                    //                 color: AppColors
+                                    //                     .secondary_color,
+                                    //                 singleBtn: false);
+                                    //           });
+                                  },
+                                  resubmitCount: enrollmentItem.resubmitcount!,
                                   tenant: true,
                                   onChat: () => onChat(
                                       ownerId:
@@ -1230,158 +1257,161 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                     });
                                   },
                                   onSubmitAcceptancecode: () async {
-                                   int statuscode = await WebService
-                                                  .submitAcceptanceCode(
-                                                      context,
-                                                      enrollmentItem.id!,
-                                                      '');
-                                              print(
-                                                  "getting status code after getting the ====>$statuscode");
-                                              if (statuscode == 200) {
-                                               // Navigator.pop(context);
+                                    if (enrollmentItem.allowEnrollment ==
+                                        true) {
+                                      int statuscode =
+                                          await WebService.submitAcceptanceCode(
+                                              context, enrollmentItem.id!, '');
+                                      print(
+                                          "getting status code after getting the ====>$statuscode");
+                                      if (statuscode == 200) {
+                                        // Navigator.pop(context);
 
-                                                showModalBottomSheet(
-                                                    // useRootNavigator: true,
-                                                    barrierColor: Colors.black
-                                                        .withOpacity(
-                                                      0.8,
-                                                    ),
-                                                    context: context,
-                                                    isScrollControlled: true,
-                                                    isDismissible: false,
-                                                    enableDrag: false,
-                                                    shape:
-                                                        const RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.vertical(
-                                                        top: Radius.circular(
-                                                          0.0,
-                                                        ),
-                                                      ), // Set border radius
-                                                    ),
-                                                    builder:
-                                                        (BuildContext context) {
-                                                      return EnrollSuccessPopUp(
-                                                        userType: 1,
-                                                      );
-                                                    });
-                                                enrollmentFuture =
-                                                    getEnrollmentLists(
-                                                        1, currentindex);
-                                              } else if (statuscode == 201) {
-                                                print(
-                                                    "getting status code==>${"qwe"}");
-                                                showModalBottomSheet(
-                                                  isDismissible: false,
-                                                  context: context,
-                                                  isScrollControlled: true,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  builder: (context) {
-                                                    return Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                        vertical: 20,
-                                                        horizontal: 20,
-                                                      ),
-                                                      width: double.infinity,
-                                                      height: 240,
-                                                      decoration: BoxDecoration(
-                                                        color: Colors.white,
-                                                      ),
-                                                      child: Column(
-                                                        children: [
-                                                          Text(
-                                                            "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
-                                                            style: AppTextStyles
-                                                                .heading16,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 20,
-                                                          ),
-                                                          Container(
-                                                            height: 112,
-                                                            child: Column(
-                                                              children: [
-                                                                Expanded(
-                                                                  child:
-                                                                      InkWell(
-                                                                    onTap:
-                                                                        () async {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                      print(
-                                                                          "getting1234567890");
-                                                                      bool?
-                                                                          isAddressUpdated =
-                                                                          await Navigator
-                                                                              .push(
-                                                                        context,
-                                                                        MaterialPageRoute(
-                                                                          builder: (context) => Profile(
-                                                                              role: "Tenant",
-                                                                              tabValue: 2),
-                                                                        ),
-                                                                      );
-                                                                      if (isAddressUpdated!) {}
-                                                                    },
-                                                                    child:
-                                                                        Container(
-                                                                      decoration: BoxDecoration(
-                                                                          color: AppColors
-                                                                              .primary_color,
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(12)),
-                                                                      child:
-                                                                          Center(
-                                                                        child:
-                                                                            Text(
-                                                                          'Change Address',
-                                                                          style:
-                                                                              AppTextStyles.quoteMark,
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
+                                        showModalBottomSheet(
+                                            // useRootNavigator: true,
+                                            barrierColor:
+                                                Colors.black.withOpacity(
+                                              0.8,
+                                            ),
+                                            context: context,
+                                            isScrollControlled: true,
+                                            isDismissible: false,
+                                            enableDrag: false,
+                                            shape: const RoundedRectangleBorder(
+                                              borderRadius:
+                                                  BorderRadius.vertical(
+                                                top: Radius.circular(
+                                                  0.0,
+                                                ),
+                                              ), // Set border radius
+                                            ),
+                                            builder: (BuildContext context) {
+                                              return EnrollSuccessPopUp(
+                                                userType: 1,
+                                              );
+                                            });
+                                        enrollmentFuture =
+                                            getEnrollmentLists(1, currentindex);
+                                      } else if (statuscode == 201) {
+                                        print("getting status code==>${"qwe"}");
+                                        showModalBottomSheet(
+                                          isDismissible: false,
+                                          context: context,
+                                          isScrollControlled: true,
+                                          backgroundColor: Colors.transparent,
+                                          builder: (context) {
+                                            return Container(
+                                              padding: EdgeInsets.symmetric(
+                                                vertical: 20,
+                                                horizontal: 20,
+                                              ),
+                                              width: double.infinity,
+                                              height: 240,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                              ),
+                                              child: Column(
+                                                children: [
+                                                  Text(
+                                                    "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
+                                                    style:
+                                                        AppTextStyles.heading16,
+                                                  ),
+                                                  SizedBox(
+                                                    height: 20,
+                                                  ),
+                                                  Container(
+                                                    height: 112,
+                                                    child: Column(
+                                                      children: [
+                                                        Expanded(
+                                                          child: InkWell(
+                                                            onTap: () async {
+                                                              Navigator.pop(
+                                                                  context);
+                                                              print(
+                                                                  "getting1234567890");
+                                                              bool?
+                                                                  isAddressUpdated =
+                                                                  await Navigator
+                                                                      .push(
+                                                                context,
+                                                                MaterialPageRoute(
+                                                                  builder: (context) =>
+                                                                      Profile(
+                                                                          role:
+                                                                              "Tenant",
+                                                                          tabValue:
+                                                                              2),
                                                                 ),
-                                                                SizedBox(
-                                                                  height: 12,
+                                                              );
+                                                              if (isAddressUpdated!) {}
+                                                            },
+                                                            child: Container(
+                                                              decoration: BoxDecoration(
+                                                                  color: AppColors
+                                                                      .primary_color,
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              12)),
+                                                              child: Center(
+                                                                child: Text(
+                                                                  'Change Address',
+                                                                  style: AppTextStyles
+                                                                      .quoteMark,
                                                                 ),
-                                                                Expanded(
-                                                                  child:
-                                                                      InkWell(
-                                                                    onTap: () {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                    },
-                                                                    child:
-                                                                        Container(
-                                                                      decoration: BoxDecoration(
-                                                                          color: AppColors
-                                                                              .primary_color,
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(12)),
-                                                                      child:
-                                                                          Center(
-                                                                        child:
-                                                                            Text(
-                                                                          'Cancel',
-                                                                          style:
-                                                                              AppTextStyles.quoteMark,
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
+                                                              ),
                                                             ),
                                                           ),
-                                                        ],
-                                                      ),
-                                                    );
-                                                  },
-                                                );
-                                              }
+                                                        ),
+                                                        SizedBox(
+                                                          height: 12,
+                                                        ),
+                                                        Expanded(
+                                                          child: InkWell(
+                                                            onTap: () {
+                                                              Navigator.pop(
+                                                                  context);
+                                                            },
+                                                            child: Container(
+                                                              decoration: BoxDecoration(
+                                                                  color: AppColors
+                                                                      .primary_color,
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              12)),
+                                                              child: Center(
+                                                                child: Text(
+                                                                  'Cancel',
+                                                                  style: AppTextStyles
+                                                                      .quoteMark,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            );
+                                          },
+                                        );
+                                      }
+                                    } else {
+                                      showDeleteConfirmationDialog(
+                                        context: context,
+                                        title: 'Action Not Allowed',
+                                        content: enrollmentItem
+                                            .allowEnrollmentReason!,
+                                        // onDelete: () async {
+                                        //    Navigator.of(context).pop();
+                                        // },
+                                      );
+                                    }
 
                                     // showModalBottomSheet(
                                     //     // useRootNavigator: true,
@@ -1553,7 +1583,6 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                     //         },
                                     //       );
                                     //     });
-                                 
                                   },
                                   onReasonView: () {
                                     String rejectMsg =
@@ -1592,9 +1621,9 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             ),
                                             child: SingleChildScrollView(
                                               child: Text(
-                                                enrollmentItem.status == 5 ?
-                                                     cancelMsg
-                                                    :  rejectMsg,
+                                                enrollmentItem.status == 5
+                                                    ? cancelMsg
+                                                    : rejectMsg,
                                                 style: AppTextStyles.heading16,
                                               ),
                                             ),
@@ -1619,18 +1648,32 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                     );
                                   },
                                   onReject: () async {
-                                       String? reason =
-                                                await _showRejectionReasonDialog(
-                                              context,
-                                              1,
-                                              enrollmentItem.id!,
-                                            );
-                                            print("reason==========>${reason}");
-                                            if (reason != null &&
-                                                reason.isNotEmpty) {
-                                              onRejection(1, enrollmentItem.id!,
-                                                  reason);
-                                            }
+                                    if(enrollmentItem.allowEnrollment == true){
+                                      
+                                    
+                                    String? reason =
+                                        await _showRejectionReasonDialog(
+                                      context,
+                                      1,
+                                      enrollmentItem.id!,
+                                    );
+                                    print("reason==========>${reason}");
+                                    if (reason != null && reason.isNotEmpty) {
+                                      onRejection(
+                                          1, enrollmentItem.id!, reason);
+                                    }
+                                    }
+                                    else{
+                                               showDeleteConfirmationDialog(
+                                                  context: context,
+                                                  title: 'Action Not Allowed',
+                                                  content: enrollmentItem!
+                                                      .allowEnrollmentReason!,
+                                                  // onDelete: () async {
+                                                  //    Navigator.of(context).pop();
+                                                  // },
+                                                );
+                                    }
                                     // showModalBottomSheet(
                                     //     // useRootNavigator: true,
                                     //     barrierColor:
@@ -1658,18 +1701,18 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                     //               reason);
                                     //         }
                                     //       }, onRejectPermanently: () async {
-                                          //   String? reason =
-                                          //       await _showRejectionReasonDialog(
-                                          //     context,
-                                          //     3,
-                                          //     enrollmentItem.id!,
-                                          //   );
-                                          //   if (reason != null &&
-                                          //       reason.isNotEmpty) {
-                                          //     onRejection(2, enrollmentItem.id!,
-                                          //         reason);
-                                          //   }
-                                          // });
+                                    //   String? reason =
+                                    //       await _showRejectionReasonDialog(
+                                    //     context,
+                                    //     3,
+                                    //     enrollmentItem.id!,
+                                    //   );
+                                    //   if (reason != null &&
+                                    //       reason.isNotEmpty) {
+                                    //     onRejection(2, enrollmentItem.id!,
+                                    //         reason);
+                                    //   }
+                                    // });
                                     //     });
                                   },
                                   onResubmit: () {
@@ -1853,6 +1896,46 @@ class _MyEnrollmentsState extends State<MyEnrollments>
     });
   }
 
+  static Future<void> showDeleteConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Container(
+                height: 50,
+                width: 80,
+                decoration: BoxDecoration(
+                    color: AppColors.primary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Got it',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   void filterDialog(BuildContext context) {
     // showModalBottomSheet(
     //   isDismissible: false,
@@ -1954,76 +2037,76 @@ class _MyEnrollmentsState extends State<MyEnrollments>
     //     );
     //   },
     // );
-   
-
   }
 
   void showTopRightFilterDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder: (BuildContext context) {
-      return Align(
-        alignment: Alignment.topRight,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 170, right: 10), // Position near top-right
-          child: Material(
-            borderRadius: BorderRadius.circular(7),
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.53,
-              height: 270,
-              decoration: BoxDecoration(
-               color: Color(0XFFEEF1FF),
-                borderRadius: BorderRadius.circular(7),
-              ),
-              child: StatefulBuilder(
-                builder: (BuildContext context, StateSetter setModalState) {
-                  return Column(
-                    children: List.generate(options.length, (index) {
-                      return Container(
-                        height: 40,
-                        child: Transform.scale(
-                          scale: 1.0,
-                          child: CheckboxListTile(
-                            activeColor:
-                                AppColors.secondary_color.withOpacity(0.5),
-                            value: index == selectedIndex,
-                            onChanged: (value) {
-                              onFilterTapped(index);
-                              //Navigator.pop(context); // Close after selection
-                            },
-                            title: Row(
-                              children: [
-                                if (options[index]['icon'] != '')
-                                  SvgPicture.asset(
-                                    options[index]['icon'],
-                                    height: 24,
-                                    width: 24,
-                                  ),
-                                if (options[index]['icon'] != '')
-                                  SizedBox(width: 10),
-                                Text(options[index]['title'],style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,  
-                              fontSize: 14,
-                              color: Colors.black,
-                            )),
-                              ],
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: const EdgeInsets.only(
+                top: 170, right: 10), // Position near top-right
+            child: Material(
+              borderRadius: BorderRadius.circular(7),
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.53,
+                height: 270,
+                decoration: BoxDecoration(
+                  color: Color(0XFFEEF1FF),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter setModalState) {
+                    return Column(
+                      children: List.generate(options.length, (index) {
+                        return Container(
+                          height: 40,
+                          child: Transform.scale(
+                            scale: 1.0,
+                            child: CheckboxListTile(
+                              activeColor:
+                                  AppColors.secondary_color.withOpacity(0.5),
+                              value: index == selectedIndex,
+                              onChanged: (value) {
+                                onFilterTapped(index);
+                                //Navigator.pop(context); // Close after selection
+                              },
+                              title: Row(
+                                children: [
+                                  if (options[index]['icon'] != '')
+                                    SvgPicture.asset(
+                                      options[index]['icon'],
+                                      height: 24,
+                                      width: 24,
+                                    ),
+                                  if (options[index]['icon'] != '')
+                                    SizedBox(width: 10),
+                                  Text(options[index]['title'],
+                                      style: GoogleFonts.nunito(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                        color: Colors.black,
+                                      )),
+                                ],
+                              ),
+                              controlAffinity: ListTileControlAffinity.leading,
                             ),
-                            controlAffinity: ListTileControlAffinity.leading,
                           ),
-                        ),
-                      );
-                    }),
-                  );
-                },
+                        );
+                      }),
+                    );
+                  },
+                ),
               ),
             ),
           ),
-        ),
-      );
-    },
-  );
-}
+        );
+      },
+    );
+  }
 
 //   Future<void> onChat(
 //       {required String ownerId, required String tenantId}) async {
@@ -2543,6 +2626,4 @@ class RejectConfirmationModal extends StatelessWidget {
       ),
     );
   }
-
-  
 }

@@ -129,7 +129,9 @@ class Enrolling {
       this.room_category,
       required this.resubmitcount,
       this.OwnerFirstName, this.OwnerLastrName, 
-      this.mobileNumber});
+      this.mobileNumber,
+      this.allowEnrollment,
+      this.allowEnrollmentReason});
 
   final int? id;
   final String? startDate;
@@ -154,6 +156,8 @@ class Enrolling {
   final String? OwnerFirstName;
     final String? OwnerLastrName;
      final String? mobileNumber;
+      bool? allowEnrollment;
+  final String? allowEnrollmentReason;
   factory Enrolling.fromJson(Map<String, dynamic> json) {
     return Enrolling(
         OwnerFirstName: json["first_name"],
@@ -185,7 +189,9 @@ class Enrolling {
         room_category: json["room_category"] ?? "",
         resubmitcount: json["resubmit_count"],
         cancelReason: json["cancel_reason"],
-        mobileNumber: json["mobile_no"]
+        mobileNumber: json["mobile_no"],
+        allowEnrollment: json["allow_enrollment"] ?? true,
+        allowEnrollmentReason: json["allow_enrollment_message"] ?? "",
         );
   }
 
@@ -203,7 +209,9 @@ class Enrolling {
         // "updated_at": updatedAt?.toIso8601String(),
         "property": property?.toJson(),
         "cancel_reason":cancelReason,
-        "mobile_no" : mobileNumber
+        "mobile_no" : mobileNumber,
+        "allow_enrollment": allowEnrollment,
+        "allow_enrollment_message": allowEnrollmentReason
       };
 }
 

@@ -51,13 +51,15 @@ class PropertyDetails extends StatefulWidget {
   final bool? next;
   final String rating;
   final VoidCallback? onRefrence;
+  final String? msg;
+  final bool? status;
   PropertyDetails(
       {super.key,
       required this.propertyId,
       required this.userType,
       this.verificationId,
       this.next,
-      required this.rating, this.onRefrence});
+      required this.rating, this.onRefrence,  this.status, this.msg});
 
   @override
   State<PropertyDetails> createState() => _PropertyDetailsState();
@@ -819,40 +821,15 @@ class _PropertyDetailsState extends State<PropertyDetails>
               builder: (BuildContext context) {
                 return VerifyPersonalModal(
                   isResubmit: false,
-                  propertyId: propertyId,
-                  propertyCatyegory: propertyCategory,
-                  propertyRoomcategory: propertyDetail!.roomCategory!,
+                  propertyId: propertyId ?? 0,
+                  propertyCatyegory: propertyCategory ?? '', 
+                  propertyRoomcategory: propertyDetail!.roomCategory! .isNotEmpty
+                                        ? propertyDetail!.roomCategory!
+                                        : [],
                   resubmitCount: 0,
                 );
               },
             );
-  // Show bottom sheet
-// } else {
-  //SnackBarUtils.showErrorSnackBar(contexts, "Please account setup to continue.");
-  // final parentContext = Navigator.of(context, rootNavigator: true).context;
-  // showAccountConfirmationDialog(
-  //             context: parentContext,
-  //             title: 'Profile Setup Incomplete',
-  //             content:
-  //                 'Please complete your profile to continue',
-  //             onAccountSetup: () async {
-  //                Navigator.pushReplacement(
-  //                         parentContext,
-  //                         MaterialPageRoute(
-  //                             builder: (context) => AccountSetUp(
-  //                                   otpViewModal: Provider.of<OtpViewModal>(
-  //                                       parentContext,
-  //                                       listen: false),
-  //                                   type: 1,
-  //                                   isGoogleLogin:  false,
-  //                                   userData: {},
-
-  //                                 )));
-  //             },
-  //           );
-         
-//}
-            
           },
         );
       },
@@ -1088,7 +1065,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
         onPressed: () {
           //  widget.next != null && widget.next! ?
          // Navigator.pop(context);
-
+                    widget.status ==true || propertyDetail!.allowEnrollment == true?
                      widget.next != null && widget.next! ?
 
                         showModalBottomSheet(
@@ -1231,6 +1208,15 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               );
                             });
               },
+            )
+            :showDeleteConfirmationDialog1(
+              context: context,
+              title: 'Action Not Allowed',
+              content:
+                  widget.msg!=null ? widget.msg! : propertyDetail!.allowEnrollmentReason!,
+              // onDelete: () async {
+              //    Navigator.of(context).pop(); 
+              // },
             );;
           //_verifyBottomModal(context);
         },
@@ -1351,6 +1337,46 @@ class _PropertyDetailsState extends State<PropertyDetails>
     );
   }
 
+      static Future<void> showDeleteConfirmationDialog1({
+    required BuildContext context,
+    required String title,
+    required String content,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop();
+              },
+              child: Container(
+                height: 50,
+                width: 80,
+                decoration: BoxDecoration(
+                    color: AppColors.primary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Got it',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   String getFormattedCategory(String category) {
     // Map the category from the API to the required format
     String formattedCategory = category;
@@ -1408,6 +1434,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                 usertype: widget.userType,
                 onTapScanner: () async {
                   // Navigator.push(context, MaterialPageRoute(builder: (context)=>QRViewExample()));
+                 widget.status==true || propertyDetail!.allowEnrollment == true?
                   Navigator.of(context).push(
                     MaterialPageRoute(
                       builder: (context) => AiBarcodeScanner(
@@ -1430,7 +1457,16 @@ class _PropertyDetailsState extends State<PropertyDetails>
                         },
                       ),
                     ),
-                  );
+                  )
+                  :showDeleteConfirmationDialog1(
+              context: context,
+              title: 'Action Not Allowed',
+              content:
+                  widget.msg!=null? widget.msg! : propertyDetail!.allowEnrollmentReason!,
+              // onDelete: () async {
+              //    Navigator.of(context).pop(); 
+              // },
+            );
                 },
               )
             : null,

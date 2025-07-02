@@ -799,41 +799,44 @@ Future<Verificationlist> getEnrollmentList() async {
 
                                       },
                                       onCallUser: () async {
-                                        //  _makePhoneCall(
-                                        //   verificationItem.verification!.user!.mobileNo!);
-                                        showDialog(
-                                            barrierDismissible: false,
-                                            context: context,
-                                            builder: (context) {
-                                              return CustomDialogBox(
-                                                  isRegister: true,
-                                                  title1: 'Call Notice',
-                                                  title2: "",
-                                                  subtitle:
-                                                      "Note: Charges may apply for this call.",
-                                                  btnName: "Cancel",
-                                                  onTap: () async {
-                                                    print("qqqqqqqqqqqqqqqq3");
-                                                    Navigator.pop(context);
-                                                  },
-                                                  icon: const Icon(
-                                                    Icons.info,
-                                                    color: Colors.white,
-                                                  ),
-                                                  btnName2: 'Continue',
-                                                  onTap2: () async {
-                                                    Navigator.pop(context);
-
-                                                    _makePhoneCall(
-                                                        verificationItem!
+                                        _makePhoneCall(
+                                                        verificationItem
                                                             .verification!
                                                             .user!
                                                             .mobileNo!);
-                                                  },
-                                                  color:
-                                                      AppColors.secondary_color,
-                                                  singleBtn: false);
-                                            });
+                                        // showDialog(
+                                        //     barrierDismissible: false,
+                                        //     context: context,
+                                        //     builder: (context) {
+                                        //       return CustomDialogBox(
+                                        //           isRegister: true,
+                                        //           title1: 'Call Notice',
+                                        //           title2: "",
+                                        //           subtitle:
+                                        //               "Note: Charges may apply for this call.",
+                                        //           btnName: "Cancel",
+                                        //           onTap: () async {
+                                        //             print("qqqqqqqqqqqqqqqq3");
+                                        //             Navigator.pop(context);
+                                        //           },
+                                        //           icon: const Icon(
+                                        //             Icons.info,
+                                        //             color: Colors.white,
+                                        //           ),
+                                        //           btnName2: 'Continue',
+                                        //           onTap2: () async {
+                                        //             Navigator.pop(context);
+
+                                        //             _makePhoneCall(
+                                        //                 verificationItem!
+                                        //                     .verification!
+                                        //                     .user!
+                                        //                     .mobileNo!);
+                                        //           },
+                                        //           color:
+                                        //               AppColors.secondary_color,
+                                        //           singleBtn: false);
+                                        //     });
                                       },
                                       onViewPropertyInfo: () async {
                                         Get.to(
@@ -2433,6 +2436,7 @@ Future<Verificationlist> getEnrollmentList() async {
 
 void _showTeantRatingsBottomSheet(
     BuildContext context, Verification ratingData) {
+     
   showModalBottomSheet(
     context: context,
     backgroundColor: Colors.white,
@@ -2446,11 +2450,21 @@ void _showTeantRatingsBottomSheet(
   );
 }
 
-
+  String formatDateString(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) return "N/A";
+    try {
+      final date = DateTime.parse(dateStr);
+      return DateFormat('d MMMM yyyy').format(date);
+    } catch (e) {
+      return "N/A";
+    }
+  }
 Widget _buildAutoCategory(
   BuildContext context,
   Verification tenantRatingData,
 ) {
+  
+   final formattedDateStr = formatDateString(tenantRatingData.tenantRatingDetails!=null? tenantRatingData.tenantRatingDetails!.date ?? "":'');
   return IntrinsicHeight(
     child: Padding(
       padding: const EdgeInsets.all(10),
@@ -2461,7 +2475,7 @@ Widget _buildAutoCategory(
           SizedBox(height: 10),
           Center(
             child: Text(
-              "Ratings & Reviews",
+              "Prevoius Tenant Feedback",
               style: AppTextStyles.submissionMessage,
             ),
           ),
@@ -2499,6 +2513,15 @@ Widget _buildAutoCategory(
                           fontWeight: FontWeight.w500,
                           color: Colors.black
                         )),
+                         Text(
+                  formattedDateStr,
+                  textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black.withOpacity(0.6),
+                  ),
+                ),
       //                     RichText(
       //                     text: TextSpan(
       //                       children: [

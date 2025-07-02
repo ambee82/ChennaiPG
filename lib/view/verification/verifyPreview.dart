@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/savedVerificationDetailsModal.dart';
+import 'package:who_we/modal/verification_autoFillList_model.dart';
 import 'package:who_we/modal/viewProfileModal.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -33,6 +34,7 @@ class VerifyPreview extends StatefulWidget {
   final List<String>? propertyroomCategry;
   final int resubmitCount;
   final VoidCallback? onReSubmitCalculation;
+  final SavedVerificationData? savedVerificationData;
   VerifyPreview(
       {super.key,
       required this.ishandleShow,
@@ -45,7 +47,8 @@ class VerifyPreview extends StatefulWidget {
       this.propertyroomCategry,
       this.category,
       this.onReSubmitCalculation,
-      required this.resubmitCount});
+      required this.resubmitCount,
+      this.savedVerificationData});
 
   // final VoidCallback? onPress;
 
@@ -112,13 +115,85 @@ class _VerifyPreviewState extends State<VerifyPreview>
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     setState(() {
-      vehicleController.text = "select";
-      dietController.text = "select";
-      physicalChallengeController.text = "select";
-      jobStatusController.text = "select";
-      occupantTypeController.text = "select";
-      roomCategoryController.text = "select";
-      genderController.text = "select";
+      if (widget.savedVerificationData != null) {
+        if (widget.category == "Home") {
+          if (widget.savedVerificationData!.home != null) {
+            // Autofill the value from savedVerificationData
+            jobStatus = widget.savedVerificationData!.home!.jobStatus ?? "";
+            jobStatusController.text = jobStatus;
+            ocupantType =
+                widget.savedVerificationData!.home!.occupantType ?? "";
+            occupantTypeController.text = ocupantType;
+            dietryPrefrence =
+                widget.savedVerificationData!.home!.dietaryPreference ?? "";
+            dietController.text = dietryPrefrence;
+            if (widget.savedVerificationData!.home!.typesOfVehicle != null &&
+                widget
+                    .savedVerificationData!.home!.typesOfVehicle!.isNotEmpty) {
+              vehicles_types = widget
+                  .savedVerificationData!.home!.typesOfVehicle!
+                  .split(',')
+                  .map((e) => e.trim())
+                  .toList();
+              selectedValues = vehicles_types.toSet();
+              vehicleController.text = selectedValues.toList().join(', ');
+            } else {
+              vehicleController.text = 'select';
+            }
+
+            adultCount =
+                widget.savedVerificationData!.home!.noOfOccupantsAdults ?? 0;
+            kidsCount =
+                widget.savedVerificationData!.home!.noOfOccupantsKids ?? 0;
+            additionalInformation =
+                widget.savedVerificationData!.home!.additionalInformation ?? "";
+          } else {
+            // Old flow
+            jobStatusController.text = "select";
+            vehicleController.text = "select";
+            dietController.text = "select";
+            physicalChallengeController.text = "select";
+            jobStatusController.text = "select";
+            occupantTypeController.text = "select";
+          }
+        } else {
+          if (widget.savedVerificationData!.pG != null) {
+            // Autofill the value from savedVerificationData
+            jobStatus = widget.savedVerificationData!.pG!.jobStatus ?? "";
+            jobStatusController.text = jobStatus;
+            widget.savedVerificationData!.pG!.roomCategory != null
+                ? roomCategoryController.text =
+                    widget.savedVerificationData!.pG!.roomCategory!
+                : roomCategoryController.text =
+                    widget.savedVerificationData!.pG!.roomCategory ?? "";
+            selectedRoomCategories = widget
+                .savedVerificationData!.pG!.roomCategory!
+                .split(",")
+                .map((e) => e.trim())
+                .toList();
+            gender = widget.savedVerificationData!.pG!.gender ?? "";
+            genderController.text = gender;
+            widget.savedVerificationData!.pG!.additionalInformation != null
+                ? additionalInformation =
+                    widget.savedVerificationData!.pG!.additionalInformation!
+                : additionalInformation =
+                    widget.savedVerificationData!.pG!.additionalInformation ??
+                        "";
+          } else {
+            jobStatusController.text = "select";
+            roomCategoryController.text = "select";
+            genderController.text = "select";
+          }
+        }
+      } else {
+        vehicleController.text = "select";
+        dietController.text = "select";
+        physicalChallengeController.text = "select";
+        jobStatusController.text = "select";
+        occupantTypeController.text = "select";
+        roomCategoryController.text = "select";
+        genderController.text = "select";
+      }
     });
     print("getting category add verification===>${widget.category}");
     if (widget.category != null && widget.category == "PG") getSourcedata();
@@ -450,10 +525,30 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           ),
                                           readOnly: true,
                                           onTap: widget.isResubmit == true
-                                              ? null // 👈 prevent opening bottom sheet
+                                              ? null
                                               : () async {
-                                                  final result =
-                                                      await showModalBottomSheet(
+                                                  // ✅ Clean old 'select' and initialize list properly
+                                                  if (roomCategoryController
+                                                          .text.isNotEmpty &&
+                                                      roomCategoryController
+                                                              .text
+                                                              .toLowerCase() !=
+                                                          'select') {
+                                                    selectedRoomCategories =
+                                                        roomCategoryController
+                                                            .text
+                                                            .split(',')
+                                                            .map(
+                                                                (e) => e.trim())
+                                                            .where((e) =>
+                                                                e.toLowerCase() !=
+                                                                'select')
+                                                            .toList();
+                                                  } else {
+                                                    selectedRoomCategories = [];
+                                                  }
+
+                                                  await showModalBottomSheet(
                                                     backgroundColor:
                                                         Colors.transparent,
                                                     context: context,
@@ -463,10 +558,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                         builder: (BuildContext
                                                                 context,
                                                             StateSetter
-                                                                setState) {
+                                                                setStateModal) {
                                                           return Padding(
-                                                            padding: EdgeInsets
-                                                                .symmetric(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
                                                                     horizontal:
                                                                         20,
                                                                     vertical:
@@ -480,25 +576,22 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                               children: [
                                                                 Container(
                                                                   padding:
-                                                                      EdgeInsets
+                                                                      const EdgeInsets
                                                                           .only(
-                                                                    top: 35,
-                                                                  ),
+                                                                          top:
+                                                                              35),
                                                                   color: Colors
                                                                       .transparent,
                                                                   child:
                                                                       Container(
-                                                                    padding: EdgeInsets
+                                                                    padding: const EdgeInsets
                                                                         .only(
-                                                                            top:
-                                                                                8),
+                                                                        top: 8),
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       borderRadius:
-                                                                          BorderRadius
-                                                                              .circular(
-                                                                        14,
-                                                                      ),
+                                                                          BorderRadius.circular(
+                                                                              14),
                                                                       color: Colors
                                                                           .white,
                                                                     ),
@@ -509,15 +602,14 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                               .min,
                                                                       children: [
                                                                         SizedBox(
-                                                                          height:
-                                                                              MediaQuery.sizeOf(context).height * 0.03,
-                                                                        ),
+                                                                            height:
+                                                                                MediaQuery.sizeOf(context).height * 0.03),
                                                                         ListView
                                                                             .builder(
                                                                           shrinkWrap:
                                                                               true,
                                                                           physics:
-                                                                              NeverScrollableScrollPhysics(),
+                                                                              const NeverScrollableScrollPhysics(),
                                                                           itemCount: widget.propertyroomCategry != null
                                                                               ? widget.propertyroomCategry!.length
                                                                               : roomCategoryTypes.length,
@@ -525,12 +617,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                               (context, index) {
                                                                             final item =
                                                                                 roomCategoryTypes[index];
-                                                                            bool
-                                                                                isChecked =
+                                                                            final isChecked =
                                                                                 selectedRoomCategories.contains(item.name);
-                                                                            print("getting same value==>${selectedRoomCategories}");
+
                                                                             return Theme(
-                                                                              data: ThemeData(visualDensity: VisualDensity(horizontal: -4, vertical: -4)),
+                                                                              data: ThemeData(visualDensity: const VisualDensity(horizontal: -4, vertical: -4)),
                                                                               child: CheckboxListTile(
                                                                                 activeColor: AppColors.secondary_color,
                                                                                 checkColor: Colors.white,
@@ -545,17 +636,15 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                                 ),
                                                                                 value: isChecked,
                                                                                 onChanged: (bool? value) {
-                                                                                  setState(() {
+                                                                                  setStateModal(() {
                                                                                     if (value!) {
-                                                                                      print("getting values==>${value}");
                                                                                       selectedRoomCategories.add(item.name);
-                                                                                      // Add to your list
                                                                                     } else {
                                                                                       selectedRoomCategories.remove(item.name);
-                                                                                      // selectedValues.remove(item);
-                                                                                      // vehicles_types.remove(item); // Remove from your list
                                                                                     }
-                                                                                    roomCategoryController.text = selectedRoomCategories.toList().join(', ');
+
+                                                                                    // ✅ Only show 'select' if empty
+                                                                                    roomCategoryController.text = selectedRoomCategories.isEmpty ? 'select' : selectedRoomCategories.join(', ');
                                                                                   });
                                                                                 },
                                                                               ),
@@ -566,6 +655,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                     ),
                                                                   ),
                                                                 ),
+                                                                // Close button
                                                                 Positioned(
                                                                   top: 0,
                                                                   left: MediaQuery.sizeOf(
@@ -585,7 +675,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                       child:
                                                                           Card(
                                                                         shape:
-                                                                            StadiumBorder(),
+                                                                            const StadiumBorder(),
                                                                         elevation:
                                                                             10.0,
                                                                         child:
@@ -601,10 +691,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                             backgroundColor:
                                                                                 AppColors.secondary_color.withOpacity(0.8),
                                                                             child:
-                                                                                Icon(
-                                                                              Icons.close,
-                                                                              color: Colors.white,
-                                                                            ),
+                                                                                const Icon(Icons.close, color: Colors.white),
                                                                           ),
                                                                         ),
                                                                       ),
@@ -689,10 +776,30 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           ),
                                           readOnly: true,
                                           onTap: widget.isResubmit == true
-                                              ? null // 👈 prevent opening bottom sheet
+                                              ? null
                                               : () async {
-                                                  final result =
-                                                      await showModalBottomSheet(
+                                                  // ✅ Clean old 'select' and initialize list properly
+                                                  if (roomCategoryController
+                                                          .text.isNotEmpty &&
+                                                      roomCategoryController
+                                                              .text
+                                                              .toLowerCase() !=
+                                                          'select') {
+                                                    selectedRoomCategories =
+                                                        roomCategoryController
+                                                            .text
+                                                            .split(',')
+                                                            .map(
+                                                                (e) => e.trim())
+                                                            .where((e) =>
+                                                                e.toLowerCase() !=
+                                                                'select')
+                                                            .toList();
+                                                  } else {
+                                                    selectedRoomCategories = [];
+                                                  }
+
+                                                  await showModalBottomSheet(
                                                     backgroundColor:
                                                         Colors.transparent,
                                                     context: context,
@@ -702,10 +809,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                         builder: (BuildContext
                                                                 context,
                                                             StateSetter
-                                                                setState) {
+                                                                setStateModal) {
                                                           return Padding(
-                                                            padding: EdgeInsets
-                                                                .symmetric(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
                                                                     horizontal:
                                                                         20,
                                                                     vertical:
@@ -719,25 +827,22 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                               children: [
                                                                 Container(
                                                                   padding:
-                                                                      EdgeInsets
+                                                                      const EdgeInsets
                                                                           .only(
-                                                                    top: 35,
-                                                                  ),
+                                                                          top:
+                                                                              35),
                                                                   color: Colors
                                                                       .transparent,
                                                                   child:
                                                                       Container(
-                                                                    padding: EdgeInsets
+                                                                    padding: const EdgeInsets
                                                                         .only(
-                                                                            top:
-                                                                                8),
+                                                                        top: 8),
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       borderRadius:
-                                                                          BorderRadius
-                                                                              .circular(
-                                                                        14,
-                                                                      ),
+                                                                          BorderRadius.circular(
+                                                                              14),
                                                                       color: Colors
                                                                           .white,
                                                                     ),
@@ -748,34 +853,32 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                               .min,
                                                                       children: [
                                                                         SizedBox(
-                                                                          height:
-                                                                              MediaQuery.sizeOf(context).height * 0.03,
-                                                                        ),
+                                                                            height:
+                                                                                MediaQuery.sizeOf(context).height * 0.03),
                                                                         ListView
                                                                             .builder(
                                                                           shrinkWrap:
                                                                               true,
                                                                           physics:
-                                                                              NeverScrollableScrollPhysics(),
+                                                                              const NeverScrollableScrollPhysics(),
                                                                           itemCount: widget.propertyroomCategry != null
                                                                               ? widget.propertyroomCategry!.length
                                                                               : roomCategoryTypes.length,
                                                                           itemBuilder:
                                                                               (context, index) {
                                                                             final item =
-                                                                                widget.propertyroomCategry![index];
-                                                                            bool
-                                                                                isChecked =
-                                                                                selectedRoomCategories.contains(item);
-                                                                            print("getting same value==>${selectedRoomCategories}");
+                                                                                roomCategoryTypes[index];
+                                                                            final isChecked =
+                                                                                selectedRoomCategories.contains(item.name);
+
                                                                             return Theme(
-                                                                              data: ThemeData(visualDensity: VisualDensity(horizontal: -4, vertical: -4)),
+                                                                              data: ThemeData(visualDensity: const VisualDensity(horizontal: -4, vertical: -4)),
                                                                               child: CheckboxListTile(
                                                                                 activeColor: AppColors.secondary_color,
                                                                                 checkColor: Colors.white,
                                                                                 controlAffinity: ListTileControlAffinity.leading,
                                                                                 title: Text(
-                                                                                  item,
+                                                                                  item.name,
                                                                                   style: GoogleFonts.nunito(
                                                                                     fontSize: 18,
                                                                                     fontWeight: FontWeight.w500,
@@ -784,17 +887,15 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                                 ),
                                                                                 value: isChecked,
                                                                                 onChanged: (bool? value) {
-                                                                                  setState(() {
+                                                                                  setStateModal(() {
                                                                                     if (value!) {
-                                                                                      print("getting values==>${value}");
-                                                                                      selectedRoomCategories.add(item);
-                                                                                      // Add to your list
+                                                                                      selectedRoomCategories.add(item.name);
                                                                                     } else {
-                                                                                      selectedRoomCategories.remove(item);
-                                                                                      // selectedValues.remove(item);
-                                                                                      // vehicles_types.remove(item); // Remove from your list
+                                                                                      selectedRoomCategories.remove(item.name);
                                                                                     }
-                                                                                    roomCategoryController.text = selectedRoomCategories.toList().join(', ');
+
+                                                                                    // ✅ Only show 'select' if empty
+                                                                                    roomCategoryController.text = selectedRoomCategories.isEmpty ? 'select' : selectedRoomCategories.join(', ');
                                                                                   });
                                                                                 },
                                                                               ),
@@ -805,6 +906,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                     ),
                                                                   ),
                                                                 ),
+                                                                // Close button
                                                                 Positioned(
                                                                   top: 0,
                                                                   left: MediaQuery.sizeOf(
@@ -824,7 +926,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                       child:
                                                                           Card(
                                                                         shape:
-                                                                            StadiumBorder(),
+                                                                            const StadiumBorder(),
                                                                         elevation:
                                                                             10.0,
                                                                         child:
@@ -840,10 +942,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                             backgroundColor:
                                                                                 AppColors.secondary_color.withOpacity(0.8),
                                                                             child:
-                                                                                Icon(
-                                                                              Icons.close,
-                                                                              color: Colors.white,
-                                                                            ),
+                                                                                const Icon(Icons.close, color: Colors.white),
                                                                           ),
                                                                         ),
                                                                       ),
@@ -911,7 +1010,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                       'Occupant Type', // add result to occupantType var
                                   isMandatory: true,
                                   list: occupantTypesList,
-                                  selectedValue: "",
+                                  selectedValue: ocupantType,
                                   controller: occupantTypeController,
                                   onChanged: (value) {
                                     setState(() {
@@ -1047,7 +1146,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                   isMandatory: true,
                                   list: dietList,
                                   controller: dietController,
-                                  selectedValue: "",
+                                  selectedValue: dietryPrefrence,
                                   onChanged: (value) {
                                     setState(() {
                                       dietryPrefrence = value;
@@ -1115,10 +1214,30 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           ),
                                           readOnly: true,
                                           onTap: widget.isResubmit == true
-                                              ? null // 👈 prevent opening bottom sheet
+                                              ? null
                                               : () async {
-                                                  final result =
-                                                      await showModalBottomSheet(
+                                                  // Ensure previously selected values are reflected in checkboxes
+                                                  if (vehicleController
+                                                          .text.isNotEmpty &&
+                                                      vehicleController.text
+                                                              .toLowerCase() !=
+                                                          'select') {
+                                                    vehicles_types =
+                                                        vehicleController.text
+                                                            .split(',')
+                                                            .map(
+                                                                (e) => e.trim())
+                                                            .where((e) =>
+                                                                e.toLowerCase() !=
+                                                                'select')
+                                                            .toList();
+                                                    selectedValues =
+                                                        vehicles_types.toSet();
+                                                  } else {
+                                                    selectedValues.clear();
+                                                  }
+
+                                                  await showModalBottomSheet(
                                                     backgroundColor:
                                                         Colors.transparent,
                                                     context: context,
@@ -1128,10 +1247,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                         builder: (BuildContext
                                                                 context,
                                                             StateSetter
-                                                                setState) {
+                                                                setStateModal) {
                                                           return Padding(
-                                                            padding: EdgeInsets
-                                                                .symmetric(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
                                                                     horizontal:
                                                                         20,
                                                                     vertical:
@@ -1145,25 +1265,22 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                               children: [
                                                                 Container(
                                                                   padding:
-                                                                      EdgeInsets
+                                                                      const EdgeInsets
                                                                           .only(
-                                                                    top: 35,
-                                                                  ),
+                                                                          top:
+                                                                              35),
                                                                   color: Colors
                                                                       .transparent,
                                                                   child:
                                                                       Container(
-                                                                    padding: EdgeInsets
+                                                                    padding: const EdgeInsets
                                                                         .only(
-                                                                            top:
-                                                                                8),
+                                                                        top: 8),
                                                                     decoration:
                                                                         BoxDecoration(
                                                                       borderRadius:
-                                                                          BorderRadius
-                                                                              .circular(
-                                                                        14,
-                                                                      ),
+                                                                          BorderRadius.circular(
+                                                                              14),
                                                                       color: Colors
                                                                           .white,
                                                                     ),
@@ -1174,26 +1291,27 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                               .min,
                                                                       children: [
                                                                         SizedBox(
-                                                                          height:
-                                                                              MediaQuery.sizeOf(context).height * 0.03,
-                                                                        ),
+                                                                            height:
+                                                                                MediaQuery.sizeOf(context).height * 0.03),
                                                                         ListView
                                                                             .builder(
                                                                           shrinkWrap:
                                                                               true,
                                                                           physics:
-                                                                              NeverScrollableScrollPhysics(),
+                                                                              const NeverScrollableScrollPhysics(),
                                                                           itemCount:
                                                                               vehicleList.length,
                                                                           itemBuilder:
                                                                               (context, index) {
                                                                             final item =
                                                                                 vehicleList[index];
-                                                                            bool
-                                                                                isChecked =
+                                                                            final isChecked =
                                                                                 selectedValues.contains(item);
+
                                                                             return Theme(
-                                                                              data: ThemeData(visualDensity: VisualDensity(horizontal: -4, vertical: -4)),
+                                                                              data: ThemeData(
+                                                                                visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                                                                              ),
                                                                               child: CheckboxListTile(
                                                                                 activeColor: AppColors.secondary_color,
                                                                                 checkColor: Colors.white,
@@ -1208,15 +1326,16 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                                 ),
                                                                                 value: isChecked,
                                                                                 onChanged: (bool? value) {
-                                                                                  setState(() {
+                                                                                  setStateModal(() {
                                                                                     if (value!) {
                                                                                       selectedValues.add(item);
-                                                                                      vehicles_types.add(item); // Add to your list
+                                                                                      vehicles_types.add(item);
                                                                                     } else {
                                                                                       selectedValues.remove(item);
-                                                                                      vehicles_types.remove(item); // Remove from your list
+                                                                                      vehicles_types.remove(item);
                                                                                     }
-                                                                                    vehicleController.text = selectedValues.toList().join(', ');
+
+                                                                                    vehicleController.text = selectedValues.isEmpty ? 'select' : selectedValues.join(', ');
                                                                                   });
                                                                                 },
                                                                               ),
@@ -1246,7 +1365,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                       child:
                                                                           Card(
                                                                         shape:
-                                                                            StadiumBorder(),
+                                                                            const StadiumBorder(),
                                                                         elevation:
                                                                             10.0,
                                                                         child:
@@ -1262,7 +1381,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                             backgroundColor:
                                                                                 AppColors.secondary_color.withOpacity(0.5),
                                                                             child:
-                                                                                Icon(
+                                                                                const Icon(
                                                                               Icons.close,
                                                                               color: Colors.white,
                                                                             ),
@@ -1286,6 +1405,20 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                   ),
                                 ),
 
+                              //    NewverifyFormField(
+                              //   isResubmit: widget.isResubmit,
+                              //   title:
+                              //       'Vehicles Owned', // add result to occupantType var
+                              //   isMandatory: true,
+                              //   list: vehicleList,
+                              //   selectedValue: vechileType,
+                              //   controller: vehicleController,
+                              //   onChanged: (value) {
+                              //     setState(() {
+                              //       vechileType = value;
+                              //     });
+                              //   },
+                              // ),
                               SizedBox(
                                 height: 10,
                               ),
@@ -1302,45 +1435,50 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               Column(
                                 children: [
                                   SizedBox(
-                                    // height: 50,
-                                    child: TextFormField(
-  textInputAction: TextInputAction.done,
-  initialValue: additionalInformation,
-  enabled: widget.isResubmit == false, // Only editable when isResubmit is false
-  maxLines: 3,
-  onChanged: (value) {
-    setState(() {
-      additionalInformation = value;
-    });
-  },
-  inputFormatters: [
-    FilteringTextInputFormatter.allow(
-        RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
-  ],
-  decoration: InputDecoration(
-    fillColor: Colors.white,
-    filled: true,
-    hintText: "Enter here...",
-    border: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(5),
-      borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-    ),
-    enabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(5),
-      borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-    ),
-    focusedBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(5),
-      borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-    ),
-    disabledBorder: OutlineInputBorder(
-      borderRadius: BorderRadius.circular(5),
-      borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 1.5), // Grey border for disabled state
-    ),
-  ),
-)
-
-                                  ),
+                                      // height: 50,
+                                      child: TextFormField(
+                                    textInputAction: TextInputAction.done,
+                                    initialValue: additionalInformation,
+                                    enabled: widget.isResubmit ==
+                                        false, // Only editable when isResubmit is false
+                                    maxLines: 3,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        additionalInformation = value;
+                                      });
+                                    },
+                                    inputFormatters: [
+                                      FilteringTextInputFormatter.allow(
+                                          RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                                    ],
+                                    decoration: InputDecoration(
+                                      fillColor: Colors.white,
+                                      filled: true,
+                                      hintText: "Enter here...",
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(5),
+                                        borderSide: const BorderSide(
+                                            color: Color(0XFFC7D5FF)),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(5),
+                                        borderSide: const BorderSide(
+                                            color: Color(0XFFC7D5FF)),
+                                      ),
+                                      focusedBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(5),
+                                        borderSide: const BorderSide(
+                                            color: Color(0XFFC7D5FF), width: 2),
+                                      ),
+                                      disabledBorder: OutlineInputBorder(
+                                        borderRadius: BorderRadius.circular(5),
+                                        borderSide: const BorderSide(
+                                            color: Color(0XFFC7D5FF),
+                                            width:
+                                                1.5), // Grey border for disabled state
+                                      ),
+                                    ),
+                                  )),
                                 ],
                               ),
                               if (widget.isResubmit != null &&
@@ -1478,8 +1616,8 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 SnackBarUtils.showErrorSnackBar(
                                     context, "Enter the number of adults");
                               } else if (!_isPG && dietryPrefrence == "") {
-                                SnackBarUtils.showErrorSnackBar(context,
-                                    "Please select the Food Type");
+                                SnackBarUtils.showErrorSnackBar(
+                                    context, "Please select the Food Type");
                               } else if (_isPG &&
                                   selectedRoomCategories.isEmpty) {
                                 SnackBarUtils.showErrorSnackBar(context,

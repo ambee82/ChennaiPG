@@ -1173,41 +1173,42 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         }
                                       },
                                       onCallUser: () {
-                                        // _makePhoneCall(
-                                        //     '${currentList[index].mobileNumber}');
-                                        showDialog(
-                                              barrierDismissible: false,
-                                              context: context,
-                                              builder: (context) {
-                                                return CustomDialogBox(
-                                                    isRegister: true,
-                                                    title1:
-                                                        'Call Notice',
-                                                    title2: "",
-                                                    subtitle:
-                                                        "Note: Charges may apply for this call.",
-                                                    btnName: "Cancel",
-                                                    onTap: () async {
-                                                      print(
-                                                          "qqqqqqqqqqqqqqqq3");
-                                                      Navigator.pop(context);
-                                                    },
-                                                    icon: const Icon(
-                                                      Icons.info,
-                                                      color: Colors.white,
-                                                    ),
-                                                    btnName2: 'Continue',
-                                                    onTap2: () async {
-                                                      Navigator.pop(context);
-
-                                                       _makePhoneCall(
+                                       _makePhoneCall(
                                                           '${currentList[index]
                                                               .mobileNumber}');
-                                                    },
-                                                    color: AppColors
-                                                        .secondary_color,
-                                                    singleBtn: false);
-                                              });
+                                        // showDialog(
+                                        //       barrierDismissible: false,
+                                        //       context: context,
+                                        //       builder: (context) {
+                                        //         return CustomDialogBox(
+                                        //             isRegister: true,
+                                        //             title1:
+                                        //                 'Call Notice',
+                                        //             title2: "",
+                                        //             subtitle:
+                                        //                 "Note: Charges may apply for this call.",
+                                        //             btnName: "Cancel",
+                                        //             onTap: () async {
+                                        //               print(
+                                        //                   "qqqqqqqqqqqqqqqq3");
+                                        //               Navigator.pop(context);
+                                        //             },
+                                        //             icon: const Icon(
+                                        //               Icons.info,
+                                        //               color: Colors.white,
+                                        //             ),
+                                        //             btnName2: 'Continue',
+                                        //             onTap2: () async {
+                                        //               Navigator.pop(context);
+
+                                        //                _makePhoneCall(
+                                        //                   '${currentList[index]
+                                        //                       .mobileNumber}');
+                                        //             },
+                                        //             color: AppColors
+                                        //                 .secondary_color,
+                                        //             singleBtn: false);
+                                        //       });
                                       },
                                       onChat: () => onChat(
                                           ownerId:

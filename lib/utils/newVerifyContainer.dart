@@ -1008,7 +1008,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                  widget.onViewTenantRatings!();
                                                                  },
                                                                  child: Text(
-                                    "View Tenant Reviews",
+                                    "View Tenant Review",
                                     style: GoogleFonts.nunito(
                                       fontSize: 12.0,
                                       color: AppColors.secondary_color,
@@ -1627,12 +1627,12 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                 Center(
                                   child: SizedBox(
                                     width:
-                                        MediaQuery.sizeOf(context).width * 0.4,
+                                        MediaQuery.sizeOf(context).width * 0.46,
                                     child: Text(
                                         maxLines: 2,
-                                        'Enroll your property with a verified owner.',
+                                        'Proceed with Tenancy Enrollment for this verified owner.',
                                         style: GoogleFonts.nunito(
-                                            fontSize: 12,
+                                            fontSize: 11,
                                             fontWeight: FontWeight.w500,
                                             color: Colors.black)),
                                   ),
@@ -1807,12 +1807,12 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                 Center(
                                   child: SizedBox(
                                     width:
-                                        MediaQuery.sizeOf(context).width * 0.4,
+                                        MediaQuery.sizeOf(context).width * 0.48,
                                     child: Text(
                                         maxLines: 2,
-                                        'Enroll your property with a verified tenant.',
+                                        'Proceed with Tenancy Enrollment for this verified tenant.',
                                         style: GoogleFonts.nunito(
-                                            fontSize: 12,
+                                            fontSize: 11,
                                             fontWeight: FontWeight.w500,
                                             color: Colors.black)),
                                   ),

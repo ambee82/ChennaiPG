@@ -63,7 +63,8 @@ class PropertyDetail {
   final VerificationLimit? verificationLimit;
    final List<Availabilities> propertyInfo;
     final List<List<Availabilities>> propertyAmenity;
-    
+      final bool allowEnrollment;
+  final String? allowEnrollmentReason;
   PropertyDetail(
       {required this.id,
       required this.userId,
@@ -124,7 +125,9 @@ class PropertyDetail {
       this.pgbedrooms,
      required this.verificationLimit,
      required this.propertyInfo,
-     required this.propertyAmenity,});
+     required this.propertyAmenity,
+     required this.allowEnrollment,
+     required this.allowEnrollmentReason,});
   // factory PropertyDetail.fromJson(Map<String, dynamic> json) {
   // // Parsing overview items into a single list
 
@@ -244,6 +247,8 @@ class PropertyDetail {
          verificationLimit: json['verification_limit'] != null
             ? VerificationLimit.fromJson(json['verification_limit'])
             : null,
+            allowEnrollment: json['allow_enrollment'] ?? true,
+            allowEnrollmentReason: json['allow_enrollment_message'] ?? "",
             );
   }
 }
