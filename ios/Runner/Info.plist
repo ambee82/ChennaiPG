@@ -28,20 +28,19 @@
 	<string>$(FLUTTER_BUILD_NAME)</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.178216866789-0haririnht6ikst61p73l6b6ol6kb6tj</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
-	<key>CFBundleURLTypes</key>
-    <array>
-	<dict>
-		<key>CFBundleTypeRole</key>
-		<string>Editor</string>
-		<key>CFBundleURLSchemes</key>
-		<array>
-		
-			<string>com.googleusercontent.apps.178216866789-0haririnht6ikst61p73l6b6ol6kb6tj</string>
-		</array>
-	</dict>
-    </array>
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>
 	<key>GMSPlacesClientApiKey</key>
@@ -68,10 +67,10 @@
 	<string>This app uses your location to show nearby rental properties.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>This app needs access to microphone when open.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need access to save downloaded files.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app needs access to camera when open.</string>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-    <string>We need access to save downloaded files.</string>
 	<key>NSUserTrackingUsageDescription</key>
 	<string>We use this information to provide personalized notifications.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
