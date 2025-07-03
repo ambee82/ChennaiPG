@@ -565,7 +565,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
               opacity: _visible ? 1.0 : 0.0,
               duration: Duration(milliseconds: 500),
               child: Text(
-                "Waiting for ID...",
+                "hovee ID Not Ready",
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,

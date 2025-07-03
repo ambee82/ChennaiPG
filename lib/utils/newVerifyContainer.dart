@@ -1030,7 +1030,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                  widget.onViewPropertyInfo!();
                                                                  },
                                                                  child: Text(
-                                    "View property info",
+                                    "View Property Info",
                                     style: GoogleFonts.nunito(
                                       fontSize: 12.0,
                                       color: AppColors.secondary_color,
@@ -1104,7 +1104,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                               widget.onViewPropertyInfo!();
                               },
                               child: Text(
-                                "View property info",
+                                "View Property Info",
                                 style: GoogleFonts.nunito(
                                   fontSize: 12.0,
                                   color: AppColors.secondary_color,
@@ -1136,7 +1136,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                     widget.onViewPropertyInfo!();
                                   },
                                   child: Text(
-                                    "View property info",
+                                    "View Property Info",
                                     style: GoogleFonts.nunito(
                                       fontSize: 12.0,
                                       color: AppColors.secondary_color,

@@ -328,7 +328,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                       height: 3,
                                     ),
                                     const Text(
-                                      "View preview info",
+                                      "View Preview Info",
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: AppColors.secondary_color,

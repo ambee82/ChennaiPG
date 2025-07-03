@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -546,7 +547,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 TextInputType.name,
                                 null,
                                 null,
-                                true,
+                                false,
                                 false,
                                 false,
                               ),
@@ -564,26 +565,37 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 TextInputType.name,
                                 null,
                                 null,
-                                true,
+                                false,
                                 false,
                                 false,
                               ),
                              ),
                             customSetUpField1(
                               'Email ID',
-                              setUpField(
-                                  'johncena@gmail.com',
-                                  googlenumberLoader ?? false,
-                                  MediaQuery.sizeOf(context).width,
-                                  "chandru",
-                                  _emailcontroller,
-                                  false,
-                                  TextInputType.name,
-                                  null,
-                                  Validators.emailValidator,
-                                  false,
-                                  false,
-                                  true),
+                              MyNewTextField(
+                            isMobile: false,
+                            placeholder: "",
+                            textEditingController: _emailcontroller,
+                            doNotAllowSpecialChars: false,
+                            // validator: Validators.phoneValidator,
+                            // maxLength: 10,
+                            texttype: TextInputType.emailAddress,
+                            showSurfix: false,
+                            logintype: TextInputType.number,
+                          ),
+                              // setUpField(
+                              //     'johncena@gmail.com',
+                              //     googlenumberLoader ?? false,
+                              //     MediaQuery.sizeOf(context).width,
+                              //     "chandru",
+                              //     _emailcontroller,
+                              //     false,
+                              //     TextInputType.name,
+                              //     null,
+                              //     Validators.emailValidator,
+                              //     true,
+                              //     false,
+                              //     true),
                             ),
                             // customSetUpField1(
                             //     'Date of birth',
@@ -1556,7 +1568,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
       bool? isMobile,
       bool? isAddress,
       {double? verticalPadding,
-      bool? isGoogleSignin = false}) {
+      bool? isGoogleSignin = false,
+      }) {
     bool _isValid = true;
     return Container(
       padding: EdgeInsets.symmetric(vertical: verticalPadding ?? 10),
@@ -1573,11 +1586,15 @@ class _AccountSetUpState extends State<AccountSetUp> {
               type: MaskAutoCompletionType.eager,
               filter: {"#": RegExp(r'[0-9]')},
             ),
-          if (doNotAllowSpecialChars ?? false)
-            FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+       if (doNotAllowSpecialChars ?? false)
+            FilteringTextInputFormatter.allow(
+                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
           if (isMobile ?? false) FilteringTextInputFormatter.digitsOnly,
           if (isAddress ?? false)
             FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+            if (doNotAllowSpecialChars ?? false)
+            FilteringTextInputFormatter.allow(
+                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
         ],
         readOnly: readOnly ? readOnly : false,
         onChanged: (value) {
@@ -1915,6 +1932,168 @@ class _CustomFieldState extends State<CustomField> {
               borderSide: BorderSide.none,
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+
+class MyNewTextField extends StatefulWidget {
+  TextEditingController textEditingController;
+  final bool isMobile;
+  final String placeholder;
+  final TextInputType texttype;
+  Function(dynamic)? toChanged;
+  final bool showSurfix;
+  final int? maxLength;
+  final String? Function(String?)? validator;
+  final bool? readOnly;
+  final bool? showFuture;
+  final bool? showPast;
+  final bool? doNotAllowSpecialChars;
+  final FocusNode? focusNode;
+  final Color? fillcolor;
+  final double? borderRadius;
+  final TextInputType? logintype;
+   final int? maxlines;
+  MyNewTextField({
+    super.key,
+    required this.isMobile,
+    this.toChanged,
+    required this.placeholder,
+    required this.textEditingController,
+    required this.texttype,
+    required this.showSurfix,
+    this.maxLength,
+    this.validator,
+    this.readOnly,
+    this.showFuture,
+    this.showPast,
+    this.doNotAllowSpecialChars,
+    this.focusNode,
+    this.fillcolor,
+    this.borderRadius,
+    this.logintype, this.maxlines,
+  });
+
+  @override
+  State<MyNewTextField> createState() => _MyNewTextFieldState();
+}
+
+class _MyNewTextFieldState extends State<MyNewTextField> {
+  //late List<TextInputFormatter> _inputFormatters;
+  FocusNode _focusNode = FocusNode();
+  bool _isValid = true;
+
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    widget.textEditingController = TextEditingController();
+    if (widget.focusNode != null) {
+      _focusNode = widget.focusNode!;
+    }
+    // _inputFormatters = [];
+    // if (widget.isMobile) {
+    //   _inputFormatters.add();
+    //   // _inputFormatters.add(FilteringTextInputFormatter.digitsOnly);
+    // } else if (widget.showSurfix) {
+    //   _inputFormatters.add(
+    //       // DobInputFormatter()
+    //       );
+    // } else {
+    //   _inputFormatters = [];
+    // }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 10),
+      child: KeyboardActions(
+        disableScroll: true,
+        config: KeyboardActionsUtils.getKeyboardActionsConfig(_focusNode,
+            widget.logintype != null ? widget.logintype! : widget.texttype),
+        child: TextFormField(
+           maxLines: widget.maxlines,
+          textInputAction: TextInputAction.done,
+          focusNode: _focusNode,
+          controller: widget.textEditingController,
+          inputFormatters: [
+            if (widget.isMobile) FilteringTextInputFormatter.digitsOnly,
+            if (widget.showSurfix)
+              MaskTextInputFormatter(
+                mask: '## | ## | ####',
+                type: MaskAutoCompletionType.eager,
+                filter: {"#": RegExp(r'[0-9]')},
+              ),
+            if (widget.doNotAllowSpecialChars ?? false)
+              FilteringTextInputFormatter.allow(
+                  RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+            // if (widget.allowSpace ?? true)
+            //   FilteringTextInputFormatter.allow(RegExp(r'[\s]')),
+          ],
+          maxLength: widget.maxLength != null ? widget.maxLength : null,
+          keyboardType: widget.texttype,
+          readOnly: widget.readOnly ?? false,
+          decoration: InputDecoration(
+            contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+            isCollapsed: false,
+            filled: true,
+         fillColor: Colors.black.withOpacity(0.1),
+           // hintText: widget.placeholder,
+            errorText: _isValid ? null : _errorMessage,
+            suffixIcon: widget.showSurfix
+                ? IconButton(
+                    icon: const Icon(Icons.calendar_month_rounded,color: AppColors.secondary_color,),
+                    onPressed: () async {
+                      final pickedDate = await showDatePicker(
+                        context: context,
+                        initialDate: DateTime.now(),
+                        firstDate: DateTime(1900),
+                        lastDate: DateTime.now(),
+                      );
+                      if (pickedDate != null) {
+                        setState(() {
+                          widget.textEditingController.text =
+                              DateFormat('dd | MM | yyyy').format(pickedDate);
+                        });
+                      }
+                      if (widget.toChanged != null) {
+                        widget.toChanged!(widget.textEditingController.text);
+                      }
+                      if (widget.validator != null) {
+                        _errorMessage = widget
+                            .validator!(widget.textEditingController.text);
+                        _isValid = _errorMessage == null;
+                      }
+                    },
+                  )
+                : null,
+             hintText: "Enter here...",
+            hintStyle: GoogleFonts.nunito(color: Colors.black),
+          focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.0),
+                borderSide:
+                    BorderSide(color: AppColors.primary_color, width: 2.0)),
+            enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.0),
+                borderSide: BorderSide.none),
+            counterText: '',
+          ),
+          onChanged: (value) {
+            setState(() {
+              if (widget.validator != null) {
+                _errorMessage = widget.validator!(value);
+                _isValid = _errorMessage == null;
+              }
+              // _isValid =
+              //     widget.validator == null || widget.validator!(value) == null;
+            });
+          },
         ),
       ),
     );

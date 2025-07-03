@@ -2475,7 +2475,7 @@ Widget _buildAutoCategory(
           SizedBox(height: 10),
           Center(
             child: Text(
-              "Prevoius Tenant Feedback",
+              "Tenant Latest Review",
               style: AppTextStyles.submissionMessage,
             ),
           ),
@@ -2513,15 +2513,15 @@ Widget _buildAutoCategory(
                           fontWeight: FontWeight.w500,
                           color: Colors.black
                         )),
-                         Text(
-                  formattedDateStr,
-                  textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black.withOpacity(0.6),
-                  ),
-                ),
+                //          Text(
+                //   "Posted Date : ${formattedDateStr}",
+                //   textScaleFactor: 1.2,
+                //   style: GoogleFonts.nunito(
+                //     fontSize: 13,
+                //     fontWeight: FontWeight.w500,
+                //     color: Colors.black.withOpacity(0.6),
+                //   ),
+                // ),
       //                     RichText(
       //                     text: TextSpan(
       //                       children: [
@@ -2577,16 +2577,30 @@ Widget _buildAutoCategory(
             ],
           ),
           SizedBox(height: 8),
-       RatingBarIndicator(
-        rating: (tenantRatingData.tenantRatingDetails?.rating ?? 0).toDouble(),
-        itemBuilder: (context, index) => const Icon(
-          Icons.star,
-          color: Colors.amber,
-        ),
-        itemCount: 5,
-        itemSize: 30.0,
-        direction: Axis.horizontal,
-      ),
+       Row(
+         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+         children: [
+           RatingBarIndicator(
+            rating: (tenantRatingData.tenantRatingDetails?.rating ?? 0).toDouble(),
+            itemBuilder: (context, index) => const Icon(
+              Icons.star,
+              color: Colors.amber,
+            ),
+            itemCount: 5,
+            itemSize: 30.0,
+            direction: Axis.horizontal,
+                 ),
+                  Text(
+                  "Posted by ${formattedDateStr}",
+                  textScaleFactor: 1.2,
+                  style: GoogleFonts.nunito(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: Colors.black.withOpacity(0.6),
+                  ),
+                ),
+         ],
+       ),
       
           const SizedBox(height: 8),
       
