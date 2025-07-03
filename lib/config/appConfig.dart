@@ -6,7 +6,7 @@ class APIConfig {
   static String urlsConfig() {
     switch (environmentBuild) {
       case Environments.DEVELOPMENT:
-        return "http://hovee.in/app-development/public/api/";
+        return "https://hoveerent.com/dev/api/public/api/";
       case Environments.UAT:
         return "https://hoveerent.com/dev/api/public/api/";
       case Environments.PRO:

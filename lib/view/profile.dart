@@ -660,9 +660,9 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
               child: Text(
                 "hovee ID Not Ready",
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Colors.red,
+                  color: AppColors.secondary_color,
                 ),
               ),
             )

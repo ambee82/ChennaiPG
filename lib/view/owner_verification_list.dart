@@ -2473,12 +2473,40 @@ Widget _buildAutoCategory(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(height: 10),
-          Center(
-            child: Text(
-              "Tenant Latest Review",
-              style: AppTextStyles.submissionMessage,
-            ),
-          ),
+                Center(
+                  child: Text(
+                  "Tenant Latest Review",
+                  style: AppTextStyles.submissionMessage,
+                                ),
+                ),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+              // Text(
+              //   "Tenant Latest Review",
+              //   style: AppTextStyles.submissionMessage,
+              // ),
+          //       GestureDetector(
+          //         onTap: () {
+          //           Navigator.pop(context);
+          //             showPaymentConfirmationDialog(
+          //     context: context,
+          //     title: 'Profile Setup Incomplete',
+          //     content:
+          //         'Please complete your profile to continue',
+          //     onAccountSetup: () async {
+                
+          //     },
+          //   );
+          //         },
+          //         child: Text(
+          //                     "See all",
+          //                     style: AppTextStyles.rentText,
+          //                   ),
+          //       ),
+          //   ],
+          // ),
+         
           SizedBox(height: 10),
                    Row(
             children: [
@@ -2665,7 +2693,24 @@ Widget _buildAutoCategory(
       
                SizedBox(height: 10),
         ],
-      ):Center(child: Text('No reviews found',style: GoogleFonts.nunito(color: Colors.black,fontSize: 18,fontWeight: FontWeight.w500),)),
+      ):Center(
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Image.asset('assets/no-data.png', height: 55), // Replace with ExcelMentor icon if available
+      SizedBox(width: 8),
+      Text(
+        'No reviews found',
+        style: GoogleFonts.nunito(
+          color: Colors.black,
+          fontSize: 22,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    ],
+  ),
+)
+
     ),
   );
 }
@@ -2702,6 +2747,48 @@ List<Widget> _buildSubcategoryList(List<TenantRatingSubcategories> subcategories
     ),
   );
 }
+
+   static Future<void> showPaymentConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Complete Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
 
 }
