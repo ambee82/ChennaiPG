@@ -170,30 +170,30 @@ class PropertyDetail {
         category: json['category'] ?? "",
         propertyName: json['property_name'] ?? "",
         shortName: json['short_name'] ?? "ShortName",
-        bedrooms: json['bedrooms'] != null ? json['bedrooms'] : null,
-         bathrooms: json['bathrooms'],
-        size: json['size'] != null ? json['size'] ?? "1200/sqft" : null,
-        facing: json['facing'] != null ? json['facing'] : null,
+        bedrooms: json['bedrooms'] != null ? json['bedrooms'] : 0,
+         bathrooms: json['bathrooms'] != null ? json['bathrooms'] : 0,
+        size: json['size'] != null ? json['size'] : "",
+        facing: json['facing'] != null ? json['facing'] : '',
         age: json['age'] ?? 0,
         status: json['status'] ?? -1,
         // totalFloors: json['total_floors'],
         // floor: json['floor'],
         expectedRent:
-            json['expected_rent'] != null ? json['expected_rent'] : null,
+            json['expected_rent'] != null ? json['expected_rent'] : '',
         expectedDeposit:
-            json['expected_deposit'] != null ? json['expected_deposit'] : null,
-        maintenance: json['maintenance'] != null ? json['maintenance'] : null,
-        community: json['community'] != null ? json['community'] : null,
+            json['expected_deposit'] != null ? json['expected_deposit'] : '',
+        maintenance: json['maintenance'] != null ? json['maintenance'] : '',
+        community: json['community'] != null ? json['community'] : '',
         availability:
-            json['availability'] != null ? json['availability'] : null,
+            json['availability'] != null ? json['availability'] : 0,
         disabled_person: json['disabled_person'] == "true" ? "true" : "false",
-        furnishing: json['furnishing'] != null ? json['furnishing'] : null,
-        tenantsType: json['tenants_type'] != null ? json['tenants_type'] : null,
+        furnishing: json['furnishing'] != null ? json['furnishing'] : 0,
+        tenantsType: json['tenants_type'] != null ? json['tenants_type'] : 0,
         // isActive: json['is_active'] ?? 0,
-        createdAt: json['created_at'] != null ? json['created_at'] : null,
-        updatedAt: json['updated_at'] != null ? json['updated_at'] : null,
+        createdAt: json['created_at'] != null ? json['created_at'] : '',
+        updatedAt: json['updated_at'] != null ? json['updated_at'] : '',
         isProof: json["id_proof"] ?? "",
-        overview: overviewItems,
+        overview: overviewItems ?? [],
          limit: json["limit"] == null ? null : Limit.fromJson(json["limit"]),
         selectedamenities: json["selectedamenities"] == null
             ? []
@@ -203,7 +203,7 @@ class PropertyDetail {
             ? User(id: 0, mobileNo: "", email: '', name: '', profileimages: '')
             : User.fromJson(json["user"]),
         bedroom:
-            json['bedroom'] != null ? Bedroom.fromJson(json['bedroom']) : null,
+            json['bedroom'] != null ? Bedroom.fromJson(json['bedroom']) : null, 
         propertyAge: json['property_age'] != null
             ? PropertyAge.fromJson(json['property_age'])
             : PropertyAge(

@@ -103,7 +103,7 @@ class _MyPropertiesState extends State<MyProperties>
         setState(() {
           isLoading = false;
         });
-
+       
         return [
           Myproperty(
               home: homeList, commercial: commercialList, payingGest: pgList)
@@ -882,6 +882,11 @@ class _MyPropertiesState extends State<MyProperties>
     );
   }
 
+  void SavedPrefrerredType(PayingGest payingGuest) async {
+      SharedPreferences prefs = await SharedPreferences.getInstance();
+   await prefs.setString('prefferedgender', payingGuest.preferredGender!);
+  }
+
   Widget _buildPGTab(
     List<PayingGest>? pg,
   ) {
@@ -898,6 +903,7 @@ class _MyPropertiesState extends State<MyProperties>
       itemBuilder: (context, index) {
         final payingGuest = groupedHomes[index];
         String propertyType = '';
+        // SavedPrefrerredType(payingGuest);
         // if (commercial.propertyType != null) {
         //   propertyType = commercialpropertyTypes.firstWhere(
         //       (element) => element['id'] == commercial.propertyType,

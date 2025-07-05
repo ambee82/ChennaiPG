@@ -862,3 +862,23 @@ class TenantType {
     };
   }
 }
+
+class TenantType1 {
+  final String type;
+
+  TenantType1({required this.type});
+
+  factory TenantType1.fromJson(Map<String, dynamic> json) {
+    return TenantType1(
+      type: json['type'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'type': type,
+    };
+  }
+}
+
+

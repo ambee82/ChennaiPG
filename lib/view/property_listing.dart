@@ -858,7 +858,7 @@ class _PropertyListingState extends State<PropertyListing>
                     position: PopupMenuPosition.under,
                     padding: EdgeInsets.all(0),
                     surfaceTintColor: Colors.white,
-                    color: Color(0xFFAEACCC),
+                    color: Colors.white,
                     onSelected: (value) async {
                       if (value == 'Location') {
                         setState(() {

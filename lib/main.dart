@@ -61,7 +61,7 @@ void main() async {
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   final NotificationService notificationService = NotificationService();
   await notificationService.initialize();
-  APIConfig.environmentBuild = Environments.PRO;
+  APIConfig.environmentBuild = Environments.DEVELOPMENT;
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

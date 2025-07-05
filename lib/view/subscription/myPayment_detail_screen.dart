@@ -213,12 +213,15 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                       ),
                       if (paymentDetail.status == "Paid") Divider(),
                       if (paymentDetail.status == "Paid")
-                        _buildDetail(
-                            "Expiry date",
-                            DateFormat("dMMMyyyy").format(
-                                DateTime.parse(paymentDetail.expiryDate!))),
+                       _buildDetail(
+  "Expiry date",
+  (paymentDetail.expiryDate != null && paymentDetail.expiryDate!.isNotEmpty)
+      ? DateFormat("d MMM yyyy").format(DateTime.parse(paymentDetail.expiryDate!))
+      : 'N/A',
+),
+
                       if (paymentDetail.status == "Paid")
-                        _buildDetail("Method", paymentDetail.method),
+                        _buildDetail("Method", paymentDetail.method!=null && paymentDetail.method.isNotEmpty ? paymentDetail.method :  "N/A"),
                       _buildDetail(
                           "Plan status",
                           paymentDetail.status.isNotEmpty

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -13,13 +15,15 @@ import 'package:who_we/view/subscription/myPayment_detail_screen.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 class MyPayments extends StatefulWidget {
-  const MyPayments({super.key});
+  final bool isBottomMenu;
+   final VoidCallback? onDashBoardBack;
+  const MyPayments({super.key, this.onDashBoardBack, required this.isBottomMenu});
 
   @override
   State<MyPayments> createState() => _MyPaymentsState();
 }
 
-class _MyPaymentsState extends State<MyPayments> {
+class _MyPaymentsState extends State<MyPayments> with SingleTickerProviderStateMixin {
   bool isLoading = false;
   List<Datum> paymentList = [];
   List<Datum> filteredList = [];
@@ -29,17 +33,43 @@ class _MyPaymentsState extends State<MyPayments> {
     "Paid": true,
     "Failed": false,
   };
+
+  late TabController _tabController;
+  int _currentTabIndex = 0;
   @override
   void initState() {
     super.initState();
-    _getPaymentList();
+     _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(_handleTabSelection);
+    _getPaymentList(type: "subscription");
   }
 
-  Future<void> _getPaymentList() async {
+    void _handleTabSelection() {
+    if (_tabController.indexIsChanging) {
+      setState(() {
+        _currentTabIndex = _tabController.index;
+        filteredList = [];
+        paymentList = [];
+      });
+      
+      // Load data based on selected tab
+      if (_tabController.index == 0) {
+        _getPaymentList(type: "subscription");
+      } else if (_tabController.index == 1) {
+        _getPaymentList(type: "rating");
+      }
+      else{
+         _getPaymentList(type: "add-on");
+      }
+    }
+  }
+
+  Future<void> _getPaymentList({required String type}) async {
     setState(() {
       isLoading = true;
+      filteredList = [];
     });
-    var response = await WebService.getMyPaymentList();
+    var response = await WebService.getMyPaymentList(type);
     if (response.success) {
       setState(() {
         paymentList = response.data;
@@ -125,41 +155,266 @@ class _MyPaymentsState extends State<MyPayments> {
 }
 
 
+ @override
+  void dispose() {
+    _tabController.removeListener(_handleTabSelection);
+    _tabController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: CustomAppBarHeader(),
-        body: isLoading
-            ? const CustomLoader()
-            : SingleChildScrollView(
-                padding: EdgeInsets.symmetric(
-                    horizontal: MediaQuery.sizeOf(context).width * 0.024),
-                child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+    return 
+    Scaffold(
+      appBar: CustomAppBarHeader(
+        isBottomMenu: widget.isBottomMenu,
+        onDashBoardBack: widget.onDashBoardBack,),
+      body: Column(
+        children: [
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+                      child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      'My payments',
+                                      style: GoogleFonts.nunito(
+                      fontSize: 20, fontWeight: FontWeight.w600),
+                                    ),
+                                    IconButton(
+                                      icon: Icon(Icons.filter_list, color: Colors.black),
+                                      onPressed: () => _showFilterMenu(context),
+                                    )
+                                  ],
+                                ),
+                    ),
+          //const SizedBox(height: 10),
+          // Add TabBar
+          Container(
+            color: Colors.white,
+            child: TabBar(
+              controller: _tabController,
+              labelColor: Colors.black,
+              unselectedLabelColor: Colors.grey,
+              indicatorColor: Colors.blue,
+              tabs: [
+                Tab(text: 'Subscription'),
+                Tab(text: 'Rating'),
+                Tab(text: 'Add-on'),
+              ],
+            ),
+          ),
+          
+          Expanded(
+            child: isLoading
+                ? const CustomLoader()
+                : TabBarView(
+                  physics: const NeverScrollableScrollPhysics(),
+                    controller: _tabController,
                     children: [
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'My payments',
-                            style: GoogleFonts.nunito(
-                                fontSize: 20, fontWeight: FontWeight.w600),
-                          ),
-                          IconButton(
-                            icon: Icon(Icons.filter_list, color: Colors.black),
-                            onPressed: () => _showFilterMenu(context),
-                          )
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      filteredList.isEmpty
-                          ? buildNoListingFoundView()
-                          : ListView.builder(
-                              shrinkWrap: true,
-                              physics: NeverScrollableScrollPhysics(),
-                              itemCount: filteredList.length,
-                              itemBuilder: (BuildContext context, int index) {
-                                Logger().i(filteredList[index].purchaseDate);
+                      // Payment History Tab
+                      _buildPaymentListContent(),
+                      
+                      // Rating Payment Tab (same content structure)
+                      _buildPaymentListContent(),
+
+                       _buildPaymentListContent(),
+                    ],
+                  ),
+          ),
+        ],
+      ),
+    );
+    // Scaffold(
+    //     appBar: CustomAppBarHeader(),
+    //     body: isLoading
+    //         ? const CustomLoader()
+    //         : SingleChildScrollView(
+    //             padding: EdgeInsets.symmetric(
+    //                 horizontal: MediaQuery.sizeOf(context).width * 0.024),
+    //             child: Column(
+    //                 crossAxisAlignment: CrossAxisAlignment.start,
+    //                 children: [
+    //                   Row(
+    //                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //                     children: [
+    //                       Text(
+    //                         'My payments',
+    //                         style: GoogleFonts.nunito(
+    //                             fontSize: 20, fontWeight: FontWeight.w600),
+    //                       ),
+    //                       IconButton(
+    //                         icon: Icon(Icons.filter_list, color: Colors.black),
+    //                         onPressed: () => _showFilterMenu(context),
+    //                       )
+    //                     ],
+    //                   ),
+    //                   const SizedBox(height: 10),
+    //                   filteredList.isEmpty
+    //                       ? buildNoListingFoundView()
+    //                       : ListView.builder(
+    //                           shrinkWrap: true,
+    //                           physics: NeverScrollableScrollPhysics(),
+    //                           itemCount: filteredList.length,
+    //                           itemBuilder: (BuildContext context, int index) {
+                              //   Logger().i(filteredList[index].purchaseDate);
+                              //   Color parsedColor;
+                              //   if (filteredList[index]
+                              //       .colorCode!
+                              //       .contains("#")) {
+                              //     parsedColor = Color(int.parse(
+                              //         filteredList[index]
+                              //             .colorCode!
+                              //             .replaceFirst("#", "0xff")));
+                              //   } else {
+                              //     parsedColor = Color(int.parse(
+                              //         "0x" + filteredList[index].colorCode!));
+                              //   }
+                              //   return InkWell(
+                              //     onTap: () {
+                              //       Get.to(
+                              //         MyPaymentDetailScreen(
+                              //           paymentDetail: filteredList[index],
+                              //         ),
+                              //         transition: Transition.rightToLeft,
+                              //         duration: Duration(milliseconds: 500),
+                              //       );
+                              //     },
+                              //     child: Container(
+                              //       margin: const EdgeInsets.only(bottom: 10),
+                              //       padding: const EdgeInsets.all(10),
+                              //       decoration: BoxDecoration(
+                              //         color: Color(0XFFF4F6FF),
+                              //         borderRadius: BorderRadius.circular(12),
+                              //       ),
+                              //       child: Row(
+                              //         children: [
+                              //           ClipRRect(
+                              //             borderRadius:
+                              //                 BorderRadius.circular(5),
+                              //             child: Container(
+                              //                 color: parsedColor,
+                              //                 height: MediaQuery.of(context)
+                              //                         .size
+                              //                         .height *
+                              //                     0.15,
+                              //                 child: SvgPicture.asset(
+                              //                   filteredList[index].name ==
+                              //                           'Basic'
+                              //                       ? 'assets/bronze_plan.svg'
+                              //                       : filteredList[index]
+                              //                                   .name ==
+                              //                               'Plus'
+                              //                           ? 'assets/sliver_plan.svg'
+                              //                           : 'assets/gold_plan.svg',
+                              //                   // height: 70,
+                              //                   fit: BoxFit.contain,
+                              //                 )),
+                              //           ),
+                              //           const SizedBox(width: 10),
+                              //           Expanded(
+                              //             child: Column(
+                              //               crossAxisAlignment:
+                              //                   CrossAxisAlignment.start,
+                              //               children: [
+                              //                 _buildPaymentItem("Plan name",
+                              //                     filteredList[index].name),
+                              //                 _buildPaymentItem("Price",
+                              //                     "₹ ${filteredList[index].price}"),
+                              //                 if (filteredList[index]
+                              //                     .purchaseDate!
+                              //                     .isNotEmpty)
+                              //                   _buildPaymentItem(
+                              //                       "Payment date",
+                              //                       DateFormat("d MMM yyyy")
+                              //                           .format(DateTime.parse(
+                              //                               filteredList[index]
+                              //                                       .purchaseDate ??
+                              //                                   ""))),
+                              //                 _buildPaymentItem("Status",
+                              //                     filteredList[index].status),
+                              //               ],
+                              //             ),
+                              //           ),
+                              //         ],
+                              //       ),
+                              //     ),
+                              //   );
+                              // },
+    //                         )
+    //                 ])));
+  }
+
+  Widget buildNoListingFoundView() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 20),
+      child: Column(
+        children: [
+          SizedBox(height: 30),
+          Image.asset(
+            'assets/logo/No_Verification_Found_Image_app.png',
+            height: 200,
+          ),
+          SizedBox(height: 30),
+          Center(
+            child: Text(
+              "No listing found",
+              style: GoogleFonts.nunito(
+                color: Colors.black,
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentItem(String title, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5.0),
+      child: Row(
+        children: [
+          Text(title,
+              style: GoogleFonts.nunito(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black)),
+          const Spacer(),
+          Text(value,
+              style: GoogleFonts.nunito(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black.withOpacity(0.5))),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentListContent({Key? key}) {
+    return SingleChildScrollView(
+      key: key,
+      padding: EdgeInsets.symmetric(
+          horizontal: MediaQuery.sizeOf(context).width * 0.024),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+
+          filteredList.isEmpty
+              ? buildNoListingFoundView()
+              : ListView.builder(
+                  key: key,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: filteredList.length,
+                  itemBuilder: (BuildContext context, int index) {
+                    // ... keep your existing item builder code ...
+                    if(_currentTabIndex!= 1) {
+                      
+                    
+                                                    Logger().i(filteredList[index].purchaseDate);
                                 Color parsedColor;
                                 if (filteredList[index]
                                     .colorCode!
@@ -242,53 +497,72 @@ class _MyPaymentsState extends State<MyPayments> {
                                     ),
                                   ),
                                 );
-                              },
-                            )
-                    ])));
-  }
-
-  Widget buildNoListingFoundView() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      child: Column(
-        children: [
-          SizedBox(height: 30),
-          Image.asset(
-            'assets/logo/No_Verification_Found_Image_app.png',
-            height: 200,
-          ),
-          SizedBox(height: 30),
-          Center(
-            child: Text(
-              "No listing found",
-              style: GoogleFonts.nunito(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildPaymentItem(String title, String value) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5.0),
-      child: Row(
-        children: [
-          Text(title,
-              style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black)),
-          const Spacer(),
-          Text(value,
-              style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black.withOpacity(0.5))),
+                    }
+                    else{
+                      return InkWell(
+                                  onTap: () {
+                                    Get.to(
+                                      MyPaymentDetailScreen(
+                                        paymentDetail: filteredList[index],
+                                      ),
+                                      transition: Transition.rightToLeft,
+                                      duration: Duration(milliseconds: 500),
+                                    );
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(bottom: 10),
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                      color: Color(0XFFF4F6FF),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+                                          child: Container(
+                                              color: Colors.grey,
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.15,
+                                              child: Icon(Icons.star_border_rounded,
+                                                  size: 80, color: Colors.amber)),
+                                        ),
+                                        const SizedBox(width: 10),
+                                        Expanded(
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              _buildPaymentItem("Invoice ID",
+                                                  filteredList[index].invoice),
+                                              _buildPaymentItem("Price",
+                                                  "₹ ${filteredList[index].price}"),
+                                              if (filteredList[index]
+                                                  .purchaseDate!
+                                                  .isNotEmpty)
+                                                _buildPaymentItem(
+                                                    "Payment date",
+                                                    DateFormat("d MMM yyyy")
+                                                        .format(DateTime.parse(
+                                                            filteredList[index]
+                                                                    .purchaseDate ??
+                                                                ""))),
+                                              _buildPaymentItem("Status",
+                                                  filteredList[index].status),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                    }
+                              
+                  },
+                )
         ],
       ),
     );

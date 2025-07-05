@@ -258,4 +258,88 @@ class modals {
       enableDrag: false,
     );
   }
+
+
+  static void showbottomModalRatings({
+    required String title,
+    required String imagePath,
+    required String message,
+    required String buttonText,
+
+
+    VoidCallback? onButtonPressed,
+    int? role
+
+
+  }){
+    Get.bottomSheet(
+
+      Container(
+            padding: const EdgeInsets.all(16),
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        ),
+        child: Column(
+           mainAxisSize: MainAxisSize.min,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+              SizedBox(height: 20),
+              Text("$title",
+               style: GoogleFonts.nunito(
+                 fontSize: 16,
+                 fontWeight: FontWeight.w600,
+               ),
+              ),
+              SizedBox(height: 20),
+              Image.asset(
+                imagePath,
+               // Adjust the height as needed
+              ),
+              SizedBox(height: 20),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.nunito(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  color: Color(0xFF333333),
+                ),
+              ),
+              SizedBox(height: 20),
+              InkWell(
+                onTap: () {
+                  Get.back(); // Close the bottom modal
+                  if (onButtonPressed != null) {
+                    onButtonPressed(); // Execute additional actions
+                  }
+                },
+                child: Container(
+                  // height: 50,
+                 width: 150,
+                  padding: const EdgeInsets.all(11),
+                  decoration: BoxDecoration(
+                      color: AppColors.secondary_color,
+                      //border: Border.all(color: AppColors.secondary_color, width: 1),
+                      borderRadius: BorderRadius.circular(8)),
+                  child: Center(
+                    child: Text(
+                      buttonText,
+                      style: GoogleFonts.nunito(
+                        fontSize: 14,
+                          fontWeight: FontWeight.w500, color: Colors.white),
+                    ),
+                  ),
+                ),
+              )
+           ],
+
+        ),
+      ),
+      isDismissible: false,
+      enableDrag: false,
+    );
+  }
+
 }

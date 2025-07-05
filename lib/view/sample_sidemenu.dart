@@ -499,7 +499,7 @@ class _SideMenuState extends State<SideMenu> {
         'icon': 'assets/sidemenu/mobile-payment.svg',
         'onTap': () {
           Get.to(
-            MyPayments(),
+            MyPayments(isBottomMenu: false),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),
@@ -694,7 +694,7 @@ class _SideMenuState extends State<SideMenu> {
         'icon': 'assets/sidemenu/mobile-payment.svg',
         'onTap': () {
           Get.to(
-            MyPayments(),
+            MyPayments(isBottomMenu: false,),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),

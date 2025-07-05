@@ -917,7 +917,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
         SizedBox(
                               width: MediaQuery.sizeOf(context).width,
                               child: Text(
-                                'Note: To receive offers, gifts, and services correctly, please enter the address as shown in your documents.',
+                                'Note: To receive offers, gifts, and service correctly, please enter your address.',
                                 textAlign: TextAlign.left,
                                 style: AppTextStyles.notes,
                               ),
@@ -1250,7 +1250,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                         SizedBox(
                           width: MediaQuery.sizeOf(context).width,
                           child: Text(
-                            'Note: To receive offers, gifts, and services correctly, please enter the address as shown in your documents.',
+                            'Note: To receive offers, gifts, and service correctly, please enter your address.',
                             textAlign: TextAlign.left,
                            style: AppTextStyles.notes,
                           ),

@@ -3027,28 +3027,37 @@ static Future<String> _getNeighborhood(double lat, double lng) async {
     }
   }
 
-  static Future<MypaymentModal> getMyPaymentList() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    var headers = {'Authorization': 'Bearer ${prefs.getString('user_token')}'};
+static Future<MypaymentModal> getMyPaymentList(String type) async {
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  var headers = {
+    'Authorization': 'Bearer ${prefs.getString('user_token')}',
+    'Content-Type': 'application/json',
+  };
 
-    Logger().d('${baseUrl}razorpay-my-payments');
+  var data = json.encode({"type": type});
+  Logger().d("Sending data: $data");
 
-    try {
-      final response = await http
-          .get(Uri.parse('${baseUrl}razorpay-my-payments'), headers: headers);
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-        return MypaymentModal.fromJson(responseData);
-      } else {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-        Logger().e(responseData);
-        throw Exception("error");
-      }
-    } catch (e) {
-      Logger().e(e);
-      throw Exception("$e");
+  try {
+    final response = await http.post(
+      Uri.parse('${baseUrl}razorpay-my-payments'),
+      headers: headers,
+      body: data,
+    );
+
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> responseData = json.decode(response.body);
+      return MypaymentModal.fromJson(responseData);
+    } else {
+      final Map<String, dynamic> responseData = json.decode(response.body);
+      Logger().e("Error response: $responseData");
+      throw Exception("Request failed with status: ${response.statusCode}");
     }
+  } catch (e) {
+    Logger().e("Exception: $e");
+    throw Exception("Something went wrong: $e");
   }
+}
+
 
   //GetAllReviews
   static Future<GetAllReviews> getAllReviews() async {
@@ -3419,6 +3428,49 @@ static Future<VerificationAutoFillListModel> getSavedVerificationDetails(
     throw Exception('Failed to fetch data: $e');
   }
 }
+
+static Future<Map<String, dynamic>> postPaymentRatings(
+      String paymentId,
+      int price,
+      BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+
+    var data = json.encode({
+      "razorpay_payment_id": paymentId,
+      "price": price,
+      "device":"app"
+    });
+    print("gettyijg the hgaeder==>${data}");
+
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}storeRatingPayment'),
+        body: data,
+        headers: headers,
+      );
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        // Store the 'subscribed_plans' in SharedPreferences
+        // if (responseData.containsKey('subscribed_plans')) {
+        //   await prefs.setString(
+        //       'subscribed_plans', jsonEncode(responseData['subscribed_plans']));
+        // }
+        return responseData;
+      } else {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        Logger().e(responseData);
+        SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
+        throw Exception("error");
+      }
+    } catch (e) {
+      Logger().e(e);
+      throw Exception("$e");
+    }
+  }
 
 }
 

@@ -11,11 +11,13 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/otpModal.dart';
 import 'package:who_we/modal/propertyDetailModal.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart' show Enrolling;
 import 'package:who_we/modal/verificationModal.dart';
@@ -30,9 +32,13 @@ import 'package:who_we/utils/newVerifyContainer.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
+import 'package:who_we/view/newDashBoard.dart';
+import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/new_enrollment_preview.dart';
 import 'package:who_we/view/new_verify_formpreview.dart';
 import 'package:who_we/view/propertydetails.dart';
+import 'package:who_we/view/subscription/mypaymentsList.dart';
+import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 class OwnerVerficationList extends StatefulWidget {
@@ -78,6 +84,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   late TextEditingController _selectedRoomCategoryType;
   bool _isChecked = false;
   late List<bool> selectedStatuses;
+  late Razorpay _razorpay;
 
   void _handleCheckboxChanged(bool value) {
     setState(() {
@@ -109,6 +116,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   Future<Verificationlist>? _verificationFuture;
   Map<String, dynamic> verificationCount = {};
   Map<String, dynamic> postPropertyCount = {};
+  bool? ratingPaymentStatus;
   // index of "All"
   // for single selection if needed
 
@@ -119,6 +127,19 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   late TextEditingController _selectedRoommCategoryType;
 
   static PropertyDetail? propertyDetail;
+
+   bool loadingStates = false;
+
+    bool isLogggedin = false;
+
+  int paymentPrice = 0;
+
+  UserData? userDetails;
+
+  late Verification tenantRatingPaymentData;
+
+
+  int? role;
   @override
   void initState() {
     super.initState();
@@ -143,6 +164,11 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     _verificationFuture = getVerificationLists(homeFilterIndex, tabIndex);
     _isLoading = false;
     loadLimits();
+        _razorpay = Razorpay();
+    _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
+    _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
+    _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+    
   }
 
   final _dateFormatter = MaskTextInputFormatter(
@@ -150,6 +176,74 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     type: MaskAutoCompletionType.eager,
     filter: {"#": RegExp(r'[0-9]')},
   );
+
+    void _handlePaymentSuccess(PaymentSuccessResponse response) async {
+       String paymentId = response.paymentId ?? "";
+    int price = paymentPrice ?? 0;
+         var result = await WebService.postPaymentRatings(
+        paymentId, price, context);
+    Logger().d(result);
+    if (result["success"] == true) {
+      Logger().d(userDetails!.roleDetails.role);
+      setState(() {
+        // isLoading = false;
+        loadingStates =false;
+      });
+         modals.showbottomModalRatings(
+        title: "Payment Successful!",
+        imagePath: "assets/addonSuccess.png",
+        message: "Your transaction is completed sucessfully",
+        buttonText: "View My Payment",
+        role: role,
+        onButtonPressed: () {
+        Get.to(
+            MyPayments( isBottomMenu: true,onDashBoardBack: () => Get.offAll(() => NewDashBoard(
+                  isRegistered: true,
+                  isTenant: role == 2 ? true : false,
+                  isOwner: role == 1 ? true : false)),),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+            
+          );
+        //  showModalBottomSheet(
+        //                                         isDismissible: false,
+        //                                         context: context,
+        //                                         isScrollControlled: true,
+        //                                         backgroundColor:
+        //                                             Colors.transparent,
+        //                                         builder: (context) {
+        //                                            return TenantRatingsFeedbackScreen(
+        //                                             tenantRatingData:
+        //                                                 tenantRatingPaymentData,
+        //                                                 onRefrence: () {
+        //                                                      _verificationFuture =
+        //                                                     getVerificationLists(
+        //                                                         homeFilterIndex,
+        //                                                         tabIndex);
+        //                                                 },
+        //                                           );
+        //                                            },
+        //                                       );
+        },
+      );
+
+    } else {
+      setState(() {
+        // isLoading = false;
+        loadingStates =false;
+      });
+    }
+  }
+
+  void _handlePaymentError(PaymentFailureResponse response) async {
+
+  }
+
+  void _handleExternalWallet(ExternalWalletResponse response) {
+    // Do something when an external wallet was selected
+    Logger().d(response.walletName);
+  }
 
   @override
   void dispose() {
@@ -297,6 +391,8 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
       homeFilterIndex = navigatevalue;
       commercialFilterIndex = navigatevalue;
       pgFilterIndex = navigatevalue;
+      ratingPaymentStatus = result.ratingsPaymentStatus;
+      paymentPrice = result.ratingsPaymentPrice!;
     });
     await _getProfileData();
     return result;
@@ -596,7 +692,9 @@ Future<Verificationlist> getEnrollmentList() async {
 
     String? verificationString = prefs.getString("verificationCount");
     String? postPropertyString = prefs.getString("postPropertyCount");
-
+     isLogggedin = prefs.getBool('isLoggedIn') ?? false;
+      String? user_details = prefs.getString('user_details') ?? '';
+       role = await getUserRole();
     if (verificationString != null) {
       verificationCount = jsonDecode(verificationString);
     }
@@ -605,8 +703,23 @@ Future<Verificationlist> getEnrollmentList() async {
       postPropertyCount = jsonDecode(postPropertyString);
     }
 
+     if (user_details.isNotEmpty) {
+      try {
+        userDetails = UserData.fromJson(jsonDecode(user_details));
+      } catch (e) {
+        print("Error decoding user_details: $e");
+        userDetails = null; // Handle invalid data gracefully
+      }
+    }
+
     setState(() {}); // Refresh UI
   }
+
+    Future<int?> getUserRole() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return prefs.getInt('user_role'); // Returns 1 for Owner, 2 for Tenant
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -795,6 +908,7 @@ Future<Verificationlist> getEnrollmentList() async {
 
                                     return VerifyContainer(
                                       onViewTenantRatings: () {
+                                        tenantRatingPaymentData = verificationItem.verification!;
                                         _showTeantRatingsBottomSheet(context, verificationItem.verification!);
 
                                       },
@@ -1406,10 +1520,10 @@ Future<Verificationlist> getEnrollmentList() async {
                                                       getVerificationLists:
                                                           getVerificationLists,
                                                       onRefrence: () {
-                                                        _verificationFuture =
-                                                            getVerificationLists(
-                                                                homeFilterIndex,
-                                                                tabIndex);
+                                                        // _verificationFuture =
+                                                        //     getVerificationLists(
+                                                        //         homeFilterIndex,
+                                                        //         tabIndex);
                                                       },
                                                     );
                                                   },
@@ -1614,10 +1728,10 @@ Future<Verificationlist> getEnrollmentList() async {
                                                     getVerificationLists:
                                                         getVerificationLists,
                                                     onRefrence: () {
-                                                      _verificationFuture =
-                                                          getVerificationLists(
-                                                              homeFilterIndex,
-                                                              tabIndex);
+                                                      // _verificationFuture =
+                                                      //     getVerificationLists(
+                                                      //         homeFilterIndex,
+                                                      //         tabIndex);
                                                     },
                                                   );
                                                 },
@@ -2435,7 +2549,7 @@ Future<Verificationlist> getEnrollmentList() async {
 
 
 void _showTeantRatingsBottomSheet(
-    BuildContext context, Verification ratingData) {
+    BuildContext context, Verification ratingData)  {
      
   showModalBottomSheet(
     context: context,
@@ -2444,7 +2558,9 @@ void _showTeantRatingsBottomSheet(
       return SizedBox(
         //height: MediaQuery.of(context).size.height  ,
         width: MediaQuery.of(context).size.width,
-        child: _buildAutoCategory(context, ratingData),
+        child: 
+        //SizedBox()
+       _buildAutoCategory(context, ratingData),
       );
     },
   );
@@ -2463,259 +2579,248 @@ Widget _buildAutoCategory(
   BuildContext context,
   Verification tenantRatingData,
 ) {
-  
-   final formattedDateStr = formatDateString(tenantRatingData.tenantRatingDetails!=null? tenantRatingData.tenantRatingDetails!.date ?? "":'');
   return IntrinsicHeight(
     child: Padding(
       padding: const EdgeInsets.all(10),
-      child: tenantRatingData.tenantRating!=null && tenantRatingData.tenantRating!=0?
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(height: 10),
-                Center(
-                  child: Text(
-                  "Tenant Latest Review",
-                  style: AppTextStyles.submissionMessage,
+      child: (tenantRatingData.tenantRatingDetails != null &&
+              tenantRatingData.tenantRatingDetails!.isNotEmpty)
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const SizedBox(height: 10),
+                (tenantRatingData.tenantRatingDetails!.length > 1)
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text("Tenant Latest Review",
+                              style: AppTextStyles.submissionMessage),
+                          GestureDetector(
+                            onTap: () {
+                              Navigator.pop(context);
+                              if (ratingPaymentStatus == false) {
+                                showPaymentConfirmationDialog(
+                                  context: context,
+                                  title: 'Profile Setup Incomplete',
+                                  content:
+                                      'Please complete your profile to continue',
+                                  onAccountSetup: () async {
+                                    loadingStates = true;
+                                    _handlePayment(tenantRatingData);
+                                  },
+                                );
+                              } else {
+                                showModalBottomSheet(
+                                  isDismissible: false,
+                                  context: context,
+                                  isScrollControlled: true,
+                                  backgroundColor: Colors.transparent,
+                                  builder: (context) {
+                                    return TenantRatingsFeedbackScreen(
+                                      tenantRatingData: tenantRatingData,
+                                      onRefrence: () {
+                                        _verificationFuture =
+                                            getVerificationLists(
+                                                homeFilterIndex, tabIndex);
+                                      },
+                                    );
+                                  },
+                                );
+                              }
+                            },
+                            child: Text("See all",
+                                style: AppTextStyles.rentText),
+                          ),
+                        ],
+                      )
+                    : Center(
+                        child: Text(
+                          "Tenant Latest Review",
+                          style: AppTextStyles.submissionMessage,
+                        ),
+                      ),
+                const SizedBox(height: 10),
+
+                // ✅ Show ONLY the first ratingDetail
+                Builder(builder: (context) {
+                  final ratingDetail =
+                      tenantRatingData.tenantRatingDetails!.first;
+                  final formattedDateStr =
+                      formatDateString(ratingDetail.createdAt ?? "");
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          CircleAvatar(
+                            backgroundColor: Colors.grey.withOpacity(0.75),
+                            radius: 30,
+                            child: CircleAvatar(
+                              backgroundColor: AppColors.secondary_color
+                                  .withOpacity(0.8),
+                              child: tenantRatingData.user!.profileImages ==
+                                          null ||
+                                      tenantRatingData
+                                          .user!.profileImages!.isEmpty
+                                  ? const Center(
+                                      child: Icon(Icons.person,
+                                          color: Colors.white))
+                                  : null,
+                              backgroundImage: tenantRatingData
+                                              .user!.profileImages !=
+                                          null &&
+                                      tenantRatingData
+                                          .user!.profileImages!.isNotEmpty
+                                  ? CachedNetworkImageProvider(
+                                      "${tenantRatingData.user!.profileImages!}")
+                                  : null,
+                              radius: 30,
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                                "${tenantRatingData.user!.firstName!}",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                )),
+                          ),
+                          Column(
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: Colors.green,
+                                  borderRadius: BorderRadius.circular(6),
                                 ),
-                ),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-              // Text(
-              //   "Tenant Latest Review",
-              //   style: AppTextStyles.submissionMessage,
-              // ),
-          //       GestureDetector(
-          //         onTap: () {
-          //           Navigator.pop(context);
-          //             showPaymentConfirmationDialog(
-          //     context: context,
-          //     title: 'Profile Setup Incomplete',
-          //     content:
-          //         'Please complete your profile to continue',
-          //     onAccountSetup: () async {
-                
-          //     },
-          //   );
-          //         },
-          //         child: Text(
-          //                     "See all",
-          //                     style: AppTextStyles.rentText,
-          //                   ),
-          //       ),
-          //   ],
-          // ),
-         
-          SizedBox(height: 10),
-                   Row(
-            children: [
-              // Profile Image
-                        CircleAvatar(
-            backgroundColor: Colors.grey.withOpacity(0.75),
-             radius: 30,
-            child: CircleAvatar(
-       
-              backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-              child:tenantRatingData.user!.profileImages==null || tenantRatingData.user!.profileImages!.isEmpty
-                  ? Center(
-                      child: Icon(Icons.person, color: Colors.white),
-                    )
-                  : null,
-              backgroundImage:tenantRatingData.user!.profileImages!=null && tenantRatingData.user!.profileImages!.isNotEmpty
-                  ? CachedNetworkImageProvider("${tenantRatingData.user!.profileImages!}")
-                  : null,
-              radius: 30,
-            ),
-          ),
-              SizedBox(width: 12),
-      
-              // Name & ID & Ratings
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("${tenantRatingData.user!.firstName!}",
-                        style: GoogleFonts.nunito(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black
-                        )),
-                //          Text(
-                //   "Posted Date : ${formattedDateStr}",
-                //   textScaleFactor: 1.2,
-                //   style: GoogleFonts.nunito(
-                //     fontSize: 13,
-                //     fontWeight: FontWeight.w500,
-                //     color: Colors.black.withOpacity(0.6),
-                //   ),
-                // ),
-      //                     RichText(
-      //                     text: TextSpan(
-      //                       children: [
-      //                         TextSpan(
-      //                           text: "ID : ",
-      //                           style:GoogleFonts.nunito(
-      //   fontWeight: FontWeight.w400,
-      //   fontSize: 16,
-      //   color: Colors.black,
-      // )
-      //                         ),
-      //                         TextSpan(
-      //                           text: "${tenantRatingData.user!.whoweId!}",
-      //                               style: GoogleFonts.nunito(
-      //                     fontSize: 16,
-      //                     color: Colors.grey[600],
-      //                   )
-      //                         ),
-      //                       ],
-      //                     ),
-      //                   ),
-                    // Text("${widget.wowId}",
-                        // style: GoogleFonts.nunito(
-                        //   fontSize: 13,
-                        //   color: Colors.grey[600],
-                        // )),
-                  ],
-                ),
-              ),
-      
-              // Rating Box
-              Column(
-                children: [
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Row(
-                      children: [
-                        Text("${tenantRatingData.tenantRatingDetails?.rating}",
-                            style: TextStyle(color: Colors.white, fontSize: 14)),
-                        SizedBox(width: 4),
-                        Icon(Icons.star, color: Colors.white, size: 16),
+                                child: Row(
+                                  children: [
+                                    Text("${ratingDetail.rating}",
+                                        style: const TextStyle(
+                                            color: Colors.white, fontSize: 14)),
+                                    const SizedBox(width: 4),
+                                    const Icon(Icons.star,
+                                        color: Colors.white, size: 16),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                            ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          RatingBarIndicator(
+                            rating: (ratingDetail.rating ?? 0).toDouble(),
+                            itemBuilder: (context, index) => const Icon(
+                                Icons.star,
+                                color: Colors.amber),
+                            itemCount: 5,
+                            itemSize: 30.0,
+                            direction: Axis.horizontal,
+                          ),
+                          Text(
+                            "Posted on $formattedDateStr",
+                            style: GoogleFonts.nunito(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black.withOpacity(0.6),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.all(7),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: const Color(0XFFADADAD)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Text(
+                          ratingDetail.heading ?? "",
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: const Color(0XFFF4F6FF),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: _buildSubcategoryList(
+                              ratingDetail.subcategories ?? []),
+                        ),
+                      ),
+                      const SizedBox(height: 15),
+                      if (ratingDetail.reviews != null &&
+                          ratingDetail.reviews!.isNotEmpty) ...[
+                        Text('Comments',
+                            style: GoogleFonts.nunito(
+                              fontSize: 18,
+                              color: Colors.black,
+                              fontWeight: FontWeight.w500,
+                            )),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                              horizontal:
+                                  MediaQuery.of(context).size.width * 0.04,
+                              vertical:
+                                  MediaQuery.of(context).size.height * 0.02),
+                          width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade200,
+                            borderRadius: BorderRadius.circular(12.0),
+                          ),
+                          child: Text(
+                            ratingDetail.reviews!,
+                            style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w400,
+                                color: Colors.black),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
                       ],
+                    ],
+                  );
+                }),
+              ],
+            )
+          : Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset('assets/no-data.png', height: 55),
+                  const SizedBox(width: 8),
+                  Text(
+                    'No reviews found',
+                    style: GoogleFonts.nunito(
+                      color: Colors.black,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                   SizedBox(height: 8),
                 ],
               ),
-             
-            ],
-          ),
-          SizedBox(height: 8),
-       Row(
-         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-         children: [
-           RatingBarIndicator(
-            rating: (tenantRatingData.tenantRatingDetails?.rating ?? 0).toDouble(),
-            itemBuilder: (context, index) => const Icon(
-              Icons.star,
-              color: Colors.amber,
             ),
-            itemCount: 5,
-            itemSize: 30.0,
-            direction: Axis.horizontal,
-                 ),
-                  Text(
-                  "Posted by ${formattedDateStr}",
-                  textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black.withOpacity(0.6),
-                  ),
-                ),
-         ],
-       ),
-      
-          const SizedBox(height: 8),
-      
-          // Heading Text
-          Container(
-            padding: const EdgeInsets.all(7),
-            decoration: BoxDecoration(
-              border: Border.all(color: const Color(0XFFADADAD)),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              tenantRatingData.tenantRatingHeading!,
-              style: GoogleFonts.nunito(
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-                fontSize: 14,
-              ),
-            ),
-          ),
-          const SizedBox(height: 7),
-      
-          // Subcategories List
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: const Color(0XFFF4F6FF),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: _buildSubcategoryList(
-                tenantRatingData.tenantRatingSubcategories!,
-              ),
-            ),
-          ),
-          SizedBox(height: 15),
-          tenantRatingData.tenantRatingDetails!.reviews!=null && tenantRatingData.tenantRatingDetails!.reviews!=""?
-          Text('Comments',
-                 // textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-          fontSize: 18,
-          color: Colors.black,
-          fontWeight: FontWeight.w500,
-        )):SizedBox.shrink(),
-        tenantRatingData.tenantRatingDetails!.reviews!=null && tenantRatingData.tenantRatingDetails!.reviews!=""?
-          Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: MediaQuery.of(context).size.width * 0.04,
-                    vertical: MediaQuery.of(context).size.height * 0.02),
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
-                  borderRadius: BorderRadius.circular(12.0),
-                ),
-                child: Text(
-                  tenantRatingData.tenantRatingDetails!.reviews!,
-                  textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w400, color: Colors.black),
-                ),
-              ):SizedBox.shrink(),
-      
-               SizedBox(height: 10),
-        ],
-      ):Center(
-  child: Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Image.asset('assets/no-data.png', height: 55), // Replace with ExcelMentor icon if available
-      SizedBox(width: 8),
-      Text(
-        'No reviews found',
-        style: GoogleFonts.nunito(
-          color: Colors.black,
-          fontSize: 22,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    ],
-  ),
-)
-
     ),
   );
 }
 
-List<Widget> _buildSubcategoryList(List<TenantRatingSubcategories> subcategories) {
+
+List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
   return List.generate(
     subcategories.length,
     (index) => Padding(
@@ -2777,7 +2882,7 @@ List<Widget> _buildSubcategoryList(List<TenantRatingSubcategories> subcategories
                     borderRadius: BorderRadius.circular(8)),
                 child: Center(
                   child: Text(
-                    'Complete Now',
+                    'Pay with Wallet',
                     style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w500, color: Colors.white),
                   ),
@@ -2790,6 +2895,34 @@ List<Widget> _buildSubcategoryList(List<TenantRatingSubcategories> subcategories
     );
   }
 
+
+  void _handlePayment(Verification tenantRatingData,) {
+    if (isLogggedin) {
+      setState(() {
+        loadingStates = true; // Set loading for this item
+      });
+
+      var options = {
+        'key': 'rzp_test_ZkLOvWs7XmF5xN',
+        'amount': int.parse("${paymentPrice}") * 100,
+        'currency': 'INR',
+        'name': userDetails!.userDetails.firstName +
+            " " +
+            userDetails!.userDetails.lastName,
+        'description': '',
+        'prefill': {
+          'contact':userDetails!.userDetails.mobileNo,
+          'email':userDetails!.userDetails.email
+        },
+      };
+      //lastSelectedPlanName = plan.id;
+      _razorpay.open(options);
+    } else {
+      Get.to(LoginSignup(),
+          transition: Transition.rightToLeft,
+          duration: Duration(milliseconds: 500));
+    }
+  }
 
 }
 
@@ -3228,4 +3361,249 @@ class RejectConfirmationModal extends StatelessWidget {
       ),
     );
   }
+}
+
+
+
+class TenantRatingsFeedbackScreen extends StatefulWidget {
+final  Verification tenantRatingData;
+  final VoidCallback onRefrence;
+  const TenantRatingsFeedbackScreen({super.key, required this.tenantRatingData, required this.onRefrence});
+
+  @override
+  State<TenantRatingsFeedbackScreen> createState() => _TenantRatingsFeedbackScreenState();
+}
+
+class _TenantRatingsFeedbackScreenState extends State<TenantRatingsFeedbackScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
+          child: Stack(
+            children: [
+              Container(
+                height: MediaQuery.sizeOf(context).height * 0.8,
+                margin: EdgeInsets.only(
+                    top: MediaQuery.sizeOf(context).height * 0.05),
+                padding: EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(8),
+                  ),
+                ),
+                child: ListView(
+                  // controller: scrollController,
+                  children: [
+                      Align(
+                      alignment: Alignment.topRight,
+                      child: CloseButton(
+                        onPressed: () {
+                          Navigator.pop(context);
+                        widget.onRefrence();
+                         
+                        },
+                      ),
+                    ),
+                    Center(
+                      child: Text(
+                        "Tenant Latest Review",
+                        style: GoogleFonts.nunito(
+                            fontSize: 20.px,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0XFF070059)),
+                      ),
+                    ),
+                        SizedBox(height: 10),
+                    
+                    // SvgPicture.asset('assets/login_bg1.svg'),
+                    // SizedBox(height: 10),
+                        ...widget.tenantRatingData.tenantRatingDetails?.map((ratingDetail) {
+      final formattedDateStr = formatDateString(ratingDetail.createdAt ?? "");
+
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: Colors.grey.withOpacity(0.75),
+                radius: 30,
+                child: CircleAvatar(
+                  backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                  child: widget.tenantRatingData.user!.profileImages == null || widget.tenantRatingData.user!.profileImages!.isEmpty
+                      ? const Center(child: Icon(Icons.person, color: Colors.white))
+                      : null,
+                  backgroundImage: widget.tenantRatingData.user!.profileImages != null &&
+                          widget.tenantRatingData.user!.profileImages!.isNotEmpty
+                      ? CachedNetworkImageProvider("${widget.tenantRatingData.user!.profileImages!}")
+                      : null,
+                  radius: 30,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text("${widget.tenantRatingData.user!.firstName!}",
+                    style: GoogleFonts.nunito(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black,
+                    )),
+              ),
+              Column(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: Colors.green,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Row(
+                      children: [
+                        Text("${ratingDetail.rating}",
+                            style: const TextStyle(color: Colors.white, fontSize: 14)),
+                        const SizedBox(width: 4),
+                        const Icon(Icons.star, color: Colors.white, size: 16),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              RatingBarIndicator(
+                rating: (ratingDetail.rating ?? 0).toDouble(),
+                itemBuilder: (context, index) => const Icon(Icons.star, color: Colors.amber),
+                itemCount: 5,
+                itemSize: 30.0,
+                direction: Axis.horizontal,
+              ),
+              Text(
+                "Posted on $formattedDateStr",
+                style: GoogleFonts.nunito(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w500,
+                  color: Colors.black.withOpacity(0.6),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Container(
+            padding: const EdgeInsets.all(7),
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0XFFADADAD)),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Text(
+              ratingDetail.heading ?? "",
+              style: GoogleFonts.nunito(
+                fontWeight: FontWeight.bold,
+                color: Colors.black,
+                fontSize: 14,
+              ),
+            ),
+          ),
+          const SizedBox(height: 7),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0XFFF4F6FF),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: _buildSubcategoryList(ratingDetail.subcategories ?? []),
+            ),
+          ),
+          const SizedBox(height: 15),
+          if (ratingDetail.reviews != null && ratingDetail.reviews!.isNotEmpty) ...[
+            Text('Comments',
+                style: GoogleFonts.nunito(
+                  fontSize: 18,
+                  color: Colors.black,
+                  fontWeight: FontWeight.w500,
+                )),
+            Container(
+              padding: EdgeInsets.symmetric(
+                  horizontal: MediaQuery.of(context).size.width * 0.04,
+                  vertical: MediaQuery.of(context).size.height * 0.02),
+              width: MediaQuery.of(context).size.width,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade200,
+                borderRadius: BorderRadius.circular(12.0),
+              ),
+              child: Text(
+                ratingDetail.reviews!,
+                style: GoogleFonts.nunito(
+                    fontWeight: FontWeight.w400, color: Colors.black),
+              ),
+            ),
+            const SizedBox(height: 10),
+          ],
+        ],
+      );
+    }).toList() ?? [],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+
+      ],
+    );
+  
+  }
+
+    String formatDateString(String? dateStr) {
+    if (dateStr == null || dateStr.isEmpty) return "N/A";
+    try {
+      final date = DateTime.parse(dateStr);
+      return DateFormat('d MMMM yyyy').format(date);
+    } catch (e) {
+      return "N/A";
+    }
+  }
+
+  List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
+  return List.generate(
+    subcategories.length,
+    (index) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 5),
+            child: SvgPicture.asset(
+              'assets/comments.svg',
+              color: const Color(0XFFD9D9D9),
+              height: 18,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              subcategories[index].subcategory!,
+              style: GoogleFonts.nunito(
+                fontWeight: FontWeight.w500,
+                color: const Color(0XFF2E2E2E),
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
 }

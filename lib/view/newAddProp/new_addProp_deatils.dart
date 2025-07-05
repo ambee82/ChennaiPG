@@ -232,6 +232,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
 
     //pg module
     String? prefferedgenderType = await prefs.getString('prefferedgender');
+    
 
     if (jsonString != null &&
         jsonBhk != null &&
@@ -294,6 +295,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
       print('No property types found in SharedPreferences');
     }
   }
+  
 
   @override
   void dispose() {
@@ -1299,6 +1301,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
   }
 
   Future<void> getResubmitProperty(propId) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     debugPrint("getting resubmit property==>${propId}");
 
     setState(() {
@@ -1313,6 +1316,41 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
     nameController.text = value!.propertyName;
     shortNameController.text = value.shortName!;
     propertyDisscriptionController.text = value.description!;
+    // List<String> room =value.roomCategory!.map((e) => e).toList();
+    // prefs.setString('roomCategory', jsonEncode(room));
+    final index = gatedListCategory.indexWhere(
+  (item) => item.name.toLowerCase().trim() == (value.community ?? "").toLowerCase().trim(),
+);
+
+if (index != -1) {
+  setState(() {
+    communityIndex = index;
+    communityController.text = gatedListCategory[index].name;
+    communityName = communityController.text;
+  });
+}
+String? prefferedgenderTypeStr = await prefs.getString('prefferedgender');
+if (prefferedgenderTypeStr != null) {
+  List<dynamic> genderMaps = jsonDecode(prefferedgenderTypeStr);
+  prefferedgenderTypes = genderMaps.map((e) => TenantType.fromJson(e)).toList();
+
+  // Get saved gender name (e.g., from API or previously selected)
+ String savedGender = value.preferredGender ?? "";
+
+// Match using ID instead of name
+final matchedIndex = prefferedgenderTypes.indexWhere(
+  (item) => item.id.toString() == savedGender,
+);
+
+if (matchedIndex != -1) {
+  setState(() {
+    preferedGender = matchedIndex;
+    preferredGenderController.text = prefferedgenderTypes[preferedGender].name;
+  });
+}
+}
+
+
     print("getting value for idproof==>?${value.isProof}");
     File? pickedFile = await WebService.downloadImageAsFile(value.isProof!);
     if (pickedFile != null) {
@@ -1326,7 +1364,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
     //   sizeController.text = splitResult.number.toString();
     //   selectedUnit = splitResult.text;
     // }
-    SplitResult? splitResult = splitNumberAndText(value.size!);
+    SplitResult? splitResult = splitNumberAndText(value.size ?? "");
 
 // Initialize the text controller and selected unit based on the API response
     if (splitResult != null) {
@@ -1351,11 +1389,11 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
     }
 
     if (value.category != "Commercial") {
-      bhkIndex = findObjectIndexById(value.bedroom!.id, bhkTypes);
+      bhkIndex = findObjectIndexById(value.bedroom!=null?value.bedroom!.id : 0, bhkTypes);
     }
 
     BHK? bhk = value.category != "Commercial"
-        ? findObjectById(value.bedroom!.id, bhkTypes)
+        ? findObjectById(value.bedroom!=null?value.bedroom!.id : 0, bhkTypes)
         : BHK(id: 0, name: "");
 
     if (bhk != null) {
@@ -1412,10 +1450,10 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
       } else {
         print("getting home");
         propTypeIndex =
-            findObjectIndexById(value.propertyType!.id, propertyTypes);
+            findObjectIndexById (value.propertyType!=null? value.propertyType!.id : 0, propertyTypes);
 
         Commercial? commercial =
-            findObjectById(value.propertyType!.id, propertyTypes);
+            findObjectById(value.propertyType!=null? value.propertyType!.id : 0, propertyTypes);
         if (commercial != null) {
           propertyTypeController.text = commercial.id.toString();
         }
@@ -1791,14 +1829,23 @@ int findObjectIndexById(int id, List<dynamic> list) {
 
 T? findObjectById<T>(int id, List<T> list) {
   print('Searching for Object by ID: $id');
-  return list.firstWhere((item) => (item as dynamic).id == id,
-      orElse: () => null as T);
+  for (var item in list) {
+    final dynamic dynItem = item;
+    if (dynItem.id == id) {
+      return item;
+    }
+  }
+  return null;
 }
 
+
 T? findObjectByName<T>(String name, List<T> list) {
-  return list.firstWhere((item) => (item as dynamic).name == name,
-      orElse: () => null as T);
+  return list.cast<dynamic>().firstWhere(
+    (item) => item.name == name,
+    orElse: () => null,
+  );
 }
+
 
 Widget buildEmptyPropertyState(BuildContext context, String imagePath,
     String message, VoidCallback onAddProperty) {

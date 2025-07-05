@@ -2673,154 +2673,315 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               );
                             }),
                           ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 8),
-                          child: Container(
-                            width: double.infinity,
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 8),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFEBF0FF),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Wrap(
-                              spacing: 16, // space between items horizontally
-                              runSpacing: 8, // space between lines
-                              children: [
-                                // Gated Community
-                                Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    SvgPicture.asset('assets/gated.svg',
-                                        height: 20,
-                                        width: 20,
-                                        color: Colors.indigo),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                        "${propertyDetail!.community} Community",
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(
-                                            0XFF0A053F,
-                                          ),
-                                        )
-                                        //nst TextStyle(fontSize: 12, color: Color(0XFF0A053F)),
-                                        ),
-                                  ],
-                                ),
+                          Padding(
+  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+  child: Container(
+    width: double.infinity,
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: const Color(0xFFEBF0FF),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: SizedBox(
+      height: 40, // or adjust to fit content height
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          // Community
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.asset(
+                'assets/gated.svg',
+                height: 20,
+                width: 20,
+                color: Colors.indigo,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                "Community : ${propertyDetail!.community}",
+                style: GoogleFonts.nunito(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0XFF0A053F),
+                ),
+              ),
+              const SizedBox(width: 16),
+            ],
+          ),
 
-                                // Family Preferred
-                                if (propertyDetail!.category == "Home")
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SvgPicture.asset('assets/prefred.svg',
-                                          height: 18,
-                                          width: 18,
-                                          color: Colors.indigo),
-                                      const SizedBox(width: 6),
-                                      Text(
-                                          "${propertyDetail!.tenantType!.name}",
-                                          style: GoogleFonts.nunito(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: Color(
-                                              0XFF0A053F,
-                                            ),
-                                          )),
-                                    ],
-                                  ),
-                                if (propertyDetail!.category == "PG")
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SvgPicture.asset('assets/prefred.svg',
-                                          height: 20,
-                                          width: 20,
-                                          color: Colors.indigo),
-                                      const SizedBox(width: 6),
-                                      Text("${propertyDetail!.preferredGender}",
-                                          style: GoogleFonts.nunito(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: Color(
-                                              0XFF0A053F,
-                                            ),
-                                          )),
-                                    ],
-                                  ),
+          // Preferred Tenant (Home)
+          if (propertyDetail!.category == "Home")
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  'assets/prefred.svg',
+                  height: 18,
+                  width: 18,
+                  color: Colors.indigo,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  "Preferred Tenant : ${propertyDetail!.tenantType!.name}",
+                  style: GoogleFonts.nunito(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0XFF0A053F),
+                  ),
+                ),
+                const SizedBox(width: 16),
+              ],
+            ),
 
-                                // Immediately Occupied
-                                availability != null
-                                    ? Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          SvgPicture.asset(
-                                              'assets/occupied.svg',
-                                              height: 20,
-                                              width: 20,
-                                              color: Colors.indigo),
-                                          const SizedBox(width: 6),
-                                          Text(availability!.name,
-                                              style: GoogleFonts.nunito(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w500,
-                                                color: Color(
-                                                  0XFF0A053F,
-                                                ),
-                                              ))
-                                        ],
-                                      )
-                                    : SizedBox.shrink(),
+          // Preferred Gender (PG)
+          if (propertyDetail!.category == "PG")
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  'assets/prefred.svg',
+                  height: 20,
+                  width: 20,
+                  color: Colors.indigo,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  "Preferred Gender : ${propertyDetail!.preferredGender}",
+                  style: GoogleFonts.nunito(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0XFF0A053F),
+                  ),
+                ),
+                const SizedBox(width: 16),
+              ],
+            ),
 
-                                // East Facing
-                                if (propertyDetail!.facing != null)
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SvgPicture.asset('assets/facing.svg',
-                                          height: 20,
-                                          width: 20,
-                                          color: Colors.indigo),
-                                      const SizedBox(width: 6),
-                                      Text("${propertyDetail!.facing}",
-                                          style: GoogleFonts.nunito(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: Color(
-                                              0XFF0A053F,
-                                            ),
-                                          )),
-                                    ],
-                                  ),
+          // Availability
+          if (availability != null)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  'assets/occupied.svg',
+                  height: 20,
+                  width: 20,
+                  color: Colors.indigo,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  "Availability : ${availability!.name}",
+                  style: GoogleFonts.nunito(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0XFF0A053F),
+                  ),
+                ),
+                const SizedBox(width: 16),
+              ],
+            ),
 
-                                //assets/bed.svg
-                                // if (propertyDetail!.category == "Home" ||
-                                //     propertyDetail!.category == "PG")
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SvgPicture.network(propertyAge!.icon,
-                                          height: 20,
-                                          width: 20,
-                                          color: Colors.indigo),
-                                      const SizedBox(width: 6),
-                                      Text("${propertyAge!.name}",
-                                          style: GoogleFonts.nunito(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            color: Color(
-                                              0XFF0A053F,
-                                            ),
-                                          )),
-                                    ],
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
+          // Facing
+          if (propertyDetail!.facing != null)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                SvgPicture.asset(
+                  'assets/facing.svg',
+                  height: 20,
+                  width: 20,
+                  color: Colors.indigo,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  "${propertyDetail!.facing}",
+                  style: GoogleFonts.nunito(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0XFF0A053F),
+                  ),
+                ),
+                const SizedBox(width: 16),
+              ],
+            ),
+
+          // Property Age
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SvgPicture.network(
+                propertyAge!.icon,
+                height: 20,
+                width: 20,
+                color: Colors.indigo,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                "${propertyAge!.name}",
+                style: GoogleFonts.nunito(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0XFF0A053F),
+                ),
+              ),
+              const SizedBox(width: 16),
+            ],
+          ),
+        ],
+      ),
+    ),
+  ),
+),
+
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(
+                        //       horizontal: 8, vertical: 8),
+                        //   child: Container(
+                        //     width: double.infinity,
+                        //     padding: const EdgeInsets.symmetric(
+                        //         horizontal: 12, vertical: 8),
+                        //     decoration: BoxDecoration(
+                        //       color: const Color(0xFFEBF0FF),
+                        //       borderRadius: BorderRadius.circular(8),
+                        //     ),
+                        //     child: Wrap(
+                        //       spacing: 16, // space between items horizontally
+                        //       runSpacing: 8, // space between lines
+                        //       children: [
+                        //         // Gated Community
+                        //         Row(
+                        //           mainAxisSize: MainAxisSize.min,
+                        //           children: [
+                        //             SvgPicture.asset('assets/gated.svg',
+                        //                 height: 20,
+                        //                 width: 20,
+                        //                 color: Colors.indigo),
+                        //             const SizedBox(width: 6),
+                        //             Text(
+                        //                 "Community : ${propertyDetail!.community}",
+                        //                 style: GoogleFonts.nunito(
+                        //                   fontSize: 12,
+                        //                   fontWeight: FontWeight.w500,
+                        //                   color: Color(
+                        //                     0XFF0A053F,
+                        //                   ),
+                        //                 )
+                        //                 //nst TextStyle(fontSize: 12, color: Color(0XFF0A053F)),
+                        //                 ),
+                        //           ],
+                        //         ),
+
+                        //         // Family Preferred
+                        //         if (propertyDetail!.category == "Home")
+                        //           Row(
+                        //             mainAxisSize: MainAxisSize.min,
+                        //             children: [
+                        //               SvgPicture.asset('assets/prefred.svg',
+                        //                   height: 18,
+                        //                   width: 18,
+                        //                   color: Colors.indigo),
+                        //               const SizedBox(width: 6),
+                        //               Text(
+                        //                   "Preferred Tenant : ${propertyDetail!.tenantType!.name}",
+                        //                   style: GoogleFonts.nunito(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     color: Color(
+                        //                       0XFF0A053F,
+                        //                     ),
+                        //                   )),
+                        //             ],
+                        //           ),
+                        //         if (propertyDetail!.category == "PG")
+                        //           Row(
+                        //             mainAxisSize: MainAxisSize.min,
+                        //             children: [
+                        //               SvgPicture.asset('assets/prefred.svg',
+                        //                   height: 20,
+                        //                   width: 20,
+                        //                   color: Colors.indigo),
+                        //               const SizedBox(width: 6),
+                        //               Text(" Preferred Gender : ${propertyDetail!.preferredGender}",
+                        //                   style: GoogleFonts.nunito(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     color: Color(
+                        //                       0XFF0A053F,
+                        //                     ),
+                        //                   )),
+                        //             ],
+                        //           ),
+
+                        //         // Immediately Occupied
+                        //         availability != null
+                        //             ? Row(
+                        //                 mainAxisSize: MainAxisSize.min,
+                        //                 children: [
+                        //                   SvgPicture.asset(
+                        //                       'assets/occupied.svg',
+                        //                       height: 20,
+                        //                       width: 20,
+                        //                       color: Colors.indigo),
+                        //                   const SizedBox(width: 6),
+                        //                   Text("Availability : ${availability!.name}",
+                        //                       style: GoogleFonts.nunito(
+                        //                         fontSize: 12,
+                        //                         fontWeight: FontWeight.w500,
+                        //                         color: Color(
+                        //                           0XFF0A053F,
+                        //                         ),
+                        //                       ))
+                        //                 ],
+                        //               )
+                        //             : SizedBox.shrink(),
+
+                        //         // East Facing
+                        //         if (propertyDetail!.facing != null)
+                        //           Row(
+                        //             mainAxisSize: MainAxisSize.min,
+                        //             children: [
+                        //               SvgPicture.asset('assets/facing.svg',
+                        //                   height: 20,
+                        //                   width: 20,
+                        //                   color: Colors.indigo),
+                        //               const SizedBox(width: 6),
+                        //               Text("${propertyDetail!.facing}",
+                        //                   style: GoogleFonts.nunito(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     color: Color(
+                        //                       0XFF0A053F,
+                        //                     ),
+                        //                   )),
+                        //             ],
+                        //           ),
+
+                        //         //assets/bed.svg
+                        //         // if (propertyDetail!.category == "Home" ||
+                        //         //     propertyDetail!.category == "PG")
+                        //           Row(
+                        //             mainAxisSize: MainAxisSize.min,
+                        //             children: [
+                        //               SvgPicture.network(propertyAge!.icon,
+                        //                   height: 20,
+                        //                   width: 20,
+                        //                   color: Colors.indigo),
+                        //               const SizedBox(width: 6),
+                        //               Text("${propertyAge!.name}",
+                        //                   style: GoogleFonts.nunito(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     color: Color(
+                        //                       0XFF0A053F,
+                        //                     ),
+                        //                   )),
+                        //             ],
+                        //           ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // ),
 
                         //                 Wrap(
                         //   spacing: 12,

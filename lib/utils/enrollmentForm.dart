@@ -415,12 +415,12 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
     }
   } catch (e) {
     // Handle format or null error
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text("Please select a valid start date first."),
-        backgroundColor: Colors.red,
-      ),
-    );
+    // ScaffoldMessenger.of(context).showSnackBar(
+    //   SnackBar(
+    //     content: Text("Please select a valid start date first."),
+    //     backgroundColor: Colors.red,
+    //   ),
+    // );
   }
 },
 

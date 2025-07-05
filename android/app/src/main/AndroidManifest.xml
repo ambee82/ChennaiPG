@@ -7,7 +7,7 @@
                android:value="AIzaSyBwFKlAeowAJPrM5-sre9KcnuL_8c2Jk_8"/>
                        <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.fileProvider"
+            android:authorities="${applicationId}.provider"
             android:exported="false"
             android:grantUriPermissions="true"
             tools:replace="android:authorities">
