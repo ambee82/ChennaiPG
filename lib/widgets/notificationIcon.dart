@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class NotificationBellIcon extends StatefulWidget {
   final int notificationCount;
@@ -40,17 +41,17 @@ class _NotificationBellIconState extends State<NotificationBellIcon> {
     return Stack(
       children: [
         IconButton(
-          icon: Icon(
-            Icons.notifications_active_outlined,
-            size: 30,
-            color: widget.isOwner ? Colors.white : Colors.white,
-          ),
-          // icon: SvgPicture.asset(
-          //   'assets/sidemenu/icons8-notification.svg',
-          //   width: 25,
-          //   height: 25,
-          //   color:!widget.isOwner ?  Colors.white : Colors.black,
+          // icon: Icon(
+          //   Icons.notifications_active_outlined,
+          //   size: 30,
+          //   color: widget.isOwner ? Colors.white : Colors.white,
           // ),
+          icon: SvgPicture.asset(
+            'assets/icons/Notification icon.svg',
+            width: 30,
+            height: 30,
+            color:!widget.isOwner ?  Colors.white : Colors.white,
+          ),
           onPressed: () {
             widget.onTap();
             // Navigate to the notifications page or perform any action

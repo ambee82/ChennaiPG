@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -15,6 +17,7 @@ class EnrollList extends StatefulWidget {
   final Myproperty? myproperties;
   final Function() onTap;
   final Livecount? livecount;
+  final String? email;
   // final List<String> propertyhome;
   // final List<String> propertyCommercial;
   const EnrollList(
@@ -22,7 +25,7 @@ class EnrollList extends StatefulWidget {
       required this.tenantOrOwner,
       this.myproperties,
       required this.onTap,
-      this.livecount
+      this.livecount, this.email
       // required this.homeTotalCount,
       // required this.commercialTotalCount,
       // required this.propertyhome,
@@ -52,7 +55,7 @@ class _EnrollListState extends State<EnrollList> {
               if (index == 0) {
                 Get.to(
                   MyProperties(
-                    tabs: 0,
+                    tabs: 0, email: widget.email ?? "",
                   ),
                   transition: Transition
                       .rightToLeft, // Choose from various transition options
@@ -67,7 +70,7 @@ class _EnrollListState extends State<EnrollList> {
               } else if (index == 1) {
                 Get.to(
                   MyProperties(
-                    tabs: 1,
+                    tabs: 1, email: widget.email?? "",
                   ),
                   transition: Transition
                       .rightToLeft, // Choose from various transition options
@@ -82,7 +85,7 @@ class _EnrollListState extends State<EnrollList> {
               } else {
                 Get.to(
                   MyProperties(
-                    tabs: 2,
+                    tabs: 2, email: widget.email?? "",
                   ),
                   transition: Transition
                       .rightToLeft, // Choose from various transition options

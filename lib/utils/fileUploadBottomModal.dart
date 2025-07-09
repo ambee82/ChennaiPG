@@ -224,7 +224,7 @@ class _FileUploadState extends State<FileUpload> {
                             ),
                           ),
                           Text(
-                            'Upload ID',
+                            'Upload Document',
                             style: GoogleFonts.nunito(
                                 fontSize: 20,
                                 fontWeight: FontWeight.w600,

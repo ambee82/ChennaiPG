@@ -1,10 +1,9 @@
+
 import 'dart:convert';
 import 'dart:io';
-import 'package:dio/dio.dart'
-    show CancelToken, Dio, DioException, DioExceptionType;
+import 'package:dio/dio.dart' show CancelToken, Dio, DioException, DioExceptionType;
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -23,7 +22,8 @@ import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:open_file/open_file.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:http/http.dart' as http;
+import 'package:http/http.dart' as http ;
+
 // void main() {
 //   WidgetsFlutterBinding.ensureInitialized();
 
@@ -52,9 +52,6 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   late final ScrollController _scrollController;
   Future<Map<String, dynamic>>? _otherUserFuture;
 
-  // CHANGE: Added state variable to store other user's WowId
-  String? _otherWowId;
-
   final _recorder = AudioRecorder();
   final AudioPlayer _audioPlayer = AudioPlayer();
   String? _audioPath;
@@ -70,17 +67,18 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   File? _selectedFile;
   String? _selectedFileName;
   String? _selectedFileType;
-  bool _isSendingFile = false;
-  double _uploadProgress = 0.0;
-  bool _showUploadProgress = false;
+    bool _isSendingFile = false;
+    double _uploadProgress = 0.0;
+bool _showUploadProgress = false;
 
-  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>?
-      _downloadProgressController;
-  bool _isDownloading = false;
+ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _downloadProgressController;
+bool _isDownloading = false;
 
   late FocusNode _focusNode;
 
-  String? firstName, lastName;
+   String? _otherWowId;
+
+    String? firstName, lastName;
 
   @override
   void initState() {
@@ -92,8 +90,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     _scrollToBottom();
     _otherUserFuture = _getOtherUser();
     _initAudioPlayer();
-    _markMessagesAsRead();
-    _otherUserFuture!.then((user) {
+        _otherUserFuture!.then((user) {
       if (mounted) {
         setState(() {
           firstName = user['firstName'] ?? "";
@@ -141,17 +138,15 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
           'chatId': widget.chatId,
           'senderWowId': widget.myWowId,
           'message': message,
-          // CHANGE: Added receiverWowId and read fields
           'receiverWowId': _otherWowId,
           'messageType': 'text',
           'timestamp': FieldValue.serverTimestamp(),
           'status': 'delivered',
-          // CHANGE: Added read field explicitly for text messages
           'read': false,
         });
         _messageController.clear();
           // ✅ Send push notification after sending message
-      await _sendNotification(
+          await _sendNotification(
         userId: _otherWowId!, // receiver ID
         title: "New Message Received",
         body: message,
@@ -176,6 +171,43 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
 
     Future.delayed(Duration(milliseconds: 100), _scrollToBottom);
   }
+
+  
+
+  Future<void> _sendNotification({
+  required String userId,
+  required String title,
+  required String body,
+}) async {
+  final url = Uri.parse('https://hoveerent.com/api/public/api/send-notification');
+
+  final payload = {
+    'userId': userId,
+    'title': title,
+    'body': body,
+  };
+   SharedPreferences prefs = await SharedPreferences.getInstance();
+   var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+  try {
+    final response = await http.post(
+      url,
+      headers: headers,
+      body: jsonEncode(payload),
+    );
+
+    if (response.statusCode == 200) {
+      print('Notification sent successfully');
+    } else {
+      print('Failed to send notification: ${response.statusCode} ${response.body}');
+    }
+  } catch (e) {
+    print('Notification error: $e');
+  }
+
+}
 
   Future<void> _updateTypingStatus(bool isTyping) async {
     await FirebaseFirestore.instance
@@ -220,8 +252,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
       // String otherWowId = chat['tenantWowId'] == widget.myWowId
       //     ? chat['ownerWowId']
       //     : chat['tenantWowId'];
-      // CHANGE: Store otherWowId in state
-      _otherWowId = chat['tenantWowId'] == widget.myWowId
+                _otherWowId = chat['tenantWowId'] == widget.myWowId
           ? chat['ownerWowId']
           : chat['tenantWowId'];
 
@@ -240,7 +271,6 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     }
   }
 
-  // CHANGE: Added method to mark messages as read
   Future<void> _markMessagesAsRead() async {
     try {
       QuerySnapshot unreadMessages = await FirebaseFirestore.instance
@@ -267,9 +297,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
-          Platform.isAndroid
-              ? _scrollController.position.maxScrollExtent + 1000
-              : _scrollController.position.maxScrollExtent,
+          _scrollController.position.maxScrollExtent + 1000,
           duration: Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
@@ -281,45 +309,10 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     });
   }
 
-  Future<void> _sendNotification({
-  required String userId,
-  required String title,
-  required String body,
-}) async {
-  final url = Uri.parse('https://hoveerent.com/api/public/api/send-notification');
-
-  final payload = {
-    'userId': userId,
-    'title': title,
-    'body': body,
-  };
-   SharedPreferences prefs = await SharedPreferences.getInstance();
-   var headers = {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ${prefs.getString('user_token')}'
-    };
-  try {
-    final response = await http.post(
-      url,
-      headers: headers,
-      body: jsonEncode(payload),
-    );
-
-    if (response.statusCode == 200) {
-      print('Notification sent successfully');
-    } else {
-      print('Failed to send notification: ${response.statusCode} ${response.body}');
-    }
-  } catch (e) {
-    print('Notification error: $e');
-  }
-}
-
-
   @override
   void dispose() {
     _audioPlayer.dispose();
-    _downloadProgressController?.close();
+     _downloadProgressController?.close();
     _recorder.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _focusNode.dispose();
@@ -330,25 +323,16 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   Future<void> _pickFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: [
-        'jpg',
-        'jpeg',
-        'png',
-        'gif',
-        'mp4',
-        'pdf',
-        'doc',
-        'docx'
-      ],
+      allowedExtensions: ['jpg', 'jpeg', 'png', 'gif', 'mp4', 'pdf', 'doc', 'docx'],
     );
-
+    
     if (result != null) {
       setState(() {
         _selectedFile = File(result.files.single.path!);
         _selectedFileName = result.files.single.name;
         _selectedFileType = result.files.single.extension;
       });
-
+      
       // Show preview but don't upload yet
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -368,66 +352,65 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     }
   }
 
+
+
   Future<void> _uploadFile(File file, String fileName) async {
-    setState(() {
-      _isSendingFile = true;
-    });
+      setState(() {
+    _isSendingFile = true;
+  });
 
     try {
-      String uniqueFileName =
-          '${DateTime.now().millisecondsSinceEpoch}_$fileName';
+      String uniqueFileName = '${DateTime.now().millisecondsSinceEpoch}_$fileName';
       String fileType = fileName.split('.').last.toLowerCase();
       String messageType = 'Attachment';
-
+      
       // Determine storage path based on file type
       String storagePath = 'chat_attachments/${widget.chatId}/$uniqueFileName';
-
+      
       if (fileType == 'aac' || fileType == 'mp3' || fileType == 'wav') {
         storagePath = 'chat_voices/${widget.chatId}/$uniqueFileName';
         messageType = 'voice';
       }
 
       Reference ref = FirebaseStorage.instance.ref().child(storagePath);
-
+      
       UploadTask uploadTask = ref.putFile(file);
       uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
-        setState(() {
-          _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
-          _showUploadProgress = true;
-        });
-      });
+  setState(() {
+    _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
+    _showUploadProgress = true;
+  });
+});
       TaskSnapshot snapshot = await uploadTask;
       String downloadUrl = await snapshot.ref.getDownloadURL();
-
+      
       await _sendMessageWithAttachment(downloadUrl, messageType, fileName);
     } catch (e) {
       Logger().e("Error uploading file: $e");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Failed to upload file')),
       );
-    } finally {
-      setState(() {
-        _isSendingFile = false;
-      });
-    }
+    }finally {
+    setState(() {
+      _isSendingFile = false;
+    });
+  }
   }
 
-  Future<void> _sendMessageWithAttachment(
-      String fileUrl, String messageType, String? fileName) async {
+  Future<void> _sendMessageWithAttachment(String fileUrl, String messageType, String? fileName) async {
     try {
       await FirebaseFirestore.instance.collection('messages').add({
         'chatId': widget.chatId,
         'senderWowId': widget.myWowId,
-        // CHANGE: Added receiverWowId and read fields
         'receiverWowId': _otherWowId,
         'fileUrl': fileUrl,
         'fileName': fileName,
         'messageType': messageType,
         'timestamp': FieldValue.serverTimestamp(),
         'status': 'delivered',
-        'read': false,
+         'read': false,
       });
-        await _sendNotification(
+       await _sendNotification(
         userId: _otherWowId!, // receiver ID
         title: "New Message Received",
         body: messageType,
@@ -445,11 +428,10 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     try {
       if (await _recorder.hasPermission()) {
         final tempDir = await getTemporaryDirectory();
-        _audioPath =
-            '${tempDir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.aac';
+        _audioPath = '${tempDir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.aac';
         await _recorder.start(const RecordConfig(), path: _audioPath!);
         setState(() => _isRecording = true);
-
+        
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Recording started... Tap to stop')),
         );
@@ -470,7 +452,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     try {
       String? recordedPath = await _recorder.stop();
       setState(() => _isRecording = false);
-
+      
       if (recordedPath != null && File(recordedPath).existsSync()) {
         // Show processing indicator
         ScaffoldMessenger.of(context).showSnackBar(
@@ -485,7 +467,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
             duration: Duration(seconds: 2),
           ),
         );
-
+        
         await _uploadVoice(File(recordedPath));
       }
     } catch (e) {
@@ -497,37 +479,36 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   }
 
   Future<void> _uploadVoice(File audioFile) async {
-    setState(() {
-      _isSendingFile = true;
-    });
+      setState(() {
+    _isSendingFile = true;
+  });
     try {
-      String uniqueFileName =
-          'voice_${DateTime.now().millisecondsSinceEpoch}.aac';
+      String uniqueFileName = 'voice_${DateTime.now().millisecondsSinceEpoch}.aac';
       Reference ref = FirebaseStorage.instance
           .ref()
           .child('chat_voices/${widget.chatId}/$uniqueFileName');
-
+      
       UploadTask uploadTask = ref.putFile(audioFile);
       uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
-        setState(() {
-          _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
-          _showUploadProgress = true;
-        });
-      });
+  setState(() {
+    _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
+    _showUploadProgress = true;
+  });
+});
       TaskSnapshot snapshot = await uploadTask;
       String audioUrl = await snapshot.ref.getDownloadURL();
-
+      
       await _sendMessageWithAttachment(audioUrl, 'voice', 'Voice message');
     } catch (e) {
       Logger().e("Error uploading voice message: $e");
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Failed to upload voice message')),
       );
-    } finally {
-      setState(() {
-        _isSendingFile = false;
-      });
-    }
+    }finally {
+    setState(() {
+      _isSendingFile = false;
+    });
+  }
   }
 
   Future<void> _playAudio(String audioUrl) async {
@@ -566,10 +547,10 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
 
   Widget _buildFileAttachment(String fileUrl, String? fileName, bool isMe) {
     final fileExtension = fileName?.split('.').last.toLowerCase() ?? 'file';
-
+    
     IconData fileIcon;
     Color iconColor;
-
+    
     switch (fileExtension) {
       case 'pdf':
         fileIcon = Icons.picture_as_pdf;
@@ -589,24 +570,24 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
         fileIcon = Icons.insert_drive_file;
         iconColor = Colors.grey;
     }
-
+    
     return GestureDetector(
       onTap: () => _showAttachmentOptions(fileUrl, fileName),
       child: Container(
         padding: EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.only(
-            bottomRight: isMe ? Radius.zero : const Radius.circular(20),
-            topLeft: const Radius.circular(10),
-            bottomLeft: isMe ? const Radius.circular(20) : Radius.zero,
-            topRight: const Radius.circular(10),
+            topLeft: Radius.circular(isMe ? 18 : 0),
+            topRight: Radius.circular(isMe ? 0 : 18),
+            bottomLeft: Radius.circular(18),
+            bottomRight: Radius.circular(18),
           ),
-          color: isMe ? Color(0XFFE8EDFF) : Color(0XFFD7DAE3),
+           color: isMe ? Color(0XFFE8EDFF) : Color(0XFFD7DAE3),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(fileIcon, color: Colors.grey, size: 36),
+            Icon(fileIcon, color: Colors.white, size: 36),
             SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -617,8 +598,8 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                     fileName ?? 'Attachment',
                     overflow: TextOverflow.ellipsis,
                     style: GoogleFonts.nunito(
-                      color: Colors.black,
-                      fontWeight: FontWeight.normal,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
@@ -626,7 +607,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                 Text(
                   'Tap to view options',
                   style: GoogleFonts.nunito(
-                    color: Colors.black,
+                    color: Colors.white70,
                     fontSize: 12,
                   ),
                 ),
@@ -737,7 +718,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     );
   }
 
-  Widget _buildTextMessage(String text, bool isMe) {
+Widget _buildTextMessage(String text, bool isMe) {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
       decoration: BoxDecoration(
@@ -759,6 +740,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     );
   }
 
+
   Widget _buildProfileIcon(String text) {
     return Padding(
       padding: const EdgeInsets.only(left: 8.0, right: 8.0),
@@ -771,6 +753,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
       ),
     );
   }
+
 
   void _showAttachmentOptions(String fileUrl, String? fileName) {
     showModalBottomSheet(
@@ -832,8 +815,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                 title: Text('Download'),
                 onTap: () {
                   Navigator.pop(context);
-                  _downloadFile(imageUrl,
-                      'image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+                  _downloadFile(imageUrl, 'image_${DateTime.now().millisecondsSinceEpoch}.jpg');
                 },
               ),
               ListTile(
@@ -860,8 +842,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
           child: InteractiveViewer(
             child: CachedNetworkImage(
               imageUrl: imageUrl,
-              placeholder: (context, url) =>
-                  Center(child: CircularProgressIndicator()),
+              placeholder: (context, url) => Center(child: CircularProgressIndicator()),
               errorWidget: (context, url, error) => Icon(Icons.error),
             ),
           ),
@@ -870,56 +851,54 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     );
   }
 
-  Future<void> _downloadFile(String url, String? fileName) async {
-    try {
-      // Check storage permission
-      //final status = await Permission.storage.request();
-      final manageStatus = await Permission.manageExternalStorage.request();
-      if (!manageStatus.isGranted) {
-        if (manageStatus.isPermanentlyDenied) {
-          await openAppSettings();
-        }
-        return;
+Future<void> _downloadFile(String url, String? fileName) async {
+  try {
+    // Check storage permission
+    //final status = await Permission.storage.request();
+    final manageStatus = await Permission.manageExternalStorage.request();
+    if (!manageStatus.isGranted) {
+      if (manageStatus.isPermanentlyDenied) {
+        await openAppSettings();
       }
-
-      // Get download directory
-      final downloadsDir = Platform.isAndroid
-          ? (await getExternalStorageDirectory()) ??
-              Directory('/storage/emulated/0/Download')
-          : await getApplicationDocumentsDirectory();
-
-      if (!await downloadsDir.exists()) {
-        throw 'Could not access downloads directory';
-      }
-
-      // Create file path
-      final savePath =
-          '${downloadsDir.path}/${fileName ?? 'download_${DateTime.now().millisecondsSinceEpoch}'}';
-
-      // Download in background
-      await Dio().download(url, savePath);
-
-      // Show completion notification
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Download complete: $savePath'),
-          duration: const Duration(seconds: 5),
-          action: SnackBarAction(
-            label: 'OPEN',
-            onPressed: () => OpenFile.open(savePath),
-          ),
-        ),
-      );
-    } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('Download failed: ${e.toString()}'),
-          duration: const Duration(seconds: 5),
-        ),
-      );
+      return;
     }
-  }
 
+    // Get download directory
+    final downloadsDir = Platform.isAndroid
+        ? (await getExternalStorageDirectory()) ?? Directory('/storage/emulated/0/Download')
+        : await getApplicationDocumentsDirectory();
+
+    if (!await downloadsDir.exists()) {
+      throw 'Could not access downloads directory';
+    }
+
+    // Create file path
+    final savePath = '${downloadsDir.path}/${fileName ?? 'download_${DateTime.now().millisecondsSinceEpoch}'}';
+
+    // Download in background
+    await Dio().download(url, savePath);
+
+    // Show completion notification
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Download complete: $savePath'),
+        duration: const Duration(seconds: 5),
+        action: SnackBarAction(
+          label: 'OPEN',
+          onPressed: () => OpenFile.open(savePath),
+        ),
+      ),
+    );
+
+  } catch (e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Download failed: ${e.toString()}'),
+        duration: const Duration(seconds: 5),
+      ),
+    );
+  }
+}
   Future<void> _shareFile(String url) async {
     try {
       await Share.share('Check out this file: $url');
@@ -948,52 +927,52 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   //     );
   //   }
   // }
-  Future<void> _openFile(String url) async {
-    try {
-      // First try to open in browser
-      if (await canLaunch(url)) {
-        bool launched = await launch(
-          url,
-          forceSafariVC: false,
-          forceWebView: false,
-        );
-
-        if (!launched) {
-          throw 'Browser failed to open URL';
-        }
-      } else {
-        throw 'No browser available';
-      }
-    } catch (e) {
-      // Fallback to download and open locally
-      Logger().e("Browser open failed, trying download: $e");
-      await _downloadAndOpenFile(url);
-    }
-  }
-
-  Future<void> _downloadAndOpenFile(String url) async {
-    try {
-      final tempDir = await getTemporaryDirectory();
-      final fileName = url.split('/').last;
-      final filePath = '${tempDir.path}/$fileName';
-      final file = File(filePath);
-
-      if (!await file.exists()) {
-        await Dio().download(url, filePath);
-      }
-
-      final result = await OpenFile.open(filePath);
-
-      if (result.type != ResultType.done) {
-        throw 'Could not open downloaded file';
-      }
-    } catch (e) {
-      Logger().e("Error opening file: $e");
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to open file: ${e.toString()}')),
+ Future<void> _openFile(String url) async {
+  try {
+    // First try to open in browser
+    if (await canLaunch(url)) {
+      bool launched = await launch(
+        url,
+        forceSafariVC: false,
+        forceWebView: false,
       );
+      
+      if (!launched) {
+        throw 'Browser failed to open URL';
+      }
+    } else {
+      throw 'No browser available';
     }
+  } catch (e) {
+    // Fallback to download and open locally
+    Logger().e("Browser open failed, trying download: $e");
+    await _downloadAndOpenFile(url);
   }
+}
+
+Future<void> _downloadAndOpenFile(String url) async {
+  try {
+    final tempDir = await getTemporaryDirectory();
+    final fileName = url.split('/').last;
+    final filePath = '${tempDir.path}/$fileName';
+    final file = File(filePath);
+
+    if (!await file.exists()) {
+      await Dio().download(url, filePath);
+    }
+
+    final result = await OpenFile.open(filePath);
+    
+    if (result.type != ResultType.done) {
+      throw 'Could not open downloaded file';
+    }
+  } catch (e) {
+    Logger().e("Error opening file: $e");
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Failed to open file: ${e.toString()}')),
+    );
+  }
+}
 
   @override
   Widget build(BuildContext context) {
@@ -1001,93 +980,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
     return GestureDetector(
       onTap: () => _focusNode.unfocus(),
       child: Scaffold(
-        // appBar: AppBar(
-        //   backgroundColor: AppColors.secondary_color,
-        // surfaceTintColor: Colors.white,
-        // leadingWidth: 50,
-        // automaticallyImplyLeading: false,
-        // leading: IconButton(
-        //     onPressed: () async {
-        //       await _markMessagesAsRead();
-        //       Get.back();
-        //     },
-        //     icon: Icon(Icons.arrow_back, color: Colors.white)),
-        // centerTitle: false,
-        //   title: FutureBuilder<Map<String, dynamic>>(
-        //     future: _otherUserFuture,
-        //     builder: (context, snapshot) {
-        //       if (snapshot.connectionState == ConnectionState.waiting) {
-        //         return ListTile(
-        //           leading: CircleAvatar(
-        //             backgroundColor: Colors.grey.shade300,
-        //             radius: 22,
-        //           ),
-        //           title: Container(
-        //             height: 10,
-        //             width: 100,
-        //             color: Colors.grey.shade300,
-        //           ),
-        //           subtitle: Container(
-        //             height: 10,
-        //             width: 50,
-        //             color: Colors.grey.shade200,
-        //           ),
-        //         );
-        //       }
-        //       if (snapshot.hasError || !snapshot.hasData) {
-        //         return Text('Chat');
-        //       }
-
-        //       var user = snapshot.data!;
-        //       bool isOnline = user['isOnline'] ?? false;
-        //       String? lastSeen = _formatTimestamp(user['lastSeen'] ?? "");
-        //       firstName = user['firstName'] ?? "";
-        //       lastName = user['lastName'] ?? "";
-        //       return Row(
-        //         children: [
-        //           GestureDetector(
-        //             onTap: () => _showProfileOptions(user),
-        //             child: CircleAvatar(
-        //               radius: 22,
-        //               backgroundColor: AppColors.secondary_color,
-        //               child: CircleAvatar(
-        //                 radius: 22,
-        //                 backgroundColor: Colors.white,
-        //                 child: ClipOval(
-        //                   child: CachedNetworkImage(
-        //                     imageUrl: user['profilePhotoUrl'] ?? "",
-        //                     errorWidget: (context, url, error) =>
-        //                         Icon(Icons.person),
-        //                   ),
-        //                 ),
-        //               ),
-        //             ),
-        //           ),
-        //           SizedBox(width: 8),
-        //           Column(
-        //             crossAxisAlignment: CrossAxisAlignment.start,
-        //             children: [
-        //               Text(
-        //                 '${user['firstName'] ?? ""} ${user['lastName'] ?? "Waiting for user to connect"}',
-        //                 style: GoogleFonts.nunito(
-        //                     fontSize: 18, color: Colors.white),
-        //               ),
-        //               Text(
-        //                 isOnline
-        //                     ? 'Online'
-        //                     : 'Last seen: ${lastSeen != null ? lastSeen : 'Unknown'}',
-        //                 style: GoogleFonts.nunito(
-        //                     fontSize: 14,
-        //                     color: isOnline ? Colors.green : Colors.white),
-        //               ),
-        //             ],
-        //           ),
-        //         ],
-        //       );
-        //     },
-        //   ),
-        // ),
-        appBar: PreferredSize(
+appBar: PreferredSize(
           preferredSize: Size.fromHeight(135), // Custom height
           child: AppBar(
             automaticallyImplyLeading: true,
@@ -1212,7 +1105,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
         ),
         body: Column(
           children: [
-            Expanded(
+                       Expanded(
               child: StreamBuilder<QuerySnapshot>(
                 stream: FirebaseFirestore.instance
                     .collection('messages')
@@ -1271,7 +1164,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                                           crossAxisAlignment:
                                               CrossAxisAlignment.start,
                                           children: [
-                                            if (messageType == 'attachment' &&
+                                            if (messageType == 'Attachment' &&
                                                 fileUrl != null)
                                               _buildFileAttachment(
                                                   fileUrl, fileName, isMe)
@@ -1314,7 +1207,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                                           crossAxisAlignment:
                                               CrossAxisAlignment.end,
                                           children: [
-                                            if (messageType == 'attachment' &&
+                                            if (messageType == 'Attachment' &&
                                                 fileUrl != null)
                                               _buildFileAttachment(
                                                   fileUrl, fileName, isMe)
@@ -1370,7 +1263,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                 },
               ),
             ),
-            if (_selectedFile != null)
+           if (_selectedFile != null)
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 margin: EdgeInsets.symmetric(horizontal: 16),
@@ -1430,130 +1323,69 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
                   ),
                 ),
               ),
-              //               if (_isSendingFile)
-              // Container(
-              //   color: Colors.black.withOpacity(0.5),
-              //   child: Center(
-              //     child: Column(
-              //       mainAxisAlignment: MainAxisAlignment.center,
-              //       children: [
-              //         SizedBox(
-              //           width: 200,
-              //           child: LinearProgressIndicator(
-              //             value: _showUploadProgress ? _uploadProgress : null,
-              //             backgroundColor: Colors.white,
-              //             valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
-              //           ),
-              //         ),
-              //         SizedBox(height: 16),
-              //         Text(
-              //           _showUploadProgress
-              //             ? 'Uploading: ${(_uploadProgress * 100).toStringAsFixed(0)}%'
-              //             : 'Sending file...',
-              //           style: TextStyle(color: Colors.white),
-              //         ),
-              //       ],
-              //     ),
-              //   ),
-              // ),
+  //               if (_isSendingFile)
+  // Container(
+  //   color: Colors.black.withOpacity(0.5),
+  //   child: Center(
+  //     child: Column(
+  //       mainAxisAlignment: MainAxisAlignment.center,
+  //       children: [
+  //         SizedBox(
+  //           width: 200,
+  //           child: LinearProgressIndicator(
+  //             value: _showUploadProgress ? _uploadProgress : null,
+  //             backgroundColor: Colors.white,
+  //             valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+  //           ),
+  //         ),
+  //         SizedBox(height: 16),
+  //         Text(
+  //           _showUploadProgress 
+  //             ? 'Uploading: ${(_uploadProgress * 100).toStringAsFixed(0)}%'
+  //             : 'Sending file...',
+  //           style: TextStyle(color: Colors.white),
+  //         ),
+  //       ],
+  //     ),
+  //   ),
+  // ),
             ],
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Container(
-                    height: 60,
-                    width: MediaQuery.of(context).size.width * 0.8,
-                    padding: EdgeInsets.only(right: 8),
-                    decoration: BoxDecoration(
-                      color: Color(0XFFD6DCF2),
-                      borderRadius: BorderRadius.circular(7),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 36,
-                          //color: Colors.amber,
-                          child: IconButton(
-                            icon: Icon(
-                              Icons.attach_file,
-                              color: AppColors.secondary_color,
-                              size: 30,
-                            ),
-                            onPressed: _pickFile,
+                  IconButton(
+                    icon: Icon(Icons.attach_file, color: AppColors.secondary_color),
+                    onPressed: _pickFile,
+                  ),
+                  IconButton(
+                    icon: Icon(_isRecording ? Icons.stop : Icons.mic, 
+                      color: _isRecording ? Colors.red : AppColors.secondary_color),
+                    onPressed: _isRecording ? _stopRecording : _recordVoice,
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
+                      reverse: true,
+                      child: TextField(
+                        focusNode: _focusNode,
+                        controller: _messageController,
+                        onChanged: (text) {
+                          _updateTypingStatus(text.isNotEmpty);
+                        },
+                        decoration: InputDecoration(
+                          hintText: 'Type a message',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(24),
                           ),
+                          contentPadding: EdgeInsets.symmetric(horizontal: 16),
                         ),
-                        Container(
-                          width: 36,
-                          //color: Colors.amber,
-                          child: IconButton(
-                            icon: Icon(
-                              _isRecording ? Icons.stop : Icons.mic,
-                              color: _isRecording
-                                  ? Colors.red
-                                  : AppColors.secondary_color,
-                              size: 30,
-                            ),
-                            onPressed:
-                                _isRecording ? _stopRecording : _recordVoice,
-                          ),
-                        ),
-                        SizedBox(width: 3),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            reverse: true,
-                            child: Container(
-                              height: 40,
-                              decoration: BoxDecoration(
-                                color: Color(0XFFEBF0FF),
-                                borderRadius: BorderRadius.circular(7),
-                              ),
-                              child: TextField(
-                                focusNode: _focusNode,
-                                controller: _messageController,
-                                onChanged: (text) {
-                                  _updateTypingStatus(text.isNotEmpty);
-                                },
-                                decoration: InputDecoration(
-                                  // filled: true,
-                                  // fillColor: Color(0XFFEBF0FF),
-                                  hintText: 'Type a message',
-                                  hintStyle: GoogleFonts.nunito(
-                                      color: Color(0XFF6D7284),
-                                      fontWeight: FontWeight.w500),
-                                  border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(8),
-                                  ),
-                                  enabledBorder: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
-                                  contentPadding:
-                                      EdgeInsets.symmetric(horizontal: 15),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
                   ),
-                  SizedBox(width: 4),
-                  Container(
-                    height: 60,
-                    width: 55,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(7),
-                      color: AppColors.secondary_color,
-                    ),
-                    child: IconButton(
-                      icon: Icon(
-                        Icons.send,
-                        color: _isSendingFile ? Colors.grey : Colors.white,
-                        size: 30,
-                      ),
-                      onPressed: _sendMessage,
-                    ),
+                  SizedBox(width: 8),
+                  IconButton(
+                    icon: Icon(Icons.send, color:_isSendingFile ? Colors.grey: AppColors.secondary_color),
+                    onPressed: _sendMessage,
                   ),
                 ],
               ),
@@ -1574,11 +1406,9 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
             children: [
               ListTile(
                 leading: CircleAvatar(
-                  backgroundImage:
-                      CachedNetworkImageProvider(user['profilePhotoUrl'] ?? ''),
+                  backgroundImage: CachedNetworkImageProvider(user['profilePhotoUrl'] ?? ''),
                 ),
-                title: Text(
-                    '${user['firstName'] ?? ''} ${user['lastName'] ?? ''}'),
+                title: Text('${user['firstName'] ?? ''} ${user['lastName'] ?? ''}'),
                 subtitle: Text(user['email'] ?? ''),
               ),
               Divider(),
@@ -1607,7 +1437,7 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
 
   void _showMessageOptions(String messageId, Map<String, dynamic> message) {
     bool isMe = message['senderWowId'] == widget.myWowId;
-
+    
     showModalBottomSheet(
       context: context,
       builder: (context) {
@@ -1615,19 +1445,16 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (message['messageType'] == 'attachment' ||
-                  message['messageType'] == 'voice')
+              if (message['messageType'] == 'attachment' || message['messageType'] == 'voice')
                 ListTile(
                   leading: Icon(Icons.download),
                   title: Text('Download'),
                   onTap: () {
                     Navigator.pop(context);
-                    _downloadFile(message['fileUrl'] ?? message['voiceUrl'],
-                        message['fileName']);
+                    _downloadFile(message['fileUrl'] ?? message['voiceUrl'], message['fileName']);
                   },
                 ),
-              if (message['messageType'] == 'attachment' ||
-                  message['messageType'] == 'voice')
+              if (message['messageType'] == 'attachment' || message['messageType'] == 'voice')
                 ListTile(
                   leading: Icon(Icons.share),
                   title: Text('Share'),

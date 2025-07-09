@@ -113,6 +113,7 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                       //     Icons.shopping_bag_outlined,
                       //   ),
                       // ),
+                       paymentDetail.name != null && paymentDetail.name!.isNotEmpty?
                        SvgPicture.asset(
                                               paymentDetail.name == 'Bronze' ?
                                                'assets/bronze_plan.svg' 
@@ -122,18 +123,22 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                                                height: 60,
                                               //fit: BoxFit.contain,
                                             )
+                                            :Icon(Icons.star_border_rounded,
+                                                  size: 80, color: Colors.amber)
                     )),
               ),
               SizedBox(
                 height: 20,
               ),
+              paymentDetail.name != null && paymentDetail.name!.isNotEmpty?
               Text(
                 "Plan name : ${paymentDetail.name}",
                 style: GoogleFonts.nunito(
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     color: Colors.black),
-              ),
+              ):
+              SizedBox.shrink(),
               SizedBox(
                 height: 20,
               ),
@@ -213,21 +218,23 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                       ),
                       if (paymentDetail.status == "Paid") Divider(),
                       if (paymentDetail.status == "Paid")
+                      paymentDetail.expiryDate != null && paymentDetail.expiryDate!.isNotEmpty?
                        _buildDetail(
   "Expiry date",
   (paymentDetail.expiryDate != null && paymentDetail.expiryDate!.isNotEmpty)
       ? DateFormat("d MMM yyyy").format(DateTime.parse(paymentDetail.expiryDate!))
       : 'N/A',
-),
+):SizedBox.shrink(),
 
                       if (paymentDetail.status == "Paid")
-                        _buildDetail("Method", paymentDetail.method!=null && paymentDetail.method.isNotEmpty ? paymentDetail.method :  "N/A"),
+                      paymentDetail.method!=null && paymentDetail.method.isNotEmpty ?
+                        _buildDetail("Method", paymentDetail.method!=null && paymentDetail.method.isNotEmpty ? paymentDetail.method :  "N/A"):SizedBox.shrink(),
                       _buildDetail(
                           "Plan status",
                           paymentDetail.status.isNotEmpty
                               ? paymentDetail.status
                               : "Failed"),
-                      _buildDetail("Package", paymentDetail.durationType),
+                     paymentDetail.durationType != null && paymentDetail.durationType.isNotEmpty? _buildDetail("Package", paymentDetail.durationType):SizedBox.shrink(),
                     ],
                   ),
                 ),

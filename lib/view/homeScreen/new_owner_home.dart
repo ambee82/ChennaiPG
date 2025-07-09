@@ -433,6 +433,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
       drawer: SideMenu(
         isOwner: true,
         isTenant: false,
+        email: email,
         openLoginModal: () {
           // _loginBottomModal(context);
           Navigator.push(
@@ -588,6 +589,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   // height: ScreenUtils.calculateHeightPercentage(context, 1265),
                   child: InkWell(
                     onTap: () {
+                      email!=null?
                       Get.to(
                         AddPropHome(
                           draftStep: 1,
@@ -595,7 +597,27 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                         transition: Transition
                             .rightToLeft, // Choose from various transition options
                         duration: Duration(milliseconds: 500),
-                      );
+                      )
+                      :showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );
                       // Navigator.push(
                       //   context,
                       //   MaterialPageRoute(
@@ -708,14 +730,36 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                                         await SharedPreferences.getInstance();
                                     await prefs.remove('property_id');
 
-                                    Get.to(
-                                      AddPropHome(
-                                        draftStep: 1,
-                                      ),
-                                      transition: Transition
-                                          .rightToLeft, // Choose from various transition options
-                                      duration: Duration(milliseconds: 500),
-                                    );
+                                 email!=null?
+
+                Get.to(
+                  AddPropHome(
+                    draftStep: 1,
+                  ),
+                  transition: Transition
+                      .rightToLeft, // Choose from various transition options
+                  duration: Duration(milliseconds: 500),
+                )
+                :  showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );
                                   }),
                           ],
                         ),
@@ -780,6 +824,49 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
             ),
     );
   }
+
+    static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Complete Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
 }
 
 class SampleHeader extends StatelessWidget {
@@ -986,7 +1073,7 @@ class SampleHeader extends StatelessWidget {
 
                                   )));
               },
-            );;
+            );
               },
               child: Container(
                 height: 50,

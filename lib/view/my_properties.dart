@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/myPropertyModal.dart';
@@ -19,17 +20,20 @@ import 'package:who_we/utils/newOgMyPropertyConatiner.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
+import 'package:who_we/view/accountsetup.dart';
 
 import 'package:who_we/view/newAddProp/addPropHome.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:collection/collection.dart';
+import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 // import 'package:who_we/modal/appconfigModal.dart' ;
 
 class MyProperties extends StatefulWidget {
   int tabs;
-  MyProperties({super.key, required this.tabs});
+  final String email;
+  MyProperties({super.key, required this.tabs, required this.email});
 
   @override
   State<MyProperties> createState() => _MyPropertiesState();
@@ -229,15 +233,46 @@ class _MyPropertiesState extends State<MyProperties>
                                       "assets/decorationImage/mypropertyempty.jpg",
                                       "No listing found",
                                       () {
-                                        Navigator.pushReplacement(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => AddPropHome(
-                                              draftStep: 1,
-                                              propertyCategory: 0,
-                                            ),
-                                          ),
-                                        );
+                                                                         widget.email!=null && widget.email!=""?
+
+                Get.to(
+                  AddPropHome(
+                    draftStep: 1,
+                     propertyCategory: 0,
+                  ),
+                  transition: Transition
+                      .rightToLeft, // Choose from various transition options
+                  duration: Duration(milliseconds: 500),
+                )
+                :  showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );
+                                        // Navigator.pushReplacement(
+                                        //   context,
+                                        //   MaterialPageRoute(
+                                        //     builder: (context) => AddPropHome(
+                                        //       draftStep: 1,
+                                        //       propertyCategory: 0,
+                                        //     ),
+                                        //   ),
+                                        // );
                                       },
                                     )
                               : selectedIndex == 1
@@ -249,16 +284,37 @@ class _MyPropertiesState extends State<MyProperties>
                                           "assets/decorationImage/mypropertyempty.jpg",
                                           "No listing found",
                                           () {
-                                            Navigator.pushReplacement(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    AddPropHome(
-                                                  draftStep: 1,
-                                                  propertyCategory: 1,
-                                                ),
-                                              ),
-                                            );
+                                           widget.email!=null && widget.email!=""?
+
+                Get.to(
+                  AddPropHome(
+                    draftStep: 1,
+                     propertyCategory: 1,
+                  ),
+                  transition: Transition
+                      .rightToLeft, // Choose from various transition options
+                  duration: Duration(milliseconds: 500),
+                )
+                :  showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );
                                           },
                                         )
                                   : selectedIndex == 2
@@ -270,16 +326,37 @@ class _MyPropertiesState extends State<MyProperties>
                                               "assets/decorationImage/mypropertyempty.jpg",
                                               "No listing found",
                                               () {
-                                                Navigator.pushReplacement(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        AddPropHome(
-                                                      draftStep: 1,
-                                                      propertyCategory: 2,
-                                                    ),
-                                                  ),
-                                                );
+                                                widget.email!=null && widget.email!=""?
+
+                Get.to(
+                  AddPropHome(
+                    draftStep: 1,
+                     propertyCategory: 2,
+                  ),
+                  transition: Transition
+                      .rightToLeft, // Choose from various transition options
+                  duration: Duration(milliseconds: 500),
+                )
+                :  showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              },
+            );
                                               },
                                             )
                                       : SizedBox()),
@@ -494,7 +571,7 @@ class _MyPropertiesState extends State<MyProperties>
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
-                                                tabs: 0,
+                                                tabs: 0, email: widget.email ?? "",
                                               )));
                                 }
                               });
@@ -550,6 +627,7 @@ class _MyPropertiesState extends State<MyProperties>
                                     MaterialPageRoute(
                                         builder: (context) => MyProperties(
                                               tabs: 0,
+                                              email: widget.email ?? "",
                                             )));
                               }
                             },
@@ -574,6 +652,7 @@ class _MyPropertiesState extends State<MyProperties>
                                         MaterialPageRoute(
                                             builder: (context) => MyProperties(
                                                   tabs: selectedIndex,
+                                                  email:widget.email ?? "",
                                                 )));
 
                                     //  setState(() {
@@ -787,6 +866,7 @@ class _MyPropertiesState extends State<MyProperties>
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
                                                 tabs: 1,
+                                                email: widget.email ?? "",
                                               )));
                                 }
                               });
@@ -831,6 +911,7 @@ class _MyPropertiesState extends State<MyProperties>
                                     MaterialPageRoute(
                                         builder: (context) => MyProperties(
                                               tabs: 1,
+                                              email: widget.email ?? "",
                                             )));
                               }
                             },
@@ -855,6 +936,7 @@ class _MyPropertiesState extends State<MyProperties>
                                         MaterialPageRoute(
                                             builder: (context) => MyProperties(
                                                   tabs: 1,
+                                                  email: widget.email ?? "",
                                                 )));
                                     // setState(() {
 
@@ -1076,7 +1158,7 @@ class _MyPropertiesState extends State<MyProperties>
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
-                                                tabs: 2,
+                                                tabs: 2, email: widget.email ?? "",
                                               )));
                                 }
                               });
@@ -1120,7 +1202,7 @@ class _MyPropertiesState extends State<MyProperties>
                                     context,
                                     MaterialPageRoute(
                                         builder: (context) => MyProperties(
-                                              tabs: 2,
+                                              tabs: 2, email: widget.email ?? "",
                                             )));
                               }
                             },
@@ -1144,7 +1226,7 @@ class _MyPropertiesState extends State<MyProperties>
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) => MyProperties(
-                                                  tabs: 2,
+                                                  tabs: 2, email: widget.email ?? "",
                                                 )));
                                     // setState(() {
 
@@ -1203,6 +1285,48 @@ class _MyPropertiesState extends State<MyProperties>
           ),
         ),
       ],
+    );
+  }
+
+      static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Complete Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

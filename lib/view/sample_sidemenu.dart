@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/logoutModal.dart';
@@ -12,6 +13,7 @@ import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/UserRatings/myRatingsOwner.dart';
 import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
+import 'package:who_we/view/accountsetup.dart';
 import 'package:who_we/view/bottom_modals/switchTenantorOwner.dart';
 import 'package:who_we/view/chat_screen/user_chat_list_screen.dart'
     show ChatListScreen;
@@ -29,6 +31,7 @@ import 'package:who_we/view/property_listing.dart';
 import 'package:who_we/view/subscription/mypaymentsList.dart';
 import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/view/tenantVerificationList.dart';
+import 'package:who_we/viewmodal/otp_view_modal.dart';
 
 class SideMenu extends StatefulWidget {
   final VoidCallback openLoginModal;
@@ -38,6 +41,7 @@ class SideMenu extends StatefulWidget {
   final String profileName;
   final String profileImage;
   final String currentLocation;
+ final String? email;
   SideMenu(
       {super.key,
       required this.openLoginModal,
@@ -45,7 +49,7 @@ class SideMenu extends StatefulWidget {
       required this.isTenant,
       required this.profileName,
       required this.profileImage,
-      required this.currentLocation});
+      required this.currentLocation, this.email});
 
   @override
   State<SideMenu> createState() => _SideMenuState();
@@ -508,7 +512,7 @@ class _SideMenuState extends State<SideMenu> {
       },
       {
         'name': "My Chat",
-        'icon': 'assets/sidemenu/mobile-payment.svg',
+        'icon': 'assets/sidemenu/my_chat.svg',
         'onTap': () {
           Get.to(
             ChatListScreen(
@@ -633,12 +637,42 @@ class _SideMenuState extends State<SideMenu> {
         'name': "Add property",
         'icon': 'assets/sidemenu/add-property.svg',
         'onTap': () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => AddPropHome(
-                        draftStep: 1,
-                      )));
+          // Navigator.push(
+          //     context,
+          //     MaterialPageRoute(
+          //         builder: (context) => AddPropHome(
+          //               draftStep: 1,
+          //             )));
+          
+                                 widget.email!=null?
+
+                Get.to(
+                  AddPropHome(
+                    draftStep: 1,
+                  ),
+                  transition: Transition
+                      .rightToLeft, // Choose from various transition options
+                  duration: Duration(milliseconds: 500),
+                )
+                :  showAccountConfirmationDialog(
+              context: context,
+              title: 'Profile Setup Incomplete',
+              content:
+                  'Please complete your profile to continue',
+              onAccountSetup: () async {
+                 Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => AccountSetUp(
+                                    otpViewModal: Provider.of<OtpViewModal>(
+                                        context,
+                                        listen: false),
+                                    type: 0,
+                                    isGoogleLogin:  false,
+                                    userData: {},
+
+                                  )));
+              });
         }
       },
       {'name': "Divider"},
@@ -648,7 +682,7 @@ class _SideMenuState extends State<SideMenu> {
         'onTap': () => Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (context) => MyProperties(tabs: 0),
+                builder: (context) => MyProperties(tabs: 0, email: widget.email!=null? widget.email! : "",),
               ),
             ),
       },
@@ -703,7 +737,7 @@ class _SideMenuState extends State<SideMenu> {
       },
       {
         'name': "My Chat",
-        'icon': 'assets/sidemenu/mobile-payment.svg',
+        'icon': 'assets/sidemenu/my_chat.svg',
         'onTap': () {
           Get.to(
             ChatListScreen(
@@ -1329,4 +1363,47 @@ class _SideMenuState extends State<SideMenu> {
           )),
     );
   }
+
+      static Future<void> showAccountConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onAccountSetup,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+          ), // Text(content,),
+          actions: <Widget>[
+            InkWell(
+              onTap: () {
+                Navigator.of(context).pop(); // Close the dialog
+                onAccountSetup(); // Call the onDelete callback
+              },
+              child: Container(
+                height: 50,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(8)),
+                child: Center(
+                  child: Text(
+                    'Complete Now',
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500, color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
 }

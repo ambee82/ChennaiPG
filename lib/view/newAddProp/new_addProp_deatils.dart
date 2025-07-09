@@ -548,7 +548,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
               });
             },
             title:
-                'Submit your ID type for property verification', //'Upload the ID proof you have selected \nduring registration process'
+                'Upload your property document for verification', //'Upload the ID proof you have selected \nduring registration process'
           );
         });
   }
@@ -904,7 +904,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Row(
                             children: [
                               Text(
-                                'Property ID Type',
+                                'Property Verification Document',
                                style: AppTextStyles.inputForm
                               ),
                               Text(
@@ -927,7 +927,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             keyboardType: TextInputType.text,
                             controller: idProofController,
                             prefix: false,
-                            placeholder: "Upload document",
+                            placeholder: "Click to upload",
                           ),
                         ),
                         Padding(
