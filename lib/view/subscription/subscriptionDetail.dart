@@ -178,22 +178,24 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                   children: [
                     TextSpan(
                       text: ' Plans',
-                      style: AppTextStyles.subscriptionTitle1,
+                          style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20.px,
+                        color: AppColors.secondary_color,
+                      )
                     ),
                   ],
                 ),
               ),
               SizedBox(height: 10),
               Text(
-                  role == 2
-                      ? 'Perfect for tenants looking for verified properties and additional rental benefits.'
-                      : 'Choose a plan that fits your listing needs. Ideal for property owners and agents.',
+                   role == 2
+                    ? ''
+                    : role == 1
+                        ? ''
+                        : '',
                   textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
-                    fontSize: 14.px,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  )),
+                  style: AppTextStyles.subscriptionHeading),
               // SizedBox(
               //   height: 10,
               // ),

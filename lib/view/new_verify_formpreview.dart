@@ -154,7 +154,9 @@ class _PreViewSheetState extends State<PreViewSheet> {
                       // borderRadius: BorderRadius.circular(10)
                       //  ),
                       padding: EdgeInsets.all(8),
-                      child: Row(children: [
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
                         ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: Container(
@@ -197,8 +199,10 @@ class _PreViewSheetState extends State<PreViewSheet> {
                           // ),
                           //   ],
                           // ),
-                                                     Column(
-  crossAxisAlignment: CrossAxisAlignment.start,
+                                                     Row(
+                                                      mainAxisAlignment: MainAxisAlignment.start,
+  //mainAxisSize: MainAxisSize.min,
+  crossAxisAlignment: CrossAxisAlignment.end,
   children: [
     Text(
       "${widget.varification.verification!.property!.propertyName ?? ""}",
@@ -211,15 +215,52 @@ class _PreViewSheetState extends State<PreViewSheet> {
       ),
     ),
     //SizedBox(height: 4),
-    Text(
-     "(${widget.varification.verification!.property!.category ?? ""})",
-      style: GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 15.px,
-    color: Colors.grey
+  //   Text(
+  //    "(${widget.varification.verification!.property!.category ?? ""})",
+  //     style: GoogleFonts.nunito(
+  //   fontWeight: FontWeight.w600,
+  //   fontSize: 15.px,
+  //   color: Colors.grey
                                                             
-  )
-    ),
+  // )
+  //   ),
+  SizedBox(width: 4),
+     widget.varification.verification!.property!.category == "Home"
+                                              
+                                          ? SvgPicture.asset(
+                                              'assets/home.svg',
+                                              height: 20,
+                                              width: 20,
+                                            )
+                                          :widget.varification.verification!.property!.category == "Commercial" ?
+                                            Container(
+                                       padding: const EdgeInsets.all(4),
+                                       decoration: BoxDecoration(
+                                         borderRadius: BorderRadius.circular(6),
+                                         border: Border.all(
+                                             color: AppColors.secondary_color
+                                         )
+                                       ),
+                                       child: SvgPicture.asset(
+                                        'assets/Commercial_Icon_before_selection.svg',
+                                        height: 20,
+                                        width: 20,
+                                                                           ),
+                                     )
+                                         : Container(
+                                        padding: const EdgeInsets.all(7),
+                                       decoration: BoxDecoration(
+                                         borderRadius: BorderRadius.circular(6),
+                                         border: Border.all(
+                                             color: AppColors.secondary_color
+                                         )
+                                       ),
+                                       child: SvgPicture.asset(
+                                        'assets/PG_Icon_before_selection.svg',
+                                        height: 20,
+                                        width: 20,
+                                                                           ),
+                                     ),
   ],
 ),
                          
@@ -231,6 +272,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                           //       fontWeight: FontWeight.w600,
                           //       color: Colors.black.withOpacity(0.5)),
                           // ),
+                          SizedBox(height: 6),
                           Container(
                       
                             width: MediaQuery.of(context).size.width * 0.6,
@@ -365,196 +407,34 @@ class _PreViewSheetState extends State<PreViewSheet> {
                         value: widget
                             .varification.verification!.additionalInformation!,
                       ),
-                    SizedBox(height:35)
+                    SizedBox(height:5),
                     // SvgPicture.asset('assets/login_bg1.svg'),
                     // SizedBox(height: 10),
-                  ],
-                ),
-              ),
-              // Positioned(
-              //   top: 5,
-              //   left: MediaQuery.sizeOf(context).width * 0.35,
-              //   child: CircleAvatar(
-              //     radius: 40,
-              //     backgroundColor: AppColors.secondary_color.withOpacity(0.3),
-              //     child: CircleAvatar(
-              //       radius: 40,
-              //       backgroundColor: AppColors.secondary_color.withOpacity(0.3),
-              //       child: CircleAvatar(
-              //         radius: 35,
-              //         backgroundColor:
-              //             AppColors.secondary_color.withOpacity(0.3),
-              //         child: ClipRRect(
-              //           borderRadius: BorderRadius.circular(20),
-              //           child: CachedNetworkImage(
-              //             imageUrl:
-              //                 "${widget.varification.verification!.user!.profileImages}",
-              //             errorWidget: (context, url, error) =>
-              //                 Icon(Icons.person),
-              //           ),
-              //         ),
-              //         // backgroundImage: CachedNetworkImageProvider(widget
-              //         //             .varification
-              //         //             .verification!
-              //         //             .user!
-              //         //             .profileImages !=
-              //         //         null
-              //         //     ? "${widget.varification.verification!.user!.profileImages}"
-              //         //     : ""),
-              //         // child: widget.varification.verification!.user!
-              //         //             .profileImages ==
-              //         //         null
-              //         //     ? Center(
-              //         //         child: Icon(Icons.person),
-              //         //       )
-              //         //     : null,
-
-              //         //  backgroundImage: CachedNetworkImageProvider(url),
-              //         // child: ClipRRect(
-              //         //   borderRadius: BorderRadius.circular(30),
-              //         //   child: CachedNetworkImage(
-              //         //     imageUrl: widget.varification.verification!.user!
-              //         //                 .profileImages !=
-              //         //             null
-              //         //         ? "${widget.varification.verification!.user!.profileImages}"
-              //         //         : "",
-
-              //         //   ),
-              //         // ),
-              //       ),
-              //     ),
-              //   ),
-              //   // Positioned(
-              //   //   top: 5,
-              //   //   left: MediaQuery.sizeOf(context).width * 0.35,
-              //   //   child: CircleAvatar(
-              //   //     radius: 40,
-              //   //     backgroundColor: Colors.white.withOpacity(0.5),
-              //   //     child: CircleAvatar(
-              //   //       radius: 35,
-              //   //       backgroundColor: Colors.white,
-              //   //       backgroundImage: CachedNetworkImageProvider(widget
-              //   //                   .varification.verification!.user!.profileImages !=
-              //   //               null
-              //   //           ? "${widget.varification.verification!.user!.profileImages}"
-              //   //           : 'https://uxwing.com/wp-content/themes/uxwing/download/peoples-avatars/avatar-icon.png'),
-              //   //       //  backgroundImage: CachedNetworkImageProvider(url),
-              //   //       // child: ClipRRect(
-              //   //       //   borderRadius: BorderRadius.circular(30),
-              //   //       //   child: CachedNetworkImage(
-              //   //       //     imageUrl: widget.varification.verification!.user!
-              //   //       //                 .profileImages !=
-              //   //       //             null
-              //   //       //         ? "${widget.varification.verification!.user!.profileImages}"
-              //   //       //         : "",
-
-              //   //       //   ),
-              //   //       // ),
-              //   //     ),
-              //   //   ),
-              //   // ),
-              // )
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 1, vertical: 10),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (widget.varification.verification!.status == 0)
                 Container(
                   height: 60,
-                  // decoration: BoxDecoration(
-                  //     color: AppColors.primary_color,
-                  //     borderRadius: BorderRadius.circular(8)),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
                         child: InkWell(
                           onTap: () {
                             Navigator.pop(context);
                             widget.onAccept();
-                          } /*() {
-                                showDialog(
-                                    barrierDismissible: false,
-                                    context: context,
-                                    builder: (context) {
-                                      return CustomDialogBox(
-                                        title1: ' Are you sure you want to ',
-                                        title2: "accept ?",
-                                        subtitle:
-                                            "Note: Manual punching can be available only for tutor",
-                                        btnName: "Yes",
-                                        onTap: () async {
-                                          Navigator.pop(context);
-                                          Navigator.pop(context);
-                                          var result = await onAcceptVerification(
-                                              widget.varification.verificationId!,
-                                              context);
-                                          if (result == 200) {
-                                            print(
-                                                "getting true while after onaccept");
-                                            // Navigator.pop(context);
-                                            await showModalBottomSheet(
-                                              context: context,
-                                              isDismissible: false,
-                                              enableDrag: false,
-                                              builder: (context) => SubmittedModel(
-                                                type: 0,
-                                                tabIndex: widget.tabIndex,
-                                              ),
-                                            );
-                                          }
-                                        },
-                                        icon: const Icon(
-                                          Icons.info,
-                                          color: Colors.white,
-                                        ),
-                                        btnName2: 'No',
-                                        onTap2: () {
-                                          Navigator.pop(context);
-                                        },
-                                        color: AppColors.secondary_color,
-                                        singleBtn: false,
-                                      );
-                                    });
-                                  
-                                // Navigator.pop(context);
-                                // widget.onAccept();
-                              }*/
+                          }
                           ,
                           child: 
-                          // Container(
-                          //   padding: EdgeInsets.symmetric(
-                          //       horizontal:
-                          //           MediaQuery.sizeOf(context).width * 0.12,
-                          //       vertical:
-                          //           MediaQuery.sizeOf(context).height * 0.015),
-                          //   decoration: BoxDecoration(
-                          //           color: AppColors.secondary_color,
-                          //           borderRadius: BorderRadius.only(topLeft: Radius.circular(12)),
-                          //           border: Border.all(
-                          //               color: AppColors.secondary_color),
-                          //         ),
-                          //   child: Center(
-                          //     child: Text(
-                          //       'Accept',
-                          //       style: GoogleFonts.nunito(
-                          //         fontSize: 16,
-                          //         fontWeight: FontWeight.w700,
-                          //         color: Colors.white,
-                          //       ),
-                          //     ),
-                          //   ),
-                          // ),
                           Container(
                         padding: EdgeInsets.symmetric(
                             horizontal: MediaQuery.sizeOf(context).width * 0.12,
                             vertical: MediaQuery.sizeOf(context).height * 0.015),
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(topLeft: Radius.circular(12.0),),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             color: AppColors.secondary_color,
                             border: Border.all(color: AppColors.secondary_color,width: 1.5),),
                         child: Center(
@@ -562,18 +442,14 @@ class _PreViewSheetState extends State<PreViewSheet> {
                             'Accept',
                             style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w500,
-                                 fontSize: 16,
+                                 fontSize: 18.px,
                                 color: Colors.white),
                           ),
                         ),
-                      ),
+                                              ),
                         ),
                       ),
-                      // Container(
-                      //   height: 40,
-                      //   width: 2.0,
-                      //   color: Colors.white,
-                      // ),
+                      SizedBox(width: 8),
                       Expanded(
                         child: InkWell(
                             onTap: () async {
@@ -582,45 +458,24 @@ class _PreViewSheetState extends State<PreViewSheet> {
                               widget.onReject();
                             },
                             child: 
-                            // Container(
-                            //   padding: EdgeInsets.symmetric(
-                            //       horizontal:
-                            //           MediaQuery.sizeOf(context).width * 0.12,
-                            //       vertical:
-                            //           MediaQuery.sizeOf(context).height * 0.015),
-                            //   decoration: BoxDecoration(
-                            //         color: Colors.white,
-                            //         borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
-                            //         border: Border.all(color: AppColors.secondary_color),
-                            //       ),
-                            //   child: Center(
-                            //     child: Text(
-                            //       'Query',
-                            //       style: GoogleFonts.nunito(
-                            //           fontSize: 16,
-                            //           fontWeight: FontWeight.w700,
-                            //           color: AppColors.secondary_color),
-                            //     ),
-                            //   ),
-                            // )
                             Container(
                         padding: EdgeInsets.symmetric(
                             horizontal: MediaQuery.sizeOf(context).width * 0.12,
                             vertical: MediaQuery.sizeOf(context).height * 0.015),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                            borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
+                            borderRadius:BorderRadius.all(Radius.circular(12)),
                             border: Border.all(color: AppColors.secondary_color)),
                         child: Center(
                           child: Text(
                            'Query',
                             style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w500,
-                                fontSize: 20.px,
+                                fontSize: 18.px,
                                 color: AppColors.secondary_color),
                           ),
                         ),
-                      ),
+                                              ),
                             ),
                       ),
                     ],
@@ -808,20 +663,21 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     }
                       },
                       child: Card(
+                        shadowColor: Colors.transparent,
                         elevation: 10.0,
                         child: Container(
                   height: 53,
-                  width:  MediaQuery.of(context).size.width,
+                  width:  MediaQuery.of(context).size.width * 0.5,
                   padding: EdgeInsets.all(10),
                  decoration: BoxDecoration(
             borderRadius: const BorderRadius.all(Radius.circular(8)),
             color:  const Color(0XFFFF9E14),
             border: Border.all(color:  
              Color(0XFFFF9E14), width: 2.0),
-             boxShadow:  [
-            BoxShadow(
-                color: Colors.black.withOpacity(0.3), blurRadius: 1)
-             ]
+            //  boxShadow:  [
+            // BoxShadow(
+            //     color: Colors.black.withOpacity(0.3), blurRadius: 1)
+            //  ]
                   ),
                   
                   child: Center(
@@ -844,7 +700,14 @@ class _PreViewSheetState extends State<PreViewSheet> {
             ],
           ),
         )
-      ],
+      
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        ],
     );
   }
 
@@ -1112,13 +975,14 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     height: 50,
                     width: 100,
                     decoration: BoxDecoration(
-                        color: AppColors.primary_color,
+                       // color: Colors.white,
+                        border: Border.all(color: AppColors.secondary_color,width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'QR Code',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Colors.white),
+                            fontWeight: FontWeight.w500, color: AppColors.secondary_color,fontSize: 16),
                       ),
                     ),
                   ),
@@ -1132,13 +996,14 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     height: 50,
                     width: 100,
                     decoration: BoxDecoration(
-                        color: AppColors.secondary_color,
+                       // color: AppColors.secondary_color,
+                        border: Border.all(color: AppColors.secondary_color,width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
-                        'Form Type',
+                        'Form',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Colors.white),
+                            fontWeight: FontWeight.w500, color: AppColors.secondary_color,fontSize: 16),
                       ),
                     ),
                   ),

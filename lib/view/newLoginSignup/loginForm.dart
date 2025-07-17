@@ -269,7 +269,7 @@ class _LoginFormState extends State<LoginForm> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 40),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
                               Container(
                                 // height: height  * 0.06,
@@ -334,7 +334,7 @@ class _LoginFormState extends State<LoginForm> {
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: MyNewTextField(
                             isMobile: false,
-                            placeholder: "",
+                            placeholder: "Enter here...",
                             textEditingController: widget.textEditingController,
                             doNotAllowSpecialChars: false,
                             // validator: Validators.phoneValidator,
@@ -543,7 +543,7 @@ class _LoginFormState extends State<LoginForm> {
                           context, "Please enter the phone no / email ID");
                     } else {
                       SnackBarUtils.showErrorSnackBar(
-                          context, 'Invalid phone or email');
+                          context, 'Invalid Phone number or Email ID');
                     }
                   }
                 },
@@ -600,7 +600,7 @@ class _LoginFormState extends State<LoginForm> {
                         style: GoogleFonts.nunito(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.secondary_color,
+                          color: Color(0XFFA9A9A9),
                           decoration: TextDecoration.underline,
                           // height: 1.7,
                         )),

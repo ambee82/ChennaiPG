@@ -561,404 +561,645 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                           "${DateFormat('dd-MM-yyyy').format(DateTime.parse(widget.enrollmentData.endDate!))}",
                     ),
                     SizedBox(
-                      height: 80,
+                      height: 14,
                     ),
+                    
+                    Container(
+  padding: EdgeInsets.zero,
+  height: 60,
+  decoration: BoxDecoration(
+    color: Colors.white,
+  ),
+  child: LayoutBuilder(
+    builder: (context, constraints) {
+      // Determine button layout based on screen width
+      final isSmallScreen = constraints.maxWidth < 400;
+      
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          // First Button Group
+          if (widget.enrollmentData.initiate_role == 2 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 0 &&
+              widget.enrollmentData.isCodeGenerated == 0)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Accept',
+              backgroundColor: AppColors.secondary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                widget.onSubmitAcceptancecode!();
+              },
+            ),
 
-                    //                 Padding(
-                    //   padding: const EdgeInsets.symmetric( vertical: 20),
-                    //   child:
-                    // ),
+          if (widget.enrollmentData.initiate_role == 1 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 1 &&
+              widget.enrollmentData.isCodeGenerated == 1)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Accept',
+              backgroundColor: AppColors.secondary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                widget.onSubmitAcceptancecode!();
+              },
+            ),
+
+          if (widget.enrollmentData.initiate_role == 2 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 1 &&
+              widget.enrollmentData.isCodeGenerated == 0)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Re-request',
+              backgroundColor: AppColors.secondary_color,
+              textStyle: GoogleFonts.nunito(
+                fontSize: isSmallScreen ? 16.px : 20.px,
+                fontWeight: FontWeight.w500,
+                color: Colors.white,
+              ),
+              onTap: () {
+                if (widget.onResendEnrollment != null) {
+                  widget.onResendEnrollment!();
+                }
+              },
+              flex: isSmallScreen ? 1 : 2,
+            ),
+
+          // Divider
+          if (widget.enrollmentData.initiate_role == 2 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 1 &&
+              widget.enrollmentData.isCodeGenerated == 1)
+            Container(
+              color: Colors.white,
+              height: 50,
+              width: 1,
+            ),
+
+          // Second Button Group
+          if (widget.enrollmentData.initiate_role == 2 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 0 &&
+              widget.enrollmentData.isCodeGenerated != 0)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Re-request',
+              backgroundColor: AppColors.primary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                if (widget.onGenarateCode != null) {
+                  widget.onGenarateCode!();
+                }
+              },
+            ),
+
+          if (widget.enrollmentData.initiate_role == 2 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 1 &&
+              widget.enrollmentData.isCodeGenerated == 1)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Accept',
+              backgroundColor: AppColors.secondary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                widget.onSubmitAcceptancecode!();
+              },
+            ),
+
+          if (widget.enrollmentData.initiate_role == 1 &&
+              widget.enrollmentData.status == 1 &&
+              widget.userType == 0)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Re-request',
+              backgroundColor: AppColors.primary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                if (widget.onGenarateCode != null) {
+                  widget.onGenarateCode!();
+                }
+              },
+            ),
+
+          // Query/Reject Buttons
+          if (widget.enrollmentData.initiate_role == 2 &&
+              widget.enrollmentData.status == 1 &&
+              widget.enrollmentData.isCodeGenerated == 0 &&
+              widget.userType == 0)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Query',
+              backgroundColor: Colors.white,
+              borderColor: AppColors.secondary_color,
+              textStyle: GoogleFonts.nunito(
+                fontSize: isSmallScreen ? 16.px : 20.px,
+                fontWeight: FontWeight.w500,
+                color: AppColors.secondary_color,
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                widget.onReject!();
+              },
+            ),
+
+          if (widget.enrollmentData.initiate_role == 1 &&
+              widget.enrollmentData.status == 1 &&
+              widget.enrollmentData.isCodeGenerated == 1 &&
+              widget.userType == 1)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Query',
+              backgroundColor: Colors.white,
+              borderColor: AppColors.secondary_color,
+              textStyle: GoogleFonts.nunito(
+                fontSize: isSmallScreen ? 16.px : 20.px,
+                fontWeight: FontWeight.w500,
+                color: AppColors.secondary_color,
+              ),
+              onTap: () {
+                Navigator.pop(context);
+                widget.onReject!();
+              },
+            ),
+
+          // Other status buttons
+          if (widget.enrollmentData.status == 3 &&
+              widget.userType == 0 &&
+              widget.enrollmentData.initiate_role == 1)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Send response',
+              backgroundColor: AppColors.primary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                if (widget.onResubmitEnrollment != null) {
+                  widget.onResubmitEnrollment!();
+                }
+              },
+            ),
+
+          if (widget.enrollmentData.status == 3 &&
+              widget.userType == 1 &&
+              widget.enrollmentData.initiate_role == 2)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'Send response',
+              backgroundColor: AppColors.primary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                if (widget.onResubmitEnrollment != null) {
+                  widget.onResubmitEnrollment!();
+                }
+              },
+              flex: isSmallScreen ? 1 : 2,
+            ),
+
+          if (widget.enrollmentData.status == 2)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: 'End Enrollment',
+              backgroundColor: AppColors.primary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                if (widget.onCancelEnrollment != null) {
+                  widget.onCancelEnrollment!();
+                }
+              },
+            ),
+
+          if (widget.enrollmentData.status == 5)
+            _buildResponsiveButton(
+              context: context,
+              isSmallScreen: isSmallScreen,
+              text: widget.enrollmentData.status == 5 
+                  ? 'View closed info' 
+                  : 'Reason',
+              backgroundColor: AppColors.primary_color,
+              textStyle: AppTextStyles.btnColor,
+              onTap: () {
+                Navigator.pop(context);
+                if (widget.onReasonView != null) {
+                  widget.onReasonView!();
+                }
+              },
+            ),
+        ].where((widget) => widget != null).toList(),
+      );
+    },
+  ),
+),
+                
+// Container(
+//                   padding: EdgeInsets.zero,
+//                   height: 60,
+//                   decoration: BoxDecoration(
+//                     color: Colors.white,
+//                     //border: Border.all(color: Colors.white),
+//                   ),
+//                   child: Row(
+//                     mainAxisAlignment: MainAxisAlignment.spaceAround,
+//                     children: [
+//                       if (widget.enrollmentData.initiate_role == 2 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 0 &&
+//                           widget.enrollmentData.isCodeGenerated == 0)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               // widget.userType == 0
+//                               //     ? widget.onGenarateCode!():
+//                                    widget.onSubmitAcceptancecode!();
+//                             },
+//                             child: Container(
+//                               //width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.secondary_color,
+//                                 borderRadius: BorderRadius.all(
+//                                 Radius.circular(12),
+//                               ),
+//                                 border: Border.all(
+//                                     color: AppColors.secondary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Accept',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         )
+//                       else if (widget.enrollmentData.initiate_role == 1 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 1 &&
+//                           widget.enrollmentData.isCodeGenerated == 1)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               widget.onSubmitAcceptancecode!();
+//                             },
+//                             child: Container(
+//                              // width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.secondary_color,
+//                                 borderRadius: BorderRadius.only(
+//                                     topLeft: Radius.circular(12),
+//                                    ),
+//                                 border: Border.all(
+//                                     color: AppColors.secondary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Accept',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         )
+//                       else if (widget.enrollmentData.initiate_role == 2 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 1 &&
+//                           widget.enrollmentData.isCodeGenerated == 0)
+//                         InkWell(
+//                           onTap: () {
+//                             if (widget.onResendEnrollment != null) {
+//                               widget.onResendEnrollment!();
+//                             }
+//                           },
+//                           child: Container(
+//                             width: MediaQuery.of(context).size.width * 0.5,
+//                             decoration: BoxDecoration(
+//                               color: AppColors.secondary_color,
+//                               borderRadius:  BorderRadius.all(
+//                                 Radius.circular(12),
+//                               ),
+//                               border: Border.all(color: AppColors.secondary_color),
+//                             ),
+//                             child: Center(
+//                               child: Text(
+//                                 'Re-request',
+//                                 style: GoogleFonts.nunito(
+//                                               fontSize: 20.px,
+//                                               fontWeight: FontWeight.w500,
+//                                               color: Colors.white
+//                                               ,
+//                                             ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.initiate_role == 2 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 1 &&
+//                           widget.enrollmentData.isCodeGenerated == 1)
+//                         Container(
+//                           color: Colors.white,
+//                           height: 50,
+//                           width: 0.25,
+//                         ),
+//                       if (widget.enrollmentData.initiate_role == 2 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 0 &&
+//                           widget.enrollmentData.isCodeGenerated != 0)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               if (widget.onGenarateCode != null) {
+//                                 widget.onGenarateCode!();
+//                               }
+//                             },
+//                             child: Container(
+//                               width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.primary_color,
+//                                 borderRadius: BorderRadius.only(
+//                                     topLeft: Radius.circular(12),topRight: Radius.circular(12)),
+//                                 border: Border.all(
+//                                     color: AppColors.primary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Re-request',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.initiate_role == 2 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 1&&
+//                           widget.enrollmentData.isCodeGenerated == 1)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               widget.onSubmitAcceptancecode!();
+//                             },
+//                             child: Container(
+//                               //width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.secondary_color,
+//                                 borderRadius: BorderRadius.only(
+//                                   topLeft: Radius.circular(12),
+//                                     topRight: Radius.circular(12)),
+//                                 // border: Border.all(
+//                                 //     color: AppColors.secondary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Accept',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.initiate_role == 1 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.userType == 0)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               if (widget.onGenarateCode != null) {
+//                                 widget.onGenarateCode!();
+//                               }
+//                             },
+//                             child: Container(
+//                               padding: EdgeInsets.all(10),
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.primary_color,
+//                                 borderRadius: BorderRadius.all(
+//                                   Radius.circular(12),
+//                                 ),
+//                                 border: Border.all(
+//                                     color: AppColors.primary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Re-request',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                         SizedBox(width: 8),
+//                       if (widget.enrollmentData.initiate_role == 2 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.enrollmentData.isCodeGenerated == 0 &&
+//                           widget.userType == 0)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               widget.onReject!();
+//                             },
+//                             child: Container(
+//                               //width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: Colors.white,
+//                                 border: Border.all(
+//                                     color: AppColors.secondary_color),
+//                                 borderRadius: BorderRadius.all(
+//                                 Radius.circular(12),
+//                               ),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Query',
+//                                   style: GoogleFonts.nunito(
+//                                     fontSize: 20.px,
+//                                     fontWeight: FontWeight.w500,
+//                                     color: AppColors.secondary_color,
+//                                   ),
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         )
+//                       else if (widget.enrollmentData.initiate_role == 1 &&
+//                           widget.enrollmentData.status == 1 &&
+//                           widget.enrollmentData.isCodeGenerated == 1 &&
+//                           widget.userType == 1)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               widget.onReject!();
+//                             },
+//                             child: Container(
+//                               width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: Colors.white,
+//                                 border: Border.all(
+//                                     color: AppColors.secondary_color),
+//                                  borderRadius: BorderRadius.only(
+//                                     //topLeft: Radius.circular(12),
+//                                     topRight: Radius.circular(12)),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Query',
+//                                   style: GoogleFonts.nunito(
+//                                     fontSize: 20.px,
+//                                     fontWeight: FontWeight.w500,
+//                                     color: AppColors.secondary_color,
+//                                   ),
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.status == 3 &&
+//                           widget.userType == 0 &&
+//                           widget.enrollmentData.initiate_role == 1)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               if (widget.onResubmitEnrollment != null) {
+//                                 widget.onResubmitEnrollment!();
+//                               }
+//                             },
+//                             child: Container(
+//                               width: 120,
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.primary_color,
+//                                 borderRadius: BorderRadius.only(
+//                                     topLeft: Radius.circular(12),
+//                                     topRight: Radius.circular(12)),
+//                                 border: Border.all(
+//                                     color: AppColors.primary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'Send reponse',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.status == 3 &&
+//                           widget.userType == 1 &&
+//                           widget.enrollmentData.initiate_role == 2)
+//                         InkWell(
+//                           onTap: () {
+//                             Navigator.pop(context);
+//                             if (widget.onResubmitEnrollment != null) {
+//                               widget.onResubmitEnrollment!();
+//                             }
+//                           },
+//                           child: Container(
+//                             width: MediaQuery.of(context).size.width * 0.5,
+//                             decoration: BoxDecoration(
+//                               color: AppColors.primary_color,
+//                               borderRadius: BorderRadius.all(
+//                               Radius.circular(12),
+//                             ),
+//                               border: Border.all(
+//                                   color: AppColors.primary_color),
+//                             ),
+//                             child: Center(
+//                               child: Text(
+//                                 'Send response',
+//                                 style: AppTextStyles.btnColor,
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.status == 2)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               if (widget.onCancelEnrollment != null)
+//                                 widget.onCancelEnrollment!();
+//                             },
+//                             child: Container(
+//                               //width: 120,
+//                               padding: EdgeInsets.all(10),
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.primary_color,
+//                                borderRadius: BorderRadius.only(
+//                                     topLeft: Radius.circular(12),
+//                                     topRight: Radius.circular(12)),
+//                                 border: Border.all(
+//                                     color: AppColors.primary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   'End Enrollment',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       if (widget.enrollmentData.status == 5)
+//                         Expanded(
+//                           child: InkWell(
+//                             onTap: () {
+//                               Navigator.pop(context);
+//                               if (widget.onReasonView != null)
+//                                 widget.onReasonView!();
+//                             },
+//                             child: Container(
+//                               padding: const EdgeInsets.all(10),
+//                               decoration: BoxDecoration(
+//                                 color: AppColors.primary_color,
+//                                 borderRadius: BorderRadius.circular(7),
+//                                 border: Border.all(
+//                                     color: AppColors.primary_color),
+//                               ),
+//                               child: Center(
+//                                 child: Text(
+//                                   widget.enrollmentData.status == 5
+//                                       ? 'View closed info'
+//                                       : 'Reason',
+//                                   style: AppTextStyles.btnColor,
+//                                 ),
+//                               ),
+//                             ),
+//                           ),
+//                         )
+//                     ],
+//                   ),
+//                 ),
+             
                   ],
                 ),
               ),
-              Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Container(
-                  padding: EdgeInsets.zero,
-                  height: 60,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    //border: Border.all(color: Colors.white),
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      if (widget.enrollmentData.initiate_role == 2 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 0 &&
-                          widget.enrollmentData.isCodeGenerated == 0)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              // widget.userType == 0
-                              //     ? widget.onGenarateCode!():
-                                   widget.onSubmitAcceptancecode!();
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.secondary_color,
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12)),
-                                border: Border.all(
-                                    color: AppColors.secondary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Accept',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      else if (widget.enrollmentData.initiate_role == 1 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 1 &&
-                          widget.enrollmentData.isCodeGenerated == 1)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              widget.onSubmitAcceptancecode!();
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.secondary_color,
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                   ),
-                                border: Border.all(
-                                    color: AppColors.secondary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Accept',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      else if (widget.enrollmentData.initiate_role == 2 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 1 &&
-                          widget.enrollmentData.isCodeGenerated == 0)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              if (widget.onResendEnrollment != null) {
-                                widget.onResendEnrollment!();
-                              }
-                            },
-                            child: Container(
-                              //width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.secondary_color,
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12)),
-                                border: Border.all(color: AppColors.secondary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Re-request',
-                                  style: GoogleFonts.nunito(
-                      fontSize: 20.px,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.white
-                      ,
-                    ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.initiate_role == 2 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 1 &&
-                          widget.enrollmentData.isCodeGenerated == 1)
-                        Container(
-                          color: Colors.white,
-                          height: 50,
-                          width: 0.25,
-                        ),
-                      if (widget.enrollmentData.initiate_role == 2 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 0 &&
-                          widget.enrollmentData.isCodeGenerated != 0)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (widget.onGenarateCode != null) {
-                                widget.onGenarateCode!();
-                              }
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary_color,
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12),topRight: Radius.circular(12)),
-                                border: Border.all(
-                                    color: AppColors.primary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Re-request',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.initiate_role == 2 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 1&&
-                          widget.enrollmentData.isCodeGenerated == 1)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              widget.onSubmitAcceptancecode!();
-                            },
-                            child: Container(
-                              //width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.secondary_color,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12)),
-                                // border: Border.all(
-                                //     color: AppColors.secondary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Accept',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.initiate_role == 1 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.userType == 0)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (widget.onGenarateCode != null) {
-                                widget.onGenarateCode!();
-                              }
-                            },
-                            child: Container(
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary_color,
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12)),
-                                border: Border.all(
-                                    color: AppColors.primary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Re-request',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.initiate_role == 2 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.enrollmentData.isCodeGenerated == 0 &&
-                          widget.userType == 0)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              widget.onReject!();
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                border: Border.all(
-                                    color: AppColors.secondary_color),
-                                borderRadius: BorderRadius.only(
-                                    topRight: Radius.circular(12)),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Query',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 20.px,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.secondary_color,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                      else if (widget.enrollmentData.initiate_role == 1 &&
-                          widget.enrollmentData.status == 1 &&
-                          widget.enrollmentData.isCodeGenerated == 1 &&
-                          widget.userType == 1)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              widget.onReject!();
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                border: Border.all(
-                                    color: AppColors.secondary_color),
-                                 borderRadius: BorderRadius.only(
-                                    //topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12)),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Query',
-                                  style: GoogleFonts.nunito(
-                                    fontSize: 20.px,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.secondary_color,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.status == 3 &&
-                          widget.userType == 0 &&
-                          widget.enrollmentData.initiate_role == 1)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (widget.onResubmitEnrollment != null) {
-                                widget.onResubmitEnrollment!();
-                              }
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary_color,
-                                borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12)),
-                                border: Border.all(
-                                    color: AppColors.primary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Send reponse',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.status == 3 &&
-                          widget.userType == 1 &&
-                          widget.enrollmentData.initiate_role == 2)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (widget.onResubmitEnrollment != null) {
-                                widget.onResubmitEnrollment!();
-                              }
-                            },
-                            child: Container(
-                              width: 120,
-                              decoration: BoxDecoration(
-                                color: AppColors.primary_color,
-                                borderRadius: BorderRadius.only(topLeft: Radius.circular(12),topRight:  Radius.circular(12)),
-                                border: Border.all(
-                                    color: AppColors.primary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'Send response',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.status == 2)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (widget.onCancelEnrollment != null)
-                                widget.onCancelEnrollment!();
-                            },
-                            child: Container(
-                              //width: 120,
-                              padding: EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary_color,
-                               borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(12),
-                                    topRight: Radius.circular(12)),
-                                border: Border.all(
-                                    color: AppColors.primary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  'End Enrollment',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      if (widget.enrollmentData.status == 5)
-                        Expanded(
-                          child: InkWell(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (widget.onReasonView != null)
-                                widget.onReasonView!();
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.all(10),
-                              decoration: BoxDecoration(
-                                color: AppColors.primary_color,
-                                borderRadius: BorderRadius.circular(7),
-                                border: Border.all(
-                                    color: AppColors.primary_color),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  widget.enrollmentData.status == 5
-                                      ? 'View closed info'
-                                      : 'Reason',
-                                  style: AppTextStyles.btnColor,
-                                ),
-                              ),
-                            ),
-                          ),
-                        )
-                    ],
-                  ),
-                ),
-              ),
-            ],
+               ],
           ),
         ),
       ],
@@ -1068,6 +1309,46 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
       ),
     );
   }
+
+  // Helper widget for responsive buttons
+Widget _buildResponsiveButton({
+  required BuildContext context,
+  required bool isSmallScreen,
+  required String text,
+  required Color backgroundColor,
+  required TextStyle textStyle,
+  required VoidCallback onTap,
+  Color borderColor = Colors.transparent,
+  int flex = 1,
+}) {
+  return Expanded(
+    flex: flex,
+    child: Padding(
+      padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 4 : 8),
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: EdgeInsets.all(isSmallScreen ? 8 : 10),
+          decoration: BoxDecoration(
+            color: backgroundColor,
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: borderColor),
+          ),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                text,
+                style: textStyle,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
 }
 
 class RejectConfirmationModal extends StatelessWidget {

@@ -284,7 +284,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.78,
                       child: Text(
-                          "Note: Upload photos of amenities like elevators, entrance ramps, or doorbells to help tenants assess accessibility options.",
+                          "Note: Upload photos of features like elevators, ramps, or doorbells to help tenants understand the property's accessibility.",
                           overflow: TextOverflow.clip,
                           style: AppTextStyles.properptyType),
                     ),

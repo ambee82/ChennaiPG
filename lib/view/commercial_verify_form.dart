@@ -197,7 +197,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         if (widget.isResubmit != null && widget.isResubmit!)
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: Text('Resubmit Reason (if any)',
+                            child: Text('Answer Query',
                                 style: AppTextStyles.stepTitle),
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)

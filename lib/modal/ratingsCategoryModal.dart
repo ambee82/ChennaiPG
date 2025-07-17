@@ -122,11 +122,12 @@ class Data {
   Data({
     required this.category,
     required this.enrollment,
+    required this.quater,
   });
 
   final List<Category> category;
   final List<Enrollment> enrollment;
-
+  final List<Quater> quater;
   factory Data.fromJson(Map<String, dynamic> json) {
     return Data(
       category: json["category"] == null
@@ -137,6 +138,9 @@ class Data {
           ? []
           : List<Enrollment>.from(
               json["enrollment"]!.map((x) => Enrollment.fromJson(x))),
+      quater: json["quater"] == null
+          ? []
+          : List<Quater>.from(json["quater"]!.map((x) => Quater.fromJson(x))),
     );
   }
 }
@@ -527,4 +531,25 @@ class Verification {
         "OfficeRegistrationNumber": officeRegistrationNumber,
         "additional_information": additionalInformation,
       };
+}
+
+class Quater {
+    Quater({
+        required this.quarter,
+      //  required this.rating,
+        required this.allowForRating,
+    });
+
+    final int? quarter;
+    //final int? rating;
+    final bool? allowForRating;
+
+    factory Quater.fromJson(Map<String, dynamic> json){ 
+        return Quater(
+            quarter: json["quarter"],
+          //  rating: json["rating"],
+            allowForRating: json["allow_for_rating"],
+        );
+    }
+
 }

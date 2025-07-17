@@ -48,25 +48,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
   int _backButtonPressedCount = 0;
 
   bool isFav = false;
-
-  // void _searchBottomModal(BuildContext context) {
-  //   showModalBottomSheet(
-  //       // useRootNavigator: true,
-  //       barrierColor: Colors.black.withOpacity(0.8),
-  //       context: context,
-  //       isScrollControlled: true,
-  //       shape: const RoundedRectangleBorder(
-  //         borderRadius: BorderRadius.vertical(
-  //             top: Radius.circular(0.0)), // Set border radius
-  //       ),
-  //       builder: (BuildContext context) {
-  //         return SearchModal(
-  //           userType: 0,
-  //           currentLocation: cityName!,
-  //         );
-  //       });
-  // }
-
   // late VideoPlayerController _controller;
   double latitudeL = 0.0;
   double longitudeL = 0.0;
@@ -81,42 +62,12 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
   int currentNearbyIndex = 0;
   final ScrollController _scrollController = ScrollController();
   double _scrollProgress = 0.0;
-
-  // final List<StepModal> stepsRent = [
-  //   StepModal(
-  //     title: 'Registration',
-  //     description: 'Lorem Ipsum',
-  //     icon: Icons.edit, stepvalue: 'Step 1',
-  //   ),
-  //   StepModal(
-  //     title: 'Property Selection',
-  //     description: 'Lorem Ipsum',
-  //     icon: Icons.home,
-  //     stepvalue: 'Step 2',
-  //   ),
-  //   StepModal(
-  //     title: 'Agreement',
-  //     description: 'Lorem Ipsum',
-  //     icon: Icons.search,
-  //     stepvalue: 'Step 3',
-  //   ),
-  // ];
   int _currentSteps = 0;
   int _selectedStep = -1;
   String? cityName = "";
   List<Testimonials> testimonials = [];
 
   bool? isSelected;
-
-  // void _viewAll() {
-  //   if (_currentSteps < stepsRent.length - 1) {
-  //     _stepsController.animateToPage(
-  //       _currentSteps + 1,
-  //       duration: Duration(milliseconds: 300),
-  //       curve: Curves.easeInOut,
-  //     );
-  //   }
-  // }
 
   @override
   void initState() {
@@ -143,18 +94,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
     });
     // _getLocation();
     _initializeData();
-
-    // WidgetsBinding.instance.addPostFrameCallback((_) {
-    //   Future.delayed(Duration(milliseconds: 500), () {
-    //     if (!_welcomeModalShown || !_scaffoldKey.currentState!.isDrawerOpen) {
-    //       _welcomeBottomModal(context);
-    //       setState(() {
-    //         _welcomeModalShown = true;
-    //       });
-    //     }
-    //   });
-    // });
-
     super.initState();
   }
 
@@ -164,8 +103,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
     });
 
     try {
-      // await _getLocation();
-      // await _getProfileData();
       await _getHomeData();
       await _getCityName(latitudeL, longitudeL);
     } catch (e) {
@@ -210,30 +147,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
       });
     });
   }
-
-  // Future<void> _getLocation() async {
-  //   setState(() {
-  //     _isLoading = true;
-  //   });
-  //   try {
-  //     Position position = await _determinePosition();
-  //     double latitude = position.latitude;
-  //     double longitude = position.longitude;
-  //     print('Latitude: $latitude, Longitude: $longitude');
-  //     await _getCityName(latitude, longitude);
-
-  //     setState(() {
-  //       latitudeL = latitude;
-  //       longitudeL = longitude;
-  //     });
-
-  //     // _getHomeData();
-  //     // print('initialized');
-  //   } catch (e) {
-  //     print(e);
-  //     setState(() {});
-  //   }
-  // }
 
   Future<void> _getCityName(double latitude, double longitude) async {
     try {
@@ -314,12 +227,12 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
   String selectedTab = "Home";
 
   void _onTabTap(String label) {
-    if (label != "Home") {
-      Navigator.push(
-          context,
-          MaterialPageRoute(
-              builder: (context) => LoginSignup())); // Navigate to Login page
-    }
+    // if (label != "Home") {
+    //   Navigator.push(
+    //       context,
+    //       MaterialPageRoute(
+    //           builder: (context) => LoginSignup())); // Navigate to Login page
+    // }
     setState(() {
       selectedTab = label;
     });
@@ -332,11 +245,16 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
     super.dispose();
   }
 
-   final TapGestureRecognizer _tapRecognizer = TapGestureRecognizer();
+  final TapGestureRecognizer _tapRecognizer = TapGestureRecognizer();
 
   @override
   Widget build(BuildContext context) {
-    final activeBanners = homeBanners.where((banner) => banner.isActive == 1 && banner.category == "app").toList();
+    final activeBanners = homeBanners
+        .where((banner) => banner.isActive == 1 && banner.category == "app")
+        .toList();
+        final screenWidth = MediaQuery.of(context).size.width;
+    final screenHeight = MediaQuery.of(context).size.height;
+    final isPortrait = MediaQuery.of(context).orientation == Orientation.portrait;
     return Scaffold(
       key: _scaffoldKey,
       drawer: SideMenu(
@@ -353,7 +271,370 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
       ),
       body: _isLoading
           ? CustomLoader()
-          : ListView(
+          : 
+          // LayoutBuilder(builder: (context, constraints) {
+          //   return SingleChildScrollView(
+          //     child: Column(
+          //       crossAxisAlignment: CrossAxisAlignment.start,
+          //       children: [
+          //                      SampleHeader(
+          //           searchOnTap: () async {
+          //             SharedPreferences prefs =
+          //                 await SharedPreferences.getInstance();
+          //             await prefs.setInt('selectedPropertyType', -1);
+          //             await prefs.setInt('selectedBhkType', -1);
+          //             await prefs.setInt('selectedFurnishing', -1);
+          //             await prefs.setInt('selectedTenantType', -1);
+          //             await prefs.setInt('selectedAvailability', -1);
+          //             await prefs.setInt('selectedMinPrice', 0);
+          //             await prefs.setInt('selectedMaxPrice', 1000000);
+          //             await prefs.setString('selectedCategory', "");
+          //             await prefs.setString('selectedRange', "");
+          //             await prefs.setString('selectedDisabled', "");
+          //             await prefs.setInt('selectedRating', 0);
+          //             Navigator.push(
+          //                 context,
+          //                 MaterialPageRoute(
+          //                     builder: (context) => PropertyListing(
+          //                         userType: 0, currentlocation: cityName!)));
+          //           },
+          //           notifyOnTap: () {
+          //             Navigator.push(
+          //                 context,
+          //                 MaterialPageRoute(
+          //                     builder: (context) => NotificationScreeng()));
+          //           },
+          //           guest: true,
+          //           sidemenuOnTap: () {
+          //             _scaffoldKey.currentState?.openDrawer();
+          //           },
+          //           currentLocation: cityName!,
+          //           selectedTab: selectedTab,
+          //           onTabTap: _onTabTap,
+          //         ),
+          //               Container(
+          //           height: isPortrait ? screenHeight * 0.18 : screenHeight * 0.3,
+          //           // color: Colors.amber,
+          //            padding: EdgeInsets.symmetric(
+          //                     horizontal: screenWidth * 0.05,
+          //                     vertical: screenHeight * 0.02,
+          //                   ),
+          //           child: InkWell(
+          //             onTap: () {
+          //               Navigator.push(
+          //                   context,
+          //                   MaterialPageRoute(
+          //                       builder: (context) => LoginSignup()));
+          //             },
+          //             child: PageView.builder(
+          //               controller: _pageController,
+          //               itemCount: activeBanners.length,
+          //               itemBuilder: (BuildContext context, int index) {
+          //                 return ClipRRect(
+          //                   borderRadius: BorderRadius.circular(18),
+          //                   child: Container(
+          //                     // width: MediaQuery.of(context).size.width * 0.1,
+          //                     // height: 157.px,
+          //                     decoration: BoxDecoration(
+          //                       color: Colors.black87,
+          //                       borderRadius: BorderRadius.circular(8),
+          //                     ),
+          //                     child: CachedNetworkImage(
+          //                       imageUrl: activeBanners[index].image,
+          //                       fit: BoxFit.fitWidth,
+          //                     ),
+          //                   ),
+          //                 );
+          //               },
+          //             ),
+          //           ),
+          //         ),
+          //         Padding(
+          //                 padding: EdgeInsets.symmetric(
+          //                   horizontal: screenWidth * 0.05,
+          //                 ),
+          //                 child: LoaderIndicator(
+          //                   controller: _pageController,
+          //                   itemCount: activeBanners.length,
+          //                   currentPage: _currentPage,
+          //                   userType: 3,
+          //                 ),
+          //               ),
+          //                    Padding(
+          //                 padding: EdgeInsets.symmetric(
+          //                   horizontal: screenWidth * 0.04,
+          //                   vertical: screenHeight * 0.02,
+          //                 ),
+          //                 child: Column(
+          //                   crossAxisAlignment: CrossAxisAlignment.start,
+          //                   children: [
+          //                     Text(
+          //                       'How hovee Rent works?',
+          //                       style: GoogleFonts.nunito(
+          //                         fontWeight: FontWeight.w600,
+          //                         fontSize: isPortrait ? 18.sp : 14.sp,
+          //                         color: Colors.black,
+          //                       ),
+          //                     ),
+          //                     SizedBox(height: screenHeight * 0.01),
+          //                     Container(
+          //                       padding: EdgeInsets.symmetric(
+          //                         horizontal: screenWidth * 0.0,
+          //                       ),
+          //                       height: isPortrait 
+          //                           ? screenHeight * 0.15 
+          //                           : screenHeight * 0.25,
+          //                       decoration: BoxDecoration(
+          //                         image: DecorationImage(
+          //                           colorFilter: ColorFilter.mode(
+          //                             Colors.white.withOpacity(0.4),
+          //                             BlendMode.srcATop,
+          //                           ),
+          //                           image: AssetImage("assets/home_bg.jpg"),
+          //                         ),
+          //                       ),
+          //                       child: HorizontalTimeline(),
+          //                     ),
+          //                   ],
+          //                 ),
+          //               ),
+          //               // List Property Banner
+          //               Container(
+          //                 width: double.infinity,
+          //                 color: Color(0xFFFFE8C9),
+          //                 padding: EdgeInsets.symmetric(
+          //                   vertical: screenHeight * 0.005,
+          //                   horizontal: screenWidth * 0.0,
+          //                 ),
+          //                 child: LayoutBuilder(
+          //                   builder: (context, constraints) {
+          //                     if (constraints.maxWidth > 600) {
+          //                       // Tablet/desktop layout
+          //                       return Row(
+          //                         mainAxisAlignment: MainAxisAlignment.center,
+          //                         children: [
+          //                           Expanded(
+          //                             child: RichText(
+          //                               text: TextSpan(
+          //                                 style: GoogleFonts.nunito(
+          //                                   color: Color(0XFF50350E),
+          //                                   fontSize: 14.sp,
+          //                                   fontWeight: FontWeight.w600,
+          //                                 ),
+          //                                 children: [
+          //                                   const TextSpan(text: "List Your Property. "),
+          //                                   TextSpan(
+          //                                     text: "Welcome your next tenant",
+          //                                     style: GoogleFonts.nunito(
+          //                                       fontWeight: FontWeight.w600,
+          //                                       fontSize: 14.sp,
+          //                                       color: Color(0XFF50350E),
+          //                                       decoration: TextDecoration.underline,
+          //                                     ),
+          //                                     recognizer: TapGestureRecognizer()
+          //                                       ..onTap = () {
+          //                                         Navigator.push(
+          //                                           context,
+          //                                           MaterialPageRoute(
+          //                                             builder: (context) => LoginSignup()));
+          //                                       },
+          //                                   ),
+          //                                 ],
+          //                               ),
+          //                             ),
+          //                           ),
+          //                           Image.asset(
+          //                             'assets/List_your_property_side_image.png',
+          //                             height: screenHeight * 0.06,
+          //                           ),
+          //                         ],
+          //                       );
+          //                     } else {
+          //                       // Mobile layout
+          //                       return Row(
+          //                         mainAxisAlignment: MainAxisAlignment.center,
+          //                         children: [
+          //                           RichText(
+          //                             text: TextSpan(
+          //                               style: GoogleFonts.nunito(
+          //                                 color: Color(0XFF50350E),
+          //                                 fontSize: 14.sp,
+          //                                 fontWeight: FontWeight.w600,
+          //                               ),
+          //                               children: [
+          //                                 const TextSpan(text: "List Your Property. "),
+          //                                 TextSpan(
+          //                                   text: "Welcome your next tenant",
+          //                                   style: GoogleFonts.nunito(
+          //                                     fontWeight: FontWeight.w600,
+          //                                     fontSize: 14.sp,
+          //                                     color: Color(0XFF50350E),
+          //                                     decoration: TextDecoration.underline,
+          //                                   ),
+          //                                   recognizer: TapGestureRecognizer()
+          //                                     ..onTap = () {
+          //                                       Navigator.push(
+          //                                         context,
+          //                                         MaterialPageRoute(
+          //                                           builder: (context) => LoginSignup()));
+          //                                     },
+          //                                 ),
+          //                               ],
+          //                             ),
+          //                           ),
+          //                           SizedBox(height: screenHeight * 0.01),
+          //                           Image.asset(
+          //                             'assets/List_your_property_side_image.png',
+          //                             height: screenHeight * 0.04,
+          //                           ),
+          //                         ],
+          //                       );
+          //                     }
+          //                   },
+          //                 ),
+          //               ),
+          //           // Nearby Properties Section
+          //               if (nearByProperties.isNotEmpty)
+          //                 Container(
+          //                   color: Color(0xFFF7F7F7),
+          //                   child: Column(
+          //                     children: [
+          //                       Padding(
+          //                         padding: EdgeInsets.symmetric(
+          //                           horizontal: screenWidth * 0.04,
+          //                           vertical: screenHeight * 0.01,
+          //                         ),
+          //                         child: Row(
+          //                           mainAxisAlignment: MainAxisAlignment.start,
+          //                           children: [
+          //                             Text(
+          //                               'Explore Rentals Nearby',
+          //                               style: GoogleFonts.nunito(
+          //                                 fontWeight: FontWeight.w600,
+          //                                 fontSize: 18.sp,
+          //                               ),
+          //                             ),
+          //                           ],
+          //                         ),
+          //                       ),
+          //                       Container(
+          //                         height: isPortrait
+          //                             ? screenHeight * 0.27
+          //                             : screenHeight * 0.45,
+          //                         child: ListView.builder(
+          //                           scrollDirection: Axis.horizontal,
+          //                           shrinkWrap: true,
+          //                           controller: _scrollController,
+          //                           itemBuilder: (context, index) {
+          //                             final property = nearByProperties[index];
+          //                             var category = property.property!.category;
+          //                             bool isFav = false;
+          //                             currentNearbyIndex = index;                            
+          //                             return Container(
+          //                               width: screenWidth * 0.65,
+          //                               margin: EdgeInsets.only(
+          //                                 left: screenWidth * 0.0,
+          //                                 right: index == nearByProperties.length - 1 
+          //                                     ? screenWidth * 0.04 
+          //                                     : 0,
+          //                               ),
+          //                               child:NewNearbyContainer(
+          //                               isFavourite: isFav,
+          //                               tapToFav: () {
+          //                                 Get.to(
+          //                                   LoginSignup(),
+          //                                   transition: Transition
+          //                                       .rightToLeft, // Choose from various transition options
+          //                                   duration: Duration(milliseconds: 500),
+          //                                 );
+          //                               },
+          //                               isEnroll: false,
+          //                               rent: category == "PG"
+          //                                   ? formatFirstAmount(
+          //                                       property.property!.pgrent ?? "")
+          //                                   : property.property!.expectedRent!,
+          //                               shortName:
+          //                                   property.property!.propertyName!,
+          //                               city: '${property.city!}' + '.',
+          //                               propertyImage:
+          //                                   property.property!.media.isEmpty
+          //                                       ? ""
+          //                                       : property
+          //                                           .property!.media[0].filePath!,
+          //                               propertySize: category == "PG"
+          //                                   ? ""
+          //                                   : property.property!.size!,
+          //                               buttonValue: 'Show contacts',
+          //                               verificationStatus: 0,
+          //                               propertyType: category!,
+          //                               area: '${property.area!}',
+          //                               category:
+          //                                   property.property!.preferredgender!,
+          //                               index: index,
+          //                               overallRating:
+          //                                   property.property!.overallRating,
+          //                             ),
+          //                             );
+          //                           },
+          //                           itemCount: nearByProperties.length,
+          //                         ),
+          //                       ),
+          //                       SizedBox(height: screenHeight * 0.01),
+          //                       Padding(
+          //                         padding: EdgeInsets.symmetric(
+          //                           horizontal: screenWidth * 0.05,
+          //                         ),
+          //                         child: LoaderIndicator(
+          //                           controller: PageController(),
+          //                           itemCount: nearByProperties.length,
+          //                           currentPage: currentNearbyIndex,
+          //                           userType: 2,
+          //                           progresss: _scrollProgress,
+          //                         ),
+          //                       ),
+          //                       SizedBox(height: screenHeight * 0.02),
+          //                        // Testimonials Section
+          //                     ],
+          //                   ),
+          //                 ),
+          //                        Padding(
+          //               padding: EdgeInsets.symmetric(
+          //                 horizontal: screenWidth * 0.04,
+          //                 vertical: screenHeight * 0.01,
+          //               ),
+          //               child: Text(
+          //                 'From Our Users',
+          //                 style: GoogleFonts.nunito(
+          //                   fontWeight: FontWeight.w600,
+          //                   fontSize: 18.sp,
+          //                 ),
+          //               ),
+          //             ),
+          //             SizedBox(
+          //               height: isPortrait
+          //                   ? screenHeight * 0.2
+          //                   : screenHeight * 0.35,
+          //               child: TestimonialsWideget(
+          //                 testimonialList: testimonials,
+          //               ),
+          //             ),               
+          //             // Bottom Image
+          //             Padding(
+          //               padding: EdgeInsets.all(screenWidth * 0.03),
+          //               child: ClipRRect(
+          //                 borderRadius: BorderRadius.circular(15),
+          //                 child: Image.asset(
+          //                   "assets/App-Bottom-Design_final.png",
+          //                   fit: BoxFit.cover,
+          //                   width: double.infinity,
+          //                 ),
+          //               ),
+          //             )
+          //     ]),
+          //   );
+          // })
+         
+          ListView(
               children: [
                 SampleHeader(
                   searchOnTap: () async {
@@ -394,10 +675,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                   height: 116,
                   // color: Colors.amber,
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-                  // decoration: BoxDecoration(
-                  //   borderRadius: BorderRadius.circular(8)
-                  // ),
-                  // height: ScreenUtils.calculateHeightPercentage(context, 1265),
                   child: InkWell(
                     onTap: () {
                       Navigator.push(
@@ -441,110 +718,83 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                   ),
                 ),
                 SizedBox(height: 10),
-                // Padding(
-                //   padding: const EdgeInsets.symmetric(
-                //     horizontal: 10.0,
-                //   ),
-                //   child: Row(
-                //     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //     children: [
-                //       Text(
-                //         'How hovee renting works',
-                //         style: AppTextStyles.homeHeading,
-                //       ),
-                //       GestureDetector(
-                //         onTap: () {
-                //           Navigator.push(
-                //               context,
-                //               MaterialPageRoute(
-                //                   builder: (context) => LoginSignup()));
-                //         },
-                //         child: Text(
-                //           'View all',
-                //           style: AppTextStyles.rentAmount,
-                //         ),
-                //       ),
-                //     ],
-                //   ),
-                // ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 14.0, vertical: 8),
-                      child: Text(
-                      'How hovee Rent works?',
-                      style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w600,
-                          fontSize: 18.px,
-                          color: Colors.black,
-                        )
-                                        ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 14.0, vertical: 8),
+                      child: Text('How hovee Rent works?',
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 18.px,
+                            color: Colors.black,
+                          )),
                     ),
                     Container(
-                        padding: EdgeInsets.symmetric(horizontal:10),
+                        padding: EdgeInsets.symmetric(horizontal: 10),
                         //height: MediaQuery.of(context).size.height * 0.12,
                         decoration: BoxDecoration(
-                           image: DecorationImage(
-                               colorFilter: ColorFilter.mode(
-                              Colors.white.withOpacity(0.4), // Adjust opacity to make it lighter
+                          image: DecorationImage(
+                            colorFilter: ColorFilter.mode(
+                              Colors.white.withOpacity(
+                                  0.4), // Adjust opacity to make it lighter
                               BlendMode.srcATop,
                             ),
-                                  image: AssetImage("assets/home_bg.jpg",),
-                                 // fit: BoxFit.contain,
-                                ),
+                            image: AssetImage(
+                              "assets/home_bg.jpg",
+                            ),
+                            // fit: BoxFit.contain,
+                          ),
                         ),
-                        child: HorizontalTimeline()),
+                        child: HorizontalTimeline(user: 3,)),
                   ],
                 ),
-                 //zedBox(height: 5),
+                //zedBox(height: 5),
 
-               Container(
-                width: MediaQuery.of(context).size.width,
-      color: Color(0xFFFFE8C9),
-      padding: const EdgeInsets.symmetric( vertical: 5,horizontal: 14),
-      child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-         RichText(
-      text: TextSpan(
-        style: GoogleFonts.nunito(
-              color: Color(0XFF50350E), fontSize: 14, fontWeight: FontWeight.w600),
-        children: [
-          const TextSpan(text: "List Your Property. " ),
-          TextSpan(
-            text: "Welcome your next tenant",
-            style: GoogleFonts.nunito(
-              fontWeight: FontWeight.w600,
-              fontSize: 14,
-              color: Color(0XFF50350E),
-              decoration: TextDecoration.underline,
-            ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => LoginSignup()));
-            }
-          ),
-        ],
-      ),
-    ),
-          const SizedBox(width: 10),
-          Image.asset(
-                  'assets/List_your_property_side_image.png', // <-- your house image asset
-                  fit: BoxFit.cover,
-                  height  : 35
+                Container(
+                  width: MediaQuery.of(context).size.width,
+                  color: Color(0xFFFFE8C9),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 5, horizontal: 14),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          style: GoogleFonts.nunito(
+                              color: Color(0XFF50350E),
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600),
+                          children: [
+                            const TextSpan(text: "List Your Property. "),
+                            TextSpan(
+                                text: "Welcome your next tenant",
+                                style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                  color: Color(0XFF50350E),
+                                  decoration: TextDecoration.underline,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                LoginSignup()));
+                                  }),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Image.asset(
+                          'assets/List_your_property_side_image.png', // <-- your house image asset
+                          fit: BoxFit.cover,
+                          height: 35),
+                    ],
+                  ),
                 ),
-          // Image.asset(
-          //   'assets/clipboard_icon.png', // Add your image to assets and set path in pubspec.yaml
-          //   height: 40,
-          //   width: 40,
-          // ),
-        ],
-      ),
-    ),
                 if (nearByProperties.length != 0)
                   Container(
                     color: Color(0xFFF7F7F7),
@@ -560,23 +810,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                                 'Explore Rentals Nearby',
                                 style: AppTextStyles.heading18,
                               ),
-                              // InkWell(
-                              //   onTap: () {
-                                  // Navigator.push(
-                                  //     context,
-                                  //     MaterialPageRoute(
-                                  //         builder: (context) => PropertyListing(
-                                  //               userType: 0,
-                                  //               currentlocation: cityName!,
-                                  //             )));
-                              //   },
-                              //   child: Text(
-                              //     'See all',
-                              //     textScaler: TextScaler.linear(1.2),
-                              //     style: GoogleFonts.nunito(
-                              //         color: AppColors.secondary_color),
-                              //   ),
-                              // ),
                             ],
                           ),
                         ),
@@ -598,12 +831,11 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                                   width: MediaQuery.sizeOf(context).width * 0.7,
                                   child: InkWell(
                                     onTap: () {
-                                          Navigator.push(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => LoginSignup(
-                  
-                                              )));
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  LoginSignup()));
                                     },
                                     child: NewNearbyContainer(
                                       isFavourite: isFav,
@@ -614,11 +846,6 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                                               .rightToLeft, // Choose from various transition options
                                           duration: Duration(milliseconds: 500),
                                         );
-                                        // Navigator.push(
-                                        //     context,
-                                        //     MaterialPageRoute(
-                                        //         builder: (context) =>
-                                        //             LoginSignup()));
                                       },
                                       isEnroll: false,
                                       rent: category == "PG"
@@ -642,7 +869,9 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                                       area: '${property.area!}',
                                       category:
                                           property.property!.preferredgender!,
-                                      index: index, overallRating: property.property!.overallRating,
+                                      index: index,
+                                      overallRating:
+                                          property.property!.overallRating,
                                     ),
                                   ),
                                 );
@@ -651,21 +880,21 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                             ),
                           ),
                         ),
-                         SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 19.0,
-                            ),
-                            child: LoaderIndicator(
-                              controller: PageController(),
-                              itemCount: nearByProperties.length,
-                              currentPage: currentNearbyIndex,
-                              userType: 2,
-                              progresss: _scrollProgress,
-                              // progress: _scrollProgress
-                            ),
+                        SizedBox(height: 10),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 19.0,
                           ),
-                          SizedBox(height: 10),
+                          child: LoaderIndicator(
+                            controller: PageController(),
+                            itemCount: nearByProperties.length,
+                            currentPage: currentNearbyIndex,
+                            userType: 2,
+                            progresss: _scrollProgress,
+                            // progress: _scrollProgress
+                          ),
+                        ),
+                        SizedBox(height: 10),
                       ],
                     ),
                   ),
@@ -691,11 +920,11 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                     ),
                   ),
                 )
-                
-                
+
                 // Image.asset("assets/bottommenu/App-Bottom-Design.png")
               ],
             ),
+   
     );
   }
 
@@ -815,10 +1044,10 @@ class SampleHeader extends StatelessWidget {
                           Text(
                             '$currentLocation',
                             style: GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 16,
-    color: AppColors.secondary_color,
-  ),
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: AppColors.secondary_color,
+                            ),
                           ),
                         ],
                       ),
@@ -861,16 +1090,14 @@ class SampleHeader extends StatelessWidget {
                     selected: selectedTab == "Home",
                     onTap: () => onTabTap("Home"),
                   ),
-                  SizedBox(
-                    width: 8
-                  ),
+                  SizedBox(width: 8),
                   _buildTab(
                     image: 'assets/Commercial_Icon_before_selection.svg',
                     label: "Commercial",
                     selected: selectedTab == "Commercial",
                     onTap: () => onTabTap("Commercial"),
                   ),
-                   SizedBox(
+                  SizedBox(
                     width: 8,
                   ),
                   _buildTab(
@@ -894,35 +1121,29 @@ class SampleHeader extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.white,
-                     border: Border(
-                top: BorderSide(
-                  color:
-                       AppColors.primary_color
-                      
-                ),
-                left: BorderSide(
-                  color:  AppColors.primary_color
-                      ,
-                  width: 1.0,
-                ),
-                bottom: BorderSide(
-                  color:  AppColors.primary_color
-                      ,
-                  width: 1.0,
-                ),
-                right: BorderSide.none, // No bottom border
-              ),
+                    border: Border(
+                      top: BorderSide(color: AppColors.primary_color),
+                      left: BorderSide(
+                        color: AppColors.primary_color,
+                        width: 1.0,
+                      ),
+                      bottom: BorderSide(
+                        color: AppColors.primary_color,
+                        width: 1.0,
+                      ),
+                      right: BorderSide.none, // No bottom border
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                       Text(
-                      'Search by City or location',
-                      style: TextStyle(
-                          color: Colors.grey[500],
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500),
-                    ),
+                      Text(
+                        'Search by City or location',
+                        style: TextStyle(
+                            color: Colors.grey[500],
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500),
+                      ),
                       Container(
                         //
                         decoration: BoxDecoration(
@@ -937,64 +1158,11 @@ class SampleHeader extends StatelessWidget {
                           // You can use this to color the SVG, if needed
                         ),
                       )
-                      // Image.asset(
-                      //   'assets/Vector (7).png',
-                      //   color: AppColors.secondary_color,
-                      // ),
                     ],
                   ),
                 ),
               ),
             ),
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 0),
-            //   child: Column(
-            //     children: [
-            //       Padding(
-            //         padding: const EdgeInsets.symmetric(
-            //             horizontal: 10.0, vertical: 0),
-            //         child: Align(
-            //           alignment: Alignment.centerLeft,
-            //           child: Text(
-            //             'Our offers',
-            //             style: AppTextStyles.homeHeading,
-            //           ),
-            //         ),
-            //       ),
-            //       Padding(
-            //         padding: const EdgeInsets.only(bottom: 0, top: 10),
-            //         child: Row(
-            //           mainAxisAlignment: MainAxisAlignment.spaceAround,
-            //           children: [
-            //             _buildOption(
-            //                 iconPath: "assets/sampleUse/Whatweoffer_rent.svg",
-            //                 text: 'rent',
-            //                 color: AppColors.secondary_color,
-            //                 backgroundColor1: Colors.white,
-            //                 backgroundColor2: Colors.white),
-            //             _buildOption(
-            //                 iconPath:
-            //                     "assets/sampleUse/Whatweoffer_attendance.svg",
-            //                 text: 'attendance',
-            //                 color: Color.fromRGBO(186, 1, 97, 1),
-            //                 borderColor: AppColors.secondary_color,
-            //                 textColor: Colors.white,
-            //                 backgroundColor1: Colors.white,
-            //                 backgroundColor2: Colors.white),
-            //             _buildOption(
-            //                 iconPath: "assets/sampleUse/Whatweoffer_ride.svg",
-            //                 text: 'ride',
-            //                 color: Colors.black,
-            //                 borderColor: AppColors.secondary_color,
-            //                 textColor: Colors.white,
-            //                 backgroundColor1: Colors.white,
-            //                 backgroundColor2: Colors.white),
-            //           ],
-            //         ),
-            //       )
-            //     ],
-            //   ),
-            // ),
           ],
         ),
       ),
@@ -1013,10 +1181,11 @@ class SampleHeader extends StatelessWidget {
         height: 40,
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: selected ? 
-          label!='PG' ? AppColors.secondary_color 
-          :Color(0XFF3656C8) 
-          : Colors.white,
+          color: selected
+              ? label != 'PG'
+                  ? AppColors.secondary_color
+                  : Color(0XFF3656C8)
+              : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: selected
               ? Border.all(color: AppColors.secondary_color)
@@ -1026,24 +1195,13 @@ class SampleHeader extends StatelessWidget {
                   right: BorderSide(
                       color: AppColors.secondary_color), // Top border only
                 ),
-          // boxShadow: selected
-          //     ? [
-          //         BoxShadow(
-          //             color: Colors.orange.withOpacity(0.3), blurRadius: 6)
-          //       ]
-          //     : [],
         ),
         child: Row(
           children: [
-            // Icon(
-            //   icon,
-            //   color: selected
-            //       ? Colors.white
-            //       : AppColors
-            //           .secondary_color, // Use AppColors.secondary_color if needed
-            //   size: 20,
-            // ),
-            SvgPicture.asset(image,color: selected ? Colors.white : AppColors.secondary_color,),
+            SvgPicture.asset(
+              image,
+              color: selected ? Colors.white : AppColors.secondary_color,
+            ),
             const SizedBox(width: 6),
             Text(
               label,

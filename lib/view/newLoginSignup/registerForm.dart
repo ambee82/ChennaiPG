@@ -138,7 +138,7 @@ class _RegisterFormState extends State<RegisterForm>
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 40),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
                               children: [
                                 InkWell(
                                   onTap: () {
@@ -193,7 +193,7 @@ class _RegisterFormState extends State<RegisterForm>
                                 style: GoogleFonts.nunito(
                                   fontSize: 14.0,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.grey,
+                                  color: Colors.black54,
                                 )),
                           ),
                           SizedBox(
@@ -353,7 +353,7 @@ class _RegisterFormState extends State<RegisterForm>
                           ),
 
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 5),
                             child: SizedBox(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,

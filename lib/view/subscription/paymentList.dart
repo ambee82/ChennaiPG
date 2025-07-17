@@ -8,6 +8,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:logger/logger.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
@@ -129,7 +130,7 @@ class _PaymentListState extends State<PaymentList> {
       subscribedId = 0; // Default if no data
     }
 
-     role = await getUserRole();
+    role = await getUserRole();
   }
 
   Future<int?> getUserRole() async {
@@ -174,7 +175,6 @@ class _PaymentListState extends State<PaymentList> {
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
     loadLimits();
-    
   }
 
   @override
@@ -214,7 +214,11 @@ class _PaymentListState extends State<PaymentList> {
                     children: [
                   TextSpan(
                       text: ' Plans',
-                      style: AppTextStyles.subscriptionTitle1)
+                      style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 20.px,
+                        color: AppColors.secondary_color,
+                      ))
                 ])),
             SizedBox(
               height: 10,
@@ -222,9 +226,11 @@ class _PaymentListState extends State<PaymentList> {
             //
             //
             Text(
-                 role == 2 ?
-                'Perfect for tenants looking for verified properties and additional rental benefits.'
-                :'Choose a plan that fits your listing needs. Ideal for property owners and agents.',
+                role == 2
+                    ? 'Perfect for tenants looking for verified properties and additional rental benefits.'
+                    : role == 1
+                        ? 'Choose a right plan to showcase and manage your listings effectively.'
+                        : 'Find your next home faster. Get a plan that gives you full access and direct connections.',
                 textAlign: TextAlign.center,
                 style: AppTextStyles.subscriptionHeading),
             SizedBox(
@@ -257,7 +263,8 @@ class _PaymentListState extends State<PaymentList> {
                       Logger().d("planlistid====>${planList[index].id}");
                       Logger().d("subscritpid====>${subscribedId}");
                       bool isActive = subscribedId == planList[index].id;
-                      List<dynamic> featureList = planList[index].featuresImage!;
+                      List<dynamic> featureList =
+                          planList[index].featuresImage!;
                       // bool isNextLevel =
                       //     index > 0 && subscribedId == planList[index - 1].id;
                       // bool isPreviousPurchased = index <
@@ -295,7 +302,8 @@ class _PaymentListState extends State<PaymentList> {
                         buttonColor = Colors.grey;
                         isClickable = false;
                       } else {
-                        buttonText = isLogggedin ? "Upgrade Plan" : "Upgrade Plan";
+                        buttonText =
+                            isLogggedin ? "Upgrade Plan" : "Upgrade Plan";
                         buttonColor = AppColors.secondary_color;
                         isClickable = true;
                       }
@@ -347,14 +355,13 @@ class _PaymentListState extends State<PaymentList> {
                                             ),
                                             Text(
                                               "${planList[index].name}",
-                                              style: AppTextStyles
-                                                  .planName,
+                                              style: AppTextStyles.planName,
                                             )
                                           ]),
                                           Text(
-                                            planList[index].price=='0'?
-                            'Free Plan':
-                            '₹ ${planList[index].price}/Month',
+                                            planList[index].price == '0'
+                                                ? 'Free Plan'
+                                                : '₹ ${planList[index].price}/Month',
                                             style: AppTextStyles.planPrice,
                                           )
                                         ],
@@ -371,26 +378,37 @@ class _PaymentListState extends State<PaymentList> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.start,
                                           children: [
-                                           Column(
-                          children: featureList.take(2).map((feature) {
-                           // bool isIncluded = !feature.toLowerCase().contains("not included");
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 6),
-                              child: Row(
-                                children: [
-                                  Image.network(feature.image!,height: 23,width: 23,),
-                                  SizedBox(width: 8),
-                                  Expanded(
-                  child: Text(
-                    feature.text!,
-                    style: TextStyle(fontSize: 14,fontWeight:FontWeight.bold ),
-                  ),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }).toList(),
-                        ),
+                                            Column(
+                                              children: featureList
+                                                  .take(2)
+                                                  .map((feature) {
+                                                // bool isIncluded = !feature.toLowerCase().contains("not included");
+                                                return Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(vertical: 6),
+                                                  child: Row(
+                                                    children: [
+                                                      Image.network(
+                                                        feature.image!,
+                                                        height: 23,
+                                                        width: 23,
+                                                      ),
+                                                      SizedBox(width: 8),
+                                                      Expanded(
+                                                        child: Text(
+                                                          feature.text!,
+                                                          style: TextStyle(
+                                                              fontSize: 14,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                );
+                                              }).toList(),
+                                            ),
                                           ],
                                         ),
                                       ),
@@ -591,7 +609,7 @@ class _PaymentListState extends State<PaymentList> {
     Logger().d(
       "Payment successful: $paymentId, Plan: $planName, Duration: $duration, Duration Type: $durationType",
     );
-    
+
     var result = await WebService.postPayment(
         paymentId, durationType, duration, planName, context);
     Logger().d(result);
@@ -601,7 +619,7 @@ class _PaymentListState extends State<PaymentList> {
         // isLoading = false;
         loadingStates.clear();
       });
-         modals.showbottomModal(
+      modals.showbottomModal(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
         message: "Your transaction is completed sucessfully",
@@ -619,7 +637,6 @@ class _PaymentListState extends State<PaymentList> {
                     isOwner: role == 1 ? true : false));
               },
             ),
-            
             transition: Transition.rightToLeft,
             duration: Duration(milliseconds: 500),
           );
@@ -675,17 +692,17 @@ class _PaymentListState extends State<PaymentList> {
       //     Get.back();
       //   },
       // );
-          modals.showbottomModal(
-      title: "Payment Failed",
-      imagePath: "assets/addon_paymentfailed.png",
-      message:
-          "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
-      buttonText: "Retry",
-      role: role,
-      onButtonPressed: () {
-         Get.back();
-      },
-    );
+      modals.showbottomModal(
+        title: "Payment Failed",
+        imagePath: "assets/addon_paymentfailed.png",
+        message:
+            "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+        buttonText: "Retry",
+        role: role,
+        onButtonPressed: () {
+          Get.back();
+        },
+      );
 
       setState(() {
         loadingStates.clear();

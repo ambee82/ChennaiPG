@@ -55,9 +55,17 @@ class _PostRatingsState extends State<PostRatings> {
   String categoryName = '';
   double baseRating = 0.0;
   double finalRating = 0.0;
+  double currentRating = 0.0;
   bool isLoading = false;
   String selectedQuarter = "Q1"; // default selected
  String title = '';
+
+double previousRoundedRating = 0.0;
+
+ bool _isUpdatingFromFinalRating = false;
+
+ List<Quater>? quarter;
+
   @override
   void initState() {
     super.initState();
@@ -74,6 +82,7 @@ class _PostRatingsState extends State<PostRatings> {
       setState(() {
         ratingCategory = apiResult.data!.category;
         userdetail = apiResult.data!.enrollment.first;
+        quarter = apiResult.data!.quater;
         isLoading = false;
       });
     }
@@ -97,13 +106,47 @@ class _PostRatingsState extends State<PostRatings> {
     }
   }
 
-  void updateFinalRating() {
-    int selectedCount = selectedCheckboxes.values.where((v) => v).length;
-    double extraRating = (selectedCount > 0 ? selectedCount : 1) * 0.2;
-    setState(() {
-      finalRating = double.parse((baseRating + extraRating).toStringAsFixed(1));
-    });
+//   void updateFinalRating() {
+//   int selectedCount = selectedCheckboxes.values.where((v) => v).length;
+//   double extraRating = (selectedCount > 0 ? selectedCount : 0) * 0.2;
+//   double calculatedFinal = baseRating + extraRating;
+//   setState(() {
+//     finalRating = double.parse(calculatedFinal.toStringAsFixed(1));
+//     currentRating = finalRating + 1; // Because RatingBar starts from 1
+//   });
+// }
+
+void updateFinalRating() {
+  int selectedCount = selectedCheckboxes.values.where((v) => v).length;
+
+  // If nothing selected, drop the rating by 1
+  if (selectedCount == 0) {
+    baseRating = baseRating - 1;
+    if (baseRating < 0) baseRating = 0;
   }
+
+  double extraRating = selectedCount * 0.2;
+  double calculatedFinal = baseRating + extraRating;
+
+  double newFinalRating = double.parse(calculatedFinal.toStringAsFixed(1));
+  double newRoundedRating = newFinalRating.ceilToDouble();
+
+  setState(() {
+    finalRating = newFinalRating;
+    currentRating = finalRating + 1;
+  });
+
+  if (newRoundedRating != previousRoundedRating) {
+    previousRoundedRating = newRoundedRating;
+    _isUpdatingFromFinalRating = true;
+    updateSelectedSubcategories(newRoundedRating);
+    _isUpdatingFromFinalRating = false;
+  }
+}
+
+
+
+
 
   _submitOwnerRatings() async {
     List<int> selectedSubcategoryIds = selectedCheckboxes.entries
@@ -848,38 +891,63 @@ class _PostRatingsState extends State<PostRatings> {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         // Quarter Tabs
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            _quarterTab("Q1",
-                                isSelected: selectedQuarter == "Q1", onTap: () {
-                              setState(() {
-                                selectedQuarter = "Q1";
-                              });
-                            }),
-                            SizedBox(width: 8),
-                            _quarterTab("Q2",
-                                isSelected: selectedQuarter == "Q2", onTap: () {
-                              setState(() {
-                                selectedQuarter = "Q2";
-                              });
-                            }),
-                            SizedBox(width: 8),
-                            _quarterTab("Q3",
-                                isSelected: selectedQuarter == "Q3", onTap: () {
-                              setState(() {
-                                selectedQuarter = "Q3";
-                              });
-                            }),
-                            SizedBox(width: 8),
-                            _quarterTab("Q4",
-                                isSelected: selectedQuarter == "Q4", onTap: () {
-                              setState(() {
-                                selectedQuarter = "Q4";
-                              });
-                            }),
-                          ],
-                        ),
+                        // Row(
+                        //   mainAxisAlignment: MainAxisAlignment.center,
+                        //   children: [
+                        //     _quarterTab("Q1",
+                        //         isSelected: selectedQuarter == "Q1", onTap: () {
+                        //       setState(() {
+                        //         selectedQuarter = "Q1";
+                        //       });
+                        //     }),
+                        //     SizedBox(width: 8),
+                        //     _quarterTab("Q2",
+                        //         isSelected: selectedQuarter == "Q2", onTap: () {
+                        //       setState(() {
+                        //         selectedQuarter = "Q2";
+                        //       });
+                        //     }),
+                        //     SizedBox(width: 8),
+                        //     _quarterTab("Q3",
+                        //         isSelected: selectedQuarter == "Q3", onTap: () {
+                        //       setState(() {
+                        //         selectedQuarter = "Q3";
+                        //       });
+                        //     }),
+                        //     SizedBox(width: 8),
+                        //     _quarterTab("Q4",
+                        //         isSelected: selectedQuarter == "Q4", onTap: () {
+                        //       setState(() {
+                        //         selectedQuarter = "Q4";
+                        //       });
+                        //     }),
+                        //   ],
+                        // ),
+                        // Assuming `quarters` is your API response list
+Row(
+  mainAxisAlignment: MainAxisAlignment.center,
+  children: [
+    for (int i = 0; i < quarter!.length; i++)
+    
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: i == activeQuarterIndex
+            ? _quarterTab(
+                "Q${quarter![i].quarter}",
+                isSelected: true,
+                onTap: () {
+                  setState(() {
+                    selectedQuarter = "Q${quarter![i].quarter}";
+                  });
+                },
+              )
+            : _lockedQuarterTab("Q${quarter![i].quarter}"),
+      ),
+  ],
+),
+
+
+
 
                         SizedBox(height: 16),
 
@@ -913,7 +981,7 @@ class _PostRatingsState extends State<PostRatings> {
                         // Rating bar
                         RatingBar.builder(
                           itemSize: 50,
-                          initialRating: 0.0,
+                          initialRating: finalRating,
                           minRating: 1,
                           direction: Axis.horizontal,
                           allowHalfRating: false,
@@ -940,13 +1008,6 @@ class _PostRatingsState extends State<PostRatings> {
                       ],
                     ),
                   ),
-
-                  // SizedBox(
-                  //   height: 15,
-                  //   child: Center(
-                  //     child: Divider(),
-                  //   ),
-                  // ),
                   Visibility(
                     visible: _showSubCategoriesList,
                     child: Container(
@@ -1086,34 +1147,14 @@ Container(
                                     ],
                                   ),
                                 );
-                          
-                                /*ListTile(
-                            minVerticalPadding: 0.0,
-                            minLeadingWidth: 2.0,
-                            horizontalTitleGap: 0,
-                            leading: Checkbox(
-                              activeColor: AppColors.secondary_color,
-                              // title: Text(subcategory.subcategory ?? ''),
-                              value:
-                                  selectedCheckboxes[subcategory.id] ?? false,
-                              onChanged: (bool? value) {
-                                setState(() {
-                                  selectedCheckboxes[subcategory.id!] =
-                                      value!;
-                                  updateFinalRating();
-                                });
-                              },
-                            ),
-                            title: Text(subcategory.subcategory ?? ''),
-                          );*/
                               }),
                           Padding(
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 12.0, vertical: 4),
                             child: Text(
-                              "Note: Unselects which is not applicable",
+                              "Note: Please unselect anything that doesn’t apply.",
                               style: TextStyle(
-                                  fontSize: 12, color: Color(0xff484848)),
+                                  fontSize: 12, color: Color.fromARGB(255, 48, 47, 47)),
                               textAlign: TextAlign.center,
                             ),
                           ),
@@ -1246,25 +1287,27 @@ Container(
   }
 
   Widget _quarterTab(String shortName,
-      {required bool isSelected, required VoidCallback onTap}) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: isSelected ? AppColors.secondary_color : Colors.grey.shade300,
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Text(
-          isSelected ? getFullQuarterName(shortName) : shortName,
-          style: TextStyle(
-              color: isSelected ? Colors.white : Colors.black,
-              fontWeight: FontWeight.w600,
-              fontSize: 16),
+    {required bool isSelected, required VoidCallback onTap}) {
+  return GestureDetector(
+    onTap: onTap,
+    child: Container(
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: isSelected ? AppColors.secondary_color : Colors.grey.shade300,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        isSelected ? getFullQuarterName(shortName) : shortName,
+        style: TextStyle(
+          color: isSelected ? Colors.white : Colors.black,
+          fontWeight: FontWeight.w600,
+          fontSize: 16,
         ),
       ),
-    );
-  }
+    ),
+  );
+}
+
 
   String getFullQuarterName(String q) {
     switch (q) {
@@ -1297,6 +1340,41 @@ Container(
       return '';
   }
 }
+
+Widget _lockedQuarterTab(String shortName) {
+  return Container(
+    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: Colors.grey.shade300,
+      borderRadius: BorderRadius.circular(6),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          shortName,
+          style: TextStyle(
+            color: Colors.black54,
+            fontWeight: FontWeight.w600,
+            fontSize: 16,
+          ),
+        ),
+        SizedBox(width: 4),
+        Icon(
+          Icons.lock,
+          size: 16,
+          color: Colors.black54,
+        ),
+      ],
+    ),
+  );
+}
+
+
+int get activeQuarterIndex {
+  return quarter!.indexWhere((q) => q.allowForRating!);
+}
+
 
 }
 

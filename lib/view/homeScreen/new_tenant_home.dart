@@ -198,6 +198,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
       });
       await prefs.setString("verificationCount", jsonEncode(verificationCount));
       await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+      prefs.setString("planName",Subname! );
     } catch (e) {
       Logger().e("=====€test==>${e}");
     }
@@ -722,7 +723,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                           // fit: BoxFit.contain,
                         ),
                       ),
-                      child: HorizontalTimeline(),
+                      child: HorizontalTimeline(user: 1,),
                     ),
                   ],
                 ),
@@ -1342,7 +1343,7 @@ class SampleHeader extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 10),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _buildTab(
                     image: 'assets/Home_Icon_before_selection.svg',

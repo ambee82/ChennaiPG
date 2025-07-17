@@ -815,7 +815,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           visible: categoryName == "Home" ||
                               categoryName == "Commercial",
                           child: PropertyForm<PropertyCategory>(
-                            title: 'Facing',
+                            title: 'Property Facing',
                             list: propertyFacing,
                             controller: TextEditingController(),
                             nameController: propertyFacingController,
@@ -838,7 +838,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           visible: categoryName == "Home" ||
                               categoryName == "Commercial",
                           child: PropertyForm<Furnishing>(
-                              title: 'Furnish Type',
+                              title: 'Furnishing Type',
                               list: furnishingTypes,
                               controller: furnishController,
                               initialValue:
@@ -904,7 +904,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: Row(
                             children: [
                               Text(
-                                'Property Verification Document',
+                                'Ownership Verification Document',
                                style: AppTextStyles.inputForm
                               ),
                               Text(

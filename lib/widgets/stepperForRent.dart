@@ -6,58 +6,50 @@ import 'package:who_we/modal/stepModal.dart';
 import 'package:who_we/utils/app_theme.dart';
 
 class HorizontalTimeline extends StatefulWidget {
+ final int user;
+
+   HorizontalTimeline({super.key, required this.user});
   @override
   _HorizontalTimelineState createState() => _HorizontalTimelineState();
 }
 
 class _HorizontalTimelineState extends State<HorizontalTimeline> {
-  final List<StepModal> stepsRent = [
-    StepModal(
-      title: 'Registration',
-      description: 'Register to access all features and listings.',
-      icon: 'assets/Verification_Icon_after_Hover (Stroke).svg',
-      stepvalue: 'Step 1',
-    ),
-    StepModal(
-      title: 'Find/Post Property',
-      description: 'List your property or find your ideal rental.',
-      icon: 'assets/My property icon.svg', //assets/Vector (6).png
-      stepvalue: 'Step 2',
-    ),
-    // StepModal(
-    //   title: 'Search',
-    //   description: '',
-    //   icon: 'assets/Vector (6).png',
-    //   stepvalue: 'Step 3',
-    // ),
-    StepModal(
-      title: 'Verification ',
-      description: 'Tenants submit it and owners review it .',
-      icon:
-          "assets/Verification_icon_before_hover_V2 (1).svg", //assets/property 1.png
-      stepvalue: 'Step 3',
-    ),
-    StepModal(
-      title: 'Enrollment',
-      description: 'Address queries, finalize terms, and finish enrolling .',
-      icon:
-          'assets/Enrollment_Icon_after_Hover.svg', //assets/icons/Enrollment.png
-      stepvalue: 'Step 4',
-    ),
-    StepModal(
-      title: 'Rating',
-      description: 'Every quarter, tenants and owners rate each other .',
-      icon: 'assets/Star_Icon_before_Hover (Stroke).svg', //assets/property 1.png
-      stepvalue: 'Step 5',
-    ),
-    StepModal(
-      title: 'Subscription',
-      description: 'Choose a plan to enjoy additional benefits .',
-      icon:
-          'assets/Subscription_Icon_before_Hover (1).svg', //assets/property 1.png
-      stepvalue: 'Step 6',
-    ),
-  ];
+
+  late List<StepModal> stepsRent;
+  // final List<StepModal> stepsRent = [
+  //   StepModal(
+  //     title: 'Registration',
+  //     description: 'Register to access all features and listings.',
+  //     icon: 'assets/Verification_Icon_after_Hover (Stroke).svg',
+  //     stepvalue: 'Step 1',
+  //   ),
+  //   StepModal(
+  //      title: widget.user == 1 ? 'Post Property' : 'Find/Post Property',
+  //     description: 'List your property or find your ideal rental.',
+  //     icon: 'assets/My property icon.svg', //assets/Vector (6).png
+  //     stepvalue: 'Step 2',
+  //   ),
+  //   StepModal(
+  //     title: 'Verification ',
+  //     description: 'Tenants submit it and owners review it .',
+  //     icon:
+  //         "assets/Verification_icon_before_hover_V2 (1).svg", //assets/property 1.png
+  //     stepvalue: 'Step 3',
+  //   ),
+  //   StepModal(
+  //     title: 'Enrollment',
+  //     description: 'Address queries, finalize terms, and finish enrolling .',
+  //     icon:
+  //         'assets/Enrollment_Icon_after_Hover.svg', //assets/icons/Enrollment.png
+  //     stepvalue: 'Step 4',
+  //   ),
+  //   StepModal(
+  //     title: 'Rating',
+  //     description: 'Every quarter, tenants and owners rate each other .',
+  //     icon: 'assets/Star_Icon_before_Hover (Stroke).svg', //assets/property 1.png
+  //     stepvalue: 'Step 5',
+  //   ),
+  // ];
 
   int expandedIndex = 0; // Initialize to 0 to expand the first item by default
   ScrollController _scrollController = ScrollController();
@@ -68,6 +60,38 @@ class _HorizontalTimelineState extends State<HorizontalTimeline> {
     super.initState();
     // Scroll to the initial expandedIndex
     _scrollToIndex(expandedIndex);
+        stepsRent = [
+      StepModal(
+        title: 'Registration',
+        description: 'Register to access all features and listings.',
+        icon: 'assets/Verification_Icon_after_Hover (Stroke).svg',
+        stepvalue: 'Step 1',
+      ),
+      StepModal(
+        title: widget.user == 0 ? 'Post Property' : widget.user == 1 ? 'Find Property' : 'Find/Post Property',
+        description: 'List your property or find your ideal rental.',
+        icon: 'assets/My property icon.svg',
+        stepvalue: 'Step 2',
+      ),
+      StepModal(
+        title: 'Verification',
+        description: 'Tenants submit it and owners review it.',
+        icon: "assets/Verification_icon_before_hover_V2 (1).svg",
+        stepvalue: 'Step 3',
+      ),
+      StepModal(
+        title: 'Enrollment',
+        description: 'Address queries, finalize terms, and finish enrolling.',
+        icon: 'assets/Enrollment_Icon_after_Hover.svg',
+        stepvalue: 'Step 4',
+      ),
+      StepModal(
+        title: 'Rating',
+        description: 'Every quarter, tenants and owners rate each other.',
+        icon: 'assets/Star_Icon_before_Hover (Stroke).svg',
+        stepvalue: 'Step 5',
+      ),
+    ];
   }
 
   void _scrollToIndex(int index) {
@@ -336,7 +360,7 @@ Widget build(BuildContext context) {
 
   Container(
    //color: Colors.amber,
-    height: 145,
+    height: MediaQuery.of(context).size.height * 0.19,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: FixedTimeline.tileBuilder(
@@ -364,7 +388,7 @@ Widget build(BuildContext context) {
                         stepsRent[index].title,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          fontSize: 14,
+                          fontSize: 13,
                           fontWeight: FontWeight.bold,
 
                           color: Colors.black,

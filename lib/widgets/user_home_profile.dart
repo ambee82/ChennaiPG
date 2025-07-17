@@ -494,7 +494,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
                         Row(
                           children: [
                             _buildProfileImage(),
-                            SizedBox(width: 5),
+                            SizedBox(width: 7),
                             _buildUserInfoColumn(),
                           ],
                         ),
@@ -552,6 +552,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
   Widget _buildUserInfoColumn() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
         Text(
           widget.name,
@@ -640,11 +641,15 @@ class _UserProfileCardState extends State<UserProfileCard> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
                   color: Colors.white,
-                  border: Border.all(color: Color(0XFF4C2C17)),
+                  border: Border.all(color: widget.subname == 'Basic' ? Color(0XFFFCD7F32) :  widget.subname == 'Plus' ? Color(0XFF484848) : Color(0XFFA27105),),
                 ),
                 child: Text(
                   widget.subname,
-                  style: AppTextStyles.subPlanName(),
+                  style: GoogleFonts.nunito(
+        fontWeight: FontWeight.w700,
+        fontSize: 14,
+        color:  widget.subname == 'Basic' ? Color(0XFFFCD7F32) :  widget.subname == 'Plus' ? Color(0XFF484848) : Color(0XFFA27105),
+      ),
                   textAlign: TextAlign.center,
                 ),
               ),
@@ -667,6 +672,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
                             'assets/Verification_icon_before_hover_V2.svg',
                             height: 20,
                             fit: BoxFit.cover,
+                            color: widget.subname == 'Basic' ? Color(0XFFFCD7F32) :  widget.subname == 'Plus' ? Color(0XFF484848) : Color(0XFFA27105),
                           ),
                           SizedBox(width: 4),
                           Text(
@@ -734,7 +740,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
   Widget _buildProfileImage() {
     return CircleAvatar(
       radius: 38,
-      backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+    //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
       child: ClipOval(
         child: CachedNetworkImage(
           fit: BoxFit.cover,
@@ -742,10 +748,11 @@ class _UserProfileCardState extends State<UserProfileCard> {
           height: 70,
           imageUrl:
               "${widget.profileImage}?v=${DateTime.now().millisecondsSinceEpoch}",
-          errorWidget: (context, url, error) => Icon(
-            Icons.person,
-            color: Colors.white,
-          ),
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
         ),
       ),
     );

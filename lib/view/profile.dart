@@ -464,7 +464,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
         },
             isProfile: true,
             title: 'Upload Your ID Proof',
-            title1: 'Please upload the ID that you selected here!',
+            title1: '',
           );
         });
   }
@@ -574,7 +574,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
   radius: 55,
   backgroundColor: Colors.grey.withOpacity(0.75),
   child: CircleAvatar(
-    backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+    //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
     radius: 50,
     child: _buildProfileImage(),
   ),
@@ -1468,8 +1468,8 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
     return ClipOval(
       //borderRadius: BorderRadius.circular(80),
       child: Image.file(_image!, fit: BoxFit.cover,
-      height: 100,
-      width: 100
+      height: 110,
+      width: 110
     ),
     );
   }
@@ -1482,15 +1482,23 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
        imageUrl: "${viewprofile!.data!.userdetails!.profileImages}?v=${DateTime.now().millisecondsSinceEpoch}",
         fit: BoxFit.cover,
         height: 100,
-        width: 90,
+        width: 110,
         placeholder: (context, url) => CircularProgressIndicator(),
-        errorWidget: (context, url, error) => Icon(Icons.person),
+        errorWidget: (context, url, error) => CircleAvatar(
+                                radius: 55,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
       ),
     );
   }
   
   // Default: Person icon
-  return Icon(Icons.person, color: Colors.white);
+  return CircleAvatar(
+                                radius: 55,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              );
 }
 
   //

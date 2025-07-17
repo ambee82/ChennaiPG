@@ -18,7 +18,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
   List<Testimonials> testimonials = [];
   final PageController _pageController = PageController();
   int _currentPage = 1;
-  final int _totalPages = 3;
+   int? _totalPages;
 
   @override
   void initState() {
@@ -29,6 +29,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
   void getSource() async {
     setState(() {
       testimonials = widget.testimonialList;
+      _totalPages = testimonials.length;
     });
     // SharedPreferences prefs = await SharedPreferences.getInstance();
     // String? jsonSplash = prefs.getString('testimonials');
@@ -67,7 +68,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
                     Testimonials testimonial = testimonials[index];
                           
                     return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      padding: const EdgeInsets.symmetric(horizontal: 7.0),
                       child: Card(
                         elevation: 0,
                         shadowColor: Colors.white,
@@ -135,7 +136,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
                                       testimonial.content ?? '',
                                     style: AppTextStyles.testimonialContent,
                                       overflow: TextOverflow.ellipsis,
-                                      maxLines: 3,
+                                      maxLines: 4,
                                     ),
                                   ],
                                 ),
@@ -151,7 +152,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
               const SizedBox(height: 4),
               SwipeIndicator(
             currentPage: _currentPage,
-            totalPages: _totalPages,
+            totalPages: _totalPages!,
             onPrevious: () {
               if (_currentPage > 1) {
                 _pageController.previousPage(
@@ -161,7 +162,7 @@ class _TestimonialsState extends State<TestimonialsWideget> {
               }
             },
             onNext: () {
-              if (_currentPage < _totalPages) {
+              if (_currentPage < _totalPages!) {
                 _pageController.nextPage(
                   duration: const Duration(milliseconds: 300),
                   curve: Curves.easeInOut,

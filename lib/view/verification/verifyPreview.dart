@@ -1488,7 +1488,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 ),
                               if (widget.isResubmit != null &&
                                   widget.isResubmit!)
-                                Text('Resubmit Reason (if any)',
+                                Text('Answer Query',
                                     style: GoogleFonts.nunito(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 14.px,

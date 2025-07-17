@@ -94,7 +94,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
             context: context,
             backgroundColor: Colors.transparent,
             builder: (context) {
-              return CustomDialogBox(
+              return CustomDialogBoxExit(
                  isRegister: false,
                   title1: '',
                   title2: '\nAre you sure you want to exit?',
@@ -492,7 +492,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                   } else if (pinController.text !=
                                       userController.otp.value) {
                                     SnackBarUtils.showErrorSnackBar(
-                                        context, "Please enter the valid OTP");
+                                        context, "Please enter a valid OTP");
                                   } else {
                                     setState(() {
                                       _isLoading = true;
@@ -532,6 +532,13 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                 backgroundColor:
                                                     Colors.transparent,
                                                 builder: (context) {
+                                                    Future.delayed(Duration(seconds: 1), () {
+        if (Navigator.canPop(context)) {
+          Navigator.of(context).pop();
+           _switchTenantOrOwner(
+                                                            false);
+        }
+      });
                                                   return CustomDialogBox(
                                                     isLogin: true,
                                                      isRegister: false,
@@ -540,9 +547,9 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                                       subtitle: 'subtitle',
                                                       btnName: 'Ok',
                                                       onTap: () {
-                                                        Navigator.pop(context);
-                                                        _switchTenantOrOwner(
-                                                            false);
+                                                        // Navigator.pop(context);
+                                                        // _switchTenantOrOwner(
+                                                        //     false);
                                                       },
                                                       icon: Icon(
                                                         Icons.check,
@@ -596,8 +603,8 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                               builder: (context) {
                                                 return CustomDialogBox(
                                                   isRegister: true,
-                                                    title1: 'Registered',
-                                                    title2: 'successful!',
+                                                    title1: 'Welcome to',
+                                                    title2: 'hovee Rent!',
                                                     subtitle: '',
                                                     btnName: 'Ok',
                                                     onTap: () {
@@ -693,7 +700,7 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       // backgroundColor: Colors.transparent,
 
                       Get.bottomSheet(
-                          CustomDialogBox(
+                          CustomDialogBoxExit(
                              isRegister: false,
                               title1: '',
                               title2: '\nAre you sure you want to exit?',
@@ -721,12 +728,12 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                       // _onWillPop();
                     },
                     child: CircleAvatar(
-                      backgroundColor: Colors.grey.shade100,
+                      backgroundColor: AppColors.secondary_color,
                       radius: 20,
                       child: Center(
                         child: Icon(
                           Icons.arrow_back,
-                          color: Colors.black,
+                          color: Colors.white,
                         ),
                       ),
                     ),

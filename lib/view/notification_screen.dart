@@ -140,7 +140,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
                         ),
                       ),
                       Text(
-                        "No notification yet",
+                        "No notification yet!",
                         style: AppTextStyles.heading18,
                       ),
                     ],
@@ -298,7 +298,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
                   ),
                 ),
                 Text(
-                  "No notification yet",
+                  "No notification yet!",
                   style: AppTextStyles.heading18,
                 ),
               ],

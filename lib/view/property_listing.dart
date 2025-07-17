@@ -112,6 +112,7 @@ class _PropertyListingState extends State<PropertyListing>
   bool isSuggestionCommercial = false;
   bool isSuggestionPG = false;
   List<Commercial> propertyTypes = [];
+  List<Commercial> propertyTypes1 = [];
   List<PlaceInfo> nearbyPlaces = [];
   String? nearByPlaceName;
 
@@ -119,6 +120,7 @@ class _PropertyListingState extends State<PropertyListing>
   final _locationCacheDuration = Duration(minutes: 5);
   DateTime? _lastLocationUpdate;
   Map<String, List<String>> _locationCache = {};
+  String? matchingBhk;
 
 //   save filter
 //   int? propertyType;
@@ -149,7 +151,6 @@ class _PropertyListingState extends State<PropertyListing>
     super.initState();
     controller = TextEditingController();
     Logger().d("propertyType==>${widget.category}");
-
     loadBHKData();
   }
 
@@ -168,13 +169,13 @@ class _PropertyListingState extends State<PropertyListing>
     widget.minPrice = await prefs.getInt('selectedMinPrice') == null
         ? "0"
         : await prefs.getInt('selectedMinPrice').toString();
-        widget.category == 'Home' ?
-    widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
-        ? "0"
-        : await prefs.getInt('selectedMaxPrice').toString()
+    widget.category == 'Home'
+        ? widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
+            ? "0"
+            : await prefs.getInt('selectedMaxPrice').toString()
         : widget.maxPrice = await prefs.getInt('selectedMaxPrice1') == null
-        ? "0"
-        : await prefs.getInt('selectedMaxPrice1').toString();
+            ? "0"
+            : await prefs.getInt('selectedMaxPrice1').toString();
     widget.category = await prefs.getString('selectedCategory');
     //selectedRange = prefs.getString('selectedRange') ?? "";
     widget.rating = await prefs.getInt('selectedRating') ?? 0;
@@ -306,13 +307,13 @@ class _PropertyListingState extends State<PropertyListing>
     widget.minPrice = await prefs.getInt('selectedMinPrice') == null
         ? ""
         : await prefs.getInt('selectedMinPrice').toString();
-         widget.category == 'Home' ?
-    widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
-        ? ""
-        : await prefs.getInt('selectedMaxPrice').toString()
-        :  widget.maxPrice = await prefs.getInt('selectedMaxPrice1') == null
-        ? ""
-        : await prefs.getInt('selectedMaxPrice1').toString();
+    widget.category == 'Home'
+        ? widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
+            ? ""
+            : await prefs.getInt('selectedMaxPrice').toString()
+        : widget.maxPrice = await prefs.getInt('selectedMaxPrice1') == null
+            ? ""
+            : await prefs.getInt('selectedMaxPrice1').toString();
     widget.category = await prefs.getString('selectedCategory');
     //selectedRange = prefs.getString('selectedRange') ?? "";
     widget.rating = await prefs.getInt('selectedRating') ?? 0;
@@ -458,6 +459,11 @@ class _PropertyListingState extends State<PropertyListing>
     List<dynamic> propertyTypeMaps = jsonDecode(jsonString!);
     propertyTypes =
         propertyTypeMaps.map((map) => Commercial.fromJson(map)).toList();
+    String? jsonString1 = await prefs.getString('commercialpropertyTypes');
+    List<dynamic> propertyCommercialTypeMaps = jsonDecode(jsonString1!);
+    propertyTypes1 = propertyCommercialTypeMaps
+        .map((map) => Commercial.fromJson(map))
+        .toList();
   }
 
   String? getBHKName(int bhkId) {
@@ -490,6 +496,8 @@ class _PropertyListingState extends State<PropertyListing>
 
   void storePropertyLocation(PropertyListView property) async {
     // setState(() {
+
+    String? Bhk = getBHKName(property.bedrooms!);
     propertyLocations.add({
       "id": property.id,
       "lat": double.parse(property.location?.latitude ?? "0.0"),
@@ -504,7 +512,10 @@ class _PropertyListingState extends State<PropertyListing>
           _selectedTab == 3 ? property.pgRent!.first : property.expectedRent!,
       "verificationId": property.propertyVerifications.isNotEmpty
           ? property.propertyVerifications.first.id
-          : 0
+          : 0,
+      "bhkType": Bhk,
+      "propertyType":
+          findObjectNameById(property.propertyType!, propertyTypes1),
     });
 
     Logger().d(propertyLocations);
@@ -636,12 +647,6 @@ class _PropertyListingState extends State<PropertyListing>
             isFilter = false;
             filterProvider.setIsFilter(false);
           });
-          // if (propertyLocations.isNotEmpty) {
-          //   Get.delete<PropertyMapController>(); // Remove the old controller
-          //   Get.to(() => PropertyMapScreen(properties: propertyLocations));
-          // } else {
-          //   SnackBarUtils.showErrorSnackBar(context, "No properties available");
-          // }
         },
       ),
       body: Padding(
@@ -657,7 +662,9 @@ class _PropertyListingState extends State<PropertyListing>
                   style: TextStyle(fontSize: 12, color: Colors.black87),
                 ),
                 Container(
+                  color: Colors.amber,
                   width: 150, // Adjust width to fit your layout
+                  //margin: EdgeInsets.only(left: 5),
                   child: DropdownSearch<String>(
                     popupProps: PopupProps.menu(
                       showSearchBox: true,
@@ -670,20 +677,21 @@ class _PropertyListingState extends State<PropertyListing>
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Container(
-                            //color: Color(0XFFEEF1FF),
+                            //color: Colors.amber,
                             height: 40,
-                            child: Center(
-                              child: Text(
-                                item,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: isSelected
-                                      ? AppColors.secondary_color
-                                      : Colors.black,
-                                  fontWeight: isSelected
-                                      ? FontWeight.bold
-                                      : FontWeight.normal,
-                                ),
+                            alignment: Alignment.centerLeft,
+                            padding: EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              item,
+                              //textAlign: TextAlign.left,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: isSelected
+                                    ? AppColors.secondary_color
+                                    : Colors.black,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -740,6 +748,7 @@ class _PropertyListingState extends State<PropertyListing>
                     dropdownBuilder: (context, String? selectedItem) {
                       return Text(
                         selectedItem ?? 'Select a district',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.secondary_color,
@@ -751,24 +760,6 @@ class _PropertyListingState extends State<PropertyListing>
                 ),
               ],
             ),
-            // Text.rich(
-            //   TextSpan(
-            //     children: [
-            //       TextSpan(
-            //         text: 'Choose localities in ',
-            //         style: TextStyle(fontSize: 12, color: Colors.black87),
-            //       ),
-            //       TextSpan(
-            //         text: 'Chennai ',
-            //         style: TextStyle(
-            //           fontSize: 12,
-            //           color: AppColors.secondary_color,
-            //           fontWeight: FontWeight.bold,
-            //         ),
-            //       ),
-            //     ],
-            //   ),
-            // ),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -800,7 +791,7 @@ class _PropertyListingState extends State<PropertyListing>
                     }
                   },
                   child: Container(
-                      height: 40,
+                      height: 42,
                       width: 48,
                       padding: EdgeInsets.all(4),
                       decoration: BoxDecoration(
@@ -821,24 +812,6 @@ class _PropertyListingState extends State<PropertyListing>
                                 fontSize: 7, color: AppColors.secondary_color)),
                       ])),
                 ),
-                // Expanded(
-                //   child: IconButton(
-                // onPressed: () async {
-                //   await filterProvider.clearAllFilter();
-                //   //searchContainerKey.currentState?.clearSearch();
-                //   similarLocalities.clear();
-                //   selectedPopularAreas.clear();
-                //   setState(() {
-                //     propertyListData = widget.userType == 1
-                //         ? getSearchedProperty()
-                //         : getSearchedPropertyGuest();
-                //   });
-                // },
-                //       icon: Icon(
-                //         Icons.refresh_outlined,
-                //         color: AppColors.secondary_color,
-                //       )),
-                // )
               ],
             ),
             const SizedBox(height: 12),
@@ -846,15 +819,18 @@ class _PropertyListingState extends State<PropertyListing>
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
                 Container(
-                  width: 40,
-
+                  width: 48,
+                  decoration: BoxDecoration(
+                    //color:  AppColors.secondary_color,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: AppColors.secondary_color.withOpacity(.5),
+                      width: 1,
+                    ),
+                  ),
                   // color: Colors.amber,
                   child: PopupMenuButton<String>(
-                    icon: Icon(
-                      Icons.filter_alt,
-                      color: AppColors.secondary_color,
-                      size: 30,
-                    ),
+                    icon: SvgPicture.asset('assets/filter_location.svg'),
                     position: PopupMenuPosition.under,
                     padding: EdgeInsets.all(0),
                     surfaceTintColor: Colors.white,
@@ -922,195 +898,6 @@ class _PropertyListingState extends State<PropertyListing>
                       _updateSimilarLocalities(p0, p1);
                     },
                   )
-                // Container(
-                //   width: MediaQuery.of(context).size.width * 0.65,
-                //   height: ScreenUtils.calculateHeightPercentage(context, 380),
-                //   padding: EdgeInsets.symmetric(horizontal: 5),
-                //   child: TextFormField(
-                //     controller: controller,
-                //     textInputAction: TextInputAction.done,
-                //     decoration: InputDecoration(
-                //       hintText: "Search by City, Location, landmark",
-                //       border: OutlineInputBorder(
-                //         borderRadius: BorderRadius.circular(10.0),
-                //         borderSide: BorderSide(color: Colors.grey[100]!),
-                //       ),
-                //       suffixIcon: Container(
-                //         decoration: BoxDecoration(
-                //           borderRadius: BorderRadius.circular(4),
-                //         ),
-                //         margin: EdgeInsets.only(right: 15),
-                //         padding: EdgeInsets.all(3),
-                //         child: Transform.scale(
-                //           scale: 0.65,
-                //           child: SvgPicture.asset(
-                //             'assets/sidemenu/Search icon.svg',
-                //             color: Colors.grey[600],
-                //           ),
-                //         ),
-                //       ),
-                //     ),
-
-                //     /// ✅ Listen to changes as user types or clears
-                //     onChanged: (value) {
-                //       if (value.trim().isEmpty) {
-                //         // When input is cleared, show default property list
-                //         setState(() {
-                //           selectedPopularAreas.clear();
-                //           similarLocalities.clear();
-                //           propertyListData =
-                //               widget.userType == 1 && isLogggedin
-                //                   ? getSearchedProperty()
-                //                   : getSearchedPropertyGuest();
-                //         });
-                //       }
-                //     },
-
-                //     /// ✅ When editing is complete (user submits search)
-                //     onEditingComplete: () {
-                //       KeyboardUtil.hideKeyboard(context);
-                //       setState(() {
-                //         selectedPopularAreas = [controller.text];
-                //         propertyListData = widget.userType == 1 && isLogggedin
-                //             ? getSearchedProperty()
-                //             : getSearchedPropertyGuest();
-                //       });
-                //     },
-                //     onFieldSubmitted: (value) {
-                //       if (value.trim().isEmpty) {
-                //         // When input is cleared, show default property list
-                //         setState(() {
-                //           selectedPopularAreas.clear();
-                //           similarLocalities.clear();
-                //           propertyListData =
-                //               widget.userType == 1 && isLogggedin
-                //                   ? getSearchedProperty()
-                //                   : getSearchedPropertyGuest();
-                //         });
-                //       }
-                //     },
-                //   ),
-                // )
-
-//                   Container(
-
-//   width: MediaQuery.of(context).size.width * 0.65,
-//   padding: EdgeInsets.symmetric(horizontal: 5),
-//   child: TextField(
-//     controller: controller,
-//     onChanged: (value) {
-//       setState(() {
-//         selectedPopularAreas = value.split(',').map((area) => area.trim()).toList();
-//         propertyListData = widget.userType == 1 && isLogggedin
-//             ? getSearchedProperty()
-//             : getSearchedPropertyGuest();
-//       });
-//     },
-//     textAlign: TextAlign.start,
-//     decoration: InputDecoration(
-//       hintText: "Search by City, Location, landmark",
-//       border: InputBorder.none,
-//       enabledBorder: InputBorder.none,
-//       suffixIcon: Container(
-//         margin: EdgeInsets.symmetric(horizontal: 0, vertical: 8),
-//         padding: EdgeInsets.all(3),
-//         child: Transform.scale(
-//           scale: 0.8,
-//           child: SvgPicture.asset(
-//             'assets/sidemenu/Search icon.svg',
-//             height: 20,
-//             width: 20,
-//             color: Colors.grey[600],
-//           ),
-//         ),
-//       ),
-//     ),
-//   ),
-// )
-
-                //       InkWell(
-                //   onTap: (){
-                //           // _updateSelectedPopularArea(p0, p1);
-                //           // _updateSimilarLocalities(p0, p1);
-                //   },
-                //   child: Container(
-                //     height: 60,
-                //     padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
-                //     decoration: BoxDecoration(
-                //       borderRadius: BorderRadius.circular(8),
-                //       color: Colors.white,
-                //       boxShadow: [
-                //         BoxShadow(
-                //           color: Colors.grey.withOpacity(0.5),
-                //           spreadRadius: 5,
-                //           blurRadius: 7,
-                //           offset: Offset(0, 3), // changes position of shadow
-                //         ),
-                //       ],
-                //     ),
-                //     child: Row(
-                //       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                //       children: [
-                //         AnimatedTextKit(
-                //           pause: Duration(milliseconds: 500),
-                //           repeatForever: true,
-                //           isRepeatingAnimation: true,
-                //           animatedTexts: [
-                //             TypewriterAnimatedText(
-                //               'Search by City, Location, landmark',
-                //               speed: Duration(milliseconds: 300),
-                //             ),
-                //           ],
-                //           onTap: () {
-                //             print("Tap Event");
-                //           },
-                //         ),
-                //         // RichText(
-                //         //   text: TextSpan(
-                //         //     children: [
-                //         //       // TextSpan(
-                //         //       //   text: 'Search ',
-                //         //       //   style: GoogleFonts.nunito(
-                //         //       //       fontWeight: FontWeight.w600,
-                //         //       //       fontSize: 18,
-                //         //       //       color: Colors.blueGrey),
-                //         //       // ),
-                //         //       TextSpan(
-                //         //         text: 'Search by City, Location, landmark',
-                //         //         style: GoogleFonts.nunito(
-                //         //             fontWeight: FontWeight.w500,
-                //         //             fontSize: 16,
-                //         //             color: Colors.grey),
-                //         //       ),
-                //         //     ],
-                //         //   ),
-                //         // ),
-                //         Container(
-                //           //
-                //           decoration: BoxDecoration(
-                //             color: AppColors.primary_color,
-                //             borderRadius: BorderRadius.circular(4),
-                //           ),
-                //           padding: EdgeInsets.all(5),
-                //           child: Transform.scale(
-                //             scale: 1,
-                //             child: SvgPicture.asset(
-                //               'assets/sidemenu/Search icon.svg',
-                //               height: 24,
-                //               width: 24,
-                //               color: Colors.white,
-                //               // You can use this to color the SVG, if needed
-                //             ),
-                //           ),
-                //         )
-                //         // Image.asset(
-                //         //   'assets/Vector (7).png',
-                //         //   color: AppColors.secondary_color,
-                //         // ),
-                //       ],
-                //     ),
-                //   ),
-                // )
                 else
                   Container(
                     width: MediaQuery.of(context).size.width * 0.69,
@@ -1129,32 +916,40 @@ class _PropertyListingState extends State<PropertyListing>
                           borderRadius: BorderRadius.circular(10.0),
                           borderSide: BorderSide(color: Colors.amber),
                         ),
-                        suffixIcon: GestureDetector(
-                          onTap: () {
-                            KeyboardUtil.hideKeyboard(context);
-                            propertyListData =
-                                widget.userType == 1 && isLogggedin
-                                    ? getSearchedProperty()
-                                    : getSearchedPropertyGuest();
-                          },
-                          child: Container(
-                            decoration: BoxDecoration(
-                              // color: Colors.transparent, // Replace with your color
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            margin: EdgeInsets.only(right: 15),
-                            padding: EdgeInsets.all(3),
-                            child: Transform.scale(
-                              scale: 0.65,
-                              child: SvgPicture.asset(
-                                'assets/sidemenu/Search icon.svg',
-                                // height: 24,
-                                // width: 24,
-                                color: Colors.grey[600],
+                        suffixIcon: controllerPropertyName.text.isNotEmpty
+                            ? IconButton(
+                                icon: const Icon(Icons.close),
+                                onPressed: () {
+                                  controllerPropertyName.clear();
+                                  KeyboardUtil.hideKeyboard(context);
+                                  setState(() {
+                                    propertyListData =
+                                        widget.userType == 1 && isLogggedin
+                                            ? getSearchedProperty()
+                                            : getSearchedPropertyGuest();
+                                  });
+                                },
+                              )
+                            : GestureDetector(
+                                onTap: () {
+                                  KeyboardUtil.hideKeyboard(context);
+                                  propertyListData =
+                                      widget.userType == 1 && isLogggedin
+                                          ? getSearchedProperty()
+                                          : getSearchedPropertyGuest();
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.only(right: 15),
+                                  padding: const EdgeInsets.all(3),
+                                  child: Transform.scale(
+                                    scale: 0.65,
+                                    child: SvgPicture.asset(
+                                      'assets/sidemenu/Search icon.svg',
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                        ),
                       ),
                       onEditingComplete: () {
                         print("Editing is complete!");
@@ -1183,16 +978,6 @@ class _PropertyListingState extends State<PropertyListing>
                           .rightToLeft, // Choose from various transition options
                       duration: Duration(milliseconds: 500),
                     );
-                    // Navigator.push(
-                    //   context,
-                    //   MaterialPageRoute(
-                    //     builder: (context) => NewSearch(
-                    //       userType: widget.userType,
-                    //       selectedAreas: selectedPopularAreas,
-                    //       currentLocation: widget.currentlocation,
-                    //     ),
-                    //   ),
-                    // );
                   },
                   child: Container(
                     padding: EdgeInsets.all(5),
@@ -1215,24 +1000,6 @@ class _PropertyListingState extends State<PropertyListing>
                     ),
                   ),
                 ),
-                // GestureDetector(
-                //     onTap: () {
-
-                // if (propertyLocations.isNotEmpty) {
-                //   Get.delete<
-                //       PropertyMapController>(); // Remove the old controller
-                //   Get.to(() =>
-                //       PropertyMapScreen(properties: propertyLocations));
-                // } else {
-                //   SnackBarUtils.showErrorSnackBar(
-                //       context, "No properties available");
-                // }
-                //     },
-                //     child: Icon(
-                //       Icons.location_pin,
-                //       color: AppColors.primary_color,
-                //       size: 30,
-                //     )),
               ],
             ),
             if (selectedPopularAreas.isNotEmpty)
@@ -1259,32 +1026,36 @@ class _PropertyListingState extends State<PropertyListing>
                                 width: 5,
                               ),
                               InkWell(
-  onTap: () async {
-    // Remove the tapped item and update the state
-    setState(() {
-      selectedPopularAreas.removeAt(index); // ✅ Remove only the selected index
+                                onTap: () async {
+                                  // Remove the tapped item and update the state
+                                  setState(() {
+                                    selectedPopularAreas.removeAt(
+                                        index); // ✅ Remove only the selected index
 
-      // Optionally clear similarLocalities only if first item is removed
-      if (index == 0) {
-        similarLocalities.clear();
-      }
+                                    // Optionally clear similarLocalities only if first item is removed
+                                    if (index == 0) {
+                                      similarLocalities.clear();
+                                    }
 
-      // Refresh property list data based on user type
-      propertyListData = widget.userType == 1 && isLogggedin
-          ? getSearchedProperty()
-          : getSearchedPropertyGuest();
-    });
+                                    // Refresh property list data based on user type
+                                    propertyListData =
+                                        widget.userType == 1 && isLogggedin
+                                            ? getSearchedProperty()
+                                            : getSearchedPropertyGuest();
+                                  });
 
-    // Optionally update SharedPreferences
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setStringList("selectedPopularAreas", selectedPopularAreas);
-  },
-  child: Icon(
-    Icons.close,
-    size: 18,
-  ),
-)
-
+                                  // Optionally update SharedPreferences
+                                  SharedPreferences prefs =
+                                      await SharedPreferences.getInstance();
+                                  await prefs.setStringList(
+                                      "selectedPopularAreas",
+                                      selectedPopularAreas);
+                                },
+                                child: Icon(
+                                  Icons.close,
+                                  size: 18,
+                                ),
+                              )
                             ],
                           ),
                         );
@@ -1389,8 +1160,15 @@ class _PropertyListingState extends State<PropertyListing>
                                   height: 30,
                                 ),
                                 Center(
-                                  child: Text(
+                                  child: widget.isFilter == true?
+                                  Text(
                                     "Oops, nothing found. Try adjusting your filters!",
+                                    style: GoogleFonts.nunito(
+                                        color: Colors.black,
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600),
+                                  ):Text(
+                                    "Oops, nothing found!",
                                     style: GoogleFonts.nunito(
                                         color: Colors.black,
                                         fontSize: 16,
@@ -1479,16 +1257,6 @@ class _PropertyListingState extends State<PropertyListing>
                                 child: ListView.separated(
                                   controller: _scrollController,
                                   separatorBuilder: (context, int index) {
-                                    // if(isSuggestion && mainList.isNotEmpty){
-                                    //   return Column(
-                                    //     children: [
-                                    //       Text("No listing found"),
-                                    //       SizedBox(height: 10,),
-                                    //       Text("Suggestion list based on location"),
-                                    //     ],
-                                    //   );
-                                    // }
-
                                     return SizedBox(height: 15);
                                   },
                                   shrinkWrap: true,
@@ -1499,48 +1267,10 @@ class _PropertyListingState extends State<PropertyListing>
                                     String? matchingBhk =
                                         getBHKName(property.bedrooms!);
                                     String? name = findObjectNameById(
-                                        property.propertyType!, propertyTypes);
-                                    // propertyLocations.clear();
-                                    // setState(() {
-
-                                    // });
-
-                                    // storePropertyLocation(mainList[index]);
-
-                                    // propertyLocations.add({
-                                    //   "id": property.id,
-                                    //   "lat": double.parse(
-                                    //       property.location?.latitude ?? "0.0"),
-                                    //   "long": double.parse(
-                                    //       property.location?.longitude ??
-                                    //           "0.0"),
-                                    //   "name": property.propertyName ??
-                                    //       "Unknown Property",
-                                    //   "type": "${property.category}",
-                                    //   "img": property.media.isNotEmpty
-                                    //       ? property.media[0].filePath!
-                                    //       : "",
-                                    //   "sqft": _selectedTab == 3
-                                    //       ? property.roomCategory!.join(', ')
-                                    //       : property.size!,
-                                    //   "rent": _selectedTab == 3
-                                    //       ? property.pgRent!.first
-                                    //       : property.expectedRent!,
-                                    //   "verificationId": property
-                                    //           .propertyVerifications.isNotEmpty
-                                    //       ? property
-                                    //           .propertyVerifications.first.id
-                                    //       : 0
-                                    // });
-                                    // if (propertyLocations.isEmpty) {
-                                    //   lcontroller.isPropertyList.value = false;
-                                    // } else {
-                                    //   lcontroller.isPropertyList.value = true;
-                                    // }
-
-                                    // print(
-                                    //     "getting locations===>${propertyLocations.length}====>$addedLocation");
-
+                                        property.propertyType!,
+                                        _selectedTab == 1
+                                            ? propertyTypes
+                                            : propertyTypes1);
                                     String? buttonValue;
                                     if (property.verificationStatus == 0) {
                                       buttonValue = "Show contacts";
@@ -1577,40 +1307,6 @@ class _PropertyListingState extends State<PropertyListing>
                                                       property.overallrating!),
                                             ),
                                           );
-                                          // Get.to(
-                                          //   PropertyDetails(
-                                          //       propertyId: property.id!,
-                                          //       userType: 1,
-                                          //       verificationId: property
-                                          //               .propertyVerifications
-                                          //               .isNotEmpty
-                                          //           ? property
-                                          //               .propertyVerifications
-                                          //               .first
-                                          //               .id
-                                          //           : 0,
-                                          //       rating:
-                                          //           property.overallrating!),
-                                          //   transition: Transition
-                                          //       .rightToLeft, // Choose from various transition options
-                                          //   duration:
-                                          //       Duration(milliseconds: 500),
-                                          // );
-                                          // Navigator.push(
-                                          //   context,
-                                          //   MaterialPageRoute(
-                                          //     builder: (context) => PropertyDetails(
-                                          //       propertyId: property.id!,
-                                          //       userType: 1,
-                                          //       verificationId: property
-                                          //               .propertyVerifications
-                                          //               .isNotEmpty
-                                          //           ? property.propertyVerifications
-                                          //               .first.id
-                                          //           : 0,
-                                          //     ),
-                                          //   ),
-                                          // );
                                         } else {
                                           Get.to(
                                             LoginSignup(),
@@ -1619,13 +1315,6 @@ class _PropertyListingState extends State<PropertyListing>
                                             duration:
                                                 Duration(milliseconds: 500),
                                           );
-                                          // Navigator.push(
-                                          //   context,
-                                          //   MaterialPageRoute(
-                                          //     builder: (context) => LoginSignup(),
-                                          //   ),
-                                          // );
-                                          // _loginBottomModal(context);
                                         }
 
                                         // }
@@ -1723,8 +1412,7 @@ class _PropertyListingState extends State<PropertyListing>
                           );
                   } else {
                     return Center(
-                      child: Text(
-                          'Oops, nothing found. Try adjusting your filters!'),
+                      child: Text('Oops, nothing found'),
                     );
                   }
                 },

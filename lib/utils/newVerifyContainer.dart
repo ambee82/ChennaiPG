@@ -799,121 +799,139 @@ class _VerifyContainerState extends State<VerifyContainer> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           // Title and status row
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Row(
-                                  children: [
-                                    Text(
-                                      widget.verification.verification!.property!.propertyName!.length > 12
-                                          ? '${widget.verification.verification!.property!.propertyName!.substring(0, 12)}...'
-                                          : '${widget.verification.verification!.property!.propertyName}',
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 14,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    SizedBox(width: 4),
-                                     widget.verification.verification!.property!.category=='Home'?
-                                    SvgPicture.asset(
-                                      'assets/home.svg',
-                                      height: 20,
-                                      width: 20,
-                                    )
-                                    : widget.verification.verification!.property!.category=='Commercial'?
-                                     SvgPicture.asset(
-                                      'assets/Commercial_Icon_before_selection.svg',
-                                      height: 20,
-                                      width: 20,
-                                    ): SvgPicture.asset(
-                                      'assets/PG_Icon_before_selection.svg',
-                                      height: 20,
-                                      width: 20,
-                                    )
-                                  ],
-                                ),
-                              ),
-                            
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 5, vertical: 8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                      color: AppColors.secondary_color),
-                                  color: Colors.white,
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    CircleAvatar(
-                                      radius: 5,
-                                      backgroundColor: getStatusColor(widget
-                                          .verification.verification!.status!),
-                                    ),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      '${getStatus(widget.verification.verification!.status!)}',
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 12,
-                                        color: Color(0XFF333333),
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              //SizedBox(width: MediaQuery.sizeOf(context).width * 0.05,),
-                              
-                                Container(height: 40,width: 30,
-                                  //color: Colors.amber,
-                                  child: Transform.scale(
-                                    scale: 0.9,
-                                    child: PopupMenuButton<String>(
-                                      position: PopupMenuPosition.under,
-                                      padding: EdgeInsets.all(0),
-                                      surfaceTintColor: Colors.white,
-                                      onSelected: (value) async {
-                                        if (value == "Delete") {
-                                          ////////
-                                          // _showDeleteConfirmationDialog(context);
-                                          widget.onDelete!();
-                                        }
-                                      },
-                                      icon: Icon(
-                                        Icons.more_vert,
-                                        color: Color(0XFF9291A3),
-                                      ),
-                                      itemBuilder: (context) {
-                                        return [
-                                          PopupMenuItem<String>(
-                                            value: 'Delete',
-                                            child: Container(
-                                              padding: EdgeInsets.only(left: 8),
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Icon(Icons.delete),
-                                                  SizedBox(
-                                                    width: 5,
-                                                  ),
-                                                  Text('Delete')
-                                                ],
-                                              ),
-                                            ),
-                                            padding: EdgeInsets.all(0),
-                                          ),
-                                        ];
-                                      },
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
+Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  crossAxisAlignment: CrossAxisAlignment.center,
+  children: [
+    // Property name and category icon - takes available space
+    SizedBox(
+      width: MediaQuery.of(context).size.width * 0.35,
+      child: Row(
+        children: [
+          Flexible(
+            child: Text(
+              '${widget.verification.verification!.property!.propertyName}',
+              style: GoogleFonts.nunito(
+                fontSize: 14,
+                color: Colors.black,
+                fontWeight: FontWeight.w600,
+              ),
+              //softWrap: false, // Prevent wrapping
+            ),
+          ),
+          SizedBox(width: 4),
+          // Category icon - fixed size
+          if (widget.verification.verification!.property!.category == 'Home')
+            SvgPicture.asset(
+              'assets/home.svg',
+              height: 20,
+              width: 20,
+            )
+          else if (widget.verification.verification!.property!.category == 'Commercial')
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: AppColors.secondary_color),
+              ),
+              child: SvgPicture.asset(
+                'assets/Commercial_Icon_before_selection.svg',
+                height: 20,
+                width: 20,
+              ),
+            )
+          else
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: AppColors.secondary_color),
+              ),
+              child: SvgPicture.asset(
+                'assets/PG_Icon_before_selection.svg',
+                height: 20,
+                width: 20,
+              ),
+            ),
+        ],
+      ),
+    ),
+
+    // Status and menu button - fixed width content
+    Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Status indicator - will shrink if needed
+        Container(
+          constraints: BoxConstraints(maxWidth: 120), // Prevent excessive growth
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: AppColors.secondary_color),
+            color: Colors.white,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleAvatar(
+                radius: 5,
+                backgroundColor: getStatusColor(
+                    widget.verification.verification!.status!),
+              ),
+              SizedBox(width: 4),
+              Text(
+                '${getStatus(widget.verification.verification!.status!)}',
+                style: GoogleFonts.nunito(
+                  fontSize: 12,
+                  color: Color(0XFF333333),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ),
+        
+        SizedBox(width: 4),
+        
+        // Menu button - fixed size
+        SizedBox(
+          width: 30,
+          child: PopupMenuButton<String>(
+            position: PopupMenuPosition.under,
+            padding: EdgeInsets.zero,
+            surfaceTintColor: Colors.white,
+            onSelected: (value) async {
+              if (value == "Delete") {
+                widget.onDelete!();
+              }
+            },
+            icon: Icon(
+              Icons.more_vert,
+              color: Color(0XFF9291A3),
+              size: 20,
+            ),
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(
+                value: 'Delete',
+                child: Container(
+                  padding: EdgeInsets.only(left: 8),
+                  child: Row(
+                    children: [
+                      Icon(Icons.delete, size: 18),
+                      SizedBox(width: 5),
+                      Text('Delete')
+                    ],
+                  ),
+                ),
+                padding: EdgeInsets.all(0),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  ],
+),
                           //const SizedBox(height: 4),
                       
                           // Location
@@ -1316,10 +1334,11 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                             ),
                                                                           ),
                                                                         ),
-                                                                        Align(
-                                                                            alignment:
-                                                                                Alignment.centerRight,
-                                                                            child: Text("${formatDateTime(data.senderdate!)}", style: AppTextStyles.senderdateText)),
+                                                                        // Align(
+                                                                        //     alignment:
+                                                                        //         Alignment.centerRight,
+                                                                        //     child: Text("${formatDateTime(data.senderdate!)}", style: AppTextStyles.senderdateText)),
+                                                                        
                                                                         if (data
                                                                             .answer!
                                                                             .isNotEmpty)
@@ -1345,12 +1364,14 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                        if (data
-                                                                            .answer!
-                                                                            .isNotEmpty)
-                                                                          Text(
-                                                                              "${formatDateTime(data.receiverdate!)}",
-                                                                              style: AppTextStyles.senderdateText),
+                                                                           SizedBox(
+                                                                              height: 10),
+                                                                        // if (data
+                                                                        //     .answer!
+                                                                        //     .isNotEmpty)
+                                                                        //   Text(
+                                                                        //       "${formatDateTime(data.receiverdate!)}",
+                                                                        //       style: AppTextStyles.senderdateText),
                                                                         // if (data
                                                                         //     .answer!
                                                                         //     .isNotEmpty)
@@ -1422,11 +1443,10 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                       ? "You’ve rejected this tenant."
                                       : 'Your profile is rejected by owner',
                                   style: GoogleFonts.nunito(
-                                    fontSize: 12.0,
-                                    color: Color(0XFF000000),
-                                    fontWeight: FontWeight.bold,
-                                    //decoration: TextDecoration.underline,
-                                  ),
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 12,
+                                          color: Colors.black,
+                                        ),
                                 ),
                               ),
                               GestureDetector(
@@ -1501,7 +1521,7 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                   Flexible(
                                     child: RichText(
                                       text: TextSpan(
-                                        style: const TextStyle(
+                                        style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 10,
                                           color: Colors.black,
@@ -1557,10 +1577,11 @@ class _VerifyContainerState extends State<VerifyContainer> {
                             child: Text(
                               maxLines: 2,
                               'Respond to the query to get owner’s contact info.',
-                              style: TextStyle(
-                                //fontWeight: FontWeight.w500,
-                                fontSize: 12,
-                              ),
+                              style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 12,
+                                          color: Colors.black,
+                                        ),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -1632,9 +1653,10 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                         maxLines: 2,
                                         'Proceed with Tenancy Enrollment for this verified owner.',
                                         style: GoogleFonts.nunito(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w500,
-                                            color: Colors.black)),
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),),
                                   ),
                                 ),
                               ],
@@ -1812,9 +1834,10 @@ class _VerifyContainerState extends State<VerifyContainer> {
                                         maxLines: 2,
                                         'Proceed with Tenancy Enrollment for this verified tenant.',
                                         style: GoogleFonts.nunito(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w500,
-                                            color: Colors.black)),
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),),
                                   ),
                                 ),
                               ],

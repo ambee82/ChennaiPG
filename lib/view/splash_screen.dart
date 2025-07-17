@@ -223,7 +223,8 @@ class _SpalshState extends State<Spalsh> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
+      body: _showSecondImage == true?
+      Stack(
         fit: StackFit.expand,
         children: [
           Column(
@@ -257,6 +258,7 @@ class _SpalshState extends State<Spalsh> {
               ),
             ],
           ),
+           if (_showSecondImage == true)
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
@@ -289,7 +291,8 @@ class _SpalshState extends State<Spalsh> {
             ),
           ),
         ],
-      ),
+      )
+      :Center(child: CircularProgressIndicator(color: AppColors.secondary_color,)),
     );
   }
 }

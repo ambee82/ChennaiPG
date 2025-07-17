@@ -201,6 +201,7 @@ class _LoginSignupState extends State<LoginSignup> {
     final lastNameIsValid = _controllerLastName.text.isNotEmpty;
     //final dobIsValid = _controllerDOB.text.isNotEmpty;
     final mobileIsValid = _controllerMobile.text.isNotEmpty;
+    String cleanedNumber = _controllerMobile.text.replaceAll(RegExp(r'\D'), '');
     // final emailIsValid = _controllerEmail.text.isNotEmpty;
     // final pincodeIsValid = _controllerPincode.text.isNotEmpty &&
     //     _controllerPincode.text.length == 6;
@@ -243,6 +244,15 @@ class _LoginSignupState extends State<LoginSignup> {
 
       return;
     } 
+
+        
+   else if (cleanedNumber.length != 10) {
+      SnackBarUtils.showErrorSnackBar(
+          context, "Please enter a valid 10-digit mobile number");
+      return ;
+    }
+
+    
     // else if (!emailIsValid) {
     //   SnackBarUtils.showErrorSnackBar(context, "Please enter the email.");
     //   return;

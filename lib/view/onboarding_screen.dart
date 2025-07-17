@@ -135,7 +135,7 @@ class _OnBoardingState extends State<OnBoarding> {
                               style: GoogleFonts.nunito(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.black,
+                                color: AppColors.secondary_color,
                               ),
                             ),
                           ),

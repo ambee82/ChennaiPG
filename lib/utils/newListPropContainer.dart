@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_connect/http/src/utils/utils.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -26,8 +27,8 @@ class NewListPropContainer extends StatefulWidget {
   Function()? verification;
   final String buttonValue, propertyName, bedrooms, bathrooms;
   final String? bhkType, nearByPlaceName;
-  final int selectedTab,  furinishing;
-  final String category,rating;
+  final int selectedTab, furinishing;
+  final String category, rating;
   NewListPropContainer(
       {super.key,
       required this.isEnroll,
@@ -51,7 +52,8 @@ class NewListPropContainer extends StatefulWidget {
       required this.bedrooms,
       required this.bathrooms,
       required this.rating,
-      required this.furinishing, required this.category});
+      required this.furinishing,
+      required this.category});
 
   @override
   State<NewListPropContainer> createState() => _NewListPropContainerState();
@@ -293,7 +295,8 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
 
                 // Below Image: Price + Rating
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8.0,vertical: 5),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -305,17 +308,19 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                               children: [
                                 TextSpan(
                                   text: "₹${widget.rent}",
-                                  style: TextStyle(
-                                      color: Colors.orange,
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold),
+                                  style: GoogleFonts.nunito(
+                                    color: Colors.orange,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
                                 TextSpan(
                                   text: '/ Month',
-                                  style: TextStyle(
-                                      color: Colors.black54,
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.normal),
+                                  style: GoogleFonts.nunito(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.black54,
+                                  ),
                                 ),
                               ],
                             ),
@@ -324,11 +329,16 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              widget.selectedTab == 1 && widget.bhkType != null && widget.bhkType != "" ?
                               Text(
-                                '${widget.selectedTab == 1 && widget.bhkType != null && widget.bhkType != "" ? widget.bhkType! : ""} ',
+                                '${widget.bhkType!} ',
                                 overflow: TextOverflow.clip,
-                                style: AppTextStyles.properptyName,
-                              ),
+                                style: GoogleFonts.nunito(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.black,
+                                ),
+                              ):SizedBox.shrink(),
                               Text(
                                 widget.selectedTab == 3
                                     ? "${widget.shortNmae}"
@@ -339,11 +349,11 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                             ],
                           ),
                           // Property Name
-                          widget.selectedTab == 1
+                          widget.selectedTab != 3
                               ? Text(
                                   '${widget.propertyName}',
-                                  style: TextStyle(
-                                      fontSize: 16,
+                                  style: GoogleFonts.nunito(
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w600),
                                 )
                               : SizedBox.shrink(),
@@ -356,42 +366,22 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                               child: Text(
                                 '${widget.fullAddress}',
                                 overflow: TextOverflow.clip,
-                                style: TextStyle(
+                                style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w500,
                                     fontSize: 14, color: Colors.grey[700]),
                               ),
                             ),
                           ),
                           // SizedBox(height: 2),
-                          widget.selectedTab == 3
-                              ? SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.55,
-                                  child: RichText(
-                                    overflow: TextOverflow.ellipsis,
-                                    text: TextSpan(
-                                      style: AppTextStyles.propertySize,
-                                      children: [
-                                        TextSpan(
-                                          text: 'Room type: ',
-                                          style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors
-                                                  .black), // Make "Room type:" bold
-                                        ),
-                                        TextSpan(
-                                          text: widget.propertySize,
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                )
-                              : Text(
+                          widget.selectedTab != 3?
+                          Text(
                                   '${widget.propertySize.replaceAll("sqft", "Sq.ft")}',
-                                  style: TextStyle(
-                                    fontSize: 14,
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 12,
                                     color: Colors.grey[700],
                                   ),
-                                ),
+                                ):SizedBox.shrink() ,
 
                           // Size
                         ],
@@ -407,8 +397,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                               borderRadius: BorderRadius.circular(10),
                               color: Colors.white,
                               border: Border(
-                                top: BorderSide(
-                                    color: AppColors.primary_color),
+                                top: BorderSide(color: AppColors.primary_color),
                                 left: BorderSide(
                                   color: AppColors.primary_color,
                                   width: 1.0,
@@ -431,18 +420,17 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: List.generate(5, (index) {
                                     double rating = 0.0;
-                      
+
                                     if (widget.maintainanceAmt != null) {
                                       try {
-                                        rating = double.parse(widget
-                                            .maintainanceAmt
-                                            .toString());
+                                        rating = double.parse(
+                                            widget.maintainanceAmt.toString());
                                       } catch (e) {
                                         rating =
                                             0.0; // fallback if parsing fails
                                       }
                                     }
-                      
+
                                     if (rating == 0) {
                                       return Icon(
                                         Icons.star_border,
@@ -475,17 +463,18 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                   TextSpan(
                                     children: [
                                       TextSpan(
-                                        text: 'Rated by ',
-                                        style: TextStyle(
+                                        text: widget.userrCount!=0  ?'Rated by ' : 'Not rated yet',
+                                        style: GoogleFonts.nunito(
                                             fontSize: 12,
-                                            color: Colors.black87),
+                                            color: Colors.black87,
+                                            fontWeight: FontWeight.w500),
                                       ),
                                       TextSpan(
-                                        text: '${widget.userrCount} people',
-                                        style: TextStyle(
+                                        text: widget.userrCount!=0  ?'${widget.userrCount} people' : '',
+                                        style: GoogleFonts.nunito(
                                           fontSize: 12,
                                           color: Colors.black,
-                                          fontWeight: FontWeight.bold,
+                                          fontWeight: FontWeight.w600,
                                         ),
                                       ),
                                     ],
@@ -501,24 +490,27 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                             children: [
                               // Features Row
                               Row(
-                                mainAxisAlignment:widget.selectedTab == 2 ? MainAxisAlignment.center : MainAxisAlignment.start,
+                                mainAxisAlignment: widget.selectedTab == 2
+                                    ? MainAxisAlignment.center
+                                    : MainAxisAlignment.start,
                                 children: [
-                                   widget.selectedTab == 1?
-                                  FeatureCard1(
-                                    title: 'Bed rooms',
-                                      icon: 'assets/bed.svg',
-                                      label: '${widget.bedrooms}'):SizedBox.shrink(),
+                                  widget.selectedTab == 1
+                                      ? FeatureCard1(
+                                          title: 'Bed rooms',
+                                          icon: 'assets/bed.svg',
+                                          label: '${widget.bedrooms}')
+                                      : SizedBox.shrink(),
                                   SizedBox(
                                     width: 4,
                                   ),
-                                //  if( widget.selectedTab == 2)
-                                //   FeatureCard(
-                                //       icon: Icons.bathtub,
-                                //       label: '${widget.bathrooms}'),
+                                  //  if( widget.selectedTab == 2)
+                                  //   FeatureCard(
+                                  //       icon: Icons.bathtub,
+                                  //       label: '${widget.bathrooms}'),
                                   // SizedBox(
                                   //   width: 3,
                                   // ),
-                                  widget.category=='PG'
+                                  widget.category == 'PG'
                                       ? SizedBox.shrink()
                                       : FeatureCard(
                                           icon: 'assets/furniching.svg',
@@ -533,9 +525,39 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                           )
                         ],
                       ),
+                      
                     ],
                   ),
                 ),
+
+                 widget.selectedTab == 3
+                              ? Padding(
+                                padding: const EdgeInsets.only(left: 8,bottom: 4),
+                                child: SizedBox(
+                                  //color: Colors.amber,
+                                    width:
+                                       MediaQuery.of(context).size.width * 0.94,
+                                    child: RichText(
+                                      overflow: TextOverflow.ellipsis,
+                                      text: TextSpan(
+                                        style: AppTextStyles.propertySize,
+                                        children: [
+                                          TextSpan(
+                                            text: 'Room type: ',
+                                            style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors
+                                                    .black), // Make "Room type:" bold
+                                          ),
+                                          TextSpan(
+                                            text: widget.propertySize,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                              )
+                              :SizedBox.shrink()
               ],
             ),
           ),
@@ -807,7 +829,7 @@ class FeatureCard extends StatelessWidget {
   final String icon;
   final String label;
   final String? title;
-  const FeatureCard({required this.icon, required this.label,this.title});
+  const FeatureCard({required this.icon, required this.label, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -826,23 +848,22 @@ class FeatureCard extends StatelessWidget {
                   color: Colors.black,
                   fontWeight: FontWeight.bold)),
           SizedBox(width: 4),
-           SvgPicture.asset(
-                      icon,
-                      height: 20,
-                      width: 20,
-                    ),
+          SvgPicture.asset(
+            icon,
+            height: 20,
+            width: 20,
+          ),
         ],
       ),
     );
   }
 }
 
-
 class FeatureCard1 extends StatelessWidget {
   final String icon;
   final String label;
   final String? title;
-  const FeatureCard1({required this.icon, required this.label,this.title});
+  const FeatureCard1({required this.icon, required this.label, this.title});
 
   @override
   Widget build(BuildContext context) {
@@ -862,11 +883,11 @@ class FeatureCard1 extends StatelessWidget {
                   color: Colors.black,
                   fontWeight: FontWeight.bold)),
           SizedBox(width: 4),
-           SvgPicture.asset(
-                      icon,
-                      height: 20,
-                      width: 20,
-                    ),
+          SvgPicture.asset(
+            icon,
+            height: 20,
+            width: 20,
+          ),
         ],
       ),
     );

@@ -138,6 +138,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
   late Verification tenantRatingPaymentData;
 
+  String ? planName;
 
   int? role;
   @override
@@ -347,6 +348,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
     await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+    
   }
   // Future<void> getVerificationLists(int navigatevalue, int tabvalue) async {
   //   setState(() {
@@ -695,6 +697,7 @@ Future<Verificationlist> getEnrollmentList() async {
      isLogggedin = prefs.getBool('isLoggedIn') ?? false;
       String? user_details = prefs.getString('user_details') ?? '';
        role = await getUserRole();
+       planName = prefs.getString("planName") ?? "";
     if (verificationString != null) {
       verificationCount = jsonDecode(verificationString);
     }
@@ -757,9 +760,8 @@ Future<Verificationlist> getEnrollmentList() async {
                                   horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(6),
-                                color: Color(0XFFFFE1C9),
-                                border: Border.all(
-                                    color: Color(0XFF4C2C17), width: 1),
+                               color:  planName == 'Basic' ? Color(0XFFFFE1C9) :  planName == 'Plus' ? Color(0XFFF4F4F4) : Color(0XFFFFF3CF),
+                                  border: Border.all(color:  planName == 'Basic' ? Color(0XFF4C2C17) :  planName == 'Plus' ? Color(0XFF5B5B5B) : Color(0XFFE8B33E), ),
                               ),
                               child: Column(
                                 children: [
@@ -769,15 +771,16 @@ Future<Verificationlist> getEnrollmentList() async {
                                         height: 20,
                                         'assets/Verification_icon_before_hover_V2.svg',
                                         fit: BoxFit.cover,
+                                         color: planName == 'Basic' ? Color(0XFFAC612D) :  planName == 'Plus' ? Color(0XFF5F5F5F) : Color(0XFFD6A333),
                                       ),
                                       SizedBox(width: 4),
                                       Text(
                                           "Verification limit : ${verificationCount['verificationRemainingCount'] ?? '0'} / ${verificationCount['verificationTotalCount'] ?? '0'}",
                                           style: GoogleFonts.nunito(
-                                            fontSize: 12.px,
-                                            fontWeight: FontWeight.w500,
-                                            color: Color(0XFF472813),
-                                          ))
+    fontSize: 14.px,
+    fontWeight: FontWeight.w500,
+    color: planName == 'Basic' ? Color(0XFF472813) :  planName == 'Plus' ? Color(0XFF333333) : Color(0XFF705210),
+  ))
                                     ],
                                   ), // Replace with your icon
                                   //  SizedBox(height: 4),
@@ -1238,6 +1241,8 @@ Future<Verificationlist> getEnrollmentList() async {
                                                   '');
                                           return; // Exit early
                                         } else {
+                                          if(verificationItem
+                                              .verification!.resubmitcount !=4){
                                           var status;
                                           String? reason =
                                               await _showRejectionReasonDialog(
@@ -1252,17 +1257,44 @@ Future<Verificationlist> getEnrollmentList() async {
                                               tabIndex,
                                             );
                                             if (status == 200) {
-                                              // showModalBottomSheet(
-                                              //   enableDrag: false,
-                                              //   context: context,
-                                              //   builder: (context) =>
-                                              //       SubmittedModel(
-                                              //     type: 1,
-                                              //     tabIndex: tabIndex,
-                                              //   ),
-                                              // );
                                             }
                                           }
+                                        }
+                                        else{
+                                           showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      Future.delayed(Duration(seconds: 5), () {
+        if (Navigator.canPop(context)) {
+          Navigator.of(context).pop();
+        }
+      });
+
+      return AlertDialog(
+        contentPadding: EdgeInsets.only(top: 10, right: 10, left: 20, bottom: 20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        titlePadding: EdgeInsets.zero,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SizedBox(width: 1), // empty space to push the icon to the right
+            IconButton(
+              icon: Icon(Icons.close),
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ],
+        ),
+        content: Text(
+          "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
+          style: TextStyle(fontSize: 16),
+        ),
+      );
+    },
+  );
+                                        }
                                         }
                                       },
                                       onRejectPermanently: () async {
@@ -1760,7 +1792,7 @@ Future<Verificationlist> getEnrollmentList() async {
                                           context: context,
                                           title: 'Confirm Delete',
                                           content:
-                                              'Are you sure you want to delete this item?',
+                                              'Are you sure you want to delete this verification request?',
                                           onDelete: () async {
                                             // Your delete logic here
                                             deleteVerification(
@@ -2444,13 +2476,14 @@ Future<Verificationlist> getEnrollmentList() async {
                     height: 50,
                     width: 100,
                     decoration: BoxDecoration(
-                        color: AppColors.primary_color,
+                        //color: Colors.white,
+                        border: Border.all(color: Color(0XFF0024A5),width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'QR Code',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Colors.white),
+                            fontWeight: FontWeight.w500, color: Color(0XFF0024A5),fontSize: 16),
                       ),
                     ),
                   ),
@@ -2464,13 +2497,14 @@ Future<Verificationlist> getEnrollmentList() async {
                     height: 50,
                     width: 100,
                     decoration: BoxDecoration(
-                        color: AppColors.secondary_color,
+                       // color: AppColors.secondary_color,
+                         border: Border.all(color: Color(0XFF0024A5),width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
-                        'Form Type',
+                        'Form',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Colors.white),
+                            fontWeight: FontWeight.w500, color: Color(0XFF0024A5),fontSize: 16),
                       ),
                     ),
                   ),
@@ -2600,9 +2634,9 @@ Widget _buildAutoCategory(
                               if (ratingPaymentStatus == false) {
                                 showPaymentConfirmationDialog(
                                   context: context,
-                                  title: 'Profile Setup Incomplete',
+                                  title: 'Access Tenant Reviews',
                                   content:
-                                      'Please complete your profile to continue',
+                                      'To view this tenant\'s past rental reviews, please purchase rating access for ₹49.',
                                   onAccountSetup: () async {
                                     loadingStates = true;
                                     _handlePayment(tenantRatingData);
@@ -2869,26 +2903,57 @@ List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
             style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
           ), // Text(content,),
           actions: <Widget>[
-            InkWell(
-              onTap: () {
-                Navigator.of(context).pop(); // Close the dialog
-                onAccountSetup(); // Call the onDelete callback
-              },
-              child: Container(
-                height: 50,
-                width: 150,
-                decoration: BoxDecoration(
-                    color: AppColors.secondary_color,
-                    borderRadius: BorderRadius.circular(8)),
-                child: Center(
-                  child: Text(
-                    'Pay with Wallet',
-                    style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w500, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
+             Row(
+               children: [
+                 Expanded(
+                   child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop(); // Close the dialog
+                      //onAccountSetup(); // Call the onDelete callback
+                    },
+                    child: Container(
+                      height: 50,
+                     // width: 150,
+                      decoration: BoxDecoration(
+                         // color: AppColors.secondary_color,
+                         border: Border.all(color: AppColors.secondary_color),
+                          borderRadius: BorderRadius.circular(8)),
+                      child: Center(
+                        child: Text(
+                          'Later',
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500, color: AppColors.secondary_color),
+                        ),
+                      ),
+                    ),
+                               ),
+                 ),
+                 SizedBox(width: 8,),
+                                         Expanded(
+                                           child: InkWell(
+                                                         onTap: () {
+                                                           Navigator.of(context).pop(); // Close the dialog
+                                                           onAccountSetup(); // Call the onDelete callback
+                                                         },
+                                                         child: Container(
+                                                           height: 50,
+                                                          // width: 150,
+                                                           decoration: BoxDecoration(
+                                                               color: AppColors.secondary_color,
+                                                               borderRadius: BorderRadius.circular(8)),
+                                                           child: Center(
+                                                             child: Text(
+                                                               'Buy Now',
+                                                               style: GoogleFonts.nunito(
+                                                                   fontWeight: FontWeight.w500, color: Colors.white),
+                                                             ),
+                                                           ),
+                                                         ),
+                                                       ),
+                                         ),
+               ],
+             ),
+
           ],
         );
       },
@@ -3225,7 +3290,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                   width: MediaQuery.of(context).size.width * 0.75,
                   child: Text(
                       widget.type == 0
-                          ? "Note : Tenants can now view your contact details!"
+                          ? "Note : Tenants can now view your contact details and exact property address."
                           : "Check 'My Verifications' to manage pending verifications.",
                       textAlign: TextAlign.center,
                       style: AppTextStyles.paragraph14Black),
@@ -3300,35 +3365,7 @@ class RejectConfirmationModal extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.pop(context);
-                      onReject();
-                    },
-                    child: Container(
-                      // width: ,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 5, vertical: 15),
-                      decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.primary_color)),
-                      child: Center(
-                        child: Text(
-                          "Ask a Question",
-                          style: GoogleFonts.nunito(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.primary_color),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(
-                  width: 5,
-                ),
-                Expanded(
+                    Expanded(
                   child: InkWell(
                     onTap: () {
                       Navigator.pop(context);
@@ -3342,18 +3379,53 @@ class RejectConfirmationModal extends StatelessWidget {
                       padding:
                           EdgeInsets.symmetric(horizontal: 5, vertical: 15),
                       decoration: BoxDecoration(
-                          color: AppColors.primary_color,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: AppColors.primary_color)),
+                          border: Border.all(color: AppColors.secondary_color)),
                       child: Center(
                         child: Text(
                           "Reject Request",
-                          style: AppTextStyles.buttonWhite16Bold,
+                          style: GoogleFonts.nunito(
+    fontSize: 16,
+    color: AppColors.secondary_color,
+    fontWeight: FontWeight.w700,
+  ),
                         ),
                       ),
                     ),
                   ),
-                )
+                ),
+                SizedBox(
+                  width: 5,
+                ),
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.pop(context);
+                      onReject();
+                    },
+                    child: Container(
+                      // width: ,
+                      padding:
+                          EdgeInsets.symmetric(horizontal: 5, vertical: 15),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: AppColors.secondary_color,),
+                          //border: Border.all(color: AppColors.primary_color)),
+                      child: Center(
+                        child: Text(
+                          "Ask a Question",
+                          style: GoogleFonts.nunito(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                
+            
               ],
             ),
           )

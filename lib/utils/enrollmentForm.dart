@@ -259,6 +259,19 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                             SizedBox(
                               height: 10,
                             ),
+                            Text(
+                                "Tenancy Enrollment",
+                                softWrap: true,
+                                overflow: TextOverflow.ellipsis,
+                                style: GoogleFonts.nunito(
+    fontWeight: FontWeight.w600,
+    fontSize: 18,
+    color: Colors.black,
+  ),
+                              ),
+                               SizedBox(
+                              height: 7,
+                            ),
                             SizedBox(
                               width: 200,
                               child: Text(
@@ -311,7 +324,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       child: Row(
                         children: [
                           Text(
-                            "Tenancy Enrollment start date",
+                            "Start date",
                             style: AppTextStyles.depositText,
                           ),
                           Text(
@@ -356,7 +369,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       child: Row(
                         children: [
                           Text(
-                            "Tenancy Enrollment end date",
+                            "End date",
                             style: AppTextStyles.depositText,
                           ),
                           Text(
@@ -480,7 +493,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       child: Padding(
                         padding: const EdgeInsets.only(left: 12),
                         child: Text(
-                          'Resubmit reason (if any)',
+                          'Answer Query',
                           style: AppTextStyles.depositText,
                         ),
                       ),

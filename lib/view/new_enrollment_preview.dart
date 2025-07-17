@@ -302,16 +302,9 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                       "${formatDateString(widget.previewDetails.data!.enrollmentdetails!.endDate!)}",
                 ),
 
-                SizedBox(height: 50),
-              ],
-            ),
-          ),
-          
-          Positioned(
-            bottom: 0,
-            right: 0,
-            left: 0,
-            child: Container(
+                SizedBox(height: 15),
+
+                Container(
               height: 60,
               //width: MediaQuery.of(context).size.width * 0.9,
               child: Row(
@@ -361,7 +354,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                             horizontal: MediaQuery.sizeOf(context).width * 0.12,
                             vertical: MediaQuery.sizeOf(context).height * 0.015),
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(topLeft: Radius.circular(12.0),),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             color: Colors.white,
                             border: Border.all(color: AppColors.secondary_color,width: 1.5),),
                         child: Center(
@@ -369,18 +362,14 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                             'Cancel',
                             style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w500,
-                                fontSize: 20.px,
+                                fontSize: 18.px,
                                 color: AppColors.secondary_color),
                           ),
                         ),
                       ),
                     ),
                   ),
-                  // Container(
-                  //   height: 40,
-                  //   width: 2.0,
-                  //   color: Colors.white,
-                  // ),
+                  SizedBox(width: 8),
                   Expanded(
                     child: InkWell(
                       onTap: () async {
@@ -504,14 +493,14 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                             vertical: MediaQuery.sizeOf(context).height * 0.015),
                         decoration: BoxDecoration(
                           color: AppColors.secondary_color,
-                            borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
+                            borderRadius: BorderRadius.all(Radius.circular(12)),
                             border: Border.all(color: AppColors.secondary_color)),
                         child: Center(
                           child: Text(
                             widget.userType == 0 ? "Submit" : 'Submit',
                             style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w500,
-                                fontSize: 20.px,
+                                fontSize: 18.px,
                                 color: Colors.white),
                           ),
                         ),
@@ -521,7 +510,220 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 ],
               ),
             ),
+              ],
+            ),
           ),
+          
+          // Positioned(
+          //   bottom: 0,
+          //   right: 0,
+          //   left: 0,
+          //   child: Container(
+          //     height: 60,
+          //     //width: MediaQuery.of(context).size.width * 0.9,
+          //     child: Row(
+          //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+          //       children: [
+          //         Expanded(
+          //           child: InkWell(
+          //             onTap: () async {
+          //                showDialog(
+          //                   barrierDismissible: false,
+          //                   context: context,
+          //                   builder: (context) {
+          //                     return CustomDialogBox(
+          //                         isRegister: false,
+          //                         title1: 'Do you want to close this form?',
+          //                         title2: "",
+          //                         subtitle:
+          //                             "Note: Manual punching can be available only for tutor",
+          //                         btnName: "No",
+          //                         onTap: () async {
+          //                              print("qqqqqqqqqqqqqqqq3");
+          //                           Navigator.pop(context);
+          //                         },
+          //                         icon: const Icon(
+          //                           Icons.info,
+          //                           color: Colors.white,
+          //                         ),
+          //                         btnName2: 'Yes',
+          //                         onTap2: () {
+          //                            // Step 1: Close the dialog
+          //                           Navigator.of(context).pop(); // closes dialog
+                    
+          //                           // Step 2: Close BottomSheet 2 (NewEnrollmentPreview)
+          //                           Navigator.of(context)
+          //                               .pop(); // closes bottom sheet 2
+                    
+          //                           // Step 3: Close BottomSheet 1 (EnrollmentForm)
+          //                           Navigator.of(context)
+          //                               .pop(); // closes bottom sheet 1
+          //                         },
+          //                         color: AppColors.secondary_color,
+          //                         singleBtn: false);
+          //                   });
+          //             },
+          //             child: Container(
+          //               padding: EdgeInsets.symmetric(
+          //                   horizontal: MediaQuery.sizeOf(context).width * 0.12,
+          //                   vertical: MediaQuery.sizeOf(context).height * 0.015),
+          //               decoration: BoxDecoration(
+          //                   borderRadius: BorderRadius.only(topLeft: Radius.circular(12.0),),
+          //                   color: Colors.white,
+          //                   border: Border.all(color: AppColors.secondary_color,width: 1.5),),
+          //               child: Center(
+          //                 child: Text(
+          //                   'Cancel',
+          //                   style: GoogleFonts.nunito(
+          //                       fontWeight: FontWeight.w500,
+          //                       fontSize: 20.px,
+          //                       color: AppColors.secondary_color),
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //         Expanded(
+          //           child: InkWell(
+          //             onTap: () async {
+          //                                     if (widget.userType == 0) {
+          //                 int gettedValue =
+          //                     await WebService.submitOwnerEnrollment(
+          //                         context,
+          //                         enrollmentPreview!.enrollmentdetails!.id!,
+          //                         widget.isResubmit != null
+          //                             ? widget.isResubmit
+          //                             : false);
+          //                 if (gettedValue == 200) {
+          //                   await WebService.onGenerateCodeOwner(
+          //                           context,
+          //                           enrollmentPreview!.enrollmentdetails!.id!,
+          //                           false,
+          //                           true,1)
+          //                       .then((value) {
+          //                     if (value == 200) {
+          //                       showModalBottomSheet(
+          //                           // useRootNavigator: true,
+          //                           barrierColor: Colors.black.withOpacity(.8),
+          //                           context: context,
+          //                           enableDrag: false,
+          //                           isDismissible: false,
+          //                           // showDragHandle: false,
+                    
+          //                           shape: const RoundedRectangleBorder(
+          //                             borderRadius: BorderRadius.vertical(
+          //                                 top: Radius.circular(
+          //                                     8.0)), // Set border radius
+          //                           ),
+          //                           builder: (context) {
+          //                             // ignore: deprecated_member_use
+          //                             return WillPopScope(
+          //                               onWillPop: () async {
+          //                                 // Returning false to prevent the bottom sheet from closing
+          //                                 return false;
+          //                               },
+          //                               child: SubmittedModel(
+          //                                 isVerify: false,
+          //                                 userType: 0,
+          //                                 onRefrence: widget.onRefrence,
+          //                               ),
+          //                             );
+          //                           });
+          //                     }
+          //                   });
+          //                 }
+          //               } else {
+          //                 await WebService.submitEnrollment(
+          //                         context,
+          //                         enrollmentPreview!.enrollmentdetails!.id!,
+          //                         widget.isResubmit != null
+          //                             ? widget.isResubmit
+          //                             : false)
+          //                     .then((value) async {
+          //                   SharedPreferences prefs =
+          //                       await SharedPreferences.getInstance();
+          //                   if (value == 200) {
+          //                     if (widget.qrFlow != null && widget.qrFlow!) {
+          //                       //  print("enrollmentId===>${ enrollmentPreview!.enrollmentdetails!.id!}");
+          //                       String? dummyCode =
+          //                           prefs.getString("acceptance_code");
+          //                       int statuscode =
+          //                           await WebService.submitAcceptanceCode(
+          //                               context,
+          //                               enrollmentPreview!.enrollmentdetails!.id!,
+          //                               dummyCode!);
+          //                       if (statuscode == 200) {
+          //                         Navigator.pop(context);
+                    
+          //                         showModalBottomSheet(
+          //                             // useRootNavigator: true,
+          //                             barrierColor: Colors.black.withOpacity(0.8),
+          //                             context: context,
+          //                             isScrollControlled: true,
+          //                             isDismissible: false,
+          //                             enableDrag: false,
+          //                             shape: const RoundedRectangleBorder(
+          //                               borderRadius: BorderRadius.vertical(
+          //                                   top: Radius.circular(
+          //                                       0.0)), // Set border radius
+          //                             ),
+          //                             builder: (BuildContext context) {
+          //                               return EnrollSuccessPopUp(
+          //                                 userType: 1,
+          //                                 isQR: true,
+          //                               );
+          //                             });
+          //                       }
+          //                     } else
+          //                       showModalBottomSheet(
+          //                           // useRootNavigator: true,
+          //                           barrierColor: Colors.black.withOpacity(.8),
+          //                           context: context,
+          //                           enableDrag: false,
+          //                           isDismissible: false,
+          //                           // showDragHandle: false,
+                    
+          //                           shape: const RoundedRectangleBorder(
+          //                             borderRadius: BorderRadius.vertical(
+          //                                 top: Radius.circular(
+          //                                     8.0)), // Set border radius
+          //                           ),
+          //                           builder: (context) {
+          //                             return SubmittedModel(
+          //                               userType: 1,
+          //                               isVerify: false,
+          //                               // isOwner: true,
+          //                             );
+          //                           });
+          //                     // Navigator.pop(context);
+          //                   }
+          //                 });
+          //               }
+          //             },
+          //             child: Container(
+          //               padding: EdgeInsets.symmetric(
+          //                   horizontal: MediaQuery.sizeOf(context).width * 0.12,
+          //                   vertical: MediaQuery.sizeOf(context).height * 0.015),
+          //               decoration: BoxDecoration(
+          //                 color: AppColors.secondary_color,
+          //                   borderRadius: BorderRadius.only(topRight: Radius.circular(12)),
+          //                   border: Border.all(color: AppColors.secondary_color)),
+          //               child: Center(
+          //                 child: Text(
+          //                   widget.userType == 0 ? "Submit" : 'Submit',
+          //                   style: GoogleFonts.nunito(
+          //                       fontWeight: FontWeight.w500,
+          //                       fontSize: 20.px,
+          //                       color: Colors.white),
+          //                 ),
+          //               ),
+          //             ),
+          //           ),
+          //         ),
+          //       ],
+          //     ),
+          //   ),
+          // ),
          
           Positioned(
               top: 5,

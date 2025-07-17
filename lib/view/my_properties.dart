@@ -169,7 +169,7 @@ class _MyPropertiesState extends State<MyProperties>
                           horizontal: 20,
                         ),
                         child: Text(
-                          'My properties',
+                          'My Properties',
                           textScaler: TextScaler.linear(1.4),
                           style: AppTextStyles.propertySize,
                         ),
@@ -467,9 +467,9 @@ class _MyPropertiesState extends State<MyProperties>
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children:home. resubmitInfoList != null && home.resubmitInfoList!.isNotEmpty
-                ? home.resubmitInfoList!.map((info) {
-                    return Padding(
+            children:
+            [
+             Padding(
                       padding: const EdgeInsets.only(bottom: 8.0),
                       child: Text(
                        home.reason!,
@@ -479,18 +479,32 @@ class _MyPropertiesState extends State<MyProperties>
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                    );
-                  }).toList()
-                : [
-                    Text(
-                      "No rejection reason available.",
-                      style: GoogleFonts.nunito(
-                        color: Colors.black,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
+                    )
+            ]
+            // home. resubmitInfoList != null && home.resubmitInfoList!.isNotEmpty
+            //     ? home.resubmitInfoList!.map((info) {
+                    // return Padding(
+                    //   padding: const EdgeInsets.only(bottom: 8.0),
+                    //   child: Text(
+                    //    home.reason!,
+                    //     style: GoogleFonts.nunito(
+                    //       color: Colors.black,
+                    //       fontSize: 16,
+                    //       fontWeight: FontWeight.w600,
+                    //     ),
+                    //   ),
+                    // );
+            //       }).toList()
+            //     : [
+            //         Text(
+            //           "No rejection reason available.",
+            //           style: GoogleFonts.nunito(
+            //             color: Colors.black,
+            //             fontSize: 16,
+            //             fontWeight: FontWeight.w600,
+            //           ),
+            //         ),
+            //       ],
           ),
         ),
       ),
@@ -600,7 +614,7 @@ class _MyPropertiesState extends State<MyProperties>
                           return CustomDialogBox(
                              isRegister: false,
                             title1: 'Are you sure you want to',
-                            title2: '\nMake this property live?',
+                            title2: '\nmake this property live?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -1083,7 +1097,7 @@ class _MyPropertiesState extends State<MyProperties>
                             ),
                             child: SingleChildScrollView(
                               child: Text(
-                                "${""}",
+                                "${payingGuest.reason}",
                                 style: GoogleFonts.nunito(
                                   color: Colors.black,
                                   fontSize: 16,

@@ -114,18 +114,23 @@ class PropertyMapScreen extends StatelessWidget {
                         const SizedBox(width: 10),
                         Expanded(
                           child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
                                 property["name"],
                                 style: AppTextStyles.heading18BlackBold
                               ),
-                              
-                              Text(
-                                property["type"],
+                              property["type"] == "Home"?
+                               Text(
+                                property["bhkType"],
                                 style: AppTextStyles.wowId()
-                              ),
+                              )
+                              : property["type"] == "Commercial"?
+                              Text(
+                                property["propertyType"],
+                                style: AppTextStyles.wowId()
+                              ):SizedBox.shrink(),
                               Text(
                                 property["sqft"],
                                style: AppTextStyles.wowId()
@@ -145,7 +150,7 @@ class PropertyMapScreen extends StatelessWidget {
                                 text:"₹ ${property["rent"]}",
                                 style: AppTextStyles.rentAmount),
                             TextSpan(
-                                text: '/ month', style: AppTextStyles.perMonth),
+                                text: '/ Month', style: AppTextStyles.perMonth),
                           ],
                         ),
                       ),

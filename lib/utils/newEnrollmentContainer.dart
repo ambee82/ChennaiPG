@@ -124,166 +124,116 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             // Title and status row
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Flexible(
-                                  child: Row(
-                                    children: [
-                                      Text(
-                                        () {
-                                          final property =
-                                              widget.enrollData.property!;
-                                          String fullText = property.category ==
-                                                  "Home"
-                                              ? property.propertyName ?? ""
-                                              : '${property.propertyName} ${property.propertyType?.type ?? ""}';
-
-                                          // Show ellipsis only if length > 12
-                                          return fullText.length > 12
-                                              ? '${fullText.substring(0, 12)}...'
-                                              : fullText;
-                                        }(),
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 14,
-                                          color: Colors.black,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                        overflow: TextOverflow
-                                            .clip, // prevent double ellipsis
-                                      ),
-                                      SizedBox(width: 2),
-                                      widget.enrollData.property!.category=='Home'?
-                                    SvgPicture.asset(
-                                      'assets/home.svg',
-                                      height: 20,
-                                      width: 20,
-                                    )
-                                    : widget.enrollData.property!.category=='Commercial'?
-                                     SvgPicture.asset(
-                                      'assets/Commercial_Icon_before_selection.svg',
-                                      height: 20,
-                                      width: 20,
-                                    ): SvgPicture.asset(
-                                      'assets/PG_Icon_before_selection.svg',
-                                      height: 20,
-                                      width: 20,
-                                    )
-                                    ],
-                                  ),
-                                ),
-                                //const SizedBox(width: 4),
-
-                                //const SizedBox(width: 10),
-                                // Status Chip
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 5, vertical: 8),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                        color: AppColors.secondary_color),
-                                    color: Colors.white,
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      CircleAvatar(
-                                        radius: 5,
-                                        backgroundColor: widget
-                                                    .enrollData.status ==
-                                                1
-                                            //    widget.filterIndex == 0
-                                            ? Colors.grey
-                                            : widget.enrollData.status == 2
-                                                //widget.filterIndex == 1
-                                                ? Colors.green
-                                                : widget.enrollData.status == 3
-                                                    //widget.filterIndex == 2
-                                                    ? const Color(0XFFFFD014)
-                                                    : widget.enrollData
-                                                                .status ==
-                                                            4
-                                                        //widget.filterIndex == 3
-                                                        ? Colors.red
-                                                        : widget.enrollData
-                                                                    .status ==
-                                                                5
-                                                            //widget.filterIndex == 3
-                                                            ? Colors.blue
-                                                            : null,
-                                      ),
-                                      const SizedBox(width: 5),
-                                      Text(
-                                        _getStatusText(
-                                            widget.enrollData.status!),
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 10,
-                                          color: Color(0XFF333333),
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                //SizedBox(width: MediaQuery.sizeOf(context).width * 0.05,),
-                                // if (widget.reSubmitInfo != null &&
-                                //              widget.reSubmitInfo!.isNotEmpty)
-
-                                Container(
-                                  height: 40,
-                                  width: 30,
-                                  child: Transform.scale(
-                                    //scale: 0.8,
-                                    scaleX: 0.9,
-                                    child: Container(
-                                      //color: Colors.amber,
-                                      child: PopupMenuButton<String>(
-                                        position: PopupMenuPosition.under,
-                                        padding: EdgeInsets.all(0),
-                                        surfaceTintColor: Colors.white,
-                                        onSelected: (value) async {
-                                          if (value == "Delete") {
-                                            ////////
-                                            // _showDeleteConfirmationDialog(context);
-                                            widget.onDelete!();
-                                          }
-                                        },
-                                        icon: Icon(
-                                          Icons.more_vert,
-                                          color: Color(0XFF9291A3),
-                                        ),
-                                        itemBuilder: (context) {
-                                          return [
-                                            PopupMenuItem<String>(
-                                              value: 'Delete',
-                                              child: Container(
-                                                padding:
-                                                    EdgeInsets.only(left: 8),
-                                                child: Row(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.start,
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
-                                                  children: [
-                                                    Icon(Icons.delete),
-                                                    SizedBox(
-                                                      width: 5,
-                                                    ),
-                                                    Text('Delete')
-                                                  ],
-                                                ),
-                                              ),
-                                              padding: EdgeInsets.all(0),
-                                            ),
-                                          ];
-                                        },
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                             Row(
+  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  crossAxisAlignment: CrossAxisAlignment.center,
+  children: [
+    // Property name and icon - takes available space
+    SizedBox(
+      width: MediaQuery.of(context).size.width * 0.35,
+      child: Row(
+        children: [
+          Flexible(
+            child: Builder(
+              builder: (context) {
+                final property = widget.enrollData.property!;
+                final fullText = property.category == "Home"
+                    ? property.propertyName ?? ""
+                    : '${property.propertyName} ${property.propertyType?.type ?? ""}';
+                
+                return Text(
+                  fullText,
+                  style: GoogleFonts.nunito(
+                    fontSize: 14,
+                    color: Colors.black,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.fade, // Gentle fade instead of ellipsis
+                );
+              },
+            ),
+          ),
+          SizedBox(width: 4),
+          // Category icon
+          _buildCategoryIcon(widget.enrollData.property!.category),
+        ],
+      ),
+    ),
+    
+    // Status and menu button - fixed width content
+    Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Status indicator
+        Container(
+          constraints: BoxConstraints(maxWidth: 120),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: AppColors.secondary_color),
+            color: Colors.white,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CircleAvatar(
+                radius: 5,
+                backgroundColor: _getStatusColor(widget.enrollData.status!),
+              ),
+              SizedBox(width: 4),
+              Text(
+                _getStatusText(widget.enrollData.status!),
+                style: GoogleFonts.nunito(
+                  fontSize: 10,
+                  color: Color(0XFF333333),
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ],
+          ),
+        ),
+        
+        SizedBox(width: 4),
+        
+        // Menu button
+        SizedBox(
+          width: 30,
+          child: PopupMenuButton<String>(
+            position: PopupMenuPosition.under,
+            padding: EdgeInsets.zero,
+            surfaceTintColor: Colors.white,
+            onSelected: (value) async {
+              if (value == "Delete") {
+                widget.onDelete!();
+              }
+            },
+            icon: Icon(
+              Icons.more_vert,
+              color: Color(0XFF9291A3),
+              size: 20,
+            ),
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(
+                value: 'Delete',
+                child: Padding(
+                  padding: EdgeInsets.only(left: 8),
+                  child: Row(
+                    children: [
+                      Icon(Icons.delete, size: 18),
+                      SizedBox(width: 5),
+                      Text('Delete')
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  ],
+),
                             Text(
                               '${widget.enrollData.property!.location!.area}, ${widget.enrollData.property!.location!.city} ',
                               style: GoogleFonts.nunito(
@@ -304,7 +254,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                   children: [
                                     RichText(
                                       text: TextSpan(
-                                        style: TextStyle(
+                                        style: GoogleFonts.nunito(
                                             fontSize: 12, color: Colors.black,fontWeight: FontWeight.bold),
                                         children: [
                                           TextSpan(
@@ -327,15 +277,15 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     SizedBox(
                                       height: 3,
                                     ),
-                                    const Text(
-                                      "View Preview Info",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: AppColors.secondary_color,
-                                        decoration: TextDecoration.underline,
-                                        fontWeight: FontWeight.w500
-                                      ),
-                                    ),
+                                    // const Text(
+                                    //   "View Preview Info",
+                                    //   style: TextStyle(
+                                    //     fontSize: 12,
+                                    //     color: AppColors.secondary_color,
+                                    //     decoration: TextDecoration.underline,
+                                    //     fontWeight: FontWeight.w500
+                                    //   ),
+                                    // ),
                                   ],
                                 ),
                                 // Owner Button
@@ -1135,11 +1085,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                             Flexible(
                               child: RichText(
                                 text: TextSpan(
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 10,
-                                    color: Colors.black,
-                                  ),
+                                  style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                                   children: [
                                     //    TextSpan(text:
                                     //  'Query responded by ${!widget.tenant? 'Tenant' : 'Ownwer'}  '
@@ -1232,12 +1182,12 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                                           ),
                                                                         ),
                                                                       ),
-                                                                      Align(
-                                                                          alignment: Alignment
-                                                                              .centerRight,
-                                                                          child: Text(
-                                                                              "${formatDateTime(data.senderdate!)}",
-                                                                              style: AppTextStyles.senderdateText)),
+                                                                      // Align(
+                                                                      //     alignment: Alignment
+                                                                      //         .centerRight,
+                                                                      //     child: Text(
+                                                                      //         "${formatDateTime(data.senderdate!)}",
+                                                                      //         style: AppTextStyles.senderdateText)),
                                                                       if (data
                                                                           .answer!
                                                                           .isNotEmpty)
@@ -1267,13 +1217,15 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                                             ),
                                                                           ),
                                                                         ),
-                                                                      if (data
-                                                                          .answer!
-                                                                          .isNotEmpty)
-                                                                        Text(
-                                                                            "${formatDateTime(data.receiverdate!)}",
-                                                                            style:
-                                                                                AppTextStyles.senderdateText),
+                                                                         SizedBox(
+                                                                              height: 10),
+                                                                      // if (data
+                                                                      //     .answer!
+                                                                      //     .isNotEmpty)
+                                                                      //   Text(
+                                                                      //       "${formatDateTime(data.receiverdate!)}",
+                                                                      //       style:
+                                                                      //           AppTextStyles.senderdateText),
                                                                       // if (data.answer!.isNotEmpty)
                                                                       //   Divider(),
                                                                     ],
@@ -1345,10 +1297,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     maxLines: 2,
                                     'No response from tenant yet? You can re-request enrollment.',
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.bold),
+                                    style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                                   ),
                                 ),
                               ],
@@ -1519,10 +1472,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     maxLines: 2,
                                     'No response from owner yet? You can re-request enrollment.',
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                        color: Colors.black,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.bold),
+                                    style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                                   ),
                                 ),
                               ],
@@ -1610,10 +1564,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                               maxLines: 2,
                               'Respond to the query to continue enrollment',
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold),
+                              style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                             ),
                           ),
                           SizedBox(
@@ -1669,10 +1624,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 maxLines: 2,
                                 'No response from tenant yet? You can re-request enrollment.',
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                    color: Colors.black,
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold),
+                                style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                               ),
                             ),
                           ],
@@ -1721,10 +1677,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           maxLines: 2,
                           'Respond to the query to get ${widget.tenant ? 'owner’s' : 'Tenant'} contact info.',
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                              color: Colors.black,
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold),
+                          style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                         ),
                       ),
                       SizedBox(
@@ -1793,11 +1750,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                           ? 'You rejected this enrollment'
                                           : 'Your enrollment was rejected',
                               style: GoogleFonts.nunito(
-                                fontSize: 11.0,
-                                color: Color(0XFF000000),
-                                fontWeight: FontWeight.bold,
-                                //decoration: TextDecoration.underline,
-                              ),
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                             ),
                           ),
                         ],
@@ -1860,11 +1816,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         child: Text(
                           'Enrollment is closed',
                           style: GoogleFonts.nunito(
-                            fontSize: 11.0,
-                            color: Color(0XFF000000),
-                            fontWeight: FontWeight.bold,
-                            //decoration: TextDecoration.underline,
-                          ),
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
                         ),
                       ),
                     ],
@@ -1893,6 +1848,40 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
       ),
     );
   }
+
+  Widget _buildCategoryIcon(String? category) {
+  switch (category) {
+    case 'Home':
+      return SvgPicture.asset(
+        'assets/home.svg',
+        height: 20,
+        width: 20,
+      );
+    case 'Commercial':
+      return SvgPicture.asset(
+        'assets/Commercial_Icon_before_selection.svg',
+        height: 20,
+        width: 20,
+      );
+    default:
+      return SvgPicture.asset(
+        'assets/PG_Icon_before_selection.svg',
+        height: 20,
+        width: 20,
+      );
+  }
+}
+
+Color _getStatusColor(int status) {
+  switch (status) {
+    case 1: return Colors.grey;
+    case 2: return Colors.green;
+    case 3: return const Color(0XFFFFD014);
+    case 4: return Colors.red;
+    case 5: return Colors.blue;
+    default: return Colors.grey;
+  }
+}
 
   String getFormattedCategory(String category) {
     // Map the category from the API to the required format

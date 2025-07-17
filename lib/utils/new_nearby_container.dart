@@ -100,21 +100,24 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
     ],
               border: Border(
                 top: BorderSide(
-                  color: widget.index % 2 == 0
-                      ? AppColors.primary_color
-                      : AppColors.secondary_color,
+                  color: AppColors.primary_color,
+                  // widget.index % 2 == 0
+                  //     ? AppColors.primary_color
+                  //     : AppColors.secondary_color,
                   width: 1.0,
                 ),
                 left: BorderSide(
-                  color: widget.index % 2 == 0
-                      ? AppColors.primary_color
-                      : AppColors.secondary_color,
+                  color: AppColors.primary_color,
+                  // widget.index % 2 == 0
+                  //     ? AppColors.primary_color
+                  //     : AppColors.secondary_color,
                   width: 1.0,
                 ),
                 right: BorderSide(
-                  color: widget.index % 2 == 0
-                      ? AppColors.primary_color
-                      : AppColors.secondary_color,
+                  color:AppColors.primary_color,
+                  //  widget.index % 2 == 0
+                  //     ? AppColors.primary_color
+                  //     : AppColors.secondary_color,
                   width: 1.0,
                 ),
                 bottom: BorderSide.none, // No bottom border
@@ -123,15 +126,19 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
       
-      colors: widget.index % 2 == 0
-      ? [
+      colors: [
           Color(0xFFFFFFFF), // white
           Color(0xFFFFF1E3)
         ]
-      : [
-         Color(0xFFFFFFFF), // white
-          Color(0xFFF2F4FF),
-        ],
+      // widget.index % 2 == 0
+      // ? [
+      //     Color(0xFFFFFFFF), // white
+      //     Color(0xFFFFF1E3)
+      //   ]
+      // : [
+      //    Color(0xFFFFFFFF), // white
+      //     Color(0xFFF2F4FF),
+      //   ],
     ),
             ),
             padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -164,15 +171,19 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
       begin: Alignment.topCenter,
       end: Alignment.bottomCenter,
       
-      colors: widget.index % 2 == 0
-      ? [
+      colors:[
           Color(0xFFFFFFFF), // white
           Color(0xFFFFF1E3)
         ]
-      : [
-         Color(0xFFFFFFFF), // white
-          Color(0xFFF2F4FF),
-        ],
+      //  widget.index % 2 == 0
+      // ? [
+      //     Color(0xFFFFFFFF), // white
+      //     Color(0xFFFFF1E3)
+      //   ]
+      // : [
+      //    Color(0xFFFFFFFF), // white
+      //     Color(0xFFF2F4FF),
+      //   ],
     ),),
                         child: Row(
                           children: [
@@ -188,9 +199,10 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                   SizedBox(width: 5),
                             Text("${widget.propertyType}",
                                 style: GoogleFonts.nunito(
-                                  color: widget.index % 2 == 0
-                                      ? AppColors.primary_color
-                                      : AppColors.secondary_color,
+                                  color: AppColors.primary_color,
+                                  // widget.index % 2 == 0
+                                  //     ? AppColors.primary_color
+                                  //     : AppColors.secondary_color,
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
                                 )),
@@ -204,9 +216,11 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                       padding: EdgeInsets.all(5),
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15),
-                          color: widget.index % 2 == 0
-                              ? Color(0XFFFFF2E5)
-                              : Color(0XFFEFF4FF)),
+                          color: Color(0XFFFFF2E5)
+                          // widget.index % 2 == 0
+                          //     ? Color(0XFFFFF2E5)
+                          //     : Color(0XFFEFF4FF)
+                              ),
                       child: InkWell(
                         onTap: () {
                           widget.tapToFav!();
@@ -215,9 +229,10 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                           widget.isFavourite ?? false
                               ? Icons.favorite
                               : Icons.favorite_outline,
-                          color: widget.index % 2 == 0
-                              ? AppColors.primary_color
-                              : AppColors.secondary_color,
+                          color: AppColors.primary_color
+                          // widget.index % 2 == 0
+                          //     ? AppColors.primary_color
+                          //     : AppColors.secondary_color,
                         ),
                       ),
                     ),
@@ -234,9 +249,10 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                         style: GoogleFonts.nunito(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          color: widget.index % 2 == 0
-                              ? AppColors.primary_color
-                              : AppColors.secondary_color,
+                          color: AppColors.primary_color,
+                          // widget.index % 2 == 0
+                          //     ? AppColors.primary_color
+                          //     : AppColors.secondary_color,
                         ),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -245,9 +261,10 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                         ? Container(
                             padding: const EdgeInsets.all(4),
                             decoration: BoxDecoration(
-                              color: widget.index % 2 == 0
-                                  ? const Color(0XFFFED9B5)
-                                  : const Color(0XFFD3DDFF),
+                              color: const Color(0XFFFED9B5),
+                              // widget.index % 2 == 0
+                              //     ? const Color(0XFFFED9B5)
+                              //     : const Color(0XFFD3DDFF),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Row(
@@ -259,9 +276,10 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                                   style: GoogleFonts.nunito(
                                     fontWeight: FontWeight.w600,
                                     fontSize: 14,
-                                    color: widget.index % 2 == 0
-                                        ? AppColors.primary_color
-                                        : AppColors.secondary_color,
+                                    color: AppColors.primary_color,
+                                    // widget.index % 2 == 0
+                                    //     ? AppColors.primary_color
+                                    //     : AppColors.secondary_color,
                                   ),
                                 ),
                               ],
@@ -275,6 +293,7 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(Icons.location_on_outlined,
                             size: 14, color: Colors.grey),
@@ -299,14 +318,19 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                                 style:GoogleFonts.nunito(
     fontSize: 14,
     fontWeight: FontWeight.bold,
-    color: widget.index % 2 == 0
-                                        ? AppColors.primary_color
-                                        : AppColors.secondary_color,
+    color: AppColors.primary_color
+    // widget.index % 2 == 0
+    //                                     ? AppColors.primary_color
+    //                                     : AppColors.secondary_color,
   ))
                           else
                             TextSpan(
                                 text: "₹${widget.rent}",
-                                style: AppTextStyles.rentAmount),
+                                style: GoogleFonts.nunito(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    color: AppColors.primary_color,
+  )),
                           TextSpan(text: '/ M', style: AppTextStyles.perMonth),
                         ],
                       ),

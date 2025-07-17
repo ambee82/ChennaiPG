@@ -47,7 +47,7 @@ class AppTextStyles {
   );
 
   static TextStyle properptyName = GoogleFonts.nunito(
-    fontSize: 13,
+    fontSize: 15,
     fontWeight: FontWeight.w700,
     color: Colors.black,
   );
@@ -258,7 +258,7 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
   static TextStyle remberMeText = GoogleFonts.nunito(
     fontSize: 13.0,
     color: Color(0XFF3659D7),
-    decoration: TextDecoration.underline,
+    decoration: TextDecoration.none,
   );
 
   static TextStyle regWith = GoogleFonts.nunito(

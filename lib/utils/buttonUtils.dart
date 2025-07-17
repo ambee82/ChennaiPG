@@ -195,3 +195,77 @@ class _SingleButtonState extends State<SingleButton> {
     );
   }
 }
+
+
+class CustomButtons1 extends StatefulWidget {
+  String title;
+  bool buttonTypeOutline;
+  bool borderPriColor;
+  Function() onPress;
+  bool buttonfullwidth;
+  CustomButtons1({
+    super.key,
+    required this.title,
+    required this.buttonTypeOutline,
+    required this.borderPriColor,
+    required this.onPress,
+    required this.buttonfullwidth,
+  });
+
+  @override
+  State<CustomButtons1> createState() => _CustomButtons1State();
+}
+
+class _CustomButtons1State extends State<CustomButtons1> {
+  bool _isButtonDisabled = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        if (_isButtonDisabled) return;
+        setState(() {
+          _isButtonDisabled = true;
+        });
+        widget.onPress();
+        Future.delayed(Duration(seconds: 2), () {
+          setState(() {
+            _isButtonDisabled = false;
+          });
+        });
+      },
+      child: Container(
+        width: 100,
+        height: 55,
+        decoration: BoxDecoration(
+            color: _isButtonDisabled
+                ? Colors.grey
+                : widget.buttonTypeOutline
+                    ? Colors.white
+                    : AppColors.secondary_color,
+            border: Border.all(
+              color: widget.buttonTypeOutline && !widget.borderPriColor
+                  ? AppColors.secondary_color
+                  : widget.buttonTypeOutline && widget.borderPriColor
+                      ? AppColors.secondary_color
+                      : Colors.white, // Border color
+              // width: 2.0, // Border width
+            ),
+            borderRadius: BorderRadius.circular(8)),
+        child: Center(
+          child: Text(
+            widget.title,
+            style: GoogleFonts.nunito(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: widget.buttonTypeOutline && !widget.borderPriColor
+                    ? AppColors.primary_color
+                    : widget.buttonTypeOutline && widget.borderPriColor
+                        ? AppColors.secondary_color
+                        : Colors.white),
+          ),
+        ),
+      ),
+    );
+  }
+}

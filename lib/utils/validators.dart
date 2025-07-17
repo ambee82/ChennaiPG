@@ -86,10 +86,10 @@ class Validators {
     if (value == null || value.isEmpty) {
       return 'Phone number is required';
     }
-    String cleanedNumber = value.replaceAll(RegExp(r'\D'), '');
-    if (cleanedNumber.length != 10) {
-      return 'Invalid phone number';
-    }
+    // String cleanedNumber = value.replaceAll(RegExp(r'\D'), '');
+    // if (cleanedNumber.length != 10) {
+    //   return 'Invalid phone number';
+    // }
     return null;
   }
 

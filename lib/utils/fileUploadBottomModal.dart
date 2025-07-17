@@ -456,20 +456,20 @@ class _FileUpload1State extends State<FileUpload1> {
                SizedBox(
                 height: 10,
               ),
-              Text(
-                '${widget.title1}',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.nunito(
-                    fontSize: 18,fontWeight: FontWeight.w400),
-              ),
-              SizedBox(
-                height: 10,
-              ),
+              // Text(
+              //   '${widget.title1}',
+              //   textAlign: TextAlign.center,
+              //   style: GoogleFonts.nunito(
+              //       fontSize: 18,fontWeight: FontWeight.w400),
+              // ),
+              // SizedBox(
+              //   height: 10,
+              // ),
               if (widget.isProfile != null && widget.isProfile!)
                 Text(
                   "Note: Your first name and  last name cannot be changed.",
                   style: GoogleFonts.nunito(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontWeight: FontWeight.w400,
                       color: Colors.black),
                 ),

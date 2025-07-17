@@ -73,31 +73,31 @@ class _FavoutitesIconState extends State<FavoutitesIcon> {
             //   // opticalSize: 0.1,
             // )
             ),
-        Positioned(
-          right: 11,
-          top: 11,
-          child: notificationCount > 0
-              ? Container(
-                  padding: EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary_color,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  constraints: BoxConstraints(
-                    minWidth: 12,
-                    minHeight: 12,
-                  ),
-                  child: Text(
-                    '$notificationCount',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 8,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                )
-              : SizedBox(),
-        ),
+        // Positioned(
+        //   right: 11,
+        //   top: 11,
+        //   child: notificationCount > 0
+        //       ? Container(
+        //           padding: EdgeInsets.all(2),
+        //           decoration: BoxDecoration(
+        //             color: AppColors.primary_color,
+        //             borderRadius: BorderRadius.circular(6),
+        //           ),
+        //           constraints: BoxConstraints(
+        //             minWidth: 12,
+        //             minHeight: 12,
+        //           ),
+        //           child: Text(
+        //             '$notificationCount',
+        //             style: TextStyle(
+        //               color: Colors.white,
+        //               fontSize: 8,
+        //             ),
+        //             textAlign: TextAlign.center,
+        //           ),
+        //         )
+        //       : SizedBox(),
+        // ),
       ],
     );
   }

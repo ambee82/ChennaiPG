@@ -83,7 +83,7 @@ class _CustomAppBarHeaderState extends State<CustomAppBarHeader> {
         centerTitle: true,
         title: SvgPicture.asset(
           height: 35,
-          'assets/hovee Rent complete logo.svg',),
+          'assets/appBar_log.svg',),
         //LogoGif(),
         actions: [
           if (widget.showQR != null && widget.showQR!)
@@ -93,7 +93,7 @@ class _CustomAppBarHeaderState extends State<CustomAppBarHeader> {
                 },
                 icon: Icon(Icons.qr_code))
           else if (widget.usertype != null &&
-              widget.usertype == 1 &&
+              //widget.usertype == 1 &&
               !widget.showQR! &&
               widget.showScanner != null &&
               widget.showScanner!)

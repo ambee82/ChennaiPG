@@ -121,8 +121,8 @@ class _SideMenuState extends State<SideMenu> {
               // width: 324,
               child: Column(
                 children: [
-                  Image.asset(
-                    'assets/decorationImage/2891492.png',
+                  SvgPicture.asset(
+                    'assets/decorationImage/Logout_app.svg',
                     height: 120,
                     width: 200,
                   ),
@@ -236,6 +236,7 @@ class _SideMenuState extends State<SideMenu> {
       if (result.statusCode == 200) {
         prefs.setBool("isLoggedIn", false);
         prefs.remove("user_token");
+        prefs.remove("user_role");
         // try {
         await GoogleSignIn().signOut();
         // } catch (e) {
@@ -324,7 +325,7 @@ class _SideMenuState extends State<SideMenu> {
       //   }
       // },
       {
-        'name': "How it works",
+        'name': "How hovee Rent works?",
         'icon': 'assets/sidemenu/How it works icon.svg',
         'onTap': () {
           Get.to(
@@ -526,7 +527,7 @@ class _SideMenuState extends State<SideMenu> {
       },
       {'name': "Divider"},
       {
-        'name': "How it works",
+        'name': "How hovee Rent works?",
         'icon': 'assets/sidemenu/User manual.svg',
         'onTap': () {
           Navigator.push(
@@ -751,7 +752,7 @@ class _SideMenuState extends State<SideMenu> {
       },
       {'name': "Divider"},
       {
-        'name': "How it works",
+        'name': "How hovee Rent works?",
         'icon': 'assets/sidemenu/User manual.svg',
         'onTap': () {
           Navigator.push(
@@ -912,17 +913,20 @@ class _SideMenuState extends State<SideMenu> {
                               // Circle Image
               
                               SizedBox(height: 20),
-                              CircleAvatar(
+                               !widget.isOwner && !widget.isTenant?
+                               CircleAvatar(
+                                radius: 38,
+                                backgroundColor: Colors.grey.shade200,
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              )
+                             : CircleAvatar(
                                 radius: 38,
                                 backgroundColor: Colors.grey.shade200,
                                 backgroundImage: widget.profileImage != ""
                                     ? CachedNetworkImageProvider(
                                         widget.profileImage)
-                                    : null,
-                                child: widget.profileImage == ''
-                                    ? Icon(Icons.person,
-                                        color: Colors.grey, size: 40)
-                                    : null,
+                                    : AssetImage('assets/guest_profile.png') as ImageProvider,
+                               
                               ),
                               SizedBox(width: 16),
               
@@ -942,8 +946,7 @@ class _SideMenuState extends State<SideMenu> {
                                                 style: GoogleFonts.nunito(
                                                   fontSize: 15,
                                                   fontWeight: FontWeight.bold,
-                                                  color: Colors
-                                                      .indigo, // Title color
+                                                  color: Color(0XFF0C045A), // Title color
                                                 ),
                                               )
                                             : Text(
@@ -970,7 +973,9 @@ class _SideMenuState extends State<SideMenu> {
                                     ),
                                     SizedBox(height: 8),
                                     Text(
-                                      "Your perfect home, PG, or commercial space is just a tap away.",
+                                      !widget.isOwner && !widget.isTenant
+                                      ?'Your perfect home, PG, or commercial space is just a tap away.'
+                                      :"Welcome! Find and manage your perfect rental space anytime.",
                                       style: GoogleFonts.nunito(
                                         fontSize: 12,
                                         color:
@@ -987,7 +992,7 @@ class _SideMenuState extends State<SideMenu> {
                                           height: 36,
                                           width: 80,
                                           decoration: BoxDecoration(
-                                            color: Color(0xFF0B0B6C)
+                                            color: Color(0XFF0C045A)
                                                 .withOpacity(0.85),
                                             borderRadius:
                                                 BorderRadius.circular(8),
@@ -1317,7 +1322,7 @@ class _SideMenuState extends State<SideMenu> {
                       child: Container(
                         margin: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0A005D), // Dark blue
+                          color: const Color(0XFF0C045A), // Dark blue
                           borderRadius: BorderRadius.circular(15),
                           boxShadow: [
                             BoxShadow(

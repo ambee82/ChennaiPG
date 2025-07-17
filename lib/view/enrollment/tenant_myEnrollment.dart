@@ -499,7 +499,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       children: [
                                                         Expanded(
                                                           child: Text(
-                                                            "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                            "${enrollmentItem.status == 0 || enrollmentItem.status == 1 || enrollmentItem.status == 3 ? "Detail query" : enrollmentItem.status == 5 ? "Enrollment Closure Reason" : "Rejected reason"}",
                                                             style: AppTextStyles
                                                                 .heading16,
                                                           ),
@@ -1603,7 +1603,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             children: [
                                               Expanded(
                                                 child: Text(
-                                                  "${enrollmentItem.status == 1 || enrollmentItem.status == 3 || enrollmentItem.status == 0 ? "Detail query" : enrollmentItem.status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                  "${enrollmentItem.status == 1 || enrollmentItem.status == 3 || enrollmentItem.status == 0 ? "Detail query" : enrollmentItem.status == 5 ? "Enrollment Closure Reason" : "Rejected reason"}",
                                                   style:
                                                       AppTextStyles.heading16,
                                                 ),
@@ -2402,7 +2402,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
               Expanded(
                 child: type == 1
                     ? Text(
-                        "Need more info?",
+                        "What would you like to know?",
                         style: AppTextStyles.heading16,
                       )
                     : type == 2

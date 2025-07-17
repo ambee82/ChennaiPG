@@ -37,10 +37,11 @@ class SwipeIndicator extends StatelessWidget {
           ),
         ),
          SizedBox(width: 4),
-        InkWell(
-          child: const Icon(Icons.arrow_forward_ios,size: 20,),
-          onTap: currentPage < totalPages ? onNext : null,
-        ),
+          if (currentPage < totalPages) // Only show when not on the last page
+          InkWell(
+            child: const Icon(Icons.arrow_forward_ios, size: 20),
+            onTap: onNext,
+          ),
       ],
     );
   }

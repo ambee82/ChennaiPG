@@ -131,11 +131,11 @@ class SearchContainerState extends State<SearchContainer> {
             final lat = double.parse(prediction.lat!);
             final lng = double.parse(prediction.lng!);
             final isValid = await WebService.isLocationInDistrict(
-                lat, lng, widget.selectedDistrict);
+                lat, lng, '');
             if (isValid) {
               widget.onLocationLatLng?.call(lat, lng);
             } else {
-              _showErrorPopup(context);
+              //_showErrorPopup(context);
             }
           }
         },
@@ -165,7 +165,7 @@ class SearchContainerState extends State<SearchContainer> {
               _focusNode.unfocus();
             } else {
                _focusNode.unfocus();
-              _showErrorPopup(context);
+              //_showErrorPopup(context);
             }
           }
         },

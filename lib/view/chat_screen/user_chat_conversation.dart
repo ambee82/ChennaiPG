@@ -1367,6 +1367,9 @@ appBar: PreferredSize(
                     child: SingleChildScrollView(
                       reverse: true,
                       child: TextField(
+                        textInputAction: TextInputAction.done,
+                        maxLines: null,
+                        minLines: 1,
                         focusNode: _focusNode,
                         controller: _messageController,
                         onChanged: (text) {

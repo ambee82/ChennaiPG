@@ -116,6 +116,7 @@ class _VerificationTenantListScreenState
     });
   }
 
+  String? planName;
   
   @override
   void initState() {
@@ -162,6 +163,7 @@ class _VerificationTenantListScreenState
       await prefs.setString('userdetails', jsonData);
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
+   
     //await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
   }
 
@@ -179,7 +181,7 @@ class _VerificationTenantListScreenState
     isLogggedin = prefs.getBool('isLoggedIn') ?? false;
 
     print("isloggedIn====>$isLogggedin");
-
+      planName = prefs.getString("planName") ?? "";
     if (!isLogggedin) {
       Get.to(
         LoginSignup(onBackPressed: () {
@@ -539,8 +541,8 @@ class _VerificationTenantListScreenState
                                     horizontal: 12, vertical: 6),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(6),
-                                  color: Color.fromARGB(255, 255, 212, 177),
-                                  border: Border.all(color: Color(0XFF4C2C17)),
+                                  color:  planName == 'Basic' ? Color(0XFFFFE1C9) :  planName == 'Plus' ? Color(0XFFF4F4F4) : Color(0XFFFFF3CF),
+                                  border: Border.all(color:  planName == 'Basic' ? Color(0XFF4C2C17) :  planName == 'Plus' ? Color(0XFF5B5B5B) : Color(0XFFE8B33E), ),
                                 ),
                                 child: Column(
                                   children: [
@@ -550,12 +552,16 @@ class _VerificationTenantListScreenState
                                           height: 20,
                                           'assets/Verification_icon_before_hover_V2.svg',
                                           fit: BoxFit.cover,
+                                          color: planName == 'Basic' ? Color(0XFFAC612D) :  planName == 'Plus' ? Color(0XFF5F5F5F) : Color(0XFFD6A333),
                                         ),
                                         SizedBox(width: 4),
                                         Text(
                                             "Verification limit : ${verificationCount['verificationRemainingCount'] ?? '0'} / ${verificationCount['verificationTotalCount'] ?? '0'}",
-                                            style: AppTextStyles
-                                                .subscriptionHeading)
+                                            style: GoogleFonts.nunito(
+    fontSize: 14.px,
+    fontWeight: FontWeight.w500,
+    color: planName == 'Basic' ? Color(0XFF472813) :  planName == 'Plus' ? Color(0XFF333333) : Color(0XFF705210),
+  ))
                                       ],
                                     ), // Replace with your icon
                                     //  SizedBox(height: 4),
@@ -808,7 +814,7 @@ class _VerificationTenantListScreenState
                                         context: context,
                                         title: 'Confirm Delete',
                                         content:
-                                            'Are you sure you want to delete this item?',
+                                            'Are you sure you want to delete this verification request?',
                                         onDelete: () {
                                           deleteVerification(
                                               verificationItem!.verificationId!,
@@ -1626,13 +1632,14 @@ class _VerificationTenantListScreenState
                     height: 50,
                     width: 100,
                     decoration: BoxDecoration(
-                        color: AppColors.primary_color,
+                        //color: AppColors.primary_color,
+                        border: Border.all(color: AppColors.secondary_color,width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'QR Code',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Colors.white),
+                            fontWeight: FontWeight.w500, color: AppColors.secondary_color,fontSize: 16),
                       ),
                     ),
                   ),
@@ -1646,13 +1653,14 @@ class _VerificationTenantListScreenState
                 height: 50,
                 width: 100,
                 decoration: BoxDecoration(
-                    color: AppColors.secondary_color,
+                    //color: AppColors.secondary_color,
+                    border: Border.all(color: AppColors.secondary_color,width: 1.5),
                     borderRadius: BorderRadius.circular(8)),
                 child: Center(
                   child: Text(
-                    'Form Type',
+                    'Form',
                     style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w500, color: Colors.white),
+                        fontWeight: FontWeight.w500, color: AppColors.secondary_color,fontSize: 16),
                   ),
                 ),
               ),

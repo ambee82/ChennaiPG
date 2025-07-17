@@ -1806,7 +1806,7 @@ void _onMapCreated(GoogleMapController controller) {
                     //   ),
                     // ),
                     buildTextField(
-                        selectedCategory != "PG" ? 'Door Number' : "Building no",
+                        selectedCategory != "PG" ? 'Door Number' : "Door Number",
                         '*',
                         doorNoController,
                         doNotAllowSpecialChars: false),

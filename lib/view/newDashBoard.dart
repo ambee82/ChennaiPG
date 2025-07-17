@@ -371,29 +371,36 @@ class _NewDashBoardState extends State<NewDashBoard> {
             showDialog(
               context: context,
               builder: (BuildContext context) {
-                return AlertDialog(
+                return 
+                AlertDialog(
                   surfaceTintColor: Colors.white,
                   backgroundColor: Colors.white,
                   title: Center(child: Text('Confirm Exit')),
-                  content: Text('Do you really want to leave this page?'),
+                  content: Text('Are you sure you want to exit the app?'),
                   actions: <Widget>[
-                    CustomButtons(
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        CustomButtons1(
+                            title: "Exit",
+                            buttonTypeOutline: true,
+                            borderPriColor: true,
+                            onPress: () {
+                              exit(0);
+                            },
+                            buttonfullwidth: false),
+                             SizedBox(height: 10),
+                    CustomButtons1(
                         title: "Stay",
-                        buttonTypeOutline: true,
-                        borderPriColor: true,
-                        onPress: () {
-                          Navigator.of(context).pop(false);
-                        },
-                        buttonfullwidth: false),
-                    SizedBox(height: 10),
-                    CustomButtons(
-                        title: "Exit",
                         buttonTypeOutline: false,
                         borderPriColor: false,
                         onPress: () {
-                          exit(0);
+                         Navigator.of(context).pop(false);
                         },
                         buttonfullwidth: false)
+                      ],
+                    ),
+                   
                   ],
                 );
               },

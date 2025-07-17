@@ -205,7 +205,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
   @override
   void initState() {
     super.initState();
-
+ _getLocation();
     if (widget.isGoogleLogin!) {
       _firstNamecontroller.text = widget.userData!["first_name"] ?? "";
       _secondNamecontroller.text = widget.userData!["last_name"] ?? "";
@@ -213,7 +213,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
     } else {
       _getPreference();
     }
-    _getLocation();
+   
   }
 
   Future<void> _getPreference() async {
@@ -432,7 +432,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                     //   width: 6,
                     // ),
                     SvgPicture.asset(
-                       'assets/hovee Rent complete logo.svg',
+                       'assets/appBar_log.svg',
                        height: 60,
                       width: 97,
                     ),
@@ -512,7 +512,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                // mainAxisAlignment: M.center,
                 children: [
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 15),
+                    padding: EdgeInsets.symmetric(vertical: 10),
                     child: TabBarUtils1(
                       onTabSelected: (int index) {
                         setState(() {
@@ -900,13 +900,13 @@ class _AccountSetUpState extends State<AccountSetUp> {
                   style: GoogleFonts.nunito(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.secondary_color,
+                    color: Colors.grey,
                   ),
                 ),
                 SizedBox(width: 4),
                 Icon(
                   Icons.skip_next_outlined,
-                  color: AppColors.secondary_color,
+                  color: Colors.grey,
                 ),
               ],
             ),
@@ -928,6 +928,26 @@ class _AccountSetUpState extends State<AccountSetUp> {
                   if (currentIndex == 2)
                     Column(
                       children: [
+                          Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 7),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              _getLocation();
+                            },
+                            child: Text("Use my current location",
+                                style: GoogleFonts.nunito(
+                                    fontSize: 12,
+                                    decoration: TextDecoration.underline,
+                                    
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.secondary_color)),
+                          ),
+                        ],
+                      ),
+                    ),
                         placesAutoCompleteTextField(),
                         SizedBox(
                           height: 10,
@@ -1291,7 +1311,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
         !emailIsValid &&
         !pincodeIsValid) {
       SnackBarUtils.showErrorSnackBar(
-          context, "Fll in up all the required fields");
+          context, "Please complete all required fields");
     } else if (!firstNameIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the first name");
     } else if (!lastNameIsValid) {
@@ -1350,7 +1370,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
         _controllerCountry.text.isEmpty &&
         _controllerState.text.isEmpty) {
       SnackBarUtils.showErrorSnackBar(
-          context, "Fll in up all the required fields");
+          context, "Please complete all required fields");
     } else if (_controllerAddress1.text.isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the door no ");
     } else if (_controllerAddress2.text.isEmpty) {
@@ -1412,7 +1432,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               builder: (context) {
                 return CustomDialogBox(
                    isRegister: false,
-                    title1: 'Address added successfully!',
+                    title1: 'Your profile is now complete',
                     title2: '',
                     subtitle: 'subtitle',
                     btnName: 'Ok!',
@@ -1444,8 +1464,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
               builder: (context) {
                 return CustomDialogBox(
                    isRegister: false,
-                    title1: 'Address added',
-                    title2: ' successfully !',
+                    title1: 'Your profile is',
+                    title2: 'now complete',
                     subtitle: 'subtitle',
                     btnName: 'Ok!',
                     onTap: () {
@@ -2073,7 +2093,7 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
                     },
                   )
                 : null,
-             hintText: "Enter here...",
+             hintText: "you@example.com",
             hintStyle: GoogleFonts.nunito(color: Colors.black),
           focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(8.0),

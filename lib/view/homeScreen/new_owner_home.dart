@@ -175,6 +175,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
     await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+     prefs.setString("planName",subName! );
   }
 
   // Future<void> _getLocation() async {
@@ -694,7 +695,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                             // fit: BoxFit.contain,
                           ),
                         ),
-                        child: HorizontalTimeline()),
+                        child: HorizontalTimeline(user: 0,)),
                   ],
                 ),
 
@@ -781,12 +782,13 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Text(
-                    "Overview of Property Status",
+                    "Your Property Status",
                     style: AppTextStyles.homeHeading,
                   ),
                 ),
                 SizedBox(height: 10.px),
                 EnrollList(
+                  email: email,
                   tenantOrOwner: 'My Properties',
                   myproperties: myproperties,
                   livecount: liveCount,
@@ -936,7 +938,8 @@ class SampleHeader extends StatelessWidget {
       Positioned.fill(
         child: SvgPicture.asset(
           'assets/Owner_homescreen_bubbles.svg',
-          fit: BoxFit.cover,
+         //fit: BoxFit.cover,
+         alignment: Alignment.topRight,
         ),
       ),
       Padding(

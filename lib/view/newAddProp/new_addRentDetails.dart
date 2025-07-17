@@ -383,7 +383,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                     ),
                     if (selectedCategory == "PG")
                       PGPropertyForm<TenantType>(
-                        title: 'Room types',
+                        title: 'Room Types',
                         list: roomCategoryTypes,
                         controller: roomCategoryController,
                         nameController: nameController,
@@ -821,7 +821,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                                 fontWeight: FontWeight.w500),
                             filled: true,
                             prefixText: '₹',
-                            suffixText: "/Mon",
+                            suffixText: "/M",
                             fillColor: Color.fromRGBO(217, 217, 217, 0.2),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14.0),
@@ -1571,7 +1571,7 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Food Type',
+                'Meals Provided',
                 style: GoogleFonts.nunito(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -1651,7 +1651,7 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Veg/Non-veg Food Type',
+                          Text('Food Offered:',
                               style: GoogleFonts.nunito(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,

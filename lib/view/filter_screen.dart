@@ -539,7 +539,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   children: [
                                     Text(
                                       'Property Type',
-                                      style: AppTextStyles.heading14BlackMedium,
+                                      style: AppTextStyles.wowId(),
                                     ),
                                     const SizedBox(height: 6),
                                     Wrap(
@@ -787,11 +787,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   children: [
                                     Text(
                                       "Price Range",
-                                      style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 14,
-                                        color: Colors.black,
-                                      ),
+                                      style: AppTextStyles.wowId(),
                                     ),
                                     // Text(
                                     //   "₹${formatPrice(filterProvider.minPrice ?? 0)} - ₹${formatPrice(filterProvider.selectedTab == 1 ? 300000 : 1000000)} /month",
@@ -1175,7 +1171,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 1)
                                 Text(
-                                  'Preferred Tenants',
+                                  'Tenant Type',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 1)
@@ -1412,7 +1408,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'Food Type',
+                                  'Food Preference',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)

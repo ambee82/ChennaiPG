@@ -242,7 +242,7 @@ class _MyRatingsTenantState extends State<MyRatingsTenant> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'My Listed Properties',
+                              'My Rated Properties',
                               //textScaler: TextScaler.linear(1.40),
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,

@@ -694,7 +694,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   children: [
                                                     Expanded(
                                                       child: Text(
-                                                          "${currentList[index].status == 0 || currentList[index].status == 1 || currentList[index].status == 3 ? "Detail query" : currentList[index].status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                          "${currentList[index].status == 0 || currentList[index].status == 1 || currentList[index].status == 3 ? "Detail query" : currentList[index].status == 5 ? "Enrollment Closure Reason" : "Rejected reason"}",
                                                           style: AppTextStyles
                                                               .heading16),
                                                     ),
@@ -1372,7 +1372,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                 children: [
                                                   Expanded(
                                                     child: Text(
-                                                      "${currentList[index].status == 0 || currentList[index].status == 1 || currentList[index].status == 3 ? "Detail query" : currentList[index].status == 5 ? "Closed reason" : "Rejected reason"}",
+                                                      "${currentList[index].status == 0 || currentList[index].status == 1 || currentList[index].status == 3 ? "Detail query" : currentList[index].status == 5 ? "Enrollment Closure Reason" : "Rejected reason"}",
                                                       style: GoogleFonts.nunito(
                                                         color: Colors.black,
                                                         fontSize: 16,
@@ -1731,7 +1731,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
               Expanded(
                 child: type == 1
                     ? Text(
-                        "Need more info?",
+                        "What would you like to know?",
                         style: AppTextStyles.heading16,
                       )
                     : type == 2
@@ -2140,7 +2140,7 @@ class RemoveVerificationModal extends StatelessWidget {
           Text(
               isResend
                   ? "Note : Resend acceptance code?"
-                  : 'Note : If accept, all verification requests for this property can be rejected.',
+                  : 'Note : If accepted, all other verification requests for this property will be rejected.',
               textAlign: TextAlign.center,
               style: AppTextStyles.noteGrey14),
           SizedBox(
