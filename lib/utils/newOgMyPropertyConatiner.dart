@@ -816,32 +816,32 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         SizedBox(width: 60),
-                        InkWell(
-                          onTap: () {
-                            getPropertyTenantsList(widget.propertyId);
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: Container(
-                                height: 45,
-                                padding: EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 5),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(
-                                        color: AppColors.secondary_color,
-                                        width: 1.5),
-                                    color: Colors.white),
-                                child: Center(
-                                  child: Text('Tenant info',
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 16,
-                                        color: Color(0XFF0024A5),
-                                        fontWeight: FontWeight.w700,
-                                      )),
-                                )),
-                          ),
-                        ),
+                        // InkWell(
+                        //   onTap: () {
+                        //     getPropertyTenantsList(widget.propertyId);
+                        //   },
+                        //   child: Padding(
+                        //     padding: const EdgeInsets.symmetric(horizontal: 4),
+                        //     child: Container(
+                        //         height: 45,
+                        //         padding: EdgeInsets.symmetric(
+                        //             horizontal: 16, vertical: 5),
+                        //         decoration: BoxDecoration(
+                        //             borderRadius: BorderRadius.circular(8),
+                        //             border: Border.all(
+                        //                 color: AppColors.secondary_color,
+                        //                 width: 1.5),
+                        //             color: Colors.white),
+                        //         child: Center(
+                        //           child: Text('Tenant info',
+                        //               style: GoogleFonts.nunito(
+                        //                 fontSize: 16,
+                        //                 color: Color(0XFF0024A5),
+                        //                 fontWeight: FontWeight.w700,
+                        //               )),
+                        //         )),
+                        //   ),
+                        // ),
                         InkWell(
                           onTap: () {
                             widget.onActivateProperty!();

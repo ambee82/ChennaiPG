@@ -57,18 +57,21 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
 
   Future<void> setData() async {
     setState(() {
-      widget.commercial!.companyName!=null ?  bnameController.text = widget.commercial!.companyName!:
-      bnameController.text = widget.commercial!.companyName ?? "";
-       widget.commercial!.companyType!=null ?
-      btypeController.text = widget.commercial!.companyType! :
-      btypeController.text = widget.commercial!.companyType ?? "";
-       widget.commercial!.officeRegistrationNumber!=null ?
-         bnumberController.text = widget.commercial!.officeRegistrationNumber!:
-      bnumberController.text =
-          widget.commercial!.officeRegistrationNumber ?? "";
-           widget.commercial!.additionalInformation!=null ?
-      binfoController.text =  widget.commercial!.additionalInformation!:
-         binfoController.text =  widget.commercial!.additionalInformation ?? "";
+      widget.commercial!.companyName != null
+          ? bnameController.text = widget.commercial!.companyName!
+          : bnameController.text = widget.commercial!.companyName ?? "";
+      widget.commercial!.companyType != null
+          ? btypeController.text = widget.commercial!.companyType!
+          : btypeController.text = widget.commercial!.companyType ?? "";
+      widget.commercial!.officeRegistrationNumber != null
+          ? bnumberController.text =
+              widget.commercial!.officeRegistrationNumber!
+          : bnumberController.text =
+              widget.commercial!.officeRegistrationNumber ?? "";
+      widget.commercial!.additionalInformation != null
+          ? binfoController.text = widget.commercial!.additionalInformation!
+          : binfoController.text =
+              widget.commercial!.additionalInformation ?? "";
     });
   }
 
@@ -107,6 +110,8 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
       } else if (btypeController.text.isEmpty) {
         SnackBarUtils.showErrorSnackBar(
             context, "Please enter the business type");
+      } else if (widget.isResubmit! && rejectReason == "") {
+        SnackBarUtils.showErrorSnackBar(context, "Enter the reson for Query");
       } else {
         _agreeBottomModel(context);
       }
@@ -227,25 +232,21 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                                         Color.fromRGBO(217, 217, 217, 0.2),
                                     filled: true,
                                     hintText: "Enter here...",
-                                      border: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide: const BorderSide(
-                                                color: Color(0XFFC7D5FF)),
-                                          ),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide: const BorderSide(
-                                                color: Color(0XFFC7D5FF)),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                            borderSide: const BorderSide(
-                                                color: Color(0XFFC7D5FF),
-                                                width: 2),
-                                          ),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(5),
+                                      borderSide: const BorderSide(
+                                          color: Color(0XFFC7D5FF)),
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(5),
+                                      borderSide: const BorderSide(
+                                          color: Color(0XFFC7D5FF)),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(5),
+                                      borderSide: const BorderSide(
+                                          color: Color(0XFFC7D5FF), width: 2),
+                                    ),
                                   ),
                                 ),
                               ),
@@ -393,14 +394,16 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
 }
 
 class VerifyTextField extends StatefulWidget {
-  VerifyTextField(
-      {super.key,
-      required this.title,
-      required this.hintText,
-      required this.controller,
-      required this.keyPadType,
-      this.maxlines,
-      this.isMandatory, required this.isResubmit,});
+  VerifyTextField({
+    super.key,
+    required this.title,
+    required this.hintText,
+    required this.controller,
+    required this.keyPadType,
+    this.maxlines,
+    this.isMandatory,
+    required this.isResubmit,
+  });
   final String title;
   final String hintText;
   final int? maxlines;

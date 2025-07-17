@@ -393,7 +393,7 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       readOnly: true,
                       isMobile: false,
                       placeholder: "Select a date",
-                      startDate: getStartDate()?.add(Duration(days: 7)),
+                      startDate: getStartDate()?.add(Duration(days: widget.propertyCategory == "Home" ? 90 : widget.propertyCategory == "Commercial" ? 365 : 7)),
 
                       validator: Validators.birthDateValidator,
                       textEditingController: widget.endDateController,

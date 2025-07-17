@@ -1625,6 +1625,12 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               } else if (_isPG && gender == "") {
                                 SnackBarUtils.showErrorSnackBar(
                                     context, "Please select the gender");
+                              } else if(widget.isResubmit! && rejectReason == ""){
+                              // if (rejectReason == "") {
+                                 SnackBarUtils.showErrorSnackBar(
+                                    context, "Enter the reson for Query");
+                              
+                             // }
                               } else {
                                 _agreeBottomModel(context);
                               }
