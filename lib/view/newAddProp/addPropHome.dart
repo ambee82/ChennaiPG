@@ -76,7 +76,8 @@ class _AddPropHomeState extends State<AddPropHome> {
       NewLocationDetails(
         key: locationDetailsKeys,
         isresubmit: widget.isresubmit ?? false,
-        propertyId: widget.propertyId ?? null,
+        propertyId: widget.propertyId ?? null, currentWidget: 1,
+        showDialog:  true,
       ),
       NewAddRentDetails(
         key: rentDetailsKey,
@@ -95,7 +96,15 @@ class _AddPropHomeState extends State<AddPropHome> {
         propertyId: widget.propertyId ?? null,
       )
     ];
+   
   }
+  
+
+
+
+
+  
+
 
   String getButtonText() {
     if (currentIndex == 4) {
@@ -110,118 +119,6 @@ class _AddPropHomeState extends State<AddPropHome> {
     super.dispose();
   }
 
-  // @override
-  // Widget build(BuildContext context) {
-  //   // ignore: deprecated_member_use
-  //   return WillPopScope(
-  //     onWillPop: () async {
-  //       // Call the _onWillPop function and await its result
-  //       bool shouldPop = await _onWillPop();
-
-  //       if (shouldPop) Navigator.of(context).pop();
-  //       return shouldPop;
-  //     },
-  //     child: Scaffold(
-  //       resizeToAvoidBottomInset: true,
-  //       bottomNavigationBar: Padding(
-  //         padding: const EdgeInsets.symmetric(horizontal: 10.0),
-  //         child: SingleButton(
-  //           title: getButtonText(),
-  //           onPress: () async {
-  //             if (currentIndex == 0) {
-  //               if (addPropDetailsKey.currentState != null) {
-  //                 addPropDetailsKey.currentState!.validate().then((value) {
-  //                   if (value == 200) {
-  //                     // print('=============OK');
-  //                     print('Tapped${currentIndex}===%%%%%%%%====');
-  //                     setState(() {
-  //                       currentWidget = 1;
-  //                       currentIndex = 1;
-  //                     });
-  //                   }
-  //                 });
-  //               }
-  //             } else if (currentIndex == 1) {
-  //               if (locationDetailsKeys.currentState != null) {
-  //                 locationDetailsKeys.currentState!
-  //                     .uploadLocation()
-  //                     .then((value) {
-  //                   if (value == 200) {
-  //                     print('Tapped${currentIndex}===%%%%%%%%====');
-  //                     setState(() {
-  //                       currentWidget = 2;
-  //                       currentIndex = 2;
-  //                     });
-  //                     if (rentDetailsKey.currentState != null) {
-  //                       rentDetailsKey.currentState!.getSource();
-  //                     }
-  //                   }
-  //                 });
-  //               }
-  //             } else if (currentIndex == 2) {
-  //               if (rentDetailsKey.currentState != null) {
-  //                 rentDetailsKey.currentState!.addPropertRent().then((value) {
-  //                   if (value == 200) {
-  //                     print('Tapped${currentIndex}===%%%%%%%%====');
-  //                     setState(() {
-  //                       currentWidget = 3;
-  //                       currentIndex = 3;
-  //                     });
-  //                   }
-  //                 });
-  //               }
-  //             } else if (currentIndex == 3) {
-  //               print('Tapped${currentIndex}===%%%%%%%%====');
-  //               if (disAblesPersonKey.currentState != null) {
-  //                 print("\n\nwwwwwwwwwwwwww");
-  //                 disAblesPersonKey.currentState!.uploadImage().then(
-  //                   (value) {
-  //                     print('ivalueeee${value}=-=-=-=-=-=-=-=-=-');
-  //                     if (value == 200 || value == 1) {
-  //                       setState(() {
-  //                         currentWidget = 4;
-  //                         currentIndex = 4;
-  //                       });
-  //                     }
-  //                   },
-  //                 );
-  //               } else {
-  //                 setState(() {
-  //                   currentWidget = 4;
-  //                   currentIndex = 4;
-  //                 });
-  //               }
-  //             } else if (currentIndex == 4) {
-  //               print('Tapped index ${currentIndex}');
-
-  //               if (addImageKey.currentState != null) {
-  //                 addImageKey.currentState!.uploadImage().then((value) {
-  //                   if (value == 200) {
-  //                     _addImageSuccessfully();
-  //                   }
-  //                 });
-  //               }
-  //             }
-  //           },
-  //         ),
-  //       ),
-  //       appBar: CustomAddProperty(
-  //         currentStep: currentWidget,
-  //         onBackPressed: () async {
-  //           bool shouldPop = await _onWillPop();
-
-  //           if (shouldPop) Navigator.of(context).pop();
-  //           return shouldPop;
-  //         },
-  //       ),
-  //       body:
-  //           IndexedStack(
-  //         index: currentWidget,
-  //         children: widgetsList,
-  //       ),
-  //     ),
-  //   );
-  // }
 
   @override
   Widget build(BuildContext context) {
@@ -279,16 +176,6 @@ class _AddPropHomeState extends State<AddPropHome> {
                             ),
                           ),
                         ),
-                        // currentIndex != 4
-                        //     ? Positioned(
-                        //         bottom: 30,
-                        //         child: Padding(
-                        //           padding: const EdgeInsets.symmetric(
-                        //               horizontal: 8.0),
-                        //           child:
-                        //               SvgPicture.asset('assets/login_bg1.svg'),
-                        //         ))
-                        //     : SizedBox.shrink(),
                         Align(
                           alignment: Alignment.bottomCenter,
                           // bottom: 0,
@@ -297,6 +184,7 @@ class _AddPropHomeState extends State<AddPropHome> {
                             onTap: () async {
                               if (currentIndex == 0) {
                                 if (addPropDetailsKey.currentState != null) {
+                                   
                                   addPropDetailsKey.currentState!
                                       .validate()
                                       .then((value) {
@@ -305,11 +193,14 @@ class _AddPropHomeState extends State<AddPropHome> {
                                         currentWidget = 1;
                                         currentIndex = 1;
                                       });
+                                       locationDetailsKeys.currentState!
+                                      .showResubmissionLimitDialog();
                                     }
                                   });
                                 }
                               } else if (currentIndex == 1) {
                                 if (locationDetailsKeys.currentState != null) {
+                                  
                                   locationDetailsKeys.currentState!
                                       .uploadLocation()
                                       .then((value) {
@@ -392,63 +283,6 @@ class _AddPropHomeState extends State<AddPropHome> {
             ),
           ),
         ),
-        // bottomNavigationBar: Padding(
-        //   padding: const EdgeInsets.all(12.0),
-        //   child: SingleButton(
-        //     title: getButtonText(),
-        //     onPress: () async {
-        //       // Your step validation logic
-        // if (currentIndex == 0) {
-        //   if (addPropDetailsKey.currentState != null) {
-        //     addPropDetailsKey.currentState!.validate().then((value) {
-        //       if (value == 200) {
-        //         setState(() {
-        //           currentWidget = 1;
-        //           currentIndex = 1;
-        //         });
-        //       }
-        //     });
-        //   }
-        // } else if (currentIndex == 1) {
-        //   if (locationDetailsKeys.currentState != null) {
-        //     locationDetailsKeys.currentState!.uploadLocation().then((value) {
-        //       if (value == 200) {
-        //         setState(() {
-        //           currentWidget = 2;
-        //           currentIndex = 2;
-        //         });
-        //         rentDetailsKey.currentState?.getSource();
-        //       }
-        //     });
-        //   }
-        // } else if (currentIndex == 2) {
-        //   rentDetailsKey.currentState?.addPropertRent().then((value) {
-        //     if (value == 200) {
-        //       setState(() {
-        //         currentWidget = 3;
-        //         currentIndex = 3;
-        //       });
-        //     }
-        //   });
-        // } else if (currentIndex == 3) {
-        //   disAblesPersonKey.currentState?.uploadImage().then((value) {
-        //     if (value == 200 || value == 1) {
-        //       setState(() {
-        //         currentWidget = 4;
-        //         currentIndex = 4;
-        //       });
-        //     }
-        //   });
-        // } else if (currentIndex == 4) {
-        //   addImageKey.currentState?.uploadImage().then((value) {
-        //     if (value == 200) {
-        //       _addImageSuccessfully();
-        //     }
-        //   });
-        // }
-        //     },
-        //   ),
-        // ),
       ),
     );
   }
@@ -500,6 +334,7 @@ class SubmittedModel extends StatelessWidget {
             alignment: Alignment.center,
             children: [
               Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   SizedBox(
                     height: 5.59,
@@ -549,13 +384,19 @@ class SubmittedModel extends StatelessWidget {
                       //         fontWeight: FontWeight.w400,
                       //         fontSize: 14.px,
                       //         color: Colors.red)),
-                      Text(
-                          ' Note :  We’ll notify you once the property is verified.',
-                          textAlign: TextAlign.center,
-                          style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14.px,
-                              color: Colors.black)),
+                      SizedBox(
+                        //color: Colors.amber,
+                        width: MediaQuery.of(context).size.width* 0.9,
+                        child: Text(
+                            ' Note : Your property has been submitted successfully! Our team will verify your property details within 4–5 working days. We’ll keep you posted.',
+                            textAlign: TextAlign.center,
+                            overflow: TextOverflow.ellipsis,
+                                      maxLines: 4,
+                            style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14.px,
+                                color: Colors.black)),
+                      ),
                     ],
                   ),
                   SizedBox(

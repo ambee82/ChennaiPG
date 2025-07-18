@@ -147,13 +147,16 @@ class _FileUploadState extends State<FileUpload> {
               SizedBox(
                 height: 10,
               ),
-              if (widget.isProfile != null && widget.isProfile!)
-                Text(
-                  "Note: First name, last name & ID type can't be edited",
-                  style: GoogleFonts.nunito(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.black),
+              //if (widget.isProfile != null && widget.isProfile!)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Text(
+                    "Note: Please upload valid documents like an Aadhar card, property tax receipt, utility bill, or rental agreement for verification.",
+                    style: GoogleFonts.nunito(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.black),
+                  ),
                 ),
                 SizedBox(height: 10,),
                 //  customSetUpField1(

@@ -311,7 +311,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                   : propertyListItems[index].property!.expectedRent!,
               shortNmae: property.property?.shortName ?? '',
               fullAddress:
-                  "${property.location?.street}, ${property.location?.area}, ${property.location?.city}",
+                  "${property.location?.area}, ${property.location?.city}",
               city: property.location?.city ?? '',
               propertyImage: property.media.first.filePath ?? '',
               bhkType: matchingBhk,

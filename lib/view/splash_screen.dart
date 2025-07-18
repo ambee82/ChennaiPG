@@ -246,14 +246,14 @@ class _SpalshState extends State<Spalsh> {
                   // ),
                   if (_showSecondImage == true)
                    LogoGif(),
-                  if (_showSecondImage == true)
-                    Text(
-                      'Beta',
-                      style: GoogleFonts.nunito(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.secondary_color),
-                    )
+                  // if (_showSecondImage == true)
+                  //   Text(
+                  //     'Beta',
+                  //     style: GoogleFonts.nunito(
+                  //         fontSize: 18,
+                  //         fontWeight: FontWeight.w700,
+                  //         color: AppColors.secondary_color),
+                  //   )
                 ],
               ),
             ],

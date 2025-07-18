@@ -1299,7 +1299,9 @@ import '../../modal/remeberListModel.dart';
 class NewLocationDetails extends StatefulWidget {
   final bool? isresubmit;
   final int? propertyId;
-  const NewLocationDetails({super.key, this.isresubmit, this.propertyId});
+ final int currentWidget;
+ final bool? showDialog;
+  const NewLocationDetails({super.key, this.isresubmit, this.propertyId, required this.currentWidget, this.showDialog});
 
   @override
   State<NewLocationDetails> createState() => NewLocationDetailsState();
@@ -1357,8 +1359,47 @@ void _onMapCreated(GoogleMapController controller) {
   void initState() {
     super.initState();
     // if (!widget.isresubmit!) _getLocation();
+   
     getSource();
+   // _showResubmissionLimitDialog();
   }
+
+  // Inside NewLocationDetailsState class
+void showResubmissionLimitDialog() {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) {
+      Future.delayed(Duration(seconds: 3), () {
+        if (Navigator.canPop(context)) {
+          Navigator.of(context).pop();
+        }
+      });
+
+      return AlertDialog(
+        contentPadding: const EdgeInsets.only(top: 10, right: 10, left: 20, bottom: 20),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        titlePadding: EdgeInsets.zero,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            SizedBox(width: 1),
+            IconButton(
+              icon: Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ],
+        ),
+        content: Text(
+          "Note: You can't manually enter the address. Please drag the map marker or use the location search to select your property address.",
+          style: TextStyle(fontSize: 16),
+        ),
+      );
+    },
+  );
+}
+
+   
 
   Future<void> _getPredefinedLocation() async {
     setState(() {
@@ -1516,6 +1557,12 @@ void _onMapCreated(GoogleMapController controller) {
     setState(() {
       propertyId = propertyid;
     });
+  //    WidgetsBinding.instance.addPostFrameCallback((_) {
+  //   if (widget.isresubmit == false) {
+     
+  //   }
+  // });
+   
   }
 
   Future<int> uploadLocation() async {
@@ -1807,26 +1854,26 @@ void _onMapCreated(GoogleMapController controller) {
                     // ),
                     buildTextField(
                         selectedCategory != "PG" ? 'Door Number' : "Door Number",
+                        'your door or flat number',
                         '*',
                         doorNoController,
                         doNotAllowSpecialChars: false),
-                    buildTextField('Street Name', '*', streetController,
+                    buildTextField('Street Name', 'your street name', '*', streetController,
                         doNotAllowSpecialChars: true),
-                    buildTextField('Locality / Area', '*', areaController,
+                    buildTextField('Locality / Area', 'your locality or neighborhood', '*', areaController,
                         readOnly: false, doNotAllowSpecialChars: true),
-                    buildTextField('City', '*', cityController,
+                    buildTextField('City', 'your city', '*', cityController,
                         readOnly: true, doNotAllowSpecialChars: true),
-                    buildTextField('State', '*', stateController,
+                    buildTextField('State', 'your state', '*', stateController,
                         readOnly: true, doNotAllowSpecialChars: true),
-                    buildTextField('Country', '*', countryController,
+                    buildTextField('Country',  'your country','*', countryController,
                         readOnly: true, doNotAllowSpecialChars: true),
-                    buildTextField('Pincode', '*', pincodeController,
+                    buildTextField('Pincode',  '6-digit pincode','*', pincodeController,
                         maxLength: 20,
                         keyboardType: TextInputType.number,
                         readOnly: false),
-                    buildTextField('Landmark', '', landmarkController,
+                    buildTextField('Landmark', 'your landmark', '', landmarkController,
                         doNotAllowSpecialChars: true),
-                       // SvgPicture.asset('assets/login_bg1.svg'),
                        SizedBox(height: 70),
                   ],
                 ),
@@ -1838,8 +1885,9 @@ void _onMapCreated(GoogleMapController controller) {
     );
   }
 
+
   Widget buildTextField(
-      String label, String mandatory, TextEditingController controller,
+      String label, label1, String mandatory, TextEditingController controller,
       {int maxLength = 50,
       TextInputType keyboardType = TextInputType.text,
       bool readOnly = false,
@@ -1866,7 +1914,8 @@ void _onMapCreated(GoogleMapController controller) {
             ],
           ),
           InputTextField(
-            hintText: 'Enter $label',
+            placeholder: 'Enter $label1',
+            hintText: 'Enter $label1',
             keyboardType: keyboardType,
             controller: controller,
             prefix: false,

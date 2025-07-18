@@ -251,7 +251,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                     //             )));
                   } else {
                     SnackBarUtils.showInfoSnackBar(
-                        context, "No ratings found for this property");
+                        context, "This property hasn’t been rated yet.");
                   }
                 },
                 child: RatingPropertyConatiner(
@@ -318,7 +318,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                     //             )));
                   } else {
                     SnackBarUtils.showInfoSnackBar(
-                        context, "No ratings found for this property");
+                        context, "This property hasn’t been rated yet.");
                   }
                 },
                 child: RatingPropertyConatiner(
@@ -385,7 +385,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                     //             )));
                   } else {
                     SnackBarUtils.showInfoSnackBar(
-                        context, "No ratings found for this property");
+                        context, "This property hasn’t been rated yet.");
                   }
                 },
                 child: RatingPropertyConatiner(

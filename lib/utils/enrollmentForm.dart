@@ -522,8 +522,9 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                             });
                           },
                           inputFormatters: [
-                            FilteringTextInputFormatter.allow(
-                                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                           FilteringTextInputFormatter.allow(
+    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+  ),
                           ],
                           decoration: InputDecoration(
                             fillColor: Color.fromRGBO(217, 217, 217, 0.2),
@@ -722,7 +723,6 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                                   widget.startDateController.text.toString()))))
                         SnackBarUtils.showErrorSnackBar(
                             context, "The end date is earlier than start date");
-
                       // _saveDates();
                       else
                       //widget.onRefrence!();

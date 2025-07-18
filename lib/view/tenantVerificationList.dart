@@ -466,7 +466,7 @@ class _VerificationTenantListScreenState
           SizedBox(height: 30),
           Center(
             child: Text(
-              "No listing found",
+              "No verifications submitted yet.",
               style: GoogleFonts.nunito(
                 color: Colors.black,
                 fontSize: 16,
@@ -733,7 +733,7 @@ class _VerificationTenantListScreenState
                                       showAccountConfirmationDialog(
               context: context,
               title: 'Choose Enrollment Method',
-              content: "Please select how you'd like to proceed with enrollment",
+              content: "",
               onQrCodeSetup: () async {
                  Navigator.of(context).push(
                     MaterialPageRoute(
@@ -1614,11 +1614,8 @@ class _VerificationTenantListScreenState
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title),
-          content: Text(
-            content,
-            style: GoogleFonts.nunito(color: Colors.black),
-          ), // Text(content,),
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w400),),
+          content: SizedBox(height: 3),
           actions: <Widget>[
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,

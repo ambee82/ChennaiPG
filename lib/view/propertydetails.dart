@@ -1123,7 +1123,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                       context: context,
                       title: 'Choose Enrollment Method',
                       content:
-                          "Please select how you'd like to proceed with enrollment",
+                          "",
                       onQrCodeSetup: () async {
                         Navigator.of(context).push(
                           MaterialPageRoute(
@@ -4037,7 +4037,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title),
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w400),),
           content: Text(
             content,
             style: GoogleFonts.nunito(color: Colors.black),

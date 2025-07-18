@@ -439,7 +439,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                               .secondary_color
                                               .withOpacity(0.5),
                                           child: Icon(
-                                            Icons.close,
+                                          selectedValues.length > 0 ? Icons.check :  Icons.close,
                                             color: Colors.white,
                                           ),
                                         ),

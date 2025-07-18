@@ -142,7 +142,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
                 //             )));
               } else {
                 SnackBarUtils.showInfoSnackBar(
-                    context, "No ratings found for this property");
+                    context, "This property hasn’t been rated yet.");
               }
             },
             child: RatingPropertyConatiner(

@@ -414,7 +414,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                             ),
                           ),
                            Text(
-                                  '(Max 5 images: .JPEG, .JPG, .PNG - 5MB limit each)',style: TextStyle(fontSize: 12) ,
+                                  '(Max 10 images: .JPEG, .JPG, .PNG - 5MB limit each)',style: TextStyle(fontSize: 12) ,
                                 )
                         ],
                       ),

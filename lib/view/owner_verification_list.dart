@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:ai_barcode_scanner/ai_barcode_scanner.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_core/src/get_main.dart';
@@ -1354,7 +1355,7 @@ Future<Verificationlist> getEnrollmentList() async {
                                               context: parentContext,
                                               title: 'Choose Enrollment Method',
                                               content:
-                                                  "Please select how you'd like to proceed with enrollment",
+                                                  "",
                                               onQrCodeSetup: () async {
                                                // Navigator.pop(context);
                                                 _showQrCodeBottomSheet(
@@ -2242,14 +2243,34 @@ Future<Verificationlist> getEnrollmentList() async {
             content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TextField(
-                  controller: dialogController,
-                  decoration: InputDecoration(
-                      errorText: errorMessage,
-                      hintText: type != 1
+                // TextField(
+                //   controller: dialogController,
+                //   decoration: InputDecoration(
+                //       errorText: errorMessage,
+                      // hintText: type != 1
+                      //     ? "Enter your reason here..."
+                      //     : "Describe your query"),
+                // ),
+                TextFormField(
+                                        controller: dialogController,
+                                        textInputAction: TextInputAction.done,
+                                        maxLines: 3,
+                                        inputFormatters: [
+                                           FilteringTextInputFormatter.allow(
+    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+  ),
+                                        ],
+                                        decoration: InputDecoration(
+                                          fillColor: Colors.white,
+                                          filled: true,
+                                            hintText: type != 1
                           ? "Enter your reason here..."
-                          : "Describe your query"),
-                ),
+                          : "Describe your query",
+                                           border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(7),
+                          ),
+                                        ),
+                                      ),
                 SizedBox(
                   height: 10,
                 ),
@@ -2395,7 +2416,7 @@ Future<Verificationlist> getEnrollmentList() async {
           ),
           SizedBox(height: 30),
           Center(
-            child: Text("No listing found", style: AppTextStyles.heading16),
+            child: Text("No verifications submitted yet.", style: AppTextStyles.heading16),
           ),
         ],
       ),
@@ -2458,7 +2479,7 @@ Future<Verificationlist> getEnrollmentList() async {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title),
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w400),),
           content: Text(
             content,
             style: GoogleFonts.nunito(color: Colors.black),

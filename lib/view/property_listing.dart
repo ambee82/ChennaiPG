@@ -670,7 +670,7 @@ class _PropertyListingState extends State<PropertyListing>
                       showSearchBox: true,
                       menuProps: MenuProps(
                         backgroundColor:
-                            Color(0XFFF4F6FF), // 👈 Set your desired color
+                            Colors.white, // 👈 Set your desired color
                       ),
                       itemBuilder: (context, item, isDisabled, isSelected) =>
                           Column(

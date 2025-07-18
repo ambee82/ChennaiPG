@@ -745,7 +745,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  'Your property is being reviewed by our team. We’ll notify you once it’s verified.',
+                                  'Your property listing is currently under review. Our team is verifying the details and will update you shortly. Thank you for your patience.',
                                   style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 10,
@@ -815,7 +815,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                   child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        SizedBox(width: 60),
+                       // SizedBox(width: 60),
                         // InkWell(
                         //   onTap: () {
                         //     getPropertyTenantsList(widget.propertyId);
@@ -842,6 +842,55 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                         //         )),
                         //   ),
                         // ),
+                       Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Color(0XFFD9DADB), // Light red background
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        // Icon with circular red background
+                        Container(
+                          width: 26,
+                          height: 26,
+                          decoration: BoxDecoration(
+                            color: Color(0xFF6F6F6F), // Red background
+                            shape: BoxShape.circle,
+                          ),
+                          child: Center(
+                            child: SvgPicture.asset(
+                              'assets/Vector.svg',
+                              height: 14,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        SizedBox(width: 8),
+
+                        // Main Text + Action Text
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width - 200,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  'Clicking Go Live property will be visible to all tenant ',
+                                  style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          fontSize: 10,
+                                          color: Colors.black,
+                                        ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                         InkWell(
                           onTap: () {
                             widget.onActivateProperty!();

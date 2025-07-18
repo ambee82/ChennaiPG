@@ -4,6 +4,7 @@ import 'dart:convert' show jsonDecode;
 import 'package:cloud_firestore/cloud_firestore.dart'
     show DocumentSnapshot, FirebaseFirestore, QuerySnapshot;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -331,7 +332,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
           ),
           SizedBox(height: 30),
           Center(
-            child: Text("No listing found", style: AppTextStyles.heading16),
+            child: Text("No properties enrolled yet.", style: AppTextStyles.heading16),
           ),
         ],
       ),
@@ -938,7 +939,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                           .showErrorSnackBar(
                                                               context,
                                                               "Please choose the Room type");
-                                                    } else {
+                                                    } 
+                                                    else if(_rejectReason.text.isEmpty){
+                                                      SnackBarUtils
+                                                          .showErrorSnackBar(
+                                                              context,
+                                                              "Enter the reson for Query");
+                                                    }
+                                                    else {
                                                       postEnrollment(
                                                           context,
                                                           convertDateString(
@@ -1567,7 +1575,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     SnackBarUtils.showErrorSnackBar(
                                                         context,
                                                         "Please choose the Room type");
-                                                  } else {
+                                                  } 
+                                                    else if(_rejectReason.text.isEmpty){
+                                                      SnackBarUtils
+                                                          .showErrorSnackBar(
+                                                              context,
+                                                              "Enter the reson for Query");
+                                                    }
+                                                  else {
                                                     postEnrollment(
                                                         context,
                                                         convertDateString(
@@ -1760,15 +1775,35 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              TextField(
-                maxLines: 2,
-                controller: dialogController,
-                decoration: InputDecoration(
-                    errorText: errorMessage,
-                    hintText: type == 1
+              // TextField(
+              //   maxLines: 2,
+              //   controller: dialogController,
+              //   decoration: InputDecoration(
+              //       errorText: errorMessage,
+                    // hintText: type == 1
+                    //     ? "Ask your question here..."
+                    //     : "Enter your reason"),
+              // ),
+                              TextFormField(
+                                        controller: dialogController,
+                                        textInputAction: TextInputAction.done,
+                                        maxLines: 3,
+                                        inputFormatters: [
+                                           FilteringTextInputFormatter.allow(
+    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+  ),
+                                        ],
+                                        decoration: InputDecoration(
+                                          fillColor: Colors.white,
+                                          filled: true,
+                                            hintText: type == 1
                         ? "Ask your question here..."
-                        : "Enter your reason"),
-              ),
+                        : "Enter your reason",
+                                           border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(7),
+                          ),
+                                        ),
+                                      ),
               SizedBox(
                 height: 10,
               ),

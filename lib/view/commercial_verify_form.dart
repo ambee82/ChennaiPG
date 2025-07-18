@@ -225,7 +225,8 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                                   },
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
-                                        RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+  ),
                                   ],
                                   decoration: InputDecoration(
                                     fillColor:
@@ -252,11 +253,18 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                               ),
                             ],
                           ),
-                        if (widget.isResubmit != null && widget.isResubmit!)
+                        widget.isResubmit != null && widget.isResubmit!?
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             child: Text(
                               "Note : ${_getResubmitMessage(widget.resubmitCount)}",
+                              style: AppTextStyles.stepTitle,
+                            ),
+                          )
+                          : Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 10),
+                            child: Text(
+                              "Note : Please enter either your GST Number or Work License Number, depending on what applies to your commercial property.",
                               style: AppTextStyles.stepTitle,
                             ),
                           ),

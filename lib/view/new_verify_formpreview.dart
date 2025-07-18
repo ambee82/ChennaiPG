@@ -534,7 +534,8 @@ class _PreViewSheetState extends State<PreViewSheet> {
                                       "Showing SnackBar for empty room category");
                                   SnackBarUtils.showErrorSnackBar(
                                       context, "Please choose the Room type");
-                                } else {
+                                } 
+                                else {
                                   postEnrollment(
                                       context,
                                       _startDate.text,
@@ -573,7 +574,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                                               context: parentContext,
                                               title: 'Choose Enrollment Method',
                                               content:
-                                                  "Please select how you'd like to proceed with enrollment",
+                                                  "",
                                               onQrCodeSetup: () async {
                                                // Navigator.pop(context);
                                                 _showQrCodeBottomSheet(
@@ -957,7 +958,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title),
+          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w400),),
           content: Text(
             content,
             style: GoogleFonts.nunito(color: Colors.black),

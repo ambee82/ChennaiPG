@@ -1516,8 +1516,9 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           });
                                         },
                                         inputFormatters: [
-                                          FilteringTextInputFormatter.allow(
-                                              RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                                           FilteringTextInputFormatter.allow(
+    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+  ),
                                         ],
                                         decoration: InputDecoration(
                                           fillColor: Colors.white,

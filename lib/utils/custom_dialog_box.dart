@@ -105,6 +105,32 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                           ? MainAxisAlignment.spaceBetween
                           : MainAxisAlignment.center,
                       children: [
+  //                       widget.isLogin!?
+  //                                               InkWell(
+  //                         onTap: widget.onTap,
+  //                         child: Container(
+  //                           width: widget.singleBtn
+  //                               ? MediaQuery.sizeOf(context).width * 0.35
+  //                               : MediaQuery.sizeOf(context).width * 0.30,
+  //                           padding: const EdgeInsets.symmetric(vertical: 7),
+  //                           decoration: BoxDecoration(
+  //                              color:  AppColors.secondary_color ,
+  //                               borderRadius: BorderRadius.circular(8),
+  //                              // border: Border.all(color:  AppColors.secondary_color,width: 1.5),
+  //                           ),
+  //                           child: Center(
+  //                             child: Text(
+  //                               widget.btnName,
+  //                               style: 
+  //                               GoogleFonts.nunito(
+  //   fontWeight: FontWeight.w700,
+  //   fontSize: 20,
+  //   color: Colors.white,
+  // )
+  //                             ),
+  //                           ),
+  //                         ),
+  //                       ):
                         InkWell(
                           onTap: widget.onTap,
                           child: Container(

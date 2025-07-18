@@ -580,7 +580,16 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         SaveLaterContainer(
                           onTapped: showRememberList,
                         ),
-                    
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
+                          child: Text(
+                                            "Note: If you've listed a property before, saved details like the address, facilities, and images will appear here. You can reuse them to create a new listing quickly and easily.",
+                                            style: GoogleFonts.nunito(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                                color: Colors.black),
+                                          ),
+                        ),
                         //commercialpropertyTypes
                         PropertyForm<PropertyCategory>(
                           title: 'Property Category',
@@ -951,7 +960,18 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             prefix: false,
                           ),
                         ),
-                        SizedBox(height: 50),
+                        //SizedBox(height: 10),
+                          Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
+                          child: Text(
+                                            "Note: Any information you enter here will be shown publicly under the/n Owner Notes section of your listing. Add only relevant property information.",
+                                            style: GoogleFonts.nunito(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                                color: Colors.black),
+                                          ),
+                        ),
+                        SizedBox(height: 30),
                          //SvgPicture.asset('assets/login_bg1.svg'),
                       ],
                     ),

@@ -1148,16 +1148,16 @@ Container(
                                   ),
                                 );
                               }),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12.0, vertical: 4),
-                            child: Text(
-                              "Note: Please unselect anything that doesn’t apply.",
-                              style: TextStyle(
-                                  fontSize: 12, color: Color.fromARGB(255, 48, 47, 47)),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
+                          // Padding(
+                          //   padding: const EdgeInsets.symmetric(
+                          //       horizontal: 12.0, vertical: 4),
+                          //   child: Text(
+                          //     "Note: Please unselect anything that doesn’t apply.",
+                          //     style: TextStyle(
+                          //         fontSize: 12, color: Color.fromARGB(255, 48, 47, 47)),
+                          //     textAlign: TextAlign.center,
+                          //   ),
+                          // ),
                         ],
                       ),
                     ),
@@ -1178,7 +1178,7 @@ Container(
                     ),
                   ),
                   SizedBox(
-                    height: 6,
+                    height: 10,
                   ),
                   Visibility(
                     visible: _showSubCategoriesList,

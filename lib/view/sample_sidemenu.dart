@@ -364,7 +364,7 @@ class _SideMenuState extends State<SideMenu> {
         }
       },
       {
-        'name': "hovee Plans",
+        'name': "hovee Rent Plans",
         'icon': 'assets/sidemenu/Subscription_Icon_before_Hover.svg',
         'onTap': () {
           // Get.to(
