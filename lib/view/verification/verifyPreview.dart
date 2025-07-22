@@ -388,11 +388,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your 1st attempt. Please review all details carefully before submitting. You have 2 attempts remaining.";
+        return "You have 2 attempts remaining. After 3 failed attempts, the verification will be automatically rejected.";
       case 2:
-        return "This is your 2nd attempt. Please review all details carefully before submitting. You have one attempt remaining.";
+        return "You have 1 final attempt left. After 3 failed attempts, the verification will be automatically rejected";
       case 3:
-        return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
+        return "If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.
     }
@@ -1142,7 +1142,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 NewverifyFormField(
                                   isResubmit: widget.isResubmit,
                                   title:
-                                      'Food Type', // add result to occupantType var
+                                      'Food Preference', // add result to occupantType var
                                   isMandatory: true,
                                   list: dietList,
                                   controller: dietController,
@@ -1715,15 +1715,28 @@ class _VerifyPreviewState extends State<VerifyPreview>
                     ? Center(
                         child: SizedBox.shrink(),
                       )
-                    : CachedNetworkImage(
-                        imageUrl:
-                            "${profile!.data!.userdetails!.profileImages!}",
-                        fit: BoxFit.fitWidth,
-                        errorWidget: (context, url, error) => Icon(
-                          Icons.person,
-                          color: Colors.white,
-                        ),
-                      ),
+                    : 
+                    // CachedNetworkImage(
+                    //     imageUrl:
+                    //         "${profile!.data!.userdetails!.profileImages!}",
+                    //     fit: BoxFit.fitWidth,
+                    //     errorWidget: (context, url, error) => Icon(
+                    //       Icons.person,
+                    //       color: Colors.white,
+                    //     ),
+                    //   ),
+                    CachedNetworkImage(
+          fit: BoxFit.cover,
+          width: 73,
+          height: 73,
+          imageUrl:
+              "${profile!.data!.userdetails!.profileImages!}?v=${DateTime.now().millisecondsSinceEpoch}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
               ),
             ),
           ),

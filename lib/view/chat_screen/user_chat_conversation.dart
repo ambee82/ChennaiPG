@@ -1059,10 +1059,22 @@ appBar: PreferredSize(
                             backgroundColor: Colors.white,
                             child: ClipOval(
                               child: CachedNetworkImage(
-                                imageUrl: user['profilePhotoUrl'] ?? "",
-                                errorWidget: (context, url, error) =>
-                                    Icon(Icons.person),
+          fit: BoxFit.cover,
+          // width: 73,
+          // height: 73,
+          imageUrl:
+              user['profilePhotoUrl'] ?? "",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
                               ),
+        ),
+                              // CachedNetworkImage(
+                              //   imageUrl: user['profilePhotoUrl'] ?? "",
+                              //   errorWidget: (context, url, error) =>
+                              //       Icon(Icons.person),
+                              // ),
                             ),
                           ),
                           SizedBox(width: 10),

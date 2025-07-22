@@ -413,7 +413,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
           context, 'Please select the preferred gender.');
       return Future.value(-1);
     } else if ((communityName!.isEmpty || communityName == null) &&
-        !(categoryName == "Home" || categoryName == "Commercial")) {
+        !(categoryName == "Commercial" || categoryName == "Home")) {
       SnackBarUtils.showErrorSnackBar(context, 'Please select the community.');
       return Future.value(-1);
     } else if (_pickedFile == null) {
@@ -860,7 +860,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         Visibility(
                           visible: categoryName == "PG",
                           child: PropertyForm<TenantType>(
-                              title: 'PG For',
+                              title: 'Preferred Tenants',
                               list: prefferedgenderTypes,
                               initialValue: prefferedgenderTypes.length > 0 &&
                                       preferedGender != -1
@@ -964,7 +964,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
                           child: Text(
-                                            "Note: Any information you enter here will be shown publicly under the/n Owner Notes section of your listing. Add only relevant property information.",
+                                            "Note: Any information you enter here will be shown publicly under then Owner Notes section of your listing. Add only relevant property information.",
                                             style: GoogleFonts.nunito(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.w400,

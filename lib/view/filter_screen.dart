@@ -287,7 +287,7 @@ class FilterScreenState extends State<FilterScreen> {
                 InkWell(
                   onTap: () async {
                     await filterProvider.saveFilter();
-                     filterProvider.setIsFilter(true);
+                    filterProvider.setIsFilter(true);
                     Navigator.pop(context);
                     Navigator.pushReplacement(
                       context,
@@ -789,83 +789,422 @@ class FilterScreenState extends State<FilterScreen> {
                                       "Price Range",
                                       style: AppTextStyles.wowId(),
                                     ),
-                                    // Text(
-                                    //   "₹${formatPrice(filterProvider.minPrice ?? 0)} - ₹${formatPrice(filterProvider.selectedTab == 1 ? 300000 : 1000000)} /month",
-                                    //   style: AppTextStyles.wowId(),
-                                    // )
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        RichText(
-                                          text: TextSpan(
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black),
+                                    SizedBox(
+                                      height: 6,
+                                    ),
+                                    filterProvider.selectedTab == 1
+                                        ? Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
                                             children: [
-                                              TextSpan(
-                                                  text: 'Min :',
-                                                  style: GoogleFonts.nunito(
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: Color(0XFF787878),
-                                                  )),
-                                              TextSpan(
-                                                text:
-                                                    '₹ ${formatPrice(filterProvider.minPrice ?? 5000)}/Month',
-                                                style: TextStyle(
-                                                  color: AppColors
-                                                      .secondary_color, // Orange color
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 11,
+                                              Expanded(
+                                                child: SizedBox(
+                                                  height: 35,
+                                                  // width: MediaQuery.of(context)
+                                                  //         .size
+                                                  //         .width *
+                                                  //     0.25,
+                                                  child: KeyboardActions(
+                                                    disableScroll: true,
+                                                    config: KeyboardActionsUtils
+                                                        .getKeyboardActionsConfig(
+                                                            filterProvider
+                                                                .minHomefocusNode,
+                                                            TextInputType
+                                                                .number),
+                                                    child: TextFormField(
+                                                      focusNode: filterProvider
+                                                          .minHomefocusNode,
+                                                      textInputAction:
+                                                          TextInputAction.done,
+                                                      // initialValue: _minArea ?? "",
+                                                      // controller: TextEditingController(text: _minArea??""),
+                                                      controller: filterProvider
+                                                          .minHomePriceController,
+
+                                                      keyboardType: TextInputType
+                                                          .numberWithOptions(
+                                                              decimal: false),
+                                                      onChanged: filterProvider
+                                                          .setHomeminPrice,
+                                                      decoration:
+                                                          InputDecoration(
+                                                        contentPadding:
+                                                            EdgeInsets
+                                                                .symmetric(
+                                                                    vertical: 5,
+                                                                    horizontal:
+                                                                        5),
+                                                        hintText: "Min price",
+                                                        prefixText: "₹",
+                                                        hintStyle: TextStyle(
+                                                            color: Color(
+                                                                0XFF6676B0)),
+                                                        border:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        enabledBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        focusedBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0),
+                                                                  width: 2),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Expanded(
+                                                child: SizedBox(
+                                                  height: 35,
+                                                  child: KeyboardActions(
+                                                    disableScroll: true,
+                                                    config: KeyboardActionsUtils
+                                                        .getKeyboardActionsConfig(
+                                                            filterProvider
+                                                                .maxHomefocusNode,
+                                                            TextInputType
+                                                                .number),
+                                                    child: TextFormField(
+                                                      focusNode: filterProvider
+                                                          .maxHomefocusNode,
+                                                      controller: filterProvider
+                                                          .maxHomePriceController,
+                                                      textInputAction:
+                                                          TextInputAction.done,
+                                                      keyboardType: TextInputType
+                                                          .numberWithOptions(
+                                                              decimal: false),
+                                                      //  controller: TextEditingController(text: maxArea??""),
+                                                      onChanged: filterProvider
+                                                          .setHomemaxPrice,
+
+                                                      //  (value) {
+                                                      //   setState(() {
+                                                      //     pgMaxPrice = value;
+                                                      //   });
+                                                      // },
+                                                      decoration:
+                                                          InputDecoration(
+                                                        hintStyle: TextStyle(
+                                                            color: Color(
+                                                                0XFF6676B0)),
+                                                        hintText: "Max Price",
+                                                        prefixText: "₹",
+                                                        contentPadding:
+                                                            EdgeInsets
+                                                                .symmetric(
+                                                                    vertical: 5,
+                                                                    horizontal:
+                                                                        5),
+                                                        border:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        enabledBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        focusedBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0),
+                                                                  width: 2),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        : Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: SizedBox(
+                                                  height: 35,
+                                                  // width: MediaQuery.of(context)
+                                                  //         .size
+                                                  //         .width *
+                                                  //     0.25,
+                                                  child: KeyboardActions(
+                                                    disableScroll: true,
+                                                    config: KeyboardActionsUtils
+                                                        .getKeyboardActionsConfig(
+                                                            filterProvider
+                                                                .minCommercialfocusNode,
+                                                            TextInputType
+                                                                .number),
+                                                    child: TextFormField(
+                                                      focusNode: filterProvider
+                                                          .minCommercialfocusNode,
+                                                      textInputAction:
+                                                          TextInputAction.done,
+                                                      // initialValue: _minArea ?? "",
+                                                      // controller: TextEditingController(text: _minArea??""),
+                                                      controller: filterProvider
+                                                          .minCommercialPriceController,
+
+                                                      keyboardType: TextInputType
+                                                          .numberWithOptions(
+                                                              decimal: false),
+                                                      onChanged: filterProvider
+                                                          .setCommercialminPrice,
+                                                      decoration:
+                                                          InputDecoration(
+                                                        contentPadding:
+                                                            EdgeInsets
+                                                                .symmetric(
+                                                                    vertical: 5,
+                                                                    horizontal:
+                                                                        5),
+                                                        hintText: "Min price",
+                                                        prefixText: "₹",
+                                                        hintStyle: TextStyle(
+                                                            color: Color(
+                                                                0XFF6676B0)),
+                                                        border:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        enabledBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        focusedBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0),
+                                                                  width: 2),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(
+                                                width: 10,
+                                              ),
+                                              Expanded(
+                                                child: SizedBox(
+                                                  height: 35,
+                                                  child: KeyboardActions(
+                                                    disableScroll: true,
+                                                    config: KeyboardActionsUtils
+                                                        .getKeyboardActionsConfig(
+                                                            filterProvider
+                                                                .maxCommercialfocusNode,
+                                                            TextInputType
+                                                                .number),
+                                                    child: TextFormField(
+                                                      focusNode: filterProvider
+                                                          .maxCommercialfocusNode,
+                                                      controller: filterProvider
+                                                          .maxCommercialPriceController,
+                                                      textInputAction:
+                                                          TextInputAction.done,
+                                                      keyboardType: TextInputType
+                                                          .numberWithOptions(
+                                                              decimal: false),
+                                                      //  controller: TextEditingController(text: maxArea??""),
+                                                      onChanged: filterProvider
+                                                          .setCommercialmaxPrice,
+
+                                                      //  (value) {
+                                                      //   setState(() {
+                                                      //     pgMaxPrice = value;
+                                                      //   });
+                                                      // },
+                                                      decoration:
+                                                          InputDecoration(
+                                                        hintStyle: TextStyle(
+                                                            color: Color(
+                                                                0XFF6676B0)),
+                                                        hintText: "Max Price",
+                                                        prefixText: "₹",
+                                                        contentPadding:
+                                                            EdgeInsets
+                                                                .symmetric(
+                                                                    vertical: 5,
+                                                                    horizontal:
+                                                                        5),
+                                                        border:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        enabledBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0)),
+                                                        ),
+                                                        focusedBorder:
+                                                            OutlineInputBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(8),
+                                                          borderSide:
+                                                              const BorderSide(
+                                                                  color: Color(
+                                                                      0XFF6676B0),
+                                                                  width: 2),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
                                                 ),
                                               ),
                                             ],
                                           ),
-                                        ),
-                                        RichText(
-                                          text: TextSpan(
-                                            style: TextStyle(
-                                                fontSize: 14,
-                                                color: Colors.black),
-                                            children: [
-                                              TextSpan(
-                                                  text: 'Max :',
-                                                  style: GoogleFonts.nunito(
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.w700,
-                                                    color: Color(0XFF787878),
-                                                  )),
-                                              TextSpan(
-                                                text: () {
-                                                  if (filterProvider
-                                                          .selectedTab ==
-                                                      1) {
-                                                    final maxPrice =
-                                                        filterProvider
-                                                                .maxPrice ??
-                                                            300000;
-                                                    return '₹ ${maxPrice}/Month';
-                                                  } else {
-                                                    final maxPrice1 =
-                                                        filterProvider
-                                                                .maxPrice1 ??
-                                                            1000000;
-                                                    return '₹ ${maxPrice1}/Month';
-                                                  }
-                                                }(),
-                                                style: TextStyle(
-                                                  color:
-                                                      AppColors.secondary_color,
-                                                  fontWeight: FontWeight.w600,
-                                                  fontSize: 11,
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    )
+
+                                    // Text(
+                                    //   "₹${formatPrice(filterProvider.minPrice ?? 0)} - ₹${formatPrice(filterProvider.selectedTab == 1 ? 300000 : 1000000)} /month",
+                                    //   style: AppTextStyles.wowId(),
+                                    // )
+                                    // Row(
+                                    //   mainAxisAlignment:
+                                    //       MainAxisAlignment.spaceBetween,
+                                    //   children: [
+                                    //     RichText(
+                                    //       text: TextSpan(
+                                    //         style: TextStyle(
+                                    //             fontSize: 14,
+                                    //             color: Colors.black),
+                                    //         children: [
+                                    //           TextSpan(
+                                    //               text: 'Min :',
+                                    //               style: GoogleFonts.nunito(
+                                    //                 fontSize: 10,
+                                    //                 fontWeight: FontWeight.w700,
+                                    //                 color: Color(0XFF787878),
+                                    //               )),
+                                    //           TextSpan(
+                                    //             text:
+                                    //                 '₹ ${formatPrice(filterProvider.minPrice ?? 5000)}/Month',
+                                    //             style: TextStyle(
+                                    //               color: AppColors
+                                    //                   .secondary_color, // Orange color
+                                    //               fontWeight: FontWeight.w600,
+                                    //               fontSize: 11,
+                                    //             ),
+                                    //           ),
+                                    //         ],
+                                    //       ),
+                                    //     ),
+                                    //     RichText(
+                                    //       text: TextSpan(
+                                    //         style: TextStyle(
+                                    //             fontSize: 14,
+                                    //             color: Colors.black),
+                                    //         children: [
+                                    //           TextSpan(
+                                    //               text: 'Max :',
+                                    //               style: GoogleFonts.nunito(
+                                    //                 fontSize: 10,
+                                    //                 fontWeight: FontWeight.w700,
+                                    //                 color: Color(0XFF787878),
+                                    //               )),
+                                    //           TextSpan(
+                                    //             text: () {
+                                    //               if (filterProvider
+                                    //                       .selectedTab ==
+                                    //                   1) {
+                                    //                 final maxPrice =
+                                    //                     filterProvider
+                                    //                             .maxPrice ??
+                                    //                         300000;
+                                    //                 return '₹ ${maxPrice}/Month';
+                                    //               } else {
+                                    //                 final maxPrice1 =
+                                    //                     filterProvider
+                                    //                             .maxPrice1 ??
+                                    //                         1000000;
+                                    //                 return '₹ ${maxPrice1}/Month';
+                                    //               }
+                                    //             }(),
+                                    //             style: TextStyle(
+                                    //               color:
+                                    //                   AppColors.secondary_color,
+                                    //               fontWeight: FontWeight.w600,
+                                    //               fontSize: 11,
+                                    //             ),
+                                    //           )
+                                    //         ],
+                                    //       ),
+                                    //     ),
+                                    //   ],
+                                    // )
                                   ],
                                 ),
 
@@ -874,228 +1213,228 @@ class FilterScreenState extends State<FilterScreen> {
                                   height: 10,
                                 ),
                               if (filterProvider.selectedTab! != 3)
-                                filterProvider.selectedTab == 1
-                                    ? SliderTheme(
-                                        data: SliderTheme.of(context).copyWith(
-                                          trackHeight: 1,
-                                          thumbColor: Colors.white,
-                                          activeTrackColor:
-                                              AppColors.secondary_color,
-                                          inactiveTrackColor: Color(0xFFDADADA),
-                                          overlayColor:
-                                              Colors.blue.withOpacity(0.1),
-                                          thumbShape: RoundSliderThumbShape(
-                                              enabledThumbRadius: 8),
-                                          overlayShape: RoundSliderOverlayShape(
-                                              overlayRadius: 14),
-                                        ),
-                                        child: RangeSlider(
-                                          values: RangeValues(
-                                            filterProvider
-                                                    .currentRangeValues?.start
-                                                    .clamp(5000, 300000) ??
-                                                5000,
-                                            filterProvider
-                                                    .currentRangeValues?.end
-                                                    .clamp(5000, 300000) ??
-                                                300000,
-                                          ),
-                                          min: 5000,
-                                          max: 300000,
-                                          divisions:
-                                              ((300000 - 5000) / 500).round(),
-                                          // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
-                                          labels: RangeLabels(
-                                            "₹${filterProvider.currentRangeValues?.start.round().toString() ?? '5000'}",
-                                            filterProvider.currentRangeValues
-                                                        ?.end ==
-                                                    300000
-                                                ? '300000'
-                                                : "₹${filterProvider.currentRangeValues?.end.round().toString() ?? '300000'}",
-                                          ),
-                                          onChanged: (RangeValues values) {
-                                            double snappedStart =
-                                                (values.start / 500).round() *
-                                                    500;
-                                            double snappedEnd =
-                                                (values.end / 1000).round() *
-                                                    1000;
-                                            snappedStart = snappedStart.clamp(
-                                                5000, snappedEnd - 500);
-                                            snappedEnd =
-                                                snappedEnd.clamp(5000, 300000);
-                                            filterProvider
-                                                .setCurrentRangeValues(
-                                              RangeValues(
-                                                  snappedStart, snappedEnd),
-                                            );
-                                          },
-                                          // onChanged: (RangeValues values) =>
-                                          //     filterProvider
-                                          //         .setCurrentRangeValues(
-                                          //             values)
-                                        ),
-                                      )
-                                    : SliderTheme(
-                                        data: SliderTheme.of(context).copyWith(
-                                          trackHeight: 1,
-                                          thumbColor: Colors.white,
-                                          activeTrackColor:
-                                              AppColors.secondary_color,
-                                          inactiveTrackColor: Color(0xFFDADADA),
-                                          overlayColor:
-                                              Colors.blue.withOpacity(0.1),
-                                          thumbShape: RoundSliderThumbShape(
-                                              enabledThumbRadius: 8),
-                                          overlayShape: RoundSliderOverlayShape(
-                                              overlayRadius: 14),
-                                        ),
-                                        child: RangeSlider(
-                                          values: RangeValues(
-                                            filterProvider
-                                                    .currentRangeValues1?.start
-                                                    .clamp(5000, 1000000) ??
-                                                5000,
-                                            filterProvider
-                                                    .currentRangeValues1?.end
-                                                    .clamp(5000, 1000000) ??
-                                                1000000,
-                                          ),
-                                          min: 5000,
-                                          max: 1000000,
-                                          divisions:
-                                              ((1000000 - 5000) / 500).round(),
-                                          // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
-                                          labels: RangeLabels(
-                                            "₹${filterProvider.currentRangeValues1?.start.round().toString() ?? '5000'}",
-                                            filterProvider.currentRangeValues1
-                                                        ?.end ==
-                                                    1000000
-                                                ? '1000000'
-                                                : "₹${filterProvider.currentRangeValues1?.end.round().toString() ?? '1000000'}",
-                                          ),
-                                          onChanged: (RangeValues values) {
-                                            double snappedStart =
-                                                (values.start / 500).round() *
-                                                    500;
-                                            double snappedEnd =
-                                                (values.end / 1000).round() *
-                                                    1000;
-                                            snappedStart = snappedStart.clamp(
-                                                5000, snappedEnd - 500);
-                                            snappedEnd =
-                                                snappedEnd.clamp(5000, 1000000);
-                                            filterProvider
-                                                .setCurrentRangeValues1(
-                                              RangeValues(
-                                                  snappedStart, snappedEnd),
-                                            );
-                                          },
-                                          // onChanged: (RangeValues values) =>
-                                          //     filterProvider
-                                          //         .setCurrentRangeValues1(
-                                          //             values)
-                                        ),
-                                      ),
-                              if (filterProvider.selectedTab! != 3)
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Text(
-                                      "₹ 5000",
-                                      style: AppTextStyles.wowId(),
-                                    ),
-                                    Text(
-                                      filterProvider.selectedTab == 1
-                                          ? "₹ 3L"
-                                          : "₹ 10L",
-                                      style: AppTextStyles.wowId(),
-                                    )
-                                  ],
-                                ),
-                              // if (filterProvider.selectedTab! != 3)
-                              //   SizedBox(
-                              //     height: 25,
-                              //   ),
-                              // if (filterProvider.selectedTab! != 3)
-                              //   Align(
-                              //     alignment: Alignment.centerLeft,
-                              //     child: Text(
-                              //       "Suggestions",
-                              //       style: GoogleFonts.nunito(
-                              //         fontSize: 14,
-                              //         fontWeight: FontWeight.w500,
-                              //         color: Colors.black,
-                              //       ),
-                              //     ),
-                              //   ),
-                              // if (filterProvider.selectedTab! != 3)
-                              //   SizedBox(
-                              //     height: 6,
-                              //   ),
-                              // if (filterProvider.selectedTab! != 3)
-                              //   SizedBox(
-                              //     height: 35,
-                              //     child: ListView.separated(
-                              //       scrollDirection: Axis.horizontal,
-                              //       itemCount: filterProvider.rentRanges!.keys.length,
-                              //       itemBuilder: (context, index) {
-                              //         final isSelected = filterProvider
-                              //                 .rentRanges!.keys
-                              //                 .elementAt(index) ==
-                              //             filterProvider.selectedRange;
-                              //         return InkWell(
-                              //           onTap: () {
-                              //             setState(() {
-                              //               final selectedValue = filterProvider
-                              //                   .rentRanges!.keys
-                              //                   .elementAt(index);
-                              //               if (selectedValue == "Under 7k") {
-                              //                 filterProvider.setPriceRange(0, 7000);
-                              //                 // _minPrice = 0;
-                              //                 // _maxPrice = 7000;
-                              //               } else if (selectedValue ==
-                              //                   "From 7k - 12k") {
-                              //                 filterProvider.setPriceRange(
-                              //                     7000, 12000);
-                              //                 // _minPrice = 7000;
-                              //                 // _maxPrice = 12000;
-                              //               } else if (selectedValue ==
-                              //                   "From 12k - 20k") {
-                              //                 filterProvider.setPriceRange(
-                              //                     12000, 20000);
-                              //                 // _minPrice = 12000;
-                              //                 // _maxPrice = 20000;
-                              //               }
-                              //               filterProvider
-                              //                   .setSelectedRange(selectedValue);
-                              //               // selectedRange = selectedValue;
-                              //             });
-                              //           },
-                              //           child: isSelected
-                              //               ? FilledTabs(
-                              //                   title: filterProvider.rentRanges!.keys
-                              //                       .elementAt(index),
-                              //                 )
-                              //               : UnfilledTab(
-                              //                   title: filterProvider.rentRanges!.keys
-                              //                       .elementAt(index),
-                              //                 ),
-                              //         );
-                              //       },
-                              //       separatorBuilder:
-                              //           (BuildContext context, int index) {
-                              //         return SizedBox(
-                              //           width: 13,
-                              //         );
-                              //       },
-                              //     ),
-                              //   ),
-                              if (filterProvider.selectedTab! != 3)
-                                SizedBox(
-                                  height: 25,
-                                ),
+                                // filterProvider.selectedTab == 1
+                                //     ? SliderTheme(
+                                //         data: SliderTheme.of(context).copyWith(
+                                //           trackHeight: 1,
+                                //           thumbColor: Colors.white,
+                                //           activeTrackColor:
+                                //               AppColors.secondary_color,
+                                //           inactiveTrackColor: Color(0xFFDADADA),
+                                //           overlayColor:
+                                //               Colors.blue.withOpacity(0.1),
+                                //           thumbShape: RoundSliderThumbShape(
+                                //               enabledThumbRadius: 8),
+                                //           overlayShape: RoundSliderOverlayShape(
+                                //               overlayRadius: 14),
+                                //         ),
+                                //         child: RangeSlider(
+                                //           values: RangeValues(
+                                //             filterProvider
+                                //                     .currentRangeValues?.start
+                                //                     .clamp(5000, 300000) ??
+                                //                 5000,
+                                //             filterProvider
+                                //                     .currentRangeValues?.end
+                                //                     .clamp(5000, 300000) ??
+                                //                 300000,
+                                //           ),
+                                //           min: 5000,
+                                //           max: 300000,
+                                //           divisions:
+                                //               ((300000 - 5000) / 500).round(),
+                                //           // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
+                                //           labels: RangeLabels(
+                                //             "₹${filterProvider.currentRangeValues?.start.round().toString() ?? '5000'}",
+                                //             filterProvider.currentRangeValues
+                                //                         ?.end ==
+                                //                     300000
+                                //                 ? '300000'
+                                //                 : "₹${filterProvider.currentRangeValues?.end.round().toString() ?? '300000'}",
+                                //           ),
+                                //           onChanged: (RangeValues values) {
+                                //             double snappedStart =
+                                //                 (values.start / 500).round() *
+                                //                     500;
+                                //             double snappedEnd =
+                                //                 (values.end / 1000).round() *
+                                //                     1000;
+                                //             snappedStart = snappedStart.clamp(
+                                //                 5000, snappedEnd - 500);
+                                //             snappedEnd =
+                                //                 snappedEnd.clamp(5000, 300000);
+                                //             filterProvider
+                                //                 .setCurrentRangeValues(
+                                //               RangeValues(
+                                //                   snappedStart, snappedEnd),
+                                //             );
+                                //           },
+                                //           // onChanged: (RangeValues values) =>
+                                //           //     filterProvider
+                                //           //         .setCurrentRangeValues(
+                                //           //             values)
+                                //         ),
+                                //       )
+                                //     : SliderTheme(
+                                //         data: SliderTheme.of(context).copyWith(
+                                //           trackHeight: 1,
+                                //           thumbColor: Colors.white,
+                                //           activeTrackColor:
+                                //               AppColors.secondary_color,
+                                //           inactiveTrackColor: Color(0xFFDADADA),
+                                //           overlayColor:
+                                //               Colors.blue.withOpacity(0.1),
+                                //           thumbShape: RoundSliderThumbShape(
+                                //               enabledThumbRadius: 8),
+                                //           overlayShape: RoundSliderOverlayShape(
+                                //               overlayRadius: 14),
+                                //         ),
+                                //         child: RangeSlider(
+                                //           values: RangeValues(
+                                //             filterProvider
+                                //                     .currentRangeValues1?.start
+                                //                     .clamp(5000, 1000000) ??
+                                //                 5000,
+                                //             filterProvider
+                                //                     .currentRangeValues1?.end
+                                //                     .clamp(5000, 1000000) ??
+                                //                 1000000,
+                                //           ),
+                                //           min: 5000,
+                                //           max: 1000000,
+                                //           divisions:
+                                //               ((1000000 - 5000) / 500).round(),
+                                //           // activeColor: AppColors.secondary_color,inactiveColor: Colors.white,
+                                //           labels: RangeLabels(
+                                //             "₹${filterProvider.currentRangeValues1?.start.round().toString() ?? '5000'}",
+                                //             filterProvider.currentRangeValues1
+                                //                         ?.end ==
+                                //                     1000000
+                                //                 ? '1000000'
+                                //                 : "₹${filterProvider.currentRangeValues1?.end.round().toString() ?? '1000000'}",
+                                //           ),
+                                //           onChanged: (RangeValues values) {
+                                //             double snappedStart =
+                                //                 (values.start / 500).round() *
+                                //                     500;
+                                //             double snappedEnd =
+                                //                 (values.end / 1000).round() *
+                                //                     1000;
+                                //             snappedStart = snappedStart.clamp(
+                                //                 5000, snappedEnd - 500);
+                                //             snappedEnd =
+                                //                 snappedEnd.clamp(5000, 1000000);
+                                //             filterProvider
+                                //                 .setCurrentRangeValues1(
+                                //               RangeValues(
+                                //                   snappedStart, snappedEnd),
+                                //             );
+                                //           },
+                                //           // onChanged: (RangeValues values) =>
+                                //           //     filterProvider
+                                //           //         .setCurrentRangeValues1(
+                                //           //             values)
+                                //         ),
+                                //       ),
+                                // if (filterProvider.selectedTab! != 3)
+                                //   Row(
+                                //     mainAxisAlignment:
+                                //         MainAxisAlignment.spaceBetween,
+                                //     children: [
+                                //       Text(
+                                //         "₹ 5000",
+                                //         style: AppTextStyles.wowId(),
+                                //       ),
+                                //       Text(
+                                //         filterProvider.selectedTab == 1
+                                //             ? "₹ 3L"
+                                //             : "₹ 10L",
+                                //         style: AppTextStyles.wowId(),
+                                //       )
+                                //     ],
+                                //   ),
+                                // if (filterProvider.selectedTab! != 3)
+                                //   SizedBox(
+                                //     height: 25,
+                                //   ),
+                                // if (filterProvider.selectedTab! != 3)
+                                //   Align(
+                                //     alignment: Alignment.centerLeft,
+                                //     child: Text(
+                                //       "Suggestions",
+                                //       style: GoogleFonts.nunito(
+                                //         fontSize: 14,
+                                //         fontWeight: FontWeight.w500,
+                                //         color: Colors.black,
+                                //       ),
+                                //     ),
+                                //   ),
+                                // if (filterProvider.selectedTab! != 3)
+                                //   SizedBox(
+                                //     height: 6,
+                                //   ),
+                                // if (filterProvider.selectedTab! != 3)
+                                //   SizedBox(
+                                //     height: 35,
+                                //     child: ListView.separated(
+                                //       scrollDirection: Axis.horizontal,
+                                //       itemCount: filterProvider.rentRanges!.keys.length,
+                                //       itemBuilder: (context, index) {
+                                //         final isSelected = filterProvider
+                                //                 .rentRanges!.keys
+                                //                 .elementAt(index) ==
+                                //             filterProvider.selectedRange;
+                                //         return InkWell(
+                                //           onTap: () {
+                                //             setState(() {
+                                //               final selectedValue = filterProvider
+                                //                   .rentRanges!.keys
+                                //                   .elementAt(index);
+                                //               if (selectedValue == "Under 7k") {
+                                //                 filterProvider.setPriceRange(0, 7000);
+                                //                 // _minPrice = 0;
+                                //                 // _maxPrice = 7000;
+                                //               } else if (selectedValue ==
+                                //                   "From 7k - 12k") {
+                                //                 filterProvider.setPriceRange(
+                                //                     7000, 12000);
+                                //                 // _minPrice = 7000;
+                                //                 // _maxPrice = 12000;
+                                //               } else if (selectedValue ==
+                                //                   "From 12k - 20k") {
+                                //                 filterProvider.setPriceRange(
+                                //                     12000, 20000);
+                                //                 // _minPrice = 12000;
+                                //                 // _maxPrice = 20000;
+                                //               }
+                                //               filterProvider
+                                //                   .setSelectedRange(selectedValue);
+                                //               // selectedRange = selectedValue;
+                                //             });
+                                //           },
+                                //           child: isSelected
+                                //               ? FilledTabs(
+                                //                   title: filterProvider.rentRanges!.keys
+                                //                       .elementAt(index),
+                                //                 )
+                                //               : UnfilledTab(
+                                //                   title: filterProvider.rentRanges!.keys
+                                //                       .elementAt(index),
+                                //                 ),
+                                //         );
+                                //       },
+                                //       separatorBuilder:
+                                //           (BuildContext context, int index) {
+                                //         return SizedBox(
+                                //           width: 13,
+                                //         );
+                                //       },
+                                //     ),
+                                //   ),
+                                // if (filterProvider.selectedTab! != 3)
+                                //   SizedBox(
+                                //     height: 25,
+                                //   ),
                               if (filterProvider.selectedTab! != 3)
                                 Text(
                                   'Availability',
@@ -1511,33 +1850,35 @@ class FilterScreenState extends State<FilterScreen> {
                                                     decimal: false),
                                             onChanged:
                                                 filterProvider.setPgminPrice,
-
-                                            //  (value) {
-                                            //   setState(() {
-                                            //     pgMinPrice = value;
-                                            //   });
-                                            // },
                                             decoration: InputDecoration(
-                                                contentPadding:
-                                                    EdgeInsets.symmetric(
-                                                        vertical: 5,
-                                                        horizontal: 5),
-                                                hintText: "Min price",
-                                                prefixText: "₹",
-                                                hintStyle: TextStyle(
+                                              contentPadding:
+                                                  EdgeInsets.symmetric(
+                                                      vertical: 5,
+                                                      horizontal: 5),
+                                              hintText: "Min price",
+                                              prefixText: "₹",
+                                              hintStyle: TextStyle(
+                                                  color: Color(0XFF6676B0)),
+                                              border: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                borderSide: const BorderSide(
                                                     color: Color(0XFF6676B0)),
-                                                          border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Color(0XFF6676B0)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Color(0XFF6676B0)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Color(0XFF6676B0), width: 2),
-  ),),
+                                              ),
+                                              enabledBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                borderSide: const BorderSide(
+                                                    color: Color(0XFF6676B0)),
+                                              ),
+                                              focusedBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                borderSide: const BorderSide(
+                                                    color: Color(0XFF6676B0),
+                                                    width: 2),
+                                              ),
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -1547,10 +1888,6 @@ class FilterScreenState extends State<FilterScreen> {
                                     ),
                                     Expanded(
                                       child: SizedBox(
-                                        // width: MediaQuery.of(context)
-                                        //         .size
-                                        //         .width *
-                                        //     0.25,
                                         height: 35,
                                         child: KeyboardActions(
                                           disableScroll: true,
@@ -1578,26 +1915,34 @@ class FilterScreenState extends State<FilterScreen> {
                                             //   });
                                             // },
                                             decoration: InputDecoration(
-                                                hintStyle: TextStyle(
+                                              hintStyle: TextStyle(
+                                                  color: Color(0XFF6676B0)),
+                                              hintText: "Max Price",
+                                              prefixText: "₹",
+                                              contentPadding:
+                                                  EdgeInsets.symmetric(
+                                                      vertical: 5,
+                                                      horizontal: 5),
+                                              border: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                borderSide: const BorderSide(
                                                     color: Color(0XFF6676B0)),
-                                                hintText: "Max Price",
-                                                prefixText: "₹",
-                                                contentPadding:
-                                                    EdgeInsets.symmetric(
-                                                        vertical: 5,
-                                                        horizontal: 5),
-                                                          border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Color(0XFF6676B0)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Color(0XFF6676B0)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(8),
-    borderSide: const BorderSide(color: Color(0XFF6676B0), width: 2),
-  ),),
+                                              ),
+                                              enabledBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                borderSide: const BorderSide(
+                                                    color: Color(0XFF6676B0)),
+                                              ),
+                                              focusedBorder: OutlineInputBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(8),
+                                                borderSide: const BorderSide(
+                                                    color: Color(0XFF6676B0),
+                                                    width: 2),
+                                              ),
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -2139,15 +2484,18 @@ class FilterScreenState extends State<FilterScreen> {
                                           SizedBox(
                                             height: 25,
                                           ),
+                                          if(filterProvider.selectedTab == 1)
                                           Align(
                                             alignment: Alignment.centerLeft,
                                             child: Text('Community',
                                                 style: AppTextStyles
                                                     .heading14BlackMedium),
                                           ),
+                                           if(filterProvider.selectedTab == 1)
                                           SizedBox(
                                             height: 6,
                                           ),
+                                           if(filterProvider.selectedTab == 1)
                                           SizedBox(
                                             height: 35,
                                             child: ListView.separated(

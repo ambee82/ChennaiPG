@@ -1098,7 +1098,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                         text: 'View query log',
                                         style: TextStyle(
                                           fontWeight: FontWeight.w500,
-                                          fontSize: 10,
+                                          fontSize: 14,
                                           color: Color(0XFFAD8C20),
                                           decoration: TextDecoration.underline,
                                         ),
@@ -1751,7 +1751,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                           : 'Your enrollment was rejected',
                               style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
-                                          fontSize: 10,
+                                          fontSize: 12,
                                           color: Colors.black,
                                         ),
                             ),
@@ -1817,7 +1817,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           'Enrollment is closed',
                           style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
-                                          fontSize: 10,
+                                          fontSize: 12,
                                           color: Colors.black,
                                         ),
                         ),

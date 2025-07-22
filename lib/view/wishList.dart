@@ -271,7 +271,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
         Image.asset('assets/decorationImage/wishlist.png',
             height: 200, width: 200),
         Text(
-          'No favourite items',
+          'No favorite properties yet',
           style: AppTextStyles.paragraph14Black,
         ),
       ],

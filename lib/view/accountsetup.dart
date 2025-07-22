@@ -1432,7 +1432,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               builder: (context) {
                 return CustomDialogBox(
                    isRegister: false,
-                    title1: 'Your profile is now complete',
+                    title1: 'Your profile has been completed.',
                     title2: '',
                     subtitle: 'subtitle',
                     btnName: 'Ok!',

@@ -78,21 +78,34 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                   children: [
                     CircleAvatar(
                       backgroundColor: Colors.grey.withOpacity(0.75),
-                      radius: 25,
+                      radius: 22,
                       child: CircleAvatar(
                         radius: 20,
                         backgroundColor:
                             AppColors.secondary_color.withOpacity(0.8),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: CachedNetworkImage(
-                            imageUrl: tenantDetails?.profileImage ?? "",
-                            fit: BoxFit.cover,
-                            placeholder: (context, url) =>
-                                CircularProgressIndicator(),
-                            errorWidget: (context, url, error) =>
-                                Icon(Icons.person, color: Colors.white),
-                          ),
+                          child: 
+                          // CachedNetworkImage(
+                          //   imageUrl: tenantDetails?.profileImage ?? "",
+                          //   fit: BoxFit.cover,
+                          //   placeholder: (context, url) =>
+                          //       CircularProgressIndicator(),
+                          //   errorWidget: (context, url, error) =>
+                          //       Icon(Icons.person, color: Colors.white),
+                          // ),
+                          CachedNetworkImage(
+          fit: BoxFit.cover,
+          // width: 73,
+          // height: 73,
+          imageUrl:
+              "${tenantDetails?.profileImage ?? ""}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                               // radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
                         ),
                       ),
                     ),

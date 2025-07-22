@@ -147,23 +147,32 @@ class _RatingProfileState extends State<RatingProfile> {
           Row(
             children: [
               // Profile Image
-                        CircleAvatar(
-            backgroundColor: Colors.grey.withOpacity(0.75),
-             radius: 40,
-            child: CircleAvatar(
+          //               CircleAvatar(
+          //   backgroundColor: Colors.grey.withOpacity(0.75),
+          //    radius: 40,
+          //   child: CircleAvatar(
        
-              backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-              child: widget.profileImage.isEmpty
-                  ? Center(
-                      child: Icon(Icons.person, color: Colors.white),
-                    )
-                  : null,
-              backgroundImage: widget.profileImage.isNotEmpty
-                  ? CachedNetworkImageProvider("${widget.profileImage}")
-                  : null,
-              radius: 40,
-            ),
-          ),
+          //     backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+          //     child: widget.profileImage.isEmpty
+          //         ? Center(
+          //             child: Icon(Icons.person, color: Colors.white),
+          //           )
+          //         : null,
+          //     backgroundImage: widget.profileImage.isNotEmpty
+          //         ? CachedNetworkImageProvider("${widget.profileImage}")
+          //         : null,
+          //     radius: 40,
+          //   ),
+          // ),
+          CircleAvatar(
+                                radius: 38,
+                                backgroundColor: Colors.grey.shade200,
+                                backgroundImage: widget.profileImage != ""
+                                    ? CachedNetworkImageProvider(
+                                        widget.profileImage)
+                                    : AssetImage('assets/guest_profile.png') as ImageProvider,
+                               
+                              ),
               SizedBox(width: 12),
 
               // Name & ID & Ratings
@@ -240,109 +249,109 @@ class _RatingProfileState extends State<RatingProfile> {
           SizedBox(height: 12),
 
          // Description
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              "Happy customer reward tracker",
-              style: GoogleFonts.nunito(
-                  fontSize: 16, fontWeight: FontWeight.w500),
-            ),
-          ),
+          // Align(
+          //   alignment: Alignment.centerLeft,
+          //   child: Text(
+          //     "Happy customer reward tracker",
+          //     style: GoogleFonts.nunito(
+          //         fontSize: 16, fontWeight: FontWeight.w500),
+          //   ),
+          // ),
 
-          SizedBox(height: 20),
+          // SizedBox(height: 20),
 
-          // Progress Bar with Star & Labels
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              // Progress Bar
-              Container(
-                height: 18,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20),
-                  color: Colors.grey[300],
-                ),
-                child: Row(
-                  children: List.generate(4, (index) {
-                    return Expanded(
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: index < currentQuarter
-                              ? AppColors.secondary_color
-                              : Colors.white,
-                          borderRadius: index == 0
-                              ? BorderRadius.only(
-                                  topLeft: Radius.circular(20),
-                                  bottomLeft: Radius.circular(20))
-                              : index == 3
-                                  ? BorderRadius.only(
-                                      topRight: Radius.circular(20),
-                                      bottomRight: Radius.circular(20))
-                                  : BorderRadius.zero,
-                          border:  Border(
-                                  right: BorderSide(
-                                    color: Colors.grey,
-                                    width: 2,
-                                  ),
-                                   left: BorderSide(
-                                    color: Colors.grey,
-                                    width: 2,
-                                  ),
-                                   top: BorderSide(
-                                    color: Colors.grey,
-                                    width: 2,
-                                  ),
-                                   bottom: BorderSide(
-                                    color: Colors.grey,
-                                    width: 2,
-                                  ),
-                                )
-                              ,
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-              ),
+          // // Progress Bar with Star & Labels
+          // Stack(
+          //   clipBehavior: Clip.none,
+          //   children: [
+          //     // Progress Bar
+          //     Container(
+          //       height: 18,
+          //       decoration: BoxDecoration(
+          //         borderRadius: BorderRadius.circular(20),
+          //         color: Colors.grey[300],
+          //       ),
+          //       child: Row(
+          //         children: List.generate(4, (index) {
+          //           return Expanded(
+          //             child: Container(
+          //               decoration: BoxDecoration(
+          //                 color: index < currentQuarter
+          //                     ? AppColors.secondary_color
+          //                     : Colors.white,
+          //                 borderRadius: index == 0
+          //                     ? BorderRadius.only(
+          //                         topLeft: Radius.circular(20),
+          //                         bottomLeft: Radius.circular(20))
+          //                     : index == 3
+          //                         ? BorderRadius.only(
+          //                             topRight: Radius.circular(20),
+          //                             bottomRight: Radius.circular(20))
+          //                         : BorderRadius.zero,
+          //                 border:  Border(
+          //                         right: BorderSide(
+          //                           color: Colors.grey,
+          //                           width: 2,
+          //                         ),
+          //                          left: BorderSide(
+          //                           color: Colors.grey,
+          //                           width: 2,
+          //                         ),
+          //                          top: BorderSide(
+          //                           color: Colors.grey,
+          //                           width: 2,
+          //                         ),
+          //                          bottom: BorderSide(
+          //                           color: Colors.grey,
+          //                           width: 2,
+          //                         ),
+          //                       )
+          //                     ,
+          //               ),
+          //             ),
+          //           );
+          //         }),
+          //       ),
+          //     ),
 
-              // Star Icon above currentQuarter
-              Positioned(
-                left: (width - 52) / 4 * (currentQuarter - 1) + 35,
-                top: -10,
-                child: CircleAvatar(
-                   radius: 17,
-                  backgroundColor: AppColors.secondary_color,
-                  child: CircleAvatar(
-                    radius: 14,
-                    backgroundColor: Colors.white,
-                    child: Icon(Icons.star, color: Colors.orange, size: 18),
-                  ),
-                ),
-              ),
+          //     // Star Icon above currentQuarter
+          //     Positioned(
+          //       left: (width - 52) / 4 * (currentQuarter - 1) + 35,
+          //       top: -10,
+          //       child: CircleAvatar(
+          //          radius: 17,
+          //         backgroundColor: AppColors.secondary_color,
+          //         child: CircleAvatar(
+          //           radius: 14,
+          //           backgroundColor: Colors.white,
+          //           child: Icon(Icons.star, color: Colors.orange, size: 18),
+          //         ),
+          //       ),
+          //     ),
 
-              // Labels under Q1–Q4
-              Positioned(
-                bottom: -26,
-                left: 0,
-                right: 0,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: List.generate(4, (index) {
-                    return Expanded(
-                      child: Center(
-                        child: Text(
-                          'Q${index + 1}',
-                          style: GoogleFonts.nunito(
-                            color: Colors.grey,
-                              fontSize: 13, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    );
-                  }),
-                ),
-              ),
-            ],
-          ),
+          //     // Labels under Q1–Q4
+          //     Positioned(
+          //       bottom: -26,
+          //       left: 0,
+          //       right: 0,
+          //       child: Row(
+          //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //         children: List.generate(4, (index) {
+          //           return Expanded(
+          //             child: Center(
+          //               child: Text(
+          //                 'Q${index + 1}',
+          //                 style: GoogleFonts.nunito(
+          //                   color: Colors.grey,
+          //                     fontSize: 13, fontWeight: FontWeight.w600),
+          //               ),
+          //             ),
+          //           );
+          //         }),
+          //       ),
+          //     ),
+          //   ],
+          // ),
       SizedBox(height: 8),
           ],
       ),

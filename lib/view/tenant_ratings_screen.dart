@@ -336,7 +336,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                         ['data'][0]['dietary_preference'] !=
                                     "")
                               NewPreviewField(
-                                title: "Food Type",
+                                title: "Food Preference",
                                 value:
                                     "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
                               ),

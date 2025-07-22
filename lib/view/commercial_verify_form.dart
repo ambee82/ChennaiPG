@@ -297,15 +297,29 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                     ? Center(
                         child: SizedBox.shrink(),
                       )
-                    : CachedNetworkImage(
-                        imageUrl:
-                            "${viewProf!.data!.userdetails!.profileImages!}",
-                        fit: BoxFit.fitWidth,
-                        errorWidget: (context, url, error) => Icon(
-                          Icons.person,
-                          color: Colors.white,
-                        ),
-                      ),
+                    : 
+                    // CachedNetworkImage(
+                    //     imageUrl:
+                    //         "${viewProf!.data!.userdetails!.profileImages!}",
+                    //     fit: BoxFit.fitWidth,
+                    //     errorWidget: (context, url, error) => Icon(
+                    //       Icons.person,
+                    //       color: Colors.white,
+                    //     ),
+                    //   ),
+                    CachedNetworkImage(
+          fit: BoxFit.cover,
+          width: 73,
+          height: 73,
+          imageUrl:
+              "${viewProf!.data!.userdetails!.profileImages!}?v=${DateTime.now().millisecondsSinceEpoch}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
+                    
               ),
             ),
           ),

@@ -234,13 +234,25 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(40),
                                   child: CachedNetworkImage(
-                                    imageUrl:
-                                        "${userDetails!.data!.userdetails!.profileImages ?? ""}",
-                                    errorWidget: (context, url, error) => Icon(
-                                      Icons.person,
-                                      color: Colors.white,
-                                    ),
-                                  ),
+          fit: BoxFit.cover,
+          // width: 73,
+          // height: 73,
+          imageUrl:
+              "${userDetails!.data!.userdetails!.profileImages}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
+                                  // CachedNetworkImage(
+                                  //   imageUrl:
+                                  //       "${userDetails!.data!.userdetails!.profileImages ?? ""}",
+                                  //   errorWidget: (context, url, error) => Icon(
+                                  //     Icons.person,
+                                  //     color: Colors.white,
+                                  //   ),
+                                  // ),
                                 ),
                               ),
                             ),

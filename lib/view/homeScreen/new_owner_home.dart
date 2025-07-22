@@ -699,7 +699,7 @@ class _NewOwnerHomeScreenState extends State<NewOwnerHomeScreen>
                   ],
                 ),
 
-                // SizedBox(height: 5.px),
+                SizedBox(height: 5.px),
                 Container(
                   width: MediaQuery.of(context).size.width,
                   color: Color(0xFFFFE8C9),

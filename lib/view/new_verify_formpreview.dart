@@ -139,7 +139,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     ),
                     Center(
                       child: Text(
-                        "Verification preview",
+                        "Tenant request form",
                         style: GoogleFonts.nunito(
                             fontSize: 20.px,
                             fontWeight: FontWeight.w600,
@@ -357,7 +357,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     //   ),
                     if (widget.tabIndex == 1)
                       NewPreviewField(
-                        title: 'Food Type',
+                        title: 'Food Preference',
                         value: widget
                             .varification.verification!.dietaryPreference!,
                       ),

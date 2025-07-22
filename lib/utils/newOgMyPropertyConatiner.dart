@@ -329,8 +329,9 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                         if (widget.propertyStatus == 5)
                           const SizedBox(height: 16),
                         if (widget.propertyStatus == 5)
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          Row(
+                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               // RichText(
                               //   text: TextSpan(
@@ -348,6 +349,13 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                               //     ],
                               //   ),
                               // ),
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.27,
+                                  child: Divider(
+                                    color: Color(0XFFD3DBFB),
+                                    thickness: 1.5,
+                                  )),
                               SizedBox(
                                 height: 3,
                               ),
@@ -624,7 +632,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                   child: Text(
                                     "View query log",
                                     style: GoogleFonts.nunito(
-                                      fontSize: 10.0,
+                                      fontSize: 14.0,
                                       color: Color(0XFFB24224),
                                       decoration: TextDecoration.underline,
                                     ),

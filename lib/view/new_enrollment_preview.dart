@@ -233,7 +233,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                 //   ),
                 if (widget.isHome && !(widget.category == "PG"))
                   NewPreviewField(
-                    title: "Food Type",
+                    title: "Food Preference",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.dietaryPreference}",
                   ),
@@ -737,16 +737,29 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                   // backgroundImage: CachedNetworkImageProvider(url),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(30),
-                    child: CachedNetworkImage(
-                      imageUrl: "${widget.tenantProfile}",
-                      fit: BoxFit.cover,
-                      placeholder: (context, url) =>
-                          CircularProgressIndicator(),
-                      errorWidget: (context, url, error) => Icon(
-                        Icons.person_4,
-                        color: Colors.white,
-                      ),
-                    ),
+                    child:
+                    //  CachedNetworkImage(
+                    //   imageUrl: "${widget.tenantProfile}",
+                    //   fit: BoxFit.cover,
+                    //   placeholder: (context, url) =>
+                    //       CircularProgressIndicator(),
+                    //   errorWidget: (context, url, error) => Icon(
+                    //     Icons.person_4,
+                    //     color: Colors.white,
+                    //   ),
+                    // ),
+                    CachedNetworkImage(
+          fit: BoxFit.cover,
+          // width: 73,
+          // height: 73,
+          imageUrl:
+              "${widget.tenantProfile}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
                   ),
                 ),
               )),

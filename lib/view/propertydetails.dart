@@ -1035,7 +1035,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
           }
         },
         child: Text(
-          'View contact',
+          'Contact Owner',
           style: GoogleFonts.nunito(
             color: Colors.white,
             fontWeight: FontWeight.w600,
@@ -2726,6 +2726,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 scrollDirection: Axis.horizontal,
                                 children: [
                                   // Community
+                                if (propertyDetail!.category!= "Commercial")
                                   Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
@@ -2736,8 +2737,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                         color: Colors.indigo,
                                       ),
                                       const SizedBox(width: 6),
+
                                       Text(
-                                        "Community : ${propertyDetail!.community}",
+                                        "Community : ${propertyDetail!.community ?? ''}",
                                         style: GoogleFonts.nunito(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500,
@@ -2857,7 +2859,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        "${propertyAge!.name}",
+                                        "Property Age : ${propertyAge!.name}",
                                         style: GoogleFonts.nunito(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500,
@@ -3475,7 +3477,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 padding: EdgeInsets.symmetric(
                                     horizontal: 15.0, vertical: 5.0),
                                 child: Text(
-                                  'Accessibility Features',
+                                  'Accessibility Options',
                                   style: AppTextStyles.properptyName,
                                 ),
                               ),
@@ -4129,14 +4131,27 @@ class NewReviewContainer extends StatelessWidget {
                   width: 60,
                   height: 60,
                   color: Colors.grey[300],
-                  child: CachedNetworkImage(
-                    imageUrl: image,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) =>
-                        const CircularProgressIndicator(),
-                    errorWidget: (context, url, error) =>
-                        const Icon(Icons.person),
-                  ),
+                  child: 
+                  // CachedNetworkImage(
+                  //   imageUrl: image,
+                  //   fit: BoxFit.cover,
+                  //   placeholder: (context, url) =>
+                  //       const CircularProgressIndicator(),
+                  //   errorWidget: (context, url, error) =>
+                  //       const Icon(Icons.person),
+                  // ),
+                  CachedNetworkImage(
+          fit: BoxFit.cover,
+          // width: 73,
+          // height: 73,
+          imageUrl:
+              "${image}?v=${DateTime.now().millisecondsSinceEpoch}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
                 ),
               ),
               const SizedBox(width: 12),

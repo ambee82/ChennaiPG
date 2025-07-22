@@ -184,6 +184,10 @@ class _PropertyListingState extends State<PropertyListing>
     var community = await prefs.getString("selectedCommunity");
     List<String>? selectedRoomcategoriesTypes =
         await prefs.getStringList("selectedRoomcategoriesTypes");
+        var homeMinPrice = await prefs.getString("selectedHomeMinPrice");
+    var homeMaxPrice = await prefs.getString("selectedHomeMaxPrice");
+    var commercialMinPrice = await prefs.getString("selectedCommercialMinPrice");
+    var commercialMaxPrice = await prefs.getString("selectedCommercialMaxPrice");
     var pgMaxPrice = await prefs.getString("selectedPGMiaxPrice");
     var pgMinPrice = await prefs.getString("selectedPGMinPrice");
     var selectedGender = await prefs.getString("selectedGender");
@@ -231,8 +235,10 @@ class _PropertyListingState extends State<PropertyListing>
       "tenants_type": widget.propertyTenantType == -1
           ? ""
           : widget.propertyTenantType ?? "",
-      "min_rent": int.parse(widget.minPrice!) != 0 ? widget.minPrice : "",
-      "max_rent": int.parse(widget.maxPrice!) != 1000000 ? widget.maxPrice : "",
+      // "min_rent": int.parse(widget.minPrice!) != 0 ? widget.minPrice : "",
+      // "max_rent": int.parse(widget.maxPrice!) != 1000000 ? widget.maxPrice : "",
+      "min_rent": widget.category == "Home" ? homeMinPrice : commercialMinPrice ?? "",
+      "max_rent": widget.category == "Home" ? homeMaxPrice : commercialMaxPrice ?? "",
       "furnishing": widget.propertyFurnishing == -1
           ? ""
           : widget.propertyFurnishing ?? "",
@@ -307,14 +313,14 @@ class _PropertyListingState extends State<PropertyListing>
     widget.minPrice = await prefs.getInt('selectedMinPrice') == null
         ? ""
         : await prefs.getInt('selectedMinPrice').toString();
-    widget.category == 'Home'
+    widget.category = await prefs.getString('selectedCategory');
+     widget.category == 'Home'
         ? widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
             ? ""
             : await prefs.getInt('selectedMaxPrice').toString()
         : widget.maxPrice = await prefs.getInt('selectedMaxPrice1') == null
             ? ""
             : await prefs.getInt('selectedMaxPrice1').toString();
-    widget.category = await prefs.getString('selectedCategory');
     //selectedRange = prefs.getString('selectedRange') ?? "";
     widget.rating = await prefs.getInt('selectedRating') ?? 0;
     widget.disabledPerson = await prefs.getString('selectedDisabled') ?? "";
@@ -327,6 +333,10 @@ class _PropertyListingState extends State<PropertyListing>
     var community = await prefs.getString("selectedCommunity");
     List<String>? selectedRoomcategoriesTypes =
         await prefs.getStringList("selectedRoomcategoriesTypes");
+        var homeMinPrice = await prefs.getString("selectedHomeMinPrice");
+    var homeMaxPrice = await prefs.getString("selectedHomeMaxPrice");
+    var commercialMinPrice = await prefs.getString("selectedCommercialMinPrice");
+    var commercialMaxPrice = await prefs.getString("selectedCommercialMaxPrice");
     var pgMaxPrice = await prefs.getString("selectedPGMiaxPrice");
     var pgMinPrice = await prefs.getString("selectedPGMinPrice");
     var selectedGender = await prefs.getString("selectedGender");
@@ -351,14 +361,16 @@ class _PropertyListingState extends State<PropertyListing>
       "tenants_type": widget.propertyTenantType == -1
           ? ""
           : widget.propertyTenantType ?? "",
-      "min_rent": int.tryParse(widget.minPrice!) != 0 &&
-              int.tryParse(widget.minPrice!) != null
-          ? widget.minPrice
-          : "",
-      "max_rent": int.tryParse(widget.maxPrice!) != 1000000 &&
-              int.tryParse(widget.maxPrice!) != null
-          ? widget.maxPrice
-          : "",
+      // "min_rent": int.tryParse(widget.minPrice!) != 0 &&
+      //         int.tryParse(widget.minPrice!) != null
+      //     ? widget.minPrice
+      //     : "",
+      // "max_rent": int.tryParse(widget.maxPrice!) != 1000000 &&
+      //         int.tryParse(widget.maxPrice!) != null
+      //     ? widget.maxPrice
+      //     : "",
+      "min_rent": widget.category == "Home" ? homeMinPrice : commercialMinPrice ?? "",
+      "max_rent": widget.category == "Home" ? homeMaxPrice : commercialMaxPrice ?? "",
       "furnishing": widget.propertyFurnishing == -1
           ? ""
           : widget.propertyFurnishing ?? "",
@@ -907,7 +919,7 @@ class _PropertyListingState extends State<PropertyListing>
                       controller: controllerPropertyName,
                       textInputAction: TextInputAction.done,
                       decoration: InputDecoration(
-                        hintText: "Search by property name, address ",
+                        hintText: "Search by property name",
                         hintStyle: GoogleFonts.nunito(
                             color: Colors.black,
                             fontSize: 15,

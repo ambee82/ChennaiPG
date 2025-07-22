@@ -509,29 +509,49 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
         Positioned(
           top: 5,
           left: MediaQuery.of(context).size.width * 0.35,
-          child: CircleAvatar(
+          child: 
+          CircleAvatar(
             radius: 40,
             backgroundColor: Colors.grey.withOpacity(0.75),
             child: CircleAvatar(
               radius: 35,
               backgroundColor: AppColors.secondary_color.withOpacity(0.8),
               // backgroundImage: CachedNetworkImageProvider(url),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(45),
-                child: isLoading
+              child: ClipOval(
+        child:
+             isLoading
                     ? Center(
                         child: SizedBox.shrink()
                       )
                     : CachedNetworkImage(
-                        imageUrl:
-                            "${viewprofile!.data!.userdetails!.profileImages ?? ""}",
-                        fit: BoxFit.fitWidth,
-                        errorWidget: (context, url, error) => Icon(
-                          Icons.person,
-                          color: Colors.white,
-                        ),
-                      ),
-              ),
+          fit: BoxFit.cover,
+          width: 73,
+          height: 73,
+          imageUrl:
+              "${viewprofile!.data!.userdetails!.profileImages}?v=${DateTime.now().millisecondsSinceEpoch}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
+      ),
+              // ClipRRect(
+              //   borderRadius: BorderRadius.circular(45),
+                // child: isLoading
+                //     ? Center(
+                //         child: SizedBox.shrink()
+                //       )
+                //     : CachedNetworkImage(
+              //           imageUrl:
+              //               "${viewprofile!.data!.userdetails!.profileImages ?? ""}",
+              //           fit: BoxFit.fitWidth,
+              //           errorWidget: (context, url, error) => Icon(
+              //             Icons.person,
+              //             color: Colors.white,
+              //           ),
+              //         ),
+              // ),
             ),
           ),
         ),

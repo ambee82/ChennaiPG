@@ -123,15 +123,15 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
 // last one is "Select all"
 
- // Pending? verificationItem;
+  // Pending? verificationItem;
 
   late TextEditingController _selectedRoommCategoryType;
 
   static PropertyDetail? propertyDetail;
 
-   bool loadingStates = false;
+  bool loadingStates = false;
 
-    bool isLogggedin = false;
+  bool isLogggedin = false;
 
   int paymentPrice = 0;
 
@@ -139,7 +139,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
   late Verification tenantRatingPaymentData;
 
-  String ? planName;
+  String? planName;
 
   int? role;
   @override
@@ -166,11 +166,10 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     _verificationFuture = getVerificationLists(homeFilterIndex, tabIndex);
     _isLoading = false;
     loadLimits();
-        _razorpay = Razorpay();
+    _razorpay = Razorpay();
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
-    
   }
 
   final _dateFormatter = MaskTextInputFormatter(
@@ -179,68 +178,66 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     filter: {"#": RegExp(r'[0-9]')},
   );
 
-    void _handlePaymentSuccess(PaymentSuccessResponse response) async {
-       String paymentId = response.paymentId ?? "";
+  void _handlePaymentSuccess(PaymentSuccessResponse response) async {
+    String paymentId = response.paymentId ?? "";
     int price = paymentPrice ?? 0;
-         var result = await WebService.postPaymentRatings(
-        paymentId, price, context);
+    var result = await WebService.postPaymentRatings(paymentId, price, context);
     Logger().d(result);
     if (result["success"] == true) {
       Logger().d(userDetails!.roleDetails.role);
       setState(() {
         // isLoading = false;
-        loadingStates =false;
+        loadingStates = false;
       });
-         modals.showbottomModalRatings(
+      modals.showbottomModalRatings(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
         message: "Your transaction is completed sucessfully",
         buttonText: "View My Payment",
         role: role,
         onButtonPressed: () {
-        Get.to(
-            MyPayments( isBottomMenu: true,onDashBoardBack: () => Get.offAll(() => NewDashBoard(
+          Get.to(
+            MyPayments(
+              isBottomMenu: true,
+              onDashBoardBack: () => Get.offAll(() => NewDashBoard(
                   isRegistered: true,
                   isTenant: role == 2 ? true : false,
-                  isOwner: role == 1 ? true : false)),),
+                  isOwner: role == 1 ? true : false)),
+            ),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
             duration: Duration(milliseconds: 500),
-            
           );
-        //  showModalBottomSheet(
-        //                                         isDismissible: false,
-        //                                         context: context,
-        //                                         isScrollControlled: true,
-        //                                         backgroundColor:
-        //                                             Colors.transparent,
-        //                                         builder: (context) {
-        //                                            return TenantRatingsFeedbackScreen(
-        //                                             tenantRatingData:
-        //                                                 tenantRatingPaymentData,
-        //                                                 onRefrence: () {
-        //                                                      _verificationFuture =
-        //                                                     getVerificationLists(
-        //                                                         homeFilterIndex,
-        //                                                         tabIndex);
-        //                                                 },
-        //                                           );
-        //                                            },
-        //                                       );
+          //  showModalBottomSheet(
+          //                                         isDismissible: false,
+          //                                         context: context,
+          //                                         isScrollControlled: true,
+          //                                         backgroundColor:
+          //                                             Colors.transparent,
+          //                                         builder: (context) {
+          //                                            return TenantRatingsFeedbackScreen(
+          //                                             tenantRatingData:
+          //                                                 tenantRatingPaymentData,
+          //                                                 onRefrence: () {
+          //                                                      _verificationFuture =
+          //                                                     getVerificationLists(
+          //                                                         homeFilterIndex,
+          //                                                         tabIndex);
+          //                                                 },
+          //                                           );
+          //                                            },
+          //                                       );
         },
       );
-
     } else {
       setState(() {
         // isLoading = false;
-        loadingStates =false;
+        loadingStates = false;
       });
     }
   }
 
-  void _handlePaymentError(PaymentFailureResponse response) async {
-
-  }
+  void _handlePaymentError(PaymentFailureResponse response) async {}
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Do something when an external wallet was selected
@@ -349,7 +346,6 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
     await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
-    
   }
   // Future<void> getVerificationLists(int navigatevalue, int tabvalue) async {
   //   setState(() {
@@ -420,15 +416,14 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 //     throw Exception("Failed after retrying");
 //   }
 
-Future<Verificationlist> getEnrollmentList() async {
-  try {
-    return await WebService.getVerificationListOwner();
-  } catch (e) {
-    print("❌ Error fetching verification list: $e");
-    throw Exception("Failed to fetch verification list");
+  Future<Verificationlist> getEnrollmentList() async {
+    try {
+      return await WebService.getVerificationListOwner();
+    } catch (e) {
+      print("❌ Error fetching verification list: $e");
+      throw Exception("Failed to fetch verification list");
+    }
   }
-}
-
 
   List<Pending> getFilteredVerificationList(
       Commercial verificationList, int filterIndex) {
@@ -455,25 +450,25 @@ Future<Verificationlist> getEnrollmentList() async {
   }
 
   bool checkEnrolled(List<Enrolling> enrollmentList, int? verification_id) {
-  if (enrollmentList.isEmpty) return false;
+    if (enrollmentList.isEmpty) return false;
 
-  for (int i = 0; i < enrollmentList.length; i++) {
-    bool conditionMatched = enrollmentList[i].verificationId == verification_id &&
-                            enrollmentList[i].status! > 0;
+    for (int i = 0; i < enrollmentList.length; i++) {
+      bool conditionMatched =
+          enrollmentList[i].verificationId == verification_id &&
+              enrollmentList[i].status! > 0;
 
-    print(
-      "Checking index $i => "
-      "verificationId: ${enrollmentList[i].verificationId}, "
-      "status: ${enrollmentList[i].status}, "
-      "result: $conditionMatched",
-    );
+      print(
+        "Checking index $i => "
+        "verificationId: ${enrollmentList[i].verificationId}, "
+        "status: ${enrollmentList[i].status}, "
+        "result: $conditionMatched",
+      );
 
-    if (conditionMatched) return true;
+      if (conditionMatched) return true;
+    }
+
+    return false;
   }
-
-  return false;
-}
-
 
   // void filterDialog(BuildContext context) {
   //   showModalBottomSheet(
@@ -649,8 +644,6 @@ Future<Verificationlist> getEnrollmentList() async {
     );
   }
 
-
-
   Widget _buildGridOptions() {
     return GridView.builder(
       padding: EdgeInsets.symmetric(horizontal: 10),
@@ -695,10 +688,10 @@ Future<Verificationlist> getEnrollmentList() async {
 
     String? verificationString = prefs.getString("verificationCount");
     String? postPropertyString = prefs.getString("postPropertyCount");
-     isLogggedin = prefs.getBool('isLoggedIn') ?? false;
-      String? user_details = prefs.getString('user_details') ?? '';
-       role = await getUserRole();
-       planName = prefs.getString("planName") ?? "";
+    isLogggedin = prefs.getBool('isLoggedIn') ?? false;
+    String? user_details = prefs.getString('user_details') ?? '';
+    role = await getUserRole();
+    planName = prefs.getString("planName") ?? "";
     if (verificationString != null) {
       verificationCount = jsonDecode(verificationString);
     }
@@ -707,7 +700,7 @@ Future<Verificationlist> getEnrollmentList() async {
       postPropertyCount = jsonDecode(postPropertyString);
     }
 
-     if (user_details.isNotEmpty) {
+    if (user_details.isNotEmpty) {
       try {
         userDetails = UserData.fromJson(jsonDecode(user_details));
       } catch (e) {
@@ -719,11 +712,10 @@ Future<Verificationlist> getEnrollmentList() async {
     setState(() {}); // Refresh UI
   }
 
-    Future<int?> getUserRole() async {
+  Future<int?> getUserRole() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     return prefs.getInt('user_role'); // Returns 1 for Owner, 2 for Tenant
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -761,8 +753,18 @@ Future<Verificationlist> getEnrollmentList() async {
                                   horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(6),
-                               color:  planName == 'Basic' ? Color(0XFFFFE1C9) :  planName == 'Plus' ? Color(0XFFF4F4F4) : Color(0XFFFFF3CF),
-                                  border: Border.all(color:  planName == 'Basic' ? Color(0XFF4C2C17) :  planName == 'Plus' ? Color(0XFF5B5B5B) : Color(0XFFE8B33E), ),
+                                color: planName == 'Basic'
+                                    ? Color(0XFFFFE1C9)
+                                    : planName == 'Plus'
+                                        ? Color(0XFFF4F4F4)
+                                        : Color(0XFFFFF3CF),
+                                border: Border.all(
+                                  color: planName == 'Basic'
+                                      ? Color(0XFF4C2C17)
+                                      : planName == 'Plus'
+                                          ? Color(0XFF5B5B5B)
+                                          : Color(0XFFE8B33E),
+                                ),
                               ),
                               child: Column(
                                 children: [
@@ -772,16 +774,24 @@ Future<Verificationlist> getEnrollmentList() async {
                                         height: 20,
                                         'assets/Verification_icon_before_hover_V2.svg',
                                         fit: BoxFit.cover,
-                                         color: planName == 'Basic' ? Color(0XFFAC612D) :  planName == 'Plus' ? Color(0XFF5F5F5F) : Color(0XFFD6A333),
+                                        color: planName == 'Basic'
+                                            ? Color(0XFFAC612D)
+                                            : planName == 'Plus'
+                                                ? Color(0XFF5F5F5F)
+                                                : Color(0XFFD6A333),
                                       ),
                                       SizedBox(width: 4),
                                       Text(
                                           "Verification limit : ${verificationCount['verificationRemainingCount'] ?? '0'} / ${verificationCount['verificationTotalCount'] ?? '0'}",
                                           style: GoogleFonts.nunito(
-    fontSize: 14.px,
-    fontWeight: FontWeight.w500,
-    color: planName == 'Basic' ? Color(0XFF472813) :  planName == 'Plus' ? Color(0XFF333333) : Color(0XFF705210),
-  ))
+                                            fontSize: 14.px,
+                                            fontWeight: FontWeight.w500,
+                                            color: planName == 'Basic'
+                                                ? Color(0XFF472813)
+                                                : planName == 'Plus'
+                                                    ? Color(0XFF333333)
+                                                    : Color(0XFF705210),
+                                          ))
                                     ],
                                   ), // Replace with your icon
                                   //  SizedBox(height: 4),
@@ -908,20 +918,18 @@ Future<Verificationlist> getEnrollmentList() async {
                                       NeverScrollableScrollPhysics(), // Prevent inner scrolling
                                   shrinkWrap: true,
                                   itemBuilder: (context, index) {
-                                 final   verificationItem = currentList[index];
+                                    final verificationItem = currentList[index];
 
                                     return VerifyContainer(
                                       onViewTenantRatings: () {
-                                        tenantRatingPaymentData = verificationItem.verification!;
-                                        _showTeantRatingsBottomSheet(context, verificationItem.verification!);
-
+                                        tenantRatingPaymentData =
+                                            verificationItem.verification!;
+                                        _showTeantRatingsBottomSheet(context,
+                                            verificationItem.verification!);
                                       },
                                       onCallUser: () async {
-                                        _makePhoneCall(
-                                                        verificationItem
-                                                            .verification!
-                                                            .user!
-                                                            .mobileNo!);
+                                        _makePhoneCall(verificationItem
+                                            .verification!.user!.mobileNo!);
                                         // showDialog(
                                         //     barrierDismissible: false,
                                         //     context: context,
@@ -1242,60 +1250,95 @@ Future<Verificationlist> getEnrollmentList() async {
                                                   '');
                                           return; // Exit early
                                         } else {
-                                          if(verificationItem
-                                              .verification!.resubmitcount !=4){
-                                          var status;
-                                          String? reason =
-                                              await _showRejectionReasonDialog(
-                                                  context, 1);
-                                          if (reason != null &&
-                                              reason.isNotEmpty) {
-                                            status = await onRejectVerification(
-                                              verificationItem!
-                                                  .verification!.id!,
-                                              context,
-                                              reason,
-                                              tabIndex,
+                                          if (verificationItem.verification!
+                                                  .resubmitcount !=
+                                              4) {
+                                            var status;
+                                            String? reason =
+                                                await _showRejectionReasonDialog(
+                                                    context, 1);
+                                            if (reason != null &&
+                                                reason.isNotEmpty) {
+                                              status =
+                                                  await onRejectVerification(
+                                                verificationItem!
+                                                    .verification!.id!,
+                                                context,
+                                                reason,
+                                                tabIndex,
+                                              );
+                                              if (status == 200) {}
+                                            }
+                                          } else {
+                                            // Show max limit dialog first
+                                            await showDialog(
+                                              context: context,
+                                              barrierDismissible: false,
+                                              builder: (context) {
+                                                Future.delayed(
+                                                    Duration(seconds: 3), () {
+                                                  if (Navigator.canPop(
+                                                      context)) {
+                                                    Navigator.of(context).pop();
+                                                  }
+                                                });
+
+                                                return AlertDialog(
+                                                  contentPadding:
+                                                      EdgeInsets.only(
+                                                          top: 10,
+                                                          right: 10,
+                                                          left: 20,
+                                                          bottom: 20),
+                                                  shape: RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12)),
+                                                  titlePadding: EdgeInsets.zero,
+                                                  title: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      SizedBox(width: 1),
+                                                      IconButton(
+                                                        icon: Icon(Icons.close),
+                                                        onPressed: () {
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                        },
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  content: Text(
+                                                    "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
+                                                    style:
+                                                        TextStyle(fontSize: 16),
+                                                  ),
+                                                );
+                                              },
                                             );
-                                            if (status == 200) {
+
+                                            // Then proceed with rejection flow
+                                            var status;
+                                            String? reason =
+                                                await _showRejectionReasonDialog(
+                                                    context, 1);
+                                            if (reason != null &&
+                                                reason.isNotEmpty) {
+                                              status =
+                                                  await onRejectVerification(
+                                                verificationItem
+                                                    .verification!.id!,
+                                                context,
+                                                reason,
+                                                tabIndex,
+                                              );
+                                              if (status == 200) {
+                                                // Handle success if needed
+                                              }
                                             }
                                           }
-                                        }
-                                        else{
-                                           showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) {
-      Future.delayed(Duration(seconds: 5), () {
-        if (Navigator.canPop(context)) {
-          Navigator.of(context).pop();
-        }
-      });
-
-      return AlertDialog(
-        contentPadding: EdgeInsets.only(top: 10, right: 10, left: 20, bottom: 20),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        titlePadding: EdgeInsets.zero,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(width: 1), // empty space to push the icon to the right
-            IconButton(
-              icon: Icon(Icons.close),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
-        ),
-        content: Text(
-          "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
-          style: TextStyle(fontSize: 16),
-        ),
-      );
-    },
-  );
-                                        }
                                         }
                                       },
                                       onRejectPermanently: () async {
@@ -1350,14 +1393,16 @@ Future<Verificationlist> getEnrollmentList() async {
                                                   '');
                                           return; // Exit early
                                         } else {
-                                           final parentContext = Navigator.of(context, rootNavigator: true).context;
+                                          final parentContext = Navigator.of(
+                                                  context,
+                                                  rootNavigator: true)
+                                              .context;
                                           showAccountConfirmationDialog(
                                               context: parentContext,
                                               title: 'Choose Enrollment Method',
-                                              content:
-                                                  "",
+                                              content: "",
                                               onQrCodeSetup: () async {
-                                               // Navigator.pop(context);
+                                                // Navigator.pop(context);
                                                 _showQrCodeBottomSheet(
                                                   parentContext,
                                                   propertyDetail!.qrImageList
@@ -1376,7 +1421,8 @@ Future<Verificationlist> getEnrollmentList() async {
                                                       Colors.transparent,
                                                   builder: (context) {
                                                     return PreViewSheet(
-                                                      propertyDetail: propertyDetail,
+                                                      propertyDetail:
+                                                          propertyDetail,
                                                       next: true,
                                                       varification:
                                                           verificationItem!,
@@ -1384,7 +1430,8 @@ Future<Verificationlist> getEnrollmentList() async {
                                                         showDialog(
                                                             barrierDismissible:
                                                                 false,
-                                                            context: parentContext,
+                                                            context:
+                                                                parentContext,
                                                             builder: (context) {
                                                               return CustomDialogBox(
                                                                   isRegister:
@@ -1449,7 +1496,8 @@ Future<Verificationlist> getEnrollmentList() async {
                                                                 .black
                                                                 .withOpacity(
                                                                     0.8),
-                                                            context: parentContext,
+                                                            context:
+                                                                parentContext,
                                                             isScrollControlled:
                                                                 true,
                                                             shape:
@@ -1566,7 +1614,6 @@ Future<Verificationlist> getEnrollmentList() async {
                                         ;
                                       },
                                       onTap: () async {
-                                      
                                         if (verificationItem!.verification!
                                                 .property!.view_status ==
                                             true) {
@@ -1577,202 +1624,195 @@ Future<Verificationlist> getEnrollmentList() async {
                                                   '');
                                           return; // Exit early
                                         } else {
- 
-                                            final value = await onMarkedView(
-                                                verificationItem!
-                                                    .verification!.id!,
-                                                verificationItem!
-                                                    .verification!.propertyId,
-                                                context);
-                                            if (value == 200) {
-                                              showModalBottomSheet(
-                                                isDismissible: false,
-                                                context: context,
-                                                isScrollControlled: true,
-                                                backgroundColor:
-                                                    Colors.transparent,
-                                                builder: (context) {
-                                                  return PreViewSheet(
-                                                    propertyDetail: propertyDetail,
-                                                    varification:
-                                                        verificationItem!,
-                                                    onAccept: () async {
-                                                      showDialog(
-                                                          barrierDismissible:
-                                                              false,
-                                                          context: context,
-                                                          builder: (context) {
-                                                            return CustomDialogBox(
-                                                                isRegister:
-                                                                    false,
-                                                                title1:
-                                                                    'Do you want to accept this request?',
-                                                                title2: "",
-                                                                subtitle:
-                                                                    "Note: Manual punching can be available only for tutor",
-                                                                btnName: "No",
-                                                                onTap:
-                                                                    () async {
-                                                                  print(
-                                                                      "qqqqqqqqqqqqqqqq3");
-                                                                  Navigator.pop(
-                                                                      context);
-                                                                },
-                                                                icon:
-                                                                    const Icon(
-                                                                  Icons.info,
-                                                                  color: Colors
-                                                                      .white,
-                                                                ),
-                                                                btnName2: 'Yes',
-                                                                onTap2:
-                                                                    () async {
-                                                                  Navigator.pop(
-                                                                      context);
+                                          final value = await onMarkedView(
+                                              verificationItem!
+                                                  .verification!.id!,
+                                              verificationItem!
+                                                  .verification!.propertyId,
+                                              context);
+                                          if (value == 200) {
+                                            showModalBottomSheet(
+                                              isDismissible: false,
+                                              context: context,
+                                              isScrollControlled: true,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              builder: (context) {
+                                                return PreViewSheet(
+                                                  propertyDetail:
+                                                      propertyDetail,
+                                                  varification:
+                                                      verificationItem!,
+                                                  onAccept: () async {
+                                                    showDialog(
+                                                        barrierDismissible:
+                                                            false,
+                                                        context: context,
+                                                        builder: (context) {
+                                                          return CustomDialogBox(
+                                                              isRegister: false,
+                                                              title1:
+                                                                  'Do you want to accept this request?',
+                                                              title2: "",
+                                                              subtitle:
+                                                                  "Note: Manual punching can be available only for tutor",
+                                                              btnName: "No",
+                                                              onTap: () async {
+                                                                print(
+                                                                    "qqqqqqqqqqqqqqqq3");
+                                                                Navigator.pop(
+                                                                    context);
+                                                              },
+                                                              icon: const Icon(
+                                                                Icons.info,
+                                                                color: Colors
+                                                                    .white,
+                                                              ),
+                                                              btnName2: 'Yes',
+                                                              onTap2: () async {
+                                                                Navigator.pop(
+                                                                    context);
 
-                                                                  final value =
-                                                                      await onAcceptVerification(
-                                                                    verificationItem!
-                                                                        .verification!
-                                                                        .id!,
-                                                                    context,
-                                                                    tabIndex,
-                                                                  );
+                                                                final value =
+                                                                    await onAcceptVerification(
+                                                                  verificationItem!
+                                                                      .verification!
+                                                                      .id!,
+                                                                  context,
+                                                                  tabIndex,
+                                                                );
 
-                                                                  if (value ==
-                                                                      200) {
-                                                                    _showBottomSheet(
-                                                                        tabIndex);
+                                                                if (value ==
+                                                                    200) {
+                                                                  _showBottomSheet(
+                                                                      tabIndex);
 
-                                                                    _verificationFuture =
-                                                                        getVerificationLists(
-                                                                            1,
-                                                                            tabIndex);
-                                                                  }
-                                                                },
-                                                                color: AppColors
-                                                                    .secondary_color,
-                                                                singleBtn:
-                                                                    false);
-                                                          });
-                                                    },
-                                                    onReject: () {
-                                                      showModalBottomSheet(
-                                                          // useRootNavigator: true,
-                                                          barrierColor: Colors
-                                                              .black
-                                                              .withOpacity(0.8),
-                                                          context: context,
-                                                          isScrollControlled:
-                                                              true,
-                                                          shape:
-                                                              const RoundedRectangleBorder(
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .vertical(
-                                                              top: Radius
-                                                                  .circular(
-                                                                      0.0),
-                                                            ), // Set border radius
-                                                          ),
-                                                          builder: (BuildContext
-                                                              context) {
-                                                            return RejectConfirmationModal(
-                                                              onReject:
-                                                                  () async {
-                                                                var status;
-                                                                String? reason =
-                                                                    await _showRejectionReasonDialog(
-                                                                        context,
-                                                                        1);
-                                                                if (reason !=
-                                                                        null &&
-                                                                    reason
-                                                                        .isNotEmpty) {
-                                                                  status =
-                                                                      await onRejectVerification(
-                                                                    verificationItem!
-                                                                        .verification!
-                                                                        .id!,
-                                                                    context,
-                                                                    reason,
-                                                                    tabIndex,
-                                                                  );
-                                                                  if (status ==
-                                                                      200) {
-                                                                    showModalBottomSheet(
-                                                                      enableDrag:
-                                                                          false,
-                                                                      context:
-                                                                          context,
-                                                                      builder:
-                                                                          (context) =>
-                                                                              SubmittedModel(
-                                                                        type: 1,
-                                                                        tabIndex:
-                                                                            tabIndex,
-                                                                      ),
-                                                                    );
-                                                                  }
+                                                                  _verificationFuture =
+                                                                      getVerificationLists(
+                                                                          1,
+                                                                          tabIndex);
                                                                 }
                                                               },
-                                                              onRejectPermanently:
-                                                                  () async {
-                                                                var status;
-                                                                String? reason =
-                                                                    await _showRejectionReasonDialog(
+                                                              color: AppColors
+                                                                  .secondary_color,
+                                                              singleBtn: false);
+                                                        });
+                                                  },
+                                                  onReject: () {
+                                                    showModalBottomSheet(
+                                                        // useRootNavigator: true,
+                                                        barrierColor: Colors
+                                                            .black
+                                                            .withOpacity(0.8),
+                                                        context: context,
+                                                        isScrollControlled:
+                                                            true,
+                                                        shape:
+                                                            const RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .vertical(
+                                                            top:
+                                                                Radius.circular(
+                                                                    0.0),
+                                                          ), // Set border radius
+                                                        ),
+                                                        builder: (BuildContext
+                                                            context) {
+                                                          return RejectConfirmationModal(
+                                                            onReject: () async {
+                                                              var status;
+                                                              String? reason =
+                                                                  await _showRejectionReasonDialog(
+                                                                      context,
+                                                                      1);
+                                                              if (reason !=
+                                                                      null &&
+                                                                  reason
+                                                                      .isNotEmpty) {
+                                                                status =
+                                                                    await onRejectVerification(
+                                                                  verificationItem!
+                                                                      .verification!
+                                                                      .id!,
+                                                                  context,
+                                                                  reason,
+                                                                  tabIndex,
+                                                                );
+                                                                if (status ==
+                                                                    200) {
+                                                                  showModalBottomSheet(
+                                                                    enableDrag:
+                                                                        false,
+                                                                    context:
                                                                         context,
-                                                                        2);
-                                                                if (reason !=
-                                                                        null &&
-                                                                    reason
-                                                                        .isNotEmpty) {
-                                                                  status =
-                                                                      await onRejectPermanentVerification(
-                                                                    verificationItem!
-                                                                        .verification!
-                                                                        .id!,
-                                                                    context,
-                                                                    reason,
-                                                                    tabIndex,
+                                                                    builder:
+                                                                        (context) =>
+                                                                            SubmittedModel(
+                                                                      type: 1,
+                                                                      tabIndex:
+                                                                          tabIndex,
+                                                                    ),
                                                                   );
-                                                                  if (status ==
-                                                                      200) {
-                                                                    showModalBottomSheet(
-                                                                      enableDrag:
-                                                                          false,
-                                                                      context:
-                                                                          context,
-                                                                      builder:
-                                                                          (context) =>
-                                                                              SubmittedModel(
-                                                                        type: 1,
-                                                                        tabIndex:
-                                                                            tabIndex,
-                                                                      ),
-                                                                    );
-                                                                  }
                                                                 }
-                                                              },
-                                                            );
-                                                          });
-                                                    },
-                                                    tabIndex: tabIndex,
-                                                    getVerificationLists:
-                                                        getVerificationLists,
-                                                    onRefrence: () {
-                                                      // _verificationFuture =
-                                                      //     getVerificationLists(
-                                                      //         homeFilterIndex,
-                                                      //         tabIndex);
-                                                    },
-                                                  );
-                                                },
-                                              );
-                                            }
-                                            ;
+                                                              }
+                                                            },
+                                                            onRejectPermanently:
+                                                                () async {
+                                                              var status;
+                                                              String? reason =
+                                                                  await _showRejectionReasonDialog(
+                                                                      context,
+                                                                      2);
+                                                              if (reason !=
+                                                                      null &&
+                                                                  reason
+                                                                      .isNotEmpty) {
+                                                                status =
+                                                                    await onRejectPermanentVerification(
+                                                                  verificationItem!
+                                                                      .verification!
+                                                                      .id!,
+                                                                  context,
+                                                                  reason,
+                                                                  tabIndex,
+                                                                );
+                                                                if (status ==
+                                                                    200) {
+                                                                  showModalBottomSheet(
+                                                                    enableDrag:
+                                                                        false,
+                                                                    context:
+                                                                        context,
+                                                                    builder:
+                                                                        (context) =>
+                                                                            SubmittedModel(
+                                                                      type: 1,
+                                                                      tabIndex:
+                                                                          tabIndex,
+                                                                    ),
+                                                                  );
+                                                                }
+                                                              }
+                                                            },
+                                                          );
+                                                        });
+                                                  },
+                                                  tabIndex: tabIndex,
+                                                  getVerificationLists:
+                                                      getVerificationLists,
+                                                  onRefrence: () {
+                                                    // _verificationFuture =
+                                                    //     getVerificationLists(
+                                                    //         homeFilterIndex,
+                                                    //         tabIndex);
+                                                  },
+                                                );
+                                              },
+                                            );
                                           }
-                                        
+                                          ;
+                                        }
                                       },
                                       onViewReson: () => _showMessage(
                                           verificationItem!.verification!
@@ -2247,30 +2287,30 @@ Future<Verificationlist> getEnrollmentList() async {
                 //   controller: dialogController,
                 //   decoration: InputDecoration(
                 //       errorText: errorMessage,
-                      // hintText: type != 1
-                      //     ? "Enter your reason here..."
-                      //     : "Describe your query"),
+                // hintText: type != 1
+                //     ? "Enter your reason here..."
+                //     : "Describe your query"),
                 // ),
                 TextFormField(
-                                        controller: dialogController,
-                                        textInputAction: TextInputAction.done,
-                                        maxLines: 3,
-                                        inputFormatters: [
-                                           FilteringTextInputFormatter.allow(
-    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
-  ),
-                                        ],
-                                        decoration: InputDecoration(
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                            hintText: type != 1
-                          ? "Enter your reason here..."
-                          : "Describe your query",
-                                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                                        ),
-                                      ),
+                  controller: dialogController,
+                  textInputAction: TextInputAction.done,
+                  maxLines: 3,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+                    ),
+                  ],
+                  decoration: InputDecoration(
+                    fillColor: Colors.white,
+                    filled: true,
+                    hintText: type != 1
+                        ? "Enter your reason here..."
+                        : "Describe your query",
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(7),
+                    ),
+                  ),
+                ),
                 SizedBox(
                   height: 10,
                 ),
@@ -2416,7 +2456,8 @@ Future<Verificationlist> getEnrollmentList() async {
           ),
           SizedBox(height: 30),
           Center(
-            child: Text("No verifications submitted yet.", style: AppTextStyles.heading16),
+            child: Text("No verifications submitted yet.",
+                style: AppTextStyles.heading16),
           ),
         ],
       ),
@@ -2479,7 +2520,11 @@ Future<Verificationlist> getEnrollmentList() async {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w400),),
+          title: Text(
+            title,
+            style: GoogleFonts.nunito(
+                color: Colors.black, fontSize: 20, fontWeight: FontWeight.w400),
+          ),
           content: Text(
             content,
             style: GoogleFonts.nunito(color: Colors.black),
@@ -2498,13 +2543,16 @@ Future<Verificationlist> getEnrollmentList() async {
                     width: 100,
                     decoration: BoxDecoration(
                         //color: Colors.white,
-                        border: Border.all(color: Color(0XFF0024A5),width: 1.5),
+                        border:
+                            Border.all(color: Color(0XFF0024A5), width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'QR Code',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Color(0XFF0024A5),fontSize: 16),
+                            fontWeight: FontWeight.w500,
+                            color: Color(0XFF0024A5),
+                            fontSize: 16),
                       ),
                     ),
                   ),
@@ -2518,14 +2566,17 @@ Future<Verificationlist> getEnrollmentList() async {
                     height: 50,
                     width: 100,
                     decoration: BoxDecoration(
-                       // color: AppColors.secondary_color,
-                         border: Border.all(color: Color(0XFF0024A5),width: 1.5),
+                        // color: AppColors.secondary_color,
+                        border:
+                            Border.all(color: Color(0XFF0024A5), width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'Form',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: Color(0XFF0024A5),fontSize: 16),
+                            fontWeight: FontWeight.w500,
+                            color: Color(0XFF0024A5),
+                            fontSize: 16),
                       ),
                     ),
                   ),
@@ -2537,8 +2588,6 @@ Future<Verificationlist> getEnrollmentList() async {
       },
     );
   }
-
-
 
   Future<void> getPropertyDetail(int id) async {
     setState(() {
@@ -2602,24 +2651,22 @@ Future<Verificationlist> getEnrollmentList() async {
     );
   }
 
-
-void _showTeantRatingsBottomSheet(
-    BuildContext context, Verification ratingData)  {
-     
-  showModalBottomSheet(
-    context: context,
-    backgroundColor: Colors.white,
-    builder: (context) {
-      return SizedBox(
-        //height: MediaQuery.of(context).size.height  ,
-        width: MediaQuery.of(context).size.width,
-        child: 
-        //SizedBox()
-       _buildAutoCategory(context, ratingData),
-      );
-    },
-  );
-}
+  void _showTeantRatingsBottomSheet(
+      BuildContext context, Verification ratingData) {
+    showModalBottomSheet(
+      context: context,
+      backgroundColor: Colors.white,
+      builder: (context) {
+        return SizedBox(
+          //height: MediaQuery.of(context).size.height  ,
+          width: MediaQuery.of(context).size.width,
+          child:
+              //SizedBox()
+              _buildAutoCategory(context, ratingData),
+        );
+      },
+    );
+  }
 
   String formatDateString(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return "N/A";
@@ -2630,285 +2677,285 @@ void _showTeantRatingsBottomSheet(
       return "N/A";
     }
   }
-Widget _buildAutoCategory(
-  BuildContext context,
-  Verification tenantRatingData,
-) {
-  return IntrinsicHeight(
-    child: Padding(
-      padding: const EdgeInsets.all(10),
-      child: (tenantRatingData.tenantRatingDetails != null &&
-              tenantRatingData.tenantRatingDetails!.isNotEmpty)
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 10),
-                (tenantRatingData.tenantRatingDetails!.length > 1)
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text("Tenant Latest Review",
-                              style: AppTextStyles.submissionMessage),
-                          GestureDetector(
-                            onTap: () {
-                              Navigator.pop(context);
-                              if (ratingPaymentStatus == false) {
-                                showPaymentConfirmationDialog(
-                                  context: context,
-                                  title: 'Access Tenant Reviews',
-                                  content:
-                                      'To view this tenant\'s past rental reviews, please purchase rating access for ₹49.',
-                                  onAccountSetup: () async {
-                                    loadingStates = true;
-                                    _handlePayment(tenantRatingData);
-                                  },
-                                );
-                              } else {
-                                showModalBottomSheet(
-                                  isDismissible: false,
-                                  context: context,
-                                  isScrollControlled: true,
-                                  backgroundColor: Colors.transparent,
-                                  builder: (context) {
-                                    return TenantRatingsFeedbackScreen(
-                                      tenantRatingData: tenantRatingData,
-                                      onRefrence: () {
-                                        _verificationFuture =
-                                            getVerificationLists(
-                                                homeFilterIndex, tabIndex);
-                                      },
-                                    );
-                                  },
-                                );
-                              }
-                            },
-                            child: Text("See all",
-                                style: AppTextStyles.rentText),
+
+  Widget _buildAutoCategory(
+    BuildContext context,
+    Verification tenantRatingData,
+  ) {
+    return IntrinsicHeight(
+      child: Padding(
+        padding: const EdgeInsets.all(10),
+        child: (tenantRatingData.tenantRatingDetails != null &&
+                tenantRatingData.tenantRatingDetails!.isNotEmpty)
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 10),
+                  (tenantRatingData.tenantRatingDetails!.length > 1)
+                      ? Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text("Tenant Latest Review",
+                                style: AppTextStyles.submissionMessage),
+                            GestureDetector(
+                              onTap: () {
+                                Navigator.pop(context);
+                                if (ratingPaymentStatus == false) {
+                                  showPaymentConfirmationDialog(
+                                    context: context,
+                                    title: 'Access Tenant Reviews',
+                                    content:
+                                        'To view this tenant\'s past rental reviews, please purchase rating access for ₹49.',
+                                    onAccountSetup: () async {
+                                      loadingStates = true;
+                                      _handlePayment(tenantRatingData);
+                                    },
+                                  );
+                                } else {
+                                  showModalBottomSheet(
+                                    isDismissible: false,
+                                    context: context,
+                                    isScrollControlled: true,
+                                    backgroundColor: Colors.transparent,
+                                    builder: (context) {
+                                      return TenantRatingsFeedbackScreen(
+                                        tenantRatingData: tenantRatingData,
+                                        onRefrence: () {
+                                          _verificationFuture =
+                                              getVerificationLists(
+                                                  homeFilterIndex, tabIndex);
+                                        },
+                                      );
+                                    },
+                                  );
+                                }
+                              },
+                              child: Text("See all",
+                                  style: AppTextStyles.rentText),
+                            ),
+                          ],
+                        )
+                      : Center(
+                          child: Text(
+                            "Tenant Latest Review",
+                            style: AppTextStyles.submissionMessage,
                           ),
-                        ],
-                      )
-                    : Center(
-                        child: Text(
-                          "Tenant Latest Review",
-                          style: AppTextStyles.submissionMessage,
                         ),
-                      ),
-                const SizedBox(height: 10),
+                  const SizedBox(height: 10),
 
-                // ✅ Show ONLY the first ratingDetail
-                Builder(builder: (context) {
-                  final ratingDetail =
-                      tenantRatingData.tenantRatingDetails!.first;
-                  final formattedDateStr =
-                      formatDateString(ratingDetail.createdAt ?? "");
+                  // ✅ Show ONLY the first ratingDetail
+                  Builder(builder: (context) {
+                    final ratingDetail =
+                        tenantRatingData.tenantRatingDetails!.first;
+                    final formattedDateStr =
+                        formatDateString(ratingDetail.createdAt ?? "");
 
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            backgroundColor: Colors.grey.withOpacity(0.75),
-                            radius: 30,
-                            child: CircleAvatar(
-                              backgroundColor: AppColors.secondary_color
-                                  .withOpacity(0.8),
-                              child: tenantRatingData.user!.profileImages ==
-                                          null ||
-                                      tenantRatingData
-                                          .user!.profileImages!.isEmpty
-                                  ? const Center(
-                                      child: Icon(Icons.person,
-                                          color: Colors.white))
-                                  : null,
-                              backgroundImage: tenantRatingData
-                                              .user!.profileImages !=
-                                          null &&
-                                      tenantRatingData
-                                          .user!.profileImages!.isNotEmpty
-                                  ? CachedNetworkImageProvider(
-                                      "${tenantRatingData.user!.profileImages!}")
-                                  : null,
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            CircleAvatar(
+                              backgroundColor: Colors.grey.withOpacity(0.75),
                               radius: 30,
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Text(
-                                "${tenantRatingData.user!.firstName!}",
-                                style: GoogleFonts.nunito(
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black,
-                                )),
-                          ),
-                          Column(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: Colors.green,
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                child: Row(
-                                  children: [
-                                    Text("${ratingDetail.rating}",
-                                        style: const TextStyle(
-                                            color: Colors.white, fontSize: 14)),
-                                    const SizedBox(width: 4),
-                                    const Icon(Icons.star,
-                                        color: Colors.white, size: 16),
-                                  ],
-                                ),
+                              child: CircleAvatar(
+                                backgroundColor:
+                                    AppColors.secondary_color.withOpacity(0.8),
+                                child: tenantRatingData.user!.profileImages ==
+                                            null ||
+                                        tenantRatingData
+                                            .user!.profileImages!.isEmpty
+                                    ? const Center(
+                                        child: Icon(Icons.person,
+                                            color: Colors.white))
+                                    : null,
+                                backgroundImage: tenantRatingData
+                                                .user!.profileImages !=
+                                            null &&
+                                        tenantRatingData
+                                            .user!.profileImages!.isNotEmpty
+                                    ? CachedNetworkImageProvider(
+                                        "${tenantRatingData.user!.profileImages!}")
+                                    : null,
+                                radius: 30,
                               ),
-                              const SizedBox(height: 8),
-                            ],
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          RatingBarIndicator(
-                            rating: (ratingDetail.rating ?? 0).toDouble(),
-                            itemBuilder: (context, index) => const Icon(
-                                Icons.star,
-                                color: Colors.amber),
-                            itemCount: 5,
-                            itemSize: 30.0,
-                            direction: Axis.horizontal,
-                          ),
-                          Text(
-                            "Posted on $formattedDateStr",
-                            style: GoogleFonts.nunito(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
-                              color: Colors.black.withOpacity(0.6),
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: const Color(0XFFADADAD)),
-                          borderRadius: BorderRadius.circular(8),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child:
+                                  Text("${tenantRatingData.user!.firstName!}",
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.black,
+                                      )),
+                            ),
+                            Column(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.green,
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Text("${ratingDetail.rating}",
+                                          style: const TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 14)),
+                                      const SizedBox(width: 4),
+                                      const Icon(Icons.star,
+                                          color: Colors.white, size: 16),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                              ],
+                            ),
+                          ],
                         ),
-                        child: Text(
-                          ratingDetail.heading ?? "",
-                          style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
-                            fontSize: 14,
-                          ),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            RatingBarIndicator(
+                              rating: (ratingDetail.rating ?? 0).toDouble(),
+                              itemBuilder: (context, index) =>
+                                  const Icon(Icons.star, color: Colors.amber),
+                              itemCount: 5,
+                              itemSize: 30.0,
+                              direction: Axis.horizontal,
+                            ),
+                            Text(
+                              "Posted on $formattedDateStr",
+                              style: GoogleFonts.nunito(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.black.withOpacity(0.6),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                      const SizedBox(height: 7),
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: const Color(0XFFF4F6FF),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: _buildSubcategoryList(
-                              ratingDetail.subcategories ?? []),
-                        ),
-                      ),
-                      const SizedBox(height: 15),
-                      if (ratingDetail.reviews != null &&
-                          ratingDetail.reviews!.isNotEmpty) ...[
-                        Text('Comments',
-                            style: GoogleFonts.nunito(
-                              fontSize: 18,
-                              color: Colors.black,
-                              fontWeight: FontWeight.w500,
-                            )),
+                        const SizedBox(height: 8),
                         Container(
-                          padding: EdgeInsets.symmetric(
-                              horizontal:
-                                  MediaQuery.of(context).size.width * 0.04,
-                              vertical:
-                                  MediaQuery.of(context).size.height * 0.02),
-                          width: MediaQuery.of(context).size.width,
+                          padding: const EdgeInsets.all(7),
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade200,
-                            borderRadius: BorderRadius.circular(12.0),
+                            border: Border.all(color: const Color(0XFFADADAD)),
+                            borderRadius: BorderRadius.circular(8),
                           ),
                           child: Text(
-                            ratingDetail.reviews!,
+                            ratingDetail.heading ?? "",
                             style: GoogleFonts.nunito(
-                                fontWeight: FontWeight.w400,
-                                color: Colors.black),
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                              fontSize: 14,
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 7),
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0XFFF4F6FF),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: _buildSubcategoryList(
+                                ratingDetail.subcategories ?? []),
+                          ),
+                        ),
+                        const SizedBox(height: 15),
+                        if (ratingDetail.reviews != null &&
+                            ratingDetail.reviews!.isNotEmpty) ...[
+                          Text('Comments',
+                              style: GoogleFonts.nunito(
+                                fontSize: 18,
+                                color: Colors.black,
+                                fontWeight: FontWeight.w500,
+                              )),
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal:
+                                    MediaQuery.of(context).size.width * 0.04,
+                                vertical:
+                                    MediaQuery.of(context).size.height * 0.02),
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              color: Colors.grey.shade200,
+                              borderRadius: BorderRadius.circular(12.0),
+                            ),
+                            child: Text(
+                              ratingDetail.reviews!,
+                              style: GoogleFonts.nunito(
+                                  fontWeight: FontWeight.w400,
+                                  color: Colors.black),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                        ],
                       ],
-                    ],
-                  );
-                }),
-              ],
-            )
-          : Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset('assets/no-data.png', height: 55),
-                  const SizedBox(width: 8),
-                  Text(
-                    'No reviews found',
-                    style: GoogleFonts.nunito(
-                      color: Colors.black,
-                      fontSize: 20,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
+                    );
+                  }),
                 ],
+              )
+            : Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset('assets/no-data.png', height: 55),
+                    const SizedBox(width: 8),
+                    Text(
+                      'No reviews found',
+                      style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontSize: 20,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-    ),
-  );
-}
-
-
-List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
-  return List.generate(
-    subcategories.length,
-    (index) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5),
-            child: SvgPicture.asset(
-              'assets/comments.svg',
-              color: const Color(0XFFD9D9D9),
-              height: 18,
-            ),
-          ),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              subcategories[index].subcategory!,
-              style: GoogleFonts.nunito(
-                fontWeight: FontWeight.w500,
-                color: const Color(0XFF2E2E2E),
-                fontSize: 14,
-              ),
-            ),
-          ),
-        ],
       ),
-    ),
-  );
-}
+    );
+  }
 
-   static Future<void> showPaymentConfirmationDialog({
+  List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
+    return List.generate(
+      subcategories.length,
+      (index) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: SvgPicture.asset(
+                'assets/comments.svg',
+                color: const Color(0XFFD9D9D9),
+                height: 18,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                subcategories[index].subcategory!,
+                style: GoogleFonts.nunito(
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0XFF2E2E2E),
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  static Future<void> showPaymentConfirmationDialog({
     required BuildContext context,
     required String title,
     required String content,
@@ -2918,71 +2965,78 @@ List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          title: Text(
+            title,
+            style: GoogleFonts.nunito(
+                color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
+          ),
           content: Text(
             content,
-            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+            style: GoogleFonts.nunito(color: Colors.black, fontSize: 15),
           ), // Text(content,),
           actions: <Widget>[
-             Row(
-               children: [
-                 Expanded(
-                   child: InkWell(
+            Row(
+              children: [
+                Expanded(
+                  child: InkWell(
                     onTap: () {
                       Navigator.of(context).pop(); // Close the dialog
                       //onAccountSetup(); // Call the onDelete callback
                     },
                     child: Container(
                       height: 50,
-                     // width: 150,
+                      // width: 150,
                       decoration: BoxDecoration(
-                         // color: AppColors.secondary_color,
-                         border: Border.all(color: AppColors.secondary_color),
+                          // color: AppColors.secondary_color,
+                          border: Border.all(color: AppColors.secondary_color),
                           borderRadius: BorderRadius.circular(8)),
                       child: Center(
                         child: Text(
                           'Later',
                           style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500, color: AppColors.secondary_color),
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.secondary_color),
                         ),
                       ),
                     ),
-                               ),
-                 ),
-                 SizedBox(width: 8,),
-                                         Expanded(
-                                           child: InkWell(
-                                                         onTap: () {
-                                                           Navigator.of(context).pop(); // Close the dialog
-                                                           onAccountSetup(); // Call the onDelete callback
-                                                         },
-                                                         child: Container(
-                                                           height: 50,
-                                                          // width: 150,
-                                                           decoration: BoxDecoration(
-                                                               color: AppColors.secondary_color,
-                                                               borderRadius: BorderRadius.circular(8)),
-                                                           child: Center(
-                                                             child: Text(
-                                                               'Buy Now',
-                                                               style: GoogleFonts.nunito(
-                                                                   fontWeight: FontWeight.w500, color: Colors.white),
-                                                             ),
-                                                           ),
-                                                         ),
-                                                       ),
-                                         ),
-               ],
-             ),
-
+                  ),
+                ),
+                SizedBox(
+                  width: 8,
+                ),
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop(); // Close the dialog
+                      onAccountSetup(); // Call the onDelete callback
+                    },
+                    child: Container(
+                      height: 50,
+                      // width: 150,
+                      decoration: BoxDecoration(
+                          color: AppColors.secondary_color,
+                          borderRadius: BorderRadius.circular(8)),
+                      child: Center(
+                        child: Text(
+                          'Buy Now',
+                          style: GoogleFonts.nunito(
+                              fontWeight: FontWeight.w500, color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ],
         );
       },
     );
   }
 
-
-  void _handlePayment(Verification tenantRatingData,) {
+  void _handlePayment(
+    Verification tenantRatingData,
+  ) {
     if (isLogggedin) {
       setState(() {
         loadingStates = true; // Set loading for this item
@@ -2997,8 +3051,8 @@ List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
             userDetails!.userDetails.lastName,
         'description': '',
         'prefill': {
-          'contact':userDetails!.userDetails.mobileNo,
-          'email':userDetails!.userDetails.email
+          'contact': userDetails!.userDetails.mobileNo,
+          'email': userDetails!.userDetails.email
         },
       };
       //lastSelectedPlanName = plan.id;
@@ -3009,7 +3063,6 @@ List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
           duration: Duration(milliseconds: 500));
     }
   }
-
 }
 
 class VerificationContainer extends StatefulWidget {
@@ -3386,7 +3439,7 @@ class RejectConfirmationModal extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                    Expanded(
+                Expanded(
                   child: InkWell(
                     onTap: () {
                       Navigator.pop(context);
@@ -3407,10 +3460,10 @@ class RejectConfirmationModal extends StatelessWidget {
                         child: Text(
                           "Reject Request",
                           style: GoogleFonts.nunito(
-    fontSize: 16,
-    color: AppColors.secondary_color,
-    fontWeight: FontWeight.w700,
-  ),
+                            fontSize: 16,
+                            color: AppColors.secondary_color,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
                     ),
@@ -3430,9 +3483,10 @@ class RejectConfirmationModal extends StatelessWidget {
                       padding:
                           EdgeInsets.symmetric(horizontal: 5, vertical: 15),
                       decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: AppColors.secondary_color,),
-                          //border: Border.all(color: AppColors.primary_color)),
+                        borderRadius: BorderRadius.circular(8),
+                        color: AppColors.secondary_color,
+                      ),
+                      //border: Border.all(color: AppColors.primary_color)),
                       child: Center(
                         child: Text(
                           "Ask a Question",
@@ -3445,8 +3499,6 @@ class RejectConfirmationModal extends StatelessWidget {
                     ),
                   ),
                 ),
-                
-            
               ],
             ),
           )
@@ -3456,18 +3508,19 @@ class RejectConfirmationModal extends StatelessWidget {
   }
 }
 
-
-
 class TenantRatingsFeedbackScreen extends StatefulWidget {
-final  Verification tenantRatingData;
+  final Verification tenantRatingData;
   final VoidCallback onRefrence;
-  const TenantRatingsFeedbackScreen({super.key, required this.tenantRatingData, required this.onRefrence});
+  const TenantRatingsFeedbackScreen(
+      {super.key, required this.tenantRatingData, required this.onRefrence});
 
   @override
-  State<TenantRatingsFeedbackScreen> createState() => _TenantRatingsFeedbackScreenState();
+  State<TenantRatingsFeedbackScreen> createState() =>
+      _TenantRatingsFeedbackScreenState();
 }
 
-class _TenantRatingsFeedbackScreenState extends State<TenantRatingsFeedbackScreen> {
+class _TenantRatingsFeedbackScreenState
+    extends State<TenantRatingsFeedbackScreen> {
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -3483,7 +3536,10 @@ class _TenantRatingsFeedbackScreenState extends State<TenantRatingsFeedbackScree
                     top: MediaQuery.sizeOf(context).height * 0.05),
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  gradient: LinearGradient(
+                      colors: [Colors.white, Color(0XFFE9EEFF)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight),
                   borderRadius: BorderRadius.all(
                     Radius.circular(8),
                   ),
@@ -3491,13 +3547,12 @@ class _TenantRatingsFeedbackScreenState extends State<TenantRatingsFeedbackScree
                 child: ListView(
                   // controller: scrollController,
                   children: [
-                      Align(
+                    Align(
                       alignment: Alignment.topRight,
                       child: CloseButton(
                         onPressed: () {
                           Navigator.pop(context);
-                        widget.onRefrence();
-                         
+                          widget.onRefrence();
                         },
                       ),
                     ),
@@ -3510,154 +3565,185 @@ class _TenantRatingsFeedbackScreenState extends State<TenantRatingsFeedbackScree
                             color: Color(0XFF070059)),
                       ),
                     ),
-                        SizedBox(height: 10),
-                    
+                    SizedBox(height: 10),
+
                     // SvgPicture.asset('assets/login_bg1.svg'),
                     // SizedBox(height: 10),
-                        ...widget.tenantRatingData.tenantRatingDetails?.map((ratingDetail) {
-      final formattedDateStr = formatDateString(ratingDetail.createdAt ?? "");
+                    ...widget.tenantRatingData.tenantRatingDetails
+                            ?.map((ratingDetail) {
+                          final formattedDateStr =
+                              formatDateString(ratingDetail.createdAt ?? "");
 
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                backgroundColor: Colors.grey.withOpacity(0.75),
-                radius: 30,
-                child: CircleAvatar(
-                  backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                  child: widget.tenantRatingData.user!.profileImages == null || widget.tenantRatingData.user!.profileImages!.isEmpty
-                      ? const Center(child: Icon(Icons.person, color: Colors.white))
-                      : null,
-                  backgroundImage: widget.tenantRatingData.user!.profileImages != null &&
-                          widget.tenantRatingData.user!.profileImages!.isNotEmpty
-                      ? CachedNetworkImageProvider("${widget.tenantRatingData.user!.profileImages!}")
-                      : null,
-                  radius: 30,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Text("${widget.tenantRatingData.user!.firstName!}",
-                    style: GoogleFonts.nunito(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                      color: Colors.black,
-                    )),
-              ),
-              Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Colors.green,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    child: Row(
-                      children: [
-                        Text("${ratingDetail.rating}",
-                            style: const TextStyle(color: Colors.white, fontSize: 14)),
-                        const SizedBox(width: 4),
-                        const Icon(Icons.star, color: Colors.white, size: 16),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              RatingBarIndicator(
-                rating: (ratingDetail.rating ?? 0).toDouble(),
-                itemBuilder: (context, index) => const Icon(Icons.star, color: Colors.amber),
-                itemCount: 5,
-                itemSize: 30.0,
-                direction: Axis.horizontal,
-              ),
-              Text(
-                "Posted on $formattedDateStr",
-                style: GoogleFonts.nunito(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black.withOpacity(0.6),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(7),
-            decoration: BoxDecoration(
-              border: Border.all(color: const Color(0XFFADADAD)),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              ratingDetail.heading ?? "",
-              style: GoogleFonts.nunito(
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-                fontSize: 14,
-              ),
-            ),
-          ),
-          const SizedBox(height: 7),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: const Color(0XFFF4F6FF),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: _buildSubcategoryList(ratingDetail.subcategories ?? []),
-            ),
-          ),
-          const SizedBox(height: 15),
-          if (ratingDetail.reviews != null && ratingDetail.reviews!.isNotEmpty) ...[
-            Text('Comments',
-                style: GoogleFonts.nunito(
-                  fontSize: 18,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w500,
-                )),
-            Container(
-              padding: EdgeInsets.symmetric(
-                  horizontal: MediaQuery.of(context).size.width * 0.04,
-                  vertical: MediaQuery.of(context).size.height * 0.02),
-              width: MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade200,
-                borderRadius: BorderRadius.circular(12.0),
-              ),
-              child: Text(
-                ratingDetail.reviews!,
-                style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w400, color: Colors.black),
-              ),
-            ),
-            const SizedBox(height: 10),
-          ],
-        ],
-      );
-    }).toList() ?? [],
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  CircleAvatar(
+                                    backgroundColor:
+                                        Colors.grey.withOpacity(0.75),
+                                    radius: 30,
+                                    child: CircleAvatar(
+                                      backgroundColor: AppColors.secondary_color
+                                          .withOpacity(0.8),
+                                      child: widget.tenantRatingData.user!
+                                                      .profileImages ==
+                                                  null ||
+                                              widget.tenantRatingData.user!
+                                                  .profileImages!.isEmpty
+                                          ? const Center(
+                                              child: Icon(Icons.person,
+                                                  color: Colors.white))
+                                          : null,
+                                      backgroundImage: widget.tenantRatingData
+                                                      .user!.profileImages !=
+                                                  null &&
+                                              widget.tenantRatingData.user!
+                                                  .profileImages!.isNotEmpty
+                                          ? CachedNetworkImageProvider(
+                                              "${widget.tenantRatingData.user!.profileImages!}")
+                                          : null,
+                                      radius: 30,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: Text(
+                                        "${widget.tenantRatingData.user!.firstName!}",
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w500,
+                                          color: Colors.black,
+                                        )),
+                                  ),
+                                  Column(
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 8, vertical: 4),
+                                        decoration: BoxDecoration(
+                                          color: Colors.green,
+                                          borderRadius:
+                                              BorderRadius.circular(6),
+                                        ),
+                                        child: Row(
+                                          children: [
+                                            Text("${ratingDetail.rating}",
+                                                style: const TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 14)),
+                                            const SizedBox(width: 4),
+                                            const Icon(Icons.star,
+                                                color: Colors.white, size: 16),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  RatingBarIndicator(
+                                    rating:
+                                        (ratingDetail.rating ?? 0).toDouble(),
+                                    itemBuilder: (context, index) => const Icon(
+                                        Icons.star,
+                                        color: Colors.amber),
+                                    itemCount: 5,
+                                    itemSize: 30.0,
+                                    direction: Axis.horizontal,
+                                  ),
+                                  Text(
+                                    "Posted on $formattedDateStr",
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w500,
+                                      color: Colors.black.withOpacity(0.6),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 8),
+                              Container(
+                                padding: const EdgeInsets.all(7),
+                                decoration: BoxDecoration(
+                                  border: Border.all(
+                                      color: const Color(0XFFADADAD)),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Text(
+                                  ratingDetail.heading ?? "",
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.black,
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 7),
+                              Container(
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: const Color(0XFFF4F6FF),
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: _buildSubcategoryList(
+                                      ratingDetail.subcategories ?? []),
+                                ),
+                              ),
+                              const SizedBox(height: 15),
+                              if (ratingDetail.reviews != null &&
+                                  ratingDetail.reviews!.isNotEmpty) ...[
+                                Text('Comments',
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 18,
+                                      color: Colors.black,
+                                      fontWeight: FontWeight.w500,
+                                    )),
+                                Container(
+                                  padding: EdgeInsets.symmetric(
+                                      horizontal:
+                                          MediaQuery.of(context).size.width *
+                                              0.04,
+                                      vertical:
+                                          MediaQuery.of(context).size.height *
+                                              0.02),
+                                  width: MediaQuery.of(context).size.width,
+                                  decoration: BoxDecoration(
+                                    color: Colors.grey.shade200,
+                                    borderRadius: BorderRadius.circular(12.0),
+                                  ),
+                                  child: Text(
+                                    ratingDetail.reviews!,
+                                    style: GoogleFonts.nunito(
+                                        fontWeight: FontWeight.w400,
+                                        color: Colors.black),
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                              ],
+                            ],
+                          );
+                        }).toList() ??
+                        [],
                   ],
                 ),
               ),
             ],
           ),
         ),
-
       ],
     );
-  
   }
 
-    String formatDateString(String? dateStr) {
+  String formatDateString(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return "N/A";
     try {
       final date = DateTime.parse(dateStr);
@@ -3668,35 +3754,35 @@ class _TenantRatingsFeedbackScreenState extends State<TenantRatingsFeedbackScree
   }
 
   List<Widget> _buildSubcategoryList(List<Subcategories> subcategories) {
-  return List.generate(
-    subcategories.length,
-    (index) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5),
-            child: SvgPicture.asset(
-              'assets/comments.svg',
-              color: const Color(0XFFD9D9D9),
-              height: 18,
-            ),
-          ),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              subcategories[index].subcategory!,
-              style: GoogleFonts.nunito(
-                fontWeight: FontWeight.w500,
-                color: const Color(0XFF2E2E2E),
-                fontSize: 14,
+    return List.generate(
+      subcategories.length,
+      (index) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: SvgPicture.asset(
+                'assets/comments.svg',
+                color: const Color(0XFFD9D9D9),
+                height: 18,
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                subcategories[index].subcategory!,
+                style: GoogleFonts.nunito(
+                  fontWeight: FontWeight.w500,
+                  color: const Color(0XFF2E2E2E),
+                  fontSize: 14,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

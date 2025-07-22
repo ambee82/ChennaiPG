@@ -26,6 +26,10 @@ class FilterProvider with ChangeNotifier {
   String? _selectedCommunity;
   String? _selectedFoodProvider;
   String? _selectedGender;
+    String? _homeMinPrice;
+  String? _homeMaxPrice;
+   String? _comMinPrice;
+  String? _comMaxPrice;
   String? _pgMinPrice;
   String? _pgMaxPrice;
   String? _selectedUnit = 'Sq.ft';
@@ -40,8 +44,16 @@ class FilterProvider with ChangeNotifier {
   final ScrollController _scrollController = ScrollController();
   TextEditingController minAreaController = TextEditingController();
   TextEditingController maxAreaController = TextEditingController();
+   TextEditingController minHomePriceController = TextEditingController();
+  TextEditingController maxHomePriceController = TextEditingController();
+   TextEditingController minCommercialPriceController = TextEditingController();
+  TextEditingController maxCommercialPriceController = TextEditingController();
   TextEditingController minPGPriceController = TextEditingController();
   TextEditingController maxPGPriceController = TextEditingController();
+  FocusNode minHomefocusNode = FocusNode();
+  FocusNode maxHomefocusNode = FocusNode();
+  FocusNode minCommercialfocusNode = FocusNode();
+  FocusNode maxCommercialfocusNode = FocusNode();
   FocusNode minPGfocusNode = FocusNode();
   FocusNode maxPGfocusNode = FocusNode();
   bool _isExpanded = false;
@@ -67,6 +79,10 @@ class FilterProvider with ChangeNotifier {
   String? get selectedCommunity => _selectedCommunity;
   String? get selectedFoodProvider => _selectedFoodProvider;
   String? get selectedGender => _selectedGender;
+    String? get homeMinPrice => _homeMinPrice;
+  String? get homeMaxPrice => _homeMaxPrice;
+    String? get comMinPrice => _comMinPrice;
+  String? get comMaxPrice => _comMaxPrice;
   String? get pgMinPrice => _pgMinPrice;
   String? get pgMaxPrice => _pgMaxPrice;
   String? get selectedUnit => _selectedUnit;
@@ -160,8 +176,16 @@ bool? get isFilter => _isFilter;
 
     _selectedRoomcategoriesTypes =
         prefs.getStringList("selectedRoomcategoriesTypes") ?? [];
+        _homeMinPrice = prefs.getString("selectedHomeMinPrice");
+    _homeMaxPrice = prefs.getString("selectedHomeMinPrice");
+    _comMinPrice = prefs.getString("selectedCommercialMinPrice");
+    _comMaxPrice = prefs.getString("selectedCommercialMaxPrice");
     _pgMaxPrice = prefs.getString("selectedPGMiaxPrice");
     _pgMinPrice = prefs.getString("selectedPGMinPrice");
+     minHomePriceController.text = prefs.getString("selectedHomeMinPrice") ?? "";
+    maxHomePriceController.text = prefs.getString("selectedHomeMaxPrice") ?? "";
+     minCommercialPriceController.text = prefs.getString("selectedComMinPrice") ?? "";
+    maxCommercialPriceController.text = prefs.getString("selectedComMaxPrice") ?? "";
     minPGPriceController.text = prefs.getString("selectedPGMinPrice") ?? "";
     maxPGPriceController.text = prefs.getString("selectedPGMiaxPrice") ?? "";
 
@@ -295,6 +319,24 @@ bool? get isFilter => _isFilter;
     _selectedFoodProvider = name;
     notifyListeners();
   }
+  void setHomeminPrice(String price) {
+    _homeMinPrice = price;
+    notifyListeners();
+  }
+
+  void setHomemaxPrice(String price) {
+    _homeMaxPrice = price;
+    notifyListeners();
+  }
+  void setCommercialminPrice(String price) {
+    _comMinPrice = price;
+    notifyListeners();
+  }
+
+  void setCommercialmaxPrice(String price) {
+    _comMaxPrice = price;
+    notifyListeners();
+  }
 
   void setPgminPrice(String price) {
     _pgMinPrice = price;
@@ -409,8 +451,16 @@ bool? get isFilter => _isFilter;
     _selectedGender = "";
     _selectedRoomcategoriesTypes!=null?
     _selectedRoomcategoriesTypes!.clear():'';
+    _homeMinPrice = "";
+    _homeMaxPrice = "";
+    _comMinPrice = "";
+    _comMaxPrice = "";
     _pgMinPrice = "";
     _pgMaxPrice = "";
+    minHomePriceController.clear();
+    maxHomePriceController.clear();
+    minCommercialPriceController.clear();
+    maxCommercialPriceController.clear();
    maxPGPriceController.clear();
     minPGPriceController.clear();
     _selectedPopularAreas!=null?
@@ -460,6 +510,10 @@ notifyListeners();
     await prefs.setString('selectedCommunity', _selectedCommunity ?? "");
     await prefs.setString('selectedFoodProvider', _selectedFoodProvider ?? "");
     await prefs.setString('selectedGender', _selectedGender ?? "");
+    await prefs.setString('selectedHomeMinPrice', _homeMinPrice ?? "");
+    await prefs.setString('selectedHomeMaxPrice', _homeMaxPrice ?? "");
+    await prefs.setString('selectedCommercialMinPrice', _comMinPrice ?? "");
+    await prefs.setString('selectedCommercialMaxPrice', _comMaxPrice ?? "");
     await prefs.setString('selectedPGMinPrice', _pgMinPrice ?? "");
     await prefs.setString('selectedPGMiaxPrice', _pgMaxPrice ?? "");
     await prefs.setStringList(

@@ -751,7 +751,7 @@ class _NewGuestHomeScreenState extends State<NewGuestHomeScreen> {
                   ],
                 ),
                 //zedBox(height: 5),
-
+                   SizedBox(height: 5.px),
                 Container(
                   width: MediaQuery.of(context).size.width,
                   color: Color(0xFFFFE8C9),

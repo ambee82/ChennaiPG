@@ -338,14 +338,26 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                             height: 90,
                             decoration: BoxDecoration(),
                             child: CachedNetworkImage(
-                              imageUrl:
-                                  "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
-                              fit: BoxFit.cover,
-                              placeholder: (context, url) =>
-                                  const CircularProgressIndicator(),
-                              errorWidget: (context, url, error) =>
-                                  const Icon(Icons.error),
-                            ),
+          fit: BoxFit.cover,
+          // width: 73,
+          // height: 73,
+          imageUrl:
+              "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 58,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
+                            // CachedNetworkImage(
+                            //   imageUrl:
+                            //       "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
+                            //   fit: BoxFit.cover,
+                            //   placeholder: (context, url) =>
+                            //       const CircularProgressIndicator(),
+                            //   errorWidget: (context, url, error) =>
+                            //       const Icon(Icons.error),
+                            // ),
                           ),
                         ),
                         // CircleAvatar(

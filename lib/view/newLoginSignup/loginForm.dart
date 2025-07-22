@@ -578,7 +578,7 @@ class _LoginFormState extends State<LoginForm> {
             ),
             Positioned(
               bottom: 0,
-              left: width * 0.3,
+              left: width * 0.4,
               child: InkWell(
                 onTap: () {
                   Get.to(
@@ -596,7 +596,7 @@ class _LoginFormState extends State<LoginForm> {
                   alignment: Alignment.bottomCenter,
                   child: Padding(
                     padding: const EdgeInsets.all(8),
-                    child: Text("Skip for now",
+                    child: Text("Skip",
                         style: GoogleFonts.nunito(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,

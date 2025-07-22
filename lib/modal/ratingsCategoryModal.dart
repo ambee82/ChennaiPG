@@ -538,17 +538,20 @@ class Quater {
         required this.quarter,
       //  required this.rating,
         required this.allowForRating,
+        required this.date
     });
 
     final int? quarter;
     //final int? rating;
     final bool? allowForRating;
+    final String date;
 
     factory Quater.fromJson(Map<String, dynamic> json){ 
         return Quater(
             quarter: json["quarter"],
           //  rating: json["rating"],
             allowForRating: json["allow_for_rating"],
+            date: json["date"] ?? "",
         );
     }
 

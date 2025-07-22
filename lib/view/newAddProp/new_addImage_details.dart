@@ -304,7 +304,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
       backgroundColor: Color.fromARGB(255, 244, 246, 255),
       bottomNavigationBar: selectedCategory != "PG"
           ? SizedBox(
-            height: 70,
+            height: 100,
            // color: Colors.amber,
             child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 5.0,vertical: 20),
@@ -331,7 +331,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                     ),
                     Flexible(
                       child: Text(
-                        "Save for later",
+                        "Note: Your property details will be saved. You can return anytime to complete the listing.",
                         style: AppTextStyles.properptyType
                       ),
                     ),

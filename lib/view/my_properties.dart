@@ -613,8 +613,8 @@ class _MyPropertiesState extends State<MyProperties>
                         builder: (context) {
                           return CustomDialogBox(
                              isRegister: false,
-                            title1: 'Are you sure you want to',
-                            title2: '\nmake this property live?',
+                            title1: 'Would you like to list',
+                            title2: '\nthis property now?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -897,8 +897,8 @@ class _MyPropertiesState extends State<MyProperties>
                         builder: (context) {
                           return CustomDialogBox(
                              isRegister: false,
-                            title1: 'Are you sure you want to',
-                            title2: '\nmake this property live?',
+                            title1: 'Would you like to list',
+                            title2: '\nthis property now?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -1189,8 +1189,8 @@ class _MyPropertiesState extends State<MyProperties>
                         builder: (context) {
                           return CustomDialogBox(
                              isRegister: false,
-                            title1: 'Are you sure you want to',
-                            title2: '\nmake this property live?',
+                            title1: 'Would you like to list',
+                            title2: '\nthis property now?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,

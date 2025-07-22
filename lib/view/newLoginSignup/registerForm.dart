@@ -228,15 +228,15 @@ class _RegisterFormState extends State<RegisterForm>
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: MyNewTextField(
                               isMobile: false,
-                              placeholder: "",
+                              placeholder: "Enter here...",
                               doNotAllowSpecialChars: true,
                               textEditingController: widget.nameController,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Name is required';
-                                }
-                                return null;
-                              },
+                              // validator: (value) {
+                              //   if (value == null || value.isEmpty) {
+                              //     return 'Name is required';
+                              //   }
+                              //   return null;
+                              // },
                               texttype: TextInputType.name,
                               showSurfix: false,
                             ),
@@ -273,14 +273,14 @@ class _RegisterFormState extends State<RegisterForm>
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: MyNewTextField(
                               isMobile: false,
-                              placeholder: "",
+                              placeholder: "Enter here...",
                               doNotAllowSpecialChars: true,
-                              validator: (value) {
-                                if (value == null || value.isEmpty) {
-                                  return 'Name is required';
-                                }
-                                return null;
-                              },
+                              // validator: (value) {
+                              //   if (value == null || value.isEmpty) {
+                              //     return 'Name is required';
+                              //   }
+                              //   return null;
+                              // },
                               textEditingController: widget.secNameController,
                               texttype: TextInputType.name,
                               showSurfix: false,
@@ -399,7 +399,7 @@ class _RegisterFormState extends State<RegisterForm>
                                     // Use Expanded to fill the remaining space
                                     child: MyNewTextField(
                                       isMobile: true,
-                                      placeholder: "",
+                                      placeholder: "Enter here...",
                                       textEditingController:
                                           widget.phController,
                                       validator: Validators.phoneValidator,

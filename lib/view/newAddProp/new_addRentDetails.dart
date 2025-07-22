@@ -285,10 +285,12 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
         SnackBarUtils.showErrorSnackBar(
             context, 'Please select the availability.');
         return Future.value(-1);
-      } else if (categoryName!.isEmpty || categoryName == null) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the community.');
-        return Future.value(-1);
+      } else if (selectedCategory != "Commercial") {
+        if (categoryName!.isEmpty || categoryName == null) {
+          SnackBarUtils.showErrorSnackBar(
+              context, 'Please select the community.');
+          return Future.value(-1);
+        }
       }
 
       // Parse maintenance if it's not empty
@@ -575,7 +577,8 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         },
                         getId: (Availability furnish) => furnish.id,
                       ),
-                    if (selectedCategory != "PG")
+                    if (selectedCategory != "PG" &&
+                        selectedCategory != "Commercial")
                       PropertyForm<PropertyCategory>(
                         title: 'Community',
                         list: propertyCategory,
@@ -685,7 +688,8 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           width: 1.5, color: Colors.grey.withOpacity(0.8));
                     },
                   ),
-                  activeColor: Colors.white, // Change the box color when checked
+                  activeColor:
+                      Colors.white, // Change the box color when checked
                   checkColor: Color(0xFF444F74), // Change the check color
                   // hoverColor: Colors.green, // Change the color when hovering
                 ),
@@ -1563,7 +1567,8 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
     // //  print("getting values==>${foodSelection.selectedFoodProvider}");
     //  print("getting values from dta==>${widget.foodProviderdata.first.name}");
     return Padding(
-      padding: const EdgeInsets.all(16.0),
+      padding: const EdgeInsets.only(
+          left: 16.0, right: 10.0, top: 16.0, bottom: 16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -1597,21 +1602,20 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
           ),
           if (isFoodProvided)
             Container(
-              // padding: const EdgeInsets.all(5),
-              // height: 200,
-              // color: Color.fromRGBO(217, 217, 217, 0.2),
+              // color: Colors.amber,
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                  mainAxisSize: MainAxisSize.max,
                   children: [
-                    for (String meal in meals.keys)
-                      SizedBox(
+                    // Checkboxes list
+                    ...meals.keys.map(
+                      (meal) => SizedBox(
                         height: 30,
                         child: CheckboxListTile(
                           checkColor: Colors.white,
-                          contentPadding: EdgeInsets.all(0),
+                          contentPadding: EdgeInsets.zero,
                           activeColor: AppColors.secondary_color,
                           side: WidgetStateBorderSide.resolveWith(
                             (Set<WidgetState> states) {
@@ -1620,79 +1624,91 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
                                     color: AppColors.secondary_color);
                               }
                               return BorderSide(
-                                  width: 1.5,
-                                  color: Colors.grey.withOpacity(0.8));
+                                width: 1.5,
+                                color: Colors.grey.withOpacity(0.8),
+                              );
                             },
                           ),
                           title: Text(
                             meal,
-                            style: GoogleFonts.nunito(
-                              fontSize: 16.0,
-                            ),
+                            style: GoogleFonts.nunito(fontSize: 16.0),
                           ),
                           value: meals[meal],
                           onChanged: (bool? value) {
                             setState(() {
                               meals[meal] = value!;
                               if (value) {
-                                foodSelection
-                                    .addMeal(meal); // Add meal to the list
+                                foodSelection.addMeal(meal);
                               } else {
-                                foodSelection.removeMeal(
-                                    meal); // Remove meal from the list
+                                foodSelection.removeMeal(meal);
                               }
                             });
                           },
                         ),
                       ),
-                    // SizedBox(height: 16),
+                    ),
+
+                    // Dropdown row
                     Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      padding: const EdgeInsets.only(top: 15),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Food Offered:',
-                              style: GoogleFonts.nunito(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
-                              )),
-                          SizedBox(
-                            width: 55,
-                          ),
-                          Flexible(
-                            child: Transform.scale(
-                              scale: 0.70,
-                              child: DropdownButtonFormField<String>(
-                                value: foodSelection.selectedFoodProvider,
-                                padding: const EdgeInsets.all(0),
-                                decoration: InputDecoration(
-                                    border: OutlineInputBorder(
-                                        borderRadius:
-                                            BorderRadius.circular(8))),
-
-                                // hint: Text("Select food type"),
-                                items: widget.foodProviderdata.map((foodType) {
-                                  return DropdownMenuItem<String>(
-                                    value: foodType.name,
-                                    child: Text(foodType.name,
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.black,
-                                        )),
-                                  );
-                                }).toList(),
-                                onChanged: (value) {
-                                  print("toggling the food service==>${value}");
-                                  setState(() {
-                                    foodSelectionQ = value!;
-                                    foodSelection.setFoodProvider(
-                                        value); // Set selected food provider
-                                  });
-                                },
-                              ),
+                          Text(
+                            'Food Offered:',
+                            style: GoogleFonts.nunito(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.black,
                             ),
+                          ),
+                          //const SizedBox(width: 100),
+                          SizedBox(
+                            width: 99,
+                            height: 40,
+                            child: Align(
+                                alignment: Alignment.topRight,
+                                child: DropdownButtonFormField<String>(
+                                  isDense: true,
+                                  value: foodSelection.selectedFoodProvider,
+                                  decoration: InputDecoration(
+                                    isDense: true,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                        horizontal: 12, vertical: 8),
+                                    border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                  ),
+                                  dropdownColor: Colors.white,
+                                  items:
+                                      widget.foodProviderdata.map((foodType) {
+                                    return DropdownMenuItem<String>(
+                                      value: foodType.name,
+                                      child: SizedBox(
+                                        height:
+                                            24, // 👈 Reduce to 24 or 28 if you want tighter spacing
+                                        child: Align(
+                                          alignment: Alignment.centerLeft,
+                                          child: Text(
+                                            foodType.name,
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600,
+                                              color: Colors.black,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }).toList(),
+                                  onChanged: (value) {
+                                    setState(() {
+                                      foodSelectionQ = value!;
+                                      foodSelection.setFoodProvider(value);
+                                    });
+                                  },
+                                )),
                           ),
                         ],
                       ),
