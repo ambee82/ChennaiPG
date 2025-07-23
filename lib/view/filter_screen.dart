@@ -542,52 +542,72 @@ class FilterScreenState extends State<FilterScreen> {
                                       style: AppTextStyles.wowId(),
                                     ),
                                     const SizedBox(height: 6),
-                                    Wrap(
-                                      spacing: 12,
-                                      runSpacing: 12,
-                                      children:
-                                          (filterProvider.selectedTab! == 1
+                                    SizedBox(
+                                      height:
+                                          33, // Adjust height based on your UI
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount:
+                                            (filterProvider.selectedTab! == 1
+                                                    ? propertyTypes
+                                                    : commercialpropertyTypes)
+                                                .length,
+                                        itemBuilder: (context, index) {
+                                          final list =
+                                              filterProvider.selectedTab! == 1
                                                   ? propertyTypes
-                                                  : commercialpropertyTypes)
-                                              .map((propertyTypeItem) {
-                                        final isSelected =
-                                            filterProvider.propertyType ==
-                                                propertyTypeItem.id;
-                                        return InkWell(
-                                          onTap: () =>
-                                              filterProvider.setPropertyType(
-                                            isSelected
-                                                ? null
-                                                : propertyTypeItem.id,
-                                          ),
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 8),
-                                            decoration: BoxDecoration(
-                                              color: isSelected
-                                                  ? AppColors.secondary_color
-                                                      .withOpacity(0.1)
-                                                  : Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              border: Border.all(
-                                                color: isSelected
-                                                    ? AppColors.secondary_color
-                                                    : Color(0XFF6676B0),
-                                              ),
-                                            ),
-                                            child: Text(propertyTypeItem.type!,
-                                                style: GoogleFonts.nunito(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w500,
+                                                  : commercialpropertyTypes;
+                                          final propertyTypeItem = list[index];
+                                          final isSelected =
+                                              filterProvider.propertyType ==
+                                                  propertyTypeItem.id;
+
+                                          return Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 12),
+                                            child: InkWell(
+                                              onTap: () {
+                                                filterProvider.setPropertyType(
+                                                  isSelected
+                                                      ? null
+                                                      : propertyTypeItem.id,
+                                                );
+                                              },
+                                              child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 10,
+                                                    vertical: 8),
+                                                decoration: BoxDecoration(
                                                   color: isSelected
                                                       ? AppColors
                                                           .secondary_color
-                                                      : Color(0XFF6676B0),
-                                                )),
-                                          ),
-                                        );
-                                      }).toList(),
+                                                          .withOpacity(0.1)
+                                                      : Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                    color: isSelected
+                                                        ? AppColors
+                                                            .secondary_color
+                                                        : Color(0XFF6676B0),
+                                                  ),
+                                                ),
+                                                child: Text(
+                                                  propertyTypeItem.type!,
+                                                  style: GoogleFonts.nunito(
+                                                    fontSize: 12,
+                                                    fontWeight: FontWeight.w500,
+                                                    color: isSelected
+                                                        ? AppColors
+                                                            .secondary_color
+                                                        : Color(0XFF6676B0),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -727,51 +747,68 @@ class FilterScreenState extends State<FilterScreen> {
                                   Padding(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 8, vertical: 8),
-                                    child: Wrap(
-                                      spacing: 12, // horizontal space
-                                      runSpacing: 12, // vertical space
-                                      children:
-                                          bhkTypes.map((propertyTypeItem) {
-                                        final isSelected =
-                                            propertyTypeItem.id ==
-                                                filterProvider.bhkType;
+                                    child: SizedBox(
+                                      height:
+                                          33, // Set an appropriate height for horizontal ListView
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: bhkTypes.length,
+                                        itemBuilder: (context, index) {
+                                          final propertyTypeItem =
+                                              bhkTypes[index];
+                                          final isSelected =
+                                              propertyTypeItem.id ==
+                                                  filterProvider.bhkType;
 
-                                        return InkWell(
-                                          onTap: () {
-                                            filterProvider.setBhkType(
-                                              isSelected
-                                                  ? null
-                                                  : propertyTypeItem.id,
-                                            );
-                                          },
-                                          child: Container(
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 10, vertical: 8),
-                                            decoration: BoxDecoration(
-                                              color: isSelected
-                                                  ? AppColors.secondary_color
-                                                      .withOpacity(0.1)
-                                                  : Colors.white,
-                                              borderRadius:
-                                                  BorderRadius.circular(8),
-                                              border: Border.all(
-                                                color: isSelected
-                                                    ? AppColors.secondary_color
-                                                    : Color(0XFF6676B0),
-                                              ),
-                                            ),
-                                            child: Text(propertyTypeItem.name,
-                                                style: GoogleFonts.nunito(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w500,
+                                          return Padding(
+                                            padding: const EdgeInsets.only(
+                                                right: 12),
+                                            child: InkWell(
+                                              onTap: () {
+                                                filterProvider.setBhkType(
+                                                  isSelected
+                                                      ? null
+                                                      : propertyTypeItem.id,
+                                                );
+                                              },
+                                              child: Container(
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 10,
+                                                    vertical: 8),
+                                                decoration: BoxDecoration(
                                                   color: isSelected
                                                       ? AppColors
                                                           .secondary_color
-                                                      : Color(0XFF6676B0),
-                                                )),
-                                          ),
-                                        );
-                                      }).toList(),
+                                                          .withOpacity(0.1)
+                                                      : Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(8),
+                                                  border: Border.all(
+                                                    color: isSelected
+                                                        ? AppColors
+                                                            .secondary_color
+                                                        : Color(0XFF6676B0),
+                                                  ),
+                                                ),
+                                                child: Center(
+                                                  child: Text(
+                                                    propertyTypeItem.name,
+                                                    style: GoogleFonts.nunito(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w500,
+                                                      color: isSelected
+                                                          ? AppColors
+                                                              .secondary_color
+                                                          : Color(0XFF6676B0),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     ),
                                   ),
 
@@ -1435,38 +1472,47 @@ class FilterScreenState extends State<FilterScreen> {
                                 //   SizedBox(
                                 //     height: 25,
                                 //   ),
-                              if (filterProvider.selectedTab! != 3)
-                                Text(
-                                  'Availability',
-                                  style: AppTextStyles.wowId(),
-                                ),
+                                if (filterProvider.selectedTab! != 3)
+                                  Text(
+                                    'Availability',
+                                    style: AppTextStyles.wowId(),
+                                  ),
                               if (filterProvider.selectedTab! != 3)
                                 SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! != 3)
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children:
-                                      availabilities.map((propertyTypeItem) {
-                                    final isSelected = propertyTypeItem.id ==
-                                        filterProvider.selectedAvailability;
+                                SizedBox(
+                                  height:
+                                      33, // Adjust height as needed for your AvailabilityTab
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: availabilities.length,
+                                    itemBuilder: (context, index) {
+                                      final propertyTypeItem =
+                                          availabilities[index];
+                                      final isSelected = propertyTypeItem.id ==
+                                          filterProvider.selectedAvailability;
 
-                                    return InkWell(
-                                      onTap: () {
-                                        filterProvider.setAvailability(
-                                          isSelected
-                                              ? null
-                                              : propertyTypeItem.id,
-                                        );
-                                      },
-                                      child: AvailabilityTab(
-                                        title: propertyTypeItem.name,
-                                        isSelected: isSelected,
-                                      ),
-                                    );
-                                  }).toList(),
+                                      return Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 8),
+                                        child: InkWell(
+                                          onTap: () {
+                                            filterProvider.setAvailability(
+                                              isSelected
+                                                  ? null
+                                                  : propertyTypeItem.id,
+                                            );
+                                          },
+                                          child: AvailabilityTab(
+                                            title: propertyTypeItem.name,
+                                            isSelected: isSelected,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
 
                               // if (filterProvider.selectedTab! != 3)
@@ -2428,115 +2474,136 @@ class FilterScreenState extends State<FilterScreen> {
                                           //     },
                                           //   ),
                                           // ),
-                                          Wrap(
-                                            spacing: 12,
-                                            runSpacing: 12,
-                                            children: propertyAge
-                                                .map((propertyTypeItem) {
-                                              final isSelected =
-                                                  propertyTypeItem.id ==
-                                                      filterProvider
-                                                          .ageCurrentIndex;
+                                          SizedBox(
+                                            height:
+                                                33, // Adjust height as needed
+                                            child: ListView.builder(
+                                              scrollDirection: Axis.horizontal,
+                                              itemCount: propertyAge.length,
+                                              itemBuilder: (context, index) {
+                                                final propertyTypeItem =
+                                                    propertyAge[index];
+                                                final isSelected =
+                                                    propertyTypeItem.id ==
+                                                        filterProvider
+                                                            .ageCurrentIndex;
 
-                                              return InkWell(
-                                                onTap: () => filterProvider
-                                                    .setPropertyAge(
-                                                  isSelected
-                                                      ? null
-                                                      : propertyTypeItem.id,
-                                                ),
-                                                child: Container(
-                                                  padding: EdgeInsets.symmetric(
-                                                      horizontal: 10,
-                                                      vertical: 8),
-                                                  decoration: BoxDecoration(
-                                                    color: isSelected
-                                                        ? AppColors
-                                                            .secondary_color
-                                                            .withOpacity(0.1)
-                                                        : Colors.white,
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            8),
-                                                    border: Border.all(
-                                                      color: isSelected
-                                                          ? AppColors
-                                                              .secondary_color
-                                                          : Color(0XFF6676B0),
-                                                    ),
-                                                  ),
-                                                  child: Text(
-                                                      propertyTypeItem.name,
-                                                      style: GoogleFonts.nunito(
-                                                        fontSize: 12,
-                                                        fontWeight:
-                                                            FontWeight.w500,
+                                                return Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 12),
+                                                  child: InkWell(
+                                                    onTap: () {
+                                                      filterProvider
+                                                          .setPropertyAge(
+                                                        isSelected
+                                                            ? null
+                                                            : propertyTypeItem
+                                                                .id,
+                                                      );
+                                                    },
+                                                    child: Container(
+                                                      padding:
+                                                          EdgeInsets.symmetric(
+                                                              horizontal: 10,
+                                                              vertical: 8),
+                                                      decoration: BoxDecoration(
                                                         color: isSelected
                                                             ? AppColors
                                                                 .secondary_color
-                                                            : Color(0XFF6676B0),
-                                                      )),
-                                                ),
-                                              );
-                                            }).toList(),
+                                                                .withOpacity(
+                                                                    0.1)
+                                                            : Colors.white,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(8),
+                                                        border: Border.all(
+                                                          color: isSelected
+                                                              ? AppColors
+                                                                  .secondary_color
+                                                              : Color(
+                                                                  0XFF6676B0),
+                                                        ),
+                                                      ),
+                                                      child: Text(
+                                                        propertyTypeItem.name,
+                                                        style:
+                                                            GoogleFonts.nunito(
+                                                          fontSize: 12,
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          color: isSelected
+                                                              ? AppColors
+                                                                  .secondary_color
+                                                              : Color(
+                                                                  0XFF6676B0),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
                                           ),
 
                                           SizedBox(
                                             height: 25,
                                           ),
-                                          if(filterProvider.selectedTab == 1)
-                                          Align(
-                                            alignment: Alignment.centerLeft,
-                                            child: Text('Community',
-                                                style: AppTextStyles
-                                                    .heading14BlackMedium),
-                                          ),
-                                           if(filterProvider.selectedTab == 1)
-                                          SizedBox(
-                                            height: 6,
-                                          ),
-                                           if(filterProvider.selectedTab == 1)
-                                          SizedBox(
-                                            height: 35,
-                                            child: ListView.separated(
-                                              scrollDirection: Axis.horizontal,
-                                              itemCount: comunityTypes.length,
-                                              itemBuilder: (context, index) {
-                                                final type =
-                                                    comunityTypes[index];
-                                                final isSelected = type ==
-                                                    filterProvider
-                                                        .selectedCommunity;
-                                                return InkWell(
-                                                  onTap: () => filterProvider
-                                                      .setPropertyCommunity(
-                                                          isSelected
-                                                              ? null
-                                                              : type),
-                                                  // onTap: () {
-                                                  //   setState(() {
-                                                  //     if (isSelected) {
-                                                  //       selectedCommunity = null;
-                                                  //     } else {
-                                                  //       selectedCommunity = type;
-                                                  //     }
-                                                  //   });
-                                                  // },
-                                                  child: isSelected
-                                                      ? FilledTabs(title: type)
-                                                      : UnfilledTab(
-                                                          title: type),
-                                                );
-                                              },
-                                              separatorBuilder:
-                                                  (BuildContext context,
-                                                      int index) {
-                                                return SizedBox(
-                                                  width: 13,
-                                                );
-                                              },
+                                          if (filterProvider.selectedTab == 1)
+                                            Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: Text('Community',
+                                                  style: AppTextStyles
+                                                      .heading14BlackMedium),
                                             ),
-                                          ),
+                                          if (filterProvider.selectedTab == 1)
+                                            SizedBox(
+                                              height: 6,
+                                            ),
+                                          if (filterProvider.selectedTab == 1)
+                                            SizedBox(
+                                              height: 35,
+                                              child: ListView.separated(
+                                                scrollDirection:
+                                                    Axis.horizontal,
+                                                itemCount: comunityTypes.length,
+                                                itemBuilder: (context, index) {
+                                                  final type =
+                                                      comunityTypes[index];
+                                                  final isSelected = type ==
+                                                      filterProvider
+                                                          .selectedCommunity;
+                                                  return InkWell(
+                                                    onTap: () => filterProvider
+                                                        .setPropertyCommunity(
+                                                            isSelected
+                                                                ? null
+                                                                : type),
+                                                    // onTap: () {
+                                                    //   setState(() {
+                                                    //     if (isSelected) {
+                                                    //       selectedCommunity = null;
+                                                    //     } else {
+                                                    //       selectedCommunity = type;
+                                                    //     }
+                                                    //   });
+                                                    // },
+                                                    child: isSelected
+                                                        ? FilledTabs(
+                                                            title: type)
+                                                        : UnfilledTab(
+                                                            title: type),
+                                                  );
+                                                },
+                                                separatorBuilder:
+                                                    (BuildContext context,
+                                                        int index) {
+                                                  return SizedBox(
+                                                    width: 13,
+                                                  );
+                                                },
+                                              ),
+                                            ),
                                         ],
                                       ),
                                     )

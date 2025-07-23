@@ -1364,8 +1364,44 @@ void _onMapCreated(GoogleMapController controller) {
    // _showResubmissionLimitDialog();
   }
 
-  // Inside NewLocationDetailsState class
-void showResubmissionLimitDialog() {
+//   // Inside NewLocationDetailsState class
+// void showResubmissionLimitDialog() {
+//   showDialog(
+//     context: context,
+//     barrierDismissible: false,
+//     builder: (context) {
+//       Future.delayed(Duration(seconds: 18), () {
+//         if (Navigator.canPop(context)) {
+//           Navigator.of(context).pop();
+//         }
+//       });
+
+//       return AlertDialog(
+//         backgroundColor: Colors.white,
+//           surfaceTintColor: Colors.white,
+//         contentPadding: const EdgeInsets.only(top: 10, right: 10, left: 20, bottom: 20),
+//         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+//         titlePadding: EdgeInsets.zero,
+//         title: Row(
+//           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+//           children: [
+//             SizedBox(width: 1),
+//             IconButton(
+//               icon: Icon(Icons.close),
+//               onPressed: () => Navigator.of(context).pop(),
+//             ),
+//           ],
+//         ),
+//         content: Text(
+//           "Note: You can't manually enter the address. Please drag the map marker or use the location search to select your property address.",
+//           style: TextStyle(fontSize: 16),
+//         ),
+//       );
+//     },
+//   );
+// }
+
+void showResubmissionLimitDialog(BuildContext context) {
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -1376,28 +1412,46 @@ void showResubmissionLimitDialog() {
         }
       });
 
-      return AlertDialog(
-        contentPadding: const EdgeInsets.only(top: 10, right: 10, left: 20, bottom: 20),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        titlePadding: EdgeInsets.zero,
-        title: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      return Dialog(
+        backgroundColor: Colors.transparent,
+        child: Stack(
+          alignment: Alignment.topCenter,
           children: [
-            SizedBox(width: 1),
-            IconButton(
-              icon: Icon(Icons.close),
-              onPressed: () => Navigator.of(context).pop(),
+            // Main Dialog Body
+            Container(
+              margin: EdgeInsets.only(top: 30),
+              padding: EdgeInsets.only(top: 40, left: 20, right: 20, bottom: 20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                "Note: You can't manually enter the address. Please drag the map marker or use the location search to select your property address.",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            // Top Circular Success Icon
+            CircleAvatar(
+              backgroundColor: Colors.white,
+              radius: 30,
+              child: CircleAvatar(
+                backgroundColor: AppColors.secondary_color,
+                radius: 25,
+                child: Icon(Icons.info, color: Colors.white, size: 30),
+              ),
             ),
           ],
-        ),
-        content: Text(
-          "Note: You can't manually enter the address. Please drag the map marker or use the location search to select your property address.",
-          style: TextStyle(fontSize: 16),
         ),
       );
     },
   );
 }
+
+
 
    
 

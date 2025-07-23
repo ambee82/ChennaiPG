@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:google_fonts/google_fonts.dart';
+import 'package:logger/logger.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -227,7 +228,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
         _isPG = widget.category == "PG" ?? false;
         roomCategoryTypes =
             roomCategoryMaps.map((map) => TenantType.fromJson(map)).toList();
-
+       Logger().d('roomCategoryTypes ${roomCategoryTypes.length}');
         prefferedgenderTypes =
             genderMaps.map((map) => TenantType.fromJson(map)).toList();
       });
@@ -460,257 +461,257 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 },
                               ),
 
-                              if (_isPG && widget.propertyroomCategry == null)
-                                Padding(
-                                  padding:
-                                      const EdgeInsets.symmetric(vertical: 2),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 5.0),
-                                        child: Row(
-                                          children: [
-                                            Text('Room Type',
-                                                style: AppTextStyles.wowId()),
-                                            Text(
-                                              '*',
-                                              style: GoogleFonts.nunito(
-                                                fontSize: 16,
-                                                fontWeight: FontWeight.w500,
-                                                color: Colors.red,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 5.0),
-                                        child: TextFormField(
-                                          textInputAction: TextInputAction.done,
-                                          controller: roomCategoryController,
-                                          decoration: InputDecoration(
-                                            contentPadding:
-                                                EdgeInsets.symmetric(
-                                                    vertical: 14,
-                                                    horizontal: 12),
-                                            border: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                              borderSide: const BorderSide(
-                                                  color: Color(0XFFC7D5FF)),
-                                            ),
-                                            enabledBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                              borderSide: const BorderSide(
-                                                  color: Color(0XFFC7D5FF)),
-                                            ),
-                                            focusedBorder: OutlineInputBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                              borderSide: const BorderSide(
-                                                  color: Color(0XFFC7D5FF),
-                                                  width: 2),
-                                            ),
-                                            fillColor: Colors.white,
-                                            filled: true,
-                                            suffixIcon: Icon(
-                                              Icons.keyboard_arrow_down,
-                                              color: Color(0XFFC7D5FF),
-                                            ),
-                                          ),
-                                          readOnly: true,
-                                          onTap: widget.isResubmit == true
-                                              ? null
-                                              : () async {
-                                                  // ✅ Clean old 'select' and initialize list properly
-                                                  if (roomCategoryController
-                                                          .text.isNotEmpty &&
-                                                      roomCategoryController
-                                                              .text
-                                                              .toLowerCase() !=
-                                                          'select') {
-                                                    selectedRoomCategories =
-                                                        roomCategoryController
-                                                            .text
-                                                            .split(',')
-                                                            .map(
-                                                                (e) => e.trim())
-                                                            .where((e) =>
-                                                                e.toLowerCase() !=
-                                                                'select')
-                                                            .toList();
-                                                  } else {
-                                                    selectedRoomCategories = [];
-                                                  }
+                              // if (_isPG && widget.propertyroomCategry == null)
+                              //   Padding(
+                              //     padding:
+                              //         const EdgeInsets.symmetric(vertical: 2),
+                              //     child: Column(
+                              //       crossAxisAlignment:
+                              //           CrossAxisAlignment.start,
+                              //       children: [
+                              //         Padding(
+                              //           padding: const EdgeInsets.symmetric(
+                              //               vertical: 5.0),
+                              //           child: Row(
+                              //             children: [
+                              //               Text('Room Type',
+                              //                   style: AppTextStyles.wowId()),
+                              //               Text(
+                              //                 '*',
+                              //                 style: GoogleFonts.nunito(
+                              //                   fontSize: 16,
+                              //                   fontWeight: FontWeight.w500,
+                              //                   color: Colors.red,
+                              //                 ),
+                              //               ),
+                              //             ],
+                              //           ),
+                              //         ),
+                              //         Padding(
+                              //           padding: const EdgeInsets.symmetric(
+                              //               vertical: 5.0),
+                              //           child: TextFormField(
+                              //             textInputAction: TextInputAction.done,
+                              //             controller: roomCategoryController,
+                              //             decoration: InputDecoration(
+                              //               contentPadding:
+                              //                   EdgeInsets.symmetric(
+                              //                       vertical: 14,
+                              //                       horizontal: 12),
+                              //               border: OutlineInputBorder(
+                              //                 borderRadius:
+                              //                     BorderRadius.circular(5),
+                              //                 borderSide: const BorderSide(
+                              //                     color: Color(0XFFC7D5FF)),
+                              //               ),
+                              //               enabledBorder: OutlineInputBorder(
+                              //                 borderRadius:
+                              //                     BorderRadius.circular(5),
+                              //                 borderSide: const BorderSide(
+                              //                     color: Color(0XFFC7D5FF)),
+                              //               ),
+                              //               focusedBorder: OutlineInputBorder(
+                              //                 borderRadius:
+                              //                     BorderRadius.circular(5),
+                              //                 borderSide: const BorderSide(
+                              //                     color: Color(0XFFC7D5FF),
+                              //                     width: 2),
+                              //               ),
+                              //               fillColor: Colors.white,
+                              //               filled: true,
+                              //               suffixIcon: Icon(
+                              //                 Icons.keyboard_arrow_down,
+                              //                 color: Color(0XFFC7D5FF),
+                              //               ),
+                              //             ),
+                              //             readOnly: true,
+                              //             onTap: widget.isResubmit == true
+                              //                 ? null
+                              //                 : () async {
+                              //                     // ✅ Clean old 'select' and initialize list properly
+                              //                     if (roomCategoryController
+                              //                             .text.isNotEmpty &&
+                              //                         roomCategoryController
+                              //                                 .text
+                              //                                 .toLowerCase() !=
+                              //                             'select') {
+                              //                       selectedRoomCategories =
+                              //                           roomCategoryController
+                              //                               .text
+                              //                               .split(',')
+                              //                               .map(
+                              //                                   (e) => e.trim())
+                              //                               .where((e) =>
+                              //                                   e.toLowerCase() !=
+                              //                                   'select')
+                              //                               .toList();
+                              //                     } else {
+                              //                       selectedRoomCategories = [];
+                              //                     }
 
-                                                  await showModalBottomSheet(
-                                                    backgroundColor:
-                                                        Colors.transparent,
-                                                    context: context,
-                                                    builder:
-                                                        (BuildContext context) {
-                                                      return StatefulBuilder(
-                                                        builder: (BuildContext
-                                                                context,
-                                                            StateSetter
-                                                                setStateModal) {
-                                                          return Padding(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .symmetric(
-                                                                    horizontal:
-                                                                        20,
-                                                                    vertical:
-                                                                        30),
-                                                            child: Stack(
-                                                              clipBehavior:
-                                                                  Clip.none,
-                                                              alignment:
-                                                                  Alignment
-                                                                      .topCenter,
-                                                              children: [
-                                                                Container(
-                                                                  padding:
-                                                                      const EdgeInsets
-                                                                          .only(
-                                                                          top:
-                                                                              35),
-                                                                  color: Colors
-                                                                      .transparent,
-                                                                  child:
-                                                                      Container(
-                                                                    padding: const EdgeInsets
-                                                                        .only(
-                                                                        top: 8),
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              14),
-                                                                      color: Colors
-                                                                          .white,
-                                                                    ),
-                                                                    child:
-                                                                        Column(
-                                                                      mainAxisSize:
-                                                                          MainAxisSize
-                                                                              .min,
-                                                                      children: [
-                                                                        SizedBox(
-                                                                            height:
-                                                                                MediaQuery.sizeOf(context).height * 0.03),
-                                                                        ListView
-                                                                            .builder(
-                                                                          shrinkWrap:
-                                                                              true,
-                                                                          physics:
-                                                                              const NeverScrollableScrollPhysics(),
-                                                                          itemCount: widget.propertyroomCategry != null
-                                                                              ? widget.propertyroomCategry!.length
-                                                                              : roomCategoryTypes.length,
-                                                                          itemBuilder:
-                                                                              (context, index) {
-                                                                            final item =
-                                                                                roomCategoryTypes[index];
-                                                                            final isChecked =
-                                                                                selectedRoomCategories.contains(item.name);
+                              //                     await showModalBottomSheet(
+                              //                       backgroundColor:
+                              //                           Colors.transparent,
+                              //                       context: context,
+                              //                       builder:
+                              //                           (BuildContext context) {
+                              //                         return StatefulBuilder(
+                              //                           builder: (BuildContext
+                              //                                   context,
+                              //                               StateSetter
+                              //                                   setStateModal) {
+                              //                             return Padding(
+                              //                               padding:
+                              //                                   const EdgeInsets
+                              //                                       .symmetric(
+                              //                                       horizontal:
+                              //                                           20,
+                              //                                       vertical:
+                              //                                           30),
+                              //                               child: Stack(
+                              //                                 clipBehavior:
+                              //                                     Clip.none,
+                              //                                 alignment:
+                              //                                     Alignment
+                              //                                         .topCenter,
+                              //                                 children: [
+                              //                                   Container(
+                              //                                     padding:
+                              //                                         const EdgeInsets
+                              //                                             .only(
+                              //                                             top:
+                              //                                                 35),
+                              //                                     color: Colors
+                              //                                         .transparent,
+                              //                                     child:
+                              //                                         Container(
+                              //                                       padding: const EdgeInsets
+                              //                                           .only(
+                              //                                           top: 8),
+                              //                                       decoration:
+                              //                                           BoxDecoration(
+                              //                                         borderRadius:
+                              //                                             BorderRadius.circular(
+                              //                                                 14),
+                              //                                         color: Colors
+                              //                                             .white,
+                              //                                       ),
+                              //                                       child:
+                              //                                           Column(
+                              //                                         mainAxisSize:
+                              //                                             MainAxisSize
+                              //                                                 .min,
+                              //                                         children: [
+                              //                                           SizedBox(
+                              //                                               height:
+                              //                                                   MediaQuery.sizeOf(context).height * 0.03),
+                              //                                           ListView
+                              //                                               .builder(
+                              //                                             shrinkWrap:
+                              //                                                 true,
+                              //                                             physics:
+                              //                                                 const NeverScrollableScrollPhysics(),
+                              //                                             itemCount: widget.propertyroomCategry != null
+                              //                                                 ? widget.propertyroomCategry!.length
+                              //                                                 : roomCategoryTypes.length,
+                              //                                             itemBuilder:
+                              //                                                 (context, index) {
+                              //                                               final item =
+                              //                                                   roomCategoryTypes[index];
+                              //                                               final isChecked =
+                              //                                                   selectedRoomCategories.contains(item.name);
 
-                                                                            return Theme(
-                                                                              data: ThemeData(visualDensity: const VisualDensity(horizontal: -4, vertical: -4)),
-                                                                              child: CheckboxListTile(
-                                                                                activeColor: AppColors.secondary_color,
-                                                                                checkColor: Colors.white,
-                                                                                controlAffinity: ListTileControlAffinity.leading,
-                                                                                title: Text(
-                                                                                  item.name,
-                                                                                  style: GoogleFonts.nunito(
-                                                                                    fontSize: 18,
-                                                                                    fontWeight: FontWeight.w500,
-                                                                                    color: Colors.black,
-                                                                                  ),
-                                                                                ),
-                                                                                value: isChecked,
-                                                                                onChanged: (bool? value) {
-                                                                                  setStateModal(() {
-                                                                                    if (value!) {
-                                                                                      selectedRoomCategories.add(item.name);
-                                                                                    } else {
-                                                                                      selectedRoomCategories.remove(item.name);
-                                                                                    }
+                              //                                               return Theme(
+                              //                                                 data: ThemeData(visualDensity: const VisualDensity(horizontal: -4, vertical: -4)),
+                              //                                                 child: CheckboxListTile(
+                              //                                                   activeColor: AppColors.secondary_color,
+                              //                                                   checkColor: Colors.white,
+                              //                                                   controlAffinity: ListTileControlAffinity.leading,
+                              //                                                   title: Text(
+                              //                                                     item.name,
+                              //                                                     style: GoogleFonts.nunito(
+                              //                                                       fontSize: 18,
+                              //                                                       fontWeight: FontWeight.w500,
+                              //                                                       color: Colors.black,
+                              //                                                     ),
+                              //                                                   ),
+                              //                                                   value: isChecked,
+                              //                                                   onChanged: (bool? value) {
+                              //                                                     setStateModal(() {
+                              //                                                       if (value!) {
+                              //                                                         selectedRoomCategories.add(item.name);
+                              //                                                       } else {
+                              //                                                         selectedRoomCategories.remove(item.name);
+                              //                                                       }
 
-                                                                                    // ✅ Only show 'select' if empty
-                                                                                    roomCategoryController.text = selectedRoomCategories.isEmpty ? 'select' : selectedRoomCategories.join(', ');
-                                                                                  });
-                                                                                },
-                                                                              ),
-                                                                            );
-                                                                          },
-                                                                        ),
-                                                                      ],
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                // Close button
-                                                                Positioned(
-                                                                  top: 0,
-                                                                  left: MediaQuery.sizeOf(
-                                                                              context)
-                                                                          .width *
-                                                                      0.35,
-                                                                  child:
-                                                                      GestureDetector(
-                                                                    onTap: () {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                    },
-                                                                    child:
-                                                                        Material(
-                                                                      color: Colors
-                                                                          .transparent,
-                                                                      child:
-                                                                          Card(
-                                                                        shape:
-                                                                            const StadiumBorder(),
-                                                                        elevation:
-                                                                            10.0,
-                                                                        child:
-                                                                            CircleAvatar(
-                                                                          radius:
-                                                                              30,
-                                                                          backgroundColor:
-                                                                              Colors.white,
-                                                                          child:
-                                                                              CircleAvatar(
-                                                                            radius:
-                                                                                20,
-                                                                            backgroundColor:
-                                                                                AppColors.secondary_color.withOpacity(0.8),
-                                                                            child:
-                                                                                const Icon(Icons.close, color: Colors.white),
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          );
-                                                        },
-                                                      );
-                                                    },
-                                                  );
-                                                },
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
+                              //                                                       // ✅ Only show 'select' if empty
+                              //                                                       roomCategoryController.text = selectedRoomCategories.isEmpty ? 'select' : selectedRoomCategories.join(', ');
+                              //                                                     });
+                              //                                                   },
+                              //                                                 ),
+                              //                                               );
+                              //                                             },
+                              //                                           ),
+                              //                                         ],
+                              //                                       ),
+                              //                                     ),
+                              //                                   ),
+                              //                                   // Close button
+                              //                                   Positioned(
+                              //                                     top: 0,
+                              //                                     left: MediaQuery.sizeOf(
+                              //                                                 context)
+                              //                                             .width *
+                              //                                         0.35,
+                              //                                     child:
+                              //                                         GestureDetector(
+                              //                                       onTap: () {
+                              //                                         Navigator.pop(
+                              //                                             context);
+                              //                                       },
+                              //                                       child:
+                              //                                           Material(
+                              //                                         color: Colors
+                              //                                             .transparent,
+                              //                                         child:
+                              //                                             Card(
+                              //                                           shape:
+                              //                                               const StadiumBorder(),
+                              //                                           elevation:
+                              //                                               10.0,
+                              //                                           child:
+                              //                                               CircleAvatar(
+                              //                                             radius:
+                              //                                                 30,
+                              //                                             backgroundColor:
+                              //                                                 Colors.white,
+                              //                                             child:
+                              //                                                 CircleAvatar(
+                              //                                               radius:
+                              //                                                   20,
+                              //                                               backgroundColor:
+                              //                                                   AppColors.secondary_color.withOpacity(0.8),
+                              //                                               child:
+                              //                                                   const Icon(Icons.close, color: Colors.white),
+                              //                                             ),
+                              //                                           ),
+                              //                                         ),
+                              //                                       ),
+                              //                                     ),
+                              //                                   ),
+                              //                                 ],
+                              //                               ),
+                              //                             );
+                              //                           },
+                              //                         );
+                              //                       },
+                              //                     );
+                              //                   },
+                              //           ),
+                              //         ),
+                              //       ],
+                              //     ),
+                              //   ),
                               if (_isPG && widget.propertyroomCategry != null)
                                 Padding(
                                   padding:
@@ -861,15 +862,21 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                               true,
                                                                           physics:
                                                                               const NeverScrollableScrollPhysics(),
-                                                                          itemCount: widget.propertyroomCategry != null
-                                                                              ? widget.propertyroomCategry!.length
-                                                                              : roomCategoryTypes.length,
+                                                                          itemCount: widget.propertyroomCategry?.length ?? roomCategoryTypes.length,
                                                                           itemBuilder:
                                                                               (context, index) {
-                                                                            final item =
-                                                                                roomCategoryTypes[index];
+                                                                            dynamic item;
+    if (widget.propertyroomCategry != null) {
+      if (widget.propertyroomCategry![index] is String) {
+        item = TenantType(name: widget.propertyroomCategry![index], id: 0);
+      }
+    } else {
+      item = roomCategoryTypes[index];
+    }
+
+    final itemName = item is TenantType ? item.name : item.toString();
                                                                             final isChecked =
-                                                                                selectedRoomCategories.contains(item.name);
+                                                                                selectedRoomCategories.contains(itemName);
 
                                                                             return Theme(
                                                                               data: ThemeData(visualDensity: const VisualDensity(horizontal: -4, vertical: -4)),
@@ -878,7 +885,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                                 checkColor: Colors.white,
                                                                                 controlAffinity: ListTileControlAffinity.leading,
                                                                                 title: Text(
-                                                                                  item.name,
+                                                                                  itemName,
                                                                                   style: GoogleFonts.nunito(
                                                                                     fontSize: 18,
                                                                                     fontWeight: FontWeight.w500,
@@ -889,9 +896,9 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                                 onChanged: (bool? value) {
                                                                                   setStateModal(() {
                                                                                     if (value!) {
-                                                                                      selectedRoomCategories.add(item.name);
+                                                                                      selectedRoomCategories.add(itemName);
                                                                                     } else {
-                                                                                      selectedRoomCategories.remove(item.name);
+                                                                                      selectedRoomCategories.remove(itemName);
                                                                                     }
 
                                                                                     // ✅ Only show 'select' if empty

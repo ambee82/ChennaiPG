@@ -213,7 +213,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                 color: Colors.black,
                 fontWeight: FontWeight.w600,
               ),
-              maxLines: 1,
+              //maxLines: 1,
               overflow: TextOverflow.fade, // Gentle fade instead of ellipsis
             ),
           ),
