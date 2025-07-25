@@ -267,6 +267,7 @@ class Property {
     this.pgbedrooms,
     this.foodcategory,
    required this.averageRating,
+   required this.userCount,
   });
 
   final int? id;
@@ -312,6 +313,7 @@ class Property {
   final String? pgbedrooms;
   final String? foodcategory;
   final String averageRating;
+  final int userCount;
 
   factory Property.fromJson(Map<String, dynamic> json) {
    //final averageRating = json["average_rating"];
@@ -359,7 +361,8 @@ class Property {
       pgdeposit: json["pg_deposit"] ?? "",
       pgbedrooms: json["pg_bedrooms"] ?? "",
       foodcategory: json["food_category"] ?? "",
-      averageRating: json["average_rating"]?.toString() ?? "",
+      averageRating: json["overall_rating"]?.toString() ?? "",
+      userCount: json["user_count"] ?? 0,
       //averageRating: (averageRating is num) ? averageRating.toDouble() : 0.0,
     );
   }

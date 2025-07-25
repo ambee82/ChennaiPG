@@ -31,6 +31,10 @@ class _WishListState extends State<MyWishlists> with RouteAware {
   int selectedIndex = 0;
   bool isLoading = false;
 
+  List<Commercial> propertyTypes = [];
+  List<Commercial> propertyTypes1 = [];
+  String? name;
+
   @override
   void initState() {
     super.initState();
@@ -156,6 +160,15 @@ class _WishListState extends State<MyWishlists> with RouteAware {
       setState(() {
         bhkTypes = bhkTypeMaps.map((map) => BHK.fromJson(map)).toList();
       });
+      String? jsonString = await prefs.getString('propertyTypes');
+       List<dynamic> propertyTypeMaps = jsonDecode(jsonString!);
+      propertyTypes =
+        propertyTypeMaps.map((map) => Commercial.fromJson(map)).toList();
+    String? jsonString1 = await prefs.getString('commercialpropertyTypes');
+    List<dynamic> propertyCommercialTypeMaps = jsonDecode(jsonString1!);
+    propertyTypes1 = propertyCommercialTypeMaps
+        .map((map) => Commercial.fromJson(map))
+        .toList();
     }
   }
 
@@ -278,6 +291,17 @@ class _WishListState extends State<MyWishlists> with RouteAware {
     );
   }
 
+  String? findObjectNameById(int id, List<Commercial> list) {
+    print('Searching for ID: $id in List: ${list.map((e) => e.id).toList()}');
+
+    var foundItem = list.cast<Commercial?>().firstWhere(
+          (item) => item?.id == id,
+          orElse: () => null,
+        );
+
+    return foundItem?.type;
+  }
+
   Widget _buildPropertyList(List<MyFavouriteProperty> propertyListItems) {
     return ListView.builder(
       itemCount: propertyListItems.length,
@@ -286,7 +310,11 @@ class _WishListState extends State<MyWishlists> with RouteAware {
         bool isFav = intToBool(property.isFavorite ?? 0);
         String? matchingBhk = getBHKName(property.property?.bedrooms ?? 0);
         var category = propertyListItems[index].property!.category;
-
+          name = findObjectNameById(
+                                        property.property?.propertyType ?? 0,
+                                        category == 'Home'
+                                            ? propertyTypes
+                                            : propertyTypes1);
         return InkWell(
           onTap: () => Navigator.push(
             context,
@@ -309,7 +337,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                   ? formatFirstAmount(
                       propertyListItems[index].property!.pgrent ?? "")
                   : propertyListItems[index].property!.expectedRent!,
-              shortNmae: property.property?.shortName ?? '',
+              shortNmae: property.property?.propertyName ?? '',
               fullAddress:
                   "${property.location?.area}, ${property.location?.city}",
               city: property.location?.city ?? '',
@@ -328,10 +356,10 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                   ? propertyListItems[index].propertyVerifications[0].status!
                   : 0,
               maintainanceAmt: propertyListItems[index].property!.averageRating.toString(),
-              userrCount: 0,
+              userrCount: propertyListItems[index].property!.userCount ?? 0,
               selectedTab:
                   propertyListItems[index].property!.category == "Home" ? 1 : 2,
-              propertyName: '',
+              propertyName:  name ?? '',
               bedrooms:
                   propertyListItems[index].property!.bedrooms.toString() ?? '',
               bathrooms: '',
