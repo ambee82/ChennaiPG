@@ -49,6 +49,7 @@ class MyFavouriteProperty {
     required this.amenities,
     required this.media,
     required this.propertyVerifications,
+    required this.shareLink,
   });
 
   final int? id;
@@ -62,6 +63,7 @@ class MyFavouriteProperty {
   final List<Amenity> amenities;
   final List<Media> media;
   final List<PropertyVerification> propertyVerifications;
+  final String? shareLink;
 
   factory MyFavouriteProperty.fromJson(Map<String, dynamic> json) {
     return MyFavouriteProperty(
@@ -86,6 +88,7 @@ class MyFavouriteProperty {
           ? []
           : List<PropertyVerification>.from(json["property_verifications"]!
               .map((x) => PropertyVerification.fromJson(x))),
+      shareLink: json["share_link"],
     );
   }
 }

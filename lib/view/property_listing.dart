@@ -1316,7 +1316,7 @@ class _PropertyListingState extends State<PropertyListing>
                                                           .id
                                                       : 0,
                                                   rating:
-                                                      property.overallrating!),
+                                                      property.overallrating!, isLogggedin: isLogggedin,),
                                             ),
                                           );
                                         } else {
@@ -1414,7 +1414,7 @@ class _PropertyListingState extends State<PropertyListing>
                                         rating:
                                             property.overallrating.toString(),
                                         furinishing: property.furnishing ?? 0,
-                                        category: '${property.category}',
+                                        category: '${property.category}', isLogggedin: isLogggedin, shareLink: property.shareLink!,
                                       ),
                                     );
                                   },

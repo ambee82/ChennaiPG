@@ -304,41 +304,51 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
       backgroundColor: Color.fromARGB(255, 244, 246, 255),
       bottomNavigationBar: selectedCategory != "PG"
           ? SizedBox(
-            height: 100,
-           // color: Colors.amber,
-            child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5.0,vertical: 20),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Checkbox(
-                      value: isChecked,
-                      checkColor: Colors.white,
-                      activeColor: AppColors.secondary_color,
-                       visualDensity: VisualDensity.compact,
-                      onChanged: (bool? value) {
-                        setState(() {
-                          isChecked = value!;
-                          if (isChecked) {
-                            //_saveForLaterUse();
-                          } else {
-                            print("getting true");
-                            //_removeLaterUse();
-                          }
-                        });
-                      },
-                    ),
-                    Flexible(
-                      child: Text(
-                        "Note: Your property details will be saved. You can return anytime to complete the listing.",
-                        style: AppTextStyles.properptyType
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          )
+  height: 100,
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisAlignment: MainAxisAlignment.start,
+    children: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Checkbox(
+            value: isChecked,
+            checkColor: Colors.white,
+            activeColor: AppColors.secondary_color,
+            visualDensity: VisualDensity.compact,
+            onChanged: (bool? value) {
+              setState(() {
+                isChecked = value!;
+                if (isChecked) {
+                  //_saveForLaterUse();
+                } else {
+                  print("getting true");
+                  //_removeLaterUse();
+                }
+              });
+            },
+          ),
+          Flexible(
+            child: Text(
+              "Save as Draft",
+              style: AppTextStyles.properptyType,
+            ),
+          ),
+        ],
+      ),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 5.0),
+        child: Text(
+          "Note: Your property details will be saved. You can return anytime to complete the listing.",
+          style: AppTextStyles.properptyType,
+        ),
+      ),
+    ],
+  ),
+)
+
           : null,
       body: SingleChildScrollView(
         child: Container(

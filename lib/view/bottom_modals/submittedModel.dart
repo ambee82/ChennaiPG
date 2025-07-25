@@ -119,7 +119,7 @@ class SubmittedModel extends StatelessWidget {
                     //'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
                    !isVerify
                   ?  userType == 1
-                        ? " Note : We’ll notify you once the owner has reviewed your request."
+                        ? " Note : We’ll notify you once the owner reviews your request."
                         : " Note : You'll be notified when the tenant accepts."
                         :'Thank you! Your profile has been submitted. The property owner will get in touch if they’re interested.',
                     textAlign: TextAlign.center,

@@ -971,7 +971,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                               propertyId: verificationItem!
                                                   .verification!.propertyId!,
                                               userType: 0,
-                                              rating: 0.toString()),
+                                              rating: 0.toString(), isLogggedin: isLogggedin,),
                                           transition: Transition
                                               .rightToLeft, // Choose from various transition options
                                           duration: Duration(milliseconds: 500),
@@ -1218,7 +1218,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
                                                       final value =
                                                           await onAcceptVerification(
-                                                        verificationItem!
+                                                        verificationItem
                                                             .verification!.id!,
                                                         context,
                                                         tabIndex,
@@ -1240,7 +1240,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                         }
                                       },
                                       onReject: () async {
-                                        if (verificationItem!.verification!
+                                        if (verificationItem.verification!
                                                 .property!.view_status ==
                                             true) {
                                           SnackBarUtils.showErrorSnackBar(
@@ -1261,7 +1261,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                 reason.isNotEmpty) {
                                               status =
                                                   await onRejectVerification(
-                                                verificationItem!
+                                                verificationItem
                                                     .verification!.id!,
                                                 context,
                                                 reason,
@@ -1283,39 +1283,75 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                   }
                                                 });
 
-                                                return AlertDialog(
-                                                  contentPadding:
-                                                      EdgeInsets.only(
-                                                          top: 10,
-                                                          right: 10,
-                                                          left: 20,
-                                                          bottom: 20),
-                                                  shape: RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              12)),
-                                                  titlePadding: EdgeInsets.zero,
-                                                  title: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      SizedBox(width: 1),
-                                                      IconButton(
-                                                        icon: Icon(Icons.close),
-                                                        onPressed: () {
-                                                          Navigator.of(context)
-                                                              .pop();
-                                                        },
-                                                      ),
-                                                    ],
-                                                  ),
-                                                  content: Text(
-                                                    "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
-                                                    style:
-                                                        TextStyle(fontSize: 16),
-                                                  ),
-                                                );
+                                                return 
+                                                Dialog(
+        backgroundColor: Colors.transparent,
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            // Main Dialog Body
+            Container(
+              margin: EdgeInsets.only(top: 30),
+              padding: EdgeInsets.only(top: 40, left: 20, right: 20, bottom: 20),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Text(
+                "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            // Top Circular Success Icon
+            CircleAvatar(
+              backgroundColor: Colors.white,
+              radius: 30,
+              child: CircleAvatar(
+                backgroundColor: AppColors.secondary_color,
+                radius: 25,
+                child: Icon(Icons.info, color: Colors.white, size: 30),
+              ),
+            ),
+          ],
+        ),
+      );
+                                                // AlertDialog(
+                                                //   contentPadding:
+                                                //       EdgeInsets.only(
+                                                //           top: 10,
+                                                //           right: 10,
+                                                //           left: 20,
+                                                //           bottom: 20),
+                                                //   shape: RoundedRectangleBorder(
+                                                //       borderRadius:
+                                                //           BorderRadius.circular(
+                                                //               12)),
+                                                //   titlePadding: EdgeInsets.zero,
+                                                //   title: Row(
+                                                //     mainAxisAlignment:
+                                                //         MainAxisAlignment
+                                                //             .spaceBetween,
+                                                //     children: [
+                                                //       SizedBox(width: 1),
+                                                //       IconButton(
+                                                //         icon: Icon(Icons.close),
+                                                //         onPressed: () {
+                                                //           Navigator.of(context)
+                                                //               .pop();
+                                                //         },
+                                                //       ),
+                                                //     ],
+                                                //   ),
+                                                //   content: Text(
+                                                //     "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
+                                                //     style:
+                                                //         TextStyle(fontSize: 16),
+                                                //   ),
+                                                // );
                                               },
                                             );
 

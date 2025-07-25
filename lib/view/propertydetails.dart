@@ -53,6 +53,7 @@ class PropertyDetails extends StatefulWidget {
   final VoidCallback? onRefrence;
   final String? msg;
   final bool? status;
+  final bool isLogggedin;
   PropertyDetails(
       {super.key,
       required this.propertyId,
@@ -62,7 +63,7 @@ class PropertyDetails extends StatefulWidget {
       required this.rating,
       this.onRefrence,
       this.status,
-      this.msg});
+      this.msg, required this.isLogggedin});
 
   @override
   State<PropertyDetails> createState() => _PropertyDetailsState();
@@ -1686,6 +1687,31 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                     ),
                                   ),
                                 ),
+                               if (widget.isLogggedin == true)
+                    Positioned(
+  right: 20,
+  top: 75,
+  child: Container(
+    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(30),
+      color: Color(0XFFFFF2E5),
+    ),
+    child: IconButton(
+      onPressed: () {
+        Share.share(
+          propertyDetail!.shareLink!,
+          subject: 'Awesome Property for Rent',
+        );
+      },
+      icon: Icon(
+        Icons.share,
+        color: Color(0XFFF3751C),
+        size: 25,
+      ),
+    ),
+  ),
+),
 
                               // QR Code Icon
                               // if (widget.userType != 1 &&

@@ -73,9 +73,9 @@ class _VerifyPreviewState extends State<VerifyPreview>
   final List<String> occupantTypesList = [
     'Family',
     'Bachelor',
-    'Female Tenants'
+    'Female Tenant'
   ];
-  final List<String> dietList = ['Vegetarian', 'Non-Vegetarian', 'Flexitarian'];
+  final List<String> dietList = ['Vegetarian', 'Non-Vegetarian', 'No Preference'];
   final List<String> vehicleList = ['Two-wheeler', 'Four-wheeler'];
   final List<String> genderList = ['Male', 'Female'];
 
@@ -389,11 +389,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "You have 2 attempts remaining. After 3 failed attempts, the verification will be automatically rejected.";
+        return "1st Attempt\nNote: This is your 1st attempt.Please review all details carefully before submitting.You have 2 attempts remaining.After 3 failed attempts, the verification will be automatically rejected.";
       case 2:
-        return "You have 1 final attempt left. After 3 failed attempts, the verification will be automatically rejected";
+        return "2nd Attempt\nNote: This is your 2nd attempt.Make sure everything is accurate before submitting.You have 1 final attempt left.After 3 failed attempts, the verification will be automatically rejected.";
       case 3:
-        return "If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
+        return "3rd Attempt (Final)\nNote: This is your final attempt.Ensure all details are correct before submitting.If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.
     }
@@ -1038,7 +1038,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         Text(
-                                          'No Of Occupants',
+                                          'No. of Occupants',
                                           style: GoogleFonts.nunito(
                                             fontWeight: FontWeight.w500,
                                             fontSize: 14.px,
@@ -1561,7 +1561,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 10),
                                   child: Text(
-                                      "Note : ${_getResubmitMessage(widget.resubmitCount)}",
+                                      "${_getResubmitMessage(widget.resubmitCount)}",
                                       style: AppTextStyles.inputForm),
                                 ),
                               SizedBox(

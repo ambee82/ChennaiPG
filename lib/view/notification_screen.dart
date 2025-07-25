@@ -328,7 +328,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
                         });
                         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                           content: Text(
-                            'Item deleted',
+                            'Notification deleted',
                           ),
                         ));
                       }

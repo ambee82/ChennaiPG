@@ -564,7 +564,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                       ),
                     if (selectedCategory != "PG")
                       PropertyForm<Availability>(
-                        title: 'Availability',
+                        title: 'Move-In Availability',
                         list: availablilityTypes,
                         controller: availablityController,
                         initialValue: availablilityTypes.length > 0 &&

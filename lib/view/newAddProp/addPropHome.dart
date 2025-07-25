@@ -108,7 +108,7 @@ class _AddPropHomeState extends State<AddPropHome> {
 
   String getButtonText() {
     if (currentIndex == 4) {
-      return "Add";
+      return "Submit";
     } else {
       return "Next";
     }
@@ -444,7 +444,7 @@ class SubmittedModel extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                               color: AppColors.primary_color),
                           child: Center(
-                            child: Text('Finish',
+                            child: Text('Got it',
                                 style: GoogleFonts.nunito(
     fontSize: 18,
     color: Colors.white,

@@ -98,14 +98,14 @@ class modals {
     Get.bottomSheet(
 
       Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 25),
         width: double.infinity,
         decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(
-           mainAxisSize: MainAxisSize.min,
+           mainAxisSize: MainAxisSize.max,
            crossAxisAlignment: CrossAxisAlignment.center,
            children: [
               SizedBox(height: 20),
@@ -115,12 +115,12 @@ class modals {
                  fontWeight: FontWeight.w600,
                ),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 10),
               Image.asset(
                 imagePath,
                // Adjust the height as needed
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 10),
               Text(
                 message,
                 textAlign: TextAlign.center,
@@ -130,7 +130,7 @@ class modals {
                   color: Color(0xFF333333),
                 ),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 10),
               Row(mainAxisAlignment: MainAxisAlignment.center,
               spacing: 13,
               children: [
@@ -187,7 +187,8 @@ class modals {
                 )
 
               ],
-              )
+              ),
+              SizedBox(height: 10),
            ],
 
         ),

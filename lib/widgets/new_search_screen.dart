@@ -1281,7 +1281,7 @@ class NewSearchState extends State<NewSearch> {
                             height: 25,
                           ),
                         if (_selectedTab == 3)
-                          Text('PG type',
+                          Text('PG for',
                               style: GoogleFonts.nunito(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,

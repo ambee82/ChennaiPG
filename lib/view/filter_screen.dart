@@ -1474,7 +1474,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 //   ),
                                 if (filterProvider.selectedTab! != 3)
                                   Text(
-                                    'Availability',
+                                    'Move-In Availability',
                                     style: AppTextStyles.wowId(),
                                   ),
                               if (filterProvider.selectedTab! != 3)
@@ -1556,7 +1556,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 1)
                                 Text(
-                                  'Tenant Type',
+                                  'Property for',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 1)
@@ -1732,7 +1732,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'PG Type',
+                                  'PG for',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1999,12 +1999,8 @@ class FilterScreenState extends State<FilterScreen> {
                                 height: 25,
                               ),
                               Text(
-                                'Show only physically accessible properties?',
-                                style: GoogleFonts.nunito(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w500,
-                                  color: Colors.black,
-                                ),
+                                'Show Properties with Accessibility Features',
+                                style: AppTextStyles.wowId()
                               ),
                               SizedBox(
                                 height: 6,
@@ -2740,7 +2736,7 @@ class AvailabilityTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       //height: 40,
-      width: 98,
+      //width: 98,
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: isSelected

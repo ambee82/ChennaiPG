@@ -1189,16 +1189,16 @@ appBar: PreferredSize(
                                             SizedBox(height: 4),
                                             Row(children: [
                                               // 👇 Profile icon below message
-                                              firstName != null &&
-                                                      lastName != null
-                                                  ? _buildProfileIcon(
-                                                      '${firstName}')
-                                                  : Container(
-                                                      width: 50,
-                                                      height: 12,
-                                                      color:
-                                                          Colors.grey.shade300,
-                                                    ),
+                                              // firstName != null &&
+                                              //         lastName != null
+                                              //     ? _buildProfileIcon(
+                                              //         '${firstName}')
+                                              //     : Container(
+                                              //         width: 50,
+                                              //         height: 12,
+                                              //         color:
+                                              //             Colors.grey.shade300,
+                                              //       ),
                                               Text(
                                                 _formatTimestamp(
                                                     message['timestamp']),
@@ -1235,7 +1235,7 @@ appBar: PreferredSize(
                                             // 👇 Profile icon below message for sender (Me)
                                             Row(
                                               children: [
-                                                _buildProfileIcon('Me'),
+                                                //_buildProfileIcon('Me'),
                                                 Text(
                                                   _formatTimestamp(
                                                       message['timestamp']),

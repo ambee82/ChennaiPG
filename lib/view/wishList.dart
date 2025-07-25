@@ -298,7 +298,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
                     ? property.propertyVerifications.first.id ?? 0
                     : 0,
                 rating:
-                    propertyListItems[index].property!.averageRating.toString(),
+                    propertyListItems[index].property!.averageRating.toString(), isLogggedin: isLogggedin,
               ),
             ),
           ),
@@ -337,7 +337,7 @@ class _WishListState extends State<MyWishlists> with RouteAware {
               bathrooms: '',
               rating: propertyListItems[index].property!.averageRating.toString(),
               furinishing: propertyListItems[index].property!.furnishing ?? 0,
-              category: category!,
+              category: category!, isLogggedin: isLogggedin, shareLink: propertyListItems[index].shareLink ?? '',
             ),
           ),
         );

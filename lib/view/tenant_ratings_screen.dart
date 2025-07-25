@@ -108,301 +108,381 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                       SizedBox(
                         height: 10,
                       ),
-                      Container(
-                        width: double.infinity,
-                        child: Center(
-                          child: CircleAvatar(
-                            radius: 40,
-                             backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(50),
-                              child: Builder(
-                                builder: (context) {
-                                  final imageUrl = ratingDetailsResponse !=
-                                              null &&
-                                          ratingDetailsResponse[
-                                                          'user_details'][0]
-                                                      ['tenant']
-                                                  ['profile_images'] !=
-                                              null &&
-                                          ratingDetailsResponse[
-                                                          'user_details'][0]
-                                                      ['tenant']
-                                                  ['profile_images'] !=
-                                              ""
-                                      ? "${ratingDetailsResponse['user_details'][0]['tenant']['profile_images']}"
-                                      : null;
-                            
-                                  if (imageUrl == null || imageUrl.isEmpty) {
-                                    return Icon(
-                                        Icons.person_4,color: Colors.white); // Default widget
-                                  } else {
-                                    return CachedNetworkImage(
-                                      imageUrl: imageUrl,
-                                      fit: BoxFit.cover,
-                                      width: 80,
-                                      height: 80,
-                                      placeholder: (context, url) =>
-                                          CircularProgressIndicator(),
-                                      errorWidget: (context, url, error) =>
-                                          Icon(Icons.person_4,color: Colors.white,),
-                                    );
-                                  }
-                                },
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                     Container(
+  width: double.infinity,
+  child: Center(
+    child: CircleAvatar(
+      radius: 40,
+      backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(50),
+        child: Builder(
+          builder: (context) {
+            final imageUrl = ratingDetailsResponse != null &&
+                    ratingDetailsResponse['user_details'][0]['tenant']
+                            ['profile_images'] !=
+                        null &&
+                    ratingDetailsResponse['user_details'][0]['tenant']
+                            ['profile_images'] !=
+                        ""
+                ? "${ratingDetailsResponse['user_details'][0]['tenant']['profile_images']}"
+                : null;
+
+            if (imageUrl == null || imageUrl.isEmpty) {
+              return Image(
+                  image: AssetImage('assets/guest_profile.png'),
+                  fit: BoxFit.cover,
+                );
+            } else {
+              return CachedNetworkImage(
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                width: 80,
+                height: 80,
+                placeholder: (context, url) => CircularProgressIndicator(),
+                errorWidget: (context, url, error) => Image(
+                  image: AssetImage('assets/guest_profile.png'),
+                  fit: BoxFit.cover,
+                ),
+              );
+            }
+          },
+        ),
+      ),
+    ),
+  ),
+),
                       SizedBox(
                         height: 10,
                       ),
                       Container(
                         width: MediaQuery.of(context).size.width,
                         padding: EdgeInsets.symmetric(horizontal: 8),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.withOpacity(0.25),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            if (ratingDetailsResponse != null)
-                              NewPreviewField(
-                                title: "Name",
-                                value:
-                                    "${ratingDetailsResponse['user_details'][0]['tenant']['first_name']} ${ratingDetailsResponse['user_details'][0]['tenant']['last_name']}",
-                              ),
-                            // buildDetailRow(
-                            //     "Name",
-                            //     "${ratingDetailsResponse['user_details'][0]['tenant']['first_name']} ${ratingDetailsResponse['user_details'][0]['tenant']['last_name']}",
-                            //     Color(0xffF2F2F2)),
-                            if (ratingDetailsResponse != null)
-                              NewPreviewField(
-                                title: "Email ID",
-                                value:
-                                    "${ratingDetailsResponse['user_details'][0]['tenant']['email']}",
-                              ),
-                            // buildDetailRow(
-                            //     "Email ID",
-                            //     "${ratingDetailsResponse['user_details'][0]['tenant']['email']}",
-                            //     Colors.white),
-                            if (ratingDetailsResponse != null)
-                              NewPreviewField(
-                                title: "Phone Number",
-                                value:
-                                    "${ratingDetailsResponse['user_details'][0]['tenant']['mobile_no']}",
-                              ),
-                            // buildDetailRow(
-                            //     "Phone number",
-                            //     "${ratingDetailsResponse['user_details'][0]['tenant']['mobile_no']}",
-                            //     Color(0xffF2F2F2)),
-                            ////home
-                            //if (widget.isHome!)
+                            if (ratingDetailsResponse != null) ...[
+                              _buildInfoRow("Name",
+                                  "${ratingDetailsResponse['user_details'][0]['tenant']['first_name']} ${ratingDetailsResponse['user_details'][0]['tenant']['last_name']}"),
 
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['companyName'] !=
-                                    null)
-                              NewPreviewField(
-                                title: "Business Name",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['companyName']}",
-                              ),
+                              _buildInfoRow("Email ID",
+                                  "${ratingDetailsResponse['user_details'][0]['tenant']['email']}"),
 
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['companyType'] !=
-                                    null)
-                              NewPreviewField(
-                                title: "Business Type",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['companyType']}",
-                              ),
+                              _buildInfoRow("Phone Number",
+                                  "${ratingDetailsResponse['user_details'][0]['tenant']['mobile_no']}"),
 
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                            ['data'][0]
-                                        ['OfficeRegistrationNumber'] !=
-                                    null)
-                              NewPreviewField(
-                                title: "Business Registration Number",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['OfficeRegistrationNumber']}",
-                              ),
+                              if (ratingDetailsResponse['verification_details']
+                                      ['data'][0]['companyName'] !=
+                                  null)
+                                _buildInfoRow("Business Name",
+                                    "${ratingDetailsResponse['verification_details']['data'][0]['companyName']}"),
 
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['additional_information'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                                ['data'][0]
-                                            ['additional_information']
-                                        .toString()
-                                        .trim()
-                                        .length >
-                                    0)
-                              NewPreviewField(
-                                title: "Additional Information",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['additional_information']}",
-                              ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['companyType'] !=
+                                      null)
+                                _buildInfoRow("Business Type",
+                                    "${ratingDetailsResponse['verification_details']['data'][0]['companyType']}"),
 
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['job_status'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['job_status'] !=
-                                    "")
-                              NewPreviewField(
-                                title: "Employment Status",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['job_status']}",
-                              ),
-                            // buildDetailRow(
-                            //     "Job status",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['job_status']}",
-                            //     Colors.white),
-                            //if (widget.isHome!)
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['occupant_type'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['occupant_type'] !=
-                                    "")
-                              NewPreviewField(
-                                title: "Occupant Type",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['occupant_type']}",
-                              ),
-                            // buildDetailRow(
-                            //     "Occupant type",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['occupant_type']}",
-                            //     Color(0xffF2F2F2)),
-                            //if (widget.isHome!)
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['no_of_occupants_adults'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['no_of_occupants_adults'] !=
-                                    0)
-                              NewPreviewField(
-                                title: "No Of Adults",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_adults']}",
-                              ),
-                            // buildDetailRow(
-                            //     "No of adults",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_adults']}",
-                            //     Colors.white),
-                            //if (widget.isHome!)
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['no_of_occupants_kids'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['no_of_occupants_kids'] !=
-                                    0)
-                              NewPreviewField(
-                                title: "Children",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
-                              ),
-                            // buildDetailRow(
-                            //     "No of kids",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
-                            //     Color(0xffF2F2F2)),
-                            //if (widget.isHome!)
-                            // if (widget.isHome &&
-                            //     ratingDetailsResponse != null &&
-                            //     ratingDetailsResponse['verification_details']
-                            //             ['data'][0]['has_disabled_person'] !=
-                            //         null)
-                            //   NewPreviewField(
-                            //     title:
-                            //         "Are there any individuals with disabilities?",
-                            //     value:
-                            //         "${ratingDetailsResponse['verification_details']['data'][0]['has_disabled_person'] == 0 ? "No" : "Yes"}",
-                            //   ),
-                            // buildDetailRow(
-                            //     "Is any disabled person",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['has_disabled_person']}",
-                            //     Colors.white),
-                            //if (widget.isHome!)
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['dietary_preference'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['dietary_preference'] !=
-                                    "")
-                              NewPreviewField(
-                                title: "Food Preference",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
-                              ),
-                            // buildDetailRow(
-                            //     "Food preference",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
-                            //     Color(0xffF2F2F2)),
-                            //if (widget.isHome!)
-                            if (ratingDetailsResponse != null &&
-                                ratingDetailsResponse['verification_details']
-                                        ['data'][0]['types_of_vehicle'] !=
-                                    null &&
-                                ratingDetailsResponse['verification_details']
-                                            ['data'][0]['types_of_vehicle']
-                                        .length >
-                                    0)
-                              NewPreviewField(
-                                title: "Vehicles Owned",
-                                value:
-                                    "${ratingDetailsResponse['verification_details']['data'][0]['types_of_vehicle'].join(', ')}",
-                              ),
-                            // buildDetailRow(
-                            //     "Vechicle type ",
-                            //     "${ratingDetailsResponse['verification_details']['data'][0]['types_of_vehicle'].join(', ')}",
-                            //     Colors.white),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                              ['data'][0]
+                                          ['OfficeRegistrationNumber'] !=
+                                      null)
+                                _buildInfoRow("Business Registration Number",
+                                    "${ratingDetailsResponse['verification_details']['data'][0]['OfficeRegistrationNumber']}}"),
 
-                            if (ratingDetailsResponse != null)
-                              NewPreviewField(
-                                title: "Address",
-                                value:
-                                    "${ratingDetailsResponse['user_details'][0]['tenant']['address1']},\n${ratingDetailsResponse['user_details'][0]['tenant']['address2']}, ${ratingDetailsResponse['user_details'][0]['tenant']['city']},\n${ratingDetailsResponse['user_details'][0]['tenant']['state']} - ${ratingDetailsResponse['user_details'][0]['tenant']['country']}",
-                              ),
-                            // buildDetailRow(
-                            //   "Address",
-                            //   "${ratingDetailsResponse['user_details'][0]['tenant']['address1']},\n${ratingDetailsResponse['user_details'][0]['tenant']['address2']}, ${ratingDetailsResponse['user_details'][0]['tenant']['city']},\n${ratingDetailsResponse['user_details'][0]['tenant']['state']} - ${ratingDetailsResponse['user_details'][0]['tenant']['country']}",
-                            //   Color(0xffF2F2F2),
-                            // ),
-                            if (ratingDetailsResponse != null)
-                              NewPreviewField(
-                                title: "Tenancy Enrollment start date",
-                                value:
-                                    "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['start_date'].toString()))}",
-                              ),
-                            // buildDetailRow(
-                            //     "Enrollment\nStart Date",
-                            //     "${ratingDetailsResponse['user_details'][0]['enrollment']['start_date']}",
-                            //     Colors.white),
-                            if (ratingDetailsResponse != null)
-                              NewPreviewField(
-                                title: "Tenancy Enrollment end date",
-                                value:
-                                    "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['end_date']))}",
-                              ),
-                            // buildDetailRow(
-                            //   "Enrollment\nEnd Date",
-                            //   "${ratingDetailsResponse['user_details'][0]['enrollment']['end_date']}",
-                            //   Color(0xffF2F2F2),
-                            // ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                              ['data'][0]
+                                          ['additional_information'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                                  ['data'][0]
+                                              ['additional_information']
+                                          .toString()
+                                          .trim()
+                                          .length >
+                                      0)
+                                _buildInfoRow(
+                                  "Additional Information",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['additional_information']}",
+                                ),
+                              // Add all other fields similarly...
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['job_status'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['job_status'] !=
+                                      "")
+                                _buildInfoRow(
+                                  "Employment Status",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['job_status']}",
+                                ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['occupant_type'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['occupant_type'] !=
+                                      "")
+                                _buildInfoRow(
+                                  "Occupant Type",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['occupant_type']}",
+                                ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                              ['data'][0]
+                                          ['no_of_occupants_adults'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                              ['data'][0]
+                                          ['no_of_occupants_adults'] !=
+                                      0)
+                                _buildInfoRow(
+                                  "No Of Adults",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_adults']}",
+                                ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['no_of_occupants_kids'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['no_of_occupants_kids'] !=
+                                      0)
+                                _buildInfoRow(
+                                  "Children",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
+                                ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['dietary_preference'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['dietary_preference'] !=
+                                      "")
+                                _buildInfoRow(
+                                  "Food Preference",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
+                                ),
+                              if (ratingDetailsResponse != null &&
+                                  ratingDetailsResponse['verification_details']
+                                          ['data'][0]['types_of_vehicle'] !=
+                                      null &&
+                                  ratingDetailsResponse['verification_details']
+                                              ['data'][0]['types_of_vehicle']
+                                          .length >
+                                      0)
+                                _buildInfoRow(
+                                  "Vehicles Owned",
+                                  "${ratingDetailsResponse['verification_details']['data'][0]['types_of_vehicle'].join(', ')}",
+                                ),
+                              if (ratingDetailsResponse != null)
+                                _buildInfoRow(
+                                    "Address",
+                                    "${ratingDetailsResponse['user_details'][0]['tenant']['address1']}, "
+                                        "${ratingDetailsResponse['user_details'][0]['tenant']['address2']}, "
+                                        "${ratingDetailsResponse['user_details'][0]['tenant']['city']}, "
+                                        "${ratingDetailsResponse['user_details'][0]['tenant']['state']} - "
+                                        "${ratingDetailsResponse['user_details'][0]['tenant']['country']}"),
+                              if (ratingDetailsResponse != null)
+                                _buildInfoRow(
+                                  "Tenancy Enrollment start date",
+                                  "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['start_date'].toString()))}",
+                                ),
+                              if (ratingDetailsResponse != null)
+                                _buildInfoRow(
+                                  "Tenancy Enrollment end date",
+                                  "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['end_date']))}",
+                                ),
+                              if (ratingDetailsResponse['rating_details'] !=
+                                  null)
+                                _historyReviewsLists(),
+                            ],
 
-                            
-
-                            if (ratingDetailsResponse['rating_details'] != null)
-                              _historyReviewsLists(),
+                            // if (ratingDetailsResponse['rating_details'] != null)
+                            //   _historyReviewsLists(),
                           ],
                         ),
                       ),
+
+                      // Container(
+                      //   width: MediaQuery.of(context).size.width,
+                      //   padding: EdgeInsets.symmetric(horizontal: 8),
+                      //   child: Column(
+                      //     crossAxisAlignment: CrossAxisAlignment.start,
+                      //     children: [
+                      //       if (ratingDetailsResponse != null)
+                      //         NewPreviewField(
+                      //           title: "Name",
+                      //           value:
+                      //               "${ratingDetailsResponse['user_details'][0]['tenant']['first_name']} ${ratingDetailsResponse['user_details'][0]['tenant']['last_name']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null)
+                      //         NewPreviewField(
+                      //           title: "Email ID",
+                      //           value:
+                      //               "${ratingDetailsResponse['user_details'][0]['tenant']['email']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null)
+                      //         NewPreviewField(
+                      //           title: "Phone Number",
+                      //           value:
+                      //               "${ratingDetailsResponse['user_details'][0]['tenant']['mobile_no']}",
+                      //         ),
+
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['companyName'] !=
+                      //               null)
+                      //         NewPreviewField(
+                      //           title: "Business Name",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['companyName']}",
+                      //         ),
+
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['companyType'] !=
+                      //               null)
+                      //         NewPreviewField(
+                      //           title: "Business Type",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['companyType']}",
+                      //         ),
+
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                       ['data'][0]
+                      //                   ['OfficeRegistrationNumber'] !=
+                      //               null)
+                      //         NewPreviewField(
+                      //           title: "Business Registration Number",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['OfficeRegistrationNumber']}",
+                      //         ),
+
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['additional_information'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                           ['data'][0]
+                      //                       ['additional_information']
+                      //                   .toString()
+                      //                   .trim()
+                      //                   .length >
+                      //               0)
+                      //         NewPreviewField(
+                      //           title: "Additional Information",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['additional_information']}",
+                      //         ),
+
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['job_status'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['job_status'] !=
+                      //               "")
+                      //         NewPreviewField(
+                      //           title: "Employment Status",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['job_status']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['occupant_type'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['occupant_type'] !=
+                      //               "")
+                      //         NewPreviewField(
+                      //           title: "Occupant Type",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['occupant_type']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['no_of_occupants_adults'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['no_of_occupants_adults'] !=
+                      //               0)
+                      //         NewPreviewField(
+                      //           title: "No Of Adults",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_adults']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['no_of_occupants_kids'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['no_of_occupants_kids'] !=
+                      //               0)
+                      //         NewPreviewField(
+                      //           title: "Children",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['dietary_preference'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['dietary_preference'] !=
+                      //               "")
+                      //         NewPreviewField(
+                      //           title: "Food Preference",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['dietary_preference']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                   ['data'][0]['types_of_vehicle'] !=
+                      //               null &&
+                      //           ratingDetailsResponse['verification_details']
+                      //                       ['data'][0]['types_of_vehicle']
+                      //                   .length >
+                      //               0)
+                      //         NewPreviewField(
+                      //           title: "Vehicles Owned",
+                      //           value:
+                      //               "${ratingDetailsResponse['verification_details']['data'][0]['types_of_vehicle'].join(', ')}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null)
+                      //         NewPreviewField(
+                      //           title: "Address",
+                      //           value:
+                      //               "${ratingDetailsResponse['user_details'][0]['tenant']['address1']},\n${ratingDetailsResponse['user_details'][0]['tenant']['address2']}, ${ratingDetailsResponse['user_details'][0]['tenant']['city']},\n${ratingDetailsResponse['user_details'][0]['tenant']['state']} - ${ratingDetailsResponse['user_details'][0]['tenant']['country']}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null)
+                      //         NewPreviewField(
+                      //           title: "Tenancy Enrollment start date",
+                      //           value:
+                      //               "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['start_date'].toString()))}",
+                      //         ),
+                      //       if (ratingDetailsResponse != null)
+                      //         NewPreviewField(
+                      //           title: "Tenancy Enrollment end date",
+                      //           value:
+                      //               "${DateFormat('dd-MM-yyyy').format(DateFormat('yyyy-MM-dd').parse(ratingDetailsResponse['user_details'][0]['enrollment']['end_date']))}",
+                      //         ),
+                      //      if (ratingDetailsResponse['rating_details'] != null)
+                      //         _historyReviewsLists(),
+                      //     ],
+                      //   ),
+                      // ),
+
                       SizedBox(
                         height: 10,
                       ),
@@ -414,6 +494,24 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
     );
   }
 
+  Widget _buildInfoRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      child: RichText(
+        text: TextSpan(
+          style: TextStyle(fontSize: 16, color: Colors.black),
+          children: [
+            TextSpan(
+              text: "$label: ",
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            TextSpan(text: value),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _historyReviewsLists() {
     if (ratingDetailsResponse['rating_details']['reviews'].isEmpty) {
       return Center(
@@ -421,7 +519,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
       );
     } else
       return HistoryContainer(
-       ratingDetailsResponse: ratingDetailsResponse,
+        ratingDetailsResponse: ratingDetailsResponse,
         tenantFullName:
             "${ratingDetailsResponse['user_details'][0]['tenant']['first_name']} ${ratingDetailsResponse['user_details'][0]['tenant']['last_name']}",
         profileImage:
@@ -464,7 +562,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                 overflow: TextOverflow.clip,
                 style: GoogleFonts.nunito(
                     fontSize: 18,
-                    fontWeight: FontWeight.w400,
+                    fontWeight: FontWeight.w600,
                     color: Colors.black.withOpacity(0.4)),
               ),
             ),

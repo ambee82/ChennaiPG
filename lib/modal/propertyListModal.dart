@@ -289,7 +289,7 @@ class PropertyListModal {
 }
 
 class PropertyListView {
-  PropertyListView({
+  PropertyListView( {
     required this.id,
     required this.userId,
     required this.tenantId,
@@ -329,6 +329,7 @@ class PropertyListView {
     this.foodProvided,
     this.pgDeposit,
     this.pgBedrooms,
+    this.shareLink,
   });
 
   final int? id;
@@ -370,7 +371,7 @@ class PropertyListView {
   final List<String>? foodProvided;
   final List<String>? pgDeposit;
   final String? pgBedrooms;
-
+  final String? shareLink;
   factory PropertyListView.fromJson(Map<String, dynamic> json) {
     return PropertyListView(
       id: json["id"],
@@ -429,6 +430,7 @@ class PropertyListView {
           ? []
           : List<String>.from(json["pg_deposit"]!.map((x) => x)),
       pgBedrooms: json["pg_bedrooms"] ?? "",
+      shareLink: json["share_link"],
     );
   }
 
@@ -465,6 +467,7 @@ class PropertyListView {
         "amenities": amenities.map((x) => x.toJson()).toList(),
         "property_verifications":
             propertyVerifications.map((x) => x.toJson()).toList(),
+            "share_link":shareLink ?? ''
       };
 }
 

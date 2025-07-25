@@ -753,7 +753,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  'Your property listing is currently under review. Our team is verifying the details and will update you shortly. Thank you for your patience.',
+                                  'Your property is being reviewed by our team. We’ll notify you once it’s approved.',
                                   style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 10,
@@ -885,7 +885,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  'Clicking Go Live property will be visible to all tenant ',
+                                  'Click ‘Go Live’ to make this property visible to the public.',
                                   style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 10,
@@ -1605,7 +1605,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
       if (propertyTenantsListModel.details.length > 0)
         showListOfTenantsBottomSheet(propertyTenantsListModel.details);
       else
-        SnackBarUtils.showErrorSnackBar(context, 'Tenants not found');
+        SnackBarUtils.showErrorSnackBar(context, 'Tenant details not available');
       //});
     });
   }
@@ -1685,22 +1685,34 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                   children: [
                                     Row(
                                       children: [
-                                        CircleAvatar(
-                                          radius:
-                                              15, // Adjust the radius as needed
+                                        CachedNetworkImage(
+          fit: BoxFit.cover,
+          width: 30,
+          height: 30,
+          imageUrl:
+              list[index].profileImage!,
+          errorWidget: (context, url, error) =>     CircleAvatar(
+                                radius: 25,
+                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                              ),
+        ),
+                                        // CircleAvatar(
+                                        //   radius:
+                                        //       15, // Adjust the radius as needed
 
-                                          backgroundImage:
-                                              CachedNetworkImageProvider(
-                                            list[index].profileImage!,
-                                            /*https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg?w=1200&h=992&fl=progressive&q=70&fm=jpg"*/
-                                          ),
-                                          backgroundColor: AppColors
-                                              .secondary_color
-                                              .withOpacity(0.3),
-                                          child: Icon(Icons.person),
-                                          // child:
-                                          //     Icon(Icons.error), // Optional: Background color if image fails to load
-                                        ),
+                                        //   backgroundImage:
+                                        //       CachedNetworkImageProvider(
+                                        //     list[index].profileImage!,
+                                        //     /*https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg?w=1200&h=992&fl=progressive&q=70&fm=jpg"*/
+                                        //   ),
+                                        //   backgroundColor: AppColors
+                                        //       .secondary_color
+                                        //       .withOpacity(0.3),
+                                        //   child: Icon(Icons.person),
+                                        //   // child:
+                                        //   //     Icon(Icons.error), // Optional: Background color if image fails to load
+                                        // ),
                                         SizedBox(
                                           width: 12,
                                         ),

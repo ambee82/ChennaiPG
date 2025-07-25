@@ -950,7 +950,7 @@ class _SideMenuState extends State<SideMenu> {
                                                 ),
                                               )
                                             : Text(
-                                                "Hi ${widget.profileName} !",
+                                                "Hi ${widget.profileName}!",
                                                 style: GoogleFonts.nunito(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.bold,

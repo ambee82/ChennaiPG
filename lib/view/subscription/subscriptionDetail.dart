@@ -187,15 +187,15 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                   ],
                 ),
               ),
-              SizedBox(height: 10),
-              Text(
-                   role == 2
-                    ? ''
-                    : role == 1
-                        ? ''
-                        : '',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.subscriptionHeading),
+              // SizedBox(height: 10),
+              // Text(
+              //      role == 2
+              //       ? ''
+              //       : role == 1
+              //           ? ''
+              //           : '',
+              //     textAlign: TextAlign.center,
+              //     style: AppTextStyles.subscriptionHeading),
               // SizedBox(
               //   height: 10,
               // ),

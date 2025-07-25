@@ -65,6 +65,7 @@ class PropertyDetail {
     final List<List<Availabilities>> propertyAmenity;
       final bool allowEnrollment;
   final String? allowEnrollmentReason;
+  final String? shareLink;
   PropertyDetail(
       {required this.id,
       required this.userId,
@@ -127,7 +128,8 @@ class PropertyDetail {
      required this.propertyInfo,
      required this.propertyAmenity,
      required this.allowEnrollment,
-     required this.allowEnrollmentReason,});
+     required this.allowEnrollmentReason,
+     required this.shareLink}) ;
   // factory PropertyDetail.fromJson(Map<String, dynamic> json) {
   // // Parsing overview items into a single list
 
@@ -249,6 +251,7 @@ class PropertyDetail {
             : null,
             allowEnrollment: json['allow_enrollment'] ?? true,
             allowEnrollmentReason: json['allow_enrollment_message'] ?? "",
+            shareLink: json['share_link'] ?? "",
             );
   }
 }

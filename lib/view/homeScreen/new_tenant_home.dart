@@ -819,7 +819,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                                   : 0,
                                               rating: property
                                                   .property!.overallRating
-                                                  .toString()
+                                                  .toString(), isLogggedin: isLogggedin,
                                               // verificationId: property
                                               //         .propertyVerifications
                                               //         .isNotEmpty
@@ -934,13 +934,16 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                             //         )));
                                           }
                                         },
-                                        verification: () {
+                                        verification: () async {
                                           // if (property.property!
                                           //     .propertyVerifications.isEmpty)
                                           //   _verifyBottomModal(
                                           //       property.property!.id!,
                                           //       property.property!.category!);
-
+                                           SharedPreferences prefs =
+                                          await SharedPreferences.getInstance();
+                                                bool? isLogggedin =
+                                          prefs.getBool('isLoggedIn') ?? false;
                                           Navigator.push(
                                             context,
                                             MaterialPageRoute(
@@ -960,7 +963,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                                                       : 0,
                                                   rating: property
                                                       .property!.overallRating
-                                                      .toString()
+                                                      .toString(), isLogggedin: isLogggedin,
                                                   // verificationId: property
                                                   //         .propertyVerifications
                                                   //         .isNotEmpty

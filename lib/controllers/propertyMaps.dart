@@ -73,7 +73,7 @@ class PropertyMapController extends GetxController {
       Get.to(() => PropertyDetails(
             propertyId: propertyId,
             userType: 1,
-            verificationId: verificationId, rating: 0.toString()
+            verificationId: verificationId, rating: 0.toString(), isLogggedin: isLogggedin,
           ));
     } else {
       Get.to(() => LoginSignup());

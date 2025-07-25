@@ -50,7 +50,7 @@ class _MyPropertiesState extends State<MyProperties>
   List<Map<String, dynamic>> propertyTypes = [];
   List<Map<String, dynamic>> commercialpropertyTypes = [];
   int selectedIndex = 0;
-  
+  bool isLogggedin = false;
   @override
   void initState() {
     super.initState();
@@ -68,6 +68,7 @@ class _MyPropertiesState extends State<MyProperties>
         await await prefs.getString('commercialpropertyTypes');
     if (jsonString != null && jsonCommercialPropertyType != null) {
       setState(() {
+         isLogggedin = prefs.getBool('isLoggedIn') ?? false;
         propertyTypes = List<Map<String, dynamic>>.from(jsonDecode(jsonString));
         commercialpropertyTypes = List<Map<String, dynamic>>.from(
             jsonDecode(jsonCommercialPropertyType));
@@ -411,7 +412,7 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: home.id!,
-                                  userType: 0, rating: 0.toString()
+                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
                                 )));
                 },
                 child: NewMyPropConatiner(
@@ -420,7 +421,7 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: home.id!,
-                                  userType: 0, rating: 0.toString()
+                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
                                 ))),
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: home.isEnrolled!,
@@ -560,8 +561,8 @@ class _MyPropertiesState extends State<MyProperties>
                         builder: (context) {
                           return CustomDialogBox(
                              isRegister: false,
-                            title1: 'Are you sure you want to stop',
-                            title2: 'this property from being live?',
+                            title1: 'Do you want to remove',
+                            title2: 'this property from live listings?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -728,7 +729,7 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: commercial.id!,
-                                  userType: 0, rating: 0.toString()
+                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
                                 )));
                 },
                 child: NewMyPropConatiner(
@@ -737,7 +738,7 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: commercial.id!,
-                                  userType: 0, rating: 0.toString()
+                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
                                 ))),
                   rentAmount: commercial.expectedRent ?? '',
                   isHome: selectedIndex == 0 ? true : false,
@@ -853,8 +854,8 @@ class _MyPropertiesState extends State<MyProperties>
                         builder: (context) {
                           return CustomDialogBox(
                              isRegister: false,
-                            title1: 'Are you sure you want to stop',
-                            title2: 'this property from being live?',
+                            title1: 'Do you want to remove',
+                            title2: 'this property from live listings?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
@@ -1015,7 +1016,7 @@ class _MyPropertiesState extends State<MyProperties>
                   if (payingGuest.draftstep! >= 4)
                     Get.to(() => PropertyDetails(
                           propertyId: payingGuest.id!,
-                          userType: 0, rating: 0.toString()
+                          userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
                         ));
                   // Navigator.push(
                   //     context,
@@ -1028,7 +1029,7 @@ class _MyPropertiesState extends State<MyProperties>
                 child: NewMyPropConatiner(
                   onViewPropertyInfo: () =>  Get.to(() => PropertyDetails(
                           propertyId: payingGuest.id!,
-                          userType: 0, rating: 0.toString()
+                          userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
                         )),
                   rentAmount:  '',
                   isHome: selectedIndex == 0 ? true : false,
@@ -1146,8 +1147,8 @@ class _MyPropertiesState extends State<MyProperties>
                         builder: (context) {
                           return CustomDialogBox(
                              isRegister: false,
-                            title1: 'Are you sure you want to stop',
-                            title2: 'this property from being live?',
+                            title1: 'Do you want to remove',
+                            title2: 'this property from live listings?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,

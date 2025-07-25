@@ -860,7 +860,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         Visibility(
                           visible: categoryName == "PG",
                           child: PropertyForm<TenantType>(
-                              title: 'Preferred Tenants',
+                              title: 'Preferred Tenant',
                               list: prefferedgenderTypes,
                               initialValue: prefferedgenderTypes.length > 0 &&
                                       preferedGender != -1
@@ -898,7 +898,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                         Visibility(
                           visible: categoryName == "Home",
                           child: PropertyForm<TenantType>(
-                              title: 'Preferred Tenants',
+                              title: 'Preferred Tenant',
                               list: tenantTypes,
                               initialValue:
                                   tenantTypes.length > 0 && tenantTypeIndex != -1
@@ -949,6 +949,16 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             ),
                           ),
                         ),
+                         Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                          child: Text(
+                                            "Note: Any information you enter here will be shown publicly under then Owner Notes section of your listing. Add only relevant property information.",
+                                            style: GoogleFonts.nunito(
+                                                fontSize: 12,
+                                                fontWeight: FontWeight.w400,
+                                                color: Colors.black),
+                                          ),
+                        ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           child: InputTextField(
@@ -961,16 +971,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           ),
                         ),
                         //SizedBox(height: 10),
-                          Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
-                          child: Text(
-                                            "Note: Any information you enter here will be shown publicly under then Owner Notes section of your listing. Add only relevant property information.",
-                                            style: GoogleFonts.nunito(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w400,
-                                                color: Colors.black),
-                                          ),
-                        ),
+                         
                         SizedBox(height: 30),
                          //SvgPicture.asset('assets/login_bg1.svg'),
                       ],

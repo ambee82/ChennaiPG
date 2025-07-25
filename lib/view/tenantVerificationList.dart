@@ -698,7 +698,7 @@ class _VerificationTenantListScreenState
                                             propertyId: verificationItem!
                                                 .verification!.propertyId!,
                                             userType: 1,
-                                            rating: 0.toString()),
+                                            rating: 0.toString(), isLogggedin: isLogggedin,),
                                         transition: Transition
                                             .rightToLeft, // Choose from various transition options
                                         duration: Duration(milliseconds: 500),
@@ -721,7 +721,7 @@ class _VerificationTenantListScreenState
                                           propertyId: verificationItem!
                                               .verification!.propertyId!,
                                           userType: 1,
-                                          rating: 0.toString()),
+                                          rating: 0.toString(), isLogggedin: isLogggedin,),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),
@@ -764,7 +764,7 @@ class _VerificationTenantListScreenState
                                           propertyId: verificationItem!
                                               .verification!.propertyId!,
                                           userType: 1,
-                                          rating: 0.toString()),
+                                          rating: 0.toString(), isLogggedin: isLogggedin,),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),

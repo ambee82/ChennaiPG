@@ -117,6 +117,11 @@ class _InputTextFieldState extends State<InputTextField> {
               // hintStyle: GoogleFonts.nunito(
               //     color: Colors.grey, fontSize: 16, fontWeight: FontWeight.w500),
               hintText: widget.placeholder ?? "Enter here...",
+              hintStyle: GoogleFonts.nunito(
+                color: Colors.grey.shade500,
+                fontSize: 16,
+                fontWeight: FontWeight.w300,
+              ),
               filled: true,
               fillColor: Colors.white,
                                         border: OutlineInputBorder(

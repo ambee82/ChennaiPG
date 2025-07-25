@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -29,6 +30,8 @@ class NewListPropContainer extends StatefulWidget {
   final String? bhkType, nearByPlaceName;
   final int selectedTab, furinishing;
   final String category, rating;
+ final bool isLogggedin;
+ final String shareLink;
   NewListPropContainer(
       {super.key,
       required this.isEnroll,
@@ -53,7 +56,7 @@ class NewListPropContainer extends StatefulWidget {
       required this.bathrooms,
       required this.rating,
       required this.furinishing,
-      required this.category});
+      required this.category, required this.isLogggedin, required this.shareLink});
 
   @override
   State<NewListPropContainer> createState() => _NewListPropContainerState();
@@ -90,6 +93,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
         _currentPage = _pageController.page!.round();
       });
     });
+   //  getLoggedin(context);
 
     // print(
     //     "{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{{}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}");
@@ -207,6 +211,29 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                               ),
                       ),
                     ),
+                    if (widget.isLogggedin == true)
+                      Positioned(
+                        right: 20,
+                        bottom: 10,
+                        child: Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 0, vertical: 0),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(30),
+                                color: Color(0XFFFFF2E5)),
+                            child: IconButton(
+                                onPressed: () {
+                                    Share.share(
+          widget.shareLink,
+          subject: 'Awesome Property for Rent',
+        );
+                                },
+                                icon: Icon(
+                                  Icons.share,
+                                  color: Color(0XFFF3751C),
+                                  size: 25,
+                                ))),
+                      ),
                   ],
                 ),
 
@@ -315,7 +342,7 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                   ),
                                 ),
                                 TextSpan(
-                                  text: '/ Month',
+                                  text: '/Month',
                                   style: GoogleFonts.nunito(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w500,
@@ -329,16 +356,19 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              widget.selectedTab == 1 && widget.bhkType != null && widget.bhkType != "" ?
-                              Text(
-                                '${widget.bhkType!} ',
-                                overflow: TextOverflow.clip,
-                                style: GoogleFonts.nunito(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.black,
-                                ),
-                              ):SizedBox.shrink(),
+                              widget.selectedTab == 1 &&
+                                      widget.bhkType != null &&
+                                      widget.bhkType != ""
+                                  ? Text(
+                                      '${widget.bhkType!} ',
+                                      overflow: TextOverflow.clip,
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w700,
+                                        color: Colors.black,
+                                      ),
+                                    )
+                                  : SizedBox.shrink(),
                               Text(
                                 widget.selectedTab == 3
                                     ? "${widget.shortNmae}"
@@ -367,21 +397,23 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                 '${widget.fullAddress}',
                                 overflow: TextOverflow.clip,
                                 style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w500,
-                                    fontSize: 14, color: Colors.grey[700]),
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 14,
+                                    color: Colors.grey[700]),
                               ),
                             ),
                           ),
                           // SizedBox(height: 2),
-                          widget.selectedTab != 3?
-                          Text(
+                          widget.selectedTab != 3
+                              ? Text(
                                   '${widget.propertySize.replaceAll("sqft", "Sq.ft")}',
                                   style: GoogleFonts.nunito(
                                     fontWeight: FontWeight.w500,
                                     fontSize: 12,
                                     color: Colors.grey[700],
                                   ),
-                                ):SizedBox.shrink() ,
+                                )
+                              : SizedBox.shrink(),
 
                           // Size
                         ],
@@ -463,14 +495,18 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                                   TextSpan(
                                     children: [
                                       TextSpan(
-                                        text: widget.userrCount!=0  ?'Rated by ' : 'Not rated yet',
+                                        text: widget.userrCount != 0
+                                            ? 'Rated by '
+                                            : 'Not rated yet',
                                         style: GoogleFonts.nunito(
                                             fontSize: 12,
                                             color: Colors.black87,
                                             fontWeight: FontWeight.w500),
                                       ),
                                       TextSpan(
-                                        text: widget.userrCount!=0  ?'${widget.userrCount} people' : '',
+                                        text: widget.userrCount != 0
+                                            ? '${widget.userrCount} people'
+                                            : '',
                                         style: GoogleFonts.nunito(
                                           fontSize: 12,
                                           color: Colors.black,
@@ -525,39 +561,37 @@ class _NewListPropContainerState extends State<NewListPropContainer> {
                           )
                         ],
                       ),
-                      
                     ],
                   ),
                 ),
 
-                 widget.selectedTab == 3
-                              ? Padding(
-                                padding: const EdgeInsets.only(left: 8,bottom: 4),
-                                child: SizedBox(
-                                  //color: Colors.amber,
-                                    width:
-                                       MediaQuery.of(context).size.width * 0.94,
-                                    child: RichText(
-                                      overflow: TextOverflow.ellipsis,
-                                      text: TextSpan(
-                                        style: AppTextStyles.propertySize,
-                                        children: [
-                                          TextSpan(
-                                            text: 'Room type: ',
-                                            style: TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors
-                                                    .black), // Make "Room type:" bold
-                                          ),
-                                          TextSpan(
-                                            text: widget.propertySize,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                              )
-                              :SizedBox.shrink()
+                widget.selectedTab == 3
+                    ? Padding(
+                        padding: const EdgeInsets.only(left: 8, bottom: 4),
+                        child: SizedBox(
+                          //color: Colors.amber,
+                          width: MediaQuery.of(context).size.width * 0.94,
+                          child: RichText(
+                            overflow: TextOverflow.ellipsis,
+                            text: TextSpan(
+                              style: AppTextStyles.propertySize,
+                              children: [
+                                TextSpan(
+                                  text: 'Room type: ',
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      color: Colors
+                                          .black), // Make "Room type:" bold
+                                ),
+                                TextSpan(
+                                  text: widget.propertySize,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    : SizedBox.shrink()
               ],
             ),
           ),

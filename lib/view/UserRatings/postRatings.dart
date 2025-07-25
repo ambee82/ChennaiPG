@@ -259,7 +259,7 @@ class _PostRatingsState extends State<PostRatings> {
                   isRegister: true,
                   title1: 'Thanks!',
                   title2: '',
-                  subtitle: 'Your rating has been posted successfully',
+                  subtitle: 'Your rating has been submitted successfully.',
                   btnName: 'Got it',
                   onTap: () {
                     Navigator.pop(context);
