@@ -1298,7 +1298,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
-                "You've reached the maximum limit of 4 resubmissions. This query has been automatically rejected.",
+                "You’ve reached the maximum limit of 4 resubmissions. This query will be automatically rejected.",
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 16,
@@ -3382,7 +3382,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
             ),
             Text(
                 widget.type == 0
-                    ? 'Request Accepted.'
+                    ? 'Tenancy Request Accepted'
                     : 'Verification request rejected.',
                 style: AppTextStyles.submissionMessage),
             SizedBox(
@@ -3400,7 +3400,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                   width: MediaQuery.of(context).size.width * 0.75,
                   child: Text(
                       widget.type == 0
-                          ? "Note : Tenants can now view your contact details and exact property address."
+                          ? "You’ve successfully accepted the tenant’s request. Their phone number is now visible to you, and your contact details have been shared with them as well."
                           : "Check 'My Verifications' to manage pending verifications.",
                       textAlign: TextAlign.center,
                       style: AppTextStyles.paragraph14Black),
@@ -3463,7 +3463,7 @@ class RejectConfirmationModal extends StatelessWidget {
           //   height: 10,
           // ),
           Text(
-            'Do you want to ask a question or reject the verification request?',
+            'Do you want to send a query or reject this tenancy request? You can send up to 3 queries per request?',
             textAlign: TextAlign.center,
             style: AppTextStyles.heading18,
           ),
@@ -3525,7 +3525,7 @@ class RejectConfirmationModal extends StatelessWidget {
                       //border: Border.all(color: AppColors.primary_color)),
                       child: Center(
                         child: Text(
-                          "Ask a Question",
+                          "Send Query",
                           style: GoogleFonts.nunito(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,

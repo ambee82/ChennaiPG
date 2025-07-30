@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/savedVerificationDetailsModal.dart';
@@ -91,11 +92,11 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "This is your 1st attempt. Ensure all details are correct. You have two attempts remaining.";
+        return "${resubmitCount} /3\nNote: This is your 1st attempt.Please review all details carefully before submitting.You have 2 attempts remaining.";
       case 2:
-        return "This is your 2nd attempt. Ensure all details are correct. You have one attempt remaining.";
+        return "${resubmitCount} /3\nNote: This is your 2nd attempt.Make sure everything is accurate before submitting.You have 1 final attempt left.";
       case 3:
-        return "This is your final attempt. Ensure all details are correct, or the property will be rejected.";
+        return "${resubmitCount} /3\nNote: This is your final attempt.Ensure all details are correct before submitting.If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.
     }
@@ -111,7 +112,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
         SnackBarUtils.showErrorSnackBar(
             context, "Please enter the business type");
       } else if (widget.isResubmit! && rejectReason == "") {
-        SnackBarUtils.showErrorSnackBar(context, "Enter the reson for Query");
+        SnackBarUtils.showErrorSnackBar(context, "Enter the reason for Query");
       } else {
         _agreeBottomModel(context);
       }
@@ -202,8 +203,13 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         if (widget.isResubmit != null && widget.isResubmit!)
                           Align(
                             alignment: Alignment.centerLeft,
-                            child: Text('Answer Query',
-                                style: AppTextStyles.stepTitle),
+                            child: Row(
+                              children: [
+                                Text('Answer Query',
+                                    style: AppTextStyles.stepTitle),
+                                    Text('*', style: AppTextStyles.isMandatory),
+                              ],
+                            ),
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)
                           SizedBox(
@@ -256,15 +262,130 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                         widget.isResubmit != null && widget.isResubmit!?
                           Padding(
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Text(
-                              "Note : ${_getResubmitMessage(widget.resubmitCount)}",
-                              style: AppTextStyles.stepTitle,
+                            child: Row(
+                              children: [
+                                Flexible(
+                                  child: Text(
+                                    "${_getResubmitMessage(widget.resubmitCount)}",
+                                    style: AppTextStyles.stepTitle,
+                                  ),
+                                ),
+                                                                          GestureDetector(
+                                            onTap: () {
+                                                               showModalBottomSheet(
+                                  context: context,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(20)),
+                                  ),
+                                  backgroundColor: Colors.white,
+                                  builder: (BuildContext context) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        color: Colors.white,
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                SizedBox(
+                                                  height: 5.59,
+                                                ),
+                                                Container(
+                                                  width: 54,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors
+                                                          .textfield_color,
+                                                      border: Border(),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              25)),
+                                                ),
+                                                SizedBox(
+                                                  height: 20,
+                                                ),
+                                                Text('Please note',
+                                                    textAlign: TextAlign.center,
+                                                    style: GoogleFonts.nunito(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 20.px,
+                                                        color: Colors.black)),
+                                                SizedBox(
+                                                  height: 8,
+                                                ),
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 7, right: 7),
+                                                  child: Text(
+                                                      "You can send up to 3 queries per request. After the third, the system will automatically reject the request.",
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: GoogleFonts.nunito(
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          fontSize: 14.px,
+                                                          color: Colors.black)),
+                                                ),
+                                                SizedBox(
+                                                  height: 15,
+                                                ),
+                                                InkWell(
+                                                  onTap: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: Container(
+                                                    width: 110,
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            horizontal: 20,
+                                                            vertical: 8),
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                                    12.0)),
+                                                    child: Center(
+                                                      child: Text(
+                                                        'Got it',
+                                                        style:
+                                                            GoogleFonts.nunito(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontSize: 20.px,
+                                                                color: Colors
+                                                                    .white),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  height: 20,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+                                            },
+                                            child: Icon(Icons.info, color: AppColors.secondary_color,)),
+                              ],
                             ),
                           )
                           : Padding(
                             padding: const EdgeInsets.symmetric(vertical: 10),
                             child: Text(
-                              "Note : Please enter either your GST Number or Work License Number, depending on what applies to your commercial property.",
+                              "Note : Your business’s legal registration ID (e.g., GSTIN, CIN, or local registration number).",
                               style: AppTextStyles.stepTitle,
                             ),
                           ),
@@ -359,6 +480,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
         ),
         builder: (BuildContext context) {
           return AgreeBottomModel(
+            isResubmit: widget.isResubmit!,
             postVerification: () {
               addVerification();
             },
@@ -378,6 +500,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
         ),
         builder: (BuildContext context) {
           return SubmittedModel(
+            isResubmit: widget.isResubmit!,
             userType: 1,
             isVerify: true,
           );

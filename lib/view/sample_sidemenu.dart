@@ -66,6 +66,7 @@ class _SideMenuState extends State<SideMenu> {
   String wowId = "";
   bool notification = true;
   String userId = "";
+  String _feedbackURL = "https://docs.google.com/forms/d/e/1FAIpQLSeGj2wxUP1sKQgj0f4seOwZofge5ruJjoleTuSqpM7zIXxoKA/viewform";
   @override
   void initState() {
     super.initState();
@@ -400,6 +401,21 @@ class _SideMenuState extends State<SideMenu> {
           );
         }
       },
+         {
+        'name': "App Experience Feedback",
+        'icon': 'assets/bottommenu/Enrollment_Icon_after_Hover.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: "$_feedbackURL",
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
+          );
+        }
+      },
     ];
 
     final List<Map<String, dynamic>> tenant = [
@@ -610,6 +626,21 @@ class _SideMenuState extends State<SideMenu> {
                 isBottomMenu: false,
               ),
             ),
+          );
+        }
+      },
+      {
+        'name': "App Experience Feedback",
+        'icon': 'assets/bottommenu/Enrollment_Icon_after_Hover.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: "$_feedbackURL",
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
           );
         }
       },
@@ -838,6 +869,21 @@ class _SideMenuState extends State<SideMenu> {
                 isBottomMenu: false,
               ),
             ),
+          );
+        }
+      },
+      {
+        'name': "App Experience Feedback",
+        'icon': 'assets/bottommenu/Enrollment_Icon_after_Hover.svg',
+        'onTap': () {
+          Get.to(
+            WebViewLoader(
+              loadUrl: "$_feedbackURL",
+              isBottomMenu: false,
+            ),
+            transition: Transition
+                .rightToLeft, // Choose from various transition options
+            duration: Duration(milliseconds: 500),
           );
         }
       },

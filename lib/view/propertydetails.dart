@@ -63,7 +63,8 @@ class PropertyDetails extends StatefulWidget {
       required this.rating,
       this.onRefrence,
       this.status,
-      this.msg, required this.isLogggedin});
+      this.msg,
+      required this.isLogggedin});
 
   @override
   State<PropertyDetails> createState() => _PropertyDetailsState();
@@ -370,7 +371,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
               previewDetails: value,
               userType: 1,
               isHome: propertyDetail!.category == "Home" ? true : false,
-              tenantProfile: "",
+              tenantProfile: value.data!.tenantdetails!.profileImage!,
               category: propertryCategory,
               selectedRoomCatyegory: selectedRoomCategory,
             );
@@ -1123,8 +1124,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                   : showAccountConfirmationDialog1(
                       context: context,
                       title: 'Choose Enrollment Method',
-                      content:
-                          "",
+                      content: "",
                       onQrCodeSetup: () async {
                         Navigator.of(context).push(
                           MaterialPageRoute(
@@ -1421,17 +1421,14 @@ class _PropertyDetailsState extends State<PropertyDetails>
       child: Scaffold(
         appBar: !_isLoading!
             ? CustomAppBarHeader(
-                showScanner: 
-                                  propertyDetail!
-                                      .propertyVerifications.isNotEmpty &&
-                                  propertyDetail!
-                                          .propertyVerifications.first.status ==
-                                      1 &&
-                                  propertyDetail!.status != 6 &&
-                                  !checkEnrolled(
-                                    propertyDetail!.enrollmentList,
-                                    propertyDetail!
-                                        .propertyVerifications.first.id,)
+                showScanner: propertyDetail!.propertyVerifications.isNotEmpty &&
+                        propertyDetail!.propertyVerifications.first.status ==
+                            1 &&
+                        propertyDetail!.status != 6 &&
+                        !checkEnrolled(
+                          propertyDetail!.enrollmentList,
+                          propertyDetail!.propertyVerifications.first.id,
+                        )
                     ? true
                     : false,
                 // isBottomMenu: false,
@@ -1439,53 +1436,52 @@ class _PropertyDetailsState extends State<PropertyDetails>
                 usertype: widget.userType,
                 onTapScanner: () async {
                   // Navigator.push(context, MaterialPageRoute(builder: (context)=>QRViewExample()));
-                  if(widget.userType == 1){
-                  widget.status == true ||
-                          propertyDetail!.allowEnrollment == true
-                      ? Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (context) => AiBarcodeScanner(
-                              onDispose: () {
-                                debugPrint("Barcode scanner disposed!");
-                              },
-                              controller: MobileScannerController(
-                                  detectionSpeed: DetectionSpeed.noDuplicates,
-                                  facing: CameraFacing.back),
-                              onDetect: (p0) async {
-                                print(
-                                    "1234567890===>${p0.barcodes.first.rawValue}");
-                                await onscan(
-                                    p0.barcodes.first.rawValue!, context);
-                                Navigator.pop(context);
-                                Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => PropertyListing(
-                                            userType: 1,
-                                            currentlocation: "chennai")));
-                              },
+                  if (widget.userType == 1) {
+                    widget.status == true ||
+                            propertyDetail!.allowEnrollment == true
+                        ? Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (context) => AiBarcodeScanner(
+                                onDispose: () {
+                                  debugPrint("Barcode scanner disposed!");
+                                },
+                                controller: MobileScannerController(
+                                    detectionSpeed: DetectionSpeed.noDuplicates,
+                                    facing: CameraFacing.back),
+                                onDetect: (p0) async {
+                                  print(
+                                      "1234567890===>${p0.barcodes.first.rawValue}");
+                                  await onscan(
+                                      p0.barcodes.first.rawValue!, context);
+                                  Navigator.pop(context);
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) => PropertyListing(
+                                              userType: 1,
+                                              currentlocation: "chennai")));
+                                },
+                              ),
                             ),
-                          ),
-                        )
-                      : showDeleteConfirmationDialog1(
-                          context: context,
-                          title: 'Action Not Allowed',
-                          content: widget.msg != null
-                              ? widget.msg!
-                              : propertyDetail!.allowEnrollmentReason!,
-                          // onDelete: () async {
-                          //    Navigator.of(context).pop();
-                          // },
-                        );
-                  }
-                  else{
-                               _showQrCodeBottomSheet(
-                                        context,
-                                        propertyDetail!.qrImageList.isNotEmpty
-                                            ? "${propertyDetail!.qrImageList.first.qrImage}"
-                                            : "",
-                                        propertyDetail!.propertyName,
-                                      );
+                          )
+                        : showDeleteConfirmationDialog1(
+                            context: context,
+                            title: 'Action Not Allowed',
+                            content: widget.msg != null
+                                ? widget.msg!
+                                : propertyDetail!.allowEnrollmentReason!,
+                            // onDelete: () async {
+                            //    Navigator.of(context).pop();
+                            // },
+                          );
+                  } else {
+                    _showQrCodeBottomSheet(
+                      context,
+                      propertyDetail!.qrImageList.isNotEmpty
+                          ? "${propertyDetail!.qrImageList.first.qrImage}"
+                          : "",
+                      propertyDetail!.propertyName,
+                    );
                   }
                 },
               )
@@ -1687,31 +1683,32 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                     ),
                                   ),
                                 ),
-                               if (widget.isLogggedin == true)
-                    Positioned(
-  right: 20,
-  top: 75,
-  child: Container(
-    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(30),
-      color: Color(0XFFFFF2E5),
-    ),
-    child: IconButton(
-      onPressed: () {
-        Share.share(
-          propertyDetail!.shareLink!,
-          subject: 'Awesome Property for Rent',
-        );
-      },
-      icon: Icon(
-        Icons.share,
-        color: Color(0XFFF3751C),
-        size: 25,
-      ),
-    ),
-  ),
-),
+                              if (widget.isLogggedin == true)
+                                Positioned(
+                                  right: 20,
+                                  top: 75,
+                                  child: Container(
+                                    padding: EdgeInsets.symmetric(
+                                        horizontal: 0, vertical: 0),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(30),
+                                      color: Color(0XFFFFF2E5),
+                                    ),
+                                    child: IconButton(
+                                      onPressed: () {
+                                        Share.share(
+                                          propertyDetail!.shareLink!,
+                                          subject: 'Awesome Property for Rent',
+                                        );
+                                      },
+                                      icon: Icon(
+                                        Icons.share,
+                                        color: Color(0XFFF3751C),
+                                        size: 25,
+                                      ),
+                                    ),
+                                  ),
+                                ),
 
                               // QR Code Icon
                               // if (widget.userType != 1 &&
@@ -1731,13 +1728,13 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               //     right: 20,
                               //     child: InkWell(
                               //       onTap: () {
-                                      // _showQrCodeBottomSheet(
-                                      //   context,
-                                      //   propertyDetail!.qrImageList.isNotEmpty
-                                      //       ? "${propertyDetail!.qrImageList.first.qrImage}"
-                                      //       : "",
-                                      //   propertyDetail!.propertyName,
-                                      // );
+                              // _showQrCodeBottomSheet(
+                              //   context,
+                              //   propertyDetail!.qrImageList.isNotEmpty
+                              //       ? "${propertyDetail!.qrImageList.first.qrImage}"
+                              //       : "",
+                              //   propertyDetail!.propertyName,
+                              // );
                               //       },
                               //       child: Container(
                               //         padding: EdgeInsets.all(5),
@@ -1875,45 +1872,49 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       ),
                                       SizedBox(width: 4),
                                       propertyDetail!.category == "Home"
-                                              
                                           ? SvgPicture.asset(
                                               'assets/home.svg',
                                               height: 20,
                                               width: 20,
                                             )
-                                          :propertyDetail!.category == "Commercial" ?
-                                            Container(
-                                       padding: const EdgeInsets.symmetric(
-                                           horizontal: 3, vertical: 3
-                                       ),
-                                       decoration: BoxDecoration(
-                                         borderRadius: BorderRadius.circular(6),
-                                         border: Border.all(
-                                             color: AppColors.secondary_color
-                                         )
-                                       ),
-                                       child: SvgPicture.asset(
-                                        'assets/Commercial_Icon_before_selection.svg',
-                                        height: 20,
-                                        width: 20,
-                                                                           ),
-                                     )
-                                         : Container(
-                                        padding: const EdgeInsets.symmetric(
-                                           horizontal: 3, vertical: 3
-                                       ),
-                                       decoration: BoxDecoration(
-                                         borderRadius: BorderRadius.circular(6),
-                                         border: Border.all(
-                                             color: AppColors.secondary_color
-                                         )
-                                       ),
-                                       child: SvgPicture.asset(
-                                        'assets/PG_Icon_before_selection.svg',
-                                        height: 20,
-                                        width: 20,
-                                                                           ),
-                                     ),
+                                          : propertyDetail!.category ==
+                                                  "Commercial"
+                                              ? Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 3,
+                                                      vertical: 3),
+                                                  decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              6),
+                                                      border: Border.all(
+                                                          color: AppColors
+                                                              .secondary_color)),
+                                                  child: SvgPicture.asset(
+                                                    'assets/Commercial_Icon_before_selection.svg',
+                                                    height: 20,
+                                                    width: 20,
+                                                  ),
+                                                )
+                                              : Container(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal: 3,
+                                                      vertical: 3),
+                                                  decoration: BoxDecoration(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              6),
+                                                      border: Border.all(
+                                                          color: AppColors
+                                                              .secondary_color)),
+                                                  child: SvgPicture.asset(
+                                                    'assets/PG_Icon_before_selection.svg',
+                                                    height: 20,
+                                                    width: 20,
+                                                  ),
+                                                ),
                                     ],
                                   ),
                                   propertyDetail!.propertyType != null
@@ -1930,7 +1931,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                     children: List.generate(5, (index) {
                                       double rating = 0.0;
 
-                                      if (widget.rating != null && widget.rating !="0") {
+                                      if (widget.rating != null &&
+                                          widget.rating != "0") {
                                         try {
                                           rating = double.parse(
                                               widget.rating.toString());
@@ -1938,10 +1940,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                           rating =
                                               0.0; // fallback if parsing fails
                                         }
-                                      }else{
-                                           try {
-                                          rating = double.parse(
-                                              propertyDetail!.overallRating.toString());
+                                      } else {
+                                        try {
+                                          rating = double.parse(propertyDetail!
+                                              .overallRating
+                                              .toString());
                                         } catch (e) {
                                           rating =
                                               0.0; // fallback if parsing fails
@@ -2110,7 +2113,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                           color: Color(
                                                               0XFFC36420))),
                                                   Text(
-                                                      "₹${propertyDetail!.maintenance}/M",
+                                                    propertyDetail!.maintenance!= null && propertyDetail!.maintenance!.isNotEmpty  ? 
+                                                      "₹${propertyDetail!.maintenance}/M":'-',
                                                       style: TextStyle(
                                                           fontSize: 11.px,
                                                           fontWeight:
@@ -2350,7 +2354,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                                         color:
                                                             Color(0XFF070059))),
                                                 Text(
-                                                    "₹${propertyDetail!.maintenance}/M",
+                                                  propertyDetail!.maintenance!= null && propertyDetail!.maintenance!.isNotEmpty  ? 
+                                                    "₹${propertyDetail!.maintenance}/M": '-',
                                                     style: TextStyle(
                                                         fontSize: 11.px,
                                                         fontWeight:
@@ -2752,29 +2757,28 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                 scrollDirection: Axis.horizontal,
                                 children: [
                                   // Community
-                                if (propertyDetail!.category!= "Commercial")
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SvgPicture.asset(
-                                        'assets/gated.svg',
-                                        height: 20,
-                                        width: 20,
-                                        color: Colors.indigo,
-                                      ),
-                                      const SizedBox(width: 6),
-
-                                      Text(
-                                        "Community : ${propertyDetail!.community ?? ''}",
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          color: Color(0XFF0A053F),
+                                  if (propertyDetail!.category != "Commercial")
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        SvgPicture.asset(
+                                          'assets/gated.svg',
+                                          height: 20,
+                                          width: 20,
+                                          color: Colors.indigo,
                                         ),
-                                      ),
-                                      const SizedBox(width: 16),
-                                    ],
-                                  ),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          "Community : ${propertyDetail!.community ?? ''}",
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: Color(0XFF0A053F),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 16),
+                                      ],
+                                    ),
 
                                   // Preferred Tenant (Home)
                                   if (propertyDetail!.category == "Home")
@@ -3166,7 +3170,8 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                           imageUrl: propertyDetail!
                                                   .user!.profileimages ??
                                               "",
-                                          fit: BoxFit.cover,
+                                          fit: BoxFit.fitWidth,
+                                          width: 55,
                                           errorWidget: (context, url, error) =>
                                               Icon(
                                             Icons.person,
@@ -3324,39 +3329,53 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               color: Color(0xFFEBF0FF),
                             ),
                             height: 60, // or adjust based on your content
-                            child: ListView(
-                              scrollDirection: Axis.horizontal,
-                              children: overviewItems!
-                                  .expand((innerList) => innerList)
-                                  .map((item) {
-                                return Container(
-                                  margin: const EdgeInsets.only(right: 8),
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 12, vertical: 8),
-                                  decoration: BoxDecoration(
-                                    border:
-                                        Border.all(color: Color(0xFFC4D1FF)),
-                                    borderRadius: BorderRadius.circular(4),
-                                    color: const Color(0xFFF8F9FC),
-                                  ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SvgPicture.network(
-                                        item.icon!,
-                                        height: 20,
-                                        width: 20,
+                            child: overviewItems == null ||
+                                    overviewItems!.isEmpty ||
+                                    overviewItems!.every((list) => list.isEmpty)
+                                ? Center(
+                                    child: Text(
+                                      "No amenities available.",
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 16,
                                       ),
-                                      const SizedBox(width: 3.0),
-                                      Text(
-                                        item.name!,
-                                        style: AppTextStyles.properptyType,
-                                      ),
-                                    ],
+                                    ),
+                                  )
+                                : ListView(
+                                    scrollDirection: Axis.horizontal,
+                                    children: overviewItems!
+                                        .expand((innerList) => innerList)
+                                        .map((item) {
+                                      return Container(
+                                        margin: const EdgeInsets.only(right: 8),
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal: 12, vertical: 8),
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: Color(0xFFC4D1FF)),
+                                          borderRadius:
+                                              BorderRadius.circular(4),
+                                          color: const Color(0xFFF8F9FC),
+                                        ),
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            SvgPicture.network(
+                                              item.icon!,
+                                              height: 20,
+                                              width: 20,
+                                            ),
+                                            const SizedBox(width: 3.0),
+                                            Text(
+                                              item.name!,
+                                              style:
+                                                  AppTextStyles.properptyType,
+                                            ),
+                                          ],
+                                        ),
+                                      );
+                                    }).toList(),
                                   ),
-                                );
-                              }).toList(),
-                            ),
                           ),
                         ),
 
@@ -4065,7 +4084,11 @@ class _PropertyDetailsState extends State<PropertyDetails>
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w400),),
+          title: Text(
+            title,
+            style: GoogleFonts.nunito(
+                color: Colors.black, fontSize: 20, fontWeight: FontWeight.w400),
+          ),
           content: Text(
             content,
             style: GoogleFonts.nunito(color: Colors.black),
@@ -4084,13 +4107,16 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     width: 100,
                     decoration: BoxDecoration(
                         //color: AppColors.primary_color,
-                        border: Border.all(color: AppColors.secondary_color,width: 1.5),
+                        border: Border.all(
+                            color: AppColors.secondary_color, width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'QR Code',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: AppColors.secondary_color,fontSize: 16),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.secondary_color,
+                            fontSize: 16),
                       ),
                     ),
                   ),
@@ -4105,13 +4131,16 @@ class _PropertyDetailsState extends State<PropertyDetails>
                     width: 100,
                     decoration: BoxDecoration(
                         //color: AppColors.secondary_color,
-                        border: Border.all(color: AppColors.secondary_color,width: 1.5),
+                        border: Border.all(
+                            color: AppColors.secondary_color, width: 1.5),
                         borderRadius: BorderRadius.circular(8)),
                     child: Center(
                       child: Text(
                         'Form',
                         style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w500, color: AppColors.secondary_color,fontSize: 16),
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.secondary_color,
+                            fontSize: 16),
                       ),
                     ),
                   ),
@@ -4157,27 +4186,27 @@ class NewReviewContainer extends StatelessWidget {
                   width: 60,
                   height: 60,
                   color: Colors.grey[300],
-                  child: 
-                  // CachedNetworkImage(
-                  //   imageUrl: image,
-                  //   fit: BoxFit.cover,
-                  //   placeholder: (context, url) =>
-                  //       const CircularProgressIndicator(),
-                  //   errorWidget: (context, url, error) =>
-                  //       const Icon(Icons.person),
-                  // ),
-                  CachedNetworkImage(
-          fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
-          imageUrl:
-              "${image}?v=${DateTime.now().millisecondsSinceEpoch}",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                                radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
-        ),
+                  child:
+                      // CachedNetworkImage(
+                      //   imageUrl: image,
+                      //   fit: BoxFit.cover,
+                      //   placeholder: (context, url) =>
+                      //       const CircularProgressIndicator(),
+                      //   errorWidget: (context, url, error) =>
+                      //       const Icon(Icons.person),
+                      // ),
+                      CachedNetworkImage(
+                    fit: BoxFit.cover,
+                    // width: 73,
+                    // height: 73,
+                    imageUrl:
+                        "${image}?v=${DateTime.now().millisecondsSinceEpoch}",
+                    errorWidget: (context, url, error) => CircleAvatar(
+                        radius: 58,
+                        //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                        backgroundImage: AssetImage('assets/guest_profile.png')
+                            as ImageProvider),
+                  ),
                 ),
               ),
               const SizedBox(width: 12),

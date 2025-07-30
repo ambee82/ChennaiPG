@@ -168,7 +168,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Just one more step !",
+                  "You're almost done !",
                   style: GoogleFonts.nunito(
                       color: Colors.black,
                       fontWeight: FontWeight.w600,
@@ -183,7 +183,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     SizedBox(
                         width: MediaQuery.of(context).size.width * 0.7,
                         child: Text(
-                          "Can tenants with mobility challenges easily access your property?",
+                          "Is your property accessible for tenants with mobility needs?",
                           overflow: TextOverflow.clip,
                          style: GoogleFonts.nunito(
       fontSize: 16.0,
@@ -284,7 +284,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     SizedBox(
                       width: MediaQuery.of(context).size.width * 0.78,
                       child: Text(
-                          "Note: Upload photos of features like elevators, ramps, or doorbells to help tenants understand the property's accessibility.",
+                          "Note: If yes, please upload photos of ramps, elevators, or other accessible features to help tenants understand how easy it is to navigate the property.",
                           overflow: TextOverflow.clip,
                           style: AppTextStyles.properptyType),
                     ),

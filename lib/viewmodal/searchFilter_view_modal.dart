@@ -57,7 +57,7 @@ class FilterProvider with ChangeNotifier {
   FocusNode minPGfocusNode = FocusNode();
   FocusNode maxPGfocusNode = FocusNode();
   bool _isExpanded = false;
-  final List<String> units = ['Sq.ft', 'sqm', 'acre', "cent", "ground"];
+  final List<String> units = ['Sq.ft'];
 
   int? get selectedTab => _selectedTab;
   int? get propertyType => _propertyType;
@@ -184,8 +184,8 @@ bool? get isFilter => _isFilter;
     _pgMinPrice = prefs.getString("selectedPGMinPrice");
      minHomePriceController.text = prefs.getString("selectedHomeMinPrice") ?? "";
     maxHomePriceController.text = prefs.getString("selectedHomeMaxPrice") ?? "";
-     minCommercialPriceController.text = prefs.getString("selectedComMinPrice") ?? "";
-    maxCommercialPriceController.text = prefs.getString("selectedComMaxPrice") ?? "";
+     minCommercialPriceController.text = prefs.getString("selectedCommercialMinPrice") ?? "";
+    maxCommercialPriceController.text = prefs.getString("selectedCommercialMaxPrice") ?? "";
     minPGPriceController.text = prefs.getString("selectedPGMinPrice") ?? "";
     maxPGPriceController.text = prefs.getString("selectedPGMiaxPrice") ?? "";
 

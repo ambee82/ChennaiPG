@@ -151,7 +151,7 @@ class _FileUploadState extends State<FileUpload> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   child: Text(
-                    "Note: Please upload valid documents like an Aadhar card, property tax receipt, utility bill, or rental agreement for verification.",
+                    "Note: Please upload valid documents like an Aadhar card, property tax receipt, or utility bill for verification.",
                     style: GoogleFonts.nunito(
                         fontSize: 12,
                         fontWeight: FontWeight.w400,

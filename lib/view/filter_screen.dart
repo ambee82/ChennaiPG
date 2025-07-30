@@ -39,7 +39,7 @@ class FilterScreen extends StatefulWidget {
 
 class FilterScreenState extends State<FilterScreen> {
   // final FilterService filterService = FilterService();
-  final List<String> units = ['sqft', 'sqm', 'acre', "cent", "ground"];
+  final List<String> units = ['sqft'];
   String? selectedUnit = 'sqft';
   List<String> selectedRoomcategoriesTypes = [];
   // int _selectedIndex = 0;
@@ -1732,7 +1732,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
-                                  'PG for',
+                                  'PG For',
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1999,9 +1999,8 @@ class FilterScreenState extends State<FilterScreen> {
                                 height: 25,
                               ),
                               Text(
-                                'Show Properties with Accessibility Features',
-                                style: AppTextStyles.wowId()
-                              ),
+                                  'Show Properties with Accessibility Features',
+                                  style: AppTextStyles.wowId()),
                               SizedBox(
                                 height: 6,
                               ),
@@ -2290,50 +2289,69 @@ class FilterScreenState extends State<FilterScreen> {
                                                 decoration: BoxDecoration(
                                                   color: Color(0XFF6676B0),
                                                   borderRadius:
-                                                      BorderRadius.circular(12),
+                                                      BorderRadius.circular(6),
                                                   border: Border.all(
                                                       color: Color(0XFF6676B0)),
                                                 ),
-                                                child: DropdownButton<String>(
-                                                  value: filterProvider
-                                                      .selectedUnit,
-                                                  onChanged: filterProvider
-                                                      .setSelectedUnit,
-                                                  items: filterProvider.units
-                                                      .map<
-                                                          DropdownMenuItem<
-                                                              String>>(
-                                                        (String value) =>
-                                                            DropdownMenuItem<
-                                                                String>(
-                                                          value: value,
-                                                          // ⛔ Do NOT set style here to keep dropdown items black
-                                                          child: Text(value),
-                                                        ),
+                                                child: (filterProvider
+                                                            .units.length >
+                                                        1)
+                                                    ? DropdownButton<String>(
+                                                        value: filterProvider
+                                                            .selectedUnit,
+                                                        onChanged: filterProvider
+                                                            .setSelectedUnit,
+                                                        items: filterProvider
+                                                            .units
+                                                            .map<
+                                                                DropdownMenuItem<
+                                                                    String>>(
+                                                              (String value) =>
+                                                                  DropdownMenuItem<
+                                                                      String>(
+                                                                value: value,
+                                                                child:
+                                                                    Text(value),
+                                                              ),
+                                                            )
+                                                            .toList(),
+                                                        selectedItemBuilder:
+                                                            (BuildContext
+                                                                context) {
+                                                          return filterProvider
+                                                              .units
+                                                              .map<Widget>(
+                                                                  (String
+                                                                      item) {
+                                                            return Center(
+                                                              child: Text(
+                                                                item,
+                                                                style: TextStyle(
+                                                                    color: Colors
+                                                                        .white),
+                                                              ),
+                                                            );
+                                                          }).toList();
+                                                        },
+                                                        underline: Container(),
+                                                        dropdownColor:
+                                                            Colors.white,
+                                                        iconEnabledColor:
+                                                            Colors.white,
                                                       )
-                                                      .toList(),
-                                                  selectedItemBuilder:
-                                                      (BuildContext context) {
-                                                    return filterProvider.units
-                                                        .map<Widget>(
-                                                            (String item) {
-                                                      return Center(
+                                                    : Center(
                                                         child: Text(
-                                                          item,
+                                                          filterProvider
+                                                                  .selectedUnit ??
+                                                              '',
                                                           style: TextStyle(
-                                                              color: Colors
-                                                                  .white), // ✅ Selected text color
+                                                              color:
+                                                                  Colors.white,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500),
                                                         ),
-                                                      );
-                                                    }).toList();
-                                                  },
-                                                  underline:
-                                                      Container(), // No underline
-                                                  dropdownColor: Colors
-                                                      .white, // Optional: white background for dropdown
-                                                  iconEnabledColor: Colors
-                                                      .white, // Optional: dropdown arrow in white
-                                                ),
+                                                      ),
                                               )
                                             ],
                                           ),

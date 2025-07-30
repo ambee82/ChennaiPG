@@ -313,14 +313,28 @@ Container(
       tilePadding: EdgeInsets.zero,
       childrenPadding: EdgeInsets.only(top: 0),
       initiallyExpanded: true, // optional
-      title: Text(
-        latestReview.category ?? "",
-        style: GoogleFonts.nunito(
-                  fontWeight: FontWeight.bold,
-                  color: Colors.black,
-                  fontSize: 14,
-                 // AppColors.primary_color,
-                ),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            latestReview.category ?? "",
+            style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                      fontSize: 14,
+                     // AppColors.primary_color,
+                    ),
+          ),
+           Text(
+            latestReview.title ?? "",
+            style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black,
+                      fontSize: 14,
+                     // AppColors.primary_color,
+                    ),
+          ),
+        ],
       ),
       trailing: Icon(Icons.keyboard_arrow_up, color: Color(0XFF2E2E2E)), // matches the arrow in image
       children: _buildSubcategoryList(latestReview.subcategory ?? [], context),

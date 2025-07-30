@@ -130,7 +130,9 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
               SizedBox(
                 height: 20,
               ),
-              paymentDetail.name != null && paymentDetail.name!.isNotEmpty?
+              paymentDetail.postName != null && paymentDetail.postName!.isNotEmpty && paymentDetail.verificationName != null && paymentDetail.verificationName!.isNotEmpty? 
+              SizedBox.shrink()
+             :paymentDetail.name != null && paymentDetail.name!.isNotEmpty?
               Text(
                 "Plan name : ${paymentDetail.name}",
                 style: GoogleFonts.nunito(
@@ -225,7 +227,9 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
       ? DateFormat("d MMM yyyy").format(DateTime.parse(paymentDetail.expiryDate!))
       : 'N/A',
 ):SizedBox.shrink(),
-
+paymentDetail.postName != null && paymentDetail.postName.isNotEmpty || paymentDetail.verificationName != null && paymentDetail.verificationName.isNotEmpty?
+                        _buildDetail1("Add-on", paymentDetail.postName,paymentDetail.verificationName):SizedBox.shrink(),
+                        SizedBox(height: 3,),
                       if (paymentDetail.status == "Paid")
                       paymentDetail.method!=null && paymentDetail.method.isNotEmpty ?
                         _buildDetail("Method", paymentDetail.method!=null && paymentDetail.method.isNotEmpty ? paymentDetail.method :  "N/A"):SizedBox.shrink(),
@@ -324,6 +328,32 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
         ),
         Text(
           value,
+          style: GoogleFonts.nunito(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: Colors.black.withOpacity(0.5)),
+        )
+      ],
+    );
+  }
+
+  Widget _buildDetail1(String title, String value,value1) {
+    return Column(
+      children: [
+        Text(
+          title,
+          style: GoogleFonts.nunito(
+              fontSize: 14, fontWeight: FontWeight.w700, color: Colors.black),
+        ),
+        Text(
+          value,
+          style: GoogleFonts.nunito(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: Colors.black.withOpacity(0.5)),
+        ),
+        Text(
+          value1,
           style: GoogleFonts.nunito(
               fontSize: 12,
               fontWeight: FontWeight.w700,

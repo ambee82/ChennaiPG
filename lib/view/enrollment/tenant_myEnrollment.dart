@@ -1068,7 +1068,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       SnackBarUtils
                                                           .showErrorSnackBar(
                                                               context,
-                                                              "Enter the reson for Query");
+                                                              "Enter the reason for Query");
                                                     }
                                                         else {
                                                           postEnrollment(
@@ -1794,7 +1794,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       SnackBarUtils
                                                           .showErrorSnackBar(
                                                               context,
-                                                              "Enter the reson for Query");
+                                                              "Enter the reason for Query");
                                                     }
                                               else {
                                                 await postEnrollment(
@@ -2329,7 +2329,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                 previewDetails: value,
                 userType: 1,
                 isHome: currentindex == 1 ? true : false,
-                tenantProfile: '',
+                tenantProfile: value.data!.tenantdetails!.profileImage!,
                 isResubmit: isResubmit,
                 category: propertyCategory,
                 selectedRoomCatyegory: selectedRomCategory,

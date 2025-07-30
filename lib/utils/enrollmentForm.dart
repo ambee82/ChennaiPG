@@ -235,8 +235,8 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                                   borderRadius: BorderRadius.circular(40),
                                   child: CachedNetworkImage(
           fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
+          width: 75,
+          height: 73,
           imageUrl:
               "${userDetails!.data!.userdetails!.profileImages}",
           errorWidget: (context, url, error) =>     CircleAvatar(
@@ -504,9 +504,14 @@ class _EnrollmentFormState extends State<EnrollmentForm> {
                       alignment: Alignment.centerLeft,
                       child: Padding(
                         padding: const EdgeInsets.only(left: 12),
-                        child: Text(
-                          'Answer Query',
-                          style: AppTextStyles.depositText,
+                        child: Row(
+                          children: [
+                            Text(
+                              'Answer Query',
+                              style: AppTextStyles.depositText,
+                            ),
+                            Text('*', style: AppTextStyles.isMandatory),
+                          ],
                         ),
                       ),
                     ),

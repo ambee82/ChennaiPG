@@ -39,6 +39,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
     return Container(
       width: MediaQuery.of(context).size.width,
       color: Colors.white,
+      padding: EdgeInsets.only(left: 15, right: 15),
       child: Stack(
         alignment: Alignment.center,
         children: [
@@ -69,7 +70,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
                 height: 20,
               ),
               Text(
-                "Verification required",
+                "Please Complete Your Tenancy Request",
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     fontSize: 20.px,
@@ -78,17 +79,17 @@ class _VerifyBottomState extends State<VerifyBottom> {
               SizedBox(
                 height: 10,
               ),
-              Text('Verify now to view owner\'s contact and full location details.',
+              Text('To keep owner details and the full address secure, we ask tenants to share a few details about themselves first. Please complete the tenancy request to proceed.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w400,
-                      fontSize: 16.px,
+                      fontSize: 14.px,
                       color: Colors.black)),
               SizedBox(
                 height: 15,
               ),
               CustomButtons(
-                  title: "Verify Now",
+                  title: "Continue",
                   buttonTypeOutline: false,
                   borderPriColor: false,
                   onPress: () {

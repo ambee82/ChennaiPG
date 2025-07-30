@@ -279,7 +279,8 @@ class LatestReview {
       required this.categoryId,
       required this.subcategory,
       required this.quarter,
-      required this.category});
+      required this.category,
+      required this.title});
 
   final String? review;
   final double? rating;
@@ -288,6 +289,7 @@ class LatestReview {
   final String? category;
   final List<String> subcategory;
   final int? quarter;
+  final String? title;
 
   factory LatestReview.fromJson(Map<String, dynamic> json) {
     return LatestReview(
@@ -302,6 +304,7 @@ class LatestReview {
           : List<String>.from(json["subcategory"]!.map((x) => x)),
       quarter: json["quarter"],
       category: json["category"] ?? "",
+      title: json["title"] ?? "",
     );
   }
 
@@ -312,6 +315,8 @@ class LatestReview {
         "category_id": categoryId,
         "subcategory_id": subcategory.map((x) => x).toList(),
         "quarter": quarter,
+        "category": category,
+        "title": title
       };
 }
 

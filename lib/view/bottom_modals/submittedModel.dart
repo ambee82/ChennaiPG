@@ -17,12 +17,14 @@ import 'package:who_we/view/tenantVerificationList.dart';
 class SubmittedModel extends StatelessWidget {
   final int? userType;
   final bool isVerify;
+   final bool isResubmit;
   final VoidCallback? onRefrence;
   const SubmittedModel({
     super.key,
     this.userType,
     required this.isVerify,
     this.onRefrence,
+    required this.isResubmit,
   });
 
   @override
@@ -62,10 +64,13 @@ class SubmittedModel extends StatelessWidget {
               height: 20,
             ),
             Text(
+               isResubmit
+      ? "Query Sent Successfully"
+      : 
               !isVerify
                   ?
               "Enrollment Submitted!"
-              :'Profile Submitted Successfully!',
+              :'Request Submitted Successfully!',
               style: GoogleFonts.nunito(
                 fontWeight: FontWeight.w600,
                 fontSize: 16.0, // or 24.px if using extension
@@ -117,11 +122,14 @@ class SubmittedModel extends StatelessWidget {
                   width: MediaQuery.of(context).size.width * .8,
                   child: Text(
                     //'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
+                   isResubmit
+      ? "Your message has been shared with the other party. You’ll be notified when they respond."
+      : 
                    !isVerify
                   ?  userType == 1
-                        ? " Note : We’ll notify you once the owner reviews your request."
-                        : " Note : You'll be notified when the tenant accepts."
-                        :'Thank you! Your profile has been submitted. The property owner will get in touch if they’re interested.',
+                        ? "We’ll notify you once the owner reviews your request."
+                        : "You'll be notified when the tenant accepts."
+                        :'We’ve shared your details with the property owner. They’ll reach out shortly with the next steps.',
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 4,
@@ -162,24 +170,6 @@ class SubmittedModel extends StatelessWidget {
                                     ),
                                   ),
                                 )
-                              //  Navigator.pushAndRemoveUntil(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //       builder: (context) => OwnerMyEnrollments(
-                              //         isBottomMenu: false,
-                              //         homeFilterIndex: 4,
-                              //         onDashBoardBack: () => {
-                              //           Get.offAll(() => NewDashBoard(
-                              //                 isRegistered: true,
-                              //                 isTenant: false,
-                              //                 isOwner: true,
-                              //               ))
-                              //         },
-                              //       ),
-                              //     ),
-                              //     (route) => route
-                              //         .isFirst, // This ensures Home stays in the stack
-                              //   )
                               : Navigator.pushAndRemoveUntil(
                                   context,
                                   MaterialPageRoute(
@@ -278,32 +268,43 @@ class SubmittedModel extends StatelessWidget {
                   ),
                   InkWell(
                     onTap: () async {
-                      if (!isVerify) {
-                        if (userType == 0) {
-                          onRefrence?.call();
-                          Navigator.of(context).pop(); // closes dialog
+                        if (!isVerify) {
+      if (userType == 0) {
+        onRefrence?.call();
+        
+        // Close BottomSheet 2 (NewEnrollmentPreview)
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop(); 
+        }
 
-                          // Step 2: Close BottomSheet 2 (NewEnrollmentPreview)
-                          Navigator.of(context).pop(); // closes bottom sheet 2
+        // Close BottomSheet 1 (EnrollmentForm)
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
+      } else {
+        onRefrence?.call();
+        
+        // Close BottomSheet 3
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
 
-                          // Step 3: Close BottomSheet 1 (EnrollmentForm)
-                          Navigator.of(context).pop();
-                        } else {
-                          onRefrence?.call();
-                          // Close BottomSheet 3
-                          Navigator.of(context).pop();
+        // Close BottomSheet 2
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
 
-                          // Close BottomSheet 2
-                          Navigator.of(context).pop();
+        // Close BottomSheet 1
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
 
-                          // Close BottomSheet 1
-                          Navigator.of(context).pop();
-
-                          // Pop PropertyDetails Page and return to Verification Page
-                          Navigator.of(context).pop();
-                        }
-                        // closes bottom sheet 1
-                      } else {
+        // Pop PropertyDetails Page (if it exists)
+        if (Navigator.of(context).canPop()) {
+          Navigator.of(context).pop();
+        }
+      }
+    } else {
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
@@ -315,6 +316,10 @@ class SubmittedModel extends StatelessWidget {
                           (route) => route
                               .isFirst, // This ensures Home stays in the stack
                         );
+                        //  Get.offAll(PropertyListing(
+                        //       userType: 1,
+                        //       currentlocation: '',
+                        //     ));
                       }
                     },
                     child: Card(

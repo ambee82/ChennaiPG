@@ -23,6 +23,7 @@ class InputTextField extends StatefulWidget {
   final bool? doNotAllowSpecialChars;
   final bool? onlyNumbers;
   final bool? numberWithFullStop;
+  final bool? currentLocation;
 
   const InputTextField({
     super.key,
@@ -44,6 +45,7 @@ class InputTextField extends StatefulWidget {
     this.doNotAllowSpecialChars,
     this.onlyNumbers,
     this.numberWithFullStop,
+    this.currentLocation,
   });
 
   @override
@@ -98,21 +100,34 @@ class _InputTextFieldState extends State<InputTextField> {
               prefixIcon: widget.prefixIcon ?? null,
               prefixText: widget.prefix ? widget.prefixtext : null,
               suffixText: widget.surfixText ?? null,
-              suffixIcon: widget.units != null && widget.units!.isNotEmpty
-                  ? DropdownButton<String>(
-                      value: widget.selectedUnit,
-                      onChanged: widget.onUnitChanged!,
-                      items: widget.units!
-                          .map<DropdownMenuItem<String>>(
-                            (String value) => DropdownMenuItem<String>(
-                              value: value,
-                              child: Text(value),
-                            ),
-                          )
-                          .toList(),
-                      underline: Container(), // Remove the underline
-                    )
-                  : null,
+suffixIcon: (widget.units != null && widget.units!.length > 1)
+    ? DropdownButton<String>(
+        value: widget.selectedUnit,
+        onChanged: widget.onUnitChanged,
+        items: widget.units!
+            .map<DropdownMenuItem<String>>(
+              (String value) => DropdownMenuItem<String>(
+                value: value,
+                child: Text(value),
+              ),
+            )
+            .toList(),
+        underline: Container(), // Remove underline
+      )
+    : (widget.units != null && widget.units!.isNotEmpty)
+        ? Padding(
+            padding: const EdgeInsets.only(right: 8.0,top: 8),
+            child: Text(
+              widget.selectedUnit ?? '',
+              style: GoogleFonts.nunito(
+                fontSize: 15,
+                color: Colors.black,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          )
+        : null,
+
 
               // hintStyle: GoogleFonts.nunito(
               //     color: Colors.grey, fontSize: 16, fontWeight: FontWeight.w500),

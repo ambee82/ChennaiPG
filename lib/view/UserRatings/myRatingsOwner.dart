@@ -180,7 +180,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text(
-                              'My Rated Properties',
+                              'Most Recent Rating Received',
                               style: GoogleFonts.nunito(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 16.px,
@@ -263,72 +263,72 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                           review: myratings!.ratingDetails!.bestReviews, starRating: myratings!.ratingDetails!.rating!,
                         ),
                       ),
-                      Stack(children: [
-                        Divider(),
-                         Align(
-                          alignment: Alignment.center,
-                           child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                15
-                              )
-                            ),
-                                       height: 15.px,
-                                       child: SmoothPageIndicator(
-                                         controller: controller,
-                                         count: 1,
-                                         effect: ExpandingDotsEffect(
-                                           dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
-                                           dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
-                                           dotColor: Color.fromRGBO(237, 181, 46, 0.4),
-                                           activeDotColor: AppColors.secondary_color,
-                                           radius: 0
-                                         ),
-                                       ),
-                                     ),
-                         ),
-                        ]),
+                      // Stack(children: [
+                      //   Divider(),
+                      //    Align(
+                      //     alignment: Alignment.center,
+                      //      child: Container(
+                      //       decoration: BoxDecoration(
+                      //         borderRadius: BorderRadius.circular(
+                      //           15
+                      //         )
+                      //       ),
+                      //                  height: 15.px,
+                      //                  child: SmoothPageIndicator(
+                      //                    controller: controller,
+                      //                    count: 1,
+                      //                    effect: ExpandingDotsEffect(
+                      //                      dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
+                      //                      dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
+                      //                      dotColor: Color.fromRGBO(237, 181, 46, 0.4),
+                      //                      activeDotColor: AppColors.secondary_color,
+                      //                      radius: 0
+                      //                    ),
+                      //                  ),
+                      //                ),
+                      //    ),
+                      //   ]),
 
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                          child: Container(
-                            margin: EdgeInsets.symmetric(vertical: 16),
-                            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFFF3E0), // light orange background
-                              borderRadius: BorderRadius.circular(40), // pill shape
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                // Icon circle
-                                Container(
-                                  width: 36,
-                                  height: 36,
-                                  decoration: BoxDecoration(
-                                    color: Color(0xFFFF9E14), // orange icon background
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Center(
-                                    child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
-                                  ),
-                                ),
-                                SizedBox(width: 12),
-                                // Text
-                                Expanded(
-                                  child: Text(
-                                    'Next quarter rating (Q2) will open on Mar 21, 2025',
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        )
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                        //   child: Container(
+                        //     margin: EdgeInsets.symmetric(vertical: 16),
+                        //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                        //     decoration: BoxDecoration(
+                        //       color: Color(0xFFFFF3E0), // light orange background
+                        //       borderRadius: BorderRadius.circular(40), // pill shape
+                        //     ),
+                        //     child: Row(
+                        //       mainAxisSize: MainAxisSize.min,
+                        //       children: [
+                        //         // Icon circle
+                        //         Container(
+                        //           width: 36,
+                        //           height: 36,
+                        //           decoration: BoxDecoration(
+                        //             color: Color(0xFFFF9E14), // orange icon background
+                        //             shape: BoxShape.circle,
+                        //           ),
+                        //           child: Center(
+                        //             child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
+                        //           ),
+                        //         ),
+                        //         SizedBox(width: 12),
+                        //         // Text
+                        //         Expanded(
+                        //           child: Text(
+                        //             'Next quarter rating (Q2) will open on Mar 21, 2025',
+                        //             style: TextStyle(
+                        //               fontSize: 13,
+                        //               fontWeight: FontWeight.bold,
+                        //               color: Colors.black,
+                        //             ),
+                        //           ),
+                        //         ),
+                        //       ],
+                        //     ),
+                        //   ),
+                        // )
                     ],
                   ),
                 ),

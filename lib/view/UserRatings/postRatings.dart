@@ -193,7 +193,7 @@ class _PostRatingsState extends State<PostRatings> {
                 title1: 'Thanks!',
                 title2: '',
                 subtitle: 'Your rating has been submitted successfully.',
-                btnName: 'Got it',
+                btnName: 'Okay',
                 onTap: () {
                   Navigator.pop(context);
                   Navigator.push(
@@ -260,7 +260,7 @@ class _PostRatingsState extends State<PostRatings> {
                   title1: 'Thanks!',
                   title2: '',
                   subtitle: 'Your rating has been submitted successfully.',
-                  btnName: 'Got it',
+                  btnName: 'Okay',
                   onTap: () {
                     Navigator.pop(context);
                     Navigator.push(
@@ -1153,7 +1153,7 @@ class _PostRatingsState extends State<PostRatings> {
                                       vertical: 3, horizontal: 8),
                                   child: Row(
                                     crossAxisAlignment:
-                                        CrossAxisAlignment.start,
+                                        CrossAxisAlignment.center,
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
                                       Container(

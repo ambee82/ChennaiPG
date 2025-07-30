@@ -341,7 +341,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
       Padding(
         padding: const EdgeInsets.symmetric(horizontal: 5.0),
         child: Text(
-          "Note: Your property details will be saved. You can return anytime to complete the listing.",
+          "Note: By selecting Save for Later, your property details will be saved and can be reused for future listings.",
           style: AppTextStyles.properptyType,
         ),
       ),

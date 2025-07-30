@@ -258,7 +258,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                                           ['data'][0]['no_of_occupants_kids'] !=
                                       0)
                                 _buildInfoRow(
-                                  "Children",
+                                  "No.of Children",
                                   "${ratingDetailsResponse['verification_details']['data'][0]['no_of_occupants_kids']}",
                                 ),
                               if (ratingDetailsResponse != null &&

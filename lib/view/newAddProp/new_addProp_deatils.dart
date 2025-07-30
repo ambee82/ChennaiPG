@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/otpModal.dart';
@@ -164,7 +165,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
   List<String> furnishLis = [];
   File? _pickedFile;
   String selectedUnit = 'Sq.ft';
-  final List<String> units = ['Sq.ft', 'sqm', 'acre', "cent", "ground"];
+  final List<String> units = ['Sq.ft'];
 
   RememberPropertyDetail1? rememberPropertyDetail;
   bool isLoading = false;
@@ -232,7 +233,6 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
 
     //pg module
     String? prefferedgenderType = await prefs.getString('prefferedgender');
-    
 
     if (jsonString != null &&
         jsonBhk != null &&
@@ -295,7 +295,6 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
       print('No property types found in SharedPreferences');
     }
   }
-  
 
   @override
   void dispose() {
@@ -559,7 +558,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
     return Scaffold(
       resizeToAvoidBottomInset: true,
       body: isLoading
-          ?CustomLoader()
+          ? CustomLoader()
           : Consumer<PropertyProvider>(
               builder: (BuildContext context, propertyProvider, Widget? child) {
                 //   if (propertyProvider! != null && widget.isresubmit!) {
@@ -573,23 +572,26 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                     SingleChildScrollView(
                   child: Container(
                     decoration: const BoxDecoration(
-                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                      gradient: LinearGradient(
+                          colors: [Colors.white, Color(0XFFE9EEFF)],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight),
                     ),
                     child: Column(
                       children: [
                         SaveLaterContainer(
                           onTapped: showRememberList,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
-                          child: Text(
-                                            "Note: If you've listed a property before, saved details like the address, facilities, and images will appear here. You can reuse them to create a new listing quickly and easily.",
-                                            style: GoogleFonts.nunito(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w400,
-                                                color: Colors.black),
-                                          ),
-                        ),
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 4.0),
+                        //   child: Text(
+                        //                     "Note: If you've listed a property before, saved details like the address, facilities, and images will appear here. You can reuse them to create a new listing quickly and easily.",
+                        //                     style: GoogleFonts.nunito(
+                        //                         fontSize: 12,
+                        //                         fontWeight: FontWeight.w400,
+                        //                         color: Colors.black),
+                        //                   ),
+                        // ),
                         //commercialpropertyTypes
                         PropertyForm<PropertyCategory>(
                           title: 'Property Category',
@@ -606,15 +608,15 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                               categoryName = value;
                             });
                           },
-                    
+
                           displayValue: (PropertyCategory bhk) {
                             propertyCategoryController.text = bhk.name;
-                    
+
                             return bhk.name;
                           },
                           getId: (PropertyCategory furnish) => furnish.id,
                         ),
-                    
+
                         Visibility(
                           visible: categoryName == "Commercial",
                           child: PropertyForm<Commercial>(
@@ -623,7 +625,8 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             controller: propertyTypeController,
                             initialValue: commercialpropertyTypes.length > 0 &&
                                     commercialPropTypeIndex != -1
-                                ? commercialpropertyTypes[commercialPropTypeIndex]
+                                ? commercialpropertyTypes[
+                                    commercialPropTypeIndex]
                                 : null,
                             forOthers: otherNameControllers,
                             onvalueUpdate: (String value) {
@@ -662,12 +665,13 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             getId: (Commercial furnish) => furnish.id!,
                           ),
                         ),
-                    
+
                         //other
                         Visibility(
                           visible: otherNameControllers.text == "Others",
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16.0),
                             child: InputTextField(
                               hintText: 'Short name',
                               keyboardType: TextInputType.name,
@@ -677,15 +681,13 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             ),
                           ),
                         ),
-                    
+
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Row(
                             children: [
-                              Text(
-                                'Property Name',
-                                style: AppTextStyles.inputForm
-                              ),
+                              Text('Property Name',
+                                  style: AppTextStyles.inputForm),
                               Text(
                                 '*',
                                 style: GoogleFonts.nunito(
@@ -711,10 +713,8 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Row(
                             children: [
-                              Text(
-                                'Short Name',
-                               style: AppTextStyles.inputForm
-                              ),
+                              Text('Short Name',
+                                  style: AppTextStyles.inputForm),
                               Text(
                                 '*',
                                 style: GoogleFonts.nunito(
@@ -726,7 +726,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             ],
                           ),
                         ),
-                    
+
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           child: InputTextField(
@@ -737,7 +737,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             doNotAllowSpecialChars: true,
                           ),
                         ),
-                    
+
                         //propertyTypes
                         Visibility(
                           visible: categoryName == "Home",
@@ -775,14 +775,12 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                                 horizontal: 16, vertical: 3),
                             child: Row(
                               children: [
-                                Text(
-                                  'Built-up Area',
-                                  style: GoogleFonts.nunito(
-    fontSize: 16.0,
-    fontWeight: FontWeight.w600,
-    color: Color(0XFF333333),
-  )
-                                ),
+                                Text('Built-up Area',
+                                    style: GoogleFonts.nunito(
+                                      fontSize: 16.0,
+                                      fontWeight: FontWeight.w600,
+                                      color: Color(0XFF333333),
+                                    )),
                                 Text(
                                   '*',
                                   style: GoogleFonts.nunito(
@@ -818,7 +816,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             ),
                           ),
                         ),
-                    
+
                         //propertyFacing
                         Visibility(
                           visible: categoryName == "Home" ||
@@ -828,10 +826,10 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             list: propertyFacing,
                             controller: TextEditingController(),
                             nameController: propertyFacingController,
-                            initialValue:
-                                propertyFacing.length > 0 && propFacingIndex != -1
-                                    ? propertyFacing[propFacingIndex]
-                                    : null,
+                            initialValue: propertyFacing.length > 0 &&
+                                    propFacingIndex != -1
+                                ? propertyFacing[propFacingIndex]
+                                : null,
                             onvalueUpdate: (String value) {
                               setState(() {
                                 propertyFacingController.text = value;
@@ -842,7 +840,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                                 furnish.name,
                           ),
                         ),
-                    
+
                         Visibility(
                           visible: categoryName == "Home" ||
                               categoryName == "Commercial",
@@ -850,17 +848,18 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                               title: 'Furnishing Type',
                               list: furnishingTypes,
                               controller: furnishController,
-                              initialValue:
-                                  furnishingTypes.length > 0 && furnishIndex != -1
-                                      ? furnishingTypes[furnishIndex]
-                                      : null,
+                              initialValue: furnishingTypes.length > 0 &&
+                                      furnishIndex != -1
+                                  ? furnishingTypes[furnishIndex]
+                                  : null,
                               getId: (Furnishing furnish) => furnish.id,
-                              displayValue: (Furnishing furnish) => furnish.name),
+                              displayValue: (Furnishing furnish) =>
+                                  furnish.name),
                         ),
                         Visibility(
                           visible: categoryName == "PG",
                           child: PropertyForm<TenantType>(
-                              title: 'Preferred Tenant',
+                              title: 'PG For',
                               list: prefferedgenderTypes,
                               initialValue: prefferedgenderTypes.length > 0 &&
                                       preferedGender != -1
@@ -868,7 +867,8 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                                   : null,
                               getId: (TenantType furnish) => furnish.id,
                               controller: preferredGenderController,
-                              displayValue: (TenantType furnish) => furnish.name),
+                              displayValue: (TenantType furnish) =>
+                                  furnish.name),
                         ),
                         Visibility(
                           visible: categoryName == "PG",
@@ -889,7 +889,7 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                             },
                             displayValue: (PropertyCategory bhk) {
                               communityController.text = bhk.name;
-                    
+
                               return bhk.name;
                             },
                             getId: (PropertyCategory furnish) => furnish.id,
@@ -900,22 +900,21 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           child: PropertyForm<TenantType>(
                               title: 'Preferred Tenant',
                               list: tenantTypes,
-                              initialValue:
-                                  tenantTypes.length > 0 && tenantTypeIndex != -1
-                                      ? tenantTypes[tenantTypeIndex]
-                                      : null,
+                              initialValue: tenantTypes.length > 0 &&
+                                      tenantTypeIndex != -1
+                                  ? tenantTypes[tenantTypeIndex]
+                                  : null,
                               getId: (TenantType furnish) => furnish.id,
                               controller: tenantTypeController,
-                              displayValue: (TenantType furnish) => furnish.name),
+                              displayValue: (TenantType furnish) =>
+                                  furnish.name),
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Row(
                             children: [
-                              Text(
-                                'Ownership Verification Document',
-                               style: AppTextStyles.inputForm
-                              ),
+                              Text('Property Ownership Document',
+                                  style: AppTextStyles.inputForm),
                               Text(
                                 '*',
                                 style: GoogleFonts.nunito(
@@ -940,25 +939,125 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              'Other Information (If any)',
-                              style: AppTextStyles.inputForm
-                            ),
+  padding: const EdgeInsets.symmetric(horizontal: 16),
+  child: Align(
+    alignment: Alignment.centerLeft,
+    child: Row(
+      children: [
+        Text(
+          'Other Information (If any)',
+          style: AppTextStyles.inputForm,
+        ),
+        Padding(
+          padding: const EdgeInsets.all(5.0),
+          child: InkWell(
+            onTap: () {
+              showModalBottomSheet(
+                context: context,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                backgroundColor: Colors.white,
+                builder: (BuildContext context) {
+                  return Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Container(
+                          color: Colors.white,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SizedBox(
+                                    height: 5.59,
+                                  ),
+                    
+                                  Container(
+                                    width: 54,
+                                    height: 10,
+                                    decoration: BoxDecoration(
+                      color: AppColors.textfield_color,
+                      border: Border(),
+                      borderRadius: BorderRadius.circular(25)),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                   Text('Please note',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20.px,
+                        color: Colors.black)),
+                                  SizedBox(
+                                    height: 8,
+                                  ),
+                                  Text('Any information you enter here will be shown publicly under then Owner Notes section of your listing. Add only relevant property information.',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 12.px,
+                        color: Colors.black)),
+                                  SizedBox(
+                                    height: 15,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: Container(
+                                      width: 110,
+                                      padding:
+                                     EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                                      decoration: BoxDecoration(
+                                     color: AppColors.secondary_color,
+                                     borderRadius: BorderRadius.circular(12.0)),
+                                      child: Center(
+                                   child: Text(
+                                     'Got it',
+                                     style: GoogleFonts.nunito(
+                       fontWeight: FontWeight.w500,
+                       fontSize: 20.px,
+                       color: Colors.white),
+                                   ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
                         ),
-                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
-                          child: Text(
-                                            "Note: Any information you enter here will be shown publicly under then Owner Notes section of your listing. Add only relevant property information.",
-                                            style: GoogleFonts.nunito(
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w400,
-                                                color: Colors.black),
-                                          ),
-                        ),
+                  );
+                },
+              );
+            },
+            child: Icon(
+              Icons.info_outline,
+              size: 18,
+              color: AppColors.secondary_color,
+            ),
+          ),
+        ),
+      ],
+    ),
+  ),
+),
+
+                        //  Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                        //   child: Text(
+                        //                     "Note: Any information you enter here will be shown publicly under then Owner Notes section of your listing. Add only relevant property information.",
+                                            // style: GoogleFonts.nunito(
+                                            //     fontSize: 12,
+                                            //     fontWeight: FontWeight.w400,
+                                            //     color: Colors.black),
+                        //                   ),
+                        // ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16.0),
                           child: InputTextField(
@@ -971,9 +1070,9 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
                           ),
                         ),
                         //SizedBox(height: 10),
-                         
+
                         SizedBox(height: 30),
-                         //SvgPicture.asset('assets/login_bg1.svg'),
+                        //SvgPicture.asset('assets/login_bg1.svg'),
                       ],
                     ),
                   ),
@@ -1340,37 +1439,40 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
     // List<String> room =value.roomCategory!.map((e) => e).toList();
     // prefs.setString('roomCategory', jsonEncode(room));
     final index = gatedListCategory.indexWhere(
-  (item) => item.name.toLowerCase().trim() == (value.community ?? "").toLowerCase().trim(),
-);
+      (item) =>
+          item.name.toLowerCase().trim() ==
+          (value.community ?? "").toLowerCase().trim(),
+    );
 
-if (index != -1) {
-  setState(() {
-    communityIndex = index;
-    communityController.text = gatedListCategory[index].name;
-    communityName = communityController.text;
-  });
-}
-String? prefferedgenderTypeStr = await prefs.getString('prefferedgender');
-if (prefferedgenderTypeStr != null) {
-  List<dynamic> genderMaps = jsonDecode(prefferedgenderTypeStr);
-  prefferedgenderTypes = genderMaps.map((e) => TenantType.fromJson(e)).toList();
+    if (index != -1) {
+      setState(() {
+        communityIndex = index;
+        communityController.text = gatedListCategory[index].name;
+        communityName = communityController.text;
+      });
+    }
+    String? prefferedgenderTypeStr = await prefs.getString('prefferedgender');
+    if (prefferedgenderTypeStr != null) {
+      List<dynamic> genderMaps = jsonDecode(prefferedgenderTypeStr);
+      prefferedgenderTypes =
+          genderMaps.map((e) => TenantType.fromJson(e)).toList();
 
-  // Get saved gender name (e.g., from API or previously selected)
- String savedGender = value.preferredGender ?? "";
+      // Get saved gender name (e.g., from API or previously selected)
+      String savedGender = value.preferredGender ?? "";
 
 // Match using ID instead of name
-final matchedIndex = prefferedgenderTypes.indexWhere(
-  (item) => item.id.toString() == savedGender,
-);
+      final matchedIndex = prefferedgenderTypes.indexWhere(
+        (item) => item.id.toString() == savedGender,
+      );
 
-if (matchedIndex != -1) {
-  setState(() {
-    preferedGender = matchedIndex;
-    preferredGenderController.text = prefferedgenderTypes[preferedGender].name;
-  });
-}
-}
-
+      if (matchedIndex != -1) {
+        setState(() {
+          preferedGender = matchedIndex;
+          preferredGenderController.text =
+              prefferedgenderTypes[preferedGender].name;
+        });
+      }
+    }
 
     print("getting value for idproof==>?${value.isProof}");
     File? pickedFile = await WebService.downloadImageAsFile(value.isProof!);
@@ -1410,11 +1512,13 @@ if (matchedIndex != -1) {
     }
 
     if (value.category != "Commercial") {
-      bhkIndex = findObjectIndexById(value.bedroom!=null?value.bedroom!.id : 0, bhkTypes);
+      bhkIndex = findObjectIndexById(
+          value.bedroom != null ? value.bedroom!.id : 0, bhkTypes);
     }
 
     BHK? bhk = value.category != "Commercial"
-        ? findObjectById(value.bedroom!=null?value.bedroom!.id : 0, bhkTypes)
+        ? findObjectById(
+            value.bedroom != null ? value.bedroom!.id : 0, bhkTypes)
         : BHK(id: 0, name: "");
 
     if (bhk != null) {
@@ -1470,11 +1574,13 @@ if (matchedIndex != -1) {
         }
       } else {
         print("getting home");
-        propTypeIndex =
-            findObjectIndexById (value.propertyType!=null? value.propertyType!.id : 0, propertyTypes);
+        propTypeIndex = findObjectIndexById(
+            value.propertyType != null ? value.propertyType!.id : 0,
+            propertyTypes);
 
-        Commercial? commercial =
-            findObjectById(value.propertyType!=null? value.propertyType!.id : 0, propertyTypes);
+        Commercial? commercial = findObjectById(
+            value.propertyType != null ? value.propertyType!.id : 0,
+            propertyTypes);
         if (commercial != null) {
           propertyTypeController.text = commercial.id.toString();
         }
@@ -1859,14 +1965,12 @@ T? findObjectById<T>(int id, List<T> list) {
   return null;
 }
 
-
 T? findObjectByName<T>(String name, List<T> list) {
   return list.cast<dynamic>().firstWhere(
-    (item) => item.name == name,
-    orElse: () => null,
-  );
+        (item) => item.name == name,
+        orElse: () => null,
+      );
 }
-
 
 Widget buildEmptyPropertyState(BuildContext context, String imagePath,
     String message, VoidCallback onAddProperty) {
@@ -1927,7 +2031,9 @@ class _SaveLaterContainerState extends State<SaveLaterContainer> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.all(widget.padding ?? 16),
+      padding:widget.padding != null?
+       EdgeInsets.all(widget.padding!)
+       :EdgeInsets.only(left: 35, right: 35, bottom: 16, top: 16),
       child: InkWell(
         onTap: () {
           if (_isButtonDisabled) return;
@@ -1947,39 +2053,142 @@ class _SaveLaterContainerState extends State<SaveLaterContainer> {
           });
         },
         child: Stack(
-          alignment: Alignment.centerRight,
+          alignment: Alignment.center,
           children: [
-            Container(
-              height: 48,
-              width: double.infinity,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6),
-                  color:
-                      _isButtonDisabled ? Colors.grey : Colors.white,
-                  border: Border.all(
-                    width: 1.5,
-                    color: Color(0XFF082693),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  height: 48,
+                  width: MediaQuery.of(context).size.width * 0.6,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    color: _isButtonDisabled ? Colors.grey : Colors.white,
+                    border: Border.all(
+                      width: 1.5,
+                      color: Color(0XFF082693),
+                    ),
                   ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text('Import from Previous Listing',
+                          style: GoogleFonts.nunito(
+                            fontSize: 16,
+                            color: Color(0XFF082693),
+                            fontWeight: FontWeight.w500,
+                          )),
+                      SizedBox(width: 5),
+                      // Tooltip(
+                      //   message:
+                      //       "Note: If you've listed a property before, saved details like the address, facilities, and images will appear here. You can reuse them to create a new listing quickly and easily.",
+                      //   child: Icon(
+                      //     Icons.info_outline,
+                      //     size: 18,
+                      //     color: AppColors.secondary_color,
+                      //   ),
+                      // ),
+                    ],
                   ),
-              child: Center(
-                child: Text(
-                  'Import from existing listing',
-                  style: GoogleFonts.nunito(
-    fontSize: 16,
-    color: Color(0XFF082693),
-    fontWeight: FontWeight.w500,
-  )
+                ),
+                Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: GestureDetector(
+                onTap: () {
+                                 showModalBottomSheet(
+                context: context,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                backgroundColor: Colors.white,
+                builder: (BuildContext context) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8, left: 12, right: 12,bottom: 8),
+                    child: Container(
+                          color: Colors.white,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SizedBox(
+                                    height: 5.59,
+                                  ),
+                    
+                                  Container(
+                                    width: 54,
+                                    height: 10,
+                                    decoration: BoxDecoration(
+                      color: AppColors.textfield_color,
+                      border: Border(),
+                      borderRadius: BorderRadius.circular(25)),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                   Text('Please note',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20.px,
+                        color: Colors.black)),
+                                  SizedBox(
+                                    height: 8,
+                                  ),
+                                  Text("If you've listed a property before, saved details like the address, facilities, and images will appear here. You can reuse them to create a new listing quickly and easily.",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 14.px,
+                        color: Colors.black)),
+                                  SizedBox(
+                                    height: 15,
+                                  ),
+                                  InkWell(
+                                    onTap: () {
+                                      Navigator.pop(context);
+                                    },
+                                    child: Container(
+                                      width: 110,
+                                      padding:
+                                     EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                                      decoration: BoxDecoration(
+                                     color: AppColors.secondary_color,
+                                     borderRadius: BorderRadius.circular(7.0)),
+                                      child: Center(
+                                   child: Text(
+                                     'Got it',
+                                     style: GoogleFonts.nunito(
+                       fontWeight: FontWeight.w500,
+                       fontSize: 20.px,
+                       color: Colors.white),
+                                   ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                  );
+                },
+              );
+                },
+                child: Icon(
+                  Icons.info_outline,
+                  size: 27,
+                  color: AppColors.secondary_color,
                 ),
               ),
+            )
+              ],
             ),
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 8),
-            //   child: Icon(
-            //     Icons.keyboard_arrow_down,
-            //     size: 27,
-            //     color: AppColors.secondary_color,
-            //   ),
-            // )
+            
           ],
         ),
       ),

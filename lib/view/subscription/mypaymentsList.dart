@@ -359,7 +359,7 @@ class _MyPaymentsState extends State<MyPayments> with SingleTickerProviderStateM
           SizedBox(height: 30),
           Center(
             child: Text(
-              "No listing found",
+              "No payments made yet.",
               style: GoogleFonts.nunito(
                 color: Colors.black,
                 fontSize: 16,
@@ -388,6 +388,37 @@ class _MyPaymentsState extends State<MyPayments> with SingleTickerProviderStateM
                   fontSize: 16,
                   fontWeight: FontWeight.w500,
                   color: Colors.black.withOpacity(0.5))),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPaymentItem1(String title, String value,value1) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5.0),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(title,
+              style: GoogleFonts.nunito(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black)),
+          const Spacer(),
+          Column(
+            children: [
+              Text(value,
+                  style: GoogleFonts.nunito(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black.withOpacity(0.5))),
+                      Text(value1,
+                  style: GoogleFonts.nunito(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.black.withOpacity(0.5))),
+            ],
+          ),
         ],
       ),
     );
@@ -474,7 +505,11 @@ class _MyPaymentsState extends State<MyPayments> with SingleTickerProviderStateM
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                             children: [
-                                              _buildPaymentItem("Plan name",
+                                               filteredList[index].verificationName.isNotEmpty && filteredList[index].postName.isNotEmpty?
+                                              _buildPaymentItem1("Add-on",filteredList[index].postName ?? '',filteredList[index].verificationName ?? '',):SizedBox.shrink(),
+                                              filteredList[index].verificationName.isNotEmpty && filteredList[index].postName.isNotEmpty?
+                                              SizedBox.shrink():
+                                              _buildPaymentItem("Plan",
                                                   filteredList[index].name),
                                               _buildPaymentItem("Price",
                                                   "₹ ${filteredList[index].price}"),
@@ -482,7 +517,7 @@ class _MyPaymentsState extends State<MyPayments> with SingleTickerProviderStateM
                                                   .purchaseDate!
                                                   .isNotEmpty)
                                                 _buildPaymentItem(
-                                                    "Payment date",
+                                                    "Date",
                                                     DateFormat("d MMM yyyy")
                                                         .format(DateTime.parse(
                                                             filteredList[index]
@@ -544,7 +579,7 @@ class _MyPaymentsState extends State<MyPayments> with SingleTickerProviderStateM
                                                   .purchaseDate!
                                                   .isNotEmpty)
                                                 _buildPaymentItem(
-                                                    "Payment date",
+                                                    "Date",
                                                     DateFormat("d MMM yyyy")
                                                         .format(DateTime.parse(
                                                             filteredList[index]

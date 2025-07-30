@@ -16,6 +16,7 @@ import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
 
 import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
 import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
+import 'package:who_we/view/my_properties.dart';
 import 'package:who_we/view/owner_verification_list.dart';
 import 'package:who_we/view/tenantVerificationList.dart';
 import 'package:who_we/widgets/customLoader.dart';
@@ -237,6 +238,9 @@ class _NotificationScreengState extends State<NotificationScreeng>
         case 'Rating':
           targetScreen = OwnerMyRatings(isBottomMenu: false);
           break;
+          case 'MyProperty':
+          targetScreen = MyProperties(tabs: 0, email:  "",);
+          break;
         default:
           targetScreen = NotificationScreeng();
           break;
@@ -268,7 +272,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
           targetScreen = MyRatingsTenant(
             isBottomMenu: false,
           );
-          break;
+         
         default:
           targetScreen = NotificationScreeng();
           break;

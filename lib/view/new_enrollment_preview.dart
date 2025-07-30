@@ -221,7 +221,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                             .noOfOccupantsKids! >
                         0)
                   NewPreviewField(
-                    title: "Children",
+                    title: "No.of Children",
                     value:
                         "${widget.previewDetails.data!.verificationdetails!.noOfOccupantsKids}",
                   ),
@@ -410,6 +410,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                                           return false;
                                         },
                                         child: SubmittedModel(
+                                          isResubmit: false,
                                           isVerify: false,
                                           userType: 0,
                                           onRefrence: widget.onRefrence,
@@ -477,6 +478,7 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                                     ),
                                     builder: (context) {
                                       return SubmittedModel(
+                                        isResubmit: false,
                                         userType: 1,
                                         isVerify: false,
                                         // isOwner: true,
@@ -750,8 +752,8 @@ class _NewEnrollmentPreviewState extends State<NewEnrollmentPreview> {
                     // ),
                     CachedNetworkImage(
           fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
+          width: 73,
+          height: 73,
           imageUrl:
               "${widget.tenantProfile}",
           errorWidget: (context, url, error) =>     CircleAvatar(

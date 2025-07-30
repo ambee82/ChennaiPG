@@ -26,6 +26,7 @@ import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/filter_screen.dart';
 import 'package:who_we/view/listPropertyMapScreen.dart';
+import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:who_we/viewmodal/searchFilter_view_modal.dart';
@@ -637,364 +638,225 @@ class _PropertyListingState extends State<PropertyListing>
     }
 
     final filterProvider = Provider.of<FilterProvider>(context);
-    return Scaffold(
-      resizeToAvoidBottomInset: false,
-      appBar: CustomAppBarHeader(
-        showLocation: true,
-        onLocation: () async {
-          KeyboardUtil.hideKeyboard(context);
-          await filterProvider.clearAllFilter();
-          similarLocalities.clear();
-          selectedPopularAreas.clear();
-
-          // Reset location cache
-          _lastLocationKey = null;
-          _lastLocationUpdate = null;
-
-          setState(() {
-            controller.clear();
-            propertyListData = widget.userType == 1
-                ? getSearchedProperty()
-                : getSearchedPropertyGuest();
-            isFilter = false;
-            filterProvider.setIsFilter(false);
-          });
-        },
+    return WillPopScope(
+onWillPop: () async {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => NewDashBoard(
+          isOwner: false,
+          isRegistered: true,
+          isTenant: true,
+        ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 5),
-            Row(
-              children: [
-                Text(
-                  'Choose localities in ',
-                  style: TextStyle(fontSize: 12, color: Colors.black87),
-                ),
-                Container(
-                  color: Colors.amber,
-                  width: 150, // Adjust width to fit your layout
-                  //margin: EdgeInsets.only(left: 5),
-                  child: DropdownSearch<String>(
-                    popupProps: PopupProps.menu(
-                      showSearchBox: true,
-                      menuProps: MenuProps(
-                        backgroundColor:
-                            Colors.white, // 👈 Set your desired color
-                      ),
-                      itemBuilder: (context, item, isDisabled, isSelected) =>
-                          Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            //color: Colors.amber,
-                            height: 40,
-                            alignment: Alignment.centerLeft,
-                            padding: EdgeInsets.symmetric(horizontal: 12),
-                            child: Text(
-                              item,
-                              //textAlign: TextAlign.left,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: isSelected
-                                    ? AppColors.secondary_color
-                                    : Colors.black,
-                                fontWeight: isSelected
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
-                              ),
-                            ),
-                          ),
-                          Divider(
-                            height: 1,
-                            thickness: 1,
-                            color: Colors.grey.shade300,
-                          ),
-                        ],
-                      ),
-                      constraints: BoxConstraints(
-                          maxHeight: 300), // Moved constraints here
-                      searchFieldProps: TextFieldProps(
-                        decoration: InputDecoration(
-                          hintText: 'Search districts...',
-                          hintStyle: GoogleFonts.nunito(
-                            fontSize: 12,
-                            color: Colors.grey,
-                          ),
-                          border: OutlineInputBorder(
-                              borderSide:
-                                  BorderSide(color: AppColors.secondary_color),
-                              borderRadius: BorderRadius.circular(7)),
-                        ),
-                      ),
-                      fit: FlexFit.tight,
-                      showSelectedItems: true,
-                    ),
-                    decoratorProps: DropDownDecoratorProps(
-                      decoration: InputDecoration(
-                          border: InputBorder.none,
-                          fillColor: Colors.white,
-                          filled: true),
-                      textAlign: TextAlign.center,
-                      textAlignVertical: TextAlignVertical.center,
-                    ),
-                    items: (f, cs) => _tamilNaduDistricts,
-                    selectedItem: _selectedDistrict,
-                    onChanged: (String? newValue) {
-                      if (newValue != null) {
-                        setState(() {
-                          _selectedDistrict = newValue;
-                          controller
-                              .clear(); // Clear search when district changes
-                          similarLocalities.clear();
-                          selectedPopularAreas.clear();
-                          selectedPopularAreas.add(_selectedDistrict);
-                          propertyListData = widget.userType == 1
-                              ? getSearchedProperty()
-                              : getSearchedPropertyGuest();
-                        });
-                      }
-                    },
-                    dropdownBuilder: (context, String? selectedItem) {
-                      return Text(
-                        selectedItem ?? 'Select a district',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppColors.secondary_color,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      );
-                    },
+    );
+    return false; // Prevent default pop (since we're using pushReplacement)
+  },
+      child: Scaffold(
+        resizeToAvoidBottomInset: false,
+        appBar: CustomAppBarHeader(
+          isBottomMenu: true,
+          onDashBoardBack: () =>  Navigator.pushReplacement(
+                                                    context,
+                                                    MaterialPageRoute(
+                                                        builder: (context) =>
+                                                            NewDashBoard(
+                                                              isOwner: false,
+                                                              isRegistered: true,
+                                                              isTenant: true,
+                                                            ))),
+          showLocation: true,
+          onLocation: () async {
+            KeyboardUtil.hideKeyboard(context);
+            await filterProvider.clearAllFilter();
+            similarLocalities.clear();
+            selectedPopularAreas.clear();
+      
+            // Reset location cache
+            _lastLocationKey = null;
+            _lastLocationUpdate = null;
+      
+            setState(() {
+              controller.clear();
+              propertyListData = widget.userType == 1
+                  ? getSearchedProperty()
+                  : getSearchedPropertyGuest();
+              isFilter = false;
+              filterProvider.setIsFilter(false);
+            });
+          },
+        ),
+        body: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 5),
+              Row(
+                children: [
+                  Text(
+                    'Choose localities in ',
+                    style: TextStyle(fontSize: 12, color: Colors.black87),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                TabBarUtils(
-                  onTabSelected: (int index) {
-                    setState(() {
-                      _selectedTab = index;
-                      print("getting value for selected tab==>${index}");
-                      filterProvider.setSelectedTab(index);
-                    });
-                  },
-                  title_01: "Home",
-                  title_02: "Commercial",
-                  title_03: "PG",
-                  currentIndex: _selectedTab,
-                  isFilter: filterProvider.isFilter,
-                ),
-                InkWell(
-                  onTap: () {
-                    if (propertyLocations.isNotEmpty) {
-                      Get.delete<
-                          PropertyMapController>(); // Remove the old controller
-                      Get.to(() =>
-                          PropertyMapScreen(properties: propertyLocations));
-                    } else {
-                      SnackBarUtils.showErrorSnackBar(
-                          context, "No properties available");
-                    }
-                  },
-                  child: Container(
-                      height: 42,
-                      width: 48,
-                      padding: EdgeInsets.all(4),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(
-                          color: AppColors.secondary_color,
-                          width: 1,
-                        ),
-                      ),
-                      child: Column(children: [
-                        SvgPicture.asset(
-                          "assets/propertyLocation.svg",
-                          height: 20,
-                        ),
-                        Text("Map view",
-                            style: GoogleFonts.nunito(
-                                fontSize: 7, color: AppColors.secondary_color)),
-                      ])),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                Container(
-                  width: 48,
-                  decoration: BoxDecoration(
-                    //color:  AppColors.secondary_color,
-                    borderRadius: BorderRadius.circular(10),
-                    border: Border.all(
-                      color: AppColors.secondary_color.withOpacity(.5),
-                      width: 1,
-                    ),
-                  ),
-                  // color: Colors.amber,
-                  child: PopupMenuButton<String>(
-                    icon: SvgPicture.asset('assets/filter_location.svg'),
-                    position: PopupMenuPosition.under,
-                    padding: EdgeInsets.all(0),
-                    surfaceTintColor: Colors.white,
-                    color: Colors.white,
-                    onSelected: (value) async {
-                      if (value == 'Location') {
-                        setState(() {
-                          controller.text = "";
-                          isLocation = !isLocation;
-                        });
-                      }
-                    },
-                    itemBuilder: (BuildContext context) {
-                      return <PopupMenuEntry<String>>[
-                        PopupMenuItem<String>(
-                          value: 'Location',
-                          height: 30,
-                          child: Container(
-                            padding: EdgeInsets.only(left: 8),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  Icons.remove_red_eye,
-                                  color: AppColors.secondary_color,
-                                ),
-                                SizedBox(
-                                  width: 5,
-                                ),
-                                if (isLocation)
-                                  Text(
-                                    'Search by property name',
-                                    style: GoogleFonts.nunito(
-                                        fontSize: 14,
-                                        color: AppColors.secondary_color,
-                                        fontWeight: FontWeight.w400),
-                                  )
-                                else
-                                  Text(
-                                    'Search by location',
-                                    style: GoogleFonts.nunito(
-                                        fontSize: 14,
-                                        color: AppColors.secondary_color,
-                                        fontWeight: FontWeight.w400),
-                                  ),
-                              ],
-                            ),
-                          ),
-                          padding: EdgeInsets.all(0),
-                        ),
-                      ];
-                    },
-                  ),
-                ),
-                // SizedBox(width: 3),
-                if (isLocation)
-                  SearchContainer(
-                    key: searchContainerKey,
-                    controller: controller,
-                    width: MediaQuery.of(context).size.width * 0.69,
-                    selectedDistrict: _selectedDistrict,
-                    onLocationLatLng: (p0, p1) {
-                      _updateSelectedPopularArea(p0, p1);
-                      _updateSimilarLocalities(p0, p1);
-                    },
-                  )
-                else
                   Container(
-                    width: MediaQuery.of(context).size.width * 0.69,
-                    height: ScreenUtils.calculateHeightPercentage(context, 380),
-                    padding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
-                    child: TextFormField(
-                      controller: controllerPropertyName,
-                      textInputAction: TextInputAction.done,
-                      decoration: InputDecoration(
-                        hintText: "Search by property name",
-                        hintStyle: GoogleFonts.nunito(
-                            color: Colors.black,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w400),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(10.0),
-                          borderSide: BorderSide(color: Colors.amber),
+                    color: Colors.amber,
+                    width: 150, // Adjust width to fit your layout
+                    //margin: EdgeInsets.only(left: 5),
+                    child: DropdownSearch<String>(
+                      popupProps: PopupProps.menu(
+                        showSearchBox: true,
+                        menuProps: MenuProps(
+                          backgroundColor:
+                              Colors.white, // 👈 Set your desired color
                         ),
-                        suffixIcon: controllerPropertyName.text.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.close),
-                                onPressed: () {
-                                  controllerPropertyName.clear();
-                                  KeyboardUtil.hideKeyboard(context);
-                                  setState(() {
-                                    propertyListData =
-                                        widget.userType == 1 && isLogggedin
-                                            ? getSearchedProperty()
-                                            : getSearchedPropertyGuest();
-                                  });
-                                },
-                              )
-                            : GestureDetector(
-                                onTap: () {
-                                  KeyboardUtil.hideKeyboard(context);
-                                  propertyListData =
-                                      widget.userType == 1 && isLogggedin
-                                          ? getSearchedProperty()
-                                          : getSearchedPropertyGuest();
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.only(right: 15),
-                                  padding: const EdgeInsets.all(3),
-                                  child: Transform.scale(
-                                    scale: 0.65,
-                                    child: SvgPicture.asset(
-                                      'assets/sidemenu/Search icon.svg',
-                                      color: Colors.grey[600],
-                                    ),
-                                  ),
+                        itemBuilder: (context, item, isDisabled, isSelected) =>
+                            Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              //color: Colors.amber,
+                              height: 40,
+                              alignment: Alignment.centerLeft,
+                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              child: Text(
+                                item,
+                                //textAlign: TextAlign.left,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: isSelected
+                                      ? AppColors.secondary_color
+                                      : Colors.black,
+                                  fontWeight: isSelected
+                                      ? FontWeight.bold
+                                      : FontWeight.normal,
                                 ),
                               ),
+                            ),
+                            Divider(
+                              height: 1,
+                              thickness: 1,
+                              color: Colors.grey.shade300,
+                            ),
+                          ],
+                        ),
+                        constraints: BoxConstraints(
+                            maxHeight: 300), // Moved constraints here
+                        searchFieldProps: TextFieldProps(
+                          decoration: InputDecoration(
+                            hintText: 'Search districts...',
+                            hintStyle: GoogleFonts.nunito(
+                              fontSize: 12,
+                              color: Colors.grey,
+                            ),
+                            border: OutlineInputBorder(
+                                borderSide:
+                                    BorderSide(color: AppColors.secondary_color),
+                                borderRadius: BorderRadius.circular(7)),
+                          ),
+                        ),
+                        fit: FlexFit.tight,
+                        showSelectedItems: true,
                       ),
-                      onEditingComplete: () {
-                        print("Editing is complete!");
-                        KeyboardUtil.hideKeyboard(context);
-                        propertyListData = widget.userType == 1 && isLogggedin
-                            ? getSearchedProperty()
-                            : getSearchedPropertyGuest();
+                      decoratorProps: DropDownDecoratorProps(
+                        decoration: InputDecoration(
+                            border: InputBorder.none,
+                            fillColor: Colors.white,
+                            filled: true),
+                        textAlign: TextAlign.center,
+                        textAlignVertical: TextAlignVertical.center,
+                      ),
+                      items: (f, cs) => _tamilNaduDistricts,
+                      selectedItem: _selectedDistrict,
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          setState(() {
+                            _selectedDistrict = newValue;
+                            controller
+                                .clear(); // Clear search when district changes
+                            similarLocalities.clear();
+                            selectedPopularAreas.clear();
+                            selectedPopularAreas.add(_selectedDistrict);
+                            propertyListData = widget.userType == 1
+                                ? getSearchedProperty()
+                                : getSearchedPropertyGuest();
+                          });
+                        }
+                      },
+                      dropdownBuilder: (context, String? selectedItem) {
+                        return Text(
+                          selectedItem ?? 'Select a district',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.secondary_color,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        );
                       },
                     ),
                   ),
-                // SizedBox(width: MediaQuery.of(context).size.width * 0.002),
-                GestureDetector(
-                  onTap: () {
-                    widget.userType == 1
-                        ? getSearchedProperty()
-                        : getSearchedPropertyGuest();
-                    Get.to(
-                      FilterScreen(
-                        // key: filterScreenKey,
-                        userType: widget.userType,
-                        selectedAreas: selectedPopularAreas,
-                        currentLocation: widget.currentlocation,
-                        selectedTab: _selectedTab,
-                      ),
-                      transition: Transition
-                          .rightToLeft, // Choose from various transition options
-                      duration: Duration(milliseconds: 500),
-                    );
-                  },
-                  child: Container(
-                    padding: EdgeInsets.all(5),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  TabBarUtils(
+                    onTabSelected: (int index) {
+                      setState(() {
+                        _selectedTab = index;
+                        print("getting value for selected tab==>${index}");
+                        filterProvider.setSelectedTab(index);
+                      });
+                    },
+                    title_01: "Home",
+                    title_02: "Commercial",
+                    title_03: "PG",
+                    currentIndex: _selectedTab,
+                    isFilter: filterProvider.isFilter,
+                  ),
+                  InkWell(
+                    onTap: () {
+                      if (propertyLocations.isNotEmpty) {
+                        Get.delete<
+                            PropertyMapController>(); // Remove the old controller
+                        Get.to(() =>
+                            PropertyMapScreen(properties: propertyLocations));
+                      } else {
+                        SnackBarUtils.showErrorSnackBar(
+                            context, "No properties available");
+                      }
+                    },
+                    child: Container(
+                        height: 42,
+                        width: 48,
+                        padding: EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(
+                            color: AppColors.secondary_color,
+                            width: 1,
+                          ),
+                        ),
+                        child: Column(children: [
+                          SvgPicture.asset(
+                            "assets/propertyLocation.svg",
+                            height: 20,
+                          ),
+                          Text("Map view",
+                              style: GoogleFonts.nunito(
+                                  fontSize: 7, color: AppColors.secondary_color)),
+                        ])),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Container(
                     width: 48,
-                    height: ScreenUtils.calculateHeightPercentage(context, 355),
                     decoration: BoxDecoration(
                       //color:  AppColors.secondary_color,
                       borderRadius: BorderRadius.circular(10),
@@ -1003,370 +865,485 @@ class _PropertyListingState extends State<PropertyListing>
                         width: 1,
                       ),
                     ),
-                    child:
-                        //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
-                        SvgPicture.asset(
-                      'assets/filter.svg',
-                      // height: 30,
-                      width: 30,
+                    // color: Colors.amber,
+                    child: PopupMenuButton<String>(
+                      icon: SvgPicture.asset('assets/filter_location.svg'),
+                      position: PopupMenuPosition.under,
+                      padding: EdgeInsets.all(0),
+                      surfaceTintColor: Colors.white,
+                      color: Colors.white,
+                      onSelected: (value) async {
+                        if (value == 'Location') {
+                          setState(() {
+                            controller.text = "";
+                            isLocation = !isLocation;
+                          });
+                        }
+                      },
+                      itemBuilder: (BuildContext context) {
+                        return <PopupMenuEntry<String>>[
+                          PopupMenuItem<String>(
+                            value: 'Location',
+                            height: 30,
+                            child: Container(
+                              padding: EdgeInsets.only(left: 8),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.remove_red_eye,
+                                    color: AppColors.secondary_color,
+                                  ),
+                                  SizedBox(
+                                    width: 5,
+                                  ),
+                                  if (isLocation)
+                                    Text(
+                                      'Search by property name',
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 14,
+                                          color: AppColors.secondary_color,
+                                          fontWeight: FontWeight.w400),
+                                    )
+                                  else
+                                    Text(
+                                      'Search by location',
+                                      style: GoogleFonts.nunito(
+                                          fontSize: 14,
+                                          color: AppColors.secondary_color,
+                                          fontWeight: FontWeight.w400),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            padding: EdgeInsets.all(0),
+                          ),
+                        ];
+                      },
                     ),
                   ),
-                ),
-              ],
-            ),
-            if (selectedPopularAreas.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 10),
-                child: Container(
-                  child: Wrap(
-                    spacing: 10, // Space between items in the main axis
-                    runSpacing: 10, // Space between rows (wraps)
-                    children: selectedPopularAreas.map(
-                      (area) {
-                        int index = selectedPopularAreas.indexOf(area);
-                        return Container(
-                          padding: EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: AppColors.secondary_color.withOpacity(0.3),
-                            borderRadius: BorderRadius.circular(15),
+                  // SizedBox(width: 3),
+                  if (isLocation)
+                    SearchContainer(
+                      key: searchContainerKey,
+                      controller: controller,
+                      width: MediaQuery.of(context).size.width * 0.69,
+                      selectedDistrict: _selectedDistrict,
+                      onLocationLatLng: (p0, p1) {
+                        _updateSelectedPopularArea(p0, p1);
+                        _updateSimilarLocalities(p0, p1);
+                      },
+                    )
+                  else
+                    Container(
+                      width: MediaQuery.of(context).size.width * 0.69,
+                      height: ScreenUtils.calculateHeightPercentage(context, 380),
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
+                      child: TextFormField(
+                        controller: controllerPropertyName,
+                        textInputAction: TextInputAction.done,
+                        decoration: InputDecoration(
+                          hintText: "Search by property name",
+                          hintStyle: GoogleFonts.nunito(
+                              color: Colors.black,
+                              fontSize: 15,
+                              fontWeight: FontWeight.w400),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10.0),
+                            borderSide: BorderSide(color: Colors.amber),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text("$area"),
-                              SizedBox(
-                                width: 5,
-                              ),
-                              InkWell(
-                                onTap: () async {
-                                  // Remove the tapped item and update the state
-                                  setState(() {
-                                    selectedPopularAreas.removeAt(
-                                        index); // ✅ Remove only the selected index
-
-                                    // Optionally clear similarLocalities only if first item is removed
-                                    if (index == 0) {
-                                      similarLocalities.clear();
-                                    }
-
-                                    // Refresh property list data based on user type
+                          suffixIcon: controllerPropertyName.text.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(Icons.close),
+                                  onPressed: () {
+                                    controllerPropertyName.clear();
+                                    KeyboardUtil.hideKeyboard(context);
+                                    setState(() {
+                                      propertyListData =
+                                          widget.userType == 1 && isLogggedin
+                                              ? getSearchedProperty()
+                                              : getSearchedPropertyGuest();
+                                    });
+                                  },
+                                )
+                              : GestureDetector(
+                                  onTap: () {
+                                    KeyboardUtil.hideKeyboard(context);
                                     propertyListData =
                                         widget.userType == 1 && isLogggedin
                                             ? getSearchedProperty()
                                             : getSearchedPropertyGuest();
-                                  });
-
-                                  // Optionally update SharedPreferences
-                                  SharedPreferences prefs =
-                                      await SharedPreferences.getInstance();
-                                  await prefs.setStringList(
-                                      "selectedPopularAreas",
-                                      selectedPopularAreas);
-                                },
-                                child: Icon(
-                                  Icons.close,
-                                  size: 18,
-                                ),
-                              )
-                            ],
-                          ),
-                        );
-                      },
-                    ).toList(),
-                  ),
-                ),
-              ),
-            const SizedBox(height: 12),
-            if (similarLocalities.isNotEmpty && selectedPopularAreas.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: Text(
-                  "Similar localities",
-                  style: GoogleFonts.nunito(
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 14),
-                ),
-              ),
-            if (similarLocalities.isNotEmpty && selectedPopularAreas.isNotEmpty)
-              Wrap(
-                spacing: 2,
-                runSpacing: 2,
-                children: similarLocalities
-                    .take(2) // Show only the first 6 items
-                    .map((area) {
-                  return CustomChips(
-                    title: area,
-                    onRemove: () {
-                      setState(() {
-                        selectedPopularAreas.add(area);
-                        similarLocalities.remove(area);
-                      });
-                    },
-                  );
-                }).toList(),
-              ),
-            Expanded(
-              child: FutureBuilder<List<PropertyListView>>(
-                future: propertyListData,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return CustomLoader();
-                  } else if (snapshot.hasError) {
-                    print('Error: ${snapshot.error}');
-
-                    return Center(
-                      child: Text('Something went wrong'),
-                    );
-                  } else if (snapshot.hasData) {
-                    var propertyListItems = snapshot.data!;
-                    homeList.clear();
-                    commercialList.clear();
-                    pgList.clear();
-                    // propertyLocations.clear();
-                    print(
-                        "overall property list of item==>${propertyListItems.length}");
-                    for (var property in propertyListItems) {
-                      print("12233334445671234567890==>${property.category}");
-                      if (property.category == 'Home') {
-                        if (!homeList.contains(property))
-                          homeList.add(property);
-                      } else if (property.category == 'Commercial') {
-                        if (!commercialList.contains(property))
-                          commercialList.add(property);
-                      } else if (property.category == 'PG') {
-                        if (!pgList.contains(property)) pgList.add(property);
-                        print(
-                            "overall property list====> of item==>${property.category}");
-                      }
-                      //  storePropertyLocation(property);
-                    }
-                    print(
-                        "getting pg value after asiuning==>?${pgList.length}");
-                    selectedList = _selectedTab == 1
-                        ? Set.from(homeList)
-                        : _selectedTab == 2
-                            ? Set.from(commercialList)
-                            : _selectedTab == 3
-                                ? Set.from(pgList)
-                                : {};
-                    propertyLocations.clear();
-                    for (var property in selectedList) {
-                      storePropertyLocation(property);
-                    }
-
-                    List<PropertyListView> mainList = selectedList.toList();
-
-                    return mainList.isEmpty
-                        ? Center(
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Image.asset(
-                                  'assets/logo/No_Property_Found_Image_1x.png',
-                                  height: 200,
-                                ),
-                                SizedBox(
-                                  height: 30,
-                                ),
-                                Center(
-                                  child: widget.isFilter == true?
-                                  Text(
-                                    "Oops, nothing found. Try adjusting your filters!",
-                                    style: GoogleFonts.nunito(
-                                        color: Colors.black,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600),
-                                  ):Text(
-                                    "Oops, nothing found!",
-                                    style: GoogleFonts.nunito(
-                                        color: Colors.black,
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w600),
+                                  },
+                                  child: Container(
+                                    margin: const EdgeInsets.only(right: 15),
+                                    padding: const EdgeInsets.all(3),
+                                    child: Transform.scale(
+                                      scale: 0.65,
+                                      child: SvgPicture.asset(
+                                        'assets/sidemenu/Search icon.svg',
+                                        color: Colors.grey[600],
+                                      ),
+                                    ),
                                   ),
                                 ),
+                        ),
+                        onEditingComplete: () {
+                          print("Editing is complete!");
+                          KeyboardUtil.hideKeyboard(context);
+                          propertyListData = widget.userType == 1 && isLogggedin
+                              ? getSearchedProperty()
+                              : getSearchedPropertyGuest();
+                        },
+                      ),
+                    ),
+                  // SizedBox(width: MediaQuery.of(context).size.width * 0.002),
+                  GestureDetector(
+                    onTap: () {
+                      widget.userType == 1
+                          ? getSearchedProperty()
+                          : getSearchedPropertyGuest();
+                      Get.to(
+                        FilterScreen(
+                          // key: filterScreenKey,
+                          userType: widget.userType,
+                          selectedAreas: selectedPopularAreas,
+                          currentLocation: widget.currentlocation,
+                          selectedTab: _selectedTab,
+                        ),
+                        transition: Transition
+                            .rightToLeft, // Choose from various transition options
+                        duration: Duration(milliseconds: 500),
+                      );
+                    },
+                    child: Container(
+                      padding: EdgeInsets.all(5),
+                      width: 48,
+                      height: ScreenUtils.calculateHeightPercentage(context, 355),
+                      decoration: BoxDecoration(
+                        //color:  AppColors.secondary_color,
+                        borderRadius: BorderRadius.circular(10),
+                        border: Border.all(
+                          color: AppColors.secondary_color.withOpacity(.5),
+                          width: 1,
+                        ),
+                      ),
+                      child:
+                          //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                          SvgPicture.asset(
+                        'assets/filter.svg',
+                        // height: 30,
+                        width: 30,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (selectedPopularAreas.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Container(
+                    child: Wrap(
+                      spacing: 10, // Space between items in the main axis
+                      runSpacing: 10, // Space between rows (wraps)
+                      children: selectedPopularAreas.map(
+                        (area) {
+                          int index = selectedPopularAreas.indexOf(area);
+                          return Container(
+                            padding: EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: AppColors.secondary_color.withOpacity(0.3),
+                              borderRadius: BorderRadius.circular(15),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text("$area"),
+                                SizedBox(
+                                  width: 5,
+                                ),
+                                InkWell(
+                                  onTap: () async {
+                                    // Remove the tapped item and update the state
+                                    setState(() {
+                                      selectedPopularAreas.removeAt(
+                                          index); // ✅ Remove only the selected index
+      
+                                      // Optionally clear similarLocalities only if first item is removed
+                                      if (index == 0) {
+                                        similarLocalities.clear();
+                                      }
+      
+                                      // Refresh property list data based on user type
+                                      propertyListData =
+                                          widget.userType == 1 && isLogggedin
+                                              ? getSearchedProperty()
+                                              : getSearchedPropertyGuest();
+                                    });
+      
+                                    // Optionally update SharedPreferences
+                                    SharedPreferences prefs =
+                                        await SharedPreferences.getInstance();
+                                    await prefs.setStringList(
+                                        "selectedPopularAreas",
+                                        selectedPopularAreas);
+                                  },
+                                  child: Icon(
+                                    Icons.close,
+                                    size: 18,
+                                  ),
+                                )
                               ],
                             ),
-                          )
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              if (isSuggestionHome &&
-                                  mainList.isNotEmpty &&
-                                  _selectedTab == 1)
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
+                          );
+                        },
+                      ).toList(),
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 12),
+              if (similarLocalities.isNotEmpty && selectedPopularAreas.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    "Similar localities",
+                    style: GoogleFonts.nunito(
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14),
+                  ),
+                ),
+              if (similarLocalities.isNotEmpty && selectedPopularAreas.isNotEmpty)
+                Wrap(
+                  spacing: 2,
+                  runSpacing: 2,
+                  children: similarLocalities
+                      .take(2) // Show only the first 6 items
+                      .map((area) {
+                    return CustomChips(
+                      title: area,
+                      onRemove: () {
+                        setState(() {
+                          selectedPopularAreas.add(area);
+                          similarLocalities.remove(area);
+                        });
+                      },
+                    );
+                  }).toList(),
+                ),
+              Expanded(
+                child: FutureBuilder<List<PropertyListView>>(
+                  future: propertyListData,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return CustomLoader();
+                    } else if (snapshot.hasError) {
+                      print('Error: ${snapshot.error}');
+      
+                      return Center(
+                        child: Text('Something went wrong'),
+                      );
+                    } else if (snapshot.hasData) {
+                      var propertyListItems = snapshot.data!;
+                      homeList.clear();
+                      commercialList.clear();
+                      pgList.clear();
+                      // propertyLocations.clear();
+                      print(
+                          "overall property list of item==>${propertyListItems.length}");
+                      for (var property in propertyListItems) {
+                        print("12233334445671234567890==>${property.category}");
+                        if (property.category == 'Home') {
+                          if (!homeList.contains(property))
+                            homeList.add(property);
+                        } else if (property.category == 'Commercial') {
+                          if (!commercialList.contains(property))
+                            commercialList.add(property);
+                        } else if (property.category == 'PG') {
+                          if (!pgList.contains(property)) pgList.add(property);
+                          print(
+                              "overall property list====> of item==>${property.category}");
+                        }
+                        //  storePropertyLocation(property);
+                      }
+                      print(
+                          "getting pg value after asiuning==>?${pgList.length}");
+                      selectedList = _selectedTab == 1
+                          ? Set.from(homeList)
+                          : _selectedTab == 2
+                              ? Set.from(commercialList)
+                              : _selectedTab == 3
+                                  ? Set.from(pgList)
+                                  : {};
+                      propertyLocations.clear();
+                      for (var property in selectedList) {
+                        storePropertyLocation(property);
+                      }
+      
+                      List<PropertyListView> mainList = selectedList.toList();
+      
+                      return mainList.isEmpty
+                          ? Center(
+                              child: Column(
+                                children: [
+                                  SizedBox(
+                                    height: 30,
+                                  ),
+                                  Image.asset(
+                                    'assets/logo/No_Property_Found_Image_1x.png',
+                                    height: 200,
+                                  ),
+                                  SizedBox(
+                                    height: 30,
+                                  ),
+                                  Center(
+                                    child: widget.isFilter == true?
                                     Text(
-                                      "No matching properties found",
+                                      "Oops, nothing found. Try adjusting your filters!",
                                       style: GoogleFonts.nunito(
-                                          color: Colors.black54,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500),
-                                    ),
-                                    SizedBox(height: 10),
-                                    Text(
-                                      "Suggestion based on search",
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600),
+                                    ):Text(
+                                      "Oops, nothing found!",
                                       style: GoogleFonts.nunito(
                                           color: Colors.black,
                                           fontSize: 16,
                                           fontWeight: FontWeight.w600),
                                     ),
-                                    SizedBox(height: 15),
-                                  ],
-                                )
-                              else if (isSuggestionCommercial &&
-                                  mainList.isNotEmpty &&
-                                  _selectedTab == 2)
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "No matching properties found",
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.black54,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500),
-                                    ),
-                                    SizedBox(height: 10),
-                                    Text(
-                                      "Suggestion based on search",
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.black,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                    SizedBox(height: 15),
-                                  ],
-                                )
-                              else if (isSuggestionPG &&
-                                  mainList.isNotEmpty &&
-                                  _selectedTab == 3)
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "No matching properties found",
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.black54,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w500),
-                                    ),
-                                    SizedBox(height: 10),
-                                    Text(
-                                      "Suggestion based on search",
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.black,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600),
-                                    ),
-                                    SizedBox(height: 15),
-                                  ],
-                                ),
-                              Expanded(
-                                child: ListView.separated(
-                                  controller: _scrollController,
-                                  separatorBuilder: (context, int index) {
-                                    return SizedBox(height: 15);
-                                  },
-                                  shrinkWrap: true,
-                                  itemCount: mainList.length,
-                                  itemBuilder:
-                                      (BuildContext context, int index) {
-                                    var property = mainList[index];
-                                    String? matchingBhk =
-                                        getBHKName(property.bedrooms!);
-                                    String? name = findObjectNameById(
-                                        property.propertyType!,
-                                        _selectedTab == 1
-                                            ? propertyTypes
-                                            : propertyTypes1);
-                                    String? buttonValue;
-                                    if (property.verificationStatus == 0) {
-                                      buttonValue = "Show contacts";
-                                    } else if (property.verificationStatus ==
-                                        1) {
-                                      buttonValue = "Verified";
-                                    }
-
-                                    return InkWell(
-                                      onTap: () async {
-                                        SharedPreferences prefs =
-                                            await SharedPreferences
-                                                .getInstance();
-                                        isLogggedin =
-                                            prefs.getBool('isLoggedIn') ??
-                                                false;
-
-                                        if (isLogggedin) {
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => PropertyDetails(
-                                                  propertyId: property.id!,
-                                                  userType: 1,
-                                                  verificationId: property
-                                                          .propertyVerifications
-                                                          .isNotEmpty
-                                                      ? property
-                                                          .propertyVerifications
-                                                          .first
-                                                          .id
-                                                      : 0,
-                                                  rating:
-                                                      property.overallrating!, isLogggedin: isLogggedin,),
-                                            ),
-                                          );
-                                        } else {
-                                          Get.to(
-                                            LoginSignup(),
-                                            transition: Transition
-                                                .rightToLeft, // Choose from various transition options
-                                            duration:
-                                                Duration(milliseconds: 500),
-                                          );
-                                        }
-
-                                        // }
-                                      },
-                                      child: NewListPropContainer(
-                                        nearByPlaceName: nearByPlaceName,
-                                        city: '${property.location!.city!}.',
-                                        verification: () {
-                                          // _verifyBottomModal(context, property.id!,
-                                          //     property.category!);
-                                        },
-                                        isFavourite: intToBool(
-                                            mainList[index].isFavorite!),
-                                        tapToFav: () async {
+                                  ),
+                                ],
+                              ),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                if (isSuggestionHome &&
+                                    mainList.isNotEmpty &&
+                                    _selectedTab == 1)
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "No matching properties found",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black54,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      ),
+                                      SizedBox(height: 10),
+                                      Text(
+                                        "Suggestion based on search",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600),
+                                      ),
+                                      SizedBox(height: 15),
+                                    ],
+                                  )
+                                else if (isSuggestionCommercial &&
+                                    mainList.isNotEmpty &&
+                                    _selectedTab == 2)
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "No matching properties found",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black54,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      ),
+                                      SizedBox(height: 10),
+                                      Text(
+                                        "Suggestion based on search",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600),
+                                      ),
+                                      SizedBox(height: 15),
+                                    ],
+                                  )
+                                else if (isSuggestionPG &&
+                                    mainList.isNotEmpty &&
+                                    _selectedTab == 3)
+                                  Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "No matching properties found",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black54,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w500),
+                                      ),
+                                      SizedBox(height: 10),
+                                      Text(
+                                        "Suggestion based on search",
+                                        style: GoogleFonts.nunito(
+                                            color: Colors.black,
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600),
+                                      ),
+                                      SizedBox(height: 15),
+                                    ],
+                                  ),
+                                Expanded(
+                                  child: ListView.separated(
+                                    controller: _scrollController,
+                                    separatorBuilder: (context, int index) {
+                                      return SizedBox(height: 15);
+                                    },
+                                    shrinkWrap: true,
+                                    itemCount: mainList.length,
+                                    itemBuilder:
+                                        (BuildContext context, int index) {
+                                      var property = mainList[index];
+                                      String? matchingBhk =
+                                          getBHKName(property.bedrooms!);
+                                      String? name = findObjectNameById(
+                                          property.propertyType!,
+                                          _selectedTab == 1
+                                              ? propertyTypes
+                                              : propertyTypes1);
+                                      String? buttonValue;
+                                      if (property.verificationStatus == 0) {
+                                        buttonValue = "Show contacts";
+                                      } else if (property.verificationStatus ==
+                                          1) {
+                                        buttonValue = "Verified";
+                                      }
+      
+                                      return InkWell(
+                                        onTap: () async {
                                           SharedPreferences prefs =
                                               await SharedPreferences
                                                   .getInstance();
                                           isLogggedin =
                                               prefs.getBool('isLoggedIn') ??
                                                   false;
+      
                                           if (isLogggedin) {
-                                            //isFav = !isFav;
-                                            if (mainList[index].isFavorite! ==
-                                                1)
-                                              mainList[index].isFavorite = 0;
-                                            else
-                                              mainList[index].isFavorite = 1;
-
-                                            final value = await fetchPostFav(
-                                                property.id!);
-
-                                            if (value != 200) {
-                                              if (mainList[index].isFavorite ==
-                                                  1)
-                                                mainList[index].isFavorite = 0;
-                                              else
-                                                mainList[index].isFavorite = 1;
-                                            }
-
-                                            setState(() {});
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) => PropertyDetails(
+                                                    propertyId: property.id!,
+                                                    userType: 1,
+                                                    verificationId: property
+                                                            .propertyVerifications
+                                                            .isNotEmpty
+                                                        ? property
+                                                            .propertyVerifications
+                                                            .first
+                                                            .id
+                                                        : 0,
+                                                    rating:
+                                                        property.overallrating!, isLogggedin: isLogggedin,),
+                                              ),
+                                            );
                                           } else {
                                             Get.to(
                                               LoginSignup(),
@@ -1375,62 +1352,111 @@ class _PropertyListingState extends State<PropertyListing>
                                               duration:
                                                   Duration(milliseconds: 500),
                                             );
-                                            // Navigator.push(
-                                            //     context,
-                                            //     MaterialPageRoute(
-                                            //         builder: (context) =>
-                                            //             LoginSignup()));
                                           }
+      
+                                          // }
                                         },
-                                        isEnroll: false,
-                                        rent: _selectedTab == 3
-                                            ? property.pgRent!.first
-                                            : property.expectedRent!,
-                                        shortNmae: property.propertyName!,
-                                        fullAddress:
-                                            //"${property.location!.street},
-                                            "${property.location!.area}, ${property.location!.city}",
-                                        propertyImage: property.media.isNotEmpty
-                                            ? property.media[0].filePath!
-                                            : "",
-                                        propertySize: _selectedTab == 3
-                                            ? property.roomCategory!.join(', ')
-                                            : property.size!,
-                                        buttonValue: buttonValue!,
-                                        verificationStatus: property
-                                                .propertyVerifications
-                                                .isNotEmpty
-                                            ? property.propertyVerifications
-                                                .first.status!
-                                            : 0,
-                                        bhkType: "${matchingBhk ?? ""}",
-                                        maintainanceAmt:
-                                            '${property.overallrating}',
-                                        userrCount: property.userCount ?? 0,
-                                        selectedTab: _selectedTab,
-                                        propertyName: name ?? '',
-                                        bedrooms: property.bedrooms!.toString(),
-                                        bathrooms: property.bathrooms ?? '0',
-                                        rating:
-                                            property.overallrating.toString(),
-                                        furinishing: property.furnishing ?? 0,
-                                        category: '${property.category}', isLogggedin: isLogggedin, shareLink: property.shareLink!,
-                                      ),
-                                    );
-                                  },
+                                        child: NewListPropContainer(
+                                          nearByPlaceName: nearByPlaceName,
+                                          city: '${property.location!.city!}.',
+                                          verification: () {
+                                            // _verifyBottomModal(context, property.id!,
+                                            //     property.category!);
+                                          },
+                                          isFavourite: intToBool(
+                                              mainList[index].isFavorite!),
+                                          tapToFav: () async {
+                                            SharedPreferences prefs =
+                                                await SharedPreferences
+                                                    .getInstance();
+                                            isLogggedin =
+                                                prefs.getBool('isLoggedIn') ??
+                                                    false;
+                                            if (isLogggedin) {
+                                              //isFav = !isFav;
+                                              if (mainList[index].isFavorite! ==
+                                                  1)
+                                                mainList[index].isFavorite = 0;
+                                              else
+                                                mainList[index].isFavorite = 1;
+      
+                                              final value = await fetchPostFav(
+                                                  property.id!);
+      
+                                              if (value != 200) {
+                                                if (mainList[index].isFavorite ==
+                                                    1)
+                                                  mainList[index].isFavorite = 0;
+                                                else
+                                                  mainList[index].isFavorite = 1;
+                                              }
+      
+                                              setState(() {});
+                                            } else {
+                                              Get.to(
+                                                LoginSignup(),
+                                                transition: Transition
+                                                    .rightToLeft, // Choose from various transition options
+                                                duration:
+                                                    Duration(milliseconds: 500),
+                                              );
+                                              // Navigator.push(
+                                              //     context,
+                                              //     MaterialPageRoute(
+                                              //         builder: (context) =>
+                                              //             LoginSignup()));
+                                            }
+                                          },
+                                          isEnroll: false,
+                                          rent: _selectedTab == 3
+                                              ? property.pgRent!.first
+                                              : property.expectedRent!,
+                                          shortNmae: property.propertyName!,
+                                          fullAddress:
+                                              //"${property.location!.street},
+                                              "${property.location!.area}, ${property.location!.city}",
+                                          propertyImage: property.media.isNotEmpty
+                                              ? property.media[0].filePath!
+                                              : "",
+                                          propertySize: _selectedTab == 3
+                                              ? property.roomCategory!.join(', ')
+                                              : property.size!,
+                                          buttonValue: buttonValue!,
+                                          verificationStatus: property
+                                                  .propertyVerifications
+                                                  .isNotEmpty
+                                              ? property.propertyVerifications
+                                                  .first.status!
+                                              : 0,
+                                          bhkType: "${matchingBhk ?? ""}",
+                                          maintainanceAmt:
+                                              '${property.overallrating}',
+                                          userrCount: property.userCount ?? 0,
+                                          selectedTab: _selectedTab,
+                                          propertyName: name ?? '',
+                                          bedrooms: property.bedrooms!.toString(),
+                                          bathrooms: property.bathrooms ?? '0',
+                                          rating:
+                                              property.overallrating.toString(),
+                                          furinishing: property.furnishing ?? 0,
+                                          category: '${property.category}', isLogggedin: isLogggedin, shareLink: property.shareLink!,
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
-                              ),
-                            ],
-                          );
-                  } else {
-                    return Center(
-                      child: Text('Oops, nothing found'),
-                    );
-                  }
-                },
+                              ],
+                            );
+                    } else {
+                      return Center(
+                        child: Text('Oops, nothing found'),
+                      );
+                    }
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

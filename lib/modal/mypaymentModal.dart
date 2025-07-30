@@ -48,7 +48,10 @@ class Datum {
         required this.lastName,
         required this.expiryStatus,
         required this.invoiceUrl, 
-        required this.colorCode
+        required this.colorCode,
+        required this.postName,
+        required this.verificationName
+        
     });
 
     final int id;
@@ -99,6 +102,12 @@ class Datum {
     final String? colorCode;
      static const String colorCodeKey = "color_code";
 
+     final String postName;
+    static const String postNameKey = "post_name";
+
+    final String verificationName;
+    static const String verificationNameKey = "verification_name";
+
     factory Datum.fromJson(Map<String, dynamic> json){ 
         return Datum(
             id: json["id"] ?? 0,
@@ -115,6 +124,8 @@ class Datum {
             firstName: json["first_name"] ?? "",
             lastName: json["last_name"] ?? "",
             expiryStatus: json["expiry_status"] ?? "", invoiceUrl: json["invoice_url"] ?? "",colorCode: json["color_code"] ?? "",
+            postName: json["post_name"] ?? "",
+            verificationName: json["verification_name"] ?? "",
 
             
         );
@@ -135,6 +146,10 @@ class Datum {
         "first_name": firstName,
         "last_name": lastName,
         "invoice_url": invoiceUrl,
+        "expiry_status": expiryStatus,
+        "color_code": colorCode,
+        "post_name": postName,
+        "verification_name": verificationName
     };
 
 }

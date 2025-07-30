@@ -163,6 +163,7 @@ class Tenantdetails {
     required this.state,
     required this.country,
     required this.pincode,
+    required this.profileImage,
   });
 
   final int? id;
@@ -176,6 +177,7 @@ class Tenantdetails {
   final String? state;
   final String? country;
   final String? pincode;
+  final String? profileImage;
 
   factory Tenantdetails.fromJson(Map<String, dynamic> json) {
     return Tenantdetails(
@@ -190,6 +192,7 @@ class Tenantdetails {
       state: json["state"],
       country: json["country"],
       pincode: json["pincode"],
+      profileImage: json["profile_images"] ?? "",
     );
   }
 
@@ -205,6 +208,7 @@ class Tenantdetails {
         "state": state,
         "country": country,
         "pincode": pincode,
+        "profile_image": profileImage,
       };
 }
 

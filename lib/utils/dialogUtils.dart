@@ -98,41 +98,41 @@ class modals {
     Get.bottomSheet(
 
       Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 25),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         width: double.infinity,
         decoration: const BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         ),
         child: Column(
-           mainAxisSize: MainAxisSize.max,
+           mainAxisSize: MainAxisSize.min,
            crossAxisAlignment: CrossAxisAlignment.center,
            children: [
-              SizedBox(height: 20),
+             SizedBox(height: 8),
               Text("$title",
                style: GoogleFonts.nunito(
-                 fontSize: 16,
+                 fontSize: 20,
                  fontWeight: FontWeight.w600,
                ),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 8),
               Image.asset(
                 imagePath,
                // Adjust the height as needed
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 8),
               Text(
                 message,
                 textAlign: TextAlign.center,
                 style: GoogleFonts.nunito(
-                  fontSize: 10,
+                  fontSize: 14,
                   fontWeight: FontWeight.w400,
                   color: Color(0xFF333333),
                 ),
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 12),
               Row(mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 13,
+              //spacing: 13,
               children: [
                 InkWell(
                   onTap: () {
@@ -159,6 +159,7 @@ class modals {
                     ),
                   ),
                 ),
+                 const SizedBox(width: 8), 
                 InkWell(
                   onTap: () {
                     Get.back(); // Close the bottom modal
@@ -188,7 +189,7 @@ class modals {
 
               ],
               ),
-              SizedBox(height: 10),
+              SizedBox(height: 20),
            ],
 
         ),
@@ -286,19 +287,19 @@ class modals {
            mainAxisSize: MainAxisSize.min,
            crossAxisAlignment: CrossAxisAlignment.center,
            children: [
-              SizedBox(height: 20),
+              //SizedBox(height: 20),
               Text("$title",
                style: GoogleFonts.nunito(
-                 fontSize: 16,
+                 fontSize: 18,
                  fontWeight: FontWeight.w600,
                ),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 8),
               Image.asset(
                 imagePath,
                // Adjust the height as needed
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 8),
               Text(
                 message,
                 textAlign: TextAlign.center,

@@ -193,8 +193,8 @@ class _AddPropHomeState extends State<AddPropHome> {
                                         currentWidget = 1;
                                         currentIndex = 1;
                                       });
-                                       locationDetailsKeys.currentState!
-                                      .showResubmissionLimitDialog(context);
+                                      //  locationDetailsKeys.currentState!
+                                      // .showResubmissionLimitDialog(context);
                                     }
                                   });
                                 }

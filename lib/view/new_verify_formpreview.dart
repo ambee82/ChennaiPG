@@ -139,7 +139,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                     ),
                     Center(
                       child: Text(
-                        "Tenant request form",
+                        "Tenancy Request Form",
                         style: GoogleFonts.nunito(
                             fontSize: 20.px,
                             fontWeight: FontWeight.w600,
@@ -341,7 +341,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
                         widget.varification.verification!.noOfOccupantsKids !=
                             null && widget.varification.verification!.noOfOccupantsKids! > 0)
                       NewPreviewField(
-                        title: 'Children',
+                        title: 'No.of Children',
                         value: widget
                             .varification.verification!.noOfOccupantsKids!
                             .toString(),

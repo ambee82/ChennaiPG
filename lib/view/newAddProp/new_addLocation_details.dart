@@ -60,7 +60,6 @@
 //   RememberPropertyDetail2? rememberPropertyDetail;
 //   PointAnnotationManager? _annotationManager;
 
-
 //   void _onMapCreated(MapboxMap controller) {
 //     setState(() {
 //       mapController = controller;
@@ -1093,7 +1092,7 @@
 //         return Stack(
 //           alignment: Alignment.bottomCenter,
 //           children: [
-            
+
 //             // Container(
 //             //   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
 //             //   color: Colors.white,
@@ -1266,11 +1265,7 @@
 // //   }
 // }
 
-
-
-
 // new add property
-
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -1282,6 +1277,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
 import 'package:google_places_flutter/model/prediction.dart';
 import 'package:provider/provider.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/RememberPropertyModel2.dart';
@@ -1299,9 +1295,14 @@ import '../../modal/remeberListModel.dart';
 class NewLocationDetails extends StatefulWidget {
   final bool? isresubmit;
   final int? propertyId;
- final int currentWidget;
- final bool? showDialog;
-  const NewLocationDetails({super.key, this.isresubmit, this.propertyId, required this.currentWidget, this.showDialog});
+  final int currentWidget;
+  final bool? showDialog;
+  const NewLocationDetails(
+      {super.key,
+      this.isresubmit,
+      this.propertyId,
+      required this.currentWidget,
+      this.showDialog});
 
   @override
   State<NewLocationDetails> createState() => NewLocationDetailsState();
@@ -1322,18 +1323,16 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
   double latitudeL = 11.1271;
   double longitudeL = 78.6569;
   int? propertyId;
- Marker? marker;
- late GoogleMapController mapController;
+  Marker? marker;
+  late GoogleMapController mapController;
   bool _isMapInteracting = false;
   double _mapHeight = 250.0;
   bool _isLoading = false;
   FocusNode _focusNode = FocusNode();
-  
 
   RememberPropertyDetail2? rememberPropertyDetail;
 
-  
-void _onMapCreated(GoogleMapController controller) {
+  void _onMapCreated(GoogleMapController controller) {
     setState(() {
       mapController = controller;
     });
@@ -1351,17 +1350,14 @@ void _onMapCreated(GoogleMapController controller) {
 
     await _updateLocationDetails(newPosition.latitude, newPosition.longitude);
   }
-  
-
- 
 
   @override
   void initState() {
     super.initState();
     // if (!widget.isresubmit!) _getLocation();
-   
+
     getSource();
-   // _showResubmissionLimitDialog();
+    // _showResubmissionLimitDialog();
   }
 
 //   // Inside NewLocationDetailsState class
@@ -1401,59 +1397,55 @@ void _onMapCreated(GoogleMapController controller) {
 //   );
 // }
 
-void showResubmissionLimitDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: false,
-    builder: (context) {
-      Future.delayed(Duration(seconds: 3), () {
-        if (Navigator.canPop(context)) {
-          Navigator.of(context).pop();
-        }
-      });
+// void showResubmissionLimitDialog(BuildContext context) {
+//   showDialog(
+//     context: context,
+//     barrierDismissible: false,
+//     builder: (context) {
+//       Future.delayed(Duration(seconds: 3), () {
+//         if (Navigator.canPop(context)) {
+//           Navigator.of(context).pop();
+//         }
+//       });
 
-      return Dialog(
-        backgroundColor: Colors.transparent,
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            // Main Dialog Body
-            Container(
-              margin: EdgeInsets.only(top: 30),
-              padding: EdgeInsets.only(top: 40, left: 20, right: 20, bottom: 20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                "Note: You can't manually enter the address. Please drag the map marker or use the location search to select your property address.",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-            // Top Circular Success Icon
-            CircleAvatar(
-              backgroundColor: Colors.white,
-              radius: 30,
-              child: CircleAvatar(
-                backgroundColor: AppColors.secondary_color,
-                radius: 25,
-                child: Icon(Icons.info, color: Colors.white, size: 30),
-              ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
-}
-
-
-
-   
+//       return Dialog(
+//         backgroundColor: Colors.transparent,
+//         child: Stack(
+//           alignment: Alignment.topCenter,
+//           children: [
+//             // Main Dialog Body
+//             Container(
+//               margin: EdgeInsets.only(top: 30),
+//               padding: EdgeInsets.only(top: 40, left: 20, right: 20, bottom: 20),
+//               decoration: BoxDecoration(
+//                 color: Colors.white,
+//                 borderRadius: BorderRadius.circular(20),
+//               ),
+//               child: Text(
+//                 "Note: You can't manually enter the address. Please drag the map marker or use the location search to select your property address.",
+//                 textAlign: TextAlign.center,
+//                 style: TextStyle(
+//                   fontSize: 16,
+//                   fontWeight: FontWeight.w500,
+//                 ),
+//               ),
+//             ),
+//             // Top Circular Success Icon
+//             CircleAvatar(
+//               backgroundColor: Colors.white,
+//               radius: 30,
+//               child: CircleAvatar(
+//                 backgroundColor: AppColors.secondary_color,
+//                 radius: 25,
+//                 child: Icon(Icons.info, color: Colors.white, size: 30),
+//               ),
+//             ),
+//           ],
+//         ),
+//       );
+//     },
+//   );
+// }
 
   Future<void> _getPredefinedLocation() async {
     setState(() {
@@ -1533,7 +1525,6 @@ void showResubmissionLimitDialog(BuildContext context) {
       print(e);
     }
   }
-  
 
   Future<geolocator.Position> _determinePosition() async {
     bool serviceEnabled;
@@ -1611,12 +1602,11 @@ void showResubmissionLimitDialog(BuildContext context) {
     setState(() {
       propertyId = propertyid;
     });
-  //    WidgetsBinding.instance.addPostFrameCallback((_) {
-  //   if (widget.isresubmit == false) {
-     
-  //   }
-  // });
-   
+    //    WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (widget.isresubmit == false) {
+
+    //   }
+    // });
   }
 
   Future<int> uploadLocation() async {
@@ -1661,12 +1651,12 @@ void showResubmissionLimitDialog(BuildContext context) {
 
   double _zoomLevel = 14.0;
 
-    final CameraPosition _initialPosition = CameraPosition(
+  final CameraPosition _initialPosition = CameraPosition(
     target: LatLng(0.0, 0.0),
     zoom: 14.0,
   );
 
-   void _zoomIn() {
+  void _zoomIn() {
     setState(() {
       _zoomLevel++;
       mapController.animateCamera(
@@ -1703,7 +1693,7 @@ void showResubmissionLimitDialog(BuildContext context) {
   Widget build(BuildContext context) {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
     return Scaffold(
-       resizeToAvoidBottomInset: false,
+      resizeToAvoidBottomInset: false,
       body: Consumer<PropertyProvider>(
         builder: (BuildContext context, propertyProvider, Widget? child) {
           return GestureDetector(
@@ -1725,7 +1715,11 @@ void showResubmissionLimitDialog(BuildContext context) {
                   : AlwaysScrollableScrollPhysics(),
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),),
+                  gradient: LinearGradient(
+                      colors: [Colors.white, Color(0XFFE9EEFF)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight),
+                ),
                 child: Column(
                   children: [
                     SaveLaterContainer(
@@ -1733,28 +1727,26 @@ void showResubmissionLimitDialog(BuildContext context) {
                       padding: 12,
                     ),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 10),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              _getLocation();
-                            },
-                            child: Text("Use my current location",
-                                style: GoogleFonts.nunito(
-                                    fontSize: 10,
-                                    decoration: TextDecoration.underline,
-                                    
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.secondary_color)),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      child: InkWell(
+                        onTap: () {
+                          _getLocation();
+                        },
+                        child: Text(
+                          "Use my current location",
+                          style: GoogleFonts.nunito(
+                            fontSize: 10,
+                            decoration: TextDecoration.underline,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.secondary_color,
                           ),
-                        ],
+                        ),
                       ),
                     ),
 
-                   // SizedBox(height: 10),
-                     placesAutoCompleteTextField(),
+                    // SizedBox(height: 10),
+                    placesAutoCompleteTextField(),
                     // Padding(
                     //   padding: const EdgeInsets.only(left: 8,right: 8),
                     //   child: SearchContainer(
@@ -1764,86 +1756,86 @@ void showResubmissionLimitDialog(BuildContext context) {
                     //   ),
                     // ),
                     SizedBox(height: 10),
-                                  Stack(
-                  children: [
-                    Container(
-                      height: MediaQuery.sizeOf(context).height * 0.25,
-                      width: MediaQuery.of(context).size.width,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        border: Border.all(
-                          color: AppColors.secondary_color.withOpacity(0.3),
-                          width: 1,
+                    Stack(
+                      children: [
+                        Container(
+                          height: MediaQuery.sizeOf(context).height * 0.25,
+                          width: MediaQuery.of(context).size.width,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            border: Border.all(
+                              color: AppColors.secondary_color.withOpacity(0.3),
+                              width: 1,
+                            ),
+                            // borderRadius:
+                            //     BorderRadius.all(Radius.circular(8.0)),
+                          ),
+                          child: GoogleMap(
+                            initialCameraPosition: _initialPosition,
+                            mapType: MapType.normal,
+                            onMapCreated: _onMapCreated,
+                            zoomGesturesEnabled: true,
+                            scrollGesturesEnabled: true,
+                            compassEnabled: true,
+                            rotateGesturesEnabled: true,
+                            mapToolbarEnabled: true,
+                            tiltGesturesEnabled: true,
+                            gestureRecognizers:
+                                <Factory<OneSequenceGestureRecognizer>>[
+                              new Factory<OneSequenceGestureRecognizer>(
+                                () => new EagerGestureRecognizer(),
+                              ),
+                            ].toSet(),
+                            zoomControlsEnabled:
+                                false, // Disable default zoom controls
+                            markers: marker != null ? {marker!} : {},
+                            onTap: (LatLng position) {
+                              setState(() {
+                                marker = Marker(
+                                  markerId: MarkerId('selected-location'),
+                                  position: position,
+                                  draggable: true,
+                                  onDragEnd: _onMarkerDragEnd,
+                                );
+                                _updateLocationDetails(
+                                    position.latitude, position.longitude);
+                              });
+                            },
+                          ),
                         ),
-                        // borderRadius:
-                        //     BorderRadius.all(Radius.circular(8.0)),
-                      ),
-                      child: GoogleMap(
-                        initialCameraPosition: _initialPosition,
-                        mapType: MapType.normal,
-                        onMapCreated: _onMapCreated,
-                        zoomGesturesEnabled: true,
-                        scrollGesturesEnabled: true,
-                        compassEnabled: true,
-                        rotateGesturesEnabled: true,
-                        mapToolbarEnabled: true,
-                        tiltGesturesEnabled: true,
-                        gestureRecognizers:
-                            <Factory<OneSequenceGestureRecognizer>>[
-                          new Factory<OneSequenceGestureRecognizer>(
-                            () => new EagerGestureRecognizer(),
+                        Positioned(
+                          top: 10,
+                          right: 10,
+                          child: Column(
+                            children: [
+                              FloatingActionButton(
+                                backgroundColor: AppColors.secondary_color,
+                                onPressed: () {
+                                  _zoomIn();
+                                },
+                                child: Icon(
+                                  Icons.zoom_in,
+                                  color: Colors.white,
+                                ),
+                                mini: true,
+                              ),
+                              SizedBox(height: 10),
+                              FloatingActionButton(
+                                backgroundColor: AppColors.secondary_color,
+                                onPressed: () {
+                                  _zoomOut();
+                                },
+                                child: Icon(
+                                  Icons.zoom_out,
+                                  color: Colors.white,
+                                ),
+                                mini: true,
+                              ),
+                            ],
                           ),
-                        ].toSet(),
-                        zoomControlsEnabled:
-                            false, // Disable default zoom controls
-                        markers: marker != null ? {marker!} : {},
-                        onTap: (LatLng position) {
-                          setState(() {
-                            marker = Marker(
-                              markerId: MarkerId('selected-location'),
-                              position: position,
-                              draggable: true,
-                              onDragEnd: _onMarkerDragEnd,
-                            );
-                            _updateLocationDetails(
-                                position.latitude, position.longitude);
-                          });
-                        },
-                      ),
+                        ),
+                      ],
                     ),
-                    Positioned(
-                      top: 10,
-                      right: 10,
-                      child: Column(
-                        children: [
-                          FloatingActionButton(
-                            backgroundColor: AppColors.secondary_color,
-                            onPressed: () {
-                              _zoomIn();
-                            },
-                            child: Icon(
-                              Icons.zoom_in,
-                              color: Colors.white,
-                            ),
-                            mini: true,
-                          ),
-                          SizedBox(height: 10),
-                          FloatingActionButton(
-                            backgroundColor: AppColors.secondary_color,
-                            onPressed: () {
-                              _zoomOut();
-                            },
-                            child: Icon(
-                              Icons.zoom_out,
-                              color: Colors.white,
-                            ),
-                            mini: true,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
                     // Padding(
                     //  padding: const EdgeInsets.only(left: 8,right: 8),
                     //   child: Stack(
@@ -1907,28 +1899,35 @@ void showResubmissionLimitDialog(BuildContext context) {
                     //   ),
                     // ),
                     buildTextField(
-                        selectedCategory != "PG" ? 'Door Number' : "Door Number",
+                        selectedCategory != "PG"
+                            ? 'Door Number'
+                            : "Door Number",
                         'your door or flat number',
                         '*',
                         doorNoController,
                         doNotAllowSpecialChars: false),
-                    buildTextField('Street Name', 'your street name', '*', streetController,
+                    buildTextField('Street Name', 'your street name', '*',
+                        streetController,
                         doNotAllowSpecialChars: true),
-                    buildTextField('Locality / Area', 'your locality or neighborhood', '*', areaController,
+                    buildTextField('Locality / Area',
+                        'your locality or neighborhood', '*', areaController,
                         readOnly: false, doNotAllowSpecialChars: true),
                     buildTextField('City', 'your city', '*', cityController,
                         readOnly: true, doNotAllowSpecialChars: true),
                     buildTextField('State', 'your state', '*', stateController,
                         readOnly: true, doNotAllowSpecialChars: true),
-                    buildTextField('Country',  'your country','*', countryController,
+                    buildTextField(
+                        'Country', 'your country', '*', countryController,
                         readOnly: true, doNotAllowSpecialChars: true),
-                    buildTextField('Pincode',  '6-digit pincode','*', pincodeController,
-                        maxLength: 20,
+                    buildTextField(
+                        'Pincode', '6-digit pincode', '*', pincodeController,
+                        maxLength: 6,
                         keyboardType: TextInputType.number,
                         readOnly: false),
-                    buildTextField('Landmark', 'your landmark', '', landmarkController,
+                    buildTextField(
+                        'Landmark', 'your landmark', '', landmarkController,
                         doNotAllowSpecialChars: true),
-                       SizedBox(height: 70),
+                    SizedBox(height: 70),
                   ],
                 ),
               ),
@@ -1938,7 +1937,6 @@ void showResubmissionLimitDialog(BuildContext context) {
       ),
     );
   }
-
 
   Widget buildTextField(
       String label, label1, String mandatory, TextEditingController controller,
@@ -1953,10 +1951,7 @@ void showResubmissionLimitDialog(BuildContext context) {
         children: [
           Row(
             children: [
-              Text(
-                label,
-                style: AppTextStyles.inputForm
-              ),
+              Text(label, style: AppTextStyles.inputForm),
               Text(
                 mandatory,
                 style: GoogleFonts.nunito(
@@ -1976,12 +1971,120 @@ void showResubmissionLimitDialog(BuildContext context) {
             maxLength: maxLength,
             readOnly: readOnly,
             doNotAllowSpecialChars: doNotAllowSpecialChars,
+            onTap: () async {
+              if(readOnly) {
+                 showModalBottomSheet(
+                                  context: context,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(20)),
+                                  ),
+                                  backgroundColor: Colors.white,
+                                  builder: (BuildContext context) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        color: Colors.white,
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                SizedBox(
+                                                  height: 5.59,
+                                                ),
+                                                Container(
+                                                  width: 54,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors
+                                                          .textfield_color,
+                                                      border: Border(),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              25)),
+                                                ),
+                                                SizedBox(
+                                                  height: 20,
+                                                ),
+                                                Text('Please note',
+                                                    textAlign: TextAlign.center,
+                                                    style: GoogleFonts.nunito(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 20.px,
+                                                        color: Colors.black)),
+                                                SizedBox(
+                                                  height: 8,
+                                                ),
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 7, right: 7),
+                                                  child: Text(
+                                                      "Click ‘Use My Current Location’ or use the search bar to fill your property address.",
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: GoogleFonts.nunito(
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          fontSize: 14.px,
+                                                          color: Colors.black)),
+                                                ),
+                                                SizedBox(
+                                                  height: 15,
+                                                ),
+                                                InkWell(
+                                                  onTap: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: Container(
+                                                    width: 110,
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            horizontal: 20,
+                                                            vertical: 8),
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                                    12.0)),
+                                                    child: Center(
+                                                      child: Text(
+                                                        'Got it',
+                                                        style:
+                                                            GoogleFonts.nunito(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontSize: 20.px,
+                                                                color: Colors
+                                                                    .white),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  height: 20,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+              }
+            }
           ),
         ],
       ),
     );
   }
-
 
   Future<void> showRememberList() async {
     await WebService.getRememberList().then((value) {
@@ -2201,25 +2304,29 @@ void showResubmissionLimitDialog(BuildContext context) {
       ),
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: searchController,
-        googleAPIKey:AppConstants().googleMapApk,
+        googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
-            hintText: "Search your location",
-            filled: true,
-            fillColor: Color.fromRGBO(217, 217, 217, 0.2),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14.0),
-              borderSide: BorderSide(color: Color.fromRGBO(217, 217, 217, 0.2)),
-            ),
-            enabledBorder: InputBorder.none,
-            focusedBorder: InputBorder.none,
-            contentPadding: EdgeInsets.symmetric(
-                vertical: MediaQuery.sizeOf(context).height * 0.015,
-                horizontal: MediaQuery.sizeOf(context).width * 0.03),
-            suffixIcon: Icon(Icons.search,color: Color(0XFF0024A5),),
-            ),
-            boxDecoration: BoxDecoration(
-        border: Border.all(color: Color(0XFFC7D5FF)),
-        borderRadius: BorderRadius.circular(4),),
+          hintText: "Search your location",
+          filled: true,
+          fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(14.0),
+            borderSide: BorderSide(color: Color.fromRGBO(217, 217, 217, 0.2)),
+          ),
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          contentPadding: EdgeInsets.symmetric(
+              vertical: MediaQuery.sizeOf(context).height * 0.015,
+              horizontal: MediaQuery.sizeOf(context).width * 0.03),
+          suffixIcon: Icon(
+            Icons.search,
+            color: Color(0XFF0024A5),
+          ),
+        ),
+        boxDecoration: BoxDecoration(
+          border: Border.all(color: Color(0XFFC7D5FF)),
+          borderRadius: BorderRadius.circular(4),
+        ),
         debounceTime: 800,
         countries: ["in", "QA"],
         isLatLngRequired: true,
@@ -2252,7 +2359,7 @@ void showResubmissionLimitDialog(BuildContext context) {
           _focusNode.unfocus();
           // KeyboardUtil.hideKeyboard(context);
         },
-         showError: true,
+        showError: true,
         containerHorizontalPadding: 0,
         itemBuilder: (context, index, Prediction prediction) {
           return Container(

@@ -6,7 +6,8 @@ import 'package:who_we/view/bottom_modals/submittedModel.dart';
 
 class AgreeBottomModel extends StatefulWidget {
   VoidCallback postVerification;
-  AgreeBottomModel({super.key, required this.postVerification});
+  bool isResubmit;
+  AgreeBottomModel({super.key, required this.postVerification,required this.isResubmit});
 
   @override
   State<AgreeBottomModel> createState() => _AgreeBottomModelState();
@@ -27,6 +28,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
         ),
         builder: (BuildContext context) {
           return SubmittedModel(
+            isResubmit: widget.isResubmit,
             userType: 1,
             isVerify: true,
           );
@@ -64,12 +66,15 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                 height: 20,
               ),
 
-              Text('Do you want to share these details with the property owner?',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 20.px,
-                      color: Colors.black)),
+              Padding(
+                padding: const EdgeInsets.only(left: 25,right: 25),
+                child: Text('Do you want to share these details with the property owner?',
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 18.px,
+                        color: Colors.black)),
+              ),
               // SizedBox(
               //   height: 5,
               // ),

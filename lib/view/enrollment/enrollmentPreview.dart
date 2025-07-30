@@ -339,8 +339,8 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                             decoration: BoxDecoration(),
                             child: CachedNetworkImage(
           fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
+          width: 75,
+          height: 73,
           imageUrl:
               "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
           errorWidget: (context, url, error) =>     CircleAvatar(
@@ -488,7 +488,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         widget.enrollmentData.verification!.noOfOccupantsKids !=
                             0)
                       NewPreviewField(
-                        title: 'Children',
+                        title: 'No.of Children',
                         value:
                             "${widget.enrollmentData.verification!.noOfOccupantsKids}",
                       ),

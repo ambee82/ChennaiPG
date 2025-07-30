@@ -75,7 +75,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
     'Bachelor',
     'Female Tenant'
   ];
-  final List<String> dietList = ['Vegetarian', 'Non-Vegetarian', 'No Preference'];
+  final List<String> dietList = [
+    'Vegetarian',
+    'Non-Vegetarian',
+    'No Preference'
+  ];
   final List<String> vehicleList = ['Two-wheeler', 'Four-wheeler'];
   final List<String> genderList = ['Male', 'Female'];
 
@@ -228,7 +232,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
         _isPG = widget.category == "PG" ?? false;
         roomCategoryTypes =
             roomCategoryMaps.map((map) => TenantType.fromJson(map)).toList();
-       Logger().d('roomCategoryTypes ${roomCategoryTypes.length}');
+        Logger().d('roomCategoryTypes ${roomCategoryTypes.length}');
         prefferedgenderTypes =
             genderMaps.map((map) => TenantType.fromJson(map)).toList();
       });
@@ -359,6 +363,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
         ),
         builder: (BuildContext context) {
           return AgreeBottomModel(
+            isResubmit: widget.isResubmit!,
             postVerification: () {
               addVerification();
             },
@@ -382,6 +387,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
           return SubmittedModel(
             userType: 1,
             isVerify: true,
+            isResubmit: widget.isResubmit!,
           );
         });
   }
@@ -389,11 +395,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "1st Attempt\nNote: This is your 1st attempt.Please review all details carefully before submitting.You have 2 attempts remaining.After 3 failed attempts, the verification will be automatically rejected.";
+        return "${resubmitCount} /3 \nNote: This is your 1st attempt.Please review all details carefully before submitting.You have 2 attempts remaining.";
       case 2:
-        return "2nd Attempt\nNote: This is your 2nd attempt.Make sure everything is accurate before submitting.You have 1 final attempt left.After 3 failed attempts, the verification will be automatically rejected.";
+        return "${resubmitCount} /3\nNote: This is your 2nd attempt.Make sure everything is accurate before submitting.You have 1 final attempt left.";
       case 3:
-        return "3rd Attempt (Final)\nNote: This is your final attempt.Ensure all details are correct before submitting.If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
+        return "${resubmitCount} /3\nNote: This is your final attempt.Ensure all details are correct before submitting.If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.
     }
@@ -862,19 +868,24 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                                                               true,
                                                                           physics:
                                                                               const NeverScrollableScrollPhysics(),
-                                                                          itemCount: widget.propertyroomCategry?.length ?? roomCategoryTypes.length,
+                                                                          itemCount:
+                                                                              widget.propertyroomCategry?.length ?? roomCategoryTypes.length,
                                                                           itemBuilder:
                                                                               (context, index) {
-                                                                            dynamic item;
-    if (widget.propertyroomCategry != null) {
-      if (widget.propertyroomCategry![index] is String) {
-        item = TenantType(name: widget.propertyroomCategry![index], id: 0);
-      }
-    } else {
-      item = roomCategoryTypes[index];
-    }
+                                                                            dynamic
+                                                                                item;
+                                                                            if (widget.propertyroomCategry !=
+                                                                                null) {
+                                                                              if (widget.propertyroomCategry![index] is String) {
+                                                                                item = TenantType(name: widget.propertyroomCategry![index], id: 0);
+                                                                              }
+                                                                            } else {
+                                                                              item = roomCategoryTypes[index];
+                                                                            }
 
-    final itemName = item is TenantType ? item.name : item.toString();
+                                                                            final itemName = item is TenantType
+                                                                                ? item.name
+                                                                                : item.toString();
                                                                             final isChecked =
                                                                                 selectedRoomCategories.contains(itemName);
 
@@ -1114,7 +1125,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                         vertical: 10.0),
                                     child: _buildCounterWidget(
                                       isResubmit: widget.isResubmit,
-                                      title: 'Children',
+                                      title: 'No.of Children',
                                       count: kidsCount,
                                       onIncrement: () {
                                         setState(() {
@@ -1495,13 +1506,19 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 ),
                               if (widget.isResubmit != null &&
                                   widget.isResubmit!)
-                                Text('Answer Query',
-                                    style: GoogleFonts.nunito(
-                                        fontWeight: FontWeight.w500,
-                                        fontSize: 14.px,
-                                        color: widget.isHighlight!
-                                            ? Colors.black
-                                            : Colors.black.withOpacity(.5))),
+                                Row(
+                                  children: [
+                                    Text('Answer Query',
+                                        style: GoogleFonts.nunito(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 14.px,
+                                            color: widget.isHighlight!
+                                                ? Colors.black
+                                                : Colors.black
+                                                    .withOpacity(.5))),
+                                    Text('*', style: AppTextStyles.isMandatory),
+                                  ],
+                                ),
                               if (widget.isResubmit != null &&
                                   widget.isResubmit!)
                                 SizedBox(
@@ -1523,9 +1540,10 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                           });
                                         },
                                         inputFormatters: [
-                                           FilteringTextInputFormatter.allow(
-    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
-  ),
+                                          FilteringTextInputFormatter.allow(
+                                            RegExp(
+                                                r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+                                          ),
                                         ],
                                         decoration: InputDecoration(
                                           fillColor: Colors.white,
@@ -1560,9 +1578,124 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 Padding(
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 10),
-                                  child: Text(
-                                      "${_getResubmitMessage(widget.resubmitCount)}",
-                                      style: AppTextStyles.inputForm),
+                                  child: Row(
+                                    children: [
+                                      Flexible(
+                                        child: Text(
+                                            "${_getResubmitMessage(widget.resubmitCount)}",
+                                            style: AppTextStyles.inputForm),
+                                      ),
+                                          GestureDetector(
+                                            onTap: () {
+                                                               showModalBottomSheet(
+                                  context: context,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(20)),
+                                  ),
+                                  backgroundColor: Colors.white,
+                                  builder: (BuildContext context) {
+                                    return Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        color: Colors.white,
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Column(
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                SizedBox(
+                                                  height: 5.59,
+                                                ),
+                                                Container(
+                                                  width: 54,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                      color: AppColors
+                                                          .textfield_color,
+                                                      border: Border(),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              25)),
+                                                ),
+                                                SizedBox(
+                                                  height: 20,
+                                                ),
+                                                Text('Please note',
+                                                    textAlign: TextAlign.center,
+                                                    style: GoogleFonts.nunito(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        fontSize: 20.px,
+                                                        color: Colors.black)),
+                                                SizedBox(
+                                                  height: 8,
+                                                ),
+                                                Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 7, right: 7),
+                                                  child: Text(
+                                                      "You can send up to 3 queries per request. After the third, the system will automatically reject the request.",
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                      style: GoogleFonts.nunito(
+                                                          fontWeight:
+                                                              FontWeight.w500,
+                                                          fontSize: 14.px,
+                                                          color: Colors.black)),
+                                                ),
+                                                SizedBox(
+                                                  height: 15,
+                                                ),
+                                                InkWell(
+                                                  onTap: () {
+                                                    Navigator.pop(context);
+                                                  },
+                                                  child: Container(
+                                                    width: 110,
+                                                    padding:
+                                                        EdgeInsets.symmetric(
+                                                            horizontal: 20,
+                                                            vertical: 8),
+                                                    decoration: BoxDecoration(
+                                                        color: AppColors
+                                                            .secondary_color,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(
+                                                                    12.0)),
+                                                    child: Center(
+                                                      child: Text(
+                                                        'Got it',
+                                                        style:
+                                                            GoogleFonts.nunito(
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                fontSize: 20.px,
+                                                                color: Colors
+                                                                    .white),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(
+                                                  height: 20,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                );
+                                            },
+                                            child: Icon(Icons.info, color: AppColors.secondary_color,)),
+                                    ],
+                                  ),
                                 ),
                               SizedBox(
                                 height: 20,
@@ -1633,12 +1766,13 @@ class _VerifyPreviewState extends State<VerifyPreview>
                               } else if (_isPG && gender == "") {
                                 SnackBarUtils.showErrorSnackBar(
                                     context, "Please select the gender");
-                              } else if(widget.isResubmit! && rejectReason == ""){
-                              // if (rejectReason == "") {
-                                 SnackBarUtils.showErrorSnackBar(
-                                    context, "Enter the reson for Query");
-                              
-                             // }
+                              } else if (widget.isResubmit! &&
+                                  rejectReason == "") {
+                                // if (rejectReason == "") {
+                                SnackBarUtils.showErrorSnackBar(
+                                    context, "Enter the reason for Query");
+
+                                // }
                               } else {
                                 _agreeBottomModel(context);
                               }
@@ -1722,7 +1856,7 @@ class _VerifyPreviewState extends State<VerifyPreview>
                     ? Center(
                         child: SizedBox.shrink(),
                       )
-                    : 
+                    :
                     // CachedNetworkImage(
                     //     imageUrl:
                     //         "${profile!.data!.userdetails!.profileImages!}",
@@ -1733,17 +1867,18 @@ class _VerifyPreviewState extends State<VerifyPreview>
                     //     ),
                     //   ),
                     CachedNetworkImage(
-          fit: BoxFit.cover,
-          width: 73,
-          height: 73,
-          imageUrl:
-              "${profile!.data!.userdetails!.profileImages!}?v=${DateTime.now().millisecondsSinceEpoch}",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                                radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
-        ),
+                        fit: BoxFit.cover,
+                        width: 73,
+                        height: 73,
+                        imageUrl:
+                            "${profile!.data!.userdetails!.profileImages!}?v=${DateTime.now().millisecondsSinceEpoch}",
+                        errorWidget: (context, url, error) => CircleAvatar(
+                            radius: 58,
+                            //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                            backgroundImage:
+                                AssetImage('assets/guest_profile.png')
+                                    as ImageProvider),
+                      ),
               ),
             ),
           ),

@@ -451,7 +451,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    'Query raised by team',
+                                    'Query raised by hovee team',
                                     style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 10,
@@ -885,7 +885,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             children: [
                               Flexible(
                                 child: Text(
-                                  'Click ‘Go Live’ to make this property visible to the public.',
+                                  'Do you want to make this property visible to tenants?',
                                   style: GoogleFonts.nunito(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 10,
@@ -1605,7 +1605,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
       if (propertyTenantsListModel.details.length > 0)
         showListOfTenantsBottomSheet(propertyTenantsListModel.details);
       else
-        SnackBarUtils.showErrorSnackBar(context, 'Tenant details not available');
+        SnackBarUtils.showErrorSnackBar(context, 'No tenants at this time');
       //});
     });
   }
