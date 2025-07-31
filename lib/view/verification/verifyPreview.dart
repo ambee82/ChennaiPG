@@ -395,11 +395,11 @@ class _VerifyPreviewState extends State<VerifyPreview>
   String _getResubmitMessage(int resubmitCount) {
     switch (resubmitCount) {
       case 1:
-        return "${resubmitCount} /3 \nNote: This is your 1st attempt.Please review all details carefully before submitting.You have 2 attempts remaining.";
+        return "${resubmitCount} /3 Attempts \nNote: You can send up to 3 queries per request. After the third, the system will automatically reject the request.";
       case 2:
-        return "${resubmitCount} /3\nNote: This is your 2nd attempt.Make sure everything is accurate before submitting.You have 1 final attempt left.";
+        return "${resubmitCount} /3 Attempts\nNote: You can send up to 3 queries per request. After the third, the system will automatically reject the request.";
       case 3:
-        return "${resubmitCount} /3\nNote: This is your final attempt.Ensure all details are correct before submitting.If the Owner rejects this response, you will not be able to proceed with this property, and the verification will be automatically closed.";
+        return "${resubmitCount} /3 Attempts\nNote: You can send up to 3 queries per request. After the third, the system will automatically reject the request.";
       default:
         return ""; // Default message if resubmitCount is not 2, 3, or 4.
     }
@@ -1578,123 +1578,10 @@ class _VerifyPreviewState extends State<VerifyPreview>
                                 Padding(
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 10),
-                                  child: Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                            "${_getResubmitMessage(widget.resubmitCount)}",
-                                            style: AppTextStyles.inputForm),
-                                      ),
-                                          GestureDetector(
-                                            onTap: () {
-                                                               showModalBottomSheet(
-                                  context: context,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.vertical(
-                                        top: Radius.circular(20)),
-                                  ),
-                                  backgroundColor: Colors.white,
-                                  builder: (BuildContext context) {
-                                    return Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Container(
-                                        color: Colors.white,
-                                        child: Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            Column(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                SizedBox(
-                                                  height: 5.59,
-                                                ),
-                                                Container(
-                                                  width: 54,
-                                                  height: 10,
-                                                  decoration: BoxDecoration(
-                                                      color: AppColors
-                                                          .textfield_color,
-                                                      border: Border(),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              25)),
-                                                ),
-                                                SizedBox(
-                                                  height: 20,
-                                                ),
-                                                Text('Please note',
-                                                    textAlign: TextAlign.center,
-                                                    style: GoogleFonts.nunito(
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                        fontSize: 20.px,
-                                                        color: Colors.black)),
-                                                SizedBox(
-                                                  height: 8,
-                                                ),
-                                                Padding(
-                                                  padding:
-                                                      const EdgeInsets.only(
-                                                          left: 7, right: 7),
-                                                  child: Text(
-                                                      "You can send up to 3 queries per request. After the third, the system will automatically reject the request.",
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                      style: GoogleFonts.nunito(
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          fontSize: 14.px,
-                                                          color: Colors.black)),
-                                                ),
-                                                SizedBox(
-                                                  height: 15,
-                                                ),
-                                                InkWell(
-                                                  onTap: () {
-                                                    Navigator.pop(context);
-                                                  },
-                                                  child: Container(
-                                                    width: 110,
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                            horizontal: 20,
-                                                            vertical: 8),
-                                                    decoration: BoxDecoration(
-                                                        color: AppColors
-                                                            .secondary_color,
-                                                        borderRadius:
-                                                            BorderRadius
-                                                                .circular(
-                                                                    12.0)),
-                                                    child: Center(
-                                                      child: Text(
-                                                        'Got it',
-                                                        style:
-                                                            GoogleFonts.nunito(
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                fontSize: 20.px,
-                                                                color: Colors
-                                                                    .white),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                                SizedBox(
-                                                  height: 20,
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                                            },
-                                            child: Icon(Icons.info, color: AppColors.secondary_color,)),
-                                    ],
+                                  child: Flexible(
+                                    child: Text(
+                                        "${_getResubmitMessage(widget.resubmitCount)}",
+                                        style: AppTextStyles.inputForm),
                                   ),
                                 ),
                               SizedBox(

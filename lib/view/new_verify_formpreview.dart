@@ -1120,8 +1120,8 @@ class _SubmittedModelState extends State<SubmittedModel> {
             ),
             Text(
                 widget.type == 0
-                    ? 'Verification request accepted.'
-                    : 'Verification request rejected.',
+                    ? 'Tenancy request accepted.'
+                    : 'Tenancy request rejected.',
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
                     fontSize: 20.px,

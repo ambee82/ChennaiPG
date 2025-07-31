@@ -3707,20 +3707,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                               ],
                             ),
                           ),
-                        // SizedBox(
-                        //   height: 10,
-                        // ),
-                        // Padding(
-                        //   padding: EdgeInsets.only(left: 12),
-                        //   child: Text(
-                        //     'Location',
-                        //     style: GoogleFonts.nunito(
-                        //         fontSize: 16.0, fontWeight: FontWeight.w600),
-                        //   ),
-                        // ),
-                        // SizedBox(
-                        //   height: 10,
-                        // ),
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 10),
                           child: Container(
@@ -3728,10 +3714,6 @@ class _PropertyDetailsState extends State<PropertyDetails>
                             width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
                                 color: Colors.white,
-                                // border: Border.all(
-                                //     color:
-                                //         AppColors.secondary_color.withOpacity(0.3),
-                                //     width: 3),
                                 borderRadius:
                                     BorderRadius.all(Radius.circular(0))),
                             child: ClipRRect(
@@ -3750,7 +3732,10 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                         1,
                                 compassEnabled: true,
                                 rotateGesturesEnabled: true,
-                                mapToolbarEnabled: true,
+                                mapToolbarEnabled: propertyDetail!.propertyVerifications.isNotEmpty &&
+                            propertyDetail!
+                                    .propertyVerifications.first.status ==
+                                1 ? true : false,
                                 tiltGesturesEnabled: true,
                                 gestureRecognizers: propertyDetail!
                                             .propertyVerifications.isNotEmpty &&
@@ -3763,24 +3748,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                         ),
                                       }
                                     : <Factory<OneSequenceGestureRecognizer>>{},
-                                // gestureRecognizers:
-                                //     <Factory<OneSequenceGestureRecognizer>>[
-                                //   new Factory<OneSequenceGestureRecognizer>(
-                                //     () => new EagerGestureRecognizer(),
-                                //   ),
-                                // ].toSet(),
                                 zoomControlsEnabled: false,
-                                // onTap: (LatLng position) {
-                                //   setState(() {
-                                //     marker = Marker(
-                                //       markerId: MarkerId('selected-location'),
-                                //       position: position,
-                                //       draggable: true,
-                                //       onDragEnd:_onMarkerDragEnd,
-                                //     );
-                                //     _updateLocationDetails(position.latitude,position.longitude);
-                                //   });
-                                // },
                               ),
                             ),
                           ),

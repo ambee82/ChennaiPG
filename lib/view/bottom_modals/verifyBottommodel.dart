@@ -88,7 +88,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
               SizedBox(
                 height: 15,
               ),
-              CustomButtons(
+              CustomButton(
                   title: "Continue",
                   buttonTypeOutline: false,
                   borderPriColor: false,

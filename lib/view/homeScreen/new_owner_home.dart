@@ -1119,7 +1119,7 @@ class SampleHeader extends StatelessWidget {
                     ),
                     Center(
                       child: Text(
-                        '+ Add Property',
+                        '+ Post Property',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 20,

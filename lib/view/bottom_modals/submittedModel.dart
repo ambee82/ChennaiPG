@@ -64,9 +64,9 @@ class SubmittedModel extends StatelessWidget {
               height: 20,
             ),
             Text(
-               isResubmit
-      ? "Query Sent Successfully"
-      : 
+      //          isResubmit
+      // ? "Query responsed Successfully"
+      // : 
               !isVerify
                   ?
               "Enrollment Submitted!"
@@ -122,9 +122,9 @@ class SubmittedModel extends StatelessWidget {
                   width: MediaQuery.of(context).size.width * .8,
                   child: Text(
                     //'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
-                   isResubmit
-      ? "Your message has been shared with the other party. You’ll be notified when they respond."
-      : 
+      //              isResubmit
+      // ? "Your message has been shared with the other party. You’ll be notified when they respond."
+      // : 
                    !isVerify
                   ?  userType == 1
                         ? "We’ll notify you once the owner reviews your request."

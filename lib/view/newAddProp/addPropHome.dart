@@ -388,7 +388,7 @@ class SubmittedModel extends StatelessWidget {
                         //color: Colors.amber,
                         width: MediaQuery.of(context).size.width* 0.9,
                         child: Text(
-                            ' Note : Your property has been submitted successfully! Our team will verify your property details within 4–5 working days. We’ll keep you posted.',
+                            'Your property has been submitted successfully! Our team will verify your property details within 4–5 working days. We’ll keep you posted.',
                             textAlign: TextAlign.center,
                             overflow: TextOverflow.ellipsis,
                                       maxLines: 4,

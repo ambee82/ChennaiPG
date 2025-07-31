@@ -3383,7 +3383,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
             Text(
                 widget.type == 0
                     ? 'Tenancy Request Accepted'
-                    : 'Verification request rejected.',
+                    : 'Tenancy Request Rejected.',
                 style: AppTextStyles.submissionMessage),
             SizedBox(
               height: 10,
@@ -3463,7 +3463,7 @@ class RejectConfirmationModal extends StatelessWidget {
           //   height: 10,
           // ),
           Text(
-            'Do you want to send a query or reject this tenancy request? You can send up to 3 queries per request?',
+            'Do you want to send a query or reject this tenancy request? You can send up to 3 queries per request.',
             textAlign: TextAlign.center,
             style: AppTextStyles.heading18,
           ),

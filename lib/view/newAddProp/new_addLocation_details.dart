@@ -1721,6 +1721,7 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
                       end: Alignment.bottomRight),
                 ),
                 child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     SaveLaterContainer(
                       onTapped: showRememberList,

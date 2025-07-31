@@ -39,6 +39,9 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
   String? selectedCategory;
 
   bool isChecked = false;
+
+   List<String> allowedImageTypes = ['jpg', 'jpeg', 'png'];
+ int maxFileSizeBytes = 1 * 1024 * 1024; // 5MB
   @override
   void initState() {
     super.initState();
@@ -141,15 +144,56 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
 
     if (pickedFiles != null) {
       for (var pickedFile in pickedFiles) {
-        File? image = File(pickedFile.path);
-        // image = await WebService().cropImage(image.path);
-        if (images.length < 10)
-          setState(() {
-            images.add(image);
-          });
+        // File? image = File(pickedFile.path);
+        // // image = await WebService().cropImage(image.path);
+        // if (images.length < 10)
+        //   setState(() {
+        //     images.add(image);
+        //   });
+         await _validateAndAddImage(pickedFile);
       }
     }
   }
+
+  Future<void> _validateAndAddImage(XFile pickedFile, {bool isPanorama = false}) async {
+  try {
+    // Check file type
+    final extension = pickedFile.path.split('.').last.toLowerCase();
+    if (!allowedImageTypes.contains(extension)) {
+      SnackBarUtils.showErrorSnackBar(context, "Only JPG, JPEG, and PNG files are allowed");
+      return;
+    }
+
+    // Check file size
+    final file = File(pickedFile.path);
+    final fileSize = await file.length();
+    if (fileSize > maxFileSizeBytes) {
+      SnackBarUtils.showErrorSnackBar(context, "Image size exceeds 5MB limit");
+      return;
+    }
+
+    // If all checks pass, add the image
+    if (isPanorama) {
+      if (panorama_images.length < 10) {
+        setState(() {
+          panorama_images.add(file);
+        });
+      } else {
+        SnackBarUtils.showErrorSnackBar(context, "Maximum 10 panorama images allowed");
+      }
+    } else {
+      if (images.length < 10) {
+        setState(() {
+          images.add(file);
+        });
+      } else {
+        SnackBarUtils.showErrorSnackBar(context, "Maximum 10 images allowed");
+      }
+    }
+  } catch (e) {
+    SnackBarUtils.showErrorSnackBar(context, "Error processing image: ${e.toString()}");
+  }
+}
 
   void _openImage(BuildContext context, int index) {
     showDialog(
@@ -177,42 +221,57 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
   //   );
   // }
 
+  // Future<void> _getImagesFromCamera() async {
+  //   List<XFile>? pickedFiles = [];
+  //   // while (pickedFiles.length < 3) {
+  //   XFile? pickedFile =
+  //       await _picker.pickImage(source: ImageSource.camera, imageQuality: 50);
+  //   if (pickedFile != null) {
+  //     pickedFiles.add(pickedFile);
+  //   }
+  //   //  else {
+  //   //   break; // If user cancels, exit the loop
+  //   // }
+  //   // }
+
+  //   if (pickedFiles.isNotEmpty) {
+  //     for (var pickedFile in pickedFiles) {
+  //       File? image = File(pickedFile.path);
+  //       // image = await WebService().cropImage(image.path);
+  //       if (images.length < 10)
+  //         setState(() {
+  //           images.add(image);
+  //         });
+  //     }
+  //   }
+  // }
+
   Future<void> _getImagesFromCamera() async {
-    List<XFile>? pickedFiles = [];
-    // while (pickedFiles.length < 3) {
-    XFile? pickedFile =
-        await _picker.pickImage(source: ImageSource.camera, imageQuality: 50);
-    if (pickedFile != null) {
-      pickedFiles.add(pickedFile);
-    }
-    //  else {
-    //   break; // If user cancels, exit the loop
-    // }
-    // }
-
-    if (pickedFiles.isNotEmpty) {
-      for (var pickedFile in pickedFiles) {
-        File? image = File(pickedFile.path);
-        // image = await WebService().cropImage(image.path);
-        if (images.length < 10)
-          setState(() {
-            images.add(image);
-          });
-      }
-    }
+  List<XFile>? pickedFiles = [];
+  XFile? pickedFile = await _picker.pickImage(source: ImageSource.camera, imageQuality: 50);
+  if (pickedFile != null) {
+    await _validateAndAddImage(pickedFile);
   }
+}
 
-  Future<void> _pick360Image() async {
-    final pickedFile =
-        await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      final File file = File(pickedFile.path);
-
-      setState(() {
-        panorama_images.add(file);
-      });
-    }
+Future<void> _pick360Image() async {
+  final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
+  if (pickedFile != null) {
+    await _validateAndAddImage(pickedFile, isPanorama: true);
   }
+}
+
+  // Future<void> _pick360Image() async {
+  //   final pickedFile =
+  //       await ImagePicker().pickImage(source: ImageSource.gallery);
+  //   if (pickedFile != null) {
+  //     final File file = File(pickedFile.path);
+
+  //     setState(() {
+  //       panorama_images.add(file);
+  //     });
+  //   }
+  // }
 
   void _getImageSource(BuildContext context) {
     showModalBottomSheet(
@@ -268,35 +327,72 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
     });
   }
 
-  Future<int> uploadImage() async {
-    int returnValue = 0;
-    print("getting the picture upload");
+  // Future<int> uploadImage() async {
+  //   int returnValue = 0;
+  //   print("getting the picture upload");
 
-    if (images.isEmpty) {
-      // ToastUtil.show("Please add some images", 0);
-      SnackBarUtils.showErrorSnackBar(context, "Please upload property images");
-      setState(() {
-        returnValue = 0;
-      });
-    } else {
-      print("getting the picture upload==>${propertyId}");
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-      int? propertyid = await prefs.getInt('property_id');
+  //   if (images.isEmpty) {
+  //     // ToastUtil.show("Please add some images", 0);
+  //     SnackBarUtils.showErrorSnackBar(context, "Please upload property images");
+  //     setState(() {
+  //       returnValue = 0;
+  //     });
+  //   } else {
+  //     print("getting the picture upload==>${propertyId}");
+  //     SharedPreferences prefs = await SharedPreferences.getInstance();
+  //     int? propertyid = await prefs.getInt('property_id');
 
-      await WebService.addPropertyMedia(images, panorama_images, propertyid!,
-              isChecked, widget.isresubmit ?? false, reSubmityCommands.text)
-          .then((value) {
-        setState(() {
-          returnValue = value.statuscode;
-          images.clear();
-        });
+  //     await WebService.addPropertyMedia(images, panorama_images, propertyid!,
+  //             isChecked, widget.isresubmit ?? false, reSubmityCommands.text)
+  //         .then((value) {
+  //       setState(() {
+  //         returnValue = value.statuscode;
+  //         images.clear();
+  //       });
 
-        return returnValue;
-      });
-    }
-    return returnValue;
+  //       return returnValue;
+  //     });
+  //   }
+  //   return returnValue;
+  // }
+
+
+Future<int> uploadImage() async {
+  int returnValue = 0;
+  
+  if (images.isEmpty) {
+    SnackBarUtils.showErrorSnackBar(context, "Please upload at least one property image");
+    return 0;
   }
 
+  // Check each image size again (in case something changed)
+  for (var image in images) {
+    final size = await image.length();
+    if (size > maxFileSizeBytes) {
+      SnackBarUtils.showErrorSnackBar(context, "One or more images exceed the 5MB limit");
+      return 0;
+    }
+  }
+
+  // Rest of your upload logic...
+  SharedPreferences prefs = await SharedPreferences.getInstance();
+  int? propertyid = await prefs.getInt('property_id');
+
+  return await WebService.addPropertyMedia(
+    images, 
+    panorama_images, 
+    propertyid!,
+    isChecked, 
+    widget.isresubmit ?? false, 
+    reSubmityCommands.text
+  ).then((value) {
+    setState(() {
+      returnValue = value.statuscode;
+      images.clear();
+    });
+    return returnValue;
+  });
+}
   @override
   Widget build(BuildContext context) {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
@@ -424,7 +520,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                             ),
                           ),
                            Text(
-                                  '(Max 10 images: .JPEG, .JPG, .PNG - 5MB limit each)',style: TextStyle(fontSize: 12) ,
+                                  '(Max 10 images: .JPEG, .JPG, .PNG - 1MB limit each)',style: TextStyle(fontSize: 12) ,
                                 )
                         ],
                       ),

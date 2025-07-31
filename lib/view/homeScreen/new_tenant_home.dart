@@ -4,9 +4,11 @@ import 'package:animated_text_kit/animated_text_kit.dart'
     show AnimatedTextController, AnimatedTextKit, TypewriterAnimatedText;
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
 
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -93,6 +95,52 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   final ScrollController _scrollController = ScrollController();
   double _scrollProgress = 0.0;
 
+  District? _selectedDistrict;
+  String? currentCity;
+  double? currentLat;
+  double? currentLong;
+
+  final List<District> _tamilNaduDistricts = [
+    District(name: "Ariyalur", latitude: 11.1404, longitude: 79.0745),
+    District(name: "Chengalpattu", latitude: 12.6819, longitude: 79.9888),
+    District(name: "Chennai", latitude: 13.0843, longitude: 80.2705),
+    District(name: "Coimbatore", latitude: 10.9974, longitude: 76.9589),
+    District(name: "Cuddalore", latitude: 11.7480, longitude: 79.7714),
+    District(name: "Dharmapuri", latitude: 12.1211, longitude: 78.1582),
+    District(name: "Dindigul", latitude: 10.3620, longitude: 77.9736),
+    District(name: "Erode", latitude: 11.3410, longitude: 77.7172),
+    District(name: "Kallakurichi", latitude: 11.7384, longitude: 78.9639),
+    District(name: "Kanchipuram", latitude: 12.8372, longitude: 79.7042),
+    District(name: "Kanyakumari", latitude: 8.0844, longitude: 77.5495),
+    District(name: "Karur", latitude: 10.9601, longitude: 78.0766),
+    District(name: "Krishnagiri", latitude: 12.5266, longitude: 78.2150),
+    District(name: "Madurai", latitude: 9.9252, longitude: 78.1198),
+    District(name: "Mayiladuthurai", latitude: 11.1018, longitude: 79.6526),
+    District(name: "Nagapattinam", latitude: 10.7672, longitude: 79.8449),
+    District(name: "Namakkal", latitude: 11.2194, longitude: 78.1678),
+    District(name: "Nilgiris", latitude: 11.4136, longitude: 76.7025),
+    District(name: "Perambalur", latitude: 11.2342, longitude: 78.8807),
+    District(name: "Pudukkottai", latitude: 10.3833, longitude: 78.8001),
+    District(name: "Ramanathapuram", latitude: 9.3639, longitude: 78.8395),
+    District(name: "Ranipet", latitude: 12.9487, longitude: 79.3190),
+    District(name: "Salem", latitude: 11.6643, longitude: 78.1460),
+    District(name: "Sivaganga", latitude: 9.8480, longitude: 78.4832),
+    District(name: "Tenkasi", latitude: 8.9564, longitude: 77.3152),
+    District(name: "Thanjavur", latitude: 10.7877, longitude: 79.1384),
+    District(name: "Theni", latitude: 10.0079, longitude: 77.4735),
+    District(name: "Thoothukudi", latitude: 8.7642, longitude: 78.1348),
+    District(name: "Tiruchirappalli", latitude: 10.7905, longitude: 78.7047),
+    District(name: "Tirunelveli", latitude: 8.7150, longitude: 77.7656),
+    District(name: "Tirupathur", latitude: 12.4950, longitude: 78.5678),
+    District(name: "Tiruppur", latitude: 11.1085, longitude: 77.3411),
+    District(name: "Tiruvallur", latitude: 13.1227, longitude: 79.9118),
+    District(name: "Tiruvannamalai", latitude: 12.2253, longitude: 79.0747),
+    District(name: "Tiruvarur", latitude: 10.7661, longitude: 79.6344),
+    District(name: "Vellore", latitude: 12.9236, longitude: 79.1331),
+    District(name: "Viluppuram", latitude: 11.9401, longitude: 79.4861),
+    District(name: "Virudhunagar", latitude: 9.5680, longitude: 77.9624),
+  ];
+  bool _isLoadingLocation = true;
   Future<int> fetchPostFav(int propertyId) async {
     final value = await WebService.postFavourite(propertyId);
     return value;
@@ -116,7 +164,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
       }
     });
     _initializeData();
-    // _getLocation();
+    _getCurrentLocation();
     super.initState();
   }
 
@@ -198,7 +246,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
       });
       await prefs.setString("verificationCount", jsonEncode(verificationCount));
       await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
-      prefs.setString("planName",Subname! );
+      prefs.setString("planName", Subname!);
     } catch (e) {
       Logger().e("=====€test==>${e}");
     }
@@ -281,6 +329,36 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   //   }
   // }
 
+  Future<void> _getCurrentLocation() async {
+    setState(() => _isLoadingLocation = true);
+    try {
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      setState(() {
+        currentLat = position.latitude;
+        currentLong = position.longitude;
+      });
+
+      await _getCityName(position.latitude, position.longitude);
+    } catch (e) {
+      print("Error getting location: $e");
+      // Fallback to Chennai if location can't be determined
+      setState(() {
+        currentLat = 13.0827;
+        currentLong = 80.2707;
+        currentCity = "Chennai";
+        _selectedDistrict = _tamilNaduDistricts.firstWhere(
+          (district) => district.name == "Chennai",
+          orElse: () => _tamilNaduDistricts[0],
+        );
+      });
+    } finally {
+      setState(() => _isLoadingLocation = false);
+    }
+  }
+
   Future<void> _getCityName(double latitude, double longitude) async {
     try {
       List<Placemark> placemarks =
@@ -288,12 +366,30 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks.first;
         setState(() {
-          cityName = place.locality;
+          currentCity = place.locality ??
+              place.subAdministrativeArea ??
+              place.administrativeArea;
+          Logger().e("currentCity====>${currentCity}");
+          // Try to match the city with our districts list
+          _selectedDistrict = _tamilNaduDistricts.firstWhere(
+            (district) => district.name == currentCity,
+            orElse: () => _tamilNaduDistricts.firstWhere(
+              (district) => district.name == "Chennai",
+              orElse: () => _tamilNaduDistricts[0],
+            ),
+          );
         });
-        print('City: $cityName');
       }
     } catch (e) {
       print(e);
+      // Fallback to Chennai if reverse geocoding fails
+      setState(() {
+        currentCity = "Chennai";
+        _selectedDistrict = _tamilNaduDistricts.firstWhere(
+          (district) => district.name == "Chennai",
+          orElse: () => _tamilNaduDistricts[0],
+        );
+      });
     }
   }
 
@@ -435,28 +531,6 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
   }
 
   Future<void> startChat(BuildContext context) async {
-    // User? user = FirebaseAuth.instance.currentUser;
-    // if (user == null) return;
-
-    // // Check if customer already has an active chat
-    // var existingChat =
-    //     await FirebaseFirestore.instance
-    //         .collection('chats')
-    //         .where('customerId', isEqualTo: user.uid)
-    //         .where('isActive', isEqualTo: true)
-    //         .limit(1)
-    //         .get();
-
-    // if (existingChat.docs.isNotEmpty) {
-    //   // Navigate to the existing chat instead of creating a new one
-    //   String existingChatId = existingChat.docs.first.id;
-    //   Navigator.push(
-    //     context,
-    //     MaterialPageRoute(builder: (_) => ChatScreen(chatId: existingChatId)),
-    //   );
-    //   return;
-    // }
-
     var agents = await FirebaseFirestore.instance
         .collection('users')
         .where('role', isEqualTo: 'agent')
@@ -552,14 +626,32 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
         },
         profileName: name ?? "",
         profileImage: profileImage,
-        currentLocation: cityName!,
+        currentLocation: currentCity ?? "",
       ),
       body: _isLoading
           ? CustomLoader()
           : ListView(
               children: [
-                
                 SampleHeader(
+                  isLoadingLocation: _isLoadingLocation,
+                  onDistrictChanged: (District newDistrict) {
+                    setState(() {
+                      _selectedDistrict = newDistrict;
+                      currentCity = newDistrict.name;
+                      currentLat = newDistrict.latitude;
+                      currentLong = newDistrict.longitude;
+                      latitudeL = newDistrict.latitude;
+                      longitudeL = newDistrict.longitude;
+                      _getHomeData();
+                    });
+                    print(
+                        "Selected ${currentCity} at ${currentLat}, ${currentLong}");
+                  },
+                  currentCity: '',
+                  tamilNaduDistricts: _tamilNaduDistricts,
+                  selectedDistrict: _selectedDistrict ?? _tamilNaduDistricts[0],
+                  currentLat: currentLat ?? 0.0,
+                  currentLong: currentLong ?? 0.0,
                   Subname: Subname ?? '',
                   image: image ?? '',
                   colorCode: colorCode ?? '',
@@ -613,7 +705,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                   onRoleChange: () {
                     _switchTenantOrOwner();
                   },
-                  currentCity: cityName!,
+                  //currentCity: cityName!,
                   notificationCount: notificationCount,
                   hoveeId: viewprofile!.data!.userdetails!.whoweId!,
                   viewFav: () {
@@ -723,7 +815,9 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                           // fit: BoxFit.contain,
                         ),
                       ),
-                      child: HorizontalTimeline(user: 1,),
+                      child: HorizontalTimeline(
+                        user: 1,
+                      ),
                     ),
                   ],
                 ),
@@ -731,307 +825,225 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
                   height: 5,
                 ),
 
-                if (nearByProperties.length != 0)
-                  Card(
+                Card(
+                  color: Colors.white,
+                  shadowColor: Colors.white,
+                  // elevation: 10,
+                  surfaceTintColor: Colors.white,
+                  child: Container(
                     color: Colors.white,
-                    shadowColor: Colors.white,
-                    // elevation: 10,
-                    surfaceTintColor: Colors.white,
-                    child: Container(
-                      color: Colors.white,
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 15.0, vertical: 5),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'Explore Rentals Nearby',
-                                  style: AppTextStyles.homeHeading,
-                                ),
-                                // InkWell(
-                                //   onTap: () {
-                                //     Navigator.push(
-                                //         context,
-                                //         MaterialPageRoute(
-                                //             builder: (context) =>
-                                //                 PropertyListing(
-                                //                   userType: 1,
-                                //                   currentlocation: cityName!,
-                                //                 )));
-                                //   },
-                                //   child: Text(
-                                //     'See all',
-                                //     textScaler: TextScaler.linear(1.2),
-                                //     style: GoogleFonts.nunito(
-                                //         color: AppColors.secondary_color),
-                                //   ),
-                                // ),
-                              ],
-                            ),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 15.0, vertical: 5),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Explore Rentals Nearby',
+                                style: AppTextStyles.homeHeading,
+                              ),
+                            ],
                           ),
-                          Container(
-                            color: Colors.white,
-                            height: MediaQuery.sizeOf(context).height * 0.27,
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                shrinkWrap: true,
-                                controller: _scrollController,
-                                itemBuilder: (context, index) {
-                                  final property = nearByProperties[index];
-                                  currentNearbyIndex = index;
-                                  //bool isFav = intToBool(property.property!.isFavorite);
-                                  var category = nearByProperties[index]
-                                      .property!
-                                      .category;
-                                  return InkWell(
-                                    onTap: () async {
-                                      SharedPreferences prefs =
-                                          await SharedPreferences.getInstance();
-                                      bool? isLogggedin =
-                                          prefs.getBool('isLoggedIn') ?? false;
-
-                                      // if (property
-                                      //         .propertyVerifications.isNotEmpty &&
-                                      //     property.propertyVerifications.first
-                                      //             .status ==
-                                      //         1) {
-
-                                      if (isLogggedin) {
-                                        Get.to(
-                                          PropertyDetails(
-                                              propertyId:
-                                                  property.property!.id!,
-                                              userType: 1,
-                                              verificationId: property
-                                                      .property!
-                                                      .propertyVerifications
-                                                      .isNotEmpty
-                                                  ? property
-                                                      .property!
-                                                      .propertyVerifications
-                                                      .first
-                                                      .id
-                                                  : 0,
-                                              rating: property
-                                                  .property!.overallRating
-                                                  .toString(), isLogggedin: isLogggedin,
-                                              // verificationId: property
-                                              //         .propertyVerifications
-                                              //         .isNotEmpty
-                                              //     ? property.propertyVerifications
-                                              //         .first.id
-                                              //     : 0,
+                        ),
+                        nearByProperties.length != 0
+                            ? Container(
+                                color: Colors.white,
+                                height:
+                                    MediaQuery.sizeOf(context).height * 0.27,
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: ListView.builder(
+                                    scrollDirection: Axis.horizontal,
+                                    shrinkWrap: true,
+                                    controller: _scrollController,
+                                    itemBuilder: (context, index) {
+                                      final property = nearByProperties[index];
+                                      currentNearbyIndex = index;
+                                      //bool isFav = intToBool(property.property!.isFavorite);
+                                      var category = nearByProperties[index]
+                                          .property!
+                                          .category;
+                                      return InkWell(
+                                        onTap: () async {
+                                          SharedPreferences prefs =
+                                              await SharedPreferences
+                                                  .getInstance();
+                                          bool? isLogggedin =
+                                              prefs.getBool('isLoggedIn') ??
+                                                  false;
+                                          if (isLogggedin) {
+                                            Get.to(
+                                              PropertyDetails(
+                                                propertyId:
+                                                    property.property!.id!,
+                                                userType: 1,
+                                                verificationId: property
+                                                        .property!
+                                                        .propertyVerifications
+                                                        .isNotEmpty
+                                                    ? property
+                                                        .property!
+                                                        .propertyVerifications
+                                                        .first
+                                                        .id
+                                                    : 0,
+                                                rating: property
+                                                    .property!.overallRating
+                                                    .toString(),
+                                                isLogggedin: isLogggedin,
                                               ),
-                                          transition: Transition
-                                              .rightToLeft, // Choose from various transition options
-                                          duration: Duration(milliseconds: 500),
-                                        );
-                                        // Navigator.push(
-                                        //   context,
-                                        //   MaterialPageRoute(
-                                        //     builder: (context) =>
-                                        //         PropertyDetails(
-                                        //       propertyId:
-                                        //           property.property!.id!,
-                                        //       userType: 1,
-                                        //       verificationId: property
-                                        //               .property!
-                                        //               .propertyVerifications!
-                                        //               .isNotEmpty
-                                        //           ? property
-                                        //               .property!
-                                        //               .propertyVerifications!
-                                        //               .first
-                                        //               .id
-                                        //           : 0,
-                                        //       // verificationId: property
-                                        //       //         .propertyVerifications
-                                        //       //         .isNotEmpty
-                                        //       //     ? property.propertyVerifications
-                                        //       //         .first.id
-                                        //       //     : 0,
-                                        //     ),
-                                        //   ),
-                                        // );
-                                      } else {
-                                        Get.to(
-                                          LoginSignup(),
-                                          transition: Transition
-                                              .rightToLeft, // Choose from various transition options
-                                          duration: Duration(milliseconds: 500),
-                                        );
-                                        // Navigator.push(
-                                        //     context,
-                                        //     MaterialPageRoute(
-                                        //         builder: (context) =>
-                                        //             LoginSignup()));
-                                        // _loginBottomModal(context);
-                                      }
-                                    },
-                                    child: Container(
-                                      width: MediaQuery.sizeOf(context).width *
-                                          0.64, // Set a width for each item
-                                      child: NewNearbyContainer(
-                                        isFavourite: intToBool(
-                                            nearByProperties[index]
-                                                .property!
-                                                .isFavorite),
-                                        tapToFav: () async {
-                                          // setState(() {
-                                          //   //isFav = !isFav;
-                                          //   if (nearByProperties[index]
-                                          //           .property!
-                                          //           .isFavorite ==
-                                          //       1)
-                                          //     nearByProperties[index]
-                                          //         .property!
-                                          //         .isFavorite = 0;
-                                          //   else
-                                          //     nearByProperties[index]
-                                          //         .property!
-                                          //         .isFavorite = 1;
-                                          // });
-                                          final value = await fetchPostFav(
-                                              property.property!.id!);
-                                          print("value==>${value}");
-
-                                          if (value == 200) {
-                                            setState(() {
-                                              //isFav = !isFav;
-                                              if (nearByProperties[index]
-                                                      .property!
-                                                      .isFavorite ==
-                                                  1)
-                                                nearByProperties[index]
-                                                    .property!
-                                                    .isFavorite = 0;
-                                              else
-                                                nearByProperties[index]
-                                                    .property!
-                                                    .isFavorite = 1;
-                                            });
-                                            setState(() {});
-                                            // _getHomeData();
-                                            // Get.offAll(() => NewDashBoard(
-                                            //       isRegistered: true,
-                                            //       isTenant: true,
-                                            //       isOwner: false,
-                                            //     ));
-
-                                            // Navigator.pushReplacement(
-                                            // context,
-                                            // MaterialPageRoute(
-                                            //     builder: (context) =>
-                                            //         NewDashBoard(
-                                            //           isRegistered: true,
-                                            //           isTenant: true,
-                                            //           isOwner: false,
-                                            //         )));
+                                              transition: Transition
+                                                  .rightToLeft, // Choose from various transition options
+                                              duration:
+                                                  Duration(milliseconds: 500),
+                                            );
+                                          } else {
+                                            Get.to(
+                                              LoginSignup(),
+                                              transition: Transition
+                                                  .rightToLeft, // Choose from various transition options
+                                              duration:
+                                                  Duration(milliseconds: 500),
+                                            );
                                           }
                                         },
-                                        verification: () async {
-                                          // if (property.property!
-                                          //     .propertyVerifications.isEmpty)
-                                          //   _verifyBottomModal(
-                                          //       property.property!.id!,
-                                          //       property.property!.category!);
-                                           SharedPreferences prefs =
-                                          await SharedPreferences.getInstance();
-                                                bool? isLogggedin =
-                                          prefs.getBool('isLoggedIn') ?? false;
-                                          Navigator.push(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) => PropertyDetails(
-                                                  propertyId:
-                                                      property.property!.id!,
-                                                  userType: 1,
-                                                  verificationId: property
+                                        child: Container(
+                                          width: MediaQuery.sizeOf(context)
+                                                  .width *
+                                              0.64, // Set a width for each item
+                                          child: NewNearbyContainer(
+                                            isFavourite: intToBool(
+                                                nearByProperties[index]
+                                                    .property!
+                                                    .isFavorite),
+                                            tapToFav: () async {
+                                              final value = await fetchPostFav(
+                                                  property.property!.id!);
+                                              print("value==>${value}");
+
+                                              if (value == 200) {
+                                                setState(() {
+                                                  //isFav = !isFav;
+                                                  if (nearByProperties[index]
                                                           .property!
-                                                          .propertyVerifications
-                                                          .isNotEmpty
-                                                      ? property
-                                                          .property!
-                                                          .propertyVerifications
-                                                          .first
-                                                          .id
-                                                      : 0,
-                                                  rating: property
-                                                      .property!.overallRating
-                                                      .toString(), isLogggedin: isLogggedin,
-                                                  // verificationId: property
-                                                  //         .propertyVerifications
-                                                  //         .isNotEmpty
-                                                  //     ? property.propertyVerifications
-                                                  //         .first.id
-                                                  //     : 0,
+                                                          .isFavorite ==
+                                                      1)
+                                                    nearByProperties[index]
+                                                        .property!
+                                                        .isFavorite = 0;
+                                                  else
+                                                    nearByProperties[index]
+                                                        .property!
+                                                        .isFavorite = 1;
+                                                });
+                                                setState(() {});
+                                              }
+                                            },
+                                            verification: () async {
+                                              SharedPreferences prefs =
+                                                  await SharedPreferences
+                                                      .getInstance();
+                                              bool? isLogggedin =
+                                                  prefs.getBool('isLoggedIn') ??
+                                                      false;
+                                              Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                  builder: (context) =>
+                                                      PropertyDetails(
+                                                    propertyId:
+                                                        property.property!.id!,
+                                                    userType: 1,
+                                                    verificationId: property
+                                                            .property!
+                                                            .propertyVerifications
+                                                            .isNotEmpty
+                                                        ? property
+                                                            .property!
+                                                            .propertyVerifications
+                                                            .first
+                                                            .id
+                                                        : 0,
+                                                    rating: property
+                                                        .property!.overallRating
+                                                        .toString(),
+                                                    isLogggedin: isLogggedin,
                                                   ),
-                                            ),
-                                          );
-                                        },
-                                        isEnroll: false,
-                                        rent: category == "PG"
-                                            ? formatFirstAmount(
-                                                property.property!.pgrent ?? "")
-                                            : property.property!.expectedRent!,
-                                        shortName:
-                                            property.property!.propertyName!,
-                                        city: '${property.city!}.',
-                                        propertyImage:
-                                            property.property!.media.isEmpty
+                                                ),
+                                              );
+                                            },
+                                            isEnroll: false,
+                                            rent: category == "PG"
+                                                ? formatFirstAmount(
+                                                    property.property!.pgrent ??
+                                                        "")
+                                                : property
+                                                    .property!.expectedRent!,
+                                            shortName: property
+                                                .property!.propertyName!,
+                                            city: '${property.city!}.',
+                                            propertyImage:
+                                                property.property!.media.isEmpty
+                                                    ? ""
+                                                    : property.property!
+                                                        .media[0].filePath!,
+                                            propertySize: category == "PG"
                                                 ? ""
-                                                : property.property!.media[0]
-                                                    .filePath!,
-                                        propertySize: category == "PG"
-                                            ? ""
-                                            : property.property!.size!,
-                                        buttonValue: 'Show contacts',
-                                        verificationStatus: property.property!
-                                                .propertyVerifications.isEmpty
-                                            ? 0
-                                            : property
-                                                .property!
-                                                .propertyVerifications
-                                                .first
-                                                .status!,
-                                        propertyType: category!,
-                                        area: '${property.area!}.',
-                                        category:
-                                            property.property!.preferredgender!,
-                                        index: index,
-                                        overallRating:
-                                            property.property!.overallRating,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                itemCount: nearByProperties.length,
+                                                : property.property!.size!,
+                                            buttonValue: 'Show contacts',
+                                            verificationStatus: property
+                                                    .property!
+                                                    .propertyVerifications
+                                                    .isEmpty
+                                                ? 0
+                                                : property
+                                                    .property!
+                                                    .propertyVerifications
+                                                    .first
+                                                    .status!,
+                                            propertyType: category!,
+                                            area: '${property.area!}.',
+                                            category: property
+                                                .property!.preferredgender!,
+                                            index: index,
+                                            overallRating: property
+                                                .property!.overallRating,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    itemCount: nearByProperties.length,
+                                  ),
+                                ),
+                              )
+                            : _buildEmptyPropertyState(
+                                context,
+                                "assets/decorationImage/mypropertyempty.jpg",
+                                "No data found",
+                                () {},
                               ),
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 19.0,
-                            ),
-                            child: LoaderIndicator(
-                              controller: PageController(),
-                              itemCount: nearByProperties.length,
-                              currentPage: currentNearbyIndex,
-                              userType: 2,
-                              progresss: _scrollProgress,
-                            ),
-                          ),
-                          SizedBox(height: 10),
-                        ],
-                      ),
+                        SizedBox(height: 10),
+                        nearByProperties.length != 0
+                            ? Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 19.0,
+                                ),
+                                child: LoaderIndicator(
+                                  controller: PageController(),
+                                  itemCount: nearByProperties.length,
+                                  currentPage: currentNearbyIndex,
+                                  userType: 2,
+                                  progresss: _scrollProgress,
+                                ),
+                              )
+                            : SizedBox.shrink(),
+                        SizedBox(height: 10),
+                      ],
                     ),
                   ),
+                ),
 
                 // Container(
                 //   height: MediaQuery.sizeOf(context).height * 0.3,
@@ -1132,6 +1144,26 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
     return ""; // Return empty if no valid amount is found
   }
 
+  Widget _buildEmptyPropertyState(BuildContext context, String imagePath,
+      String message, VoidCallback onAddProperty) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(height: 10),
+        Image.asset(
+          imagePath,
+          height: 150,
+          width: 150,
+        ),
+        Text(
+          message,
+          style: GoogleFonts.nunito(color: Colors.black, fontSize: 20),
+        ),
+        SizedBox(height: 10),
+      ],
+    );
+  }
+
   void _verifyBottomModal(
       int propertyId, String propertyCategory, int verificationId) {
     showModalBottomSheet(
@@ -1173,7 +1205,7 @@ class _NewTenantHomeScreenState extends State<NewTenantHomeScreen>
 }
 
 class SampleHeader extends StatelessWidget {
-  const SampleHeader(
+  SampleHeader(
       {super.key,
       required this.userShortName,
       required this.searchOnTap,
@@ -1202,11 +1234,17 @@ class SampleHeader extends StatelessWidget {
       this.image,
       this.verificationCount,
       required this.selectedTab,
-      required this.onTabTap});
+      required this.onTabTap,
+      required this.tamilNaduDistricts,
+      required this.selectedDistrict,
+      required this.currentLat,
+      required this.currentLong,
+      required this.onDistrictChanged,
+      required this.isLoadingLocation});
   final String userShortName;
   final String name;
   final String wowId;
-  final String currentCity;
+  String currentCity;
 
   final bool guest;
   final bool tenant;
@@ -1230,6 +1268,12 @@ class SampleHeader extends StatelessWidget {
   final Map<String, dynamic>? verificationCount;
   final String selectedTab;
   final Function(String, int) onTabTap;
+  final List<District> tamilNaduDistricts;
+  District selectedDistrict;
+  double currentLat;
+  double currentLong;
+  final Function(District) onDistrictChanged;
+  final bool isLoadingLocation;
   @override
   Widget build(BuildContext context) {
     final filterProvider = Provider.of<FilterProvider>(context);
@@ -1310,36 +1354,108 @@ class SampleHeader extends StatelessWidget {
                 )
               ],
             ),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Hi, Looking for a place in",
-                      style: TextStyle(fontSize: 14, color: Colors.grey[600]),
-                    ),
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.location_on_rounded,
-                          color: AppColors.primary_color,
-                        ),
-                        SizedBox(
-                          width: 5,
-                        ),
-                        Text('$currentCity',
-                            style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 16,
-                              color: AppColors.secondary_color,
-                            )),
-                      ],
-                    ),
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Hi, Looking for a place in",
+                        style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          Icon(
+                            Icons.location_on_rounded,
+                            color: AppColors.primary_color,
+                          ),
+                          SizedBox(width: 5),
+                          Flexible(
+                            child: Container(
+                              width: 140,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: isLoadingLocation
+                                  ? Padding(
+                                      padding:
+                                          EdgeInsets.symmetric(horizontal: 8),
+                                      child: Text(
+                                        "Detecting location...",
+                                        style: TextStyle(fontSize: 12),
+                                      ),
+                                    )
+                                  : DropdownButtonHideUnderline(
+                                      child: DropdownButton2<District>(
+                                        isExpanded: true,
+                                        hint: Text(
+                                          'Select District',
+                                          style: TextStyle(fontSize: 14),
+                                        ),
+                                        value: selectedDistrict,
+                                        items: tamilNaduDistricts
+                                            .map((District district) {
+                                          return DropdownMenuItem<District>(
+                                            value: district,
+                                            child: Text(
+                                              district.name,
+                                              style: const TextStyle(
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                          );
+                                        }).toList(),
+                                        onChanged: (District? newValue) {
+                                          if (newValue != null) {
+                                            onDistrictChanged(newValue);
+                                          }
+                                        },
+                                        buttonStyleData: ButtonStyleData(
+                                          height: 40,
+                                          padding: EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        iconStyleData: IconStyleData(
+                                          icon: Icon(Icons.arrow_drop_down,
+                                              color: AppColors.secondary_color),
+                                        ),
+                                        dropdownStyleData: DropdownStyleData(
+                                          maxHeight:
+                                              200, // 👈 Set your dropdown height here
+                                          decoration: BoxDecoration(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            color: Colors.white,
+                                          ),
+                                          scrollbarTheme: ScrollbarThemeData(
+                                            radius: Radius.circular(40),
+                                            thickness:
+                                                MaterialStateProperty.all(6),
+                                            thumbVisibility:
+                                                MaterialStateProperty.all(true),
+                                          ),
+                                        ),
+                                        menuItemStyleData:
+                                            const MenuItemStyleData(
+                                          height: 40,
+                                          padding: EdgeInsets.all(4),
+                                        ),
+                                      ),
+                                    ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -1359,8 +1475,7 @@ class SampleHeader extends StatelessWidget {
                         await filterProvider.clearAllFilter();
                         filterProvider.setIsFilter(false);
 
-                      
-                         filterProvider.setSelectedTab(1);
+                        filterProvider.setSelectedTab(1);
                       }
                     },
                   ),
@@ -1374,7 +1489,7 @@ class SampleHeader extends StatelessWidget {
                       if (selectedTab != "Commercial") {
                         await filterProvider.clearAllFilter();
                         filterProvider.setIsFilter(false);
-                             filterProvider.setSelectedTab(2);
+                        filterProvider.setSelectedTab(2);
                       }
                     },
                   ),
@@ -1388,7 +1503,7 @@ class SampleHeader extends StatelessWidget {
                       if (selectedTab != "PG") {
                         await filterProvider.clearAllFilter();
                         filterProvider.setIsFilter(false);
-                             filterProvider.setSelectedTab(3);
+                        filterProvider.setSelectedTab(3);
                       }
                     },
                   ),
@@ -1418,14 +1533,6 @@ class SampleHeader extends StatelessWidget {
                     ),
                     right: BorderSide.none, // No bottom border
                   ),
-                  // boxShadow: [
-                  //   BoxShadow(
-                  //     color: Colors.grey.withOpacity(0.5),
-                  //     spreadRadius: 5,
-                  //     blurRadius: 7,
-                  //     offset: Offset(0, 3), // changes position of shadow
-                  //   ),
-                  // ],
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1482,50 +1589,9 @@ class SampleHeader extends StatelessWidget {
               colorCode: colorCode ?? '',
               verificationCount: verificationCount ?? null,
             ),
-
             SizedBox(
               height: 6,
             ),
-            // Padding(
-            //   padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
-            //   child: Align(
-            //     alignment: Alignment.centerLeft,
-            //     child: Text(
-            //       'Our offers',
-            //       style: AppTextStyles.homeHeading,
-            //     ),
-            //   ),
-            // ),
-            // Padding(
-            //   padding: const EdgeInsets.only(bottom: 0, top: 10),
-            //   child: Row(
-            //     mainAxisAlignment: MainAxisAlignment.spaceAround,
-            //     children: [
-            //       _buildOption(
-            //           iconPath: "assets/sampleUse/Whatweoffer_rent.svg",
-            //           text: 'rent',
-            //           color: AppColors.secondary_color,
-            //           backgroundColor1: Colors.white,
-            //           backgroundColor2: Colors.white),
-            //       _buildOption(
-            //           iconPath: "assets/sampleUse/Whatweoffer_attendance.svg",
-            //           text: 'attendance',
-            //           color: Color.fromRGBO(186, 1, 97, 1),
-            //           borderColor: AppColors.secondary_color,
-            //           textColor: Colors.white,
-            //           backgroundColor1: Colors.white,
-            //           backgroundColor2: Colors.white),
-            //       _buildOption(
-            //           iconPath: "assets/sampleUse/Whatweoffer_ride.svg",
-            //           text: 'ride',
-            //           color: Colors.black,
-            //           borderColor: AppColors.secondary_color,
-            //           textColor: Colors.white,
-            //           backgroundColor1: Colors.white,
-            //           backgroundColor2: Colors.white),
-            //     ],
-            //   ),
-            // )
           ],
         ),
       ),
@@ -1593,71 +1659,6 @@ class SampleHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildOption({
-    required String iconPath,
-    required String text,
-    required Color color,
-    Color? borderColor,
-    Color? textColor,
-    required Color backgroundColor1,
-    required Color backgroundColor2,
-  }) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          // height: 170,
-          width: 100,
-          padding: EdgeInsets.all(10),
-
-          decoration: BoxDecoration(
-            // image: DecorationImage(
-            //     image: AssetImage(
-            //       iconPath,
-            //     ),
-            //     fit: BoxFit.cover),
-            borderRadius: BorderRadius.circular(12),
-            // color: backgroundColor,
-            gradient: LinearGradient(
-              colors: [backgroundColor1, backgroundColor2],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.grey.withOpacity(0.5),
-                spreadRadius: 5,
-                blurRadius: 7,
-                offset: Offset(0, 3), // changes position of shadow
-              ),
-            ],
-          ),
-          child: Column(
-            children: [
-              Container(
-                child: SvgPicture.asset(
-                  iconPath,
-                  height: 70,
-                ),
-                // child: Image.asset(
-                //   iconPath,
-                //   height: 70,
-                // ),
-              ),
-              Text(
-                text,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.optionLabel,
-              ),
-            ],
-          ),
-        ),
-        // SizedBox(
-        //   height: 5,
-        // ),
-      ],
-    );
-  }
 }
 
 class EnrolledBox extends StatelessWidget {
@@ -1815,4 +1816,13 @@ class BannerCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class District {
+  final String name;
+  final double latitude;
+  final double longitude;
+
+  District(
+      {required this.name, required this.latitude, required this.longitude});
 }

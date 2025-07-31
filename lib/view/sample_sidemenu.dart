@@ -666,7 +666,7 @@ class _SideMenuState extends State<SideMenu> {
             ),
       },
       {
-        'name': "Add property",
+        'name': "Post property",
         'icon': 'assets/sidemenu/add-property.svg',
         'onTap': () {
           // Navigator.push(

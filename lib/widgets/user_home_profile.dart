@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:super_tooltip/super_tooltip.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -562,18 +563,105 @@ class _UserProfileCardState extends State<UserProfileCard> {
         ),
         SizedBox(height: 4),
         widget.wowId == null || widget.wowId == ""
-          ? AnimatedOpacity(
-              opacity: _visible ? 1.0 : 0.0,
-              duration: Duration(milliseconds: 500),
-              child: Text(
-                "hovee ID Not Ready",
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.secondary_color,
+          ? Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              AnimatedOpacity(
+                  opacity: _visible ? 1.0 : 0.0,
+                  duration: Duration(milliseconds: 500),
+                  child: Text(
+                    "HOV ID Pending",
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.secondary_color,
+                    ),
+                  ),
                 ),
-              ),
-            )
+                SizedBox(width: 5),
+GestureDetector(
+  onTap: () {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+          ),
+          backgroundColor: Colors.white,
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Container(
+                //   width: 54,
+                //   height: 10,
+                //   decoration: BoxDecoration(
+                //     color: AppColors.textfield_color,
+                //     borderRadius: BorderRadius.circular(25),
+                //   ),
+                // ),
+                // SizedBox(height: 20),
+                Text(
+                  'Please note',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.nunito(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20.px,
+                    color: Colors.black,
+                  ),
+                ),
+                SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 0),
+                  child: Text(
+                    "Complete your profile details to get your HOV ID.",
+                    textAlign: TextAlign.center,
+                    style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14.px,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+                SizedBox(height: 20),
+                InkWell(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                  },
+                  child: Container(
+                    width: 110,
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    decoration: BoxDecoration(
+                      color: AppColors.secondary_color,
+                      borderRadius: BorderRadius.circular(12.0),
+                    ),
+                    child: Center(
+                      child: Text(
+                        'Got it',
+                        style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 20.px,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  },
+  child: Icon(Icons.info, color: AppColors.secondary_color, size: 20),
+)
+
+            ],
+          )
           :
         RichText(
           text: TextSpan(
