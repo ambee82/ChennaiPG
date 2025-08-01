@@ -2175,7 +2175,7 @@ class RemoveVerificationModal extends StatelessWidget {
           Text(
               isResend
                   ? "Note : Resend acceptance code?"
-                  : 'Note : If accepted, all other verification requests for this property will be rejected.',
+                  : 'Note : If accepted, all other tenancy requests for this property will be rejected.',
               textAlign: TextAlign.center,
               style: AppTextStyles.noteGrey14),
           SizedBox(

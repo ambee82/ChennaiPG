@@ -369,7 +369,7 @@ Future<int> uploadImage() async {
   for (var image in images) {
     final size = await image.length();
     if (size > maxFileSizeBytes) {
-      SnackBarUtils.showErrorSnackBar(context, "One or more images exceed the 5MB limit");
+      SnackBarUtils.showErrorSnackBar(context, "One or more images exceed the 1MB limit");
       return 0;
     }
   }

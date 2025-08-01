@@ -1495,7 +1495,7 @@ class RemoveVerificationModal extends StatelessWidget {
             height: 10,
           ),
           Text(
-            'Do you want to reject all pending verification request?',
+            'Do you want to reject all pending tenancy request?',
             textAlign: TextAlign.center,
             style: GoogleFonts.nunito(
                 fontSize: 16, fontWeight: FontWeight.w400, color: Colors.black),

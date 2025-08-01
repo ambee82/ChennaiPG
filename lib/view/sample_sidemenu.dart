@@ -130,7 +130,7 @@ class _SideMenuState extends State<SideMenu> {
                   SizedBox(
                     height: 10,
                   ),
-                  Text('Are you sure you want to log out?',
+                  Text('Are you sure you want to logout?',
                       textAlign: TextAlign.center,
                       style: GoogleFonts.nunito(
                           fontWeight: FontWeight.w500,

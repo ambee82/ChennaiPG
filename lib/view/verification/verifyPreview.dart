@@ -166,16 +166,17 @@ class _VerifyPreviewState extends State<VerifyPreview>
             // Autofill the value from savedVerificationData
             jobStatus = widget.savedVerificationData!.pG!.jobStatus ?? "";
             jobStatusController.text = jobStatus;
-            widget.savedVerificationData!.pG!.roomCategory != null
-                ? roomCategoryController.text =
-                    widget.savedVerificationData!.pG!.roomCategory!
-                : roomCategoryController.text =
-                    widget.savedVerificationData!.pG!.roomCategory ?? "";
-            selectedRoomCategories = widget
-                .savedVerificationData!.pG!.roomCategory!
-                .split(",")
-                .map((e) => e.trim())
-                .toList();
+            // widget.savedVerificationData!.pG!.roomCategory != null
+            //     ? roomCategoryController.text =
+            //         widget.savedVerificationData!.pG!.roomCategory!
+            //     : roomCategoryController.text =
+            //         widget.savedVerificationData!.pG!.roomCategory ?? "";
+            // selectedRoomCategories = widget
+            //     .savedVerificationData!.pG!.roomCategory!
+            //     .split(",")
+            //     .map((e) => e.trim())
+            //     .toList();
+             roomCategoryController.text = "select";
             gender = widget.savedVerificationData!.pG!.gender ?? "";
             genderController.text = gender;
             widget.savedVerificationData!.pG!.additionalInformation != null

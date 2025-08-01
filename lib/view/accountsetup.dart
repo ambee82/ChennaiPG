@@ -85,12 +85,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
   bool? googlenumberLoader = false;
   bool isnumberVerified = false;
 
-  //     void _onMapCreated(GoogleMapController controller) {
-  //  setState(() {
-  //     mapController = controller;
-  //   });
-  // }
-
   void _onMapCreated(GoogleMapController controller) {
     setState(() {
       mapController = controller;
@@ -110,29 +104,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
       });
     }
   }
-
-  // void _onMapCreated(GoogleMapController controller) {
-  //   setState(() {
-  //     mapController = controller;
-  //   });
-
-  //   // setState(() {
-  //   //   mapController = controller;
-  //   //   if (latitudeL != 0.0 && longitudeL != 0.0) {
-  //   //     mapController.animateCamera(
-  //   //       CameraUpdate.newLatLng(LatLng(latitudeL, longitudeL)),
-  //   //     );
-  //   //     setState(() {
-  //   //       marker = Marker(
-  //   //         markerId: MarkerId('current-location'),
-  //   //         position: LatLng(latitudeL, longitudeL),
-  //   //         draggable: true,
-  //   //         onDragEnd: _onMarkerDragEnd,
-  //   //       );
-  //   //     });
-  //   //   }
-  //   // });
-  // }
 
   void _onMarkerDragEnd(LatLng newPosition) async {
     setState(() {
@@ -226,21 +197,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
           widget.otpViewModal.otpResponse!.data.userDetails.email;
       _selectedID =
           widget.otpViewModal.otpResponse!.data.userDetails.governmentProof;
-
-      // _dobcontroller.text =
-      //     widget.otpViewModal.otpResponse!.data.userDetails.dob;
-      // DateTime parsedDate =
-      //     DateTime.parse(widget.otpViewModal.otpResponse!.data.userDetails.dob);
-
-      // String formattedDate = DateFormat('dd | MM | yyyy').format(parsedDate);
-      // _dobcontroller.text = formattedDate;
-      // if (widget.otpViewModal.otpResponse?.data.userDetails.dob != null) {
-
-      // }
       _phcontroller.text =
           widget.otpViewModal.otpResponse!.data.userDetails.mobileNo;
-      // _pincodecontroller.text =
-      //     widget.otpViewModal.otpResponse!.data.userDetails.pincode;
     });
   }
 
@@ -281,51 +239,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
     }
   }
 
-  // Future<void> _getLocation() async {
-  //   setState(() {
-  //     _isLoading = true;
-  //   });
-  //   try {
-  //     Position position = await _determinePosition();
-  //     double latitude = position.latitude;
-  //     double longitude = position.longitude;
-  //     print('Latitude: $latitude, Longitude: $longitude');
-
-  //     setState(() {
-  //       latitudeL = latitude;
-  //       longitudeL = longitude;
-  //     });
-  //     print('initialized');
-
-  //     mapController.animateCamera(
-  //       CameraUpdate.newLatLng(LatLng(latitudeL, longitudeL)),
-  //     );
-
-  //     setState(() {
-  //       marker = Marker(
-  //         markerId: MarkerId('current-location'),
-  //         position: LatLng(latitudeL, longitudeL),
-  //         draggable: true,
-  //         onDragEnd: _onMarkerDragEnd,
-  //       );
-  //     });
-
-  //     //       mapController.animateCamera(
-  //     //     CameraUpdate.newLatLng(LatLng(latitudeL, longitudeL)));
-
-  //     // marker = Marker(
-  //     //   markerId: MarkerId('current-location'),
-  //     //   position: LatLng(latitudeL, longitudeL),
-  //     //   draggable: true,
-  //     //   onDragEnd: _onMarkerDragEnd,
-  //     // );
-
-  //     await _updateLocationDetails(latitudeL, longitudeL);
-  //   } catch (e) {
-  //     print(e);
-  //     setState(() {});
-  //   }
-  // }
 
   Future<Position> _determinePosition() async {
     bool serviceEnabled;
@@ -423,14 +336,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                 ),
                 child: Row(
                   children: [
-                    // ClipRRect(
-                    //   borderRadius: BorderRadius.circular(12.0),
-                    //   child: Image.asset(
-                    //       'assets/updatedIcons/Whowe_curvededge.png'),
-                    // ),
-                    // SizedBox(
-                    //   width: 6,
-                    // ),
                     SvgPicture.asset(
                        'assets/appBar_log.svg',
                        height: 60,
@@ -441,50 +346,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
               ),
             ],
           ),
-          // actions: [
-            // GestureDetector(
-            //   onTap: () {
-            //            if (widget.type == 1) {
-            //                Navigator.pushReplacement(
-            //                     context,
-            //                     MaterialPageRoute(
-            //                         builder: (context) => NewDashBoard(
-            //                               isRegistered: true,
-            //                               isTenant: true,
-            //                               isOwner: false,
-            //                             )));
-            //                 } else {
-            //                    Navigator.pushReplacement(
-            //                     context,
-            //                     MaterialPageRoute(
-            //                         builder: (context) => NewDashBoard(
-            //                               isRegistered: true,
-            //                               isTenant: false,
-            //                               isOwner: true,
-            //                             )));
-                             
-            //                 }
-            //   },
-            //   child: Padding(
-            //     padding: const EdgeInsets.all(10),
-            //     child: Row(
-            //       children: [
-            //         Text(
-            //           'Skip',
-            //           style: GoogleFonts.nunito(
-            //             fontSize: 16,
-            //             fontWeight: FontWeight.w600,
-            //             color: AppColors.secondary_color,
-            //           ),
-            //         ),
-            //         Icon(
-            //           Icons.skip_next_outlined,
-            //           color: AppColors.secondary_color,
-            //         ),
-            //       ],
-            //     ),
-            //             ),
-            // )],
         ),
         body: GestureDetector(
           onVerticalDragUpdate: (details) {
@@ -573,53 +434,17 @@ class _AccountSetUpState extends State<AccountSetUp> {
                             customSetUpField1(
                               'Email ID',
                               MyNewTextField(
+                                 forceLowerCase: true,
                             isMobile: false,
-                            placeholder: "",
+                            placeholder: "you@example.com",
                             textEditingController: _emailcontroller,
                             doNotAllowSpecialChars: false,
-                            // validator: Validators.phoneValidator,
-                            // maxLength: 10,
+                           //validator: Validators.emailValidator,
                             texttype: TextInputType.emailAddress,
                             showSurfix: false,
                             logintype: TextInputType.number,
                           ),
-                              // setUpField(
-                              //     'johncena@gmail.com',
-                              //     googlenumberLoader ?? false,
-                              //     MediaQuery.sizeOf(context).width,
-                              //     "chandru",
-                              //     _emailcontroller,
-                              //     false,
-                              //     TextInputType.name,
-                              //     null,
-                              //     Validators.emailValidator,
-                              //     true,
-                              //     false,
-                              //     true),
                             ),
-                            // customSetUpField1(
-                            //     'Date of birth',
-                            //     CustomField(
-                            //         title: 'enter state',
-                            //         readOnly: true,
-                            //         width: MediaQuery.sizeOf(context).width,
-                            //         initialValue: _dobcontroller.text,
-                            //         controller: _dobcontroller,
-                            //         isSuffix: true,
-                            //         textType: TextInputType.number,
-                            //         maxLength: null,
-                            //         validator: Validators.birthDateValidatorSignup)
-                            //     // setUpField(
-                            //     //     '12/12/2023',
-                            //     //     false,
-                            //     //     MediaQuery.sizeOf(context).width,
-                            //     //     "chandru",
-                            //     //     _dobcontroller,
-                            //     //     true,
-                            //     //     TextInputType.number,
-                            //     //     null,
-                            //     //     Validators.birthDateValidator),
-                            //     ),
                             SizedBox(
                               child: Column(
                                 children: [
@@ -692,18 +517,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                           width: 4,
                                         ),
                                         Expanded(
-                                          // Use Expanded to fill the remaining space
-                                          // child: MyNewTextField(
-                                          //   isMobile: true,
-                                          //   placeholder: "",
-                                          //   textEditingController: _phcontroller,
-                                          //   validator: Validators.phoneValidator,
-                                          //   maxLength: 10,
-                                          //   texttype: TextInputType.number,
-                                          //   showSurfix: false,
-                                          //   fillcolor: Colors.black.withOpacity(0.1),
-                                          //   borderRadius: 8,
-                                          // ),
+                                      
                         
                                           child: customSetUpField1(
                                             '',
@@ -731,104 +545,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 ],
                               ),
                             ),
-                            // customSetUpField1(
-                            //   'Phone no',
-                            //   setUpField(
-                            //       '1234567890',
-                            //       false,
-                            //       MediaQuery.sizeOf(context).width,
-                            //       "chandru",
-                            //       _phcontroller,
-                            //       false,
-                            //       TextInputType.number,
-                            //       10,
-                            //       Validators.phoneValidator,
-                            //       false,
-                            //       true,
-                            //       false),
-                            // ),
-                            // customSetUpField1(
-                            //   'Pincode',
-                            //   setUpField(
-                            //       '123456',
-                            //       false,
-                            //       MediaQuery.sizeOf(context).width,
-                            //       "chandru",
-                            //       _pincodecontroller,
-                            //       false,
-                            //       TextInputType.number,
-                            //       6,
-                            //       Validators.pincodeValidator,
-                            //       false,
-                            //       true,
-                            //       false),
-                            // ),
-                        
-                            //  Row(
-                            //    crossAxisAlignment: CrossAxisAlignment.start,
-                            //    mainAxisAlignment: MainAxisAlignment.start,
-                            //    children: [
-                            //      Checkbox(
-                            //        activeColor: AppColors.secondary_color,
-                            //        value: agreeNote,
-                            //        onChanged: (value) {
-                            //          setState(() {
-                            //            agreeNote = value;
-                            //            // widget.onchanged(value!);
-                            //          });
-                            //        },
-                            //      ),
-                            //      Padding(
-                            //        padding:
-                            //            const EdgeInsets.symmetric(vertical: 10.0),
-                            //        child: SizedBox(
-                            //          width: MediaQuery.of(context).size.width * 0.65,
-                            //          child: Text(
-                            //            'I allow to submit ID proof to update profile info',
-                            //            overflow: TextOverflow.clip,
-                            //            style: GoogleFonts.nunito(fontSize: 16),
-                            //          ),
-                            //        ),
-                            //      ),
-                            //    ],
-                            //  ),
-                            //    Visibility(
-                            //      visible: agreeNote!,
-                            //      child: Row(
-                            //       mainAxisAlignment: MainAxisAlignment.start,
-                            //        children: [
-                            //          Text('ID proof',
-                            //              style: GoogleFonts.nunito(
-                            //                  fontSize: 19.0,
-                            //                  color:
-                            //                      Color(0xFF000000).withOpacity(0.6),
-                            //                  fontWeight: FontWeight.w600)),
-                            //          Text('*',
-                            //              style: GoogleFonts.nunito(
-                            //                  fontSize: 18,
-                            //                  fontWeight: FontWeight.w600,
-                            //                  color: Colors.red.withOpacity(0.6))),
-                            //        ],
-                            //      ),
-                            //    ),
-                            //     Visibility(
-                            //       visible: agreeNote!,
-                            //       child: const SizedBox(height: 12)),
-                            //          Padding(
-                            //     padding: const EdgeInsets.symmetric(horizontal: 20),
-                            //     child: Visibility(
-                            //       visible: agreeNote!,
-                            // child: GovernmentIdDropdown(
-                            //   onSelectionChanged: (int id) {
-                            //     print('qwertyuiopasdfghjklzxcvbnm=====>${id}');
-                            //     setState(() {
-                            //       // widget.selectedID(id);
-                            //       _selectedID = id;
-                            //     });
-                            //   },
-                            // ),
-                            //     ),
-                            //   ),
+                      
                         
                             const SizedBox(height: 18),
                         
@@ -854,14 +571,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                               height: 7,
                             ),
                            
-                        
-                            // TextField(
-                            //   decoration: InputDecoration(
-                            //       hintText: "testyu",
-                            //       labelText: "Label",
-                            //       border: OutlineInputBorder(),
-                            //       floatingLabelBehavior: FloatingLabelBehavior.auto),
-                            // )
                           ],
                         ),
                            Align(
@@ -914,14 +623,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
         ),
       ),
     ),
-        // SizedBox(
-        //                       width: MediaQuery.sizeOf(context).width,
-        //                       child: Text(
-        //                         'Note: To receive offers, gifts, and service correctly, please enter your address.',
-        //                         textAlign: TextAlign.left,
-        //                         style: AppTextStyles.notes,
-        //                       ),
-        //                     ),
                            
                       ],
                     ),
@@ -1037,40 +738,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                             ),
                           ],
                         ),
-
-                        // Container(
-                        //   height: MediaQuery.sizeOf(context).height * 0.25,
-                        //   width: MediaQuery.of(context).size.width,
-                        //   decoration: BoxDecoration(
-                        //       color: Colors.white,
-                        //       border: Border.all(
-                        //           color:
-                        //               AppColors.secondary_color.withOpacity(0.3),
-                        //           width: 3),
-                        //       borderRadius:
-                        //           BorderRadius.all(Radius.circular(8.0))),
-                        //   child: ClipRRect(
-                        //     borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                        //     child: GoogleMap(
-                        //       initialCameraPosition: _initialPosition,
-                        //       mapType: MapType.normal,
-                        //       onMapCreated: _onMapCreated,
-                        //       markers: marker != null ? {marker!} : {},
-                        //       onTap: (LatLng position) {
-                        //         setState(() {
-                        //           marker = Marker(
-                        //             markerId: MarkerId('selected-location'),
-                        //             position: position,
-                        //             draggable: true,
-                        //             onDragEnd: _onMarkerDragEnd,
-                        //           );
-                        //           _updateLocationDetails(
-                        //               position.latitude, position.longitude);
-                        //         });
-                        //       },
-                        //     ),
-                        //   ),
-                        // ),
                         SizedBox(
                           height: 10,
                         ),
@@ -1140,16 +807,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                               },
                               doNotAllowSpecialChars: true,
                             )
-                            // setUpField(
-                            //     'enter state',
-                            //     true,
-                            //     MediaQuery.sizeOf(context).width,
-                            //     "chandru",
-                            //     _controllerState,
-                            //     false,
-                            //     TextInputType.streetAddress,
-                            //     80,
-                            //     _dummyFunction),
                             ),
                         customSetUpField1(
                             'Country',
@@ -1167,16 +824,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                               },
                               doNotAllowSpecialChars: true,
                             )
-                            // setUpField(
-                            //     'enter country',
-                            //     true,
-                            //     MediaQuery.sizeOf(context).width,
-                            //     "chandru",
-                            //     _controllerCountry,
-                            //     false,
-                            //     TextInputType.streetAddress,
-                            //     80,
-                            //     _dummyFunction),
                             ),
                         customSetUpField1(
                             'Pincode',
@@ -1194,64 +841,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
                               },
                               isMobile: true,
                             )
-                            // setUpField(
-                            //     'enter pincode',
-                            //     true,
-                            //     MediaQuery.sizeOf(context).width,
-                            //     "chandru",
-                            //     _controllerPincode,
-                            //        false,
-                            //     TextInputType.number,6,_dummyFunction),
                             ),
-                        // customSetUpField1(
-                        //   'ID proof',
-                        //   Container(
-                        //     // height: 60,
-                        //     padding: EdgeInsets.only(top: 10),
-                        //     child: GovernmentIdDropdown(
-                        //       selectedId: _selectedID,
-                        //       fillcolor: Colors.black.withOpacity(0.1),
-                        //       onSelectionChanged: (int id) {
-                        //         setState(() {
-                        //           // widget.selectedID(id);
-                        //           _selectedID = id;
-                        //         });
-                        //       },
-                        //     ),
-                        //   ),
-                        // ),
-                        // Row(
-                        //   crossAxisAlignment: CrossAxisAlignment.start,
-                        //   mainAxisAlignment: MainAxisAlignment.start,
-                        //   children: [
-                        //     Container(
-                        //       color: Colors.white,
-                        //       width: 30,
-                        //       child: Checkbox(
-                        //         activeColor: AppColors.secondary_color,
-                        //         value: agreeNote,
-                        //         onChanged: (value) {
-                        //           setState(() {
-                        //             agreeNote = value;
-                        //             // widget.onchanged(value!);
-                        //           });
-                        //         },
-                        //       ),
-                        //     ),
-                        //     Padding(
-                        //       padding:
-                        //           const EdgeInsets.symmetric(vertical: 10.0),
-                        //       child: SizedBox(
-                        //         width: MediaQuery.of(context).size.width * 0.65,
-                        //         child: Text(
-                        //           'I confirm that the information provided matches my submitted ID.',
-                        //           overflow: TextOverflow.clip,
-                        //           style: AppTextStyles.loginWith,
-                        //         ),
-                        //       ),
-                        //     ),
-                        //   ],
-                        // ),
+                      
                         SizedBox(
                           height: 10,
                         ),
@@ -1281,11 +872,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                       ],
                     ),
 
-                  // customSetUpField1(
-                  //   'Pincode',
-                  //   setUpField('', false, MediaQuery.sizeOf(context).width,
-                  //       "chandru", _controllerPincode, TextInputType.number),
-                  // ),
                 ],
               ),
             ),
@@ -1317,14 +903,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
     } else if (!lastNameIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the last name");
     } 
-    // else if (!dobIsValid) {
-    //   SnackBarUtils.showErrorSnackBar(context, "Please enter the DOB ");
-    // } 
-    // else if (Validators.birthDateValidatorSignup(_dobcontroller.text) !=
-    //     null) {
-    //   SnackBarUtils.showErrorSnackBar(context,
-    //       "${Validators.birthDateValidatorSignup(_dobcontroller.text)}");
-    // } 
     else if (!mobileIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the phone no");
     } else if (mobileIsValid && await checkPhone(_phcontroller.text)) {
@@ -1335,21 +913,11 @@ class _AccountSetUpState extends State<AccountSetUp> {
     } else if (emailIsValid && await checkEmail(_emailcontroller.text)) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter a valid email");
     } 
-    // else if (_pincodecontroller.text.isEmpty) {
-    //   SnackBarUtils.showErrorSnackBar(context, "Please enter the pincode");
-    // } 
-    // else if (_pincodecontroller.text.length != 6) {
-    //   SnackBarUtils.showErrorSnackBar(
-    //       context, "Please enter the valid pincode"); //phoneValidator
-    // } 
     else if (widget.isGoogleLogin! &&
        !isnumberVerified) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please verify the phone number");
     }
-    // else if (!pincodeIsValid) {
-    //
-    // }
     else {
       // setState(() {
       setState(() {
@@ -1387,13 +955,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
       SnackBarUtils.showErrorSnackBar(
           context, "Please enter the valid pincode"); //phoneValidator
     } 
-    // else if (_selectedID == 0) {
-    //   SnackBarUtils.showErrorSnackBar(context, "Please select the id proof");
-    // } 
-    // else if (!agreeNote!) {
-    //   SnackBarUtils.showErrorSnackBar(
-    //       context, "Please select the check box to proceed");
-    // } 
     else {
       _updateAddress(context);
     }
@@ -1960,11 +1521,11 @@ class _CustomFieldState extends State<CustomField> {
 
 
 class MyNewTextField extends StatefulWidget {
-  TextEditingController textEditingController;
+  final TextEditingController textEditingController;
   final bool isMobile;
   final String placeholder;
   final TextInputType texttype;
-  Function(dynamic)? toChanged;
+  final Function(dynamic)? toChanged;
   final bool showSurfix;
   final int? maxLength;
   final String? Function(String?)? validator;
@@ -1976,8 +1537,10 @@ class MyNewTextField extends StatefulWidget {
   final Color? fillcolor;
   final double? borderRadius;
   final TextInputType? logintype;
-   final int? maxlines;
-  MyNewTextField({
+  final int? maxlines;
+  final bool forceLowerCase;
+
+  const MyNewTextField({
     super.key,
     required this.isMobile,
     this.toChanged,
@@ -1994,7 +1557,9 @@ class MyNewTextField extends StatefulWidget {
     this.focusNode,
     this.fillcolor,
     this.borderRadius,
-    this.logintype, this.maxlines,
+    this.logintype, 
+    this.maxlines,
+     this.forceLowerCase = false,
   });
 
   @override
@@ -2002,31 +1567,25 @@ class MyNewTextField extends StatefulWidget {
 }
 
 class _MyNewTextFieldState extends State<MyNewTextField> {
-  //late List<TextInputFormatter> _inputFormatters;
-  FocusNode _focusNode = FocusNode();
+  late FocusNode _focusNode;
   bool _isValid = true;
-
   String? _errorMessage;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    widget.textEditingController = TextEditingController();
-    if (widget.focusNode != null) {
-      _focusNode = widget.focusNode!;
+    _focusNode = widget.focusNode ?? FocusNode();
+    // Remove this line - we should use the passed controller
+    // widget.textEditingController = TextEditingController();
+  }
+
+  @override
+  void dispose() {
+    // Only dispose the focus node if we created it
+    if (widget.focusNode == null) {
+      _focusNode.dispose();
     }
-    // _inputFormatters = [];
-    // if (widget.isMobile) {
-    //   _inputFormatters.add();
-    //   // _inputFormatters.add(FilteringTextInputFormatter.digitsOnly);
-    // } else if (widget.showSurfix) {
-    //   _inputFormatters.add(
-    //       // DobInputFormatter()
-    //       );
-    // } else {
-    //   _inputFormatters = [];
-    // }
+    super.dispose();
   }
 
   @override
@@ -2035,13 +1594,15 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: KeyboardActions(
         disableScroll: true,
-        config: KeyboardActionsUtils.getKeyboardActionsConfig(_focusNode,
-            widget.logintype != null ? widget.logintype! : widget.texttype),
+        config: KeyboardActionsUtils.getKeyboardActionsConfig(
+          _focusNode,
+          widget.logintype ?? widget.texttype,
+        ),
         child: TextFormField(
-           maxLines: widget.maxlines,
+          maxLines: widget.maxlines,
           textInputAction: TextInputAction.done,
           focusNode: _focusNode,
-          controller: widget.textEditingController,
+          controller: widget.textEditingController, // Use the passed controller
           inputFormatters: [
             if (widget.isMobile) FilteringTextInputFormatter.digitsOnly,
             if (widget.showSurfix)
@@ -2052,23 +1613,34 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
               ),
             if (widget.doNotAllowSpecialChars ?? false)
               FilteringTextInputFormatter.allow(
-                  RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
-            // if (widget.allowSpace ?? true)
-            //   FilteringTextInputFormatter.allow(RegExp(r'[\s]')),
+                RegExp(r"[a-zA-Z0-9\s@&_,-\.']"),
+              ),
+               if (widget.forceLowerCase)
+              TextInputFormatter.withFunction(
+                (oldValue, newValue) => TextEditingValue(
+                  text: newValue.text.toLowerCase(),
+                  selection: newValue.selection,
+                ),
+              ),
           ],
-          maxLength: widget.maxLength != null ? widget.maxLength : null,
+          maxLength: widget.maxLength,
           keyboardType: widget.texttype,
           readOnly: widget.readOnly ?? false,
           decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+            contentPadding: EdgeInsets.symmetric(
+              vertical: 12, 
+              horizontal: 15,
+            ),
             isCollapsed: false,
             filled: true,
-         fillColor: Colors.black.withOpacity(0.1),
-           // hintText: widget.placeholder,
+            fillColor: widget.fillcolor ?? Colors.black.withOpacity(0.1),
             errorText: _isValid ? null : _errorMessage,
             suffixIcon: widget.showSurfix
                 ? IconButton(
-                    icon: const Icon(Icons.calendar_month_rounded,color: AppColors.secondary_color,),
+                    icon: const Icon(
+                      Icons.calendar_month_rounded,
+                      color: AppColors.secondary_color,
+                    ),
                     onPressed: () async {
                       final pickedDate = await showDatePicker(
                         context: context,
@@ -2093,15 +1665,23 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
                     },
                   )
                 : null,
-             hintText: "you@example.com",
+            hintText: widget.placeholder,
             hintStyle: GoogleFonts.nunito(color: Colors.black),
-          focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.0),
-                borderSide:
-                    BorderSide(color: AppColors.primary_color, width: 2.0)),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(
+                widget.borderRadius ?? 8.0,
+              ),
+              borderSide: BorderSide(
+                color: AppColors.primary_color, 
+                width: 2.0,
+              ),
+            ),
             enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(8.0),
-                borderSide: BorderSide.none),
+              borderRadius: BorderRadius.circular(
+                widget.borderRadius ?? 8.0,
+              ),
+              borderSide: BorderSide.none,
+            ),
             counterText: '',
           ),
           onChanged: (value) {
@@ -2110,9 +1690,10 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
                 _errorMessage = widget.validator!(value);
                 _isValid = _errorMessage == null;
               }
-              // _isValid =
-              //     widget.validator == null || widget.validator!(value) == null;
             });
+            if (widget.toChanged != null) {
+              widget.toChanged!(value);
+            }
           },
         ),
       ),

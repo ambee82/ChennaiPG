@@ -922,7 +922,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
         modals.showbottomModal(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
-        message: "Your transaction is completed sucessfully",
+        message: "Your transaction is completed successfully",
         buttonText: "View My Plan",
         role: role,
         onButtonPressed: () {

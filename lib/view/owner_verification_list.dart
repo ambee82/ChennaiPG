@@ -192,7 +192,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
       modals.showbottomModalRatings(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
-        message: "Your transaction is completed sucessfully",
+        message: "Your transaction is completed successfully",
         buttonText: "View My Payment",
         role: role,
         onButtonPressed: () {
@@ -1869,7 +1869,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                           context: context,
                                           title: 'Confirm Delete',
                                           content:
-                                              'Are you sure you want to delete this verification request?',
+                                              'Are you sure you want to delete this tenancy request?',
                                           onDelete: () async {
                                             // Your delete logic here
                                             deleteVerification(

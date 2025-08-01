@@ -814,7 +814,7 @@ class _VerificationTenantListScreenState
                                         context: context,
                                         title: 'Confirm Delete',
                                         content:
-                                            'Are you sure you want to delete this verification request?',
+                                            'Are you sure you want to delete this tenancy request?',
                                         onDelete: () {
                                           deleteVerification(
                                               verificationItem!.verificationId!,
