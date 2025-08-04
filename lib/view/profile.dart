@@ -107,6 +107,8 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
    bool _visible = true;
   late Timer _timer;
 
+  bool _isNonEditEmail = true;
+
   @override
   void initState() {
     super.initState();
@@ -524,7 +526,9 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                               //     :
                                    GestureDetector(
                                       onTap: () {
-                                        _isNonEdit
+                                        !_isNonEditEmail
+                                                    ? _updateProfile(context)
+                                        :_isNonEdit
                                             ? _fileUploadBottomModal(context)
                                             : _updateProfile(context);
                                       },
@@ -549,6 +553,8 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                               Text(
                                                 _isLoading
                                                     ? "......"
+                                                    : !_isNonEditEmail
+                                                    ? "Update"
                                                     : !_isNonEdit
                                                         ? "Update"
                                                         : "Edit Profile",
@@ -748,6 +754,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                               ? Column(
                                   children: [
                                     UnderlineTextField(
+                                      isEmail: false,
                                       initialValue: _firstname,
                                       doNotAllowSpecialChars: true,
                                       isEdit: true,
@@ -765,6 +772,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       height: 10,
                                     ),
                                     UnderlineTextField(
+                                      isEmail: false,
                                       initialValue: _lastname,
                                       showSurfix: false,
                                       doNotAllowSpecialChars: true,
@@ -782,26 +790,20 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       height: 10,
                                     ),
                                     UnderlineTextField(
+                                      isEmail: true,
                                       initialValue: _emailController.text,
-                                      showSurfix: false,
-                                      isEdit: _isNonEdit,
+                                      showSurfix: true,
+                                      isEdit: _isNonEditEmail,
                                       doNotAllowSpecialChars: true,
-                                      fillColor: !_isNonEdit ? Colors.white : Color(0XFFE3E5EB),
-                                      // controller: _controllerFirstName,
+                                      fillColor: !_isNonEditEmail ? Colors.white : Color(0XFFE3E5EB),
                                       labelText: 'Email ID',
                                       textEditingController: _emailController,
-                                      // onchanged: (String value) {
-                                      //   setState(() {
-                                      //     _email = value;
-                                      //   });
-                                      // },
                                       texttype: TextInputType.emailAddress,
-                                      // showValidator: (value) {
-                                      //   if (value == null || value.isEmpty) {
-                                      //     return 'Please enter some text';
-                                      //   }
-                                      //   return null;
-                                      // },
+                                      onMobileEdit: () {
+                                        setState(() {
+                                          _isNonEditEmail = false;
+                                        });
+                                      },
                                     ),
                                     SizedBox(
                                       height: 10,
@@ -849,6 +851,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                     //   height: 10,
                                     // ),
                                     UnderlineTextField(
+                                      isEmail: false,
                                       initialValue: _mobile,
                                       isEdit: true,
                                       showSurfix: true,
@@ -1050,6 +1053,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                               ],
                                             )),
                                         UnderlineTextField(
+                                           isEmail: false,
                                           showSurfix: false,
                                           initialValue:
                                               _address1Controller.text,
@@ -1071,6 +1075,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                           height: 10,
                                         ),
                                         UnderlineTextField(
+                                           isEmail: false,
                                           initialValue:
                                               _address2Controller.text,
                                           showSurfix: false,
@@ -1148,6 +1153,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                           height: 10,
                                         ),
                                         UnderlineTextField(
+                                           isEmail: false,
                                           initialValue: _countryController.text,
                                           isEdit: _isNonEdit,
                                           showSurfix: false,
@@ -1167,6 +1173,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                           height: 10,
                                         ),
                                         UnderlineTextField(
+                                           isEmail: false,
                                           initialValue:
                                               _pincodeAController.text,
                                           isEdit: _isNonEdit,
@@ -1186,6 +1193,7 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
                                       ],
                                     )
                                   : UnderlineTextField(
+                                     isEmail: false,
                                       initialValue: _mobile,
                                       isEdit: false,
                                       showSurfix: false,
@@ -1387,6 +1395,75 @@ class _ProfileState extends State<Profile> with SingleTickerProviderStateMixin {
       SnackBarUtils.showErrorSnackBar(context, 'City name is required');
     } 
     else {
+      if(_isNonEditEmail==false){
+            try {
+          setState(() {
+            _isLoading = true;
+            profileImage = "";
+          });
+            await WebService.editProfile(
+                    _firstname,
+                    _mobile,
+                    _emailController.text,
+                    _lastname,
+                    '',
+                    _pincodeController.text,
+                    _address1Controller.text,
+                    _address2Controller.text,
+                    _cityController.text,
+                    _stateController.text,
+                    _countryController.text,
+                    _image != null ? _image!.path : "",
+                     "",
+                    context,
+                    widget.tabValue != null ? enrollmentId : 0,
+                    _pincodeAController.text)
+                .then((value) {
+              
+              if (value == 200) {
+                setState(() {
+                  _image = null;
+                  _isLoading = false;
+                });
+                SnackBarUtils.showSuccessSnackBar(
+                    context, "Profile updated succesfully!");
+                if (widget.tabValue != null) {
+             
+                  Navigator.pop(context, true);
+                } else {
+                  widget.isAccount==true?         Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => NewDashBoard(
+                              isRegistered: true,
+                              isTenant: true,
+                              isOwner: false))):
+                  Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => Profile(
+                        role: widget.role,
+                      ),
+                    ),
+                  );
+                }
+                     setState(() {
+                isLoading = false;
+              });
+              } else {
+                print('error ===${value}');
+                print("true");
+              }
+            });
+         // }
+        } catch (ex) {
+          SnackBarUtils.showErrorSnackBar(context, "Something went wrong");
+          setState(() {
+            isLoading = false;
+          });
+          return;
+        }
+      }
       if (_pickedFile != null) {
         try {
           setState(() {
@@ -1661,7 +1738,7 @@ class UnderlineTextField extends StatefulWidget {
   final bool? onlyNumbers;
   final Color? fillColor;
   // final showValidator;
-
+ final bool isEmail;
   UnderlineTextField({
     super.key,
     required this.initialValue,
@@ -1682,6 +1759,7 @@ class UnderlineTextField extends StatefulWidget {
     this.onlyNumbers,
     this.fillColor = const Color(0XFFE3E5EB),
     // this.showValidator,
+    this.isEmail = false,
   });
 
   @override
@@ -1701,6 +1779,10 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
     super.initState();
     _inputFormatters = [];
     if (widget.showSurfix) {
+      if (widget.isEmail) {
+        
+      }
+      else{
       _inputFormatters.add(
           // DobInputFormatter()
           MaskTextInputFormatter(
@@ -1708,6 +1790,7 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
         type: MaskAutoCompletionType.eager,
         filter: {"#": RegExp(r'[0-9]')},
       ));
+      }
     }
 
     if (widget.maxChars != null && widget.maxChars! > 0) {
@@ -1757,98 +1840,6 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
             : _buildTextFormField(widget.fillColor!),
       ],
     );
-    // return Column(
-    //   mainAxisSize: MainAxisSize.min,
-    //   children: [
-    //     Align(
-    //       alignment: Alignment.centerLeft,
-    //       child: Text(
-    //         widget.labelText,
-    //         style:
-    //             GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w700),
-    //       ),
-    //     ),
-    //     KeyboardActions(
-    //          disableScroll: true,
-    //      config: KeyboardActionsUtils.getKeyboardActionsConfig(_focusNode,widget.texttype),
-
-    //       child: TextFormField(
-    //           textInputAction: TextInputAction.done,
-    //         controller: widget.textEditingController != null
-    //             ? widget.textEditingController
-    //             : TextEditingController(text: widget.initialValue ?? ""),
-    //         style: GoogleFonts.nunito(fontSize: 16, fontWeight: FontWeight.w500),
-    //         // initialValue: widget.initialValue,
-    //         keyboardType: widget.texttype,
-    //         readOnly: widget.isEdit,
-    //         // validator: widget.showValidator,
-    //         onChanged: (value) {
-    //           if (widget.onchanged != null) widget.onchanged!(value);
-    //           setState(() {
-    //             if (widget.validator != null) {
-    //               _errorMessage = widget.validator!(value);
-    //               _isValid = _errorMessage == null;
-    //             }
-    //             // _isValid =
-    //             //     widget.validator == null || widget.validator!(value) == null;
-    //           });
-    //         },
-    //         inputFormatters: _inputFormatters,
-    //         focusNode: _focusNode,
-    //         decoration: InputDecoration(
-    //           contentPadding: EdgeInsets.symmetric(vertical: 05),
-    //           // labelText: widget.labelText,
-
-    //           suffixIcon: widget.showSurfix
-    //               ? IconButton(
-    //                   icon: Icon(Icons.edit_square),
-    //                   onPressed: () async {
-    //                     widget.onMobileEdit!();
-    //                   },
-    //                 )
-    //               : widget.isDatePicker != null && widget.isDatePicker!
-    //                   ? IconButton(
-    //                       icon: const Icon(Icons.calendar_month_rounded),
-    //                       onPressed: () async {
-    //                         var pickedDate = await showDatePicker(
-    //                           context: context,
-    //                           initialDate: widget.less18Years ?? false
-    //                               ? DateTime.now()
-    //                                   .subtract(Duration(days: 18 * 365))
-    //                               : DateTime.now(),
-    //                           firstDate: DateTime(1900),
-    //                           lastDate: DateTime.now(),
-    //                         );
-    //                         // if (pickedDate != null) {
-    //                         //   print('date picked ${pickedDate}');
-    //                         //   setState(() {
-    //                         //     widget.textEditingController.text =
-    //                         //         DateFormat('dd | MM | yyyy').format(pickedDate);
-    //                         //   });
-    //                         //   print(
-    //                         //       'date controller ${widget.textEditingController.text}');
-    //                         // }
-    //                         if (widget.onchanged != null) {
-    //                           widget.onchanged!(DateFormat('dd | MM | yyyy')
-    //                               .format(pickedDate!));
-    //                         }
-    //                         if (widget.validator != null) {
-    //                           _errorMessage = widget.validator!(
-    //                               DateFormat('dd | MM | yyyy')
-    //                                   .format(pickedDate!));
-    //                           _isValid = _errorMessage == null;
-    //                         }
-    //                         setState(() {});
-    //                       },
-    //                     )
-    //                   : null,
-    //           // labelStyle:
-    //           //     GoogleFonts.nunito(fontSize: 20, fontWeight: FontWeight.w500)
-    //         ),
-    //       ),
-    //     ),
-    //   ],
-    // );
   }
 
   Widget _buildTextFormField(Color fillcolor) {
@@ -1923,5 +1914,4 @@ class _UnderlineTextFieldState extends State<UnderlineTextField> {
       ),
     );
   }
-  //
 }

@@ -67,7 +67,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? user_details = prefs.getString('user_details') ?? '';
     setState(() {
-     // helpsupport = prefs.getString('helpsupport') ?? '';
+      // helpsupport = prefs.getString('helpsupport') ?? '';
     });
 
     if (user_details.isNotEmpty) {
@@ -903,7 +903,8 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                             ),
                                             SizedBox(height: 10),
                                             Row(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
                                               mainAxisAlignment:
                                                   MainAxisAlignment
                                                       .spaceBetween,
@@ -1004,8 +1005,8 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                       SvgPicture.asset(
                                                           'assets/verification_addon.svg'),
                                                       SizedBox(width: 5),
-                                                       Text(
-                                                         'Verification\nLimit : ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
+                                                      Text(
+                                                        'Verification\nLimit : ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
                                                         style:
                                                             GoogleFonts.nunito(
                                                           fontSize: 12,
@@ -1553,20 +1554,29 @@ class _AddOnScreenState extends State<AddOnScreen> {
 
   void _handlePaymentError(PaymentFailureResponse response) async {
     int? role = await getUserRole();
-    setState(() {
-      isPurchaseLoading = false;
-    });
-    modals.showbottomModal(
-      title: "Payment Failed",
-      imagePath: "assets/addon_paymentfailed.png",
-      message:
-          "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
-      buttonText: "Retry",
-      role: role,
-      onButtonPressed: () {
-        _getAddons();
-      },
+    var result = await WebService.postFailedAddonPayment(
+      add_on_price: _totalPrice.toString(),
     );
+    if (result["status"] == "success") {
+      setState(() {
+        isPurchaseLoading = false;
+      });
+      modals.showbottomModal(
+        title: "Payment Failed",
+        imagePath: "assets/addon_paymentfailed.png",
+        message:
+            "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+        buttonText: "Retry",
+        role: role,
+        onButtonPressed: () {
+          _getAddons();
+        },
+      );
+    } else {
+      setState(() {
+        isPurchaseLoading = false;
+      });
+    }
   }
 
   void _handleExternalWallet(ExternalWalletResponse response) {

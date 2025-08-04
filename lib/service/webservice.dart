@@ -631,10 +631,6 @@ class WebService {
       var headers = {
         'Authorization': 'Bearer ${prefs.getString('user_token')}'
       };
-      // var tyjj= http.post(url)
-      //   DateTime dobDate = DateTime.parse(dob);
-      // String formattedDOB = DateFormat('yyyy-MM-dd').format(dobDate);
-
       var request =
           http.MultipartRequest('POST', Uri.parse('${baseUrl}editProfile'));
       request.fields.addAll({
@@ -658,8 +654,10 @@ class WebService {
       if (profile_images != "")
         request.files.add(await http.MultipartFile.fromPath(
             'profile_images', profile_images));
+            governmentProofFilename!=""?
       request.files.add(await http.MultipartFile.fromPath(
-          'government_proof_image', governmentProofFilename));
+          'government_proof_image', governmentProofFilename)):'';
+            
       request.headers.addAll(headers);
 
       var response = await request.send();
@@ -3464,6 +3462,71 @@ static Future<Map<String, dynamic>> postPaymentRatings(
         final Map<String, dynamic> responseData = json.decode(response.body);
         Logger().e(responseData);
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
+        throw Exception("error");
+      }
+    } catch (e) {
+      Logger().e(e);
+      throw Exception("$e");
+    }
+  }
+
+  static Future<Map<String, dynamic>> postFailedAddonPayment({
+      required String add_on_price}) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+
+    var data = json.encode({
+      "add_on_price": add_on_price
+    });
+    print("gettyijg the hgaeder==>${data}");
+
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}addOnCancelled'),
+        body: data,
+        headers: headers,
+      );
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        return responseData;
+      } else {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        Logger().e(responseData);
+        throw Exception("error");
+      }
+    } catch (e) {
+      Logger().e(e);
+      throw Exception("$e");
+    }
+  }
+
+    static Future<Map<String, dynamic>> postFailedRatingsPayment(String price) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+
+    var data = json.encode({
+      "price": price
+    });
+    print("gettyijg the hgaeder==>${data}");
+
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}ratingPaymentCancelled'),
+        body: data,
+        headers: headers,
+      );
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        return responseData;
+      } else {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        Logger().e(responseData);
         throw Exception("error");
       }
     } catch (e) {

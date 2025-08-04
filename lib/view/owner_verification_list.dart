@@ -237,7 +237,33 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
     }
   }
 
-  void _handlePaymentError(PaymentFailureResponse response) async {}
+  void _handlePaymentError(PaymentFailureResponse response) async {
+    int price = paymentPrice ?? 0;
+
+    var result = await WebService.postFailedRatingsPayment(price.toString());
+
+    if (result["success"] == true) {
+      modals.showbottomModal(
+        title: "Payment Failed",
+        imagePath: "assets/addon_paymentfailed.png",
+        message:
+            "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+        buttonText: "Retry",
+        role: role,
+        onButtonPressed: () {
+          Get.back();
+        },
+      );
+
+      setState(() {
+        loadingStates = false;
+      });
+    } else {
+      setState(() {
+        loadingStates = false;
+      });
+    }
+  }
 
   void _handleExternalWallet(ExternalWalletResponse response) {
     // Do something when an external wallet was selected
@@ -967,11 +993,13 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                       onViewPropertyInfo: () async {
                                         Get.to(
                                           PropertyDetails(
-                                              next: true,
-                                              propertyId: verificationItem!
-                                                  .verification!.propertyId!,
-                                              userType: 0,
-                                              rating: 0.toString(), isLogggedin: isLogggedin,),
+                                            next: true,
+                                            propertyId: verificationItem!
+                                                .verification!.propertyId!,
+                                            userType: 0,
+                                            rating: 0.toString(),
+                                            isLogggedin: isLogggedin,
+                                          ),
                                           transition: Transition
                                               .rightToLeft, // Choose from various transition options
                                           duration: Duration(milliseconds: 500),
@@ -1283,42 +1311,61 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                   }
                                                 });
 
-                                                return 
-                                                Dialog(
-        backgroundColor: Colors.transparent,
-        child: Stack(
-          alignment: Alignment.topCenter,
-          children: [
-            // Main Dialog Body
-            Container(
-              margin: EdgeInsets.only(top: 30),
-              padding: EdgeInsets.only(top: 40, left: 20, right: 20, bottom: 20),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Text(
-                "You’ve reached the maximum limit of 4 resubmissions. This query will be automatically rejected.",
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ),
-            // Top Circular Success Icon
-            CircleAvatar(
-              backgroundColor: Colors.white,
-              radius: 30,
-              child: CircleAvatar(
-                backgroundColor: AppColors.secondary_color,
-                radius: 25,
-                child: Icon(Icons.info, color: Colors.white, size: 30),
-              ),
-            ),
-          ],
-        ),
-      );
+                                                return Dialog(
+                                                  backgroundColor:
+                                                      Colors.transparent,
+                                                  child: Stack(
+                                                    alignment:
+                                                        Alignment.topCenter,
+                                                    children: [
+                                                      // Main Dialog Body
+                                                      Container(
+                                                        margin: EdgeInsets.only(
+                                                            top: 30),
+                                                        padding:
+                                                            EdgeInsets.only(
+                                                                top: 40,
+                                                                left: 20,
+                                                                right: 20,
+                                                                bottom: 20),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Colors.white,
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .circular(20),
+                                                        ),
+                                                        child: Text(
+                                                          "You’ve reached the maximum limit of 4 resubmissions. This query will be automatically rejected.",
+                                                          textAlign:
+                                                              TextAlign.center,
+                                                          style: TextStyle(
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      // Top Circular Success Icon
+                                                      CircleAvatar(
+                                                        backgroundColor:
+                                                            Colors.white,
+                                                        radius: 30,
+                                                        child: CircleAvatar(
+                                                          backgroundColor:
+                                                              AppColors
+                                                                  .secondary_color,
+                                                          radius: 25,
+                                                          child: Icon(
+                                                              Icons.info,
+                                                              color:
+                                                                  Colors.white,
+                                                              size: 30),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                );
                                                 // AlertDialog(
                                                 //   contentPadding:
                                                 //       EdgeInsets.only(

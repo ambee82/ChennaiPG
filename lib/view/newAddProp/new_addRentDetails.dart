@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
+import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/modal/RememberPropertyModel3.dart';
@@ -57,7 +58,7 @@ class NewAddRentDetails extends StatefulWidget {
 class NewAddRentDetailsState extends State<NewAddRentDetails> {
   final TextEditingController roomCategoryController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
-  final List<String> selectedRoomCategories = [];
+  List<String> selectedRoomCategories = [];
   bool isOtherSelected = false;
   List<TextEditingController> rentControllers = [];
   List<TextEditingController> depositControllers = [];
@@ -111,27 +112,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
   ];
 
   RememberPropertyDetail3? rememberPropertyDetail;
-  //  List<TextEditingController> rentControllers = [];
-  // List<TextEditingController> depositControllers = [];
-
-  // @override
-  // void initState() {
-  //   super.initState();
-  //    getSource();
-  //   // Initialize controllers for each category
-  //   for (int i = 0; i < selectedCategories.length; i++) {
-  //     rentControllers.add(TextEditingController());
-  //     depositControllers.add(TextEditingController());
-  //   }
-  // }
-
-  // @override
-  // void dispose() {
-  //   // Dispose controllers when the form is disposed
-  //   rentControllers.forEach((controller) => controller.dispose());
-  //   depositControllers.forEach((controller) => controller.dispose());
-  //   super.dispose();
-  // }
 
   // // Function to generate the payload
   Map<String, dynamic> generatePayload() {
@@ -167,10 +147,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     // TODO: implement initState
     super.initState();
     getSource();
-
-    // Future.delayed(Duration(seconds: 2), () {
-    // showRememberList();
-    // });
   }
 
   Future<void> getSource() async {
@@ -234,39 +210,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     });
     return amenitiesSection;
   }
-
-  // Future<int> addPropertRent() {
-  //   // if (rentController.text.isEmpty ||
-  //   //     depositController.text.isEmpty ||
-  //   //     maintenanceController.text.isEmpty ||
-  //   //     availablityController.text.isEmpty) {
-  //   //   SnackBarUtils.showErrorSnackBar(
-  //   //       context, 'Please fill all the required fields.');
-  //   //   return Future.value(-1);
-  //   // }
-  //   if (rentController.text.isEmpty) {
-  //     SnackBarUtils.showErrorSnackBar(
-  //         context, 'Please enter  the rent amount.');
-  //     return Future.value(-1);
-  //   } else if (depositController.text.isEmpty) {
-  //     SnackBarUtils.showErrorSnackBar(
-  //         context, 'Please enter  the deposit amount.');
-  //     return Future.value(-1);
-  //   } else if (availablityController.text.isEmpty) {
-  //     SnackBarUtils.showErrorSnackBar(
-  //         context, 'Please select your availablity.');
-  //     return Future.value(-1);
-  //   }
-
-  //   return WebService.addPropertyRent(
-  //       property_id: propertyId!,
-  //       expected_rent: int.parse(rentController.text),
-  //       expected_deposit: int.parse(depositController.text),
-  //       maintenance: int.parse(maintenanceController.text),
-  //       availability: int.parse(availablityController.text),
-  //       amenities: constructAmenitiesSection(),
-  //       context: context);
-  // }
 
   Future<int> addPropertRent() {
     FoodSelection foodSelection =
@@ -385,6 +328,10 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                     ),
                     if (selectedCategory == "PG")
                       PGPropertyForm<TenantType>(
+                        initialValues: roomCategoryTypes
+                            .where((type) =>
+                                selectedRoomCategories.contains(type.name))
+                            .toList(),
                         title: 'Room Types',
                         list: roomCategoryTypes,
                         controller: roomCategoryController,
@@ -465,7 +412,10 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                               isSelectedFoodProvider = value;
                             });
                           },
-                        )),
+                        )
+
+
+),
 
                     if (selectedCategory != "PG")
                       Padding(
@@ -531,12 +481,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         ),
                       ),
 
-                    // PropertyForm(
-                    //     title: 'BHK type', list: bhkList, controller: bhkController),
-                    // PropertyForm(
-                    //     title: 'Property age',
-                    //     list: ageList,
-                    //     controller: ageController),
                     if (selectedCategory != "PG")
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -601,15 +545,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         },
                         getId: (PropertyCategory furnish) => furnish.id,
                       ),
-                    // PropertyForm(
-                    //     title: 'Available  from',
-                    //     list: availablityList,
-                    //     controller: availablityController),
-                    // Padding(
-                    //   padding:
-                    //       const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10),
-                    //   child: Aminities(),
-                    // ),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Padding(
@@ -658,21 +593,8 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
               ),
             ),
             child: Row(
-              // mainAxisAlignment: MainAxisAlignment.spaceBetween,
               spacing: 10,
               children: [
-                // Row(
-                //   children: [
-
-                //     SizedBox(
-                //       width: 5,
-                //     ),
-                // Text(
-                //   amenity.name,
-                //   style: AppTextStyles.stepTitle
-                // ),
-                //   ],
-                // ),
                 Checkbox(
                   value: selectedAmenities[amenity.id] ?? false,
                   onChanged: (bool? value) {
@@ -736,10 +658,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Text(
-              //   category, // Title for each category
-              //   style: TextStyle(fontWeight: FontWeight.bold),
-              // ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -877,11 +795,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
   }
 
   Future<void> showRememberList() async {
-    //showListOfTenantsBottomSheet([]);
-
-    // setState(() {
-    //   isLoading = true;
-    // });
     await WebService.getRememberList().then((value) {
       List<RememberListDetail>? rememberListDetail = value.details;
 
@@ -889,15 +802,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
 
       //if (rememberListDetail!.length > 0)
       showRememberListBottomSheet(rememberListDetail);
-
-      //   Navigator.push(
-      //     context,
-      //     MaterialPageRoute(
-      //       builder: (context) => AddPropHome(
-      //         draftStep: 1,
-      //       ),
-      //     ),
-      //   );
     });
   }
 
@@ -931,17 +835,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
         orElse: () => null as T);
   }
 
-//   T? findObjectByNames<T>(String name, List<T> list) {
-//   try {
-//     return list.firstWhere(
-//       (item) => (item as dynamic).name == name,
-//       orElse: () => null as T,
-//     );
-//   } catch (e) {
-//     print('Error in findObjectByName: $e');
-//     return null;
-//   }
-// }
   PropertyCategory? findObjectByNames<T>(String name, List<T> list) {
     try {
       return list.cast<PropertyCategory>().firstWhere(
@@ -987,14 +880,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           SizedBox(
                             height: 24,
                           ),
-                          // Container(
-                          //   height: 6,
-                          //   width: 30,
-                          //   decoration: BoxDecoration(
-                          //     color: Colors.grey,
-                          //     borderRadius: BorderRadius.circular(2),
-                          //   ),
-                          // ),
                           SizedBox(
                             height: 6,
                           ),
@@ -1026,15 +911,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                                       list.length,
                                       (index) => GestureDetector(
                                         onTap: () {
-                                          // Navigator.push(
-                                          //   context,
-                                          //   MaterialPageRoute(
-                                          //     builder: (context) => TenantRatingsScreen(
-                                          //       tenant_id: list[index].tenantId!,
-                                          //       property_id: list[index].propertyId!,
-                                          //     ),
-                                          //   ),
-                                          // );
                                           getRememberProperty(list[index].id);
                                         },
                                         child: Container(
@@ -1281,150 +1157,71 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
           .fetchPropertyDetails(widget.propertyId!);
       var value =
           Provider.of<PropertyProvider>(context, listen: false).property;
-      // var value = await WebService.propertyDetail(widget.propertyId!) ;
 
-      rentController.text = removeCommas(value!.expectedRent!);
+      selectedRoomCategories.clear();
+      selectedRoomCategories.addAll(value!.roomCategory!);
 
-      depositController.text = removeCommas(value.expectedDeposit!);
+      // ✅ Set controller value so PGPropertyForm shows preselected text
+      roomCategoryController.text = selectedRoomCategories.join(", ");
 
-      maintenanceController.text = removeCommas(value.maintenance!);
+       if (value.foodProvided != null && value.foodProvided!.isNotEmpty) {
+        isSelectedFoodProvider = true;
+        foodProvider = value.foodProvided!;
+        selectedMeals = value.foodCategory ?? '';
+      }
+
+      // Other fields
+      // Loop through each room category
+for (int i = 0; i < selectedRoomCategories.length; i++) {
+  String depositData = (value.pgDeposit != null && value.pgDeposit!.length > i)
+      ? value.pgDeposit![i]
+      : "0-${selectedRoomCategories[i]}"; // fallback value
+
+  String rentData = (value.pgRent != null && value.pgRent!.length > i)
+      ? value.pgRent![i]
+      : "0-${selectedRoomCategories[i]}"; // fallback value
+
+  String rentAmount = rentData.split('-').first;
+  String deposit = depositData.split('-').first;
+  final romCount = depositData.split('-').last;
+
+  // Ensure counters is long enough
+  if (counters.length <= i) {
+    counters.add(int.parse(romCount));
+  } else {
+    counters[i] = int.parse(romCount);
+  }
+
+  rentControllers.add(TextEditingController(text: rentAmount));
+  depositControllers.add(TextEditingController(text: deposit));
+
+  rentFocusNode.add(FocusNode());
+  depositeFocusNode.add(FocusNode());
+}
+
+
       if (value.availability != null) {
         availabilityIndex =
             findObjectIndexById(value.availability!, availablilityTypes);
-
-        // Availability? availability =
-        //     findObjectByIds(value.availability!, availablilityTypes);
-        //        print("getting availability ==>${availability!.name}");
-        setState(() {
-          availablityController.text = value.availability!.toString();
-          // if (availability != null) {
-          //   print("getting availability ==>${availability.name}");
-
-          // }
-        });
+        availablityController.text = value.availability!.toString();
       }
 
       communityIndex =
           findObjectIndexByName(value.community ?? "", propertyCategory);
+      categoryName = value.community ?? "";
 
-      // PropertyCategory? singlePropertyCategory =
-      //     findObjectByNames(value!.community!, propertyCategory);
-
-      setState(() {
-        categoryName = value.community ?? "";
-      });
-
-      // if (singlePropertyCategory != null) {
-      //   // availablityController.text = singlePropertyCategory.name;
-      //   categoryName = value.community ?? "";
-      // }
-
-      setState(() {
-        // Reset the selectedAmenities map
-        selectedAmenities.clear();
-
-        for (var entry in value.selectedamenities!) {
-          // Update selectedAmenities map with amenity_id and is_active
-          selectedAmenities[entry.amenityId!] = entry.isActive == 1;
-        }
-
-        isLoading = false;
-      });
+      selectedAmenities.clear();
+      for (var entry in value.selectedamenities!) {
+        selectedAmenities[entry.amenityId!] = entry.isActive == 1;
+      }
+      
     } catch (e) {
-      print("getting error in properfty rent==>${e}");
-      setState(() {
-        isLoading = false;
-      });
-      print(e);
+      print("Error loading property: $e");
     } finally {
       setState(() {
         isLoading = false;
       });
     }
-
-//     await WebService.propertyDetail(widget.propertyId!).then((value) {
-
-//       rentController.text = value.expectedRent;
-
-//       depositController.text = value.expectedDeposit;
-
-//       maintenanceController.text = value.maintenance;
-
-//       if(value.availability != null){
-//           availabilityIndex =
-//           findObjectIndexById(value!.availability!, availablilityTypes);
-//           print("gertting availability values==>${value.availability}");
-
-//       Availability? availability =
-//           findObjectById(value.availability!, availablilityTypes);
-//           setState(() {
-//               if (availability != null) {
-//         // print("getting availability ==>${availability.name}");
-//         availablityController.text = availability.name;
-//       }
-//           });
-//       }
-
-//       communityIndex =
-//  findObjectIndexByName(value.community ?? "", propertyCategory);
-
-//       PropertyCategory? singlePropertyCategory =
-//           findObjectByName(value!.community!, propertyCategory);
-
-//       if (singlePropertyCategory != null) {
-//         // availablityController.text = singlePropertyCategory.name;
-//         categoryName = singlePropertyCategory.name;
-//       }
-
-// setState(() {
-//   // Reset the selectedAmenities map
-//   selectedAmenities.clear();
-
-//   for (var entry in value.selectedamenities!) {
-//     // Update selectedAmenities map with amenity_id and is_active
-//     selectedAmenities[entry.amenityId!] = entry.isActive == 1;
-//   }
-
-//   isLoading = false;
-// });
-
-//       // setState(() {
-//       //   for (var entry in selectedAmenities.entries) {
-//       //     bool newValueUpdated = false;
-//       //     for (var entry1 in value.selectedamenities!) {
-//       //       print("getting amenity==>${entry.key == entry1.amenityId}");
-//       //       if (entry.key == entry1.amenityId) {
-//       //         selectedAmenities[entry.key] =
-//       //             entry1.isActive == 1 ? true : false;
-//       //         newValueUpdated = true;
-//       //         break;
-//       //       }
-//       //     }
-//       //     if (!newValueUpdated) {
-//       //       selectedAmenities[entry.key] = false;
-//       //     }
-//       //   }
-
-//       //   // for (int i = 0; i < selectedAmenities.length; i++) {
-//       //   //   for (int j = 0; j < rememberPropertyDetail!.amenities.length; j++)
-//       //   //     if (i == rememberPropertyDetail!.amenities[j].amenityId) {
-//       //   //       selectedAmenities[rememberPropertyDetail!.amenities[j].id] =
-//       //   //           rememberPropertyDetail!.amenities[j].isActive == 1
-//       //   //               ? true
-//       //   //               : false;
-//       //   //     }
-//       //   // }
-//       //    isLoading = false;
-//       // });
-//          for (var entry in selectedAmenities.entries) {
-//         print('Key: ${entry.key}, Value: ${entry.value}');
-//       }
-//     }).catchError((e){
-//       print("getting error in add rent==>${e.toString()}");
-//       setState(() {
-//          isLoading = false;
-//       });
-//     });
   }
 
   Future<void> getRememberProperty(propId) async {
@@ -1498,16 +1295,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
             selectedAmenities[entry.key] = false;
           }
         }
-
-        // for (int i = 0; i < selectedAmenities.length; i++) {
-        //   for (int j = 0; j < rememberPropertyDetail!.amenities.length; j++)
-        //     if (i == rememberPropertyDetail!.amenities[j].amenityId) {
-        //       selectedAmenities[rememberPropertyDetail!.amenities[j].id] =
-        //           rememberPropertyDetail!.amenities[j].isActive == 1
-        //               ? true
-        //               : false;
-        //     }
-        // }
       });
 
       // for (int i = 0; i < selectedAmenities.length; i++) {
@@ -1518,21 +1305,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       }
 
       Navigator.pop(context);
-
-      //_bindSavedValues();
-
-      // if (rememberListModel.details.length > 0)
-      //   showRememberListBottomSheet(
-      //       rememberListModel.details);
-      // else
-      //   Navigator.push(
-      //     context,
-      //     MaterialPageRoute(
-      //       builder: (context) => AddPropHome(
-      //         draftStep: 1,
-      //       ),
-      //     ),
-      //   );
     });
   }
 }
@@ -1563,9 +1335,6 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
   Widget build(BuildContext context) {
     FoodSelection foodSelection =
         Provider.of<FoodSelection>(context, listen: false);
-    //  print("getting keys===>${meals.keys}");
-    // //  print("getting values==>${foodSelection.selectedFoodProvider}");
-    //  print("getting values from dta==>${widget.foodProviderdata.first.name}");
     return Padding(
       padding: const EdgeInsets.only(
           left: 16.0, right: 10.0, top: 16.0, bottom: 16.0),
@@ -1722,3 +1491,4 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
     );
   }
 }
+
