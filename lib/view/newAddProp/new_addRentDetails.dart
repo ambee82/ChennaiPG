@@ -1331,6 +1331,21 @@ class _FoodProvidedFormState extends State<FoodProvidedForm> {
 
   String? foodSelectionQ;
 
+
+@override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+     final foodSelection = Provider.of<FoodSelection>(context, listen: false);
+  
+  isFoodProvided = foodSelection.isFoodProvided ?? false;
+  foodSelectionQ = foodSelection.selectedFoodProvider;
+
+  // Initialize meals checkbox from provider
+  for (var meal in meals.keys.toList()) {
+    meals[meal] = foodSelection.selectedMeals.contains(meal);
+  }
+  }
   @override
   Widget build(BuildContext context) {
     FoodSelection foodSelection =
