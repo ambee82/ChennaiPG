@@ -176,7 +176,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
   @override
   void initState() {
     super.initState();
- _getLocation();
     if (widget.isGoogleLogin!) {
       _firstNamecontroller.text = widget.userData!["first_name"] ?? "";
       _secondNamecontroller.text = widget.userData!["last_name"] ?? "";
@@ -379,6 +378,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                         setState(() {
                           currentIndex = index;
                           _phcontroller.text = _phcontroller.text;
+                          _getLocation();
                         });
                       },
                       title_01: 'Personal Info',
