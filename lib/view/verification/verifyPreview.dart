@@ -430,9 +430,14 @@ class _VerifyPreviewState extends State<VerifyPreview>
                   children: [
                     SizedBox(height: 50),
                     Center(
+                      child: Text("Tenancy request form",
+                          style: AppTextStyles.inputForm1),
+                    ),
+                    Center(
                       child: Text("Tenant information",
                           style: AppTextStyles.inputForm),
                     ),
+                    SizedBox(height: 10),
                     Expanded(
                       child: Padding(
                         padding: MediaQuery.of(context).viewInsets,

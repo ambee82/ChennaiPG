@@ -173,6 +173,12 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                     ),
                     Center(
                       child: Text(
+                        "Tenancy request form",
+                        style: AppTextStyles.inputForm1
+                      ),
+                    ),
+                    Center(
+                      child: Text(
                         "Personal details",
                         style: AppTextStyles.inputForm
                       ),
