@@ -97,24 +97,6 @@ class SearchContainerState extends State<SearchContainer> {
                     color: Colors.grey,
                   ),
           ),
-          // Container(
-          //   decoration: BoxDecoration(
-          //     borderRadius: BorderRadius.circular(4),
-          //     color: AppColors.secondary_color,
-          //   ),
-          //   margin: EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-          //   padding: EdgeInsets.all(8),
-          //   child: SizedBox(
-          //     height: 18,
-          //     width: 18,
-          //     child: SvgPicture.asset(
-          //       'assets/sidemenu/Search icon.svg',
-          //       // height: 18,
-          //       // width: 18,
-          //       color: Colors.white,
-          //     ),
-          //   ),
-          // ),
         ),
 
         debounceTime: 1000,
@@ -124,9 +106,6 @@ class SearchContainerState extends State<SearchContainer> {
         focusNode: _focusNode,
 
         getPlaceDetailWithLatLng: (Prediction prediction) async {
-          // widget.onLocationLatLng!(double.parse(prediction.lat!),
-          //         double.parse(prediction.lng!)) ??
-          //     null;
           if (prediction.lat != null && prediction.lng != null) {
             final lat = double.parse(prediction.lat!);
             final lng = double.parse(prediction.lng!);
@@ -140,15 +119,6 @@ class SearchContainerState extends State<SearchContainer> {
           }
         },
         itemClick: (Prediction prediction) async {
-          // widget.controller.text = prediction.description ?? "";
-          // widget.controller.selection = TextSelection.fromPosition(
-          //     TextPosition(offset: prediction.description?.length ?? 0));
-          // if (prediction.lat != null && prediction.lng != null) {
-          //   widget.onLocationLatLng!(double.parse(prediction.lat!),
-          //           double.parse(prediction.lng!)) ??
-          //       null;
-          // }
-          // _focusNode.unfocus();
           if (prediction.lat != null && prediction.lng != null) {
             final lat = double.parse(prediction.lat!);
             final lng = double.parse(prediction.lng!);
@@ -169,7 +139,6 @@ class SearchContainerState extends State<SearchContainer> {
             }
           }
         },
-        // seperatedBuilder: Divider(),
         showError: true,
         containerHorizontalPadding: 4,
         itemBuilder: (context, index, Prediction prediction) {
@@ -185,7 +154,7 @@ class SearchContainerState extends State<SearchContainer> {
                         fontSize: 14,
                         fontWeight: FontWeight.w600)),
                          Divider(color: Colors.grey.shade300, thickness: 0.5),
-                // Text(city!, style:GoogleFonts.nunito(color: Colors.grey,fontSize: 14,fontWeight: FontWeight.w400)),
+
               ],
             ),
           );

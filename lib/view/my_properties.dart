@@ -7,6 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/myPropertyModal.dart';
@@ -25,6 +26,7 @@ import 'package:who_we/view/accountsetup.dart';
 import 'package:who_we/view/newAddProp/addPropHome.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:collection/collection.dart';
+import 'package:who_we/view/subscription/addon_screen.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
@@ -51,6 +53,7 @@ class _MyPropertiesState extends State<MyProperties>
   List<Map<String, dynamic>> commercialpropertyTypes = [];
   int selectedIndex = 0;
   bool isLogggedin = false;
+  Map<String, dynamic> pGRoomCount = {};
   @override
   void initState() {
     super.initState();
@@ -58,6 +61,7 @@ class _MyPropertiesState extends State<MyProperties>
     verifyController =
         TabController(length: 3, vsync: this, initialIndex: widget.tabs);
     properties = getProperty();
+    _getProfileData();
     getSource();
   }
 
@@ -66,12 +70,19 @@ class _MyPropertiesState extends State<MyProperties>
     String? jsonString = await prefs.getString('propertyTypes');
     String? jsonCommercialPropertyType =
         await await prefs.getString('commercialpropertyTypes');
+    String? pGRoomString = prefs.getString("pGRoomCount");
     if (jsonString != null && jsonCommercialPropertyType != null) {
       setState(() {
-         isLogggedin = prefs.getBool('isLoggedIn') ?? false;
+        isLogggedin = prefs.getBool('isLoggedIn') ?? false;
         propertyTypes = List<Map<String, dynamic>>.from(jsonDecode(jsonString));
         commercialpropertyTypes = List<Map<String, dynamic>>.from(
             jsonDecode(jsonCommercialPropertyType));
+      });
+    }
+
+    if (pGRoomString != null) {
+      setState(() {
+        pGRoomCount = jsonDecode(pGRoomString);
       });
     }
   }
@@ -108,7 +119,7 @@ class _MyPropertiesState extends State<MyProperties>
         setState(() {
           isLoading = false;
         });
-       
+
         return [
           Myproperty(
               home: homeList, commercial: commercialList, payingGest: pgList)
@@ -121,7 +132,22 @@ class _MyPropertiesState extends State<MyProperties>
     }
   }
 
-  
+  _getProfileData() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    await WebService.viewProfile(context).then((value) async {
+      setState(() {
+        pGRoomCount = {
+          "pGRoomTotalCount": value.data!.limits!.roomCount!.totalAllowed,
+          "pGRoomUsedCount": value.data!.limits!.roomCount!.used,
+          "pGRoomRemainingCount": value.data!.limits!.roomCount!.remaining
+        };
+      });
+      String jsonData = jsonEncode(value.data!.toJson());
+      await prefs.setString('userdetails', jsonData);
+    });
+    await prefs.setString("pGRoomCount", jsonEncode(pGRoomCount));
+  }
 
   @override
   void dispose() {
@@ -169,14 +195,27 @@ class _MyPropertiesState extends State<MyProperties>
                           vertical: 10,
                           horizontal: 20,
                         ),
-                        child: Text(
-                          'My Properties',
-                          textScaler: TextScaler.linear(1.4),
-                          style: AppTextStyles.propertySize,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'My Properties',
+                              textScaler: TextScaler.linear(1.4),
+                              style: AppTextStyles.propertySize,
+                            ),
+                            Text(
+                                "PG Room limit : ${pGRoomCount['pGRoomRemainingCount'] ?? '0'} / ${pGRoomCount['pGRoomTotalCount'] ?? '0'}",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 14.px,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0XFF705210),
+                                ))
+                          ],
                         ),
                       ),
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: 10,horizontal: 16),
+                        padding:
+                            EdgeInsets.symmetric(vertical: 10, horizontal: 16),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -195,33 +234,33 @@ class _MyPropertiesState extends State<MyProperties>
                               // icon_02: 'assets/icons/hovee_rent_address.svg',
                               currentIndex: selectedIndex + 1,
                             ),
-                        //     GestureDetector(
-                        //   onTap: () {
-                        //     //filterDialog(context);
-                        //   },
-                        //   child: Container(
-                        //     padding: EdgeInsets.all(5),
-                        //     //width: 50,
-                        //     height: ScreenUtils.calculateHeightPercentage(
-                        //         context, 338),
-                        //     decoration: BoxDecoration(
-                        //       //color:  AppColors.secondary_color,
-                        //       borderRadius: BorderRadius.circular(10),
-                        //       border: Border.all(
-                        //         color:
-                        //             AppColors.secondary_color.withOpacity(.5),
-                        //         width: 1,
-                        //       ),
-                        //     ),
-                        //     child:
-                        //         //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
-                        //         SvgPicture.asset(
-                        //       'assets/filter.svg',
-                        //       // height: 30,
-                        //       width: 30,
-                        //     ),
-                        //   ),
-                        // ),
+                            //     GestureDetector(
+                            //   onTap: () {
+                            //     //filterDialog(context);
+                            //   },
+                            //   child: Container(
+                            //     padding: EdgeInsets.all(5),
+                            //     //width: 50,
+                            //     height: ScreenUtils.calculateHeightPercentage(
+                            //         context, 338),
+                            //     decoration: BoxDecoration(
+                            //       //color:  AppColors.secondary_color,
+                            //       borderRadius: BorderRadius.circular(10),
+                            //       border: Border.all(
+                            //         color:
+                            //             AppColors.secondary_color.withOpacity(.5),
+                            //         width: 1,
+                            //       ),
+                            //     ),
+                            //     child:
+                            //         //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
+                            //         SvgPicture.asset(
+                            //       'assets/filter.svg',
+                            //       // height: 30,
+                            //       width: 30,
+                            //     ),
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),
@@ -234,37 +273,43 @@ class _MyPropertiesState extends State<MyProperties>
                                       "assets/decorationImage/mypropertyempty.jpg",
                                       "No listing found",
                                       () {
-                                                                         widget.email!=null && widget.email!=""?
-
-                Get.to(
-                  AddPropHome(
-                    draftStep: 1,
-                     propertyCategory: 0,
-                  ),
-                  transition: Transition
-                      .rightToLeft, // Choose from various transition options
-                  duration: Duration(milliseconds: 500),
-                )
-                :  showAccountConfirmationDialog(
-              context: context,
-              title: 'Profile Setup Incomplete',
-              content:
-                  'Please complete your profile to continue',
-              onAccountSetup: () async {
-                 Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => AccountSetUp(
-                                    otpViewModal: Provider.of<OtpViewModal>(
-                                        context,
-                                        listen: false),
-                                    type: 0,
-                                    isGoogleLogin:  false,
-                                    userData: {},
-
-                                  )));
-              },
-            );
+                                        widget.email != null &&
+                                                widget.email != ""
+                                            ? Get.to(
+                                                AddPropHome(
+                                                  draftStep: 1,
+                                                  propertyCategory: 0,
+                                                ),
+                                                transition: Transition
+                                                    .rightToLeft, // Choose from various transition options
+                                                duration:
+                                                    Duration(milliseconds: 500),
+                                              )
+                                            : showAccountConfirmationDialog(
+                                                context: context,
+                                                title:
+                                                    'Profile Setup Incomplete',
+                                                content:
+                                                    'Please complete your profile to continue',
+                                                onAccountSetup: () async {
+                                                  Navigator.pushReplacement(
+                                                      context,
+                                                      MaterialPageRoute(
+                                                          builder: (context) =>
+                                                              AccountSetUp(
+                                                                otpViewModal:
+                                                                    Provider.of<
+                                                                            OtpViewModal>(
+                                                                        context,
+                                                                        listen:
+                                                                            false),
+                                                                type: 0,
+                                                                isGoogleLogin:
+                                                                    false,
+                                                                userData: {},
+                                                              )));
+                                                },
+                                              );
                                         // Navigator.pushReplacement(
                                         //   context,
                                         //   MaterialPageRoute(
@@ -285,37 +330,42 @@ class _MyPropertiesState extends State<MyProperties>
                                           "assets/decorationImage/mypropertyempty.jpg",
                                           "No listing found",
                                           () {
-                                           widget.email!=null && widget.email!=""?
-
-                Get.to(
-                  AddPropHome(
-                    draftStep: 1,
-                     propertyCategory: 1,
-                  ),
-                  transition: Transition
-                      .rightToLeft, // Choose from various transition options
-                  duration: Duration(milliseconds: 500),
-                )
-                :  showAccountConfirmationDialog(
-              context: context,
-              title: 'Profile Setup Incomplete',
-              content:
-                  'Please complete your profile to continue',
-              onAccountSetup: () async {
-                 Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => AccountSetUp(
-                                    otpViewModal: Provider.of<OtpViewModal>(
-                                        context,
-                                        listen: false),
-                                    type: 0,
-                                    isGoogleLogin:  false,
-                                    userData: {},
-
-                                  )));
-              },
-            );
+                                            widget.email != null &&
+                                                    widget.email != ""
+                                                ? Get.to(
+                                                    AddPropHome(
+                                                      draftStep: 1,
+                                                      propertyCategory: 1,
+                                                    ),
+                                                    transition: Transition
+                                                        .rightToLeft, // Choose from various transition options
+                                                    duration: Duration(
+                                                        milliseconds: 500),
+                                                  )
+                                                : showAccountConfirmationDialog(
+                                                    context: context,
+                                                    title:
+                                                        'Profile Setup Incomplete',
+                                                    content:
+                                                        'Please complete your profile to continue',
+                                                    onAccountSetup: () async {
+                                                      Navigator.pushReplacement(
+                                                          context,
+                                                          MaterialPageRoute(
+                                                              builder:
+                                                                  (context) =>
+                                                                      AccountSetUp(
+                                                                        otpViewModal: Provider.of<OtpViewModal>(
+                                                                            context,
+                                                                            listen:
+                                                                                false),
+                                                                        type: 0,
+                                                                        isGoogleLogin:
+                                                                            false,
+                                                                        userData: {},
+                                                                      )));
+                                                    },
+                                                  );
                                           },
                                         )
                                   : selectedIndex == 2
@@ -327,37 +377,42 @@ class _MyPropertiesState extends State<MyProperties>
                                               "assets/decorationImage/mypropertyempty.jpg",
                                               "No listing found",
                                               () {
-                                                widget.email!=null && widget.email!=""?
-
-                Get.to(
-                  AddPropHome(
-                    draftStep: 1,
-                     propertyCategory: 2,
-                  ),
-                  transition: Transition
-                      .rightToLeft, // Choose from various transition options
-                  duration: Duration(milliseconds: 500),
-                )
-                :  showAccountConfirmationDialog(
-              context: context,
-              title: 'Profile Setup Incomplete',
-              content:
-                  'Please complete your profile to continue',
-              onAccountSetup: () async {
-                 Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => AccountSetUp(
-                                    otpViewModal: Provider.of<OtpViewModal>(
-                                        context,
-                                        listen: false),
-                                    type: 0,
-                                    isGoogleLogin:  false,
-                                    userData: {},
-
-                                  )));
-              },
-            );
+                                                widget.email != null &&
+                                                        widget.email != ""
+                                                    ? Get.to(
+                                                        AddPropHome(
+                                                          draftStep: 1,
+                                                          propertyCategory: 2,
+                                                        ),
+                                                        transition: Transition
+                                                            .rightToLeft, // Choose from various transition options
+                                                        duration: Duration(
+                                                            milliseconds: 500),
+                                                      )
+                                                    : showAccountConfirmationDialog(
+                                                        context: context,
+                                                        title:
+                                                            'Profile Setup Incomplete',
+                                                        content:
+                                                            'Please complete your profile to continue',
+                                                        onAccountSetup:
+                                                            () async {
+                                                          Navigator
+                                                              .pushReplacement(
+                                                                  context,
+                                                                  MaterialPageRoute(
+                                                                      builder: (context) =>
+                                                                          AccountSetUp(
+                                                                            otpViewModal:
+                                                                                Provider.of<OtpViewModal>(context, listen: false),
+                                                                            type:
+                                                                                0,
+                                                                            isGoogleLogin:
+                                                                                false,
+                                                                            userData: {},
+                                                                          )));
+                                                        },
+                                                      );
                                               },
                                             )
                                       : SizedBox()),
@@ -412,17 +467,21 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: home.id!,
-                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
+                                  userType: 0,
+                                  rating: 0.toString(),
+                                  isLogggedin: isLogggedin,
                                 )));
                 },
                 child: NewMyPropConatiner(
-                  onViewPropertyInfo: () =>  Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PropertyDetails(
-                                  propertyId: home.id!,
-                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
-                                ))),
+                  onViewPropertyInfo: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PropertyDetails(
+                                propertyId: home.id!,
+                                userType: 0,
+                                rating: 0.toString(),
+                                isLogggedin: isLogggedin,
+                              ))),
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: home.isEnrolled!,
                   propertyId: home.id!,
@@ -437,97 +496,97 @@ class _MyPropertiesState extends State<MyProperties>
                   propertyType: propertyType,
                   propertycategory: home.category,
                   onReasonView: () {
-                   showDialog(
-  context: context,
-  builder: (context) {
-    return AlertDialog(
-      surfaceTintColor: Colors.white,
-      backgroundColor: Colors.white,
-      actionsAlignment: MainAxisAlignment.center,
-      title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(
-              "Rejected reason",
-              style: GoogleFonts.nunito(
-                color: Colors.black,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-        ],
-      ),
-      content: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(4.0),
-          color: Colors.grey.withOpacity(0.2),
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children:
-            [
-             Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Text(
-                       home.reason!,
-                        style: GoogleFonts.nunito(
-                          color: Colors.black,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    )
-            ]
-            // home. resubmitInfoList != null && home.resubmitInfoList!.isNotEmpty
-            //     ? home.resubmitInfoList!.map((info) {
-                    // return Padding(
-                    //   padding: const EdgeInsets.only(bottom: 8.0),
-                    //   child: Text(
-                    //    home.reason!,
-                    //     style: GoogleFonts.nunito(
-                    //       color: Colors.black,
-                    //       fontSize: 16,
-                    //       fontWeight: FontWeight.w600,
-                    //     ),
-                    //   ),
-                    // );
-            //       }).toList()
-            //     : [
-            //         Text(
-            //           "No rejection reason available.",
-            //           style: GoogleFonts.nunito(
-            //             color: Colors.black,
-            //             fontSize: 16,
-            //             fontWeight: FontWeight.w600,
-            //           ),
-            //         ),
-            //       ],
-          ),
-        ),
-      ),
-      actions: <Widget>[
-        Container(
-          width: 120,
-          height: 48,
-          child: CustomButtons(
-            title: "Close",
-            buttonTypeOutline: false,
-            borderPriColor: false,
-            onPress: () {
-              Navigator.pop(context);
-            },
-            buttonfullwidth: true,
-          ),
-        ),
-      ],
-    );
-  },
-);
-
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        return AlertDialog(
+                          surfaceTintColor: Colors.white,
+                          backgroundColor: Colors.white,
+                          actionsAlignment: MainAxisAlignment.center,
+                          title: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  "Rejected reason",
+                                  style: GoogleFonts.nunito(
+                                    color: Colors.black,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          content: Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(4.0),
+                              color: Colors.grey.withOpacity(0.2),
+                            ),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding:
+                                          const EdgeInsets.only(bottom: 8.0),
+                                      child: Text(
+                                        home.reason!,
+                                        style: GoogleFonts.nunito(
+                                          color: Colors.black,
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w600,
+                                        ),
+                                      ),
+                                    )
+                                  ]
+                                  // home. resubmitInfoList != null && home.resubmitInfoList!.isNotEmpty
+                                  //     ? home.resubmitInfoList!.map((info) {
+                                  // return Padding(
+                                  //   padding: const EdgeInsets.only(bottom: 8.0),
+                                  //   child: Text(
+                                  //    home.reason!,
+                                  //     style: GoogleFonts.nunito(
+                                  //       color: Colors.black,
+                                  //       fontSize: 16,
+                                  //       fontWeight: FontWeight.w600,
+                                  //     ),
+                                  //   ),
+                                  // );
+                                  //       }).toList()
+                                  //     : [
+                                  //         Text(
+                                  //           "No rejection reason available.",
+                                  //           style: GoogleFonts.nunito(
+                                  //             color: Colors.black,
+                                  //             fontSize: 16,
+                                  //             fontWeight: FontWeight.w600,
+                                  //           ),
+                                  //         ),
+                                  //       ],
+                                  ),
+                            ),
+                          ),
+                          actions: <Widget>[
+                            Container(
+                              width: 120,
+                              height: 48,
+                              child: CustomButtons(
+                                title: "Close",
+                                buttonTypeOutline: false,
+                                borderPriColor: false,
+                                onPress: () {
+                                  Navigator.pop(context);
+                                },
+                                buttonfullwidth: true,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    );
                   },
                   reSubmitInfo: home.resubmitInfoList,
                   onResubmit: () {
@@ -560,7 +619,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                             isRegister: false,
+                            isRegister: false,
                             title1: 'Do you want to remove',
                             title2: 'this property from live listings?',
                             subtitle: 'subtitle',
@@ -586,7 +645,8 @@ class _MyPropertiesState extends State<MyProperties>
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
-                                                tabs: 0, email: widget.email ?? "",
+                                                tabs: 0,
+                                                email: widget.email ?? "",
                                               )));
                                 }
                               });
@@ -613,7 +673,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                             isRegister: false,
+                            isRegister: false,
                             title1: 'Would you like to list',
                             title2: '\nthis property now?',
                             subtitle: 'subtitle',
@@ -632,18 +692,23 @@ class _MyPropertiesState extends State<MyProperties>
                             singleBtn: false,
                             btnName2: "Yes",
                             onTap2: () async {
-                              int value =
-                                  await WebService.activateProperty(home.id!,context);
-                               
-                              if (value == 200) {
-                                Navigator.pop(context);
-                                Navigator.pushReplacement(
+                              final result = await WebService.activateProperty(
+                                  home.id!, context);
+
+                              if (result['statusCode'] == 200) {
+                                if (result['type'] == 'razorpay') {
+                                } else {
+                                  Navigator.pop(context);
+                                  Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => MyProperties(
-                                              tabs: 0,
-                                              email: widget.email ?? "",
-                                            )));
+                                      builder: (context) => MyProperties(
+                                        tabs: 2,
+                                        email: widget.email ?? "",
+                                      ),
+                                    ),
+                                  );
+                                }
                               }
                             },
                           );
@@ -667,7 +732,7 @@ class _MyPropertiesState extends State<MyProperties>
                                         MaterialPageRoute(
                                             builder: (context) => MyProperties(
                                                   tabs: selectedIndex,
-                                                  email:widget.email ?? "",
+                                                  email: widget.email ?? "",
                                                 )));
 
                                     //  setState(() {
@@ -677,7 +742,9 @@ class _MyPropertiesState extends State<MyProperties>
                                 });
                               },
                             ));
-                  }, selectedTab: selectedIndex, rentAmount: home.expectedRent ?? '',
+                  },
+                  selectedTab: selectedIndex,
+                  rentAmount: home.expectedRent ?? '',
                 ),
               )
             : Center(
@@ -729,17 +796,21 @@ class _MyPropertiesState extends State<MyProperties>
                         MaterialPageRoute(
                             builder: (context) => PropertyDetails(
                                   propertyId: commercial.id!,
-                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
+                                  userType: 0,
+                                  rating: 0.toString(),
+                                  isLogggedin: isLogggedin,
                                 )));
                 },
                 child: NewMyPropConatiner(
-                  onViewPropertyInfo: () =>   Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PropertyDetails(
-                                  propertyId: commercial.id!,
-                                  userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
-                                ))),
+                  onViewPropertyInfo: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PropertyDetails(
+                                propertyId: commercial.id!,
+                                userType: 0,
+                                rating: 0.toString(),
+                                isLogggedin: isLogggedin,
+                              ))),
                   rentAmount: commercial.expectedRent ?? '',
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: commercial.isEnrolled!,
@@ -853,14 +924,14 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                             isRegister: false,
+                            isRegister: false,
                             title1: 'Do you want to remove',
                             title2: 'this property from live listings?',
                             subtitle: 'subtitle',
                             btnName: 'No',
                             // btnName2:'Yes' ,
                             onTap: () async {
-                               Navigator.pop(context);
+                              Navigator.pop(context);
                             },
                             // onTap2: () => Navigator.of(context).pop(true),
                             icon: Icon(
@@ -871,7 +942,7 @@ class _MyPropertiesState extends State<MyProperties>
                             singleBtn: false,
                             btnName2: "Yes",
                             onTap2: () async {
-                             await WebService.deActivateProperty(
+                              await WebService.deActivateProperty(
                                       commercial.id!)
                                   .then((value) {
                                 if (value == 200) {
@@ -897,7 +968,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                             isRegister: false,
+                            isRegister: false,
                             title1: 'Would you like to list',
                             title2: '\nthis property now?',
                             subtitle: 'subtitle',
@@ -905,7 +976,7 @@ class _MyPropertiesState extends State<MyProperties>
                             // btnName2:'Yes' ,
                             onTap: () async {
                               // Navigator.of(context).pop();
-                               Navigator.pop(context);
+                              Navigator.pop(context);
                             },
                             // onTap2: () => Navigator.of(context).pop(true),
                             icon: Icon(
@@ -916,18 +987,24 @@ class _MyPropertiesState extends State<MyProperties>
                             singleBtn: false,
                             btnName2: "Yes",
                             onTap2: () async {
-                              int value = await WebService.activateProperty(
-                                  commercial.id!,context);
+                              final result = await WebService.activateProperty(
+                                  commercial.id!, context);
 
-                              if (value == 200) {
-                                Navigator.pop(context);
-                                Navigator.pushReplacement(
+                              if (result['statusCode'] == 200) {
+                                if (result['type'] == 'razorpay') {
+                                  // Show dialog if type is razorpay
+                                } else {
+                                  Navigator.pop(context);
+                                  Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => MyProperties(
-                                              tabs: 1,
-                                              email: widget.email ?? "",
-                                            )));
+                                      builder: (context) => MyProperties(
+                                        tabs: 2,
+                                        email: widget.email ?? "",
+                                      ),
+                                    ),
+                                  );
+                                }
                               }
                             },
                           );
@@ -960,7 +1037,8 @@ class _MyPropertiesState extends State<MyProperties>
                                 });
                               },
                             ));
-                  }, selectedTab: selectedIndex,
+                  },
+                  selectedTab: selectedIndex,
                 ),
               )
             : Center(
@@ -980,8 +1058,8 @@ class _MyPropertiesState extends State<MyProperties>
   }
 
   void SavedPrefrerredType(PayingGest payingGuest) async {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
-   await prefs.setString('prefferedgender', payingGuest.preferredGender!);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('prefferedgender', payingGuest.preferredGender!);
   }
 
   Widget _buildPGTab(
@@ -1016,7 +1094,9 @@ class _MyPropertiesState extends State<MyProperties>
                   if (payingGuest.draftstep! >= 4)
                     Get.to(() => PropertyDetails(
                           propertyId: payingGuest.id!,
-                          userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
+                          userType: 0,
+                          rating: 0.toString(),
+                          isLogggedin: isLogggedin,
                         ));
                   // Navigator.push(
                   //     context,
@@ -1027,11 +1107,13 @@ class _MyPropertiesState extends State<MyProperties>
                   //     )));
                 },
                 child: NewMyPropConatiner(
-                  onViewPropertyInfo: () =>  Get.to(() => PropertyDetails(
-                          propertyId: payingGuest.id!,
-                          userType: 0, rating: 0.toString(), isLogggedin: isLogggedin,
-                        )),
-                  rentAmount:  '',
+                  onViewPropertyInfo: () => Get.to(() => PropertyDetails(
+                        propertyId: payingGuest.id!,
+                        userType: 0,
+                        rating: 0.toString(),
+                        isLogggedin: isLogggedin,
+                      )),
+                  rentAmount: '',
                   isHome: selectedIndex == 0 ? true : false,
                   isEnrolled: payingGuest.isEnrolled!,
                   propertyId: payingGuest.id!,
@@ -1146,7 +1228,7 @@ class _MyPropertiesState extends State<MyProperties>
                         backgroundColor: Colors.transparent,
                         builder: (context) {
                           return CustomDialogBox(
-                             isRegister: false,
+                            isRegister: false,
                             title1: 'Do you want to remove',
                             title2: 'this property from live listings?',
                             subtitle: 'subtitle',
@@ -1173,7 +1255,8 @@ class _MyPropertiesState extends State<MyProperties>
                                       context,
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
-                                                tabs: 2, email: widget.email ?? "",
+                                                tabs: 2,
+                                                email: widget.email ?? "",
                                               )));
                                 }
                               });
@@ -1182,47 +1265,69 @@ class _MyPropertiesState extends State<MyProperties>
                         });
                   },
                   onActivateProperty: () async {
-                    showModalBottomSheet(
-                        isDismissible: true,
-                        enableDrag: false,
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) {
-                          return CustomDialogBox(
-                             isRegister: false,
-                            title1: 'Would you like to list',
-                            title2: '\nthis property now?',
-                            subtitle: 'subtitle',
-                            btnName: 'No',
-                            // btnName2:'Yes' ,
-                            onTap: () async {
-                              // Navigator.of(context).pop();
-                             Navigator.pop(context);
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "Yes",
-                            onTap2: () async {
-                               int value = await WebService.activateProperty(
-                                  payingGuest.id!,context);
+                    final parentContext =
+                        context; // Save the stable context BEFORE any async call
 
-                              if (value == 200) {
-                                Navigator.pop(context);
+                    showModalBottomSheet(
+                      isDismissible: true,
+                      enableDrag: false,
+                      context: parentContext,
+                      backgroundColor: Colors.transparent,
+                      builder: (context) {
+                        return CustomDialogBox(
+                          isRegister: false,
+                          title1: 'Would you like to list',
+                          title2: '\nthis property now?',
+                          subtitle: 'subtitle',
+                          btnName: 'No',
+                          onTap: () {
+                            Navigator.pop(context);
+                          },
+                          icon: Icon(Icons.check, color: Colors.white),
+                          color: Colors.green,
+                          singleBtn: false,
+                          btnName2: "Yes",
+                          onTap2: () async {
+                            Navigator.pop(context); // Close bottom sheet first
+
+                            // Delay added for safety to allow modal closing transition
+                            await Future.delayed(Duration(milliseconds: 300));
+
+                            final result = await WebService.activateProperty(
+                                payingGuest.id!, parentContext);
+
+                            if (result['status'] == 200) {
+                              if (result['type'] == "razorpay") {
+                                showDeleteConfirmationDialog(
+                                  context: parentContext, // Use parent context
+                                  title: 'Choose a plan',
+                                  content: result['message'],
+                                  onDelete: () {
+                                    Navigator.push(
+                                      parentContext,
+                                      MaterialPageRoute(
+                                        builder: (context) => AddOnScreen(
+                                            propertyId: payingGuest.id!),
+                                      ),
+                                    );
+                                  },
+                                );
+                              } else {
                                 Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (context) => MyProperties(
-                                              tabs: 2, email: widget.email ?? "",
-                                            )));
+                                  parentContext,
+                                  MaterialPageRoute(
+                                    builder: (context) => MyProperties(
+                                      tabs: 2,
+                                      email: widget.email ?? "",
+                                    ),
+                                  ),
+                                );
                               }
-                            },
-                          );
-                        });
+                            }
+                          },
+                        );
+                      },
+                    );
                   },
                   onDeleteProperty: () {
                     showDialog(
@@ -1241,7 +1346,8 @@ class _MyPropertiesState extends State<MyProperties>
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) => MyProperties(
-                                                  tabs: 2, email: widget.email ?? "",
+                                                  tabs: 2,
+                                                  email: widget.email ?? "",
                                                 )));
                                     // setState(() {
 
@@ -1250,7 +1356,8 @@ class _MyPropertiesState extends State<MyProperties>
                                 });
                               },
                             ));
-                  }, selectedTab: selectedIndex,
+                  },
+                  selectedTab: selectedIndex,
                 ),
               )
             : Center(
@@ -1293,17 +1400,14 @@ class _MyPropertiesState extends State<MyProperties>
               color: AppColors.secondary_color,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(
-              'Add Property',
-              style: AppTextStyles.buttonWhite16Bold
-            ),
+            child: Text('Add Property', style: AppTextStyles.buttonWhite16Bold),
           ),
         ),
       ],
     );
   }
 
-      static Future<void> showAccountConfirmationDialog({
+  static Future<void> showAccountConfirmationDialog({
     required BuildContext context,
     required String title,
     required String content,
@@ -1313,10 +1417,14 @@ class _MyPropertiesState extends State<MyProperties>
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text(title,style: GoogleFonts.nunito(color: Colors.black,fontSize: 20,fontWeight: FontWeight.w600),),
+          title: Text(
+            title,
+            style: GoogleFonts.nunito(
+                color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
+          ),
           content: Text(
             content,
-            style: GoogleFonts.nunito(color: Colors.black,fontSize: 15),
+            style: GoogleFonts.nunito(color: Colors.black, fontSize: 15),
           ), // Text(content,),
           actions: <Widget>[
             InkWell(
@@ -1338,6 +1446,85 @@ class _MyPropertiesState extends State<MyProperties>
                   ),
                 ),
               ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  static Future<void> showDeleteConfirmationDialog({
+    required BuildContext context,
+    required String title,
+    required String content,
+    required VoidCallback onDelete,
+  }) async {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text(title),
+          content: Text(
+            content,
+            style: GoogleFonts.nunito(color: Colors.black),
+          ),
+          actionsPadding:
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          actions: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // "Later" button
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary_color,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Later',
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(width: 12),
+                // "Upgrade Now" button
+                Expanded(
+                  child: InkWell(
+                    onTap: () {
+                      Navigator.of(context).pop();
+                      onDelete();
+                    },
+                    child: Container(
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary_color,
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'Upgrade Now',
+                          style: GoogleFonts.nunito(
+                            fontWeight: FontWeight.w500,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
         );
@@ -1375,7 +1562,8 @@ class DeleteConfirmationDialog extends StatelessWidget {
               child: Text(
                 'No',
                 style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500, color: AppColors.secondary_color),
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.secondary_color),
               ),
             ),
           ),

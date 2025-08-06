@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:logger/logger.dart' show Logger;
+import 'package:provider/provider.dart';
 import 'package:razorpay_flutter/razorpay_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -20,10 +21,12 @@ import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/subscription/mypaymentsList.dart';
 import 'package:who_we/view/subscription/paymentList.dart';
+import 'package:who_we/viewmodal/property_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 class AddOnScreen extends StatefulWidget {
-  const AddOnScreen({super.key});
+  final int propertyId;
+  const AddOnScreen({super.key, required this.propertyId});
 
   @override
   State<AddOnScreen> createState() => _AddOnScreenState();
@@ -50,6 +53,13 @@ class _AddOnScreenState extends State<AddOnScreen> {
   bool isViewHistory = false;
   bool isViewAddon = false;
   String helpsupport = "https://hoveerent.com/help-and-support";
+
+  bool isLoading = false;
+
+  String propertyName = '';
+  List<String> selectedRoomCategories = [];
+
+  Map<String, int> _categoryCounts = {};
   @override
   void initState() {
     super.initState();
@@ -61,6 +71,45 @@ class _AddOnScreenState extends State<AddOnScreen> {
     _razorpay.on(Razorpay.EVENT_PAYMENT_SUCCESS, _handlePaymentSuccess);
     _razorpay.on(Razorpay.EVENT_PAYMENT_ERROR, _handlePaymentError);
     _razorpay.on(Razorpay.EVENT_EXTERNAL_WALLET, _handleExternalWallet);
+    if (widget.propertyId != 0) {
+      getResubmitProperty(widget.propertyId);
+    }
+  }
+
+  Future<void> getResubmitProperty(int propId) async {
+    setState(() {
+      isLoading = true;
+    });
+
+    try {
+      await Provider.of<PropertyProvider>(context, listen: false)
+          .fetchPropertyDetails(widget.propertyId);
+      var value =
+          Provider.of<PropertyProvider>(context, listen: false).property;
+      propertyName = value!.propertyName ?? '';
+      selectedRoomCategories.clear();
+      selectedRoomCategories.addAll(value.roomCategory!);
+      // Initialize counts and calculate initial total
+      _categoryCounts.clear();
+      for (var category in selectedRoomCategories) {
+        _categoryCounts[category] = 0;
+      }
+      _totalPrice = calculateTotalPrice();
+    } catch (e) {
+      print("Error loading property: $e");
+    } finally {
+      setState(() {
+        isLoading = false;
+      });
+    }
+  }
+
+  int calculateTotalPrice() {
+    int total = 0;
+    _categoryCounts.forEach((key, value) {
+      total += value * 80;
+    });
+    return total;
   }
 
   void fetchFAQCategories() async {
@@ -107,13 +156,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
   }
 
   int getTotalPrice() {
-    // setState(() {
     _totalPrice = isOwner
         ? _addPropertyLimit * addOnBox!.add_on_post_price! +
             _verificationOwnerLimit *
                 addOnBox!.add_on_owner_verification_limit_price!
         : _verificationLimit * addOnBox!.addOnVerificationLimitPrice!;
-    // });
 
     return _totalPrice;
   }
@@ -234,9 +281,20 @@ class _AddOnScreenState extends State<AddOnScreen> {
                       color:
                           isViewAddon ? Color(0xFFEDF1FF) : Colors.transparent,
                       height: isViewAddon
-                          ? isOwner
-                              ? MediaQuery.of(context).size.height * 0.55
-                              : MediaQuery.of(context).size.height * 0.465
+                          ? widget.propertyId == 0
+                              ? isOwner
+                                  ? MediaQuery.of(context).size.height * 0.55
+                                  : MediaQuery.of(context).size.height * 0.465
+                              : selectedRoomCategories.length == 1
+                                  ? MediaQuery.of(context).size.height * 0.54
+                                  : selectedRoomCategories.length == 2
+                                      ? MediaQuery.of(context).size.height *
+                                          0.58
+                                      : selectedRoomCategories.length == 3
+                                          ? MediaQuery.of(context).size.height *
+                                              0.64
+                                          : MediaQuery.of(context).size.height *
+                                              0.6
                           : MediaQuery.of(context).size.height * 0.32,
                       width: MediaQuery.of(context).size.width,
                       child: Stack(
@@ -263,411 +321,574 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    if (isOwner)
-                                      Column(
-                                        spacing: 20,
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
+                                    widget.propertyId != 0
+                                        ? Column(
+                                            spacing: 20,
                                             children: [
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Row(
+                                              Text("Property: ${propertyName}",
+                                                  style: GoogleFonts.nunito(
+                                                      fontSize: 12,
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: AppColors
+                                                          .secondary_color)),
+                                              Column(
+                                                children: selectedRoomCategories
+                                                    .map((category) {
+                                                  return Padding(
+                                                    padding: const EdgeInsets
+                                                        .symmetric(
+                                                        vertical: 8.0),
+                                                    child: Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
-                                                              .start,
-                                                      spacing: 4,
+                                                              .spaceBetween,
                                                       children: [
-                                                        Text(
-                                                            "Post additional property",
-                                                            style: GoogleFonts.nunito(
-                                                                fontSize: 12,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                                color: AppColors
-                                                                    .secondary_color)),
-                                                        Icon(
-                                                          Icons
-                                                              .info_outline_rounded,
-                                                          color: AppColors
-                                                              .secondary_color,
-                                                          size: 18,
-                                                        )
-                                                      ],
-                                                    ),
-                                                    Text(
-                                                        "Add extra property slots to your Plus Plan.",
-                                                        style: GoogleFonts.nunito(
-                                                            fontSize: 9,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            color: Color(
-                                                                0xFF333333))),
-                                                  ],
-                                                ),
-                                              ),
-                                              Row(
-                                                // spacing: 3,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Container(
-                                                      child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      InkWell(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            if (_addPropertyLimit >
-                                                                0) {
-                                                              _addPropertyLimit--;
-                                                            }
-                                                          });
-                                                        },
-                                                        child: CircleAvatar(
-                                                          radius: 14,
-                                                          backgroundColor:
-                                                              Color(0xFFDBE3FF),
-                                                          child: Icon(
-                                                            Icons.remove,
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      SizedBox(width: 3),
-                                                      Text("$_addPropertyLimit",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                                  fontSize: 12,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  color: Colors
-                                                                      .black)),
-                                                      SizedBox(width: 3),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            _addPropertyLimit++;
-                                                          });
-                                                        },
-                                                        child: CircleAvatar(
-                                                          radius: 14,
-                                                          backgroundColor:
-                                                              Color(0xFFDBE3FF),
-                                                          child: Icon(
-                                                            Icons.add,
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )),
-                                                  Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text(
-                                                          "₹ ${getpostpropertyTotalPrice()}",
-                                                          style: GoogleFonts.nunito(
+                                                        // Category Name
+                                                        Expanded(
+                                                          child: Text(
+                                                            category,
+                                                            style: GoogleFonts
+                                                                .nunito(
                                                               fontSize: 12,
                                                               fontWeight:
                                                                   FontWeight
                                                                       .w600,
                                                               color: AppColors
-                                                                  .secondary_color)),
-                                                      Text(
-                                                          "₹ ${addOnBox!.add_on_post_price!} / Slot",
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 8,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color: Color(
-                                                                  0xFF717171))),
+                                                                  .secondary_color,
+                                                            ),
+                                                          ),
+                                                        ),
+
+                                                        // Counter with - and +
+                                                        Row(
+                                                          children: [
+                                                            InkWell(
+                                                              onTap: () {
+                                                                setState(() {
+                                                                  if ((_categoryCounts[
+                                                                              category] ??
+                                                                          0) >
+                                                                      0) {
+                                                                    _categoryCounts[
+                                                                            category] =
+                                                                        _categoryCounts[category]! -
+                                                                            1;
+                                                                    _totalPrice =
+                                                                        calculateTotalPrice(); // Update total
+                                                                  }
+                                                                });
+                                                              },
+                                                              child:
+                                                                  CircleAvatar(
+                                                                radius: 14,
+                                                                backgroundColor:
+                                                                    const Color(
+                                                                        0xFFDBE3FF),
+                                                                child: Icon(
+                                                                    Icons
+                                                                        .remove,
+                                                                    color: AppColors
+                                                                        .secondary_color),
+                                                              ),
+                                                            ),
+                                                            const SizedBox(
+                                                                width: 6),
+                                                            Text(
+                                                              '${_categoryCounts[category] ?? 0}',
+                                                              style: GoogleFonts
+                                                                  .nunito(
+                                                                fontSize: 12,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w600,
+                                                                color: Colors
+                                                                    .black,
+                                                              ),
+                                                            ),
+                                                            const SizedBox(
+                                                                width: 6),
+                                                            InkWell(
+                                                              onTap: () {
+                                                                setState(() {
+                                                                  _categoryCounts[
+                                                                          category] =
+                                                                      (_categoryCounts[category] ??
+                                                                              0) +
+                                                                          1;
+                                                                  _totalPrice =
+                                                                      calculateTotalPrice(); // Update total
+                                                                });
+                                                              },
+                                                              child:
+                                                                  CircleAvatar(
+                                                                radius: 14,
+                                                                backgroundColor:
+                                                                    const Color(
+                                                                        0xFFDBE3FF),
+                                                                child: Icon(
+                                                                    Icons.add,
+                                                                    color: AppColors
+                                                                        .secondary_color),
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  );
+                                                }).toList(),
+                                              )
+                                            ],
+                                          )
+                                        : isOwner
+                                            ? Column(
+                                                spacing: 20,
+                                                children: [
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .start,
+                                                              spacing: 4,
+                                                              children: [
+                                                                Text(
+                                                                    "Post additional property",
+                                                                    style: GoogleFonts.nunito(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .w600,
+                                                                        color: AppColors
+                                                                            .secondary_color)),
+                                                                Icon(
+                                                                  Icons
+                                                                      .info_outline_rounded,
+                                                                  color: AppColors
+                                                                      .secondary_color,
+                                                                  size: 18,
+                                                                )
+                                                              ],
+                                                            ),
+                                                            Text(
+                                                                "Add extra property slots to your Plus Plan.",
+                                                                style: GoogleFonts.nunito(
+                                                                    fontSize: 9,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    color: Color(
+                                                                        0xFF333333))),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      Row(
+                                                        // spacing: 3,
+                                                        mainAxisAlignment:
+                                                            MainAxisAlignment
+                                                                .spaceBetween,
+                                                        children: [
+                                                          Container(
+                                                              child: Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
+                                                            children: [
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  setState(() {
+                                                                    if (_addPropertyLimit >
+                                                                        0) {
+                                                                      _addPropertyLimit--;
+                                                                    }
+                                                                  });
+                                                                },
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  radius: 14,
+                                                                  backgroundColor:
+                                                                      Color(
+                                                                          0xFFDBE3FF),
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .remove,
+                                                                    color: AppColors
+                                                                        .secondary_color,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                  width: 3),
+                                                              Text(
+                                                                  "$_addPropertyLimit",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: Colors
+                                                                          .black)),
+                                                              SizedBox(
+                                                                  width: 3),
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  setState(() {
+                                                                    _addPropertyLimit++;
+                                                                  });
+                                                                },
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  radius: 14,
+                                                                  backgroundColor:
+                                                                      Color(
+                                                                          0xFFDBE3FF),
+                                                                  child: Icon(
+                                                                    Icons.add,
+                                                                    color: AppColors
+                                                                        .secondary_color,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          )),
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .end,
+                                                            children: [
+                                                              Text(
+                                                                  "₹ ${getpostpropertyTotalPrice()}",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: AppColors
+                                                                          .secondary_color)),
+                                                              Text(
+                                                                  "₹ ${addOnBox!.add_on_post_price!} / Slot",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          8,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500,
+                                                                      color: Color(
+                                                                          0xFF717171))),
+                                                            ],
+                                                          )
+                                                        ],
+                                                      )
+                                                    ],
+                                                  ),
+                                                  Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .spaceBetween,
+                                                    children: [
+                                                      Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .start,
+                                                            spacing: 4,
+                                                            children: [
+                                                              Text(
+                                                                  "Additional Verification",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: AppColors
+                                                                          .secondary_color)),
+                                                              Icon(
+                                                                Icons
+                                                                    .info_outline_rounded,
+                                                                color: AppColors
+                                                                    .secondary_color,
+                                                                size: 18,
+                                                              )
+                                                            ],
+                                                          ),
+                                                          Text(
+                                                              "Verify potential tenants before renting.",
+                                                              style: GoogleFonts.nunito(
+                                                                  fontSize: 9,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  color: Color(
+                                                                      0xFF333333))),
+                                                        ],
+                                                      ),
+                                                      Row(
+                                                        spacing: 5,
+                                                        children: [
+                                                          Container(
+                                                              child: Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
+                                                            children: [
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  setState(() {
+                                                                    if (_verificationOwnerLimit >
+                                                                        0) {
+                                                                      _verificationOwnerLimit--;
+                                                                    }
+                                                                  });
+                                                                },
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  radius: 14,
+                                                                  backgroundColor:
+                                                                      Color(
+                                                                          0xFFDBE3FF),
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .remove,
+                                                                    color: AppColors
+                                                                        .secondary_color,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                  width: 5),
+                                                              Text(
+                                                                  "$_verificationOwnerLimit",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: Colors
+                                                                          .black)),
+                                                              SizedBox(
+                                                                  width: 5),
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  setState(() {
+                                                                    _verificationOwnerLimit++;
+                                                                  });
+                                                                },
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  radius: 14,
+                                                                  backgroundColor:
+                                                                      Color(
+                                                                          0xFFDBE3FF),
+                                                                  child: Icon(
+                                                                    Icons.add,
+                                                                    color: AppColors
+                                                                        .secondary_color,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          )),
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .end,
+                                                            children: [
+                                                              Text(
+                                                                  "₹ ${getAddVerificationTotalPrice()}",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: AppColors
+                                                                          .secondary_color)),
+                                                              Text(
+                                                                  "₹ ${addOnBox!.add_on_owner_verification_limit_price!} / Slot",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          8,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w500,
+                                                                      color: Color(
+                                                                          0xFF717171))),
+                                                            ],
+                                                          )
+                                                        ],
+                                                      ),
                                                     ],
                                                   )
                                                 ],
                                               )
-                                            ],
-                                          ),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
+                                            : Column(
                                                 children: [
                                                   Row(
                                                     mainAxisAlignment:
-                                                        MainAxisAlignment.start,
-                                                    spacing: 4,
-                                                    children: [
-                                                      Text(
-                                                          "Additional Verification",
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 12,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              color: AppColors
-                                                                  .secondary_color)),
-                                                      Icon(
-                                                        Icons
-                                                            .info_outline_rounded,
-                                                        color: AppColors
-                                                            .secondary_color,
-                                                        size: 18,
-                                                      )
-                                                    ],
-                                                  ),
-                                                  Text(
-                                                      "Verify potential tenants before renting.",
-                                                      style: GoogleFonts.nunito(
-                                                          fontSize: 9,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                          color: Color(
-                                                              0xFF333333))),
-                                                ],
-                                              ),
-                                              Row(
-                                                spacing: 5,
-                                                children: [
-                                                  Container(
-                                                      child: Row(
-                                                    mainAxisAlignment:
                                                         MainAxisAlignment
                                                             .spaceBetween,
                                                     children: [
-                                                      InkWell(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            if (_verificationOwnerLimit >
-                                                                0) {
-                                                              _verificationOwnerLimit--;
-                                                            }
-                                                          });
-                                                        },
-                                                        child: CircleAvatar(
-                                                          radius: 14,
-                                                          backgroundColor:
-                                                              Color(0xFFDBE3FF),
-                                                          child: Icon(
-                                                            Icons.remove,
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                          ),
+                                                      Expanded(
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Row(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .start,
+                                                              spacing: 4,
+                                                              children: [
+                                                                Text(
+                                                                    "Additional Verification",
+                                                                    style: GoogleFonts.nunito(
+                                                                        fontSize:
+                                                                            12,
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .w600,
+                                                                        color: AppColors
+                                                                            .secondary_color)),
+                                                                Icon(
+                                                                  Icons
+                                                                      .info_outline_rounded,
+                                                                  color: AppColors
+                                                                      .secondary_color,
+                                                                  size: 18,
+                                                                )
+                                                              ],
+                                                            ),
+                                                            Text(
+                                                                "Verify potential tenants before renting.",
+                                                                style: GoogleFonts.nunito(
+                                                                    fontSize: 9,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    color: Color(
+                                                                        0xFF333333))),
+                                                          ],
                                                         ),
                                                       ),
-                                                      SizedBox(width: 5),
-                                                      Text(
-                                                          "$_verificationOwnerLimit",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                                  fontSize: 12,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  color: Colors
-                                                                      .black)),
-                                                      SizedBox(width: 5),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            _verificationOwnerLimit++;
-                                                          });
-                                                        },
-                                                        child: CircleAvatar(
-                                                          radius: 14,
-                                                          backgroundColor:
-                                                              Color(0xFFDBE3FF),
-                                                          child: Icon(
-                                                            Icons.add,
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                          ),
-                                                        ),
+                                                      Row(
+                                                        children: [
+                                                          Container(
+                                                              child: Row(
+                                                            mainAxisAlignment:
+                                                                MainAxisAlignment
+                                                                    .spaceBetween,
+                                                            children: [
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  setState(() {
+                                                                    if (_verificationLimit >
+                                                                        0) {
+                                                                      _verificationLimit--;
+                                                                    }
+                                                                  });
+                                                                },
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  radius: 14,
+                                                                  backgroundColor:
+                                                                      Color(
+                                                                          0xFFDBE3FF),
+                                                                  child: Icon(
+                                                                    Icons
+                                                                        .remove,
+                                                                    color: AppColors
+                                                                        .secondary_color,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                              SizedBox(
+                                                                  width: 5),
+                                                              Text(
+                                                                  "$_verificationLimit",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: Colors
+                                                                          .black)),
+                                                              SizedBox(
+                                                                  width: 5),
+                                                              InkWell(
+                                                                onTap: () {
+                                                                  setState(() {
+                                                                    _verificationLimit++;
+                                                                  });
+                                                                },
+                                                                child:
+                                                                    CircleAvatar(
+                                                                  radius: 14,
+                                                                  backgroundColor:
+                                                                      Color(
+                                                                          0xFFDBE3FF),
+                                                                  child: Icon(
+                                                                    Icons.add,
+                                                                    color: AppColors
+                                                                        .secondary_color,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          )),
+                                                          Column(
+                                                            crossAxisAlignment:
+                                                                CrossAxisAlignment
+                                                                    .end,
+                                                            children: [
+                                                              Text(
+                                                                  "₹ ${getAddVerificationTotalPrice()}",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: AppColors
+                                                                          .secondary_color)),
+                                                              Text(
+                                                                  "₹ ${addOnBox!.addOnVerificationLimitPrice!} / Slot",
+                                                                  style: GoogleFonts.nunito(
+                                                                      fontSize:
+                                                                          12,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .w600,
+                                                                      color: AppColors
+                                                                          .secondary_color)),
+                                                            ],
+                                                          )
+                                                        ],
                                                       ),
-                                                    ],
-                                                  )),
-                                                  Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text(
-                                                          "₹ ${getAddVerificationTotalPrice()}",
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 12,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              color: AppColors
-                                                                  .secondary_color)),
-                                                      Text(
-                                                          "₹ ${addOnBox!.add_on_owner_verification_limit_price!} / Slot",
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 8,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w500,
-                                                              color: Color(
-                                                                  0xFF717171))),
                                                     ],
                                                   )
                                                 ],
                                               ),
-                                            ],
-                                          )
-                                        ],
-                                      )
-                                    else
-                                      Column(
-                                        children: [
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Expanded(
-                                                child: Column(
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.start,
-                                                  children: [
-                                                    Row(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .start,
-                                                      spacing: 4,
-                                                      children: [
-                                                        Text(
-                                                            "Additional Verification",
-                                                            style: GoogleFonts.nunito(
-                                                                fontSize: 12,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                                color: AppColors
-                                                                    .secondary_color)),
-                                                        Icon(
-                                                          Icons
-                                                              .info_outline_rounded,
-                                                          color: AppColors
-                                                              .secondary_color,
-                                                          size: 18,
-                                                        )
-                                                      ],
-                                                    ),
-                                                    Text(
-                                                        "Verify potential tenants before renting.",
-                                                        style: GoogleFonts.nunito(
-                                                            fontSize: 9,
-                                                            fontWeight:
-                                                                FontWeight.w500,
-                                                            color: Color(
-                                                                0xFF333333))),
-                                                  ],
-                                                ),
-                                              ),
-                                              Row(
-                                                children: [
-                                                  Container(
-                                                      child: Row(
-                                                    mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .spaceBetween,
-                                                    children: [
-                                                      InkWell(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            if (_verificationLimit >
-                                                                0) {
-                                                              _verificationLimit--;
-                                                            }
-                                                          });
-                                                        },
-                                                        child: CircleAvatar(
-                                                          radius: 14,
-                                                          backgroundColor:
-                                                              Color(0xFFDBE3FF),
-                                                          child: Icon(
-                                                            Icons.remove,
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                      SizedBox(width: 5),
-                                                      Text(
-                                                          "$_verificationLimit",
-                                                          style: GoogleFonts
-                                                              .nunito(
-                                                                  fontSize: 12,
-                                                                  fontWeight:
-                                                                      FontWeight
-                                                                          .w600,
-                                                                  color: Colors
-                                                                      .black)),
-                                                      SizedBox(width: 5),
-                                                      InkWell(
-                                                        onTap: () {
-                                                          setState(() {
-                                                            _verificationLimit++;
-                                                          });
-                                                        },
-                                                        child: CircleAvatar(
-                                                          radius: 14,
-                                                          backgroundColor:
-                                                              Color(0xFFDBE3FF),
-                                                          child: Icon(
-                                                            Icons.add,
-                                                            color: AppColors
-                                                                .secondary_color,
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ],
-                                                  )),
-                                                  Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment.end,
-                                                    children: [
-                                                      Text(
-                                                          "₹ ${getAddVerificationTotalPrice()}",
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 12,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              color: AppColors
-                                                                  .secondary_color)),
-                                                      Text(
-                                                          "₹ ${addOnBox!.addOnVerificationLimitPrice!} / Slot",
-                                                          style: GoogleFonts.nunito(
-                                                              fontSize: 12,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w600,
-                                                              color: AppColors
-                                                                  .secondary_color)),
-                                                    ],
-                                                  )
-                                                ],
-                                              ),
-                                            ],
-                                          )
-                                        ],
-                                      ),
                                     Divider(
                                       color: Color(0xFFA3B4EF),
                                       // endIndent: 10,
@@ -686,7 +907,8 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                           ),
                                           children: [
                                             TextSpan(
-                                              text: '₹ ${getTotalPrice()}',
+                                              text:
+                                                  '₹ ${widget.propertyId != 0 ? _totalPrice : getTotalPrice()}',
                                               style: GoogleFonts.nunito(
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w600,
@@ -711,6 +933,10 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                               _totalPrice = 0;
                                               _getAddVerificationTotalPrice = 0;
                                               _getpostpropertyTotalPrice = 0;
+                                              _categoryCounts
+                                                  .forEach((key, value) {
+                                                _categoryCounts[key] = 0;
+                                              });
                                             });
                                           },
                                           child: Container(
@@ -1506,76 +1732,167 @@ class _AddOnScreenState extends State<AddOnScreen> {
   void _handlePaymentSuccess(PaymentSuccessResponse response) async {
     Logger().d(response.data);
     int? role = await getUserRole();
-    var result = await WebService.postAddon(
-        razorpay_payment_id: response.paymentId!,
-        plan_id: userCurrentActivePlan!.planId.toString(),
-        add_on_price: _totalPrice.toString(),
-        property_post_limit: _addPropertyLimit.toString(),
-        property_verification_limit: _verificationLimit.toString(),
-        verification_owner_limit: _verificationOwnerLimit.toString());
+    if (widget.propertyId != 0) {
+      // Extract room counts from _categoryCounts
+      int singleRoomCount = _categoryCounts['Single'] ?? 0;
+      int doubleRoomCount = _categoryCounts['Double Sharing'] ?? 0;
+      int tripleRoomCount = _categoryCounts['Triple Sharing'] ?? 0;
 
-    if (result != null && result == true) {
-      setState(() {
-        _addPropertyLimit = 0;
-        _verificationLimit = 0;
-        _totalPrice = 0;
-        isPurchaseLoading = false;
-        _verificationOwnerLimit = 0;
-      });
-      modals.showbottomModal(
-        title: "Payment Successful!",
-        imagePath: "assets/addonSuccess.png",
-        message: "Your transaction is completed successfully",
-        buttonText: "View My Plan",
-        role: role,
-        onButtonPressed: () {
-          _getAddons();
-          Get.to(
-            PaymentList(
-              isBottomMenu: true,
-              onDashBoardBack: () => Get.offAll(() => NewDashBoard(
-                  isRegistered: true,
-                  isTenant: role == 2 ? true : false,
-                  isOwner: role == 1 ? true : false)),
-            ),
-            transition: Transition.rightToLeft,
-            duration: Duration(milliseconds: 500),
-          );
-        },
+      var result = await WebService.postAddonForRoomCount(
+        razorpay_payment_id: response.paymentId!,
+        property_id: widget.propertyId.toString(),
+        total_price: _totalPrice.toString(),
+        status: "Paid",
+        addon_single_room_limit: singleRoomCount,
+        addon_double_room_limit: doubleRoomCount,
+        addon_triple_room_limit: tripleRoomCount,
       );
+
+      if (result != null && result == true) {
+        setState(() {
+          _addPropertyLimit = 0;
+          _verificationLimit = 0;
+          _totalPrice = 0;
+          isPurchaseLoading = false;
+          _verificationOwnerLimit = 0;
+          // Clear all room counts
+          _categoryCounts.forEach((key, value) {
+            _categoryCounts[key] = 0;
+          });
+        });
+        modals.showbottomModal(
+          title: "Payment Successful!",
+          imagePath: "assets/addonSuccess.png",
+          message: "Your transaction is completed successfully",
+          buttonText: "View My Plan",
+          role: role,
+          onButtonPressed: () {
+            _getAddons();
+            Get.to(
+              PaymentList(
+                isBottomMenu: true,
+                onDashBoardBack: () => Get.offAll(() => NewDashBoard(
+                    isRegistered: true,
+                    isTenant: role == 2 ? true : false,
+                    isOwner: role == 1 ? true : false)),
+              ),
+              transition: Transition.rightToLeft,
+              duration: Duration(milliseconds: 500),
+            );
+          },
+        );
+      } else {
+        setState(() {
+          isPurchaseLoading = false;
+        });
+        Get.snackbar(result,
+            colorText: Colors.white, backgroundColor: AppColors.primary_color);
+      }
     } else {
-      setState(() {
-        isPurchaseLoading = false;
-      });
-      Get.snackbar(result,
-          colorText: Colors.white, backgroundColor: AppColors.primary_color);
+      var result = await WebService.postAddon(
+          razorpay_payment_id: response.paymentId!,
+          plan_id: userCurrentActivePlan!.planId.toString(),
+          add_on_price: _totalPrice.toString(),
+          property_post_limit: _addPropertyLimit.toString(),
+          property_verification_limit: _verificationLimit.toString(),
+          verification_owner_limit: _verificationOwnerLimit.toString());
+
+      if (result != null && result == true) {
+        setState(() {
+          _addPropertyLimit = 0;
+          _verificationLimit = 0;
+          _totalPrice = 0;
+          isPurchaseLoading = false;
+          _verificationOwnerLimit = 0;
+        });
+        modals.showbottomModal(
+          title: "Payment Successful!",
+          imagePath: "assets/addonSuccess.png",
+          message: "Your transaction is completed successfully",
+          buttonText: "View My Plan",
+          role: role,
+          onButtonPressed: () {
+            _getAddons();
+            Get.to(
+              PaymentList(
+                isBottomMenu: true,
+                onDashBoardBack: () => Get.offAll(() => NewDashBoard(
+                    isRegistered: true,
+                    isTenant: role == 2 ? true : false,
+                    isOwner: role == 1 ? true : false)),
+              ),
+              transition: Transition.rightToLeft,
+              duration: Duration(milliseconds: 500),
+            );
+          },
+        );
+      } else {
+        setState(() {
+          isPurchaseLoading = false;
+        });
+        Get.snackbar(result,
+            colorText: Colors.white, backgroundColor: AppColors.primary_color);
+      }
     }
   }
 
   void _handlePaymentError(PaymentFailureResponse response) async {
     int? role = await getUserRole();
-    var result = await WebService.postFailedAddonPayment(
-      add_on_price: _totalPrice.toString(),
-    );
-    if (result["status"] == "success") {
-      setState(() {
-        isPurchaseLoading = false;
-      });
-      modals.showbottomModal(
-        title: "Payment Failed",
-        imagePath: "assets/addon_paymentfailed.png",
-        message:
-            "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
-        buttonText: "Retry",
-        role: role,
-        onButtonPressed: () {
-          _getAddons();
-        },
+    if (widget.propertyId != 0) {
+      var result = await WebService.postAddonForRoomCount(
+        razorpay_payment_id: '',
+        property_id: widget.propertyId.toString(),
+        total_price: _totalPrice.toString(),
+        status: "Failed",
+        addon_single_room_limit: 0,
+        addon_double_room_limit: 0,
+        addon_triple_room_limit: 0,
       );
+
+      if (result != null && result == true) {
+        setState(() {
+          isPurchaseLoading = false;
+        });
+        modals.showbottomModal(
+          title: "Payment Failed",
+          imagePath: "assets/addon_paymentfailed.png",
+          message:
+              "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+          buttonText: "Retry",
+          role: role,
+          onButtonPressed: () {
+            _getAddons();
+          },
+        );
+      } else {
+        setState(() {
+          isPurchaseLoading = false;
+        });
+      }
     } else {
-      setState(() {
-        isPurchaseLoading = false;
-      });
+      var result = await WebService.postFailedAddonPayment(
+        add_on_price: _totalPrice.toString(),
+      );
+      if (result["status"] == "success") {
+        setState(() {
+          isPurchaseLoading = false;
+        });
+        modals.showbottomModal(
+          title: "Payment Failed",
+          imagePath: "assets/addon_paymentfailed.png",
+          message:
+              "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+          buttonText: "Retry",
+          role: role,
+          onButtonPressed: () {
+            _getAddons();
+          },
+        );
+      } else {
+        setState(() {
+          isPurchaseLoading = false;
+        });
+      }
     }
   }
 

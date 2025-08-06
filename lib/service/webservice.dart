@@ -139,21 +139,20 @@ class WebService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-       Logger().i(responseData);
+        Logger().i(responseData);
         return LoginResponse.fromJson(responseData);
-      } 
-      else if (response.statusCode == 400) {
-         final Map<String, dynamic> responseData = json.decode(response.body);
+      } else if (response.statusCode == 400) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
         //SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
-         SnackBarUtils.showErrorSnackBar(context, responseData['message']);
+        SnackBarUtils.showErrorSnackBar(context, responseData['message']);
         return LoginResponse.fromJson(responseData);
-      }
-      else {
+      } else {
         // ToastUtil.show(response.body.['message'], 0);
         final Map<String, dynamic> responseData = json.decode(response.body);
         // final modal = ErrorModal.fromJson(responseData);
         // ToastUtil.show(responseData['message'], 0);
-       SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
+        SnackBarUtils.showErrorSnackBar(context,
+            'Your account is currently locked.\n Reason: ${responseData['reason']} ');
         //SnackBarUtils.showErrorSnackBar(context, responseData['message']);
 
         throw Exception('Failed to login: ${response.body}');
@@ -300,9 +299,9 @@ class WebService {
 
       final response = await http.post(Uri.parse('${baseUrl}addAddress'),
           body: data, headers: headers);
-           Logger().d("data==>${data}");
+      Logger().d("data==>${data}");
       Logger().d("data==>${response.body}");
-     
+
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
 
@@ -351,7 +350,7 @@ class WebService {
             first_name.substring(0, 1).toUpperCase() + first_name.substring(1),
         "last_name":
             last_name.substring(0, 1).toUpperCase() + last_name.substring(1),
-       // "dob": '',
+        // "dob": '',
         "mobile_no": mobile_no
             .replaceAll(RegExp(r'\+91|\(|\)'), '')
             .replaceAll(RegExp(r'\D'), '')
@@ -370,10 +369,9 @@ class WebService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-         Logger().d(responseData);
+        Logger().d(responseData);
         return RegisterModal.fromJson(responseData);
-      }
-       else {
+      } else {
         final Map<String, dynamic> responseData = json.decode(response.body);
         final modal = ErrorResponse.fromJson(responseData);
         if (modal.message.email != null && modal.message.mobileNo != null) {
@@ -654,10 +652,11 @@ class WebService {
       if (profile_images != "")
         request.files.add(await http.MultipartFile.fromPath(
             'profile_images', profile_images));
-            governmentProofFilename!=""?
-      request.files.add(await http.MultipartFile.fromPath(
-          'government_proof_image', governmentProofFilename)):'';
-            
+      governmentProofFilename != ""
+          ? request.files.add(await http.MultipartFile.fromPath(
+              'government_proof_image', governmentProofFilename))
+          : '';
+
       request.headers.addAll(headers);
 
       var response = await request.send();
@@ -950,8 +949,8 @@ class WebService {
         return responseData["statuscode"];
       } else {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        final List<dynamic> messages = responseData['message'];
-
+        //final List<dynamic> messages = responseData['message'];
+        Logger().e(responseData['message']);
         throw Exception('Failed to add property: ${responseData}');
       }
     } catch (e) {
@@ -1196,7 +1195,7 @@ class WebService {
         Map<String, dynamic> jsonResponse = json.decode(response.body);
         //print("\n\n111111111 propertydetail====>${jsonResponse['data']['image360']}");
         print(response.body);
-        
+
         return PropertyDetail.fromJson(jsonResponse['data']);
       } else {
         throw Exception('Failed to get properties: ${response.body}');
@@ -1598,7 +1597,7 @@ class WebService {
     }
   }
 
-  static Future<int> activateProperty(
+  static Future<Map<String, dynamic>> activateProperty(
       int propertyId, BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
@@ -1608,14 +1607,29 @@ class WebService {
     try {
       final response = await http
           .put(Uri.parse('${baseUrl}properties/$propertyId'), headers: headers);
+      final Map<String, dynamic> responseData = json.decode(response.body);
+
       if (response.statusCode == 200) {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-        SnackBarUtils.showSuccessSnackBar(context, '${responseData["message"]}');
-        return response.statusCode;
+        if (responseData['type'] == "razorpay") {
+          return {
+            'status': 200,
+            'type': responseData['type'] ?? '',
+            'message': responseData['message'] ?? '',
+          };
+        }
+        SnackBarUtils.showSuccessSnackBar(
+            context, '${responseData["message"]}');
+        return {
+          'status': 200,
+          'type': responseData['type'] ?? '',
+          'message': responseData['message'] ?? '',
+        };
       } else {
-        final Map<String, dynamic> responseData = json.decode(response.body);
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
-        throw Exception("error");
+        return {
+          'status': response.statusCode,
+          'type': responseData['type'] ?? '',
+        };
       }
     } catch (e) {
       throw Exception(e);
@@ -1685,7 +1699,7 @@ class WebService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-       Logger().d(responseData['verificationlist']);
+        Logger().d(responseData['verificationlist']);
         return Verificationlist.fromJson(responseData['verificationlist']);
       } else {
         throw Exception("error");
@@ -2012,7 +2026,9 @@ class WebService {
     }
   }
 
-  static Future<TenantMyEnrollments> getEnrollmentListOwner(BuildContext context,) async {
+  static Future<TenantMyEnrollments> getEnrollmentListOwner(
+    BuildContext context,
+  ) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
@@ -2024,8 +2040,8 @@ class WebService {
       print("getting value=====>${response.body}");
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-       Logger().d(responseData);
-       
+        Logger().d(responseData);
+
         return TenantMyEnrollments.fromJson(responseData);
       } else {
         throw Exception("error");
@@ -2035,8 +2051,13 @@ class WebService {
     }
   }
 
-  static Future<int> onGenerateCodeOwner(BuildContext context, int enrollmentId,
-      bool isResubmit, bool? isinitiated,int role,) async {
+  static Future<int> onGenerateCodeOwner(
+    BuildContext context,
+    int enrollmentId,
+    bool isResubmit,
+    bool? isinitiated,
+    int role,
+  ) async {
     // [bool? isResubmit= false,bool? isinitiated =  false]
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.remove("acceptance_code");
@@ -2049,9 +2070,9 @@ class WebService {
       "enrollment_id": enrollmentId,
       if (isResubmit) "resubmit": "resubmitted",
       if (isinitiated!) "initiated": "Initiated",
-    "submit_type": role == 2 ? "accept" : ""
+      "submit_type": role == 2 ? "accept" : ""
     });
-   Logger().d(data);
+    Logger().d(data);
     try {
       final response = await http.post(
           Uri.parse('${baseUrl}generateAcceptanceCode'),
@@ -2065,7 +2086,7 @@ class WebService {
         // acceptance_code
         // SnackBarUtils.showSuccessSnackBar(
         //     context, "You'll be notified on acceptance");
-       
+
         return response.statusCode;
       } else {
         final Map<String, dynamic> responseData = json.decode(response.body);
@@ -2221,7 +2242,7 @@ class WebService {
     };
     var data = json.encode(
         {"enrollment_id": enrollmentId, "acceptance_code": "$submitcode"});
-   Logger().d(data);  
+    Logger().d(data);
     try {
       final response = await http.post(
           Uri.parse('${baseUrl}submitAcceptanceCode'),
@@ -2766,61 +2787,61 @@ class WebService {
     }
   }
 
-static final _cache = <String, List<Map<String, String>>>{};
+  static final _cache = <String, List<Map<String, String>>>{};
   static Future<List<Map<String, String>>> fetchNearbySimilarPlaces(
-    double lat, double lng) async {
-  final cacheKey = '${lat.toStringAsFixed(6)}_${lng.toStringAsFixed(6)}';
-  
-  if (_cache.containsKey(cacheKey)) {
-    return _cache[cacheKey]!;
-  }
+      double lat, double lng) async {
+    final cacheKey = '${lat.toStringAsFixed(6)}_${lng.toStringAsFixed(6)}';
 
-  // // First get the current neighborhood
-  // final neighborhood = await _getNeighborhood(lat, lng);
-  
-  // // Then search for POIs within that area
-  // final String url =
-  //     'https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?'
-  //     'types=poi,address&'
-  //     'limit=10&'
-  //     'radius=500&'
-  //     'proximity=${lng},${lat}&'
-  //     'access_token=${AppConstants().mapboxAccessToken}';
+    if (_cache.containsKey(cacheKey)) {
+      return _cache[cacheKey]!;
+    }
 
-  // try {
-  //   final response = await http.get(Uri.parse(url));
-  //   if (response.statusCode == 200) {
-  //     final result = json.decode(response.body);
-  //     final features = result['features'] as List;
-      
-  //     final places = features.map<Map<String, String>>((feature) {
-  //       final name = feature['text']?.toString() ?? '';
-  //       final address = feature['place_name']?.toString() ?? '';
-  //       final category = (feature['properties']?['category']?.toString() ?? '');
-        
-  //       return {
-  //         'name': name,
-  //         'address': address.replaceAll(neighborhood, '').trim(),
-  //         'category': category,
-  //         'neighborhood': neighborhood,
-  //       };
-  //     })
-  //     .where((place) => place['name']!.isNotEmpty)
-  //     .toList();
+    // // First get the current neighborhood
+    // final neighborhood = await _getNeighborhood(lat, lng);
 
-  //     _cache[cacheKey] = places;
-  //     return places;
-  //   } else {
-  //     // Handle non-200 status codes
-  //     final error = json.decode(response.body);
-  //     throw Exception('Mapbox API error: ${error['message']} (${response.statusCode})');
-  //   }
-  // } catch (e) {
-  //   throw Exception('Failed to fetch nearby places: $e');
-  // }
+    // // Then search for POIs within that area
+    // final String url =
+    //     'https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?'
+    //     'types=poi,address&'
+    //     'limit=10&'
+    //     'radius=500&'
+    //     'proximity=${lng},${lat}&'
+    //     'access_token=${AppConstants().mapboxAccessToken}';
 
-   Logger().d('fetchNearbySimilarPlaces');
-      final String url =
+    // try {
+    //   final response = await http.get(Uri.parse(url));
+    //   if (response.statusCode == 200) {
+    //     final result = json.decode(response.body);
+    //     final features = result['features'] as List;
+
+    //     final places = features.map<Map<String, String>>((feature) {
+    //       final name = feature['text']?.toString() ?? '';
+    //       final address = feature['place_name']?.toString() ?? '';
+    //       final category = (feature['properties']?['category']?.toString() ?? '');
+
+    //       return {
+    //         'name': name,
+    //         'address': address.replaceAll(neighborhood, '').trim(),
+    //         'category': category,
+    //         'neighborhood': neighborhood,
+    //       };
+    //     })
+    //     .where((place) => place['name']!.isNotEmpty)
+    //     .toList();
+
+    //     _cache[cacheKey] = places;
+    //     return places;
+    //   } else {
+    //     // Handle non-200 status codes
+    //     final error = json.decode(response.body);
+    //     throw Exception('Mapbox API error: ${error['message']} (${response.statusCode})');
+    //   }
+    // } catch (e) {
+    //   throw Exception('Failed to fetch nearby places: $e');
+    // }
+
+    Logger().d('fetchNearbySimilarPlaces');
+    final String url =
         'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=$lat,$lng&radius=5000&type=sublocality&key=${AppConstants().googleMapApk}';
     final response = await http.get(Uri.parse(url));
 
@@ -2840,27 +2861,27 @@ static final _cache = <String, List<Map<String, String>>>{};
     } else {
       throw Exception('Failed to fetch nearby places');
     }
-}
+  }
 
-static Future<String> _getNeighborhood(double lat, double lng) async {
-  final String url =
-      'https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?'
-      'types=neighborhood,locality&'
-      'limit=1&'
-      'access_token=${AppConstants().mapboxAccessToken}';
-  
-  try {
-    final response = await http.get(Uri.parse(url));
-    if (response.statusCode == 200) {
-      final result = json.decode(response.body);
-      return result['features']?[0]?['text']?.toString() ?? '';
-    } else {
+  static Future<String> _getNeighborhood(double lat, double lng) async {
+    final String url =
+        'https://api.mapbox.com/geocoding/v5/mapbox.places/${lng},${lat}.json?'
+        'types=neighborhood,locality&'
+        'limit=1&'
+        'access_token=${AppConstants().mapboxAccessToken}';
+
+    try {
+      final response = await http.get(Uri.parse(url));
+      if (response.statusCode == 200) {
+        final result = json.decode(response.body);
+        return result['features']?[0]?['text']?.toString() ?? '';
+      } else {
+        return '';
+      }
+    } catch (e) {
       return '';
     }
-  } catch (e) {
-    return '';
   }
-}
 
   static Future<MyRatings> getOwnerRatings() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -2964,7 +2985,7 @@ static Future<String> _getNeighborhood(double lat, double lng) async {
       "duration_type": durationType,
       "duration": duration,
       "plan_name": planname,
-      "device":"mobile"
+      "device": "mobile"
     });
     print("gettyijg the hgaeder==>${data}");
 
@@ -3025,37 +3046,36 @@ static Future<String> _getNeighborhood(double lat, double lng) async {
     }
   }
 
-static Future<MypaymentModal> getMyPaymentList(String type) async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  var headers = {
-    'Authorization': 'Bearer ${prefs.getString('user_token')}',
-    'Content-Type': 'application/json',
-  };
+  static Future<MypaymentModal> getMyPaymentList(String type) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Authorization': 'Bearer ${prefs.getString('user_token')}',
+      'Content-Type': 'application/json',
+    };
 
-  var data = json.encode({"type": type});
-  Logger().d("Sending data: $data");
+    var data = json.encode({"type": type});
+    Logger().d("Sending data: $data");
 
-  try {
-    final response = await http.post(
-      Uri.parse('${baseUrl}razorpay-my-payments'),
-      headers: headers,
-      body: data,
-    );
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}razorpay-my-payments'),
+        headers: headers,
+        body: data,
+      );
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> responseData = json.decode(response.body);
-      return MypaymentModal.fromJson(responseData);
-    } else {
-      final Map<String, dynamic> responseData = json.decode(response.body);
-      Logger().e("Error response: $responseData");
-      throw Exception("Request failed with status: ${response.statusCode}");
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        return MypaymentModal.fromJson(responseData);
+      } else {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        Logger().e("Error response: $responseData");
+        throw Exception("Request failed with status: ${response.statusCode}");
+      }
+    } catch (e) {
+      Logger().e("Exception: $e");
+      throw Exception("Something went wrong: $e");
     }
-  } catch (e) {
-    Logger().e("Exception: $e");
-    throw Exception("Something went wrong: $e");
   }
-}
-
 
   //GetAllReviews
   static Future<GetAllReviews> getAllReviews() async {
@@ -3225,12 +3245,13 @@ static Future<MypaymentModal> getMyPaymentList(String type) async {
       Logger().d('${prefs.getString('user_token')}');
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-         Logger().d(responseData);
+        Logger().d(responseData);
         return Addons.fromJson(responseData);
       } else {
         final Map<String, dynamic> responseData = json.decode(response.body);
         Logger().e(responseData['message']);
-        Get.snackbar(responseData['message'],colorText: Colors.white,backgroundColor: AppColors.primary_color);
+        Get.snackbar(responseData['message'],
+            colorText: Colors.white, backgroundColor: AppColors.primary_color);
         throw Exception("error");
       }
     } catch (e) {
@@ -3245,7 +3266,7 @@ static Future<MypaymentModal> getMyPaymentList(String type) async {
       required String add_on_price,
       required String property_post_limit,
       required String property_verification_limit,
-       required String verification_owner_limit}) async {
+      required String verification_owner_limit}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
@@ -3255,12 +3276,15 @@ static Future<MypaymentModal> getMyPaymentList(String type) async {
       "razorpay_payment_id": razorpay_payment_id,
       "plan_id": plan_id.toString(),
       "add_on_price": add_on_price.toString(),
-      "property_post_limit": property_post_limit.isNotEmpty ? int.parse(property_post_limit) : '',
-      "property_verification_limit":property_verification_limit.isNotEmpty ? int.parse(property_verification_limit) : '',
-      "property_owner_verification_limit" :verification_owner_limit.isNotEmpty ? int.parse(verification_owner_limit) : ''
+      "property_post_limit":
+          property_post_limit.isNotEmpty ? int.parse(property_post_limit) : '',
+      "property_verification_limit": property_verification_limit.isNotEmpty
+          ? int.parse(property_verification_limit)
+          : '',
+      "property_owner_verification_limit": verification_owner_limit.isNotEmpty
+          ? int.parse(verification_owner_limit)
+          : ''
     });
-
-
 
     try {
       final response = await http.post(
@@ -3281,46 +3305,46 @@ static Future<MypaymentModal> getMyPaymentList(String type) async {
       }
     } catch (e) {
       Logger().e(e);
- throw Exception(e);
+      throw Exception(e);
     }
   }
 
-  static Future<int> onMarkedView(int verificationId, propertyId, BuildContext context) async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  var headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer ${prefs.getString('user_token')}'
-  };
+  static Future<int> onMarkedView(
+      int verificationId, propertyId, BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
 
-  var data = {
-    "verification_id": verificationId,
-    "property_id": propertyId
-  };
+    var data = {"verification_id": verificationId, "property_id": propertyId};
 
-  try {
-    final response = await http.post(
-      Uri.parse('${baseUrl}mark-as-viewed'),
-      body: json.encode(data),
-      headers: headers,
-    );
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}mark-as-viewed'),
+        body: json.encode(data),
+        headers: headers,
+      );
 
-    final Map<String, dynamic> responseData = json.decode(response.body); // move here
+      final Map<String, dynamic> responseData =
+          json.decode(response.body); // move here
 
-    if (response.statusCode == 200) {
-      return response.statusCode;
-    } else {
-      SnackBarUtils.showErrorSnackBar(context, responseData["message"]);
-      throw Exception("API returned an error");
+      if (response.statusCode == 200) {
+        return response.statusCode;
+      } else {
+        SnackBarUtils.showErrorSnackBar(context, responseData["message"]);
+        throw Exception("API returned an error");
+      }
+    } catch (e) {
+      throw Exception("Request failed: $e");
     }
-  } catch (e) {
-    throw Exception("Request failed: $e");
   }
-}
 
-
-static Future<bool> isLocationInDistrict(double lat, double lng, String district) async {
+  static Future<bool> isLocationInDistrict(
+      double lat, double lng, String district) async {
     // Google Maps Geocoding API endpoint
-    String apiKey = AppConstants().googleMapApk; // Ensure this is your Google Maps API key
+    String apiKey =
+        AppConstants().googleMapApk; // Ensure this is your Google Maps API key
     final String url =
         'https://maps.googleapis.com/maps/api/geocode/json?latlng=$lat,$lng&key=$apiKey';
 
@@ -3336,13 +3360,17 @@ static Future<bool> isLocationInDistrict(double lat, double lng, String district
         Logger().d('Geocoding API response: $data');
 
         // Check if the API returned a valid response
-        if (data['status'] == 'OK' && data['results'] != null && data['results'].isNotEmpty) {
+        if (data['status'] == 'OK' &&
+            data['results'] != null &&
+            data['results'].isNotEmpty) {
           // Get the first result (most relevant)
-          final List<dynamic> addressComponents = data['results'][0]['address_components'];
+          final List<dynamic> addressComponents =
+              data['results'][0]['address_components'];
 
           // Normalize the district name for comparison
           final String districtLower = district.toLowerCase();
-          final String districtWithDistrict = '$districtLower district'; // e.g., "chennai district"
+          final String districtWithDistrict =
+              '$districtLower district'; // e.g., "chennai district"
 
           // Check each address component for the district
           for (var component in addressComponents) {
@@ -3353,8 +3381,10 @@ static Future<bool> isLocationInDistrict(double lat, double lng, String district
                 types.contains('neighborhood') ||
                 types.contains('administrative_area_level_2') ||
                 types.contains('administrative_area_level_1')) {
-              final String longName = component['long_name']?.toLowerCase() ?? '';
-              final String shortName = component['short_name']?.toLowerCase() ?? '';
+              final String longName =
+                  component['long_name']?.toLowerCase() ?? '';
+              final String shortName =
+                  component['short_name']?.toLowerCase() ?? '';
 
               // Check if the component matches the district or district with "district" suffix
               if (longName == districtLower ||
@@ -3398,50 +3428,44 @@ static Future<bool> isLocationInDistrict(double lat, double lng, String district
   //       headers: headers, body: payload_data);
   // }
 
-
-static Future<VerificationAutoFillListModel> getSavedVerificationDetails(
-  BuildContext context,
-) async {
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  var headers = {
-    'Content-Type': 'application/json',
-    'Authorization': 'Bearer ${prefs.getString('user_token')}'
-  };
-
-  try {
-    final response = await http.get(
-      Uri.parse('${baseUrl}autoFillList'),
-      headers: headers,
-    );
-
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> responseData = json.decode(response.body);
-
-      // ✅ Pass the full map, not responseData["data"]
-      return VerificationAutoFillListModel.fromJson(responseData);
-    } else {
-      throw Exception('Failed to fetch data: ${response.body}');
-    }
-  } catch (e) {
-    throw Exception('Failed to fetch data: $e');
-  }
-}
-
-static Future<Map<String, dynamic>> postPaymentRatings(
-      String paymentId,
-      int price,
-      BuildContext context) async {
+  static Future<VerificationAutoFillListModel> getSavedVerificationDetails(
+    BuildContext context,
+  ) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${prefs.getString('user_token')}'
     };
 
-    var data = json.encode({
-      "razorpay_payment_id": paymentId,
-      "price": price,
-      "device":"app"
-    });
+    try {
+      final response = await http.get(
+        Uri.parse('${baseUrl}autoFillList'),
+        headers: headers,
+      );
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+
+        // ✅ Pass the full map, not responseData["data"]
+        return VerificationAutoFillListModel.fromJson(responseData);
+      } else {
+        throw Exception('Failed to fetch data: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Failed to fetch data: $e');
+    }
+  }
+
+  static Future<Map<String, dynamic>> postPaymentRatings(
+      String paymentId, int price, BuildContext context) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+
+    var data = json.encode(
+        {"razorpay_payment_id": paymentId, "price": price, "device": "app"});
     print("gettyijg the hgaeder==>${data}");
 
     try {
@@ -3470,17 +3494,15 @@ static Future<Map<String, dynamic>> postPaymentRatings(
     }
   }
 
-  static Future<Map<String, dynamic>> postFailedAddonPayment({
-      required String add_on_price}) async {
+  static Future<Map<String, dynamic>> postFailedAddonPayment(
+      {required String add_on_price}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${prefs.getString('user_token')}'
     };
 
-    var data = json.encode({
-      "add_on_price": add_on_price
-    });
+    var data = json.encode({"add_on_price": add_on_price});
     print("gettyijg the hgaeder==>${data}");
 
     try {
@@ -3503,16 +3525,15 @@ static Future<Map<String, dynamic>> postPaymentRatings(
     }
   }
 
-    static Future<Map<String, dynamic>> postFailedRatingsPayment(String price) async {
+  static Future<Map<String, dynamic>> postFailedRatingsPayment(
+      String price) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${prefs.getString('user_token')}'
     };
 
-    var data = json.encode({
-      "price": price
-    });
+    var data = json.encode({"price": price});
     print("gettyijg the hgaeder==>${data}");
 
     try {
@@ -3535,6 +3556,51 @@ static Future<Map<String, dynamic>> postPaymentRatings(
     }
   }
 
+  static Future<dynamic> postAddonForRoomCount(
+      {required String razorpay_payment_id,
+      required String property_id,
+      required String total_price,
+      required String status,
+      required int addon_single_room_limit,
+      required int addon_double_room_limit,
+      required int addon_triple_room_limit}) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+    var data = json.encode({
+      "razorpay_id": razorpay_payment_id,
+      "price": total_price,
+      "property_id": property_id,
+      "status": status,
+      "addon_single_room_limit": addon_single_room_limit,
+      "addon_double_room_limit": addon_double_room_limit,
+      "addon_triple_room_limit": addon_triple_room_limit
+    });
+
+    try {
+      final response = await http.post(
+        Uri.parse('${baseUrl}store-pg-payment'),
+        body: data,
+        headers: headers,
+      );
+
+      Logger().i(response);
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        return responseData['success'];
+      } else {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+        return responseData['message'];
+        // throw Exception("error");
+      }
+    } catch (e) {
+      Logger().e(e);
+      throw Exception(e);
+    }
+  }
 }
 
 class HomePropertyPayload {
@@ -3688,6 +3754,4 @@ class PgPropertyPayload {
       "property_id": property_id,
     };
   }
-
-
 }

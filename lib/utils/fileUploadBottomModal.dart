@@ -470,7 +470,7 @@ class _FileUpload1State extends State<FileUpload1> {
               // ),
               if (widget.isProfile != null && widget.isProfile!)
                 Text(
-                  "Note: Your first name and  last name cannot be changed.",
+                  "Note: First and last name are not editable when editing the profile.",
                   style: GoogleFonts.nunito(
                       fontSize: 14,
                       fontWeight: FontWeight.w400,

@@ -120,18 +120,18 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     List<String> roomCategory = selectedRoomCategories;
     List<String> pgExpectedDeposit = [];
     List<String> pgRent = [];
-
+   List<int>  counter =[];
     for (int i = 0; i < roomCategory.length; i++) {
       pgExpectedDeposit.add(
           '${depositControllers[i].text}-${roomCategory[i]}-${counters[i]}'); //-${roomCategory[i]
       pgRent.add('${rentControllers[i].text}-${roomCategory[i]}');
+      counter.add(counters[i]);
     }
 
     return {
       //propertyId
       "property_id": propertyId,
-      "pg_beds": rentController.text ?? "",
-
+      "pg_beds": counter,
       "room_category": roomCategory,
       "pg_expected_deposit": pgExpectedDeposit,
       "pg_rent": pgRent,

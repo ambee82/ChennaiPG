@@ -254,6 +254,11 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
     fontWeight: FontWeight.w600,
     color: Color(0XFF333333),
   );
+   static TextStyle inputForm1 = GoogleFonts.nunito(
+    fontSize: 18.0,
+    fontWeight: FontWeight.w600,
+    color: Color(0XFF333333),
+  );
 
   static TextStyle remberMeText = GoogleFonts.nunito(
     fontSize: 13.0,

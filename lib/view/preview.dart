@@ -23,6 +23,11 @@ class PreviewDetails extends StatelessWidget {
             SizedBox(
               child: Image.asset(AppImages().p_image),
             ),
+             Text('Tenancy request form',
+                style: GoogleFonts.nunito(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 18.px,
+                    color: AppColors.secondary_color)),
             Text('Personal Details',
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w700,

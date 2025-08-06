@@ -622,7 +622,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                 Expanded(
                                   child: InkWell(
                                     onTap: () => Get.to(
-                                      AddOnScreen(),
+                                      AddOnScreen(propertyId: 0,),
                                       transition: Transition
                                           .rightToLeft, // Choose from various transition options
                                       duration: Duration(milliseconds: 500),

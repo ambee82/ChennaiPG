@@ -202,7 +202,7 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
   children: [
     // Property name and icon - takes available space
     SizedBox(
-      width: MediaQuery.of(context).size.width * 0.35, // Give more weight to this section
+      width: MediaQuery.of(context).size.width * 0.34, // Give more weight to this section
       child: Row(
         children: [
           Flexible(
