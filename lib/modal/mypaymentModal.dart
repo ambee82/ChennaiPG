@@ -50,8 +50,9 @@ class Datum {
         required this.invoiceUrl, 
         required this.colorCode,
         required this.postName,
-        required this.verificationName
-        
+        required this.verificationName,
+        required this.propertyName,
+        required this.propertyImage
     });
 
     final int id;
@@ -108,6 +109,12 @@ class Datum {
     final String verificationName;
     static const String verificationNameKey = "verification_name";
 
+     final String propertyName;
+    static const String propertyNameKey = "property_name";
+
+    final String propertyImage;
+    static const String propertyImageKey = "property_image";
+
     factory Datum.fromJson(Map<String, dynamic> json){ 
         return Datum(
             id: json["id"] ?? 0,
@@ -126,8 +133,8 @@ class Datum {
             expiryStatus: json["expiry_status"] ?? "", invoiceUrl: json["invoice_url"] ?? "",colorCode: json["color_code"] ?? "",
             postName: json["post_name"] ?? "",
             verificationName: json["verification_name"] ?? "",
-
-            
+           propertyName: json["property_name"] ?? "",
+            propertyImage: json["property_image"] ?? ""
         );
     }
 
@@ -149,7 +156,9 @@ class Datum {
         "expiry_status": expiryStatus,
         "color_code": colorCode,
         "post_name": postName,
-        "verification_name": verificationName
+        "verification_name": verificationName,
+        "property_name": propertyName,
+        "property_image": propertyImage
     };
 
 }

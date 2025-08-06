@@ -38,20 +38,23 @@ class AddOnBox {
         required this.planName,
         required this.addOnVerificationLimitPrice,
         this.add_on_post_price,
-        this.add_on_owner_verification_limit_price
+        this.add_on_owner_verification_limit_price,
+        this.add_on_owner_roomPrice
     });
 
     final String? planName;
     final int? addOnVerificationLimitPrice;
     final int? add_on_post_price;
      final int? add_on_owner_verification_limit_price;
+     final int? add_on_owner_roomPrice;
 
     factory AddOnBox.fromJson(Map<String, dynamic> json){ 
         return AddOnBox(
             planName: json["plan_name"],
             addOnVerificationLimitPrice: json["add_on_verification_limit_price"] ?? 0,
             add_on_post_price : json['add_on_post_price'] ?? 0,
-            add_on_owner_verification_limit_price : json['add_on_owner_verification_limit_price'] ?? 0
+            add_on_owner_verification_limit_price : json['add_on_owner_verification_limit_price'] ?? 0,
+             add_on_owner_roomPrice: json['pg_limit_price'] ?? 0
         );
     }
 
@@ -59,7 +62,8 @@ class AddOnBox {
         "plan_name": planName,
         "add_on_verification_limit_price": addOnVerificationLimitPrice,
         "add_on_post_price": add_on_post_price,
-        "add_on_owner_verification_limit_price": add_on_owner_verification_limit_price
+        "add_on_owner_verification_limit_price": add_on_owner_verification_limit_price,
+        "pg_limit_price": add_on_owner_roomPrice
     };
 
 }

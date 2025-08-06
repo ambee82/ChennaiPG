@@ -117,6 +117,7 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
   Future<Verificationlist>? _verificationFuture;
   Map<String, dynamic> verificationCount = {};
   Map<String, dynamic> postPropertyCount = {};
+   Map<String, dynamic> pGRoomCount = {};
   bool? ratingPaymentStatus;
   // index of "All"
   // for single selection if needed
@@ -316,28 +317,9 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
 
   _getProfileData() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    String? latitute = prefs.getString("Lat");
-    String? longitute = prefs.getString("Long");
-    // setState(() {
-    //   latitudeL = double.parse(latitute!);
-    //   longitudeL = double.parse(longitute!);
-    // });
-
+  
     await WebService.viewProfile(context).then((value) async {
-      // Map<String, dynamic> userDetails =
-      print(
-          "usercounrt===>${value.data!.userdetails!.userCount}====>${value.data!.userdetails!.profileImages!}");
       setState(() {
-        // viewprofile = value;
-        // profileImage = value.data!.userdetails!.profileImages!;
-        // name = value.data!.userdetails!.firstName! +
-        //     " " +
-        //     value.data!.userdetails!.lastName!;
-        // wowId = value.data!.userdetails!.whoweId!;
-        // firstName = value.data!.userdetails!.firstName!;
-        // lastname = value.data!.userdetails!.lastName!;
-        // userCount = value.data!.userdetails!.userCount;
-        // overallRatings = value.data!.userdetails!.overallRating;
         verificationCount = {
           "verificationTotalCount":
               value.data!.limits!.verification!.totalAllowed,
@@ -353,58 +335,20 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
         prefs.setInt(
             "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
         prefs.setString("userId", value.data!.userdetails!.id.toString());
+        pGRoomCount ={
+          "pGRoomTotalCount": value.data!.limits!.roomCount!.totalAllowed,
+          "pGRoomUsedCount": value.data!.limits!.roomCount!.used,
+          "pGRoomRemainingCount": value.data!.limits!.roomCount!.remaining
+        };
       });
       String jsonData = jsonEncode(value.data!.toJson());
-      //  var userDetails = value.data!;
       await prefs.setString('userdetails', jsonData);
-      //await prefs.setString('user_details', jsonEncode(userDetails.toJson()));
-      //   Subname = value.data!.subscribedPlans!.name;
-      //   image = value.data!.subscribedPlans!.image;
-      //   colorCode = value.data!.subscribedPlans!.colorCode;
-      //      await FirebaseFirestore.instance.collection('appuser').doc(value.data!.userdetails!.id.toString()).set({
-      //   'wowId': value.data!.userdetails!.id.toString(),
-      //   'firstName': value.data!.userdetails!.firstName,
-      //   'lastName': value.data!.userdetails!.lastName,
-      //   'profilePhotoUrl': value.data!.userdetails!.profileImages,
-      //   'role' : "tenant"
-
-      // });
     });
     await prefs.setString("verificationCount", jsonEncode(verificationCount));
     await prefs.setString("postPropertyCount", jsonEncode(postPropertyCount));
+     await prefs.setString("pGRoomCount", jsonEncode(pGRoomCount));
   }
-  // Future<void> getVerificationLists(int navigatevalue, int tabvalue) async {
-  //   setState(() {
-  //     isLoading = true;
-  //   });
-  //   await WebService.getVerificationListOwner().then((value) {
-  //     print("getting valuedbihsbihb $navigatevalue");
-  //     setState(() {
-  //       tabIndex = tabvalue;
-  //       homeFilterIndex = navigatevalue;
-  //       commercialFilterIndex = navigatevalue;
-  //       pgFilterIndex =navigatevalue;
-
-  //       homeVerificationList = value.home!;
-  //       commercialVerificationList = value.commercial!;
-  //          pgVerificationList = value.pg!;
-  //       isLoading = false;
-
-  //       print("qqqqqqqqqqqq homeFilterIndex ${homeVerificationList.pending.length}");
-  //        print("qqqqqqqqqqqq homeFilterIndex ${commercialVerificationList.pending.length}");
-  //         print("qqqqqqqqqqqq homeFilterIndex ${pgVerificationList!.pending.length}");
-
-  //     });
-  //   });
-  //   // if (navigatevalue == 1) {
-  //   //   await showBottomSheet(
-  //   //       context: context,
-  //   //       builder: (context) => SubmittedModel(
-  //   //             type: 0,
-  //   //           ));
-  //   // }
-  //   setState(() {}); // Refresh UI after fetching data
-  // }
+  
 
   Future<Verificationlist> getVerificationLists(
       int navigatevalue, int tabvalue) async {

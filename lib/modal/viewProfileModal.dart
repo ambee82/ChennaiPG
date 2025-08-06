@@ -78,15 +78,18 @@ class Limits {
     Limits({
         required this.post,
         required this.verification,
+        required this.roomCount,
     });
 
     final Post? post;
     final Post? verification;
+    final Post? roomCount;
 
     factory Limits.fromJson(Map<String, dynamic> json){ 
         return Limits(
             post: json["post"] == null ? null : Post.fromJson(json["post"]),
             verification: json["verification"] == null ? null : Post.fromJson(json["verification"]),
+            roomCount: json["room_count"] == null ? null : Post.fromJson(json["room_count"]),
         );
     }
 

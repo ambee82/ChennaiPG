@@ -227,12 +227,19 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
       ? DateFormat("d MMM yyyy").format(DateTime.parse(paymentDetail.expiryDate!))
       : 'N/A',
 ):SizedBox.shrink(),
-paymentDetail.postName != null && paymentDetail.postName.isNotEmpty || paymentDetail.verificationName != null && paymentDetail.verificationName.isNotEmpty?
+ paymentDetail.verificationName != '' && paymentDetail.verificationName.isNotEmpty ?
                         _buildDetail1("Add-on", paymentDetail.postName,paymentDetail.verificationName):SizedBox.shrink(),
                         SizedBox(height: 3,),
                       if (paymentDetail.status == "Paid")
                       paymentDetail.method!=null && paymentDetail.method.isNotEmpty ?
                         _buildDetail("Method", paymentDetail.method!=null && paymentDetail.method.isNotEmpty ? paymentDetail.method :  "N/A"):SizedBox.shrink(),
+                          paymentDetail.propertyName.isNotEmpty?
+                          _buildDetail(
+                          "Property name",
+                          paymentDetail.propertyName.isNotEmpty
+                              ? paymentDetail.propertyName
+                              : ""):SizedBox.shrink(),
+                               SizedBox(height: 3,),
                       _buildDetail(
                           "Plan status",
                           paymentDetail.status.isNotEmpty
