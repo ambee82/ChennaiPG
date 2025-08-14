@@ -25,8 +25,14 @@ import 'package:who_we/viewmodal/property_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 class AddOnScreen extends StatefulWidget {
-  final int propertyId;
-  const AddOnScreen({super.key, required this.propertyId});
+  final int propertyId, pgCount, pgTotalCount;
+  final bool isPgPaymentCheck;
+  const AddOnScreen(
+      {super.key,
+      required this.propertyId,
+      required this.pgCount,
+      required this.isPgPaymentCheck,
+      required this.pgTotalCount});
 
   @override
   State<AddOnScreen> createState() => _AddOnScreenState();
@@ -60,6 +66,9 @@ class _AddOnScreenState extends State<AddOnScreen> {
   List<String> selectedRoomCategories = [];
 
   Map<String, int> _categoryCounts = {};
+
+  int _totalCategoryCount = 0;
+  int count = 0;
   @override
   void initState() {
     super.initState();
@@ -95,6 +104,8 @@ class _AddOnScreenState extends State<AddOnScreen> {
         _categoryCounts[category] = 0;
       }
       _totalPrice = calculateTotalPrice();
+      _totalCategoryCount = calculateTotalCount();
+      Logger().d(_totalCategoryCount);
     } catch (e) {
       print("Error loading property: $e");
     } finally {
@@ -102,6 +113,14 @@ class _AddOnScreenState extends State<AddOnScreen> {
         isLoading = false;
       });
     }
+  }
+
+  int calculateTotalCount() {
+    int totalCount = 0;
+    _categoryCounts.forEach((key, value) {
+      totalCount += value; // First sums all counts
+    });
+    return totalCount; // Then multiplies the total by 80 once
   }
 
   int calculateTotalPrice() {
@@ -961,9 +980,41 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                         InkWell(
                                           onTap: () {
                                             print("getting printed");
+                                            _totalCategoryCount =
+                                                calculateTotalCount();
+                                            count = _totalCategoryCount +
+                                                widget.pgCount;
                                             if (_totalPrice == 0) {
                                               SnackBarUtils.showErrorSnackBar(
                                                   context, 'Please add limit');
+                                            } else if (widget.propertyId != 0 &&
+                                                !widget.isPgPaymentCheck) {
+                                              if (count !=
+                                                  widget.pgTotalCount) {
+                                                showDialog(
+                                                  context: context,
+                                                  builder: (BuildContext ctx) {
+                                                    return AlertDialog(
+                                                      title: const Text(
+                                                          'Room Count Mismatch'),
+                                                      content: Text(
+                                                        'Selected rooms (${_totalCategoryCount}) + Available rooms (${widget.pgCount}) must equal Existing rooms (${widget.pgTotalCount})',
+                                                      ),
+                                                      actions: [
+                                                        TextButton(
+                                                          onPressed: () =>
+                                                              Navigator.of(ctx)
+                                                                  .pop(),
+                                                          child:
+                                                              const Text('OK'),
+                                                        ),
+                                                      ],
+                                                    );
+                                                  },
+                                                );
+                                              } else {
+                                                _handlePayment();
+                                              }
                                             } else {
                                               _handlePayment();
                                             }

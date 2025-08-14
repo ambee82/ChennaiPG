@@ -54,6 +54,8 @@ class _MyPropertiesState extends State<MyProperties>
   int selectedIndex = 0;
   bool isLogggedin = false;
   Map<String, dynamic> pGRoomCount = {};
+   int totalDepositCount = 0;
+   int pgCount = 0;
   @override
   void initState() {
     super.initState();
@@ -115,11 +117,15 @@ class _MyPropertiesState extends State<MyProperties>
         List<PayingGest> pgList = (jsonResponse['PG'] as List)
             .map((data) => PayingGest.fromJson(data))
             .toList();
+             // ✅ Extract first PG's pg_bed_count
+      if (jsonResponse['PG'] is List && jsonResponse['PG'].isNotEmpty) {
+        pgCount = jsonResponse['PG'][0]['pg_bed_count'] ?? 0;
+      }
 
+      debugPrint("PG Bed Count: $pgCount");
         setState(() {
           isLoading = false;
         });
-
         return [
           Myproperty(
               home: homeList, commercial: commercialList, payingGest: pgList)
@@ -203,13 +209,6 @@ class _MyPropertiesState extends State<MyProperties>
                               textScaler: TextScaler.linear(1.4),
                               style: AppTextStyles.propertySize,
                             ),
-                            Text(
-                                "PG Room limit : ${pGRoomCount['pGRoomRemainingCount'] ?? '0'} / ${pGRoomCount['pGRoomTotalCount'] ?? '0'}",
-                                style: GoogleFonts.nunito(
-                                  fontSize: 14.px,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0XFF705210),
-                                ))
                           ],
                         ),
                       ),
@@ -473,6 +472,9 @@ class _MyPropertiesState extends State<MyProperties>
                                 )));
                 },
                 child: NewMyPropConatiner(
+                  isPgPaymentCheck: true,
+                  totalPgCount: 0,
+                   pgCount: 0,
                   onViewPropertyInfo: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -694,21 +696,17 @@ class _MyPropertiesState extends State<MyProperties>
                             onTap2: () async {
                               final result = await WebService.activateProperty(
                                   home.id!, context);
-
-                              if (result['statusCode'] == 200) {
-                                if (result['type'] == 'razorpay') {
-                                } else {
-                                  Navigator.pop(context);
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => MyProperties(
-                                        tabs: 2,
-                                        email: widget.email ?? "",
-                                      ),
+                              Navigator.pop(context);
+                              if (result['status'] == 200) {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => MyProperties(
+                                      tabs: 0,
+                                      email: widget.email ?? "",
                                     ),
-                                  );
-                                }
+                                  ),
+                                );
                               }
                             },
                           );
@@ -802,6 +800,9 @@ class _MyPropertiesState extends State<MyProperties>
                                 )));
                 },
                 child: NewMyPropConatiner(
+                  isPgPaymentCheck: true,
+                   totalPgCount: 0,
+                   pgCount: 0,
                   onViewPropertyInfo: () => Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -989,22 +990,17 @@ class _MyPropertiesState extends State<MyProperties>
                             onTap2: () async {
                               final result = await WebService.activateProperty(
                                   commercial.id!, context);
-
-                              if (result['statusCode'] == 200) {
-                                if (result['type'] == 'razorpay') {
-                                  // Show dialog if type is razorpay
-                                } else {
-                                  Navigator.pop(context);
-                                  Navigator.pushReplacement(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (context) => MyProperties(
-                                        tabs: 2,
-                                        email: widget.email ?? "",
-                                      ),
+                              Navigator.pop(context);
+                              if (result['status'] == 200) {
+                                Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => MyProperties(
+                                      tabs: 1,
+                                      email: widget.email ?? "",
                                     ),
-                                  );
-                                }
+                                  ),
+                                );
                               }
                             },
                           );
@@ -1107,6 +1103,9 @@ class _MyPropertiesState extends State<MyProperties>
                   //     )));
                 },
                 child: NewMyPropConatiner(
+                  isPgPaymentCheck: payingGuest.isPGPaymentCheck,
+                   totalPgCount: payingGuest.pgTotalCount,
+                  pgCount: payingGuest.pgCount,
                   onViewPropertyInfo: () => Get.to(() => PropertyDetails(
                         propertyId: payingGuest.id!,
                         userType: 0,
@@ -1307,7 +1306,10 @@ class _MyPropertiesState extends State<MyProperties>
                                       parentContext,
                                       MaterialPageRoute(
                                         builder: (context) => AddOnScreen(
-                                            propertyId: payingGuest.id!),
+                                            propertyId: payingGuest.id!,
+                                            pgCount: payingGuest.pgCount,
+                                            pgTotalCount: payingGuest.pgTotalCount,
+                                            isPgPaymentCheck: payingGuest.isPGPaymentCheck,),
                                       ),
                                     );
                                   },

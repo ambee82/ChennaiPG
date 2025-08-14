@@ -35,6 +35,7 @@ class _HoveeRentWorksVideoState extends State<HoveeRentWorksVideo> {
             _controller?.play();
             _controller?.setLooping(true);
             _controller?.setVolume(0);
+            _controller?.setPlaybackSpeed(0.5);
           });
         }).catchError((error) {
           print('Error initializing video: $error');
@@ -48,31 +49,25 @@ class _HoveeRentWorksVideoState extends State<HoveeRentWorksVideo> {
       child: Scaffold(
         appBar: CustomAppBarHeader(),
         body: 
-        // splashList.isEmpty
-        //     ? Center(child: CircularProgressIndicator())
-        //     : 
             Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MediaQuery.of(context).size.width * .060,
-                  vertical: MediaQuery.of(context).size.width * .06,
+                  vertical: MediaQuery.of(context).size.width * .08,
                 ),
                 child: SingleChildScrollView(
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       ClipRRect(
-                        //borderRadius: BorderRadius.circular(4),
                         child: Container(
-                          height: MediaQuery.of(context).size.height * 0.72,
+                         height: MediaQuery.of(context).size.height * 0.8,
                           decoration: BoxDecoration(
                             border: Border.all(
                               color: Colors.grey.withOpacity(0.5),
                             ),
                           ),
                           child: ClipRRect(
-                            //borderRadius: BorderRadius.circular(4.0),
-                            // child: VideoPlayer(_controller!),
                             child: _controller != null &&
                                     _controller!.value.isInitialized
                                 ? VideoPlayer(_controller!)

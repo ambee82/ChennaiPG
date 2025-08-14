@@ -177,40 +177,21 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                   style: AppTextStyles.subscriptionTitle,
                   children: [
                     TextSpan(
-                      text: ' Plans',
-                          style: GoogleFonts.nunito(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20.px,
-                        color: AppColors.secondary_color,
-                      )
-                    ),
+                        text: ' Plans',
+                        style: GoogleFonts.nunito(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20.px,
+                          color: AppColors.secondary_color,
+                        )),
                   ],
                 ),
               ),
-              // SizedBox(height: 10),
-              // Text(
-              //      role == 2
-              //       ? ''
-              //       : role == 1
-              //           ? ''
-              //           : '',
-              //     textAlign: TextAlign.center,
-              //     style: AppTextStyles.subscriptionHeading),
-              // SizedBox(
-              //   height: 10,
-              // ),
-
-              // _tabMonthYear(isMonth),
-              //
-              //
-              //    SizedBox(
-              //   height: 10,
-              // ),
               SizedBox(height: 15),
 
               SizedBox(
-                height: MediaQuery.of(context).size.height * 0.7,
+                height: MediaQuery.of(context).size.height * 0.75,
                 child: PageView.builder(
+                  scrollDirection: Axis.horizontal,
                   controller: _pageController,
                   itemCount: planList.length,
                   onPageChanged: (int index) {
@@ -242,481 +223,308 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                       buttonColor = AppColors.secondary_color;
                       isClickable = true;
                     }
-                    return
-                        // Container(
-                        //   padding:
-                        //       EdgeInsets.symmetric(horizontal: 20, vertical: 30),
-                        //   decoration: BoxDecoration(
-                        //     borderRadius: BorderRadius.circular(12),
-                        //     border: Border.all(color: AppColors.secondary_color),
-                        //   ),
-                        //   child: Column(
-                        //     crossAxisAlignment: CrossAxisAlignment.center,
-                        //     children: [
-                        //       Row(
-                        //         mainAxisAlignment: MainAxisAlignment.center,
-                        //         children: [
-                        //           SvgPicture.network(
-                        //             height: 30,
-                        //             planList[index].image ?? '',
-                        //             fit: BoxFit.cover,
-                        //           ),
-                        //           SizedBox(width: 10),
-                        //           Text(
-                        //             "${planList[index].name}",
-                        //             style: AppTextStyles
-                        //                               .planName,
-                        //           ),
-                        //         ],
-                        //       ),
-                        //       SizedBox(height: 5),
-                        //       Text(
-                        //         '${planList[index].description}',
-                        //         textAlign: TextAlign.center,
-                        //         style:AppTextStyles
-                        //                               .subscriptionHeading,
-                        //       ),
-                        //       SizedBox(height: 5),
-                        //       //SizedBox(height: 10),
-                        //       Divider(),
-                        //       SizedBox(height: 5),
-                        //       Text(
-                        //         "₹ ${planList[index].price}",
-                        //         style: GoogleFonts.nunito(
-                        //           color: AppColors.secondary_color,
-                        //           fontSize: 30,
-                        //         ),
-                        //       ),
-                        //       SizedBox(height: 5),
-                        //       Divider(),
-                        //       SizedBox(height: 5),
-                        //       SizedBox(
-                        //         height: MediaQuery.of(context).size.height * 0.35,
-                        //         child: ListView(
-                        //           shrinkWrap: true,
-                        //           children: featureList
-                        //               .map((feature) => Padding(
-                        //                     padding: const EdgeInsets.symmetric(
-                        //                         vertical: 10),
-                        //                     child: Row(
-                        //                       children: [
-                        //                         // Image.asset(AppImages().checked),
-                        //                         // SizedBox(width: 10),
-                        //                         SizedBox(
-                        //                           width: MediaQuery.of(context)
-                        //                                   .size
-                        //                                   .width *
-                        //                               0.68,
-                        //                           child: Text(
-                        //                             feature,
-                        //                             overflow: TextOverflow.clip,
-                        //                             style: AppTextStyles.features
-                        //                           ),
-                        //                         ),
-                        //                       ],
-                        //                     ),
-                        //                   ))
-                        //               .toList(),
-                        //         ),
-                        //       ),
-                        //       SizedBox(
-                        //         height: 5,
-                        //       ),
-                        //       Row(
-                        //         mainAxisAlignment:
-                        //            isActive
-                        //                 ? MainAxisAlignment.spaceBetween
-                        //                 : MainAxisAlignment.center,
-                        //         children: [
-                        //           if(isActive  && isLogggedin)
-                        //           Expanded(
-                        //             child: InkWell(
-                        //               onTap:()=>   Get.to(
-                        //                     AddOnScreen(),
-                        //                     transition: Transition
-                        //                         .rightToLeft, // Choose from various transition options
-                        //                     duration: Duration(milliseconds: 500),
-                        //                   ) ,
-                        //               child: Container(
-                        //                   height: 50,
-                        //                   width: 150,
-                        //                   padding: EdgeInsets.symmetric(
-                        //                       horizontal: 15, vertical: 12),
-                        //                   decoration: BoxDecoration(
-                        //                     color: AppColors.primary_color,
-                        //                     borderRadius: BorderRadius.circular(12),
-                        //                   ),
-                        //                   child: Center(
-                        //                       child:Text(
-                        //                               'Add-ons',
-                        //                               style: GoogleFonts.nunito(
-                        //                                   color: Colors.white,
-                        //                                   fontSize: 16),
-                        //                             )),
-                        //                 ),
-                        //             ),
-                        //           ),
-                        //          SizedBox(width: 10,),
-                        //           Expanded(
-                        //             child: InkWell(
-                        //               onTap: isClickable
-                        //                   ? () {
-                        //                       if (isLogggedin) {
-                        //                         setState(() {
-                        //                           isLoading = true;
-                        //                         });
-                        //                         var options = {
-                        //                           'key':
-                        //                               'rzp_test_ZkLOvWs7XmF5xN', // Replace with your Razorpay Key ID
-                        //                           'amount': int.parse(
-                        //                                   "${planList[index].price}") *
-                        //                               100, // Convert to paisa
-                        //                           'currency': 'INR',
-                        //                           'name': userDetails!
-                        //                                   .userDetails.firstName +
-                        //                               " " +
-                        //                               userDetails!
-                        //                                   .userDetails.lastName,
-                        //                           'description':
-                        //                               'Subscription Payment for ${planList[index].name}',
-                        //                           'prefill': {
-                        //                             'contact': userDetails!
-                        //                                 .userDetails.mobileNo,
-                        //                             'email':
-                        //                                 userDetails!.userDetails.email
-                        //                           },
-                        //                         };
-                        //                         lastSelectedPlanName =
-                        //                             planList[index].id;
-                        //                         _razorpay.open(options);
-                        //                       } else {
-                        //                         Get.to(
-                        //                           LoginSignup(),
-                        //                           transition: Transition
-                        //                               .rightToLeft, // Choose from various transition options
-                        //                           duration:
-                        //                               Duration(milliseconds: 500),
-                        //                         );
-                        //                       }
-                        //                       // SnackBarUtils.showSuccessSnackBar(
-                        //                       //     context, "New purchase has been done!");
-                        //                     }
-                        //                   : null,
-                        //               child: Container(
-                        //                 height: 50,
-                        //                 width: 150,
-                        //                 padding: EdgeInsets.symmetric(
-                        //                     horizontal: 15, vertical: 12),
-                        //                 decoration: BoxDecoration(
-                        //                   color: buttonColor,
-                        //                   borderRadius: BorderRadius.circular(12),
-                        //                 ),
-                        //                 child: Center(
-                        //                     child: isLoading
-                        //                         ? CircularProgressIndicator()
-                        //                         : Text(
-                        //                             buttonText,
-                        //                             style: GoogleFonts.nunito(
-                        //                                 color: Colors.white,
-                        //                                 fontSize: 16),
-                        //                           )),
-                        //               ),
-                        //             ),
-                        //           ),
-                        //         ],
-                        //       )
-                        //     ],
-                        //   ),
-                        // );
-
-                        Container(
-                      height: MediaQuery.of(context).size.height,
-                      margin:
-                          EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                      padding: EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          // alignment: Alignment.bottomLeft,
-                          colorFilter: ColorFilter.mode(
-                            Colors.white.withOpacity(
-                                0.3), // Adjust opacity to make it lighter
-                            BlendMode.srcATop,
+                    return SingleChildScrollView(
+                      scrollDirection: Axis.vertical,
+                      child: Container(
+                        height: MediaQuery.of(context).size.height,
+                        margin:
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                        padding: EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            // alignment: Alignment.bottomLeft,
+                            colorFilter: ColorFilter.mode(
+                              Colors.white.withOpacity(
+                                  0.3), // Adjust opacity to make it lighter
+                              BlendMode.srcATop,
+                            ),
+                            image: AssetImage(
+                              planList[index].name == 'Basic'
+                                  ? "assets/SP_Basic_BG.png"
+                                  : planList[index].name == 'Plus'
+                                      ? "assets/SP_Plus_BG.png"
+                                      : "assets/SP_Premium_BG.png",
+                            ),
+                            fit: BoxFit.cover,
                           ),
-                          image: AssetImage(
-                            planList[index].name == 'Basic'
-                                ? "assets/SP_Basic_BG.png"
-                                : planList[index].name == 'Plus'
-                                    ? "assets/SP_Plus_BG.png"
-                                    : "assets/SP_Premium_BG.png",
-                          ),
-                          fit: BoxFit.cover,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                              color: planList[index].name == 'Basic'
+                                  ? Color(0XFFEBAA77)
+                                  : planList[index].name == 'Plus'
+                                      ? Color(0XFFD5D4D4)
+                                      : Color(0XFFF0E37F),
+                              width: 2),
+                          gradient: planList[index].name == 'Basic'
+                              ? LinearGradient(
+                                  colors: [
+                                      Color(0XFFFFFFFF),
+                                      Color(0XFFFFE2CB)
+                                    ],
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter)
+                              : planList[index].name == 'Plus'
+                                  ? LinearGradient(
+                                      colors: [
+                                          Color(0XFFFFFFFF),
+                                          Color(0XFFE1E1E1)
+                                        ],
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter)
+                                  : LinearGradient(
+                                      colors: [
+                                          Color(0XFFFFFFFF),
+                                          Color(0XFFFFF7C3)
+                                        ],
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.orangeAccent.withOpacity(0.1),
+                              blurRadius: 8,
+                              offset: Offset(0, 4),
+                            ),
+                          ],
                         ),
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                            color: planList[index].name == 'Basic'
-                                ? Color(0XFFEBAA77)
-                                : planList[index].name == 'Plus'
-                                    ? Color(0XFFD5D4D4)
-                                    : Color(0XFFF0E37F),
-                            width: 2),
-                        gradient: planList[index].name == 'Basic'
-                            ? LinearGradient(
-                                colors: [Color(0XFFFFFFFF), Color(0XFFFFE2CB)],
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter)
-                            : planList[index].name == 'Plus'
-                                ? LinearGradient(
-                                    colors: [
-                                        Color(0XFFFFFFFF),
-                                        Color(0XFFE1E1E1)
-                                      ],
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter)
-                                : LinearGradient(
-                                    colors: [
-                                        Color(0XFFFFFFFF),
-                                        Color(0XFFFFF7C3)
-                                      ],
-                                    begin: Alignment.topCenter,
-                                    end: Alignment.bottomCenter),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.orangeAccent.withOpacity(0.1),
-                            blurRadius: 8,
-                            offset: Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.spaceAround,
-                        mainAxisSize: MainAxisSize.max,
-                        children: [
-                          // Top Avatar + Title
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.all(6),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    //shape: BoxShape.circle,
-                                    color: Color(0XFFE3E9FF),
-                                    border: Border.all(
-                                      color: AppColors.secondary_color,
-                                    )),
-                                child: SvgPicture.asset(
-                                  role == 2
-                                      ? 'assets/Subscription Plan - tenant icon.svg'
-                                      : 'assets/plan.svg',
-                                  height: 50,
-                                  width: 30,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          mainAxisSize: MainAxisSize.max,
+                          children: [
+                            // Top Avatar + Title
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Container(
+                                  padding: EdgeInsets.all(6),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(8),
+                                      //shape: BoxShape.circle,
+                                      color: Color(0XFFE3E9FF),
+                                      border: Border.all(
+                                        color: AppColors.secondary_color,
+                                      )),
+                                  child: SvgPicture.asset(
+                                    role == 2
+                                        ? 'assets/Subscription Plan - tenant icon.svg'
+                                        : 'assets/plan.svg',
+                                    height: 50,
+                                    width: 30,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                planList[index].name ?? '',
-                                style: TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppColors.secondary_color,
+                                Text(
+                                  planList[index].name ?? '',
+                                  style: TextStyle(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.secondary_color,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width * 0.1),
-                            ],
-                          ),
-                          // SizedBox(height: 10),
-
-                          // Center Illustration
-                          Image.asset(
-                            planList[index].name == 'Basic'
-                                ? 'assets/Subcription plan_Basic.png'
-                                : planList[index].name == 'Plus'
-                                    ? 'assets/Subcription plan_Plus.png'
-                                    : 'assets/Subcription plan_Premium (1).png', // replace with actual image URL
-                            height: 175,
-                            width: planList[index].name == 'Premium' ? 220 : 175,
-                            //fit: BoxFit.fill,
-                          ),
-
-                          //SizedBox(height: 12),
-
-                          // Price Tag
-                          Container(
-                            padding:
-                                EdgeInsets.all(2), // Thickness of the border
-                            decoration: BoxDecoration(
-                              gradient: SweepGradient(
-                                colors: [
-                                  Color(0XFF1821C4),
-                                  Color(0XFF18A2C4),
-                                  Color(0XFFFFE62C),
-                                  Color(0XFFFFA96F),
-                                  Color(0XFF1821C4)
-                                ],
-                                tileMode: TileMode.mirror,
-                              ),
-                              borderRadius: BorderRadius.circular(10),
+                                SizedBox(
+                                    width: MediaQuery.of(context).size.width *
+                                        0.1),
+                              ],
                             ),
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 8),
+                            // SizedBox(height: 10),
+
+                            // Center Illustration
+                            Image.asset(
+                              planList[index].name == 'Basic'
+                                  ? 'assets/Subcription plan_Basic.png'
+                                  : planList[index].name == 'Plus'
+                                      ? 'assets/Subcription plan_Plus.png'
+                                      : 'assets/Subcription plan_Premium (1).png', // replace with actual image URL
+                              height: 175,
+                              width:
+                                  planList[index].name == 'Premium' ? 220 : 175,
+                              //fit: BoxFit.fill,
+                            ),
+
+                            //SizedBox(height: 12),
+
+                            // Price Tag
+                            Container(
+                              padding:
+                                  EdgeInsets.all(2), // Thickness of the border
                               decoration: BoxDecoration(
-                                color: Colors.white, // Inner background color
-                                borderRadius: BorderRadius.circular(
-                                    8), // Slightly smaller radius
+                                gradient: SweepGradient(
+                                  colors: [
+                                    Color(0XFF1821C4),
+                                    Color(0XFF18A2C4),
+                                    Color(0XFFFFE62C),
+                                    Color(0XFFFFA96F),
+                                    Color(0XFF1821C4)
+                                  ],
+                                  tileMode: TileMode.mirror,
+                                ),
+                                borderRadius: BorderRadius.circular(10),
                               ),
-                              child: Text(
-                                planList[index].price == '0'
-                                    ? 'Free Plan'
-                                    : '₹ ${planList[index].price}/Month',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.deepPurple,
-                                  fontWeight: FontWeight.bold,
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 8),
+                                decoration: BoxDecoration(
+                                  color: Colors.white, // Inner background color
+                                  borderRadius: BorderRadius.circular(
+                                      8), // Slightly smaller radius
+                                ),
+                                child: Text(
+                                  planList[index].price == '0'
+                                      ? 'Free Plan'
+                                      : '₹ ${planList[index].price}/Month',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.deepPurple,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
 
-                          //SizedBox(height: 12),
+                            //SizedBox(height: 12),
 
-                          // Feature List with Icons
-                          Column(
-                            children: featureList.map((feature) {
-                              // bool isIncluded = !feature.toLowerCase().contains("not included");
-                              return Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(vertical: 6),
-                                child: Row(
-                                  children: [
-                                    Image.network(
-                                      feature.image!,
-                                      height: 23,
-                                      width: 23,
-                                    ),
-                                    SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        feature.text!,
-                                        style: TextStyle(
-                                            fontSize: 14,
-                                            fontWeight: FontWeight.bold),
+                            // Feature List with Icons
+                            Column(
+                              children: featureList.map((feature) {
+                                // bool isIncluded = !feature.toLowerCase().contains("not included");
+                                final text = (feature.text ?? '')
+                                    .replaceAll('\u00A0',
+                                        ' ') // convert NBSP to normal space
+                                    .trim();
+                                final showIcon =
+                                    text.toLowerCase() != 'add-ons:';
+                                return Padding(
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 6),
+                                  child: Row(
+                                    children: [
+                                      if (showIcon &&
+                                          (feature.image?.isNotEmpty ??
+                                              false)) ...[
+                                        Image.network(feature.image!,
+                                            height: 23, width: 23),
+                                        const SizedBox(width: 8),
+                                      ],
+                                      Expanded(
+                                        child: Text(
+                                          text!,
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                            Row(
+                              mainAxisAlignment: isActive
+                                  ? MainAxisAlignment.spaceBetween
+                                  : MainAxisAlignment.center,
+                              children: [
+                                if (isActive && isLogggedin)
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () => Get.to(
+                                        AddOnScreen(
+                                            propertyId: 0,
+                                            pgCount: 0,
+                                            isPgPaymentCheck: true,
+                                            pgTotalCount: 0),
+                                        transition: Transition
+                                            .rightToLeft, // Choose from various transition options
+                                        duration: Duration(milliseconds: 500),
+                                      ),
+                                      child: Container(
+                                        height: 50,
+                                        width: 150,
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 15, vertical: 12),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.secondary_color,
+                                          borderRadius:
+                                              BorderRadius.circular(12),
+                                        ),
+                                        child: Center(
+                                            child: Text(
+                                          'Add-ons',
+                                          style: GoogleFonts.nunito(
+                                              color: Colors.white,
+                                              fontSize: 16),
+                                        )),
                                       ),
                                     ),
-                                  ],
+                                  ),
+                                SizedBox(
+                                  width: 10,
                                 ),
-                              );
-                            }).toList(),
-                          ),
-
-                          //SizedBox(height: 20),
-
-                          // Start Plan Button
-                          Row(
-                            mainAxisAlignment: isActive
-                                ? MainAxisAlignment.spaceBetween
-                                : MainAxisAlignment.center,
-                            children: [
-                              if (isActive && isLogggedin)
                                 Expanded(
                                   child: InkWell(
-                                    onTap: () => Get.to(
-                                      AddOnScreen(propertyId: 0,),
-                                      transition: Transition
-                                          .rightToLeft, // Choose from various transition options
-                                      duration: Duration(milliseconds: 500),
-                                    ),
+                                    onTap: isClickable
+                                        ? () {
+                                            if (isLogggedin) {
+                                              setState(() {
+                                                isLoading = true;
+                                              });
+                                              var options = {
+                                                'key':
+                                                    'rzp_test_ZkLOvWs7XmF5xN', // Replace with your Razorpay Key ID
+                                                'amount': int.parse(
+                                                        "${planList[index].price}") *
+                                                    100, // Convert to paisa
+                                                'currency': 'INR',
+                                                'name': userDetails!
+                                                        .userDetails.firstName +
+                                                    " " +
+                                                    userDetails!
+                                                        .userDetails.lastName,
+                                                'description':
+                                                    'Subscription Payment for ${planList[index].name}',
+                                                'prefill': {
+                                                  'contact': userDetails!
+                                                      .userDetails.mobileNo,
+                                                  'email': userDetails!
+                                                      .userDetails.email
+                                                },
+                                              };
+                                              lastSelectedPlanName =
+                                                  planList[index].id;
+                                              _razorpay.open(options);
+                                            } else {
+                                              Get.to(
+                                                LoginSignup(),
+                                                transition: Transition
+                                                    .rightToLeft, // Choose from various transition options
+                                                duration:
+                                                    Duration(milliseconds: 500),
+                                              );
+                                            }
+                                          }
+                                        : null,
                                     child: Container(
                                       height: 50,
                                       width: 150,
                                       padding: EdgeInsets.symmetric(
                                           horizontal: 15, vertical: 12),
                                       decoration: BoxDecoration(
-                                        color: AppColors.secondary_color,
+                                        color: buttonColor,
                                         borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Center(
-                                          child: Text(
-                                        'Add-ons',
-                                        style: GoogleFonts.nunito(
-                                            color: Colors.white, fontSize: 16),
-                                      )),
+                                          child: isLoading
+                                              ? CircularProgressIndicator()
+                                              : Text(
+                                                  buttonText,
+                                                  style: GoogleFonts.nunito(
+                                                      color: Colors.white,
+                                                      fontSize: 16),
+                                                )),
                                     ),
                                   ),
                                 ),
-                              SizedBox(
-                                width: 10,
-                              ),
-                              Expanded(
-                                child: InkWell(
-                                  onTap: isClickable
-                                      ? () {
-                                          if (isLogggedin) {
-                                            setState(() {
-                                              isLoading = true;
-                                            });
-                                            var options = {
-                                              'key':
-                                                  'rzp_test_ZkLOvWs7XmF5xN', // Replace with your Razorpay Key ID
-                                              'amount': int.parse(
-                                                      "${planList[index].price}") *
-                                                  100, // Convert to paisa
-                                              'currency': 'INR',
-                                              'name': userDetails!
-                                                      .userDetails.firstName +
-                                                  " " +
-                                                  userDetails!
-                                                      .userDetails.lastName,
-                                              'description':
-                                                  'Subscription Payment for ${planList[index].name}',
-                                              'prefill': {
-                                                'contact': userDetails!
-                                                    .userDetails.mobileNo,
-                                                'email': userDetails!
-                                                    .userDetails.email
-                                              },
-                                            };
-                                            lastSelectedPlanName =
-                                                planList[index].id;
-                                            _razorpay.open(options);
-                                          } else {
-                                            Get.to(
-                                              LoginSignup(),
-                                              transition: Transition
-                                                  .rightToLeft, // Choose from various transition options
-                                              duration:
-                                                  Duration(milliseconds: 500),
-                                            );
-                                          }
-                                          // SnackBarUtils.showSuccessSnackBar(
-                                          //     context, "New purchase has been done!");
-                                        }
-                                      : null,
-                                  child: Container(
-                                    height: 50,
-                                    width: 150,
-                                    padding: EdgeInsets.symmetric(
-                                        horizontal: 15, vertical: 12),
-                                    decoration: BoxDecoration(
-                                      color: buttonColor,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Center(
-                                        child: isLoading
-                                            ? CircularProgressIndicator()
-                                            : Text(
-                                                buttonText,
-                                                style: GoogleFonts.nunito(
-                                                    color: Colors.white,
-                                                    fontSize: 16),
-                                              )),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          )
-                        ],
+                              ],
+                            )
+                          ],
+                        ),
                       ),
                     );
                   },
@@ -914,12 +722,12 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
         paymentId, durationType, duration, planName, context);
     Logger().d(result);
     if (result["status"] == "success") {
-     // SnackBarUtils.showSuccessSnackBar(context, result["message"]);
+      // SnackBarUtils.showSuccessSnackBar(context, result["message"]);
       Logger().d(userDetails!.roleDetails.role);
       setState(() {
         isLoading = false;
       });
-        modals.showbottomModal(
+      modals.showbottomModal(
         title: "Payment Successful!",
         imagePath: "assets/addonSuccess.png",
         message: "Your transaction is completed successfully",
@@ -937,7 +745,6 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                     isOwner: role == 1 ? true : false));
               },
             ),
-            
             transition: Transition.rightToLeft,
             duration: Duration(milliseconds: 500),
           );
@@ -981,17 +788,17 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
       //     Get.back();
       //   },
       // );
-            modals.showbottomModal(
-      title: "Payment Failed",
-      imagePath: "assets/addon_paymentfailed.png",
-      message:
-          "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
-      buttonText: "Retry",
-      role: role,
-      onButtonPressed: () {
-         Get.back();
-      },
-    );
+      modals.showbottomModal(
+        title: "Payment Failed",
+        imagePath: "assets/addon_paymentfailed.png",
+        message:
+            "The payment could not be completed\nThis may be due to a bank decline or an issue with the selected payment method.",
+        buttonText: "Retry",
+        role: role,
+        onButtonPressed: () {
+          Get.back();
+        },
+      );
 
       setState(() {
         loadingStates.clear();

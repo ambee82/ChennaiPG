@@ -609,6 +609,9 @@ class PayingGest {
     // required this.addpropertyimage,
     required this.resubmitInfoList,
     this.reason
+    ,required this.pgCount,
+    required this.pgTotalCount,
+    required this.isPGPaymentCheck
   });
 
   final int? id;
@@ -636,7 +639,8 @@ class PayingGest {
   // final List<Addpropertyimage> addpropertyimage;
   List<ResubmitInfo>? resubmitInfoList;
   String? reason;
-
+  final int pgCount,pgTotalCount;
+  final bool isPGPaymentCheck;
   factory PayingGest.fromJson(Map<String, dynamic> json) {
     return PayingGest(
       id: json["id"],
@@ -678,7 +682,10 @@ class PayingGest {
       resubmitInfoList: json["adminquery"] == null
           ? []
           : List<ResubmitInfo>.from(
-              json["adminquery"]!.map((x) => ResubmitInfo.fromJson(x))),
+              json["adminquery"]!.map((x) => ResubmitInfo.fromJson(x)),),
+      pgCount: json["pg_bed_count"] ?? 0,
+      pgTotalCount: json["pg_bed_rooms"] ?? 0,
+      isPGPaymentCheck: json["pg_payment_check"] ?? true
     );
   }
 }

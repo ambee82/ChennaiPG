@@ -99,6 +99,8 @@ dependencies:
   flutter_inappwebview: ^6.1.5
   dropdown_search: ^6.0.2
   dropdown_button2: ^2.3.9
+  chewie: ^1.12.1
+  
 
 dev_dependencies:
   flutter_test:

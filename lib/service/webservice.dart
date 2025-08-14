@@ -1624,7 +1624,15 @@ class WebService {
           'type': responseData['type'] ?? '',
           'message': responseData['message'] ?? '',
         };
-      } else {
+      } else if (response.statusCode == 400) {
+        SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
+        return {
+          'status': response.statusCode,
+          'type': responseData['type'] ?? '',
+        };
+      }
+
+      else {
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
         return {
           'status': response.statusCode,
@@ -3586,7 +3594,7 @@ class WebService {
         headers: headers,
       );
 
-      Logger().i(response);
+      Logger().i(response.body);
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);

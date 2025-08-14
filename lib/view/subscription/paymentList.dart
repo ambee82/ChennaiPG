@@ -454,7 +454,7 @@ class _PaymentListState extends State<PaymentList> {
                                   child: InkWell(
                                     onTap: () {
                                       Get.to(
-                                        AddOnScreen(propertyId: 0,),
+                                        AddOnScreen(propertyId: 0,pgCount: 0,isPgPaymentCheck: true,pgTotalCount:0),
                                         transition: Transition
                                             .rightToLeft, // Choose from various transition options
                                         duration: Duration(milliseconds: 500),
