@@ -4221,17 +4221,17 @@ class NewReviewContainer extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 12),
-          Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: Text(
-              review,
-              textAlign: TextAlign.left,
-              style: GoogleFonts.nunito(
-                color: Colors.black87,
-              ),
-            ),
-          ),
+          // const SizedBox(height: 12),
+          // Padding(
+          //   padding: const EdgeInsets.only(left: 8),
+          //   child: Text(
+          //     review,
+          //     textAlign: TextAlign.left,
+          //     style: GoogleFonts.nunito(
+          //       color: Colors.black87,
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

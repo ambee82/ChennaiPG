@@ -387,37 +387,37 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                   }),
                 ),
               ),
-              SizedBox(height: 12),
-                          reviewText != ""
-    ?
-              Text('Comments',
-                 // textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-    fontSize: 18,
-    color: Colors.black,
-    fontWeight: FontWeight.w700,
-  )):SizedBox.shrink(),
-              SizedBox(height: MediaQuery.sizeOf(context).height * 0.010),
+  //             SizedBox(height: 12),
+  //                         reviewText != ""
+  //   ?
+  //             Text('Comments',
+  //                // textScaleFactor: 1.2,
+  //                 style: GoogleFonts.nunito(
+  //   fontSize: 18,
+  //   color: Colors.black,
+  //   fontWeight: FontWeight.w700,
+  // )):SizedBox.shrink(),
+  //             SizedBox(height: MediaQuery.sizeOf(context).height * 0.010),
          
-              /// Review text container
-             reviewText != ""
-    ?
-              Container(
-                padding: EdgeInsets.symmetric(
-                    horizontal: widthPadding * 0.04,
-                    vertical: heightPadding * 0.02),
-                width: MediaQuery.of(context).size.width,
-                decoration: BoxDecoration(
-                  color: Colors.grey.shade200,
-                  borderRadius: BorderRadius.circular(12.0),
-                ),
-                child: Text(
-                  reviewText!,
-                  textScaleFactor: 1.2,
-                  style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w400, color: Colors.black),
-                ),
-              ):SizedBox.shrink(),
+  //             /// Review text container
+  //            reviewText != ""
+  //   ?
+  //             Container(
+  //               padding: EdgeInsets.symmetric(
+  //                   horizontal: widthPadding * 0.04,
+  //                   vertical: heightPadding * 0.02),
+  //               width: MediaQuery.of(context).size.width,
+  //               decoration: BoxDecoration(
+  //                 color: Colors.grey.shade200,
+  //                 borderRadius: BorderRadius.circular(12.0),
+  //               ),
+  //               child: Text(
+  //                 reviewText!,
+  //                 textScaleFactor: 1.2,
+  //                 style: GoogleFonts.nunito(
+  //                     fontWeight: FontWeight.w400, color: Colors.black),
+  //               ),
+  //             ):SizedBox.shrink(),
             ],
           ),
         ),

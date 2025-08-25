@@ -1271,58 +1271,58 @@ class _PostRatingsState extends State<PostRatings> {
                   //     height: heightPadding * 0.01,
                   //   ),
                   // ),
-                  Visibility(
-                    visible: _showSubCategoriesList,
-                    child: SizedBox(
-                      height: 18,
-                      child: Center(
-                        child: Divider(),
-                      ),
-                    ),
-                  ),
+                  // Visibility(
+                  //   visible: _showSubCategoriesList,
+                  //   child: SizedBox(
+                  //     height: 18,
+                  //     child: Center(
+                  //       child: Divider(),
+                  //     ),
+                  //   ),
+                  // ),
                   SizedBox(
                     height: 10,
                   ),
-                  Visibility(
-                    visible: _showSubCategoriesList,
-                    child: Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(' Comments (if any)',
-                          style: AppTextStyles.heading18BlackBold),
-                    ),
-                  ),
-                  Visibility(
-                    visible: _showSubCategoriesList,
-                    child: SizedBox(
-                      height: heightPadding * 0.010,
-                    ),
-                  ),
-                  Visibility(
-                    visible: _showSubCategoriesList,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          width: 0.75,
-                          color: Colors.grey.withOpacity(0.75),
-                        ),
-                      ),
-                      child: TextFormField(
-                        textInputAction: TextInputAction.done,
-                        controller: _commentController,
-                        maxLines: 4,
-                        decoration: InputDecoration(
-                          hintText: 'Type comment',
-                          fillColor: Colors.white,
-                          filled: true,
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: BorderSide.none,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
+                  // Visibility(
+                  //   visible: _showSubCategoriesList,
+                  //   child: Align(
+                  //     alignment: Alignment.centerLeft,
+                  //     child: Text(' Comments (if any)',
+                  //         style: AppTextStyles.heading18BlackBold),
+                  //   ),
+                  // ),
+                  // Visibility(
+                  //   visible: _showSubCategoriesList,
+                  //   child: SizedBox(
+                  //     height: heightPadding * 0.010,
+                  //   ),
+                  // ),
+                  // Visibility(
+                  //   visible: _showSubCategoriesList,
+                  //   child: Container(
+                  //     decoration: BoxDecoration(
+                  //       borderRadius: BorderRadius.circular(12),
+                  //       border: Border.all(
+                  //         width: 0.75,
+                  //         color: Colors.grey.withOpacity(0.75),
+                  //       ),
+                  //     ),
+                  //     child: TextFormField(
+                  //       textInputAction: TextInputAction.done,
+                  //       controller: _commentController,
+                  //       maxLines: 4,
+                  //       decoration: InputDecoration(
+                  //         hintText: 'Type comment',
+                  //         fillColor: Colors.white,
+                  //         filled: true,
+                  //         border: OutlineInputBorder(
+                  //           borderRadius: BorderRadius.circular(12),
+                  //           borderSide: BorderSide.none,
+                  //         ),
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
                   SizedBox(
                     height: heightPadding * 0.020,
                   ),

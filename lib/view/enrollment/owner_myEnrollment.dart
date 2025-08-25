@@ -1849,12 +1849,19 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         if (value == 200) {
           _enrollmentFuture = getEnrollmentLists(2, currentindex);
 
-          // Navigator.pushReplacement(
-          //     context,
-          //     MaterialPageRoute(
-          //         builder: (context) => OwnerMyEnrollments(
-          //               isBottomMenu: false,
-          //             )));
+        showModalBottomSheet(
+                                                                    enableDrag:
+                                                                        false,
+                                                                    context:
+                                                                        context,
+                                                                    builder:
+                                                                        (context) =>
+                                                                            SubmittedModel(
+                                                                      type: 3,
+                                                                      tabIndex:
+                                                                          0,
+                                                                    ),
+                                                                  );
         }
       });
     else
@@ -2237,6 +2244,110 @@ class RemoveVerificationModal extends StatelessWidget {
             ),
           )
         ],
+      ),
+    );
+  }
+}
+
+class SubmittedModel extends StatefulWidget {
+  final int type;
+  final int tabIndex;
+
+  const SubmittedModel({
+    super.key,
+    required this.type,
+    required this.tabIndex,
+  });
+
+  @override
+  State<SubmittedModel> createState() => _SubmittedModelState();
+}
+
+class _SubmittedModelState extends State<SubmittedModel> {
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    print('typessssssss=>${widget.type}');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: Colors.white,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              height: 5.59,
+            ),
+            Container(
+              width: 54,
+              height: 10,
+              decoration: BoxDecoration(
+                  color: AppColors.textfield_color,
+                  border: Border(),
+                  borderRadius: BorderRadius.circular(25)),
+            ),
+            SizedBox(
+              height: 30,
+            ),
+            Image.asset(
+              'assets/sampleUse/submit.png',
+              height: 200,
+              width: 200,
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            Text(
+                widget.type == 0
+                    ? 'Tenancy Request Accepted'
+                    : widget.type == 1
+                    ?'Tenancy Request Rejected.'
+                    : 'Query Sent Successfully',
+                style: AppTextStyles.submissionMessage),
+            SizedBox(
+              height: 10,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                // Text('Note :',
+                //     style: GoogleFonts.nunito(
+                //         fontWeight: FontWeight.w400,
+                //         fontSize: 14.px,
+                //         color: Colors.red)),
+                Container(
+                  width: MediaQuery.of(context).size.width * 0.75,
+                  child: Text(
+                      widget.type == 0
+                          ? "You’ve successfully accepted the tenant’s request. Their phone number is now visible to you, and your contact details have been shared with them as well."
+                          : widget.type == 1
+                          ?"Check 'My Verifications' to manage pending verifications."
+                          :"Your message has been shared with the other party. You’ll be notified when they respond.",
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.paragraph14Black),
+                ),
+              ],
+            ),
+            SizedBox(
+              height: 15,
+            ),
+            CustomButtons(
+                title: "Got it",
+                buttonTypeOutline: false,
+                borderPriColor: false,
+                onPress: () {
+                  Navigator.pop(context);
+                },
+                buttonfullwidth: false),
+            SizedBox(
+              height: 25,
+            ),
+          ],
+        ),
       ),
     );
   }

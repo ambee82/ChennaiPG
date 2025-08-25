@@ -394,12 +394,12 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                         : "",
                     propertyAddress:
                         "${pgItem.location!.area ?? ""},${pgItem.location!.city ?? ""}",
-                    propertyShortName: pgItem.propertyName!,
-                    expectedRent: pgItem.foodCategory!,
-                    userRatedCount: pgItem.userCount!,
-                    userRating: pgItem.overallRating!,
+                    propertyShortName: pgItem.propertyName ?? "",
+                    expectedRent: pgItem.foodCategory ?? "",
+                    userRatedCount: pgItem.userCount ?? 0,
+                    userRating: pgItem.overallRating ?? 0.0,
                     isEnrolled: pgItem.isEnrolled,
-                    propertyCategory: propertyType),
+                    propertyCategory: propertyType ?? ""),
               )
             : Center(
                 child: Text(

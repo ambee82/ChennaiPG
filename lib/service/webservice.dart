@@ -1631,6 +1631,13 @@ class WebService {
           'type': responseData['type'] ?? '',
         };
       }
+      else if (response.statusCode == 202) {
+        SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
+        return {
+          'status': 202,
+          'type': responseData['type'] ?? '',
+        };
+      }
 
       else {
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');

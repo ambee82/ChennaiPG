@@ -1239,7 +1239,17 @@ class _OwnerVerficationListState extends State<OwnerVerficationList>
                                                 reason,
                                                 tabIndex,
                                               );
-                                              if (status == 200) {}
+                                              if (status == 200) {
+                                                 showModalBottomSheet(
+                                                enableDrag: false,
+                                                context: context,
+                                                builder: (context) =>
+                                                    SubmittedModel(
+                                                  type: 2,
+                                                  tabIndex: tabIndex,
+                                                ),
+                                              );
+                                              }
                                             }
                                           } else {
                                             // Show max limit dialog first
@@ -3374,7 +3384,9 @@ class _SubmittedModelState extends State<SubmittedModel> {
             Text(
                 widget.type == 0
                     ? 'Tenancy Request Accepted'
-                    : 'Tenancy Request Rejected.',
+                    : widget.type == 1
+                    ?'Tenancy Request Rejected.'
+                    : 'Query Sent Successfully',
                 style: AppTextStyles.submissionMessage),
             SizedBox(
               height: 10,
@@ -3392,7 +3404,9 @@ class _SubmittedModelState extends State<SubmittedModel> {
                   child: Text(
                       widget.type == 0
                           ? "You’ve successfully accepted the tenant’s request. Their phone number is now visible to you, and your contact details have been shared with them as well."
-                          : "Check 'My Verifications' to manage pending verifications.",
+                          : widget.type == 1
+                          ?"Check 'My Verifications' to manage pending verifications."
+                          :"Your message has been shared with the other party. You’ll be notified when they respond.",
                       textAlign: TextAlign.center,
                       style: AppTextStyles.paragraph14Black),
                 ),
