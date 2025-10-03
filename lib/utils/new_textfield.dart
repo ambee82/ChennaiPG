@@ -100,34 +100,33 @@ class _InputTextFieldState extends State<InputTextField> {
               prefixIcon: widget.prefixIcon ?? null,
               prefixText: widget.prefix ? widget.prefixtext : null,
               suffixText: widget.surfixText ?? null,
-suffixIcon: (widget.units != null && widget.units!.length > 1)
-    ? DropdownButton<String>(
-        value: widget.selectedUnit,
-        onChanged: widget.onUnitChanged,
-        items: widget.units!
-            .map<DropdownMenuItem<String>>(
-              (String value) => DropdownMenuItem<String>(
-                value: value,
-                child: Text(value),
-              ),
-            )
-            .toList(),
-        underline: Container(), // Remove underline
-      )
-    : (widget.units != null && widget.units!.isNotEmpty)
-        ? Padding(
-            padding: const EdgeInsets.only(right: 8.0,top: 8),
-            child: Text(
-              widget.selectedUnit ?? '',
-              style: GoogleFonts.nunito(
-                fontSize: 15,
-                color: Colors.black,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          )
-        : null,
-
+              suffixIcon: (widget.units != null && widget.units!.length > 1)
+                  ? DropdownButton<String>(
+                      value: widget.selectedUnit,
+                      onChanged: widget.onUnitChanged,
+                      items: widget.units!
+                          .map<DropdownMenuItem<String>>(
+                            (String value) => DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(value),
+                            ),
+                          )
+                          .toList(),
+                      underline: Container(), // Remove underline
+                    )
+                  : (widget.units != null && widget.units!.isNotEmpty)
+                      ? Padding(
+                          padding: const EdgeInsets.only(right: 8.0, top: 8),
+                          child: Text(
+                            widget.selectedUnit ?? '',
+                            style: GoogleFonts.nunito(
+                              fontSize: 15,
+                              color: Colors.black,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        )
+                      : null,
 
               // hintStyle: GoogleFonts.nunito(
               //     color: Colors.grey, fontSize: 16, fontWeight: FontWeight.w500),
@@ -139,18 +138,19 @@ suffixIcon: (widget.units != null && widget.units!.length > 1)
               ),
               filled: true,
               fillColor: Colors.white,
-                                        border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-  ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(5),
+                borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(5),
+                borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(5),
+                borderSide:
+                    const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+              ),
             )),
       ),
     );

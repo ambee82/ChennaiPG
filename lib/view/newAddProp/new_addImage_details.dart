@@ -3,11 +3,9 @@ import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/modal/propertyModal.dart';
 import 'package:who_we/service/webservice.dart';
@@ -22,6 +20,7 @@ import '../../constants/colorconstants.dart';
 class NewAddImageDetails extends StatefulWidget {
   final bool? isresubmit;
   final int? propertyId;
+
   const NewAddImageDetails({super.key, this.isresubmit, this.propertyId});
 
   @override
@@ -40,8 +39,8 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
 
   bool isChecked = false;
 
-   List<String> allowedImageTypes = ['jpg', 'jpeg', 'png'];
- int maxFileSizeBytes = 1 * 1024 * 1024; // 5MB
+  List<String> allowedImageTypes = ['jpg', 'jpeg', 'png'];
+  int maxFileSizeBytes = 1 * 1024 * 1024; // 5MB
   @override
   void initState() {
     super.initState();
@@ -63,79 +62,45 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
       images.clear();
       panorama_images.clear();
     });
-    // var value = await WebService.propertyDetail(widget.propertyId!) ;
-    await Provider.of<PropertyProvider>(context, listen: false)
-        .fetchPropertyDetails(widget.propertyId!);
-    var value = Provider.of<PropertyProvider>(context, listen: false).property;
+    Future.microtask(
+      () async {
+        await Provider.of<PropertyProvider>(context, listen: false)
+            .fetchPropertyDetails(widget.propertyId!);
+        var value =
+            Provider.of<PropertyProvider>(context, listen: false).property;
 
-    if (value!.media.isNotEmpty) {
-      for (var mediaItem in value.media) {
-        // Assuming 'mediaItem' is of type 'Media' and has a 'url' field
-        String? imageUrl =
-            mediaItem.filePath; // Adjust this according to your Media class
-        File? imageFile = await WebService.downloadImageAsFile(imageUrl);
+        if (value!.media.isNotEmpty) {
+          for (var mediaItem in value.media) {
+            // Assuming 'mediaItem' is of type 'Media' and has a 'url' field
+            String? imageUrl =
+                mediaItem.filePath; // Adjust this according to your Media class
+            File? imageFile = await WebService.downloadImageAsFile(imageUrl);
 
-        if (imageFile != null) {
-          setState(() {
-            images.add(imageFile);
-          });
+            if (imageFile != null) {
+              setState(() {
+                images.add(imageFile);
+              });
+            }
+          }
         }
-      }
-    }
 
-    // Convert physically_challenged_images (panorama images) to File
-    if (value.image360.isNotEmpty) {
-      for (var panoramaItem in value.image360) {
-        // Assuming 'panoramaItem' is also of type 'Media' and has a 'url' field
-        String? panoramaUrl = panoramaItem
-            .filePath360; // Adjust this according to your Media class
-        File? panoramaFile = await WebService.downloadImageAsFile(panoramaUrl);
-        if (panoramaFile != null) {
-          setState(() {
-            panorama_images.add(panoramaFile);
-          });
+        // Convert physically_challenged_images (panorama images) to File
+        if (value.image360.isNotEmpty) {
+          for (var panoramaItem in value.image360) {
+            // Assuming 'panoramaItem' is also of type 'Media' and has a 'url' field
+            String? panoramaUrl = panoramaItem
+                .filePath360; // Adjust this according to your Media class
+            File? panoramaFile =
+                await WebService.downloadImageAsFile(panoramaUrl);
+            if (panoramaFile != null) {
+              setState(() {
+                panorama_images.add(panoramaFile);
+              });
+            }
+          }
         }
-      }
-    }
-    //  await WebService.propertyDetail(widget.propertyId!).then((value) async {
-
-    // print("getting object from the images==${value.media.toString()}");
-    // print("getting media details for panorama==>${value.image360.length}");
-
-    //    if (value.media.isNotEmpty) {
-    //   for (var mediaItem in value.media) {
-    //     // Assuming 'mediaItem' is of type 'Media' and has a 'url' field
-    //     String? imageUrl = mediaItem.filePath;  // Adjust this according to your Media class
-    //     if (imageUrl != null) {
-    //       File? imageFile = await WebService.downloadImageAsFile(imageUrl);
-
-    //       if (imageFile != null) {
-    //         setState(() {
-    //          images.add(imageFile);
-    //         });
-
-    //       }
-    //     }
-    //   }
-    // }
-
-    // // Convert physically_challenged_images (panorama images) to File
-    // if (value.image360.isNotEmpty) {
-    //   for (var panoramaItem in value.image360) {
-    //     // Assuming 'panoramaItem' is also of type 'Media' and has a 'url' field
-    //     String? panoramaUrl = panoramaItem.filePath360;  // Adjust this according to your Media class
-    //     if (panoramaUrl != null) {
-    //       File? panoramaFile = await  WebService.downloadImageAsFile(panoramaUrl);
-    //       if (panoramaFile != null) {
-    //         setState(() {
-    //         panorama_images.add(panoramaFile);
-    //         });
-
-    //       }
-    //     }
-    //   }
-    // }
-    //  });
+      },
+    );
   }
 
   Future<void> _getImage(ImageSource source) async {
@@ -150,50 +115,55 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
         //   setState(() {
         //     images.add(image);
         //   });
-         await _validateAndAddImage(pickedFile);
+        await _validateAndAddImage(pickedFile);
       }
     }
   }
 
-  Future<void> _validateAndAddImage(XFile pickedFile, {bool isPanorama = false}) async {
-  try {
-    // Check file type
-    final extension = pickedFile.path.split('.').last.toLowerCase();
-    if (!allowedImageTypes.contains(extension)) {
-      SnackBarUtils.showErrorSnackBar(context, "Only JPG, JPEG, and PNG files are allowed");
-      return;
-    }
-
-    // Check file size
-    final file = File(pickedFile.path);
-    final fileSize = await file.length();
-    if (fileSize > maxFileSizeBytes) {
-      SnackBarUtils.showErrorSnackBar(context, "Image size exceeds 5MB limit");
-      return;
-    }
-
-    // If all checks pass, add the image
-    if (isPanorama) {
-      if (panorama_images.length < 10) {
-        setState(() {
-          panorama_images.add(file);
-        });
-      } else {
-        SnackBarUtils.showErrorSnackBar(context, "Maximum 10 panorama images allowed");
+  Future<void> _validateAndAddImage(XFile pickedFile,
+      {bool isPanorama = false}) async {
+    try {
+      // Check file type
+      final extension = pickedFile.path.split('.').last.toLowerCase();
+      if (!allowedImageTypes.contains(extension)) {
+        SnackBarUtils.showErrorSnackBar(
+            context, "Only JPG, JPEG, and PNG files are allowed");
+        return;
       }
-    } else {
-      if (images.length < 10) {
-        setState(() {
-          images.add(file);
-        });
-      } else {
-        SnackBarUtils.showErrorSnackBar(context, "Maximum 10 images allowed");
+
+      // Check file size
+      final file = File(pickedFile.path);
+      final fileSize = await file.length();
+      if (fileSize > maxFileSizeBytes) {
+        SnackBarUtils.showErrorSnackBar(
+            context, "Image size exceeds 5MB limit");
+        return;
       }
+
+      // If all checks pass, add the image
+      if (isPanorama) {
+        if (panorama_images.length < 10) {
+          setState(() {
+            panorama_images.add(file);
+          });
+        } else {
+          SnackBarUtils.showErrorSnackBar(
+              context, "Maximum 10 panorama images allowed");
+        }
+      } else {
+        if (images.length < 10) {
+          setState(() {
+            images.add(file);
+          });
+        } else {
+          SnackBarUtils.showErrorSnackBar(context, "Maximum 10 images allowed");
+        }
+      }
+    } catch (e) {
+      SnackBarUtils.showErrorSnackBar(
+          context, "Error processing image: ${e.toString()}");
     }
-  } catch (e) {
-    SnackBarUtils.showErrorSnackBar(context, "Error processing image: ${e.toString()}");
   }
-}
 
   void _openImage(BuildContext context, int index) {
     showDialog(
@@ -247,19 +217,21 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
   // }
 
   Future<void> _getImagesFromCamera() async {
-  List<XFile>? pickedFiles = [];
-  XFile? pickedFile = await _picker.pickImage(source: ImageSource.camera, imageQuality: 50);
-  if (pickedFile != null) {
-    await _validateAndAddImage(pickedFile);
+    List<XFile>? pickedFiles = [];
+    XFile? pickedFile =
+        await _picker.pickImage(source: ImageSource.camera, imageQuality: 50);
+    if (pickedFile != null) {
+      await _validateAndAddImage(pickedFile);
+    }
   }
-}
 
-Future<void> _pick360Image() async {
-  final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
-  if (pickedFile != null) {
-    await _validateAndAddImage(pickedFile, isPanorama: true);
+  Future<void> _pick360Image() async {
+    final pickedFile =
+        await ImagePicker().pickImage(source: ImageSource.gallery);
+    if (pickedFile != null) {
+      await _validateAndAddImage(pickedFile, isPanorama: true);
+    }
   }
-}
 
   // Future<void> _pick360Image() async {
   //   final pickedFile =
@@ -281,16 +253,16 @@ Future<void> _pick360Image() async {
           child: Wrap(
             children: <Widget>[
               ListTile(
-                leading: Icon(Icons.photo_library),
-                title: Text('Choose from Gallery'),
+                leading: const Icon(Icons.photo_library),
+                title: const Text('Choose from Gallery'),
                 onTap: () {
                   _getImage(ImageSource.gallery);
                   Navigator.pop(context);
                 },
               ),
               ListTile(
-                leading: Icon(Icons.camera_alt),
-                title: Text('Take a Photo'),
+                leading: const Icon(Icons.camera_alt),
+                title: const Text('Take a Photo'),
                 onTap: () {
                   _getImagesFromCamera();
                   // _getImage(ImageSource.camera);
@@ -298,8 +270,8 @@ Future<void> _pick360Image() async {
                 },
               ),
               ListTile(
-                leading: Icon(Icons.camera_alt),
-                title: Text('Upload 360° image'),
+                leading: const Icon(Icons.camera_alt),
+                title: const Text('Upload 360° image'),
 
                 ///360°
                 onTap: () async {
@@ -356,101 +328,105 @@ Future<void> _pick360Image() async {
   //   return returnValue;
   // }
 
+  Future<int> uploadImage() async {
+    int returnValue = 0;
 
-Future<int> uploadImage() async {
-  int returnValue = 0;
-  
-  if (images.isEmpty) {
-    SnackBarUtils.showErrorSnackBar(context, "Please upload at least one property image");
-    return 0;
-  }
-
-  // Check each image size again (in case something changed)
-  for (var image in images) {
-    final size = await image.length();
-    if (size > maxFileSizeBytes) {
-      SnackBarUtils.showErrorSnackBar(context, "One or more images exceed the 1MB limit");
+    if (images.isEmpty) {
+      SnackBarUtils.showErrorSnackBar(
+          context, "Please upload at least one property image");
       return 0;
     }
+
+    // Check each image size again (in case something changed)
+    for (var image in images) {
+      final size = await image.length();
+      if (size > maxFileSizeBytes) {
+        SnackBarUtils.showErrorSnackBar(
+            context, "One or more images exceed the 1MB limit");
+        return 0;
+      }
+    }
+
+    // Rest of your upload logic...
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    int? propertyid = await prefs.getInt('property_id');
+
+    return await WebService.addPropertyMedia(
+            images,
+            panorama_images,
+            propertyid!,
+            isChecked,
+            widget.isresubmit ?? false,
+            reSubmityCommands.text)
+        .then((value) {
+      setState(() {
+        returnValue = value.statuscode;
+        images.clear();
+      });
+      return returnValue;
+    });
   }
 
-  // Rest of your upload logic...
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  int? propertyid = await prefs.getInt('property_id');
-
-  return await WebService.addPropertyMedia(
-    images, 
-    panorama_images, 
-    propertyid!,
-    isChecked, 
-    widget.isresubmit ?? false, 
-    reSubmityCommands.text
-  ).then((value) {
-    setState(() {
-      returnValue = value.statuscode;
-      images.clear();
-    });
-    return returnValue;
-  });
-}
   @override
   Widget build(BuildContext context) {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
     return Scaffold(
-      backgroundColor: Color.fromARGB(255, 244, 246, 255),
+      backgroundColor: const Color.fromARGB(255, 244, 246, 255),
       bottomNavigationBar: selectedCategory != "PG"
           ? SizedBox(
-  height: 100,
-  child: Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    mainAxisAlignment: MainAxisAlignment.start,
-    children: [
-      Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Checkbox(
-            value: isChecked,
-            checkColor: Colors.white,
-            activeColor: AppColors.secondary_color,
-            visualDensity: VisualDensity.compact,
-            onChanged: (bool? value) {
-              setState(() {
-                isChecked = value!;
-                if (isChecked) {
-                  //_saveForLaterUse();
-                } else {
-                  print("getting true");
-                  //_removeLaterUse();
-                }
-              });
-            },
-          ),
-          Flexible(
-            child: Text(
-              "Save as Draft",
-              style: AppTextStyles.properptyType,
-            ),
-          ),
-        ],
-      ),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 5.0),
-        child: Text(
-          "Note: By selecting Save for Later, your property details will be saved and can be reused for future listings.",
-          style: AppTextStyles.properptyType,
-        ),
-      ),
-    ],
-  ),
-)
-
+              height: 100,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Checkbox(
+                        value: isChecked,
+                        checkColor: Colors.white,
+                        activeColor: AppColors.secondary_color,
+                        visualDensity: VisualDensity.compact,
+                        onChanged: (bool? value) {
+                          setState(() {
+                            isChecked = value!;
+                            if (isChecked) {
+                              //_saveForLaterUse();
+                            } else {
+                              print("getting true");
+                              //_removeLaterUse();
+                            }
+                          });
+                        },
+                      ),
+                      Flexible(
+                        child: Text(
+                          "Save as Draft",
+                          style: AppTextStyles.properptyType,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                    child: Text(
+                      "Note: By selecting Save for Later, your property details will be saved and can be reused for future listings.",
+                      style: AppTextStyles.properptyType,
+                    ),
+                  ),
+                ],
+              ),
+            )
           : null,
       body: SingleChildScrollView(
         child: Container(
-           decoration: const BoxDecoration(
-                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                    ),
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+                colors: [Colors.white, Color(0XFFE9EEFF)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(12.0),
             child: Column(
@@ -458,11 +434,9 @@ Future<int> uploadImage() async {
               children: [
                 Row(
                   children: [
-                    Text(
-                      "Add Photos of Your Property",
-                      // overflow: TextOverflow.clip,
-                       style: AppTextStyles.inputForm
-                    ),
+                    Text("Add Photos of Your Property",
+                        // overflow: TextOverflow.clip,
+                        style: AppTextStyles.inputForm),
                     Text(
                       "*",
                       // overflow: TextOverflow.clip,
@@ -474,7 +448,7 @@ Future<int> uploadImage() async {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 DottedBorder(
@@ -489,8 +463,7 @@ Future<int> uploadImage() async {
                       height: MediaQuery.sizeOf(context).height * 0.24,
                       width: MediaQuery.sizeOf(context).width,
                       decoration: BoxDecoration(
-                        color: Color(0XFFDCE5FF)
-                      ),
+                          color: AppColors.app_primary_color.withOpacity(0.3)),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
@@ -510,7 +483,7 @@ Future<int> uploadImage() async {
                                 TextSpan(
                                   text: 'Photos',
                                   style: TextStyle(
-                                    color: Color(0xff270082),
+                                    color: AppColors.app_primary_color,
                                     fontSize: 20.0,
                                     fontWeight:
                                         FontWeight.w700, // Customize fontStyle
@@ -519,9 +492,10 @@ Future<int> uploadImage() async {
                               ],
                             ),
                           ),
-                           Text(
-                                  '(Max 10 images: .JPEG, .JPG, .PNG - 1MB limit each)',style: TextStyle(fontSize: 12) ,
-                                )
+                          const Text(
+                            '(Max 10 images: .JPEG, .JPG, .PNG - 1MB limit each)',
+                            style: TextStyle(fontSize: 12),
+                          )
                         ],
                       ),
                     ),
@@ -546,7 +520,7 @@ Future<int> uploadImage() async {
                       child: Text(
                           "360° photos help attract more tenant interest. High-quality images increase visibility and trust.",
                           // overflow: TextOverflow.clip,
-                           style: AppTextStyles.properptyType),
+                          style: AppTextStyles.properptyType),
                     ),
                   ],
                 ),
@@ -554,9 +528,9 @@ Future<int> uploadImage() async {
                   height: 20.0,
                 ),
                 GridView.builder(
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     crossAxisSpacing: 8.0,
                     mainAxisSpacing: 8.0,
@@ -591,7 +565,7 @@ Future<int> uploadImage() async {
                               decoration: BoxDecoration(
                                 color: Colors.black.withOpacity(0.75),
                               ),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.close,
                                 color: Colors.white,
                               ),
@@ -606,9 +580,9 @@ Future<int> uploadImage() async {
                   height: 20.0,
                 ),
                 GridView.builder(
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 3,
                     crossAxisSpacing: 8.0,
                     mainAxisSpacing: 8.0,
@@ -630,7 +604,8 @@ Future<int> uploadImage() async {
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 2),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 2),
                               child: Container(
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 8),
@@ -654,7 +629,7 @@ Future<int> uploadImage() async {
                               decoration: BoxDecoration(
                                 color: Colors.black.withOpacity(0.75),
                               ),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.close,
                                 color: Colors.white,
                               ),
@@ -665,16 +640,14 @@ Future<int> uploadImage() async {
                     );
                   },
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 if (widget.isresubmit!)
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: Text(
-                      "Resubmit comments",
-                      style: AppTextStyles.inputForm
-                    ),
+                    child: Text("Resubmit comments",
+                        style: AppTextStyles.inputForm),
                   ),
                 if (widget.isresubmit!)
                   Padding(
@@ -700,25 +673,27 @@ Future<int> uploadImage() async {
                             RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
                       ],
                       decoration: InputDecoration(
-                        fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+                        fillColor: const Color.fromRGBO(217, 217, 217, 0.2),
                         filled: true,
                         hintText: "Enter here...",
-                                  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-  ),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5),
+                          borderSide:
+                              const BorderSide(color: Color(0XFFC7D5FF)),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5),
+                          borderSide:
+                              const BorderSide(color: Color(0XFFC7D5FF)),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(5),
+                          borderSide: const BorderSide(
+                              color: Color(0XFFC7D5FF), width: 2),
+                        ),
                       ),
                     ),
                   ),
-                
               ],
             ),
           ),

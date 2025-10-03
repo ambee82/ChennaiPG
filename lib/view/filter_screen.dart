@@ -14,7 +14,6 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/keyboardActionUtils.dart';
-import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/tabBarUtils.dart';
 import 'package:who_we/view/property_listing.dart';
 import 'package:who_we/viewmodal/searchFilter_view_modal.dart';
@@ -25,6 +24,7 @@ class FilterScreen extends StatefulWidget {
   final List<String> selectedAreas;
   final String currentLocation;
   final int selectedTab;
+
   FilterScreen({
     Key? key,
     required this.userType,
@@ -42,6 +42,7 @@ class FilterScreenState extends State<FilterScreen> {
   final List<String> units = ['sqft'];
   String? selectedUnit = 'sqft';
   List<String> selectedRoomcategoriesTypes = [];
+
   // int _selectedIndex = 0;
 
   List<Commercial> propertyTypes = [];
@@ -62,6 +63,7 @@ class FilterScreenState extends State<FilterScreen> {
   int? propertTenantType;
   int? selectedAvailability;
   int? ageCurrentIndex;
+
   // int? minPrice;
   // int? maxPrice;
   String? category;
@@ -87,7 +89,7 @@ class FilterScreenState extends State<FilterScreen> {
       GlobalKey<SearchContainerState>();
   TextEditingController controller = TextEditingController();
   String _lastLocationKey = '';
-  final _locationCacheDuration = Duration(minutes: 5);
+  final _locationCacheDuration = const Duration(minutes: 5);
   DateTime? _lastLocationUpdate;
   Map<String, List<String>> _locationCache = {};
   List<String> similarLocalities = [];
@@ -246,7 +248,7 @@ class FilterScreenState extends State<FilterScreen> {
     // filterProvider.setSelectedTab(widget.selectedTab);
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBarHeader(),
+      appBar: const CustomAppBarHeader(),
       bottomNavigationBar: Card(
         elevation: 15,
         shadowColor: Colors.grey,
@@ -254,7 +256,7 @@ class FilterScreenState extends State<FilterScreen> {
         color: Colors.white,
         child: Container(
           decoration: BoxDecoration(
-            image: DecorationImage(
+            image: const DecorationImage(
               image: AssetImage(
                   'assets/login_bg.jpg'), // Replace with your image path
               fit: BoxFit.cover,
@@ -269,7 +271,7 @@ class FilterScreenState extends State<FilterScreen> {
               children: [
                 TextButton(
                   style: TextButton.styleFrom(
-                    backgroundColor: Color(0XFFC8D2F3),
+                    backgroundColor: const Color(0XFFC8D2F3),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -324,7 +326,7 @@ class FilterScreenState extends State<FilterScreen> {
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Container(
-          color: Color(0XFFFFF8EF),
+          color: const Color(0XFFFFF8EF),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -384,12 +386,13 @@ class FilterScreenState extends State<FilterScreen> {
                   elevation: 15,
                   child: Container(
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
+                      gradient: const LinearGradient(
                           colors: [Colors.white, Color(0XFFE9EEFF)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight),
                       borderRadius: BorderRadius.circular(9),
-                      border: Border.all(color: Color(0XFF91A9FF), width: 2),
+                      border:
+                          Border.all(color: const Color(0XFF91A9FF), width: 2),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -402,135 +405,15 @@ class FilterScreenState extends State<FilterScreen> {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              SizedBox(
+                              const SizedBox(
                                 height: 10,
                               ),
-                              TabBarUtils(
-                                onTabSelected: (int index) {
-                                  filterProvider.setSelectedTab(index);
-                                },
-                                title_01: "Home",
-                                title_02: "Commercial",
-                                title_03: "PG",
-                                currentIndex: filterProvider.selectedTab!,
-                              ),
                               if (filterProvider.selectedTab != 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 10,
                                 ),
-                              // if (filterProvider.selectedTab == 3)
-                              //   SizedBox(
-                              //     height: 10,
-                              //   ),
-                              // Text('Choose Localities',
-                              //     style: AppTextStyles.heading14BlackMedium),
-                              // SizedBox(
-                              //   height: 6,
-                              // ),
-                              // SearchContainer1(
-                              //   key: searchContainerKey,
-                              //   controller: controller,
-                              //   width: MediaQuery.of(context).size.width * 0.98,
-                              //   onLocationLatLng: (p0, p1) {
-                              //     _updateSelectedPopularArea(p0, p1);
-                              //     _updateSimilarLocalities(p0, p1);
-                              //   },
-                              // ),
-                              // if (selectedPopularAreas.isNotEmpty)
-                              //   SizedBox(
-                              //     height: 10,
-                              //   ),
-                              // if (selectedPopularAreas.isNotEmpty)
-                              //   Text('Choose Localities',
-                              //       style: AppTextStyles.heading14BlackMedium),
-                              // SizedBox(
-                              //   height: 6,
-                              // ),
-                              // if (selectedPopularAreas.isNotEmpty)
-                              //   Padding(
-                              //     padding: const EdgeInsets.only(top: 10),
-                              //     child: Row(
-                              //       mainAxisAlignment: MainAxisAlignment.start,
-                              //       children: [
-                              //         // Container(
-                              //         //   padding: EdgeInsets.all(8),
-                              //         //   decoration: BoxDecoration(
-                              //         //       borderRadius:
-                              //         //           BorderRadius.circular(7),
-                              //         //       color: AppColors.secondary_color),
-                              //         //   child: Text('Add more',
-                              //         //       style: GoogleFonts.nunito(
-                              //         //         fontSize: 15.0,
-                              //         //         fontWeight: FontWeight.w600,
-                              //         //         color: Colors.white,
-                              //         //       )),
-                              //         // ),
-                              //         SizedBox(
-                              //           width: 10,
-                              //         ),
-                              //         Container(
-                              //           child: Wrap(
-                              //             spacing:
-                              //                 10, // Space between items in the main axis
-                              //             runSpacing:
-                              //                 10, // Space between rows (wraps)
-                              //             children: selectedPopularAreas.map(
-                              //               (area) {
-                              //                 int index = selectedPopularAreas
-                              //                     .indexOf(area);
-                              //                 return Container(
-                              //                   padding: EdgeInsets.all(8),
-                              //                   decoration: BoxDecoration(
-                              //                     color: AppColors
-                              //                         .secondary_color
-                              //                         .withOpacity(0.3),
-                              //                     borderRadius:
-                              //                         BorderRadius.circular(15),
-                              //                   ),
-                              //                   child: Row(
-                              //                     mainAxisSize:
-                              //                         MainAxisSize.min,
-                              //                     children: [
-                              //                       Text("$area"),
-                              //                       SizedBox(
-                              //                         width: 5,
-                              //                       ),
-                              //                       InkWell(
-                              //                         onTap: () async {
-                              //                           setState(() {
-                              //                             selectedPopularAreas
-                              //                                 .removeAt(index);
-                              //                             if (index == 0) {
-                              //                               similarLocalities
-                              //                                   .clear();
-                              //                             }
-                              //                           });
-                              //                           // Save updated list to SharedPreferences
-                              //                           SharedPreferences
-                              //                               prefs =
-                              //                               await SharedPreferences
-                              //                                   .getInstance();
-                              //                           prefs.setStringList(
-                              //                               "selectedPopularAreas",
-                              //                               selectedPopularAreas);
-                              //                         },
-                              //                         child: Icon(
-                              //                           Icons.close,
-                              //                           size: 18,
-                              //                         ),
-                              //                       )
-                              //                     ],
-                              //                   ),
-                              //                 );
-                              //               },
-                              //             ).toList(),
-                              //           ),
-                              //         ),
-                              //       ],
-                              //     ),
-                              //   ),
                               if (filterProvider.selectedTab! != 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 10,
                                 ),
                               if (filterProvider.selectedTab! != 3)
@@ -574,9 +457,10 @@ class FilterScreenState extends State<FilterScreen> {
                                                 );
                                               },
                                               child: Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 10,
-                                                    vertical: 8),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 8),
                                                 decoration: BoxDecoration(
                                                   color: isSelected
                                                       ? AppColors
@@ -589,7 +473,8 @@ class FilterScreenState extends State<FilterScreen> {
                                                     color: isSelected
                                                         ? AppColors
                                                             .secondary_color
-                                                        : Color(0XFF6676B0),
+                                                        : const Color(
+                                                            0XFF6676B0),
                                                   ),
                                                 ),
                                                 child: Text(
@@ -600,7 +485,8 @@ class FilterScreenState extends State<FilterScreen> {
                                                     color: isSelected
                                                         ? AppColors
                                                             .secondary_color
-                                                        : Color(0XFF6676B0),
+                                                        : const Color(
+                                                            0XFF6676B0),
                                                   ),
                                                 ),
                                               ),
@@ -610,211 +496,6 @@ class FilterScreenState extends State<FilterScreen> {
                                       ),
                                     ),
                                   ],
-                                ),
-
-                              // if (filterProvider.selectedTab! != 3)
-                              //   Text('Properties type',
-                              //       style: AppTextStyles.heading14BlackMedium),
-                              // if (filterProvider.selectedTab! != 3)
-                              //   SizedBox(
-                              //     height: 6,
-                              //   ),
-                              // if (filterProvider.selectedTab! != 3)
-                              //   if (filterProvider.selectedTab! == 1)
-                              //     SizedBox(
-                              //       height: 35,
-                              //       child: ListView.separated(
-                              //         scrollDirection: Axis.horizontal,
-                              //         itemCount: propertyTypes.length,
-                              //         itemBuilder: (context, index) {
-                              //           final propertyTypeItem =
-                              //               propertyTypes[index];
-                              //           final isSelected =
-                              //               filterProvider.propertyType ==
-                              //                   propertyTypeItem.id;
-                              //           return InkWell(
-                              //             onTap: () => filterProvider
-                              //                 .setPropertyType(isSelected
-                              //                     ? null
-                              //                     : propertyTypeItem.id),
-                              //             child: isSelected
-                              //                 ? FilledTabs(
-                              //                     title: propertyTypeItem.type!)
-                              //                 : UnfilledTab(
-                              //                     title:
-                              //                         propertyTypeItem.type!),
-                              //           );
-                              //         },
-                              //         separatorBuilder:
-                              //             (BuildContext context, int index) {
-                              //           return SizedBox(
-                              //             width: 13,
-                              //           );
-                              //         },
-                              //       ),
-                              //     )
-                              //   else
-                              //     SizedBox(
-                              //       height: 35,
-                              //       child: ListView.separated(
-                              //         scrollDirection: Axis.horizontal,
-                              //         itemCount: commercialpropertyTypes.length,
-                              //         itemBuilder: (context, index) {
-                              //           final propertyTypeItem =
-                              //               commercialpropertyTypes[index];
-                              //           // final isSelected =
-                              //           //     propertyTypeItem.id == propertyType;
-                              //           final isSelected =
-                              //               filterProvider.propertyType ==
-                              //                   propertyTypeItem.id;
-                              //           // final isSelected = index == propertyType;
-                              //           return InkWell(
-                              //             onTap: () => filterProvider
-                              //                 .setPropertyType(isSelected
-                              //                     ? null
-                              //                     : propertyTypeItem.id),
-                              //             child: isSelected
-                              //                 ? FilledTabs(
-                              //                     title:
-                              //                         commercialpropertyTypes[
-                              //                                 index]
-                              //                             .type!)
-                              //                 : UnfilledTab(
-                              //                     title:
-                              //                         commercialpropertyTypes[
-                              //                                 index]
-                              //                             .type!,
-                              //                   ),
-                              //           );
-                              //         },
-                              //         separatorBuilder:
-                              //             (BuildContext context, int index) {
-                              //           return SizedBox(
-                              //             width: 13,
-                              //           );
-                              //         },
-                              //       ),
-                              //     ),
-                              if (filterProvider.selectedTab! != 3)
-                                SizedBox(
-                                  height: 25,
-                                ),
-                              if (filterProvider.selectedTab! == 1)
-                                Text(
-                                  'BHK Type',
-                                  style: AppTextStyles.wowId(),
-                                ),
-                              if (filterProvider.selectedTab! == 1)
-                                SizedBox(
-                                  height: 6,
-                                ),
-                              if (filterProvider.selectedTab! == 1)
-                                // SizedBox(
-                                //   height: 35,
-                                //   child: ListView.separated(
-                                //     scrollDirection: Axis.horizontal,
-                                //     itemCount: bhkTypes.length,
-                                //     itemBuilder: (context, index) {
-                                //       final propertyTypeItem = bhkTypes[index];
-                                //       // final isSelected =
-                                //       //     propertyTypeItem.id == bhkType;
-                                //       final isSelected = propertyTypeItem.id ==
-                                //           filterProvider.bhkType;
-
-                                //       // final isSelected = index == bhkType;
-                                //       return InkWell(
-                                //         onTap: () => filterProvider.setBhkType(
-                                //             isSelected
-                                //                 ? null
-                                //                 : propertyTypeItem.id),
-                                //         child: isSelected
-                                //             ? FilledTabs(
-                                //                 title: bhkTypes[index].name)
-                                //             : UnfilledTab(
-                                //                 title: bhkTypes[index].name,
-                                //               ),
-                                //       );
-                                //     },
-                                //     separatorBuilder:
-                                //         (BuildContext context, int index) {
-                                //       return SizedBox(
-                                //         width: 13,
-                                //       );
-                                //     },
-                                //   ),
-                                // ),
-                                if (filterProvider.selectedTab! == 1)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 8, vertical: 8),
-                                    child: SizedBox(
-                                      height:
-                                          33, // Set an appropriate height for horizontal ListView
-                                      child: ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        itemCount: bhkTypes.length,
-                                        itemBuilder: (context, index) {
-                                          final propertyTypeItem =
-                                              bhkTypes[index];
-                                          final isSelected =
-                                              propertyTypeItem.id ==
-                                                  filterProvider.bhkType;
-
-                                          return Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 12),
-                                            child: InkWell(
-                                              onTap: () {
-                                                filterProvider.setBhkType(
-                                                  isSelected
-                                                      ? null
-                                                      : propertyTypeItem.id,
-                                                );
-                                              },
-                                              child: Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 10,
-                                                    vertical: 8),
-                                                decoration: BoxDecoration(
-                                                  color: isSelected
-                                                      ? AppColors
-                                                          .secondary_color
-                                                          .withOpacity(0.1)
-                                                      : Colors.white,
-                                                  borderRadius:
-                                                      BorderRadius.circular(8),
-                                                  border: Border.all(
-                                                    color: isSelected
-                                                        ? AppColors
-                                                            .secondary_color
-                                                        : Color(0XFF6676B0),
-                                                  ),
-                                                ),
-                                                child: Center(
-                                                  child: Text(
-                                                    propertyTypeItem.name,
-                                                    style: GoogleFonts.nunito(
-                                                      fontSize: 12,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                      color: isSelected
-                                                          ? AppColors
-                                                              .secondary_color
-                                                          : Color(0XFF6676B0),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ),
-
-                              if (filterProvider.selectedTab! == 1)
-                                SizedBox(
-                                  height: 15,
                                 ),
                               if (filterProvider.selectedTab! != 3)
                                 Column(
@@ -826,7 +507,7 @@ class FilterScreenState extends State<FilterScreen> {
                                       "Price Range",
                                       style: AppTextStyles.wowId(),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 6,
                                     ),
                                     filterProvider.selectedTab == 1
@@ -859,24 +540,25 @@ class FilterScreenState extends State<FilterScreen> {
                                                       controller: filterProvider
                                                           .minHomePriceController,
 
-                                                      keyboardType: TextInputType
-                                                          .numberWithOptions(
+                                                      keyboardType:
+                                                          const TextInputType
+                                                              .numberWithOptions(
                                                               decimal: false),
                                                       onChanged: filterProvider
                                                           .setHomeminPrice,
                                                       decoration:
                                                           InputDecoration(
                                                         contentPadding:
-                                                            EdgeInsets
+                                                            const EdgeInsets
                                                                 .symmetric(
-                                                                    vertical: 5,
-                                                                    horizontal:
-                                                                        5),
+                                                                vertical: 5,
+                                                                horizontal: 5),
                                                         hintText: "Min price",
                                                         prefixText: "₹",
-                                                        hintStyle: TextStyle(
-                                                            color: Color(
-                                                                0XFF6676B0)),
+                                                        hintStyle:
+                                                            const TextStyle(
+                                                                color: Color(
+                                                                    0XFF6676B0)),
                                                         border:
                                                             OutlineInputBorder(
                                                           borderRadius:
@@ -913,7 +595,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 10,
                                               ),
                                               Expanded(
@@ -934,8 +616,9 @@ class FilterScreenState extends State<FilterScreen> {
                                                           .maxHomePriceController,
                                                       textInputAction:
                                                           TextInputAction.done,
-                                                      keyboardType: TextInputType
-                                                          .numberWithOptions(
+                                                      keyboardType:
+                                                          const TextInputType
+                                                              .numberWithOptions(
                                                               decimal: false),
                                                       //  controller: TextEditingController(text: maxArea??""),
                                                       onChanged: filterProvider
@@ -948,17 +631,17 @@ class FilterScreenState extends State<FilterScreen> {
                                                       // },
                                                       decoration:
                                                           InputDecoration(
-                                                        hintStyle: TextStyle(
-                                                            color: Color(
-                                                                0XFF6676B0)),
+                                                        hintStyle:
+                                                            const TextStyle(
+                                                                color: Color(
+                                                                    0XFF6676B0)),
                                                         hintText: "Max Price",
                                                         prefixText: "₹",
                                                         contentPadding:
-                                                            EdgeInsets
+                                                            const EdgeInsets
                                                                 .symmetric(
-                                                                    vertical: 5,
-                                                                    horizontal:
-                                                                        5),
+                                                                vertical: 5,
+                                                                horizontal: 5),
                                                         border:
                                                             OutlineInputBorder(
                                                           borderRadius:
@@ -1026,24 +709,25 @@ class FilterScreenState extends State<FilterScreen> {
                                                       controller: filterProvider
                                                           .minCommercialPriceController,
 
-                                                      keyboardType: TextInputType
-                                                          .numberWithOptions(
+                                                      keyboardType:
+                                                          const TextInputType
+                                                              .numberWithOptions(
                                                               decimal: false),
                                                       onChanged: filterProvider
                                                           .setCommercialminPrice,
                                                       decoration:
                                                           InputDecoration(
                                                         contentPadding:
-                                                            EdgeInsets
+                                                            const EdgeInsets
                                                                 .symmetric(
-                                                                    vertical: 5,
-                                                                    horizontal:
-                                                                        5),
+                                                                vertical: 5,
+                                                                horizontal: 5),
                                                         hintText: "Min price",
                                                         prefixText: "₹",
-                                                        hintStyle: TextStyle(
-                                                            color: Color(
-                                                                0XFF6676B0)),
+                                                        hintStyle:
+                                                            const TextStyle(
+                                                                color: Color(
+                                                                    0XFF6676B0)),
                                                         border:
                                                             OutlineInputBorder(
                                                           borderRadius:
@@ -1080,7 +764,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 10,
                                               ),
                                               Expanded(
@@ -1101,8 +785,9 @@ class FilterScreenState extends State<FilterScreen> {
                                                           .maxCommercialPriceController,
                                                       textInputAction:
                                                           TextInputAction.done,
-                                                      keyboardType: TextInputType
-                                                          .numberWithOptions(
+                                                      keyboardType:
+                                                          const TextInputType
+                                                              .numberWithOptions(
                                                               decimal: false),
                                                       //  controller: TextEditingController(text: maxArea??""),
                                                       onChanged: filterProvider
@@ -1115,17 +800,17 @@ class FilterScreenState extends State<FilterScreen> {
                                                       // },
                                                       decoration:
                                                           InputDecoration(
-                                                        hintStyle: TextStyle(
-                                                            color: Color(
-                                                                0XFF6676B0)),
+                                                        hintStyle:
+                                                            const TextStyle(
+                                                                color: Color(
+                                                                    0XFF6676B0)),
                                                         hintText: "Max Price",
                                                         prefixText: "₹",
                                                         contentPadding:
-                                                            EdgeInsets
+                                                            const EdgeInsets
                                                                 .symmetric(
-                                                                    vertical: 5,
-                                                                    horizontal:
-                                                                        5),
+                                                                vertical: 5,
+                                                                horizontal: 5),
                                                         border:
                                                             OutlineInputBorder(
                                                           borderRadius:
@@ -1246,7 +931,7 @@ class FilterScreenState extends State<FilterScreen> {
                                 ),
 
                               if (filterProvider.selectedTab! != 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 10,
                                 ),
                               if (filterProvider.selectedTab! != 3)
@@ -1478,13 +1163,13 @@ class FilterScreenState extends State<FilterScreen> {
                                     style: AppTextStyles.wowId(),
                                   ),
                               if (filterProvider.selectedTab! != 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! != 3)
                                 SizedBox(
-                                  height:
-                                      33, // Adjust height as needed for your AvailabilityTab
+                                  height: 33,
+                                  // Adjust height as needed for your AvailabilityTab
                                   child: ListView.builder(
                                     scrollDirection: Axis.horizontal,
                                     itemCount: availabilities.length,
@@ -1551,7 +1236,7 @@ class FilterScreenState extends State<FilterScreen> {
                               //     ),
                               //   ),
                               if (filterProvider.selectedTab! != 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 25,
                                 ),
                               if (filterProvider.selectedTab! == 1)
@@ -1560,7 +1245,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 1)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! == 1)
@@ -1600,14 +1285,14 @@ class FilterScreenState extends State<FilterScreen> {
                                     },
                                     separatorBuilder:
                                         (BuildContext context, int index) {
-                                      return SizedBox(
+                                      return const SizedBox(
                                         width: 13,
                                       );
                                     },
                                   ),
                                 ),
                               if (filterProvider.selectedTab! == 1)
-                                SizedBox(
+                                const SizedBox(
                                   height: 25,
                                 ),
                               if (filterProvider.selectedTab! != 3)
@@ -1616,7 +1301,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! != 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! != 3)
@@ -1657,15 +1342,11 @@ class FilterScreenState extends State<FilterScreen> {
                                     },
                                     separatorBuilder:
                                         (BuildContext context, int index) {
-                                      return SizedBox(
+                                      return const SizedBox(
                                         width: 13,
                                       );
                                     },
                                   ),
-                                ),
-                              if (filterProvider.selectedTab! == 3)
-                                SizedBox(
-                                  height: 25,
                                 ),
                               if (filterProvider.selectedTab! == 3)
                                 Text(
@@ -1673,7 +1354,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1720,14 +1401,14 @@ class FilterScreenState extends State<FilterScreen> {
                                     },
                                     separatorBuilder:
                                         (BuildContext context, int index) {
-                                      return SizedBox(
+                                      return const SizedBox(
                                         width: 13,
                                       );
                                     },
                                   ),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 25,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1736,7 +1417,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1781,14 +1462,14 @@ class FilterScreenState extends State<FilterScreen> {
                                     },
                                     separatorBuilder:
                                         (BuildContext context, int index) {
-                                      return SizedBox(
+                                      return const SizedBox(
                                         width: 13,
                                       );
                                     },
                                   ),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 25,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1797,7 +1478,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1841,14 +1522,14 @@ class FilterScreenState extends State<FilterScreen> {
                                     },
                                     separatorBuilder:
                                         (BuildContext context, int index) {
-                                      return SizedBox(
+                                      return const SizedBox(
                                         width: 13,
                                       );
                                     },
                                   ),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 25,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1860,7 +1541,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   ),
                                 ),
                               if (filterProvider.selectedTab! == 3)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (filterProvider.selectedTab! == 3)
@@ -1891,19 +1572,19 @@ class FilterScreenState extends State<FilterScreen> {
                                             controller: filterProvider
                                                 .minPGPriceController,
 
-                                            keyboardType:
-                                                TextInputType.numberWithOptions(
-                                                    decimal: false),
+                                            keyboardType: const TextInputType
+                                                .numberWithOptions(
+                                                decimal: false),
                                             onChanged:
                                                 filterProvider.setPgminPrice,
                                             decoration: InputDecoration(
                                               contentPadding:
-                                                  EdgeInsets.symmetric(
+                                                  const EdgeInsets.symmetric(
                                                       vertical: 5,
                                                       horizontal: 5),
                                               hintText: "Min price",
                                               prefixText: "₹",
-                                              hintStyle: TextStyle(
+                                              hintStyle: const TextStyle(
                                                   color: Color(0XFF6676B0)),
                                               border: OutlineInputBorder(
                                                 borderRadius:
@@ -1929,7 +1610,7 @@ class FilterScreenState extends State<FilterScreen> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       width: 10,
                                     ),
                                     Expanded(
@@ -1948,9 +1629,9 @@ class FilterScreenState extends State<FilterScreen> {
                                                 .maxPGPriceController,
                                             textInputAction:
                                                 TextInputAction.done,
-                                            keyboardType:
-                                                TextInputType.numberWithOptions(
-                                                    decimal: false),
+                                            keyboardType: const TextInputType
+                                                .numberWithOptions(
+                                                decimal: false),
                                             //  controller: TextEditingController(text: maxArea??""),
                                             onChanged:
                                                 filterProvider.setPgmaxPrice,
@@ -1961,12 +1642,12 @@ class FilterScreenState extends State<FilterScreen> {
                                             //   });
                                             // },
                                             decoration: InputDecoration(
-                                              hintStyle: TextStyle(
+                                              hintStyle: const TextStyle(
                                                   color: Color(0XFF6676B0)),
                                               hintText: "Max Price",
                                               prefixText: "₹",
                                               contentPadding:
-                                                  EdgeInsets.symmetric(
+                                                  const EdgeInsets.symmetric(
                                                       vertical: 5,
                                                       horizontal: 5),
                                               border: OutlineInputBorder(
@@ -1995,13 +1676,13 @@ class FilterScreenState extends State<FilterScreen> {
                                     ),
                                   ],
                                 ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 25,
                               ),
                               Text(
                                   'Show Properties with Accessibility Features',
                                   style: AppTextStyles.wowId()),
-                              SizedBox(
+                              const SizedBox(
                                 height: 6,
                               ),
                               SizedBox(
@@ -2033,14 +1714,14 @@ class FilterScreenState extends State<FilterScreen> {
                                   },
                                   separatorBuilder:
                                       (BuildContext context, int index) {
-                                    return SizedBox(
+                                    return const SizedBox(
                                       width: 13,
                                     );
                                   },
                                 ),
                               ),
                               if (widget.userType == 1)
-                                SizedBox(
+                                const SizedBox(
                                   height: 25,
                                 ),
                               if (widget.userType == 1)
@@ -2049,7 +1730,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   style: AppTextStyles.wowId(),
                                 ),
                               if (widget.userType == 1)
-                                SizedBox(
+                                const SizedBox(
                                   height: 6,
                                 ),
                               if (widget.userType == 1)
@@ -2070,11 +1751,13 @@ class FilterScreenState extends State<FilterScreen> {
                                           allowHalfRating: false,
                                           itemCount: 5,
                                           itemSize: 35,
-                                          itemPadding: EdgeInsets.symmetric(
-                                              horizontal: 4.0),
-                                          unratedColor: Color(0XFF6676B0),
+                                          itemPadding:
+                                              const EdgeInsets.symmetric(
+                                                  horizontal: 4.0),
+                                          unratedColor: const Color(0XFF6676B0),
                                           //glowColor: Color(0XFF6676B0),
-                                          itemBuilder: (context, _) => Icon(
+                                          itemBuilder: (context, _) =>
+                                              const Icon(
                                             Icons.star,
                                             color: Colors.amber,
                                           ),
@@ -2090,15 +1773,15 @@ class FilterScreenState extends State<FilterScreen> {
                                     ],
                                   ),
                                 ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 12,
                               ),
                               if (widget.userType == 1 &&
                                   filterProvider.selectedTab! != 3)
                                 ExpansionTile(
                                   tilePadding:
-                                      EdgeInsets.symmetric(horizontal: 8),
-                                  backgroundColor: Color(0XFFE9EEFF),
+                                      const EdgeInsets.symmetric(horizontal: 8),
+                                  backgroundColor: const Color(0XFFE9EEFF),
                                   shape: RoundedRectangleBorder(
                                     side: BorderSide.none,
                                     borderRadius: BorderRadius.circular(0),
@@ -2114,7 +1797,7 @@ class FilterScreenState extends State<FilterScreen> {
                                       style: GoogleFonts.nunito(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w500,
-                                        color: Color(0XFF082693),
+                                        color: const Color(0XFF082693),
                                         //decoration: TextDecoration.underline
                                       ),
                                     ),
@@ -2133,7 +1816,7 @@ class FilterScreenState extends State<FilterScreen> {
                                   //     horizontal: 10, vertical: 10),
                                   children: <Widget>[
                                     Container(
-                                      color: Color(0XFFE9EEFF),
+                                      color: const Color(0XFFE9EEFF),
                                       child: Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
@@ -2150,7 +1833,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                   .heading14BlackMedium,
                                             ),
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 6,
                                           ),
                                           Row(
@@ -2168,8 +1851,9 @@ class FilterScreenState extends State<FilterScreen> {
                                                   // controller: TextEditingController(text: _minArea??""),
                                                   controller: filterProvider
                                                       .minAreaController,
-                                                  keyboardType: TextInputType
-                                                      .numberWithOptions(
+                                                  keyboardType:
+                                                      const TextInputType
+                                                          .numberWithOptions(
                                                           decimal: true),
                                                   onChanged:
                                                       filterProvider.setMinArea,
@@ -2183,7 +1867,8 @@ class FilterScreenState extends State<FilterScreen> {
                                                     fillColor: Colors.white,
                                                     filled: true,
                                                     contentPadding:
-                                                        EdgeInsets.symmetric(
+                                                        const EdgeInsets
+                                                            .symmetric(
                                                             vertical: 5,
                                                             horizontal: 5),
                                                     hintText: "Min Area",
@@ -2220,7 +1905,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 10,
                                               ),
                                               SizedBox(
@@ -2232,8 +1917,9 @@ class FilterScreenState extends State<FilterScreen> {
                                                 child: TextFormField(
                                                   controller: filterProvider
                                                       .maxAreaController,
-                                                  keyboardType: TextInputType
-                                                      .numberWithOptions(
+                                                  keyboardType:
+                                                      const TextInputType
+                                                          .numberWithOptions(
                                                           decimal: true),
                                                   //  controller: TextEditingController(text: maxArea??""),
                                                   onChanged:
@@ -2243,7 +1929,8 @@ class FilterScreenState extends State<FilterScreen> {
                                                     fillColor: Colors.white,
                                                     hintText: "Max Area",
                                                     contentPadding:
-                                                        EdgeInsets.symmetric(
+                                                        const EdgeInsets
+                                                            .symmetric(
                                                             vertical: 5,
                                                             horizontal: 5),
                                                     border: OutlineInputBorder(
@@ -2279,19 +1966,22 @@ class FilterScreenState extends State<FilterScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 10,
                                               ),
                                               Container(
                                                 height: 35,
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 5),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 5),
                                                 decoration: BoxDecoration(
-                                                  color: Color(0XFF6676B0),
+                                                  color:
+                                                      const Color(0XFF6676B0),
                                                   borderRadius:
                                                       BorderRadius.circular(6),
                                                   border: Border.all(
-                                                      color: Color(0XFF6676B0)),
+                                                      color: const Color(
+                                                          0XFF6676B0)),
                                                 ),
                                                 child: (filterProvider
                                                             .units.length >
@@ -2326,7 +2016,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                             return Center(
                                                               child: Text(
                                                                 item,
-                                                                style: TextStyle(
+                                                                style: const TextStyle(
                                                                     color: Colors
                                                                         .white),
                                                               ),
@@ -2344,7 +2034,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                           filterProvider
                                                                   .selectedUnit ??
                                                               '',
-                                                          style: TextStyle(
+                                                          style: const TextStyle(
                                                               color:
                                                                   Colors.white,
                                                               fontWeight:
@@ -2355,7 +2045,7 @@ class FilterScreenState extends State<FilterScreen> {
                                               )
                                             ],
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 15,
                                           ),
                                           Align(
@@ -2364,7 +2054,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                 style: AppTextStyles
                                                     .heading14BlackMedium),
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 6,
                                           ),
                                           SizedBox(
@@ -2402,7 +2092,7 @@ class FilterScreenState extends State<FilterScreen> {
                                               separatorBuilder:
                                                   (BuildContext context,
                                                       int index) {
-                                                return SizedBox(
+                                                return const SizedBox(
                                                   width: 13,
                                                 );
                                               },
@@ -2426,7 +2116,7 @@ class FilterScreenState extends State<FilterScreen> {
                                           //     height: 6,
                                           //   ),
                                           //   buildCheckboxes(),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 25,
                                           ),
                                           Align(
@@ -2435,7 +2125,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                 style: AppTextStyles
                                                     .heading14BlackMedium),
                                           ),
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 6,
                                           ),
                                           // SizedBox(
@@ -2517,10 +2207,10 @@ class FilterScreenState extends State<FilterScreen> {
                                                       );
                                                     },
                                                     child: Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 10,
-                                                              vertical: 8),
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 10,
+                                                          vertical: 8),
                                                       decoration: BoxDecoration(
                                                         color: isSelected
                                                             ? AppColors
@@ -2535,7 +2225,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                           color: isSelected
                                                               ? AppColors
                                                                   .secondary_color
-                                                              : Color(
+                                                              : const Color(
                                                                   0XFF6676B0),
                                                         ),
                                                       ),
@@ -2549,7 +2239,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                           color: isSelected
                                                               ? AppColors
                                                                   .secondary_color
-                                                              : Color(
+                                                              : const Color(
                                                                   0XFF6676B0),
                                                         ),
                                                       ),
@@ -2560,7 +2250,7 @@ class FilterScreenState extends State<FilterScreen> {
                                             ),
                                           ),
 
-                                          SizedBox(
+                                          const SizedBox(
                                             height: 25,
                                           ),
                                           if (filterProvider.selectedTab == 1)
@@ -2571,7 +2261,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                       .heading14BlackMedium),
                                             ),
                                           if (filterProvider.selectedTab == 1)
-                                            SizedBox(
+                                            const SizedBox(
                                               height: 6,
                                             ),
                                           if (filterProvider.selectedTab == 1)
@@ -2612,7 +2302,7 @@ class FilterScreenState extends State<FilterScreen> {
                                                 separatorBuilder:
                                                     (BuildContext context,
                                                         int index) {
-                                                  return SizedBox(
+                                                  return const SizedBox(
                                                     width: 13,
                                                   );
                                                 },
@@ -2755,14 +2445,15 @@ class AvailabilityTab extends StatelessWidget {
     return Container(
       //height: 40,
       //width: 98,
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: isSelected
             ? AppColors.secondary_color.withOpacity(0.1)
             : Colors.white,
         borderRadius: BorderRadius.circular(8),
         border: Border.all(
-          color: isSelected ? AppColors.secondary_color : Color(0XFF6676B0),
+          color:
+              isSelected ? AppColors.secondary_color : const Color(0XFF6676B0),
         ),
       ),
       child: Center(
@@ -2772,7 +2463,9 @@ class AvailabilityTab extends StatelessWidget {
           style: GoogleFonts.nunito(
             fontSize: 12,
             fontWeight: FontWeight.w500,
-            color: isSelected ? AppColors.secondary_color : Color(0XFF6676B0),
+            color: isSelected
+                ? AppColors.secondary_color
+                : const Color(0XFF6676B0),
           ),
         ),
       ),

@@ -17,7 +17,6 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/dialogUtils.dart';
-import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/subscription/addon_screen.dart' show AddOnScreen;
@@ -101,7 +100,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
         _pageController = PageController(initialPage: _currentPage);
 
         // Ensure the page controller starts on the correct index
-        Future.delayed(Duration(milliseconds: 100), () {
+        Future.delayed(const Duration(milliseconds: 100), () {
           _pageController.jumpToPage(_currentPage);
         });
       });
@@ -142,7 +141,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
     return SmoothPageIndicator(
       controller: _pageController,
       count: length,
-      effect: WormEffect(
+      effect: const WormEffect(
         dotHeight: 8,
         dotWidth: 8,
         activeDotColor: AppColors.secondary_color,
@@ -164,11 +163,11 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
     // }).toList();
 
     return Scaffold(
-      appBar: CustomAppBarHeader(),
+      appBar: const CustomAppBarHeader(),
       body: SingleChildScrollView(
         scrollDirection: Axis.vertical,
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
           child: Column(
             children: [
               RichText(
@@ -186,7 +185,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                   ],
                 ),
               ),
-              SizedBox(height: 15),
+              const SizedBox(height: 15),
 
               SizedBox(
                 height: MediaQuery.of(context).size.height * 0.75,
@@ -227,9 +226,9 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                       scrollDirection: Axis.vertical,
                       child: Container(
                         height: MediaQuery.of(context).size.height,
-                        margin:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                        padding: EdgeInsets.all(16),
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 10),
+                        padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           image: DecorationImage(
                             // alignment: Alignment.bottomLeft,
@@ -250,13 +249,13 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                               color: planList[index].name == 'Basic'
-                                  ? Color(0XFFEBAA77)
+                                  ? const Color(0XFFEBAA77)
                                   : planList[index].name == 'Plus'
-                                      ? Color(0XFFD5D4D4)
-                                      : Color(0XFFF0E37F),
+                                      ? const Color(0XFFD5D4D4)
+                                      : const Color(0XFFF0E37F),
                               width: 2),
                           gradient: planList[index].name == 'Basic'
-                              ? LinearGradient(
+                              ? const LinearGradient(
                                   colors: [
                                       Color(0XFFFFFFFF),
                                       Color(0XFFFFE2CB)
@@ -264,14 +263,14 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                   begin: Alignment.topCenter,
                                   end: Alignment.bottomCenter)
                               : planList[index].name == 'Plus'
-                                  ? LinearGradient(
+                                  ? const LinearGradient(
                                       colors: [
                                           Color(0XFFFFFFFF),
                                           Color(0XFFE1E1E1)
                                         ],
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter)
-                                  : LinearGradient(
+                                  : const LinearGradient(
                                       colors: [
                                           Color(0XFFFFFFFF),
                                           Color(0XFFFFF7C3)
@@ -282,7 +281,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                             BoxShadow(
                               color: Colors.orangeAccent.withOpacity(0.1),
                               blurRadius: 8,
-                              offset: Offset(0, 4),
+                              offset: const Offset(0, 4),
                             ),
                           ],
                         ),
@@ -295,11 +294,11 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Container(
-                                  padding: EdgeInsets.all(6),
+                                  padding: const EdgeInsets.all(6),
                                   decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(8),
                                       //shape: BoxShape.circle,
-                                      color: Color(0XFFE3E9FF),
+                                      color: const Color(0XFFE3E9FF),
                                       border: Border.all(
                                         color: AppColors.secondary_color,
                                       )),
@@ -313,7 +312,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                 ),
                                 Text(
                                   planList[index].name ?? '',
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 28,
                                     fontWeight: FontWeight.bold,
                                     color: AppColors.secondary_color,
@@ -343,10 +342,10 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
 
                             // Price Tag
                             Container(
-                              padding:
-                                  EdgeInsets.all(2), // Thickness of the border
+                              padding: const EdgeInsets.all(
+                                  2), // Thickness of the border
                               decoration: BoxDecoration(
-                                gradient: SweepGradient(
+                                gradient: const SweepGradient(
                                   colors: [
                                     Color(0XFF1821C4),
                                     Color(0XFF18A2C4),
@@ -359,7 +358,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Container(
-                                padding: EdgeInsets.symmetric(
+                                padding: const EdgeInsets.symmetric(
                                     horizontal: 16, vertical: 8),
                                 decoration: BoxDecoration(
                                   color: Colors.white, // Inner background color
@@ -370,7 +369,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                   planList[index].price == '0'
                                       ? 'Free Plan'
                                       : '₹ ${planList[index].price}/Month',
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.deepPurple,
                                     fontWeight: FontWeight.bold,
@@ -406,7 +405,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                       Expanded(
                                         child: Text(
                                           text!,
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold),
                                         ),
@@ -425,19 +424,20 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                   Expanded(
                                     child: InkWell(
                                       onTap: () => Get.to(
-                                        AddOnScreen(
+                                        const AddOnScreen(
                                             propertyId: 0,
                                             pgCount: 0,
                                             isPgPaymentCheck: true,
                                             pgTotalCount: 0),
                                         transition: Transition
                                             .rightToLeft, // Choose from various transition options
-                                        duration: Duration(milliseconds: 500),
+                                        duration:
+                                            const Duration(milliseconds: 500),
                                       ),
                                       child: Container(
                                         height: 50,
                                         width: 150,
-                                        padding: EdgeInsets.symmetric(
+                                        padding: const EdgeInsets.symmetric(
                                             horizontal: 15, vertical: 12),
                                         decoration: BoxDecoration(
                                           color: AppColors.secondary_color,
@@ -454,7 +454,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                       ),
                                     ),
                                   ),
-                                SizedBox(
+                                const SizedBox(
                                   width: 10,
                                 ),
                                 Expanded(
@@ -491,11 +491,11 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                               _razorpay.open(options);
                                             } else {
                                               Get.to(
-                                                LoginSignup(),
+                                                const LoginSignup(),
                                                 transition: Transition
                                                     .rightToLeft, // Choose from various transition options
-                                                duration:
-                                                    Duration(milliseconds: 500),
+                                                duration: const Duration(
+                                                    milliseconds: 500),
                                               );
                                             }
                                           }
@@ -503,7 +503,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                     child: Container(
                                       height: 50,
                                       width: 150,
-                                      padding: EdgeInsets.symmetric(
+                                      padding: const EdgeInsets.symmetric(
                                           horizontal: 15, vertical: 12),
                                       decoration: BoxDecoration(
                                         color: buttonColor,
@@ -511,7 +511,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                                       ),
                                       child: Center(
                                           child: isLoading
-                                              ? CircularProgressIndicator()
+                                              ? const CircularProgressIndicator()
                                               : Text(
                                                   buttonText,
                                                   style: GoogleFonts.nunito(
@@ -531,10 +531,10 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
                 ),
               ),
 
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               // Add the dot indicator here
               _buildDotIndicator(planList.length),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
             ],
           ),
         ),
@@ -565,9 +565,9 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
       lastSelectedPlanName = plan.id;
       _razorpay.open(options);
     } else {
-      Get.to(LoginSignup(),
+      Get.to(const LoginSignup(),
           transition: Transition.rightToLeft,
-          duration: Duration(milliseconds: 500));
+          duration: const Duration(milliseconds: 500));
     }
   }
 
@@ -646,7 +646,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
 
   Widget _tabMonthYear(bool isMonth) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.0),
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
       height: 46,
       width: 272,
       decoration: BoxDecoration(
@@ -746,7 +746,7 @@ class _SubscriptionDetailState extends State<SubscriptionDetail> {
               },
             ),
             transition: Transition.rightToLeft,
-            duration: Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 500),
           );
         },
       );

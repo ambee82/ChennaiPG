@@ -62,7 +62,6 @@
 //   }
 // }
 
-
 // import 'dart:io';
 
 // import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -175,10 +174,6 @@
 //   }
 // }
 
-
-
-
-
 import 'dart:io';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -196,7 +191,8 @@ class NotificationService {
     // iOS initialization settings
     const DarwinInitializationSettings initializationSettingsIOS =
         DarwinInitializationSettings(
-      requestAlertPermission: false, // Set to false since we're using Firebase's permission
+      requestAlertPermission:
+          false, // Set to false since we're using Firebase's permission
       requestBadgePermission: true,
       requestSoundPermission: true,
     );
@@ -226,7 +222,8 @@ class NotificationService {
 
     // For iOS, let Firebase handle the display of notifications
     if (Platform.isIOS) {
-      await FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(
+      await FirebaseMessaging.instance
+          .setForegroundNotificationPresentationOptions(
         alert: true, // Show alert when in foreground
         badge: true, // Update badge when in foreground
         sound: true, // Play sound when in foreground
@@ -236,7 +233,7 @@ class NotificationService {
     // Handle foreground messages
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       print('Foreground message received: ${message.notification?.title}');
-      
+
       // Only show local notification on Android
       // On iOS, Firebase will handle the notification display automatically
       if (Platform.isAndroid) {

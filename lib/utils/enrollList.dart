@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -18,6 +16,7 @@ class EnrollList extends StatefulWidget {
   final Function() onTap;
   final Livecount? livecount;
   final String? email;
+
   // final List<String> propertyhome;
   // final List<String> propertyCommercial;
   const EnrollList(
@@ -25,7 +24,8 @@ class EnrollList extends StatefulWidget {
       required this.tenantOrOwner,
       this.myproperties,
       required this.onTap,
-      this.livecount, this.email
+      this.livecount,
+      this.email
       // required this.homeTotalCount,
       // required this.commercialTotalCount,
       // required this.propertyhome,
@@ -40,64 +40,28 @@ class _EnrollListState extends State<EnrollList> {
   bool isActive1 = true;
   bool isActive2 = false;
   bool showAllItems = false;
-  List<String> myproperties = ["Home", "Commercial", "PG"];
+  List<String> myproperties = ["PG"];
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 230,
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      height: 180,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         itemCount: myproperties.length,
         itemBuilder: (context, index) {
           return InkWell(
             onTap: () {
-              if (index == 0) {
-                Get.to(
-                  MyProperties(
-                    tabs: 0, email: widget.email ?? "",
-                  ),
-                  transition: Transition
-                      .rightToLeft, // Choose from various transition options
-                  duration: Duration(milliseconds: 500),
-                );
-                // Navigator.push(
-                //     context,
-                //     MaterialPageRoute(
-                //         builder: (context) => MyProperties(
-                //               tabs: 0,
-                //             )));
-              } else if (index == 1) {
-                Get.to(
-                  MyProperties(
-                    tabs: 1, email: widget.email?? "",
-                  ),
-                  transition: Transition
-                      .rightToLeft, // Choose from various transition options
-                  duration: Duration(milliseconds: 500),
-                );
-                // Navigator.push(
-                //     context,
-                //     MaterialPageRoute(
-                //         builder: (context) => MyProperties(
-                //               tabs: 1,
-                //             )));
-              } else {
-                Get.to(
-                  MyProperties(
-                    tabs: 2, email: widget.email?? "",
-                  ),
-                  transition: Transition
-                      .rightToLeft, // Choose from various transition options
-                  duration: Duration(milliseconds: 500),
-                );
-                // Navigator.push(
-                //     context,
-                //     MaterialPageRoute(
-                //         builder: (context) => MyProperties(
-                //               tabs: 2,
-                //             )));
-              }
+              Get.to(
+                MyProperties(
+                  tabs: 2,
+                  email: widget.email ?? "",
+                  isBottomMenu: false,
+                ),
+                transition: Transition.rightToLeft,
+                duration: const Duration(milliseconds: 500),
+              );
             },
             child: Card(
               color: Colors.white,
@@ -109,11 +73,11 @@ class _EnrollListState extends State<EnrollList> {
                     // color: AppColors.secondary_color.withOpacity(0.1),
                     // gradient:RadialGradient(colors: [AppColors.secondary_color,AppColors.primary_color]),
                     borderRadius: BorderRadius.circular(12)),
-                width: MediaQuery.of(context).size.width * 0.50,
+                width: MediaQuery.of(context).size.width * 0.90,
                 child: Stack(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(12),
                       child: SizedBox(
                           height: MediaQuery.of(context).size.height,
                           width: MediaQuery.of(context).size.width,
@@ -152,22 +116,23 @@ class _EnrollListState extends State<EnrollList> {
                                 decoration: BoxDecoration(
                                     color: AppColors.secondary_color,
                                     borderRadius: BorderRadius.circular(5)),
-                                padding: EdgeInsets.symmetric(
+                                padding: const EdgeInsets.symmetric(
                                     horizontal: 4, vertical: 3),
-                                child: Text(
-                                  myproperties[index],
-                                  style: AppTextStyles.propertyIndex
-                                ),
+                                child: Text(myproperties[index],
+                                    style: AppTextStyles.propertyIndex),
                               ),
                               _activeButton(index == 0
-                                  ? widget.myproperties!.home!.length
+                                  ? widget.myproperties?.home?.length ?? 0
                                   : index == 1
-                                      ? widget.myproperties!.commercial!.length
-                                      : widget
-                                          .myproperties!.payingGest!.length),
+                                      ? widget.myproperties?.commercial
+                                              ?.length ??
+                                          0
+                                      : widget.myproperties?.payingGest
+                                              ?.length ??
+                                          0),
                             ],
                           ),
-                          SizedBox(height: 5),
+                          const SizedBox(height: 5),
                           _accepted(index),
                           _liveCount(index),
                           _enrolled(index),
@@ -186,13 +151,9 @@ class _EnrollListState extends State<EnrollList> {
                         ),
                         child: Center(
                           child: Text("View List",
-                             style: AppTextStyles.white16Bold),
+                              style: AppTextStyles.white16Bold),
                         ),
                       ),
-                      // child: Image.asset(
-                      //   "assets/decorationImage/dotDecoration.png",
-                      //   fit: BoxFit.contain,
-                      // )
                     ),
                   ],
                 ),
@@ -201,7 +162,7 @@ class _EnrollListState extends State<EnrollList> {
           );
         },
         separatorBuilder: (BuildContext context, int index) {
-          return SizedBox(
+          return const SizedBox(
             width: 10,
           );
         },
@@ -217,15 +178,13 @@ class _EnrollListState extends State<EnrollList> {
         // });
       },
       child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
               color: AppColors.primary_color,
               borderRadius: BorderRadius.circular(8.0)),
-          child: Text(
-            '$value',
-            textAlign: TextAlign.center,
-            style: AppTextStyles.propertyCategory
-          )),
+          child: Text('$value',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.propertyCategory)),
     );
   }
 
@@ -237,7 +196,7 @@ class _EnrollListState extends State<EnrollList> {
         });
       },
       child: Container(
-          padding: EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
           decoration: BoxDecoration(
               color: Colors.red, borderRadius: BorderRadius.circular(8.0)),
           child: Text(
@@ -257,10 +216,7 @@ class _EnrollListState extends State<EnrollList> {
         : index == 1
             ? widget.livecount?.commercial?.live ?? 0
             : widget.livecount?.pg?.live ?? 0;
-    return Text(
-      'Live - $liveCount',
-      style: AppTextStyles.propertySize
-    );
+    return Text('Live - $liveCount', style: AppTextStyles.propertySize);
   }
 
   Widget _enrolled(int index) {
@@ -269,10 +225,7 @@ class _EnrollListState extends State<EnrollList> {
         : index == 1
             ? widget.livecount?.commercial?.enrolled ?? 0
             : widget.livecount?.pg?.enrolled ?? 0;
-    return Text(
-      'Enrolled - $liveCount',
-     style: AppTextStyles.propertySize
-    );
+    return Text('Enrolled - $liveCount', style: AppTextStyles.propertySize);
   }
 
   Widget _accepted(int index) {
@@ -281,11 +234,8 @@ class _EnrollListState extends State<EnrollList> {
         : index == 1
             ? widget.livecount?.commercial?.accepted ?? 0
             : widget.livecount?.pg?.accepted ?? 0;
-    return Text(
-      'Accepted - $liveCount',
-      style: AppTextStyles.propertySize
-    );
+    return Text('Accepted - $liveCount', style: AppTextStyles.propertySize);
   }
 
-  //
+//
 }

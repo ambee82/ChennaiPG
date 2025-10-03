@@ -60,7 +60,7 @@ class _RatingsSubmittedState extends State<RatingsSubmitted> {
                     color: AppColors.secondary_color,
                     borderRadius: BorderRadius.circular(8)),
                 child: Text('Okay',
-                    textScaler: TextScaler.linear(1.20),
+                    textScaler: const TextScaler.linear(1.20),
                     style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w700, color: Colors.white)),
               ),
@@ -73,7 +73,7 @@ class _RatingsSubmittedState extends State<RatingsSubmitted> {
 
   Future<void> _navigateAfterAnimation() async {
     // Simulate delay to wait for the animation to finish
-    await Future.delayed(Duration(
+    await Future.delayed(const Duration(
         seconds: 15)); // Adjust the duration according to your animation
     // Navigate to RegisteredHome
     // Navigator.pushReplacement(

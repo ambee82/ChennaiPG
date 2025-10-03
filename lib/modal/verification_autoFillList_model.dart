@@ -11,7 +11,9 @@ class VerificationAutoFillListModel {
     status = json['status'];
     statusCode = json['status_code'];
     message = json['message'];
-    data = json['data'] != null ? new SavedVerificationData.fromJson(json['data']) : null;
+    data = json['data'] != null
+        ? new SavedVerificationData.fromJson(json['data'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -35,8 +37,12 @@ class SavedVerificationData {
 
   SavedVerificationData.fromJson(Map<String, dynamic> json) {
     home = json['Home'] != null ? new Home.fromJson(json['Home']) : null;
-    commercial = json['Commercial']!= null ? new Home.fromJson(json['Commercial']) : null;;
-    pG = json['PG']!= null ? new Home.fromJson(json['PG']) : null;;
+    commercial = json['Commercial'] != null
+        ? new Home.fromJson(json['Commercial'])
+        : null;
+    ;
+    pG = json['PG'] != null ? new Home.fromJson(json['PG']) : null;
+    ;
   }
 
   Map<String, dynamic> toJson() {
@@ -72,8 +78,8 @@ class Home {
   String? updatedAt;
   int? status;
   int? viewStatus;
-  Null? rejectReason;
-  Null? isArchived;
+  Null rejectReason;
+  Null isArchived;
   String? roomCategory;
   String? gender;
   int? resubmitCount;

@@ -6,14 +6,13 @@ class VerificationListModal {
     required this.statuscode,
     required this.message,
     required this.verificationlist,
-  
   });
 
   final String? status;
   final int? statuscode;
   final String? message;
   final Verificationlist? verificationlist;
-  
+
   factory VerificationListModal.fromJson(Map<String, dynamic> json) {
     return VerificationListModal(
       status: json["status"],
@@ -22,7 +21,6 @@ class VerificationListModal {
       verificationlist: json["verificationlist"] == null
           ? null
           : Verificationlist.fromJson(json["verificationlist"]),
-      
     );
   }
 
@@ -31,26 +29,29 @@ class VerificationListModal {
         "statuscode": statuscode,
         "message": message,
         "verificationlist": verificationlist?.toJson(),
-        
       };
 }
 
 class Verificationlist {
   Verificationlist(
-      {required this.home, required this.commercial, required this.pg, required this.view_limit,
-    required this.viewed_count,
-    required this.remaining_views,
-     required this.ratingsPaymentStatus,
-    required this.ratingsPaymentPrice});
+      {required this.home,
+      required this.commercial,
+      required this.pg,
+      required this.view_limit,
+      required this.viewed_count,
+      required this.remaining_views,
+      required this.ratingsPaymentStatus,
+      required this.ratingsPaymentPrice});
 
   final Commercial? home;
   final Commercial? commercial;
   final Commercial? pg;
-   final int?  view_limit;
- final int?  viewed_count;
- final int?  remaining_views;
+  final int? view_limit;
+  final int? viewed_count;
+  final int? remaining_views;
   final bool ratingsPaymentStatus;
-  final int?  ratingsPaymentPrice;
+  final int? ratingsPaymentPrice;
+
   factory Verificationlist.fromJson(Map<String, dynamic> json) {
     return Verificationlist(
       home: json["home"] == null ? null : Commercial.fromJson(json["home"]),
@@ -58,11 +59,11 @@ class Verificationlist {
           ? null
           : Commercial.fromJson(json["commercial"]),
       pg: json["pg"] == null ? null : Commercial.fromJson(json["pg"]),
-         view_limit:json["view_limit"],
-          viewed_count:json["viewed_count"],  
-          remaining_views:json["remaining_views"],
-           ratingsPaymentStatus: json["rating_payment_status"] ?? false,
-           ratingsPaymentPrice: json["rating_payment_price"] ?? 0,
+      view_limit: json["view_limit"],
+      viewed_count: json["viewed_count"],
+      remaining_views: json["remaining_views"],
+      ratingsPaymentStatus: json["rating_payment_status"] ?? false,
+      ratingsPaymentPrice: json["rating_payment_price"] ?? 0,
     );
   }
 
@@ -70,11 +71,11 @@ class Verificationlist {
         "home": home?.toJson(),
         "commercial": commercial?.toJson(),
         "pg": pg?.toJson(),
-         "view_limit": view_limit,
+        "view_limit": view_limit,
         "viewed_count": viewed_count,
         "remaining_views": remaining_views,
-         "ratingsPaymentStatus": ratingsPaymentStatus,
-         "ratingsPaymentPrice": ratingsPaymentPrice
+        "ratingsPaymentStatus": ratingsPaymentStatus,
+        "ratingsPaymentPrice": ratingsPaymentPrice
       };
 }
 
@@ -150,37 +151,40 @@ class Pending {
 }
 
 class Verification {
-  Verification( {
-    required this.id,
-    required this.userId,
-    required this.propertyId,
-    required this.jobStatus,
-    required this.occupantType,
-    required this.noOfOccupantsAdults,
-    required this.noOfOccupantsKids,
-    required this.hasDisabledPerson,
-    required this.dietaryPreference,
-    required this.typesOfVehicle,
-    required this.companyName,
-    required this.companyType,
-    required this.officeRegistrationNumber,
-    required this.additionalInformation,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.status,
-    required this.rejectReason,
-    this.roomcategory,
-    this.gender,
-    required this.property,
-    required this.user,
-    required this.enrollmentList,
-    required this.resubmitInfoList,
-    required this.resubmitcount,
-    this.firstName, this.lastName,
-    required this.allowEnrollment,
-   this.allowEnrollmentReason,
-    this.tenantRatingDetails
-  });
+  Verification(
+      {required this.id,
+      required this.userId,
+      required this.propertyId,
+      required this.jobStatus,
+      required this.occupantType,
+      required this.noOfOccupantsAdults,
+      required this.noOfOccupantsKids,
+      required this.hasDisabledPerson,
+      required this.dietaryPreference,
+      required this.typesOfVehicle,
+      required this.companyName,
+      required this.companyType,
+      required this.officeRegistrationNumber,
+      required this.additionalInformation,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.status,
+      required this.rejectReason,
+      this.roomcategory,
+      this.gender,
+      required this.userName,
+      required this.email,
+      required this.mobileNo,
+      required this.property,
+      required this.user,
+      required this.enrollmentList,
+      required this.resubmitInfoList,
+      required this.resubmitcount,
+      this.firstName,
+      this.lastName,
+      required this.allowEnrollment,
+      this.allowEnrollmentReason,
+      this.tenantRatingDetails});
 
   final int? id;
   final int? userId;
@@ -204,68 +208,85 @@ class Verification {
   final List<String>? roomcategory;
   final String? gender;
   final int? resubmitcount;
+  final String userName;
+  final String email;
+  final String mobileNo;
 
   final Property? property;
   final List<Enrolling> enrollmentList;
   final List<ResubmitInfo> resubmitInfoList;
   final User? user;
-  final String? firstName,lastName;
+  final String? firstName, lastName;
   final bool allowEnrollment;
   final String? allowEnrollmentReason;
-   List<TenantRatingDetails>? tenantRatingDetails;
+  List<TenantRatingDetails>? tenantRatingDetails;
+
   factory Verification.fromJson(Map<String, dynamic> json) {
     return Verification(
-        id: json["id"],
-        userId: json["user_id"],
-        propertyId: json["property_id"],
-        jobStatus: json["job_status"] ?? "",
-        occupantType: json["occupant_type"] ?? "",
-        noOfOccupantsAdults: json["no_of_occupants_adults"] ?? 0,
-        noOfOccupantsKids: json["no_of_occupants_kids"] ?? 0,
-        hasDisabledPerson: json["has_disabled_person"] ?? 0,
-        dietaryPreference: json["dietary_preference"] ?? "",
-        typesOfVehicle: json["types_of_vehicle"] == null
-            ? []
-            : List<String>.from(json["types_of_vehicle"]!.map((x) => x)),
-        additionalInformation: json["additional_information"] ?? "",
-        createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-        updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
-        status: json["status"],
-        rejectReason: json["reject_reason"] ?? "",
-        property: json["property"] == null
-            ? null
-            : Property.fromJson(json["property"]),
-        user: json["user"] == null ? null : User.fromJson(json["user"]),
-        companyName: json["companyName"] ?? "",
-        companyType: json["companyType"] ?? "",
-        officeRegistrationNumber: json["OfficeRegistrationNumber"] ?? "",
-        enrollmentList: List<Enrolling>.from(
-            json["enrollment"]!.map((x) => Enrolling.fromJson(x))),
-        resubmitInfoList: json["resubmitinfo"] == null
-            ? []
-            : List<ResubmitInfo>.from(
-                json["resubmitinfo"]!.map((x) => ResubmitInfo.fromJson(x))),
-       roomcategory: json["room_category"] == null
-    ? []
-    : List<String>.from(json["room_category"].map((x) => x.toString())),
-
-        gender: json["gender"] ?? "",
-        resubmitcount: json["resubmit_count"] ?? "",
-        firstName: json["first_name"] ?? "",
-        lastName: json["last_name"] ?? "",
-        allowEnrollment: json["allow_enrollment"] ?? true,
-        allowEnrollmentReason: json["allow_enrollment_message"] ?? "",
-         tenantRatingDetails: json["tenant_rating_details"] == null
-            ? []
-            : List<TenantRatingDetails>.from(
-                json["tenant_rating_details"]!.map((x) => TenantRatingDetails.fromJson(x))),
-        );
-            
+      id: json["id"],
+      userId: json["user_id"],
+      userName: json["user_name"] ?? "",
+      email: json["mail"] ?? "",
+      mobileNo: json["mobile_no"] ?? "",
+      propertyId: json["property_id"],
+      jobStatus: json["job_status"] ?? "",
+      occupantType: json["occupant_type"] ?? "",
+      noOfOccupantsAdults: json["no_of_occupants_adults"] ?? 0,
+      noOfOccupantsKids: json["no_of_occupants_kids"] ?? 0,
+      hasDisabledPerson: json["has_disabled_person"] ?? 0,
+      dietaryPreference: json["dietary_preference"] ?? "",
+      typesOfVehicle: json["types_of_vehicle"] == null
+          ? []
+          : List<String>.from(json["types_of_vehicle"]!.map((x) => x)),
+      additionalInformation: json["additional_information"] ?? "",
+      createdAt: DateTime.tryParse(json["created_at"] ?? ""),
+      updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
+      status: json["status"],
+      rejectReason: json["reject_reason"] ?? "",
+      property:
+          json["property"] == null ? null : Property.fromJson(json["property"]),
+      user: json["user"] == null ? null : User.fromJson(json["user"]),
+      companyName: json["companyName"] ?? "",
+      companyType: json["companyType"] ?? "",
+      officeRegistrationNumber: json["OfficeRegistrationNumber"] ?? "",
+      enrollmentList: List<Enrolling>.from(
+          json["enrollment"]!.map((x) => Enrolling.fromJson(x))),
+      resubmitInfoList: json["resubmitinfo"] == null
+          ? []
+          : List<ResubmitInfo>.from(
+              json["resubmitinfo"]!.map((x) => ResubmitInfo.fromJson(x))),
+      roomcategory: () {
+        final data = json["room_category"];
+        if (data == null) {
+          return <String>[];
+        }
+        if (data is String) {
+          return data.split(',').map((e) => e.trim()).toList();
+        }
+        if (data is List) {
+          return List<String>.from(data.map((e) => e.toString()));
+        }
+        return <String>[];
+      }(),
+      gender: json["gender"] ?? "",
+      resubmitcount: json["resubmit_count"] ?? "",
+      firstName: json["first_name"] ?? "",
+      lastName: json["last_name"] ?? "",
+      allowEnrollment: json["allow_enrollment"] ?? true,
+      allowEnrollmentReason: json["allow_enrollment_message"] ?? "",
+      tenantRatingDetails: json["tenant_rating_details"] == null
+          ? []
+          : List<TenantRatingDetails>.from(json["tenant_rating_details"]!
+              .map((x) => TenantRatingDetails.fromJson(x))),
+    );
   }
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "user_id": userId,
+        "user_name": userName,
+        "mail": email,
+        "mobile_no": mobileNo,
         "property_id": propertyId,
         "job_status": jobStatus,
         "occupant_type": occupantType,
@@ -324,6 +345,7 @@ class VeryPreview {
       user: json["user"] == null ? null : User.fromJson(json["user"]),
     );
   }
+
   Map<String, dynamic> toJson() => {
         "job_status": jobStatus,
         "occupant_type": occupantType,
@@ -382,44 +404,45 @@ class VeryPreview {
 }
 
 class Property {
-  Property(
-      {required this.id,
-      required this.userId,
-      required this.tenantId,
-      required this.propertyType,
-      required this.category,
-      required this.propertyName,
-      required this.shortName,
-      required this.bedrooms,
-      required this.bathrooms,
-      required this.size,
-      required this.facing,
-      required this.age,
-      required this.totalFloors,
-      required this.floor,
-      required this.expectedRent,
-      required this.expectedDeposit,
-      required this.maintenance,
-      required this.community,
-      required this.availability,
-      required this.furnishing,
-      required this.tenantsType,
-      required this.isActive,
-      required this.isFavorite,
-      required this.createdAt,
-      required this.updatedAt,
-      required this.location,
-      required this.media,
-      this.pgRent,
-      this.roomCategory,
-      this.foodprovided,
-      this.pgdeposit,
-      this.pgbedrooms,
-      this.foodcategory,
-      this.preferredgender,
-      this.buttonHideStatus,
-      this.message,
-      this.view_status,});
+  Property({
+    required this.id,
+    required this.userId,
+    required this.tenantId,
+    required this.propertyType,
+    required this.category,
+    required this.propertyName,
+    required this.shortName,
+    required this.bedrooms,
+    required this.bathrooms,
+    required this.size,
+    required this.facing,
+    required this.age,
+    required this.totalFloors,
+    required this.floor,
+    required this.expectedRent,
+    required this.expectedDeposit,
+    required this.maintenance,
+    required this.community,
+    required this.availability,
+    required this.furnishing,
+    required this.tenantsType,
+    required this.isActive,
+    required this.isFavorite,
+    required this.createdAt,
+    required this.updatedAt,
+    required this.location,
+    required this.media,
+    this.pgRent,
+    this.roomCategory,
+    this.foodprovided,
+    this.pgdeposit,
+    this.pgbedrooms,
+    this.foodcategory,
+    this.preferredgender,
+    this.buttonHideStatus,
+    this.message,
+    this.view_status,
+  });
 
   final int? id;
   final int? userId;
@@ -455,9 +478,9 @@ class Property {
   final String? pgbedrooms;
   final String? foodcategory;
   final String? preferredgender;
-   final bool? buttonHideStatus;
-   final String? message;
-    final bool? view_status;
+  final bool? buttonHideStatus;
+  final String? message;
+  final bool? view_status;
 
   factory Property.fromJson(Map<String, dynamic> json) {
     return Property(
@@ -566,7 +589,8 @@ class ResubmitInfo {
       receiverName: json['receiver_name'] ?? '',
       logMessage: json['log_message'] ?? '',
       rejectReason: json['reject_reason'] ?? "",
-      answer: json['answer'] ?? "", receiverdate: json['receiver_date'] ?? "",
+      answer: json['answer'] ?? "",
+      receiverdate: json['receiver_date'] ?? "",
       senderdate: json['sender_date'] ?? "",
     );
   }
@@ -595,8 +619,10 @@ class Location {
 
   final int? id;
   final int? propertyId;
+
   // final dynamic buildingname;
   final String? address;
+
   // final dynamic buildingName;
   final String? street;
   final String? area;
@@ -605,6 +631,7 @@ class Location {
   final String? state;
   final String? country;
   final String? landmark;
+
   // final dynamic icon;
   // final DateTime? createdAt;
   // final DateTime? updatedAt;
@@ -734,6 +761,7 @@ class User {
   final String? email;
   final String? pincode;
   final String? profileImages;
+
   // final dynamic governmentProof;
   // final String? governmentProofImage;
   // final int? termsAccepted;
@@ -837,7 +865,7 @@ class TenantRatingDetails {
       this.heading});
 
   TenantRatingDetails.fromJson(Map<String, dynamic> json) {
-     rating = json['rating'] is num ? json['rating'] : null;
+    rating = json['rating'] is num ? json['rating'] : null;
     reviews = json['reviews'];
     createdAt = json['created_at'];
     if (json['subcategories'] != null) {

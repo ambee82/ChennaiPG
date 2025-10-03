@@ -16,6 +16,8 @@ class PropertyForm<T> extends StatefulWidget {
   final Function(String)? onvalueUpdate;
   final T? initialValue;
   final TextEditingController? forOthers;
+  final bool isPg;
+
   //final onTapped;
 
   PropertyForm(
@@ -28,7 +30,8 @@ class PropertyForm<T> extends StatefulWidget {
       this.nameController,
       this.onvalueUpdate,
       this.initialValue,
-      this.forOthers
+      this.forOthers,
+      this.isPg = false
       //this.onTapped,
       })
       : super(key: key);
@@ -72,14 +75,8 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
             padding: const EdgeInsets.symmetric(vertical: 5.0),
             child: Row(
               children: [
-                Text(
-                  widget.title,
-                  style: AppTextStyles.inputForm
-                ),
-                Text(
-                  '*',
-                  style: AppTextStyles.isMandatory
-                )
+                Text(widget.title, style: AppTextStyles.inputForm),
+                Text('*', style: AppTextStyles.isMandatory)
               ],
             ),
           ),
@@ -90,26 +87,35 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
               controller: TextEditingController(text: displayText),
               decoration: InputDecoration(
                 contentPadding:
-                    EdgeInsets.symmetric(vertical: 12, horizontal: 15),
-                          border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-  ),
+                    const EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(5),
+                  borderSide:
+                      const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+                ),
                 fillColor: Colors.white,
                 filled: true,
                 hintText: "Select",
-                suffixIcon: Icon(Icons.keyboard_arrow_down, color: Color(0XFFC7D5FF),),
+                suffixIcon: widget.isPg
+                    ? null
+                    : const Icon(
+                        Icons.keyboard_arrow_down,
+                        color: Color(0XFFC7D5FF),
+                      ),
               ),
               readOnly: true,
               onTap: () async {
+                if (widget.isPg) {
+                  return null;
+                }
                 final result = await showModalBottomSheet<T>(
                   backgroundColor: Colors.transparent,
                   context: context,
@@ -117,14 +123,14 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
                     return StatefulBuilder(
                       builder: (BuildContext context, StateSetter setState) {
                         return Padding(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 30),
                           child: Stack(
                             clipBehavior: Clip.none,
                             alignment: Alignment.topCenter,
                             children: [
                               Container(
-                                padding: EdgeInsets.only(top: 35),
+                                padding: const EdgeInsets.only(top: 35),
                                 child: Container(
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(14),
@@ -140,20 +146,22 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
                                       ),
                                       ListView.builder(
                                         shrinkWrap: true,
-                                        physics: NeverScrollableScrollPhysics(),
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
                                         itemCount: widget.list.length,
                                         itemBuilder: (context, index) {
                                           T item = widget.list[index];
                                           return Theme(
                                             data: ThemeData(
-                                                visualDensity: VisualDensity(
-                                                    horizontal: -4,
-                                                    vertical: -4)),
+                                                visualDensity:
+                                                    const VisualDensity(
+                                                        horizontal: -4,
+                                                        vertical: -4)),
                                             child: RadioListTile<T>(
                                               title: Text(
-                                                widget.displayValue(item),
-                                                style:  AppTextStyles.dropDownValue()
-                                              ),
+                                                  widget.displayValue(item),
+                                                  style: AppTextStyles
+                                                      .dropDownValue()),
                                               value: item,
                                               groupValue: selectedValue,
                                               onChanged: (T? value) {
@@ -187,7 +195,7 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
                                   child: Material(
                                     color: Colors.transparent,
                                     child: Card(
-                                      shape: StadiumBorder(),
+                                      shape: const StadiumBorder(),
                                       elevation: 10.0,
                                       child: CircleAvatar(
                                         radius: 30,
@@ -197,7 +205,7 @@ class _PropertyFormState<T> extends State<PropertyForm<T>> {
                                           backgroundColor: AppColors
                                               .secondary_color
                                               .withOpacity(0.5),
-                                          child: Icon(
+                                          child: const Icon(
                                             Icons.close,
                                             color: Colors.white,
                                           ),
@@ -325,10 +333,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                     color: Colors.black,
                   ),
                 ),
-                Text(
-                  '*',
-                  style: AppTextStyles.isMandatory
-                ),
+                Text('*', style: AppTextStyles.isMandatory),
               ],
             ),
           ),
@@ -347,14 +352,14 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                     return StatefulBuilder(
                       builder: (BuildContext context, StateSetter setState) {
                         return Padding(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 30),
                           child: Stack(
                             clipBehavior: Clip.none,
                             alignment: Alignment.topCenter,
                             children: [
                               Container(
-                                padding: EdgeInsets.only(top: 35),
+                                padding: const EdgeInsets.only(top: 35),
                                 child: Container(
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(14),
@@ -375,9 +380,10 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                           T item = widget.list[index];
                                           return Theme(
                                             data: ThemeData(
-                                                visualDensity: VisualDensity(
-                                                    horizontal: -4,
-                                                    vertical: -4)),
+                                                visualDensity:
+                                                    const VisualDensity(
+                                                        horizontal: -4,
+                                                        vertical: -4)),
                                             child: CheckboxListTile(
                                               activeColor:
                                                   AppColors.secondary_color,
@@ -386,7 +392,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                                 (Set<WidgetState> states) {
                                                   if (states.contains(
                                                       WidgetState.selected)) {
-                                                    return BorderSide(
+                                                    return const BorderSide(
                                                         color: AppColors
                                                             .secondary_color);
                                                   }
@@ -397,9 +403,9 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                                 },
                                               ),
                                               title: Text(
-                                                widget.displayValue(item),
-                                                style: AppTextStyles.dropDownValue()
-                                              ),
+                                                  widget.displayValue(item),
+                                                  style: AppTextStyles
+                                                      .dropDownValue()),
                                               value:
                                                   selectedValues.contains(item),
                                               onChanged: (bool? value) {
@@ -428,7 +434,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                   child: Material(
                                     color: Colors.transparent,
                                     child: Card(
-                                      shape: StadiumBorder(),
+                                      shape: const StadiumBorder(),
                                       elevation: 10.0,
                                       child: CircleAvatar(
                                         radius: 30,
@@ -439,7 +445,9 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                               .secondary_color
                                               .withOpacity(0.5),
                                           child: Icon(
-                                          selectedValues.length > 0 ? Icons.check :  Icons.close,
+                                            selectedValues.length > 0
+                                                ? Icons.check
+                                                : Icons.close,
                                             color: Colors.white,
                                           ),
                                         ),
@@ -482,7 +490,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                 width: MediaQuery.of(context).size.width,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
-                  color: Color.fromRGBO(217, 217, 217, 0.2),
+                  color: const Color.fromRGBO(217, 217, 217, 0.2),
                 ),
                 child: SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
@@ -494,21 +502,19 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                         : MainAxisAlignment.start,
                     children: selectedValues.isEmpty
                         ? [
-                            Text(
-                              "Select",
-                              style:AppTextStyles.dropDownValue()
-                            ),
+                            Text("Select",
+                                style: AppTextStyles.dropDownValue()),
                             SizedBox(
                                 width:
                                     MediaQuery.of(context).size.width * 0.55),
-                            Align(
+                            const Align(
                                 alignment: Alignment.centerRight,
                                 child: Icon(Icons.keyboard_arrow_down))
                           ]
                         : selectedValues
                             .map((value) => Container(
-                                  margin: EdgeInsets.only(right: 10),
-                                  padding: EdgeInsets.all(8),
+                                  margin: const EdgeInsets.only(right: 10),
+                                  padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
                                     color: AppColors.secondary_color
                                         .withOpacity(0.3),
@@ -518,7 +524,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Text(widget.displayValue(value)),
-                                      SizedBox(
+                                      const SizedBox(
                                         width: 5,
                                       ),
                                       InkWell(
@@ -527,7 +533,7 @@ class _PGPropertyFormState<T> extends State<PGPropertyForm<T>> {
                                             removeSelectedValue(value);
                                           });
                                         },
-                                        child: Icon(
+                                        child: const Icon(
                                           Icons.close,
                                           size: 18,
                                         ),
@@ -561,7 +567,7 @@ class CustomAddProperty extends StatefulWidget implements PreferredSizeWidget {
 
   @override
   // TODO: implement preferredSize
-  Size get preferredSize => Size.fromHeight(120);
+  Size get preferredSize => const Size.fromHeight(120);
 }
 
 class _CustomAddPropertyState extends State<CustomAddProperty> {
@@ -589,7 +595,7 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
         widget.currentStep * 100.0; // Adjust the value based on your design
     _scrollController.animateTo(
       position,
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
   }
@@ -599,9 +605,9 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
     return AppBar(
       automaticallyImplyLeading: false,
       leading: IconButton(
-        icon: Icon(
-          Icons.arrow_back,
-          color: AppColors.secondary_color,
+        icon: const Icon(
+          Icons.arrow_back_ios,
+          color: AppColors.app_primary_color,
         ),
         onPressed: () {
           if (widget.onBackPressed != null) {
@@ -627,9 +633,9 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
                 _buildStepDivider(1),
                 _buildStepIcon(3),
                 _buildStepDivider(2),
+                // _buildStepIcon(4),
+                // _buildStepDivider(3),
                 _buildStepIcon(4),
-                _buildStepDivider(3),
-                _buildStepIcon(5),
               ],
             ),
           ),
@@ -641,40 +647,39 @@ class _CustomAddPropertyState extends State<CustomAddProperty> {
         style: GoogleFonts.nunito(
           fontSize: 18,
           fontWeight: FontWeight.w500,
-          color: AppColors.secondary_color,
+          color: AppColors.app_primary_color,
         ),
       ),
     );
   }
-Widget _buildStepIcon(int step) {
-  bool isCurrent = (step - 1) == widget.currentStep;
-  bool isCompleted = (step - 1) < widget.currentStep;
 
-  Color color = isCurrent
-      ? AppColors.secondary_color
-      : isCompleted
-          ? Color(0XFF0024A5)
-          : Color(0XFF848484);
+  Widget _buildStepIcon(int step) {
+    bool isCurrent = (step - 1) == widget.currentStep;
+    bool isCompleted = (step - 1) < widget.currentStep;
 
-  return Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8.0),
-    child: CircularPercentIndicator(
-      radius: 20.0,
-      lineWidth: 30,
-      percent: isCompleted || isCurrent ? 1.0 : 0.0,
-      center: isCompleted
-          ? Icon(Icons.check, color: Colors.white)
-          : Text(
-              '${step}/5',
-              style: TextStyle(color: Colors.white, fontSize: 12),
-            ),
-      progressColor: color,
-      backgroundColor: color,
-    ),
-  );
-}
+    Color color = isCurrent
+        ? AppColors.app_primary_color
+        : isCompleted
+            ? AppColors.app_primary_color
+            : const Color(0XFF848484);
 
-
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: CircularPercentIndicator(
+        radius: 20.0,
+        lineWidth: 30,
+        percent: isCompleted || isCurrent ? 1.0 : 0.0,
+        center: isCompleted
+            ? const Icon(Icons.check, color: Colors.white)
+            : Text(
+                '${step}/4',
+                style: const TextStyle(color: Colors.white, fontSize: 12),
+              ),
+        progressColor: color,
+        backgroundColor: color,
+      ),
+    );
+  }
 
   Widget _buildStepDivider(int step) {
     return Container(
@@ -682,12 +687,13 @@ Widget _buildStepIcon(int step) {
       height: 4,
       decoration: BoxDecoration(
           color: widget.currentStep >= step
-            ? Color(0XFF0024A5) : Color(0XFF848484)),
+              ? const Color(0XFF0024A5)
+              : const Color(0XFF848484)),
     );
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(120);
+  Size get preferredSize => const Size.fromHeight(120);
 }
 
 class NewverifyFormField extends StatefulWidget {
@@ -699,6 +705,7 @@ class NewverifyFormField extends StatefulWidget {
   final Function(dynamic)? onChanged;
   final Color? titleColor;
   final bool? isResubmit;
+
   NewverifyFormField({
     Key? key,
     required this.title,
@@ -707,7 +714,8 @@ class NewverifyFormField extends StatefulWidget {
     required this.controller,
     this.onChanged,
     this.titleColor,
-    required this.selectedValue, this.isResubmit,
+    required this.selectedValue,
+    this.isResubmit,
   }) : super(key: key);
 
   @override
@@ -720,7 +728,9 @@ class _NewverifyFormFieldState extends State<NewverifyFormField> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          /// Title Row
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 5.0),
             child: Row(
@@ -732,160 +742,254 @@ class _NewverifyFormFieldState extends State<NewverifyFormField> {
                     child: Text(
                       widget.title,
                       maxLines: 2,
-                      style: AppTextStyles.wowId()
+                      style: AppTextStyles.wowId(),
                     ),
                   ),
                 ),
                 if (widget.isMandatory)
-                  Text(
-                    '*',
-                    style: AppTextStyles.isMandatory
-                  ),
+                  Text('*', style: AppTextStyles.isMandatory),
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 5.0),
-            child: TextFormField(
-              textInputAction: TextInputAction.done,
-              controller: widget.controller,
-              decoration: InputDecoration(
-                contentPadding:
-                    EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                                         border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-  ),
-                fillColor: Colors.white,
-                filled: true,
-                suffixIcon: Icon(Icons.keyboard_arrow_down,color: Color(0XFF9BADE0),),
-              ),
-              readOnly: true,
-              onTap: 
-                widget.isResubmit == true
-      ? null // 👈 prevent opening bottom sheet
-      :
-              () async {
-                final result = await showModalBottomSheet(
-                  isDismissible: false,
-                  backgroundColor: Colors.transparent,
-                  context: context,
-                  builder: (BuildContext context) {
-                    return StatefulBuilder(
-                      builder: (BuildContext context, StateSetter setState) {
-                        return Padding(
-                          padding: EdgeInsets.symmetric(
-                              horizontal: 20, vertical: 30),
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            alignment: Alignment.topCenter,
-                            children: [
-                              Container(
-                                padding: EdgeInsets.only(top: 35),
-                                color: Colors.transparent,
-                                child: Container(
-                                  padding: EdgeInsets.only(top: 8),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14),
-                                    color: Colors.white,
-                                  ),
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      SizedBox(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.03,
-                                      ),
-                                      ListView.builder(
-                                        shrinkWrap: true,
-                                        physics: NeverScrollableScrollPhysics(),
-                                        itemCount: widget.list.length,
-                                        itemBuilder: (context, index) {
-                                          final item = widget.list[index];
-                                          return Theme(
-                                            data: ThemeData(
-                                              visualDensity: VisualDensity(
-                                                horizontal: -4.0,
-                                                vertical: -4.0,
-                                              ),
-                                            ),
-                                            child: RadioListTile<dynamic>(
-                                              controlAffinity:
-                                                  ListTileControlAffinity
-                                                      .platform,
-                                              title: Text(
-                                                item.toString(),
-                                                style: AppTextStyles.dropDownValue()
-                                              ),
-                                              value: item,
-                                              groupValue: widget.selectedValue,
-                                              onChanged: (dynamic value) {
-                                                setState(() {
-                                                  widget.selectedValue = value;
-                                                  widget.controller.text =
-                                                      value.toString();
-                                                });
-                                                if (widget.onChanged != null) {
-                                                  widget.onChanged!(value);
-                                                }
-                                                Navigator.pop(context, value);
-                                              },
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Positioned(
-                                top: 0,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    Navigator.pop(context);
-                                  },
-                                  child: Material(
-                                    color: Colors.transparent,
-                                    child: Card(
-                                      shape: StadiumBorder(),
-                                      elevation: 10.0,
-                                      child: CircleAvatar(
-                                        radius: 30,
-                                        backgroundColor: Colors.white,
-                                        child: CircleAvatar(
-                                          radius: 20,
-                                          backgroundColor: AppColors
-                                              .secondary_color
-                                              .withOpacity(0.5),
-                                          child: Icon(
-                                            Icons.close,
-                                            color: Colors.white,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    );
+
+          /// Dropdown below textfield style
+          DropdownButtonFormField<dynamic>(
+            dropdownColor: Colors.white,
+            value:
+                widget.selectedValue.isNotEmpty ? widget.selectedValue : null,
+            items: widget.list
+                .map((item) => DropdownMenuItem(
+                      value: item,
+                      child: Text(item.toString(),
+                          style: AppTextStyles.dropDownValue()),
+                    ))
+                .toList(),
+            onChanged: widget.isResubmit == true
+                ? null // disable when resubmit
+                : (value) {
+                    setState(() {
+                      widget.selectedValue = value;
+                      widget.controller.text = value.toString();
+                    });
+                    if (widget.onChanged != null) {
+                      widget.onChanged!(value);
+                    }
                   },
-                );
-              },
+            decoration: InputDecoration(
+              contentPadding:
+                  const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(5),
+                borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(5),
+                borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(5),
+                borderSide:
+                    const BorderSide(color: Color(0XFFC7D5FF), width: 2),
+              ),
+              fillColor: Colors.white,
+              filled: true,
+            ),
+            icon: const Icon(
+              Icons.keyboard_arrow_down,
+              color: Color(0XFF9BADE0),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class CustomDropdownField<T> extends StatefulWidget {
+  final String title;
+  final bool isMandatory;
+  final List<T> items;
+  final TextEditingController controller;
+  final T? selectedValue;
+  final String Function(T) itemLabel;
+  final double fontSize;
+  final double? padding;
+  final double? width;
+  final bool isFilled;
+  final bool isTextField;
+  final Function(T)? onChanged;
+
+  const CustomDropdownField({
+    Key? key,
+    required this.title,
+    required this.isMandatory,
+    required this.items,
+    required this.controller,
+    required this.itemLabel,
+    this.isFilled = false,
+    this.fontSize = 14,
+    this.padding,
+    this.width,
+    this.isTextField = false,
+    this.selectedValue,
+    this.onChanged,
+  }) : super(key: key);
+
+  @override
+  State<CustomDropdownField<T>> createState() => _CustomDropdownFieldState<T>();
+}
+
+class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
+  final LayerLink _layerLink = LayerLink();
+  OverlayEntry? _overlayEntry;
+  bool _isDropdownOpen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selectedValue != null && widget.controller.text.isEmpty) {
+      widget.controller.text = widget.itemLabel(widget.selectedValue as T);
+    }
+  }
+
+  void _toggleDropdown() {
+    if (_isDropdownOpen) {
+      _closeDropdown();
+    } else {
+      _openDropdown();
+    }
+  }
+
+  void _openDropdown() {
+    final renderBox = context.findRenderObject() as RenderBox;
+    final size = renderBox.size;
+    final overlay = Overlay.of(context);
+    _overlayEntry = _createOverlayEntry(size.width);
+    overlay.insert(_overlayEntry!);
+    setState(() {
+      _isDropdownOpen = true;
+    });
+  }
+
+  void _closeDropdown() {
+    _overlayEntry?.remove();
+    _overlayEntry = null;
+    setState(() {
+      _isDropdownOpen = false;
+    });
+  }
+
+  OverlayEntry _createOverlayEntry(double fieldWidth) {
+    return OverlayEntry(
+      builder: (context) => Positioned.fill(
+        child: Stack(
+          children: [
+            GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () => _closeDropdown(),
+            ),
+            CompositedTransformFollower(
+              link: _layerLink,
+              showWhenUnlinked: false,
+              offset: const Offset(0, 48 + 4),
+              child: SizedBox(
+                width: widget.padding != null
+                    ? fieldWidth - widget.width!.toInt()
+                    : fieldWidth,
+                child: Material(
+                  elevation: 4,
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 200),
+                    child: ListView(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      shrinkWrap: true,
+                      children: widget.items.map((item) {
+                        final label = widget.itemLabel(item);
+                        return ListTile(
+                          title: Text(label),
+                          onTap: () {
+                            widget.controller.text = label;
+                            if (widget.onChanged != null) {
+                              widget.onChanged!(item);
+                            }
+                            _closeDropdown();
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: widget.padding ?? 0),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Text(widget.title,
+                  style: GoogleFonts.nunito(
+                    fontSize: widget.fontSize,
+                    fontWeight: FontWeight.w600,
+                  )),
+              if (widget.isMandatory)
+                const Text("*", style: TextStyle(color: Colors.red)),
+            ],
+          ),
+          const SizedBox(height: 6),
+          CompositedTransformTarget(
+            link: _layerLink,
+            child: SizedBox(
+              height: 50,
+              child: TextFormField(
+                controller: widget.controller,
+                readOnly: true,
+                style: TextStyle(
+                    color: widget.controller.text == 'Select'
+                        ? Colors.grey
+                        : Colors.black),
+                onTap: _toggleDropdown,
+                decoration: InputDecoration(
+                  hintText: widget.selectedValue == null ? "Select" : null,
+                  hintStyle: TextStyle(
+                      color: widget.selectedValue == null
+                          ? Colors.grey
+                          : Colors.black),
+                  suffixIcon: Icon(
+                    _isDropdownOpen
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
+                    color: const Color(0XFF9BADE0),
+                  ),
+                  filled: widget.isFilled,
+                  fillColor: Colors.white,
+                  focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(color: Color(0XFFC7D5FF))),
+                  disabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(color: Color(0XFFC7D5FF))),
+                  enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(color: Color(0XFFC7D5FF))),
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5),
+                      borderSide: const BorderSide(color: Color(0XFFC7D5FF))),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
         ],
       ),
     );
@@ -932,15 +1036,12 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                     style: GoogleFonts.nunito(
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
-                      color: Color.fromRGBO(0, 0, 0, 1),
+                      color: const Color.fromRGBO(0, 0, 0, 1),
                     ),
                   ),
                 ),
                 if (widget.isMandatory)
-                  Text(
-                    '*',
-                    style: AppTextStyles.isMandatory
-                  ),
+                  Text('*', style: AppTextStyles.isMandatory),
               ],
             ),
           ),
@@ -949,7 +1050,7 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
             child: TextFormField(
               textInputAction: TextInputAction.done,
               controller: widget.controller,
-              decoration: InputDecoration(
+              decoration: const InputDecoration(
                 contentPadding:
                     EdgeInsets.symmetric(vertical: 14, horizontal: 12),
                 border: OutlineInputBorder(
@@ -970,17 +1071,17 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                     return StatefulBuilder(
                       builder: (BuildContext context, StateSetter setState) {
                         return Padding(
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                               horizontal: 20, vertical: 30),
                           child: Stack(
                             clipBehavior: Clip.none,
                             alignment: Alignment.topCenter,
                             children: [
                               Container(
-                                padding: EdgeInsets.only(top: 35),
+                                padding: const EdgeInsets.only(top: 35),
                                 color: Colors.transparent,
                                 child: Container(
-                                  padding: EdgeInsets.only(top: 8),
+                                  padding: const EdgeInsets.only(top: 8),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(14),
                                     color: Colors.white,
@@ -995,13 +1096,15 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                                       ),
                                       ListView.builder(
                                         shrinkWrap: true,
-                                        physics: NeverScrollableScrollPhysics(),
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
                                         itemCount: widget.list.length,
                                         itemBuilder: (context, index) {
                                           final item = widget.list[index];
                                           return Theme(
                                             data: ThemeData(
-                                              visualDensity: VisualDensity(
+                                              visualDensity:
+                                                  const VisualDensity(
                                                 horizontal: -4.0,
                                                 vertical: -4.0,
                                               ),
@@ -1010,10 +1113,9 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                                               controlAffinity:
                                                   ListTileControlAffinity
                                                       .platform,
-                                              title: Text(
-                                                item.name,
-                                                style: AppTextStyles.dropDownValue()
-                                              ),
+                                              title: Text(item.name,
+                                                  style: AppTextStyles
+                                                      .dropDownValue()),
                                               value: item,
                                               groupValue: widget.selectedValue,
                                               onChanged: (dynamic value) {
@@ -1044,7 +1146,7 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                                   child: Material(
                                     color: Colors.transparent,
                                     child: Card(
-                                      shape: StadiumBorder(),
+                                      shape: const StadiumBorder(),
                                       elevation: 10.0,
                                       child: CircleAvatar(
                                         radius: 30,
@@ -1054,7 +1156,7 @@ class _NewverifyFormFieldTState extends State<NewverifyFormFieldT> {
                                           backgroundColor: AppColors
                                               .secondary_color
                                               .withOpacity(0.5),
-                                          child: Icon(
+                                          child: const Icon(
                                             Icons.close,
                                             color: Colors.white,
                                           ),

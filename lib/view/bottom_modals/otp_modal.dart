@@ -78,16 +78,16 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
 
   @override
   Widget build(BuildContext context) {
-    Color focusedBorderColor = Color(0xffD9D9D9).withOpacity(0.3);
-    Color fillColor = Color(0xffD9D9D9).withOpacity(0.3);
-    Color borderColor = Color(0xffD9D9D9);
+    Color focusedBorderColor = const Color(0xffD9D9D9).withOpacity(0.3);
+    Color fillColor = const Color(0xffD9D9D9).withOpacity(0.3);
+    Color borderColor = const Color(0xffD9D9D9);
 
     final defaultPinTheme = PinTheme(
       width: 60,
       height: 54,
       textStyle: GoogleFonts.nunito(
         fontSize: 22,
-        color: Color.fromRGBO(30, 60, 87, 1),
+        color: const Color.fromRGBO(30, 60, 87, 1),
       ),
       decoration: BoxDecoration(
         color: AppColors.textfield_color,
@@ -108,7 +108,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
+                const SizedBox(
                   height: 4.59,
                 ),
                 Container(
@@ -116,10 +116,10 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                   height: 10,
                   decoration: BoxDecoration(
                       color: AppColors.textfield_color,
-                      border: Border(),
+                      border: const Border(),
                       borderRadius: BorderRadius.circular(25)),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 21,
                 ),
                 //  SvgPicture.asset(AppImages().applogo),
@@ -130,7 +130,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                     Container(
                       height: 50,
                       // width: 110,
-                      padding: EdgeInsets.symmetric(horizontal: 5),
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
                       decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(8)),
@@ -141,7 +141,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                             child: Image.asset(
                                 'assets/updatedIcons/Whowe_curvededge.png'),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 6,
                           ),
                           Image.asset(
@@ -155,12 +155,12 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                   ],
                 ),
 
-                SizedBox(height: 10),
+                const SizedBox(height: 10),
                 Container(
                   height: 50,
                   child: Row(
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         width: 80,
                       ),
                       Text(
@@ -168,7 +168,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                         style: GoogleFonts.nunito(
                             fontSize: 22.0, color: AppColors.primary_color),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 2,
                       ),
                       DefaultTextStyle(
@@ -195,7 +195,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                     ],
                   ),
                 ),
-                SizedBox(height: 14),
+                const SizedBox(height: 14),
                 Text(
                   'OTP Verification',
                   style: GoogleFonts.nunito(
@@ -209,7 +209,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(fontSize: 16, color: Colors.black),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -229,7 +229,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                     )
                   ],
                 ),
-                SizedBox(height: 12),
+                const SizedBox(height: 12),
                 Directionality(
                   // Specify direction if desired
                   textDirection: TextDirection.ltr,
@@ -302,7 +302,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                                 color: AppColors.secondary_color),
                           )),
                 ),
-                SizedBox(height: 9),
+                const SizedBox(height: 9),
                 CustomButtons(
                     title: 'SUBMIT',
                     buttonTypeOutline: false,
@@ -329,7 +329,7 @@ class _OtpBottomModalState extends State<OtpBottomModal> {
                         }
                       } else {
                         await widget.otpViewModal
-                            .otp(pinController.text, widget.userId, context)
+                            .otp(pinController.text, widget.userId)
                             .then((value) {
                           if (widget.otpViewModal.otpResponse!.statusCode ==
                               200) {

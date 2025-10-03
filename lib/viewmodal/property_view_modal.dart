@@ -12,15 +12,13 @@ class PropertyProvider extends ChangeNotifier {
     try {
       property = null;
       isLoading = true;
-      // property = null;
-      notifyListeners(); // Notify UI to show loading
-      property = await WebService.propertyDetail(propertyId);
-      // Handle your logic here to split, format, or bind data.
+      notifyListeners();
+      property = await WebService.propertyDetailUser(propertyId);
       isLoading = false;
-      notifyListeners(); // Notify UI to update with new data
+      notifyListeners();
     } catch (e) {
       isLoading = false;
-      notifyListeners(); // Notify UI to stop loading even in error case
+      notifyListeners();
       print("Error fetching property details: $e");
     }
   }

@@ -1,5 +1,3 @@
-
-
 import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -43,17 +41,17 @@ class FilterService {
         Logger().d("Clearing $key with value ${_defaultFilters[key]}");
         await prefs.setInt(key, _defaultFilters[key] ?? -1);
       } else if (_defaultFilters[key] is String) {
-         Logger().d("Clearing $key with value ${_defaultFilters[key]}");
+        Logger().d("Clearing $key with value ${_defaultFilters[key]}");
         await prefs.setString(key, _defaultFilters[key] ?? "");
       } else if (_defaultFilters[key] is List<String>) {
-         Logger().d("Clearing $key with value ${_defaultFilters[key]}");
-      await prefs.setStringList(key, _defaultFilters[key] as List<String>);
-    } else if (_defaultFilters[key] is List) {
-       Logger().d("Clearing $key with value ${_defaultFilters[key]}");
-      // Handle other types of lists if necessary
-      await prefs.setStringList(
-          key, (_defaultFilters[key] as List).map((e) => e.toString()).toList());
-    }
+        Logger().d("Clearing $key with value ${_defaultFilters[key]}");
+        await prefs.setStringList(key, _defaultFilters[key] as List<String>);
+      } else if (_defaultFilters[key] is List) {
+        Logger().d("Clearing $key with value ${_defaultFilters[key]}");
+        // Handle other types of lists if necessary
+        await prefs.setStringList(key,
+            (_defaultFilters[key] as List).map((e) => e.toString()).toList());
+      }
     }
   }
 

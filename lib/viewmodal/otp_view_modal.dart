@@ -5,25 +5,19 @@ import 'package:who_we/service/webservice.dart';
 
 class OtpViewModal extends ChangeNotifier {
   bool _isLoading = false;
+
   bool get isLoading => _isLoading;
   OtpResponse? _otpResponse;
+
   OtpResponse? get otpResponse => _otpResponse;
 
-  Future<void> otp(String otp, int user_id, BuildContext context) async {
+  Future<void> otp(String otp, int user_id) async {
     _otpResponse = null;
     _isLoading = true;
     notifyListeners();
 
-    // bool isConnected = await NetworkUtil.checkNetworkConnectivity();
-    // if (!isConnected) {
-    //   _isLoading = false;
-    //   notifyListeners();
-
-    //   return;
-    // }
-
     try {
-      final OtpResponse response = await WebService.otp(otp, user_id, context);
+      final OtpResponse response = await WebService.otp(otp, user_id);
       _otpResponse = response;
       _isLoading = false;
       notifyListeners();

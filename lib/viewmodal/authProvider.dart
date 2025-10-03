@@ -5,7 +5,7 @@ class UserProvider extends ChangeNotifier {
   String _otp = "";
 
   bool get isLoggedIn => _isLoggedIn;
-   String get otp => _otp;
+  String get otp => _otp;
 
   void setLoggedIn(bool value) {
     _isLoggedIn = value;

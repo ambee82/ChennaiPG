@@ -289,7 +289,7 @@ class PropertyListModal {
 }
 
 class PropertyListView {
-  PropertyListView( {
+  PropertyListView({
     required this.id,
     required this.userId,
     required this.tenantId,
@@ -330,6 +330,9 @@ class PropertyListView {
     this.pgDeposit,
     this.pgBedrooms,
     this.shareLink,
+    this.bathroom,
+    this.bills,
+    this.guestAllowed,
   });
 
   final int? id;
@@ -372,6 +375,103 @@ class PropertyListView {
   final List<String>? pgDeposit;
   final String? pgBedrooms;
   final String? shareLink;
+  final String? bathroom;
+  final String? bills;
+  final int? guestAllowed;
+
+  PropertyListView copyWith({
+    int? id,
+    int? userId,
+    dynamic tenantId,
+    int? propertyType,
+    String? category,
+    String? propertyName,
+    String? shortName,
+    dynamic description,
+    int? bedrooms,
+    dynamic bathrooms,
+    String? size,
+    String? facing,
+    int? age,
+    dynamic totalFloors,
+    dynamic floor,
+    String? expectedRent,
+    String? expectedDeposit,
+    String? maintenance,
+    dynamic community,
+    int? availability,
+    int? furnishing,
+    int? tenantsType,
+    int? isActive,
+    int? verificationStatus,
+    int? isFavorite,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    String? overallrating,
+    int? userCount,
+    Location? location,
+    List<Media>? media,
+    List<Amenity>? amenities,
+    List<PropertyVerification>? propertyVerifications,
+    String? preferredGender,
+    List<String>? pgRent,
+    List<String>? roomCategory,
+    List<String>? foodProvided,
+    List<String>? pgDeposit,
+    String? pgBedrooms,
+    String? shareLink,
+    String? bathroom,
+    String? bills,
+    int? guestAllowed,
+  }) {
+    return PropertyListView(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      tenantId: tenantId ?? this.tenantId,
+      propertyType: propertyType ?? this.propertyType,
+      category: category ?? this.category,
+      propertyName: propertyName ?? this.propertyName,
+      shortName: shortName ?? this.shortName,
+      description: description ?? this.description,
+      bedrooms: bedrooms ?? this.bedrooms,
+      bathrooms: bathrooms ?? this.bathrooms,
+      size: size ?? this.size,
+      facing: facing ?? this.facing,
+      age: age ?? this.age,
+      totalFloors: totalFloors ?? this.totalFloors,
+      floor: floor ?? this.floor,
+      expectedRent: expectedRent ?? this.expectedRent,
+      expectedDeposit: expectedDeposit ?? this.expectedDeposit,
+      maintenance: maintenance ?? this.maintenance,
+      community: community ?? this.community,
+      availability: availability ?? this.availability,
+      furnishing: furnishing ?? this.furnishing,
+      tenantsType: tenantsType ?? this.tenantsType,
+      isActive: isActive ?? this.isActive,
+      verificationStatus: verificationStatus ?? this.verificationStatus,
+      isFavorite: isFavorite ?? this.isFavorite,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      overallrating: overallrating ?? this.overallrating,
+      userCount: userCount ?? this.userCount,
+      location: location ?? this.location,
+      media: media ?? this.media,
+      amenities: amenities ?? this.amenities,
+      propertyVerifications:
+          propertyVerifications ?? this.propertyVerifications,
+      preferredGender: preferredGender ?? this.preferredGender,
+      pgRent: pgRent ?? this.pgRent,
+      roomCategory: roomCategory ?? this.roomCategory,
+      foodProvided: foodProvided ?? this.foodProvided,
+      pgDeposit: pgDeposit ?? this.pgDeposit,
+      pgBedrooms: pgBedrooms ?? this.pgBedrooms,
+      shareLink: shareLink ?? this.shareLink,
+      bathroom: bathroom ?? this.bathroom,
+      bills: bills ?? this.bills,
+      guestAllowed: guestAllowed ?? this.guestAllowed,
+    );
+  }
+
   factory PropertyListView.fromJson(Map<String, dynamic> json) {
     return PropertyListView(
       id: json["id"],
@@ -403,34 +503,41 @@ class PropertyListView {
       updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
       location:
           json["location"] == null ? null : Location.fromJson(json["location"]),
-      media: json["media"] == null
-          ? []
-          : List<Media>.from(json["media"]!.map((x) => Media.fromJson(x))),
-      amenities: json["amenities"] == null
-          ? []
-          : List<Amenity>.from(
-              json["amenities"]!.map((x) => Amenity.fromJson(x))),
-      propertyVerifications: json["property_verifications"] == null
-          ? []
-          : List<PropertyVerification>.from(json["property_verifications"]!
-              .map((x) => PropertyVerification.fromJson(x))),
+
+      media: json["media"] == null || json["media"] is! List
+          ? <Media>[]
+          : (json["media"] as List)
+              .map((x) => Media.fromJson(x as Map<String, dynamic>))
+              .toList(),
+
+      amenities: json["amenities"] == null || json["amenities"] is! List
+          ? <Amenity>[]
+          : (json["amenities"] as List)
+              .map((x) => Amenity.fromJson(x as Map<String, dynamic>))
+              .toList(),
+
+      propertyVerifications: json["property_verifications"] == null ||
+              json["property_verifications"] is! List
+          ? <PropertyVerification>[]
+          : (json["property_verifications"] as List)
+              .map((x) =>
+                  PropertyVerification.fromJson(x as Map<String, dynamic>))
+              .toList(),
+
       overallrating: json["overall_rating"] ?? "",
       userCount: json["user_count"] ?? 0,
       preferredGender: json["preferred_gender"],
-      pgRent: json["pg_rent"] == null
-          ? []
-          : List<String>.from(json["pg_rent"]!.map((x) => x)),
-      roomCategory: json["room_category"] == null
-          ? []
-          : List<String>.from(json["room_category"]!.map((x) => x)),
-      foodProvided: json["food_provided"] == null
-          ? []
-          : List<String>.from(json["food_provided"]!.map((x) => x)),
-      pgDeposit: json["pg_deposit"] == null
-          ? []
-          : List<String>.from(json["pg_deposit"]!.map((x) => x)),
+
+      pgRent: parseStringOrList(json["pg_rent"]),
+      roomCategory: parseStringOrList(json["room_category"]),
+      foodProvided: parseStringOrList(json["food_provided"]),
+      pgDeposit: parseStringOrList(json["pg_deposit"]),
+
       pgBedrooms: json["pg_bedrooms"] ?? "",
       shareLink: json["share_link"],
+      bathroom: json["bathroom"],
+      bills: json["bills"],
+      guestAllowed: json["guestAllowed"],
     );
   }
 
@@ -467,8 +574,30 @@ class PropertyListView {
         "amenities": amenities.map((x) => x.toJson()).toList(),
         "property_verifications":
             propertyVerifications.map((x) => x.toJson()).toList(),
-            "share_link":shareLink ?? ''
+        "share_link": shareLink ?? '',
       };
+}
+
+List<String> parseStringOrList(dynamic value) {
+  if (value == null) return <String>[];
+
+  if (value is String) {
+    if (value.trim().isEmpty) return <String>[];
+    return value
+        .split(",")
+        .map((e) => e.trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+  }
+
+  if (value is List) {
+    return value
+        .map((e) => e.toString().trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+  }
+
+  return [value.toString().trim()].where((e) => e.isNotEmpty).toList();
 }
 
 class Amenity {
@@ -655,14 +784,17 @@ class PropertyVerification {
 
   factory PropertyVerification.fromJson(Map<String, dynamic> json) {
     return PropertyVerification(
-        status: json["status"],
-        propertyId: json["property_id"],
-        id: json["id"],
-        roomcategory: json["room_category"]?.cast<String>() ?? []);
+      status: json["status"],
+      propertyId: json["property_id"],
+      id: json["id"],
+      roomcategory: parseStringOrList(json["room_category"]),
+    );
   }
 
   Map<String, dynamic> toJson() => {
         "status": status,
         "property_id": propertyId,
+        "id": id,
+        "room_category": roomcategory
       };
 }

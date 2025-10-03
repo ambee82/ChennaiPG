@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
@@ -30,7 +29,7 @@ class OwnerMyRatings extends StatefulWidget {
 class _OwnerMyRatingsState extends State<OwnerMyRatings> {
   bool _isLoading = false;
   Data1? myratings;
-   final controller = PageController(viewportFraction: 1.0);
+  final controller = PageController(viewportFraction: 1.0);
   @override
   void initState() {
     // TODO: implement initState
@@ -83,7 +82,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
         onDashBoardBack: widget.onDashBoardBack,
       ),
       body: _isLoading
-          ? CustomLoader()
+          ? const CustomLoader()
           : myratings == null
               ? Column(
                   children: [
@@ -118,7 +117,7 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                               style: GoogleFonts.nunito(
                                   fontSize: 18, fontWeight: FontWeight.w400),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 50,
                             )
                           ],
@@ -147,31 +146,32 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                         ),
                       ),
                       Stack(children: [
-                        Divider(),
-                         Align(
+                        const Divider(),
+                        Align(
                           alignment: Alignment.center,
-                           child: Container(
+                          child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                15
-                              )
+                                borderRadius: BorderRadius.circular(15)),
+                            height: 15.px,
+                            child: SmoothPageIndicator(
+                              controller: controller,
+                              count: 1,
+                              effect: ExpandingDotsEffect(
+                                  dotHeight:
+                                      ScreenUtils.calculateHeightPercentage(
+                                          context, 60),
+                                  dotWidth:
+                                      ScreenUtils.calculateWidthPercentage(
+                                          context, 40),
+                                  dotColor:
+                                      const Color.fromRGBO(237, 181, 46, 0.4),
+                                  activeDotColor: AppColors.secondary_color,
+                                  radius: 0),
                             ),
-                                       height: 15.px,
-                                       child: SmoothPageIndicator(
-                                         controller: controller,
-                                         count: 1,
-                                         effect: ExpandingDotsEffect(
-                                           dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
-                                           dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
-                                           dotColor: Color.fromRGBO(237, 181, 46, 0.4),
-                                           activeDotColor: AppColors.secondary_color,
-                                            radius: 0
-                                         ),
-                                       ),
-                                     ),
-                         ),
-                        ]),
-                      
+                          ),
+                        ),
+                      ]),
+
                       Padding(
                         padding: EdgeInsets.symmetric(
                           horizontal: widthPadding * .04,
@@ -179,25 +179,23 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              'Most Recent Rating Received',
-                              style: GoogleFonts.nunito(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 16.px,
-                                  color: Colors.black)
-                            ),
-                            SizedBox(
+                            Text('Most Recent Rating Received',
+                                style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 16.px,
+                                    color: Colors.black)),
+                            const SizedBox(
                               width: 10,
                             ),
                             TextButton(
                               onPressed: () {
                                 Get.to(
-                                  MyPropertyRatings(
+                                  const MyPropertyRatings(
                                     tabs: 1,
                                   ),
                                   transition: Transition
                                       .rightToLeft, // Choose from various transition options
-                                  duration: Duration(milliseconds: 500),
+                                  duration: const Duration(milliseconds: 500),
                                 );
                               },
                               child: Text(' See all',
@@ -212,10 +210,9 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                       InkWell(
                         onTap: () {
                           Get.to(MyPropertyReviewScreen(
-                            propertyId: myratings!
-                                .propertyDetails!.location!.propertyId!,
-                            userType: 1
-                          ));
+                              propertyId: myratings!
+                                  .propertyDetails!.location!.propertyId!,
+                              userType: 1));
                         },
                         child: RatingPropertyConatiner(
                           isEnrolled: true,
@@ -235,32 +232,31 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                               myratings!.propertyDetails!.category!,
                         ),
                       ),
-                      SizedBox(height: 10),
+                      const SizedBox(height: 10),
                       Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                15
-                              )
-                            ),
-                                       height: 15.px,
-                                       child: SmoothPageIndicator(
-                                         controller: controller,
-                                         count: 1,
-                                         effect: ExpandingDotsEffect(
-                                           dotHeight: ScreenUtils.calculateHeightPercentage(context, 60),
-                                           dotWidth: ScreenUtils.calculateWidthPercentage(context, 40),
-                                           dotColor: Color.fromRGBO(237, 181, 46, 0.4),
-                                           activeDotColor: AppColors.secondary_color,
-                                            radius: 0
-                                         ),
-                                       ),
-                                     ),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(15)),
+                        height: 15.px,
+                        child: SmoothPageIndicator(
+                          controller: controller,
+                          count: 1,
+                          effect: ExpandingDotsEffect(
+                              dotHeight: ScreenUtils.calculateHeightPercentage(
+                                  context, 60),
+                              dotWidth: ScreenUtils.calculateWidthPercentage(
+                                  context, 40),
+                              dotColor: const Color.fromRGBO(237, 181, 46, 0.4),
+                              activeDotColor: AppColors.secondary_color,
+                              radius: 0),
+                        ),
+                      ),
                       Container(
                         // surfaceTintColor: Colors.white,
                         color: Colors.white,
                         // elevation: 10.0,
                         child: MyReviews(
-                          review: myratings!.ratingDetails!.bestReviews, starRating: myratings!.ratingDetails!.rating!,
+                          review: myratings!.ratingDetails!.bestReviews,
+                          starRating: myratings!.ratingDetails!.rating!,
                         ),
                       ),
                       // Stack(children: [
@@ -289,46 +285,46 @@ class _OwnerMyRatingsState extends State<OwnerMyRatings> {
                       //    ),
                       //   ]),
 
-                        // Padding(
-                        //   padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                        //   child: Container(
-                        //     margin: EdgeInsets.symmetric(vertical: 16),
-                        //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                        //     decoration: BoxDecoration(
-                        //       color: Color(0xFFFFF3E0), // light orange background
-                        //       borderRadius: BorderRadius.circular(40), // pill shape
-                        //     ),
-                        //     child: Row(
-                        //       mainAxisSize: MainAxisSize.min,
-                        //       children: [
-                        //         // Icon circle
-                        //         Container(
-                        //           width: 36,
-                        //           height: 36,
-                        //           decoration: BoxDecoration(
-                        //             color: Color(0xFFFF9E14), // orange icon background
-                        //             shape: BoxShape.circle,
-                        //           ),
-                        //           child: Center(
-                        //             child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
-                        //           ),
-                        //         ),
-                        //         SizedBox(width: 12),
-                        //         // Text
-                        //         Expanded(
-                        //           child: Text(
-                        //             'Next quarter rating (Q2) will open on Mar 21, 2025',
-                        //             style: TextStyle(
-                        //               fontSize: 13,
-                        //               fontWeight: FontWeight.bold,
-                        //               color: Colors.black,
-                        //             ),
-                        //           ),
-                        //         ),
-                        //       ],
-                        //     ),
-                        //   ),
-                        // )
+                      // Padding(
+                      //   padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                      //   child: Container(
+                      //     margin: EdgeInsets.symmetric(vertical: 16),
+                      //     padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                      //     decoration: BoxDecoration(
+                      //       color: Color(0xFFFFF3E0), // light orange background
+                      //       borderRadius: BorderRadius.circular(40), // pill shape
+                      //     ),
+                      //     child: Row(
+                      //       mainAxisSize: MainAxisSize.min,
+                      //       children: [
+                      //         // Icon circle
+                      //         Container(
+                      //           width: 36,
+                      //           height: 36,
+                      //           decoration: BoxDecoration(
+                      //             color: Color(0xFFFF9E14), // orange icon background
+                      //             shape: BoxShape.circle,
+                      //           ),
+                      //           child: Center(
+                      //             child: SvgPicture.asset( 'assets/campaign.svg',height: 25,),
+                      //           ),
+                      //         ),
+                      //         SizedBox(width: 12),
+                      //         // Text
+                      //         Expanded(
+                      //           child: Text(
+                      //             'Next quarter rating (Q2) will open on Mar 21, 2025',
+                      //             style: TextStyle(
+                      //               fontSize: 13,
+                      //               fontWeight: FontWeight.bold,
+                      //               color: Colors.black,
+                      //             ),
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // )
                     ],
                   ),
                 ),

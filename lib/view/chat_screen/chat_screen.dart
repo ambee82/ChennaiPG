@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:dialog_flowtter/dialog_flowtter.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:get/route_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -36,15 +34,15 @@ class ChatScreenState extends State<CustomerChat> {
     "Tenant Related",
     "Chat with us"
   ];
-   String profileImage = "";
-   String? wowId = "";
+  String profileImage = "";
+  String? wowId = "";
   String? firstName = "";
   String? lastname = "";
   ViewProfileResponse? viewprofile;
   double latitudeL = 0.0;
   double longitudeL = 0.0;
-   bool _isLoading = false;
-    String? cityName = "";
+  bool _isLoading = false;
+  String? cityName = "";
   String? mobileNo = "";
   @override
   void initState() {
@@ -53,7 +51,8 @@ class ChatScreenState extends State<CustomerChat> {
     initializeDialogFlowtter();
     _initializeData();
     // Add initial chatbot message
-    addMessage(Message(text: DialogText(text: ["Hello, how can I help you?"])));
+    addMessage(
+        Message(text: DialogText(text: const ["Hello, how can I help you?"])));
   }
 
   Future<void> initializeDialogFlowtter() async {
@@ -125,7 +124,7 @@ class ChatScreenState extends State<CustomerChat> {
     }
   }
 
-    Future<void> _getProfileData() async {
+  Future<void> _getProfileData() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     String? latitute = prefs.getString("Lat");
     String? longitute = prefs.getString("Long");
@@ -141,14 +140,15 @@ class ChatScreenState extends State<CustomerChat> {
         firstName = value.data!.userdetails!.firstName!;
         lastname = value.data!.userdetails!.lastName!;
         wowId = value.data!.userdetails!.whoweId!;
-        mobileNo =value .data!.userdetails!.mobileNo ?? "";
-   prefs.setInt("subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
+        mobileNo = value.data!.userdetails!.mobileNo ?? "";
+        prefs.setInt(
+            "subcription_id", value.data!.userdetails!.subscriptionPlanId ?? 0);
       });
       print('profileimage=====>$profileImage');
     });
   }
 
-    Future<void> startChat(BuildContext context) async {
+  Future<void> startChat(BuildContext context) async {
     var agents = await FirebaseFirestore.instance
         .collection('users')
         .where('role', isEqualTo: 'agent')
@@ -211,16 +211,14 @@ class ChatScreenState extends State<CustomerChat> {
     } else {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text("No agents available")));
+      ).showSnackBar(const SnackBar(content: Text("No agents available")));
     }
   }
-
-   
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(),
+      appBar: const CustomAppBarHeader(),
       body: Container(
         child: Column(
           children: [
@@ -235,47 +233,46 @@ class ChatScreenState extends State<CustomerChat> {
             if (showPredefinedTexts)
               Container(
                 width: MediaQuery.sizeOf(context).width,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color: Color(0XFFE9EEFF)
-                  // gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                ),
+                    borderRadius: BorderRadius.circular(5),
+                    color: const Color(0XFFE9EEFF)
+                    // gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                    ),
                 child: Wrap(
                   spacing: 8.0,
                   runSpacing: 10,
                   alignment: WrapAlignment.center,
                   children: predefinedTexts.map((text) {
                     return ActionChip(
-                      side: BorderSide(color: AppColors.secondary_color),
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                      side: const BorderSide(color: AppColors.secondary_color),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 10),
                       label: Text(
                         text,
-                        style: 
-                        //GoogleFonts.nunito(color: Colors.white),
-                        AppTextStyles.propertyCategory,
+                        style:
+                            //GoogleFonts.nunito(color: Colors.white),
+                            AppTextStyles.propertyCategory,
                       ),
                       onPressed: () {
                         if (text == "Chat with us") {
-                       //  startChat(context);
-                   String  helpsupport=  'https://hoveerent.com/redirect-to-web?is_login=true&mobile_no=${mobileNo}';
-                       Get.to(
-            WebViewLoader(
-              loadUrl: helpsupport,
-              isBottomMenu: false,
-            ),
-            transition: Transition
-                .rightToLeft, // Choose from various transition options
-            duration: Duration(milliseconds: 500),
-          );
+                          //  startChat(context);
+                          String helpsupport =
+                              'https://hoveerent.com/redirect-to-web?is_login=true&mobile_no=${mobileNo}';
+                          Get.to(
+                            WebViewLoader(
+                              loadUrl: helpsupport,
+                              isBottomMenu: false,
+                            ),
+                            transition: Transition
+                                .rightToLeft, // Choose from various transition options
+                            duration: const Duration(milliseconds: 500),
+                          );
                         } else {
                           sendMessage(text);
                         }
                       },
-                      backgroundColor:
-                          AppColors.secondary_color,
+                      backgroundColor: AppColors.secondary_color,
                       labelStyle: const TextStyle(color: Colors.white),
                     );
                   }).toList(),

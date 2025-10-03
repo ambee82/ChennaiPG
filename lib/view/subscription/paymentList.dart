@@ -26,6 +26,7 @@ import 'package:who_we/view/subscription/subscriptionDetail.dart';
 class PaymentList extends StatefulWidget {
   final bool isBottomMenu;
   final VoidCallback? onDashBoardBack;
+
   const PaymentList(
       {super.key, required this.isBottomMenu, this.onDashBoardBack});
 
@@ -55,6 +56,7 @@ class _PaymentListState extends State<PaymentList> {
   Map<String, dynamic> verificationCount = {};
   Map<String, dynamic> postPropertyCount = {};
   int? role;
+
   // List<Map<String, dynamic>> faqList = [];
 
   // void fetchFAQCategories() async {
@@ -204,94 +206,39 @@ class _PaymentListState extends State<PaymentList> {
         onDashBoardBack: widget.onDashBoardBack,
       ),
       body: Container(
-        padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
         child: Column(
           children: [
             RichText(
                 text: TextSpan(
                     text: 'Subscription',
-                    style: AppTextStyles.subscriptionTitle,
+                    style: AppTextStyles.subscriptionTitle
+                        .copyWith(color: AppColors.app_primary_color),
                     children: [
                   TextSpan(
                       text: ' Plans',
                       style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w600,
                         fontSize: 20.px,
-                        color: AppColors.secondary_color,
+                        color: AppColors.app_primary_color,
                       ))
                 ])),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
-            //
-            //
-            Text(
-                role == 2
-                    ? 'Perfect for tenants looking for verified properties and additional rental benefits.'
-                    : role == 1
-                        ? 'Choose a right plan to showcase and manage your listings effectively.'
-                        : 'Find your next home faster. Get a plan that gives you full access and direct connections.',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.subscriptionHeading),
-            SizedBox(
-              height: 10,
-            ),
-            // Column(
-            //   crossAxisAlignment: CrossAxisAlignment.start,
-            //   children: [
-            //     Text(
-            //       "Verification limit: ${verificationCount['verificationRemainingCount']} / ${ verificationCount['verificationTotalCount'] ?? '0'}",
-            //       style: AppTextStyles.subscriptionHeading
-            //     ),
-            //     role == 1 ?
-            //     Text(
-            //       "Post property limit: ${postPropertyCount['postPropertyRemainingCount']} / ${postPropertyCount['postPropertyTotalCount'] ?? '0'}",
-            //       style: AppTextStyles.subscriptionHeading
-            //     ):SizedBox.shrink(),
-            //   ],
-            // ),
-
-            // _tabMonthYear(!isMonth),
-            //
-            //
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Expanded(
                 child: ListView.separated(
                     itemBuilder: (context, index) {
-                      Logger().d("planlistid====>${planList[index].id}");
-                      Logger().d("subscritpid====>${subscribedId}");
                       bool isActive = subscribedId == planList[index].id;
                       List<dynamic> featureList =
                           planList[index].featuresImage!;
-                      // bool isNextLevel =
-                      //     index > 0 && subscribedId == planList[index - 1].id;
-                      // bool isPreviousPurchased = index <
-                      //     planList
-                      //         .indexWhere((plan) => plan.id == subscribedId);
 
                       String buttonText;
                       Color buttonColor;
                       bool isClickable;
-
-                      // if (isActive) {
-                      //   buttonText = "Active";
-                      //   buttonColor = Colors.green;
-                      //   isClickable = false;
-                      // } else if (isNextLevel) {
-                      //   buttonText = "Upgrade";
-                      //   buttonColor = AppColors.secondary_color;
-                      //   isClickable = true;
-                      // } else if (isPreviousPurchased) {
-                      //   buttonText = "Buy now";
-                      //   buttonColor = Colors.grey;
-                      //   isClickable = false;
-                      // } else {
-                      //   buttonText = "Buy now";
-                      //   buttonColor = AppColors.secondary_color;
-                      //   isClickable = true;
-                      // }
                       if (isActive) {
                         buttonText = "Current Plan";
                         buttonColor = Colors.green;
@@ -304,7 +251,7 @@ class _PaymentListState extends State<PaymentList> {
                       } else {
                         buttonText =
                             isLogggedin ? "Upgrade Plan" : "Upgrade Plan";
-                        buttonColor = AppColors.secondary_color;
+                        buttonColor = AppColors.app_primary_color;
                         isClickable = true;
                       }
                       return InkWell(
@@ -316,9 +263,9 @@ class _PaymentListState extends State<PaymentList> {
                               selectedType: planList[index].durationType,
                               subdata: planList,
                             ),
-                            transition: Transition
-                                .rightToLeft, // Choose from various transition options
-                            duration: Duration(milliseconds: 500),
+                            transition: Transition.rightToLeft,
+                            // Choose from various transition options
+                            duration: const Duration(milliseconds: 500),
                           );
                         },
                         child: Container(
@@ -331,10 +278,10 @@ class _PaymentListState extends State<PaymentList> {
                                       color: Colors.white,
                                       borderRadius: BorderRadius.circular(12),
                                       border: Border.all(
-                                          color: AppColors.secondary_color)),
+                                          color: AppColors.app_primary_color)),
                                   height: 180,
                                   width: MediaQuery.of(context).size.width,
-                                  padding: EdgeInsets.symmetric(
+                                  padding: const EdgeInsets.symmetric(
                                       horizontal: 12, vertical: 25),
                                   child: Column(
                                     crossAxisAlignment:
@@ -350,7 +297,7 @@ class _PaymentListState extends State<PaymentList> {
                                               planList[index].image ?? '',
                                               fit: BoxFit.cover,
                                             ),
-                                            SizedBox(
+                                            const SizedBox(
                                               width: 10,
                                             ),
                                             Text(
@@ -366,7 +313,7 @@ class _PaymentListState extends State<PaymentList> {
                                           )
                                         ],
                                       ),
-                                      Divider(),
+                                      const Divider(),
                                       Container(
                                         // color: Colors.amber,
                                         width:
@@ -393,11 +340,11 @@ class _PaymentListState extends State<PaymentList> {
                                                         height: 23,
                                                         width: 23,
                                                       ),
-                                                      SizedBox(width: 8),
+                                                      const SizedBox(width: 8),
                                                       Expanded(
                                                         child: Text(
                                                           feature.text!,
-                                                          style: TextStyle(
+                                                          style: const TextStyle(
                                                               fontSize: 14,
                                                               fontWeight:
                                                                   FontWeight
@@ -433,7 +380,7 @@ class _PaymentListState extends State<PaymentList> {
                                     ),
                                     child: Center(
                                       child: loadingStates[index] == true
-                                          ? CircularProgressIndicator(
+                                          ? const CircularProgressIndicator(
                                               color: Colors.white,
                                             )
                                           : Text(
@@ -454,10 +401,15 @@ class _PaymentListState extends State<PaymentList> {
                                   child: InkWell(
                                     onTap: () {
                                       Get.to(
-                                        AddOnScreen(propertyId: 0,pgCount: 0,isPgPaymentCheck: true,pgTotalCount:0),
-                                        transition: Transition
-                                            .rightToLeft, // Choose from various transition options
-                                        duration: Duration(milliseconds: 500),
+                                        const AddOnScreen(
+                                            propertyId: 0,
+                                            pgCount: 0,
+                                            isPgPaymentCheck: true,
+                                            pgTotalCount: 0),
+                                        transition: Transition.rightToLeft,
+                                        // Choose from various transition options
+                                        duration:
+                                            const Duration(milliseconds: 500),
                                       );
                                     },
                                     child: Container(
@@ -588,9 +540,9 @@ class _PaymentListState extends State<PaymentList> {
       lastSelectedPlanName = plan.id;
       _razorpay.open(options);
     } else {
-      Get.to(LoginSignup(),
+      Get.to(const LoginSignup(),
           transition: Transition.rightToLeft,
-          duration: Duration(milliseconds: 500));
+          duration: const Duration(milliseconds: 500));
     }
   }
 
@@ -638,7 +590,7 @@ class _PaymentListState extends State<PaymentList> {
               },
             ),
             transition: Transition.rightToLeft,
-            duration: Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 500),
           );
         },
       );

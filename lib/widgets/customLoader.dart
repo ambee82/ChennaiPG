@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gif/gif.dart';
 
-
 class CustomLoader extends StatelessWidget {
   const CustomLoader({super.key});
 
@@ -10,29 +9,27 @@ class CustomLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: MediaQuery.of(context).size.height,
-      width: MediaQuery.of(context).size.width ,
+      width: MediaQuery.of(context).size.width,
       color: Colors.white,
       child: Center(
-        child:    ClipRRect(
-                    borderRadius: BorderRadius.circular(12.0),
-                    child: 
-                    Image.asset(
-                      'assets/hovee app logo.png',
-                      height: 75,
-                    ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12.0),
+          child: Image.asset(
+            'assets/chennai_pg.png',
+            height: 75,
+          ),
           //           SvgPicture.asset(
           // height: 40,
           // 'assets/hovee Rent complete logo.svg',)
-                  ),
+        ),
         // child: SizedBox(
-          
+
         //   height: 120,width: 120,
         //   child: LogoGifSs()),
       ),
     );
   }
 }
-
 
 class LogoGifSs extends StatefulWidget {
   const LogoGifSs({super.key});
@@ -45,6 +42,7 @@ class _LogoGifSsState extends State<LogoGifSs> with TickerProviderStateMixin {
   late final GifController gif_controller;
 
   late bool gifCompleted;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -65,17 +63,17 @@ class _LogoGifSsState extends State<LogoGifSs> with TickerProviderStateMixin {
         // !gifCompleted
         //         ?
         Gif(
-      image: AssetImage('assets/logo/hovee_rent_ V2.gif'),
+      image: const AssetImage('assets/logo/hovee_rent_ V2.gif'),
       height: 120,
       width: 120,
 
-      controller:
-          gif_controller, // if duration and fps is null, original gif fps will be used.
+      controller: gif_controller,
+      // if duration and fps is null, original gif fps will be used.
       //fps: 20,
       duration: const Duration(seconds: 2),
       autostart: Autostart.no,
       placeholder: (context) => SvgPicture.asset(
-        'assets/logo/hovee_rent_Logo.svg',
+        'assets/logo/chennai_pg.svg',
         width: 80,
         height: 40,
       ),
@@ -89,7 +87,7 @@ class _LogoGifSsState extends State<LogoGifSs> with TickerProviderStateMixin {
         gif_controller.reset();
         gif_controller.forward();
 
-        Future.delayed(Duration(seconds: 4), () {
+        Future.delayed(const Duration(seconds: 4), () {
           // print("\n\n\nqqqqqqqqqq\n\n\n");
           gifCompleted = true;
           setState(() {

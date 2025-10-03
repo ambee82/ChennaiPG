@@ -41,35 +41,35 @@ class _ReviewContainerState extends State<ReviewContainer>
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: ratingCount == 0
-            ? Center(
+            ? const Center(
                 child: Text("Ratings will be updated on a three-month cycle."),
               )
             : SingleChildScrollView(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                     Container(
-                      padding: EdgeInsets.all(5),
+                      padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
                           border: Border.all(color: Colors.black),
                           borderRadius: BorderRadius.circular(8)),
                       child: Text('${text}',
-                          textScaler: TextScaler.linear(1.2),
+                          textScaler: const TextScaler.linear(1.2),
                           style: GoogleFonts.nunito(
                               fontWeight: FontWeight.w700,
                               color: Colors.black)),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 8,
                     ),
                     Row(
                       children: [
                         RatingBarIndicator(
                           rating: rating,
-                          itemBuilder: (context, index) => Icon(
+                          itemBuilder: (context, index) => const Icon(
                             Icons.star,
                             color: Colors.amber,
                           ),
@@ -77,7 +77,7 @@ class _ReviewContainerState extends State<ReviewContainer>
                           itemSize: 25.0,
                           direction: Axis.horizontal,
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 8,
                         ),
                         Container(
@@ -93,7 +93,7 @@ class _ReviewContainerState extends State<ReviewContainer>
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text('${rating}',
-                                  textScaler: TextScaler.linear(1.0),
+                                  textScaler: const TextScaler.linear(1.0),
                                   style: GoogleFonts.nunito(
                                       fontWeight: FontWeight.w700,
                                       color: Colors.white)),
@@ -220,9 +220,9 @@ class _ReviewContainerState extends State<ReviewContainer>
                           imageUrl: widget.profileImage,
                           fit: BoxFit.cover,
                           placeholder: (context, url) =>
-                              CircularProgressIndicator(),
+                              const CircularProgressIndicator(),
                           errorWidget: (context, url, error) =>
-                              Icon(Icons.error),
+                              const Icon(Icons.error),
                         ),
                       ),
                       SizedBox(
@@ -252,7 +252,7 @@ class _ReviewContainerState extends State<ReviewContainer>
                 ],
               ),
             ),
-            Divider(
+            const Divider(
               thickness: 2.0,
             ),
             Container(
@@ -262,7 +262,7 @@ class _ReviewContainerState extends State<ReviewContainer>
                   children: [
                     TabBar(
                       controller: _tabController,
-                      indicatorColor: Color(0xff0024A5),
+                      indicatorColor: const Color(0xff0024A5),
                       indicatorSize: TabBarIndicatorSize.label,
                       indicatorWeight: 5.0,
                       tabs: [
@@ -399,7 +399,7 @@ class _ReviewContainerState extends State<ReviewContainer>
                 ),
               ),
             ),
-            Divider(
+            const Divider(
               thickness: 10.0,
             ),
             reviewText != null
@@ -439,7 +439,7 @@ class _ReviewContainerState extends State<ReviewContainer>
                     ),
                   )
                 : Container(),
-            SizedBox(
+            const SizedBox(
               height: 15,
             )
           ],

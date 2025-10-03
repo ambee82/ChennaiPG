@@ -13,6 +13,7 @@ class PropertyFavouriteModal {
   final List<MyFavouriteProperty> home;
   final List<MyFavouriteProperty> commercial;
   final List<MyFavouriteProperty> pg;
+
   // final List<MyFavouriteProperty> myFavouriteProperties;
 
   factory PropertyFavouriteModal.fromJson(Map<String, dynamic> json) {
@@ -129,6 +130,18 @@ class Amenity {
       updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "property_id": propertyId,
+        "amenity_id": amenityId,
+        "is_selected": isSelected,
+        "quantity": quantity,
+        "description": description,
+        "is_active": isActive,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
 }
 
 class Location {
@@ -191,6 +204,26 @@ class Location {
       longitude: json["longitude"],
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "property_id": propertyId,
+        "buildingname": buildingname,
+        "address": address,
+        "building_name": buildingName,
+        "street": street,
+        "area": area,
+        "pincode": pincode,
+        "city": city,
+        "state": state,
+        "country": country,
+        "landmark": landmark,
+        "icon": icon,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+        "latitude": latitude,
+        "longitude": longitude,
+      };
 }
 
 class Media {
@@ -220,10 +253,19 @@ class Media {
       updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "property_id": propertyId,
+        "file_name": fileName,
+        "file_path": filePath,
+        "created_at": createdAt?.toIso8601String(),
+        "updated_at": updatedAt?.toIso8601String(),
+      };
 }
 
 class Property {
-  Property( {
+  Property({
     required this.id,
     required this.userId,
     required this.tenantId,
@@ -266,8 +308,8 @@ class Property {
     this.pgdeposit,
     this.pgbedrooms,
     this.foodcategory,
-   required this.averageRating,
-   required this.userCount,
+    required this.averageRating,
+    required this.userCount,
   });
 
   final int? id;
@@ -316,7 +358,7 @@ class Property {
   final int userCount;
 
   factory Property.fromJson(Map<String, dynamic> json) {
-   //final averageRating = json["average_rating"];
+    //final averageRating = json["average_rating"];
     return Property(
       id: json["id"],
       userId: json["user_id"],
@@ -409,10 +451,17 @@ class PropertyVerification {
 
   factory PropertyVerification.fromJson(Map<String, dynamic> json) {
     return PropertyVerification(
-      status: json["status"],
-      propertyId: json["property_id"],
-      userId: json["user_id"],
-      id: json["id"],
+      status: json["status"] ?? '',
+      propertyId: json["property_id"] ?? '',
+      userId: json["user_id"] ?? '',
+      id: json["id"] ?? '',
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        "status": status,
+        "property_id": propertyId,
+        "id": id,
+        "user_id": userId,
+      };
 }

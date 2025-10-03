@@ -39,7 +39,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(
+                const SizedBox(
                   height: 4.59,
                 ),
                 Container(
@@ -50,7 +50,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
                     borderRadius: BorderRadius.circular(25),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 20,
                 ),
                 Row(
@@ -65,7 +65,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
                             child: Image.asset(
                                 'assets/updatedIcons/Whowe_curvededge.png'),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 6,
                           ),
                           Image.asset(
@@ -78,7 +78,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 Text(
@@ -88,12 +88,12 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
                       fontWeight: FontWeight.w500,
                       color: AppColors.secondary_color),
                 ),
-                SizedBox(height: 21),
+                const SizedBox(height: 21),
                 Container(
                   height: 50,
                   child: Row(
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         width: 80,
                       ),
                       Text(
@@ -101,7 +101,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
                         style: GoogleFonts.nunito(
                             fontSize: 22.0, color: AppColors.primary_color),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 2,
                       ),
                       DefaultTextStyle(
@@ -128,7 +128,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
                     ],
                   ),
                 ),
-                SizedBox(height: 31),
+                const SizedBox(height: 31),
                 SizedBox(
                   height: 150,
                   width: 150,
@@ -183,7 +183,7 @@ class _SuccessBottomModalState extends State<SuccessBottomModal> {
 
   Future<void> _navigateAfterAnimation() async {
     // Simulate delay to wait for the animation to finish
-    await Future.delayed(Duration(
+    await Future.delayed(const Duration(
         seconds: 5)); // Adjust the duration according to your animation
     // Navigate to RegisteredHome
     // Navigator.pushReplacement(

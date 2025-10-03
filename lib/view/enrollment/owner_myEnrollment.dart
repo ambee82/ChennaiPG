@@ -9,7 +9,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
-import 'package:logger/logger.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart'
@@ -22,12 +21,10 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/buttonUtils.dart';
-import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/newEnrollmentContainer.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
-import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/postRatings.dart';
 import 'package:who_we/view/bottom_modals/submittedModel.dart';
@@ -44,6 +41,7 @@ class OwnerMyEnrollments extends StatefulWidget {
   final int homeFilterIndex;
   final int? currentIndex;
   final VoidCallback? onDashBoardBack;
+
   const OwnerMyEnrollments(
       {super.key,
       required this.isBottomMenu,
@@ -58,7 +56,7 @@ class OwnerMyEnrollments extends StatefulWidget {
 class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
   bool? isLogggedin;
 
-  int currentindex = 1;
+  int currentindex = 3;
   late int homeFilterIndex;
   late int commercialFilterIndex;
   late int pgFilterIndex;
@@ -76,14 +74,16 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
     },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_accepted.svg',
-       'title': 'Enrolled'
+      'title': 'Enrolled'
     },
-    {'icon': 'assets/updatedIcons/hovee_rent_app_query.svg', 'title': 'Queried'},
+    {
+      'icon': 'assets/updatedIcons/hovee_rent_app_query.svg',
+      'title': 'Queried'
+    },
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Rejected'
     },
-    
     {
       'icon': 'assets/updatedIcons/hovee_rent_app_rejected.svg',
       'title': 'Closed'
@@ -104,19 +104,19 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
     type: MaskAutoCompletionType.eager,
     filter: {"#": RegExp(r'[0-9]')},
   );
- 
- Enrolling? enrollmentItem;
- final int roleType= 0;
- late List<bool> selectedStatuses;
+
+  Enrolling? enrollmentItem;
+  final int roleType = 0;
+  late List<bool> selectedStatuses;
+
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-     selectedStatuses =
-        List.filled(options.length, true);
+    selectedStatuses = List.filled(options.length, true);
     homeFilterIndex = 5;
     commercialFilterIndex = widget.homeFilterIndex;
-    pgFilterIndex =5;
+    pgFilterIndex = 5;
     if (widget.currentIndex != null) {
       currentindex = widget.currentIndex!;
     }
@@ -190,79 +190,79 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
     }
   }
 
-   void showTopRightFilterDialog(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder: (BuildContext context) {
-      return Align(
-        alignment: Alignment.topRight,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 170, right: 10), // Position near top-right
-          child: Material(
-            borderRadius: BorderRadius.circular(7),
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.53,
-              height: 270,
-              decoration: BoxDecoration(
-                color: Color(0XFFEEF1FF),
-                borderRadius: BorderRadius.circular(7),
-              ),
-              child: StatefulBuilder(
-                builder: (BuildContext context, StateSetter setModalState) {
-                  return Column(
-                    children: List.generate(options.length, (index) {
-                      return Container(
-                        height: 40,
-                        child: Transform.scale(
-                          scale: 1.0,
-                          child: CheckboxListTile(
-                            activeColor:
-                                AppColors.secondary_color.withOpacity(0.5),
-                            value: index == selectedIndex,
-                            onChanged: (value) {
-                              onFilterTapped(index);
-                              //Navigator.pop(context); // Close after selection
-                            },
-                            title: Row(
-                              children: [
-                                if (options[index]['icon'] != '')
-                                  SvgPicture.asset(
-                                    options[index]['icon'],
-                                    height: 24,
-                                    width: 24,
-                                  ),
-                                if (options[index]['icon'] != '')
-                                  SizedBox(width: 10),
-                                Text(options[index]['title'],style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,  
-                              fontSize: 14,
-                              color: Colors.black,
-                            )),
-                              ],
+  void showTopRightFilterDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 170, right: 10),
+            // Position near top-right
+            child: Material(
+              borderRadius: BorderRadius.circular(7),
+              child: Container(
+                width: MediaQuery.of(context).size.width * 0.53,
+                height: 270,
+                decoration: BoxDecoration(
+                  color: const Color(0XFFEEF1FF),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter setModalState) {
+                    return Column(
+                      children: List.generate(options.length, (index) {
+                        return Container(
+                          height: 40,
+                          child: Transform.scale(
+                            scale: 1.0,
+                            child: CheckboxListTile(
+                              activeColor:
+                                  AppColors.secondary_color.withOpacity(0.5),
+                              value: index == selectedIndex,
+                              onChanged: (value) {
+                                onFilterTapped(index);
+                                //Navigator.pop(context); // Close after selection
+                              },
+                              title: Row(
+                                children: [
+                                  if (options[index]['icon'] != '')
+                                    SvgPicture.asset(
+                                      options[index]['icon'],
+                                      height: 24,
+                                      width: 24,
+                                    ),
+                                  if (options[index]['icon'] != '')
+                                    const SizedBox(width: 10),
+                                  Text(options[index]['title'],
+                                      style: GoogleFonts.nunito(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14,
+                                        color: Colors.black,
+                                      )),
+                                ],
+                              ),
+                              controlAffinity: ListTileControlAffinity.leading,
                             ),
-                            controlAffinity: ListTileControlAffinity.leading,
                           ),
-                        ),
-                      );
-                    }),
-                  );
-                },
+                        );
+                      }),
+                    );
+                  },
+                ),
               ),
             ),
           ),
-        ),
-      );
-    },
-  );
-}
-
-
+        );
+      },
+    );
+  }
 
   Widget _buildGridOptions() {
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 10),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 15,
         crossAxisSpacing: 10,
@@ -325,14 +325,15 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
         children: [
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Image.asset(
             'assets/sampleUse/No_Enrollment_Found_Image_web.png',
             height: 200,
           ),
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Center(
-            child: Text("No properties enrolled yet.", style: AppTextStyles.heading16),
+            child: Text("No properties enrolled yet.",
+                style: AppTextStyles.heading16),
           ),
         ],
       ),
@@ -347,9 +348,9 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         onDashBoardBack: widget.onDashBoardBack,
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: _isLoading // Show loader if data is still being fetched
-            ? CustomLoader()
+            ? const CustomLoader()
             : SingleChildScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
@@ -361,41 +362,18 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                         Text(
                           'My Enrollments',
                           style: GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 20.px,
-    color: Colors.black,
-  ),
+                            fontWeight: FontWeight.w600,
+                            fontSize: 20.px,
+                            color: Colors.black,
+                          ),
                         ),
-                        // GestureDetector(
-                        //   onTap: () {
-                        //     // Show dropdown menu for filter options
-                        //     // showFilterDropdown(context);
-                        //     filterDialog(context);
-                        //   },
-                        //   child: Icon(Icons.filter_list),
-                        // )
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        TabBarUtils(
-                          onTabSelected: (int index) {
-                            setState(() {
-                              currentindex = index;
-                            });
-                          },
-                          title_01: "Home",
-                          title_02: "Commercial",
-                          title_03: "PG",
-                          currentIndex: currentindex,
-                        ),
+
                         GestureDetector(
                           onTap: () {
                             showTopRightFilterDialog(context);
                           },
                           child: Container(
-                            padding: EdgeInsets.all(5),
+                            padding: const EdgeInsets.all(5),
                             //width: 50,
                             height: ScreenUtils.calculateHeightPercentage(
                                 context, 338),
@@ -416,22 +394,29 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                               width: 30,
                             ),
                           ),
-                        ),
+                        ), // GestureDetector(
+                        //   onTap: () {
+                        //     // Show dropdown menu for filter options
+                        //     // showFilterDropdown(context);
+                        //     filterDialog(context);
+                        //   },
+                        //   child: Icon(Icons.filter_list),
+                        // )
                       ],
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 20),
                     FutureBuilder(
                         future: _enrollmentFuture,
                         builder: (context, snapshot) {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
                             return Container(
-                              margin: EdgeInsets.symmetric(vertical: 120),
+                              margin: const EdgeInsets.symmetric(vertical: 120),
                               child: Center(
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12.0),
                                   child: Image.asset(
-                                   'assets/hovee app logo.png',
+                                    'assets/chennai_pg.png',
                                     height: 70,
                                   ),
                                 ),
@@ -446,7 +431,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                 child: Text('Error: ${snapshot.error}'));
                           } else if (!snapshot.hasData ||
                               snapshot.data == null) {
-                            return Center(child: Text(''));
+                            return const Center(child: Text(''));
                           }
                           print("ptinty errkmrg");
                           final homeVerificationList =
@@ -485,14 +470,12 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                           }
 
                           return ListView.separated(
-                              physics:
-                                  NeverScrollableScrollPhysics(), // Prevent inner scrolling
+                              physics: const NeverScrollableScrollPhysics(),
+                              // Prevent inner scrolling
                               shrinkWrap: true,
                               itemBuilder: (context, index) {
-                             
                                 return InkWell(
                                   onTap: () {
-                                     
                                     showModalBottomSheet(
                                       isDismissible: false,
                                       isScrollControlled: true,
@@ -500,186 +483,192 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       context: context,
                                       builder: (context) => EnrollmentPreview(
                                         onSubmitAcceptancecode: () async {
-                                       showModalBottomSheet(
-                                            // useRootNavigator: true,
-                                            barrierColor:
-                                                Colors.black.withOpacity(0.8),
-                                            context: context,
-                                            isScrollControlled: true,
-                                            shape: const RoundedRectangleBorder(
-                                              borderRadius: BorderRadius.vertical(
-                                                  top: Radius.circular(
-                                                      0.0)), // Set border radius
-                                            ),
-                                            builder: (BuildContext context) {
-                                              return RemoveVerificationModal(
-                                                onAccept: () async {
-  final parentContext = Navigator.of(context, rootNavigator: true).context;
-                                          int statuscode = await WebService
-                                                  .submitAcceptanceCode(
-                                                      parentContext,
-                                                     currentList[index].id!,
-                                                      '');
-                                              print(
-                                                  "getting status code after getting the ====>$statuscode");
-                                              if (statuscode == 200) {
-                                               // Navigator.pop(context);
+                                          showModalBottomSheet(
+                                              // useRootNavigator: true,
+                                              barrierColor:
+                                                  Colors.black.withOpacity(0.8),
+                                              context: context,
+                                              isScrollControlled: true,
+                                              shape:
+                                                  const RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.vertical(
+                                                    top: Radius.circular(
+                                                        0.0)), // Set border radius
+                                              ),
+                                              builder: (BuildContext context) {
+                                                return RemoveVerificationModal(
+                                                  onAccept: () async {
+                                                    final parentContext =
+                                                        Navigator.of(context,
+                                                                rootNavigator:
+                                                                    true)
+                                                            .context;
+                                                    int statuscode =
+                                                        await WebService
+                                                            .submitAcceptanceCode(
+                                                                parentContext,
+                                                                currentList[
+                                                                        index]
+                                                                    .id!,
+                                                                '');
+                                                    print(
+                                                        "getting status code after getting the ====>$statuscode");
+                                                    if (statuscode == 200) {
+                                                      // Navigator.pop(context);
 
-                                                showModalBottomSheet(
-                                                    // useRootNavigator: true,
-                                                    barrierColor: Colors.black
-                                                        .withOpacity(
-                                                      0.8,
-                                                    ),
-                                                    context: parentContext,
-                                                    isScrollControlled: true,
-                                                    isDismissible: false,
-                                                    enableDrag: false,
-                                                    shape:
-                                                        const RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.vertical(
-                                                        top: Radius.circular(
-                                                          0.0,
-                                                        ),
-                                                      ), // Set border radius
-                                                    ),
-                                                    builder:
-                                                        (BuildContext context) {
-                                                      return EnrollSuccessPopUp(
-                                                        userType: 0,
-                                                      );
-                                                    });
-                                                _enrollmentFuture =
-                                                    getEnrollmentLists(
-                                                        1, currentindex);
-                                              } else if (statuscode == 201) {
-                                                print(
-                                                    "getting status code==>${"qwe"}");
-                                                showModalBottomSheet(
-                                                  isDismissible: false,
-                                                  context: parentContext,
-                                                  isScrollControlled: true,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  builder: (context) {
-                                                    return Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                        vertical: 20,
-                                                        horizontal: 20,
-                                                      ),
-                                                      width: double.infinity,
-                                                      height: 240,
-                                                      decoration: BoxDecoration(
-                                                        color: Colors.white,
-                                                      ),
-                                                      child: Column(
-                                                        children: [
-                                                          Text(
-                                                            "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
-                                                            style: AppTextStyles
-                                                                .heading16,
+                                                      showModalBottomSheet(
+                                                          // useRootNavigator: true,
+                                                          barrierColor: Colors
+                                                              .black
+                                                              .withOpacity(
+                                                            0.8,
                                                           ),
-                                                          SizedBox(
-                                                            height: 20,
+                                                          context:
+                                                              parentContext,
+                                                          isScrollControlled:
+                                                              true,
+                                                          isDismissible: false,
+                                                          enableDrag: false,
+                                                          shape:
+                                                              const RoundedRectangleBorder(
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .vertical(
+                                                              top: Radius
+                                                                  .circular(
+                                                                0.0,
+                                                              ),
+                                                            ), // Set border radius
                                                           ),
-                                                          Container(
-                                                            height: 112,
+                                                          builder: (BuildContext
+                                                              context) {
+                                                            return const EnrollSuccessPopUp(
+                                                              userType: 0,
+                                                            );
+                                                          });
+                                                      _enrollmentFuture =
+                                                          getEnrollmentLists(
+                                                              1, currentindex);
+                                                    } else if (statuscode ==
+                                                        201) {
+                                                      print(
+                                                          "getting status code==>${"qwe"}");
+                                                      showModalBottomSheet(
+                                                        isDismissible: false,
+                                                        context: parentContext,
+                                                        isScrollControlled:
+                                                            true,
+                                                        backgroundColor:
+                                                            Colors.transparent,
+                                                        builder: (context) {
+                                                          return Container(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .symmetric(
+                                                              vertical: 20,
+                                                              horizontal: 20,
+                                                            ),
+                                                            width:
+                                                                double.infinity,
+                                                            height: 240,
+                                                            decoration:
+                                                                const BoxDecoration(
+                                                              color:
+                                                                  Colors.white,
+                                                            ),
                                                             child: Column(
                                                               children: [
-                                                                Expanded(
-                                                                  child:
-                                                                      InkWell(
-                                                                    onTap:
-                                                                        () async {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                      print(
-                                                                          "getting1234567890");
-                                                                      bool?
-                                                                          isAddressUpdated =
-                                                                          await Navigator
-                                                                              .push(
-                                                                        context,
-                                                                        MaterialPageRoute(
-                                                                          builder: (context) => Profile(
-                                                                              role: "Tenant",
-                                                                              tabValue: 2),
-                                                                        ),
-                                                                      );
-                                                                      if (isAddressUpdated!) {}
-                                                                    },
-                                                                    child:
-                                                                        Container(
-                                                                      decoration: BoxDecoration(
-                                                                          color: AppColors
-                                                                              .primary_color,
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(12)),
-                                                                      child:
-                                                                          Center(
+                                                                Text(
+                                                                  "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
+                                                                  style: AppTextStyles
+                                                                      .heading16,
+                                                                ),
+                                                                const SizedBox(
+                                                                  height: 20,
+                                                                ),
+                                                                Container(
+                                                                  height: 112,
+                                                                  child: Column(
+                                                                    children: [
+                                                                      Expanded(
                                                                         child:
-                                                                            Text(
-                                                                          'Change Address',
-                                                                          style:
-                                                                              AppTextStyles.quoteMark,
+                                                                            InkWell(
+                                                                          onTap:
+                                                                              () async {
+                                                                            Navigator.pop(context);
+                                                                            print("getting1234567890");
+                                                                            bool?
+                                                                                isAddressUpdated =
+                                                                                await Navigator.push(
+                                                                              context,
+                                                                              MaterialPageRoute(
+                                                                                builder: (context) => Profile(role: "Tenant", tabValue: 2),
+                                                                              ),
+                                                                            );
+                                                                            if (isAddressUpdated!) {}
+                                                                          },
+                                                                          child:
+                                                                              Container(
+                                                                            decoration:
+                                                                                BoxDecoration(color: AppColors.primary_color, borderRadius: BorderRadius.circular(12)),
+                                                                            child:
+                                                                                Center(
+                                                                              child: Text(
+                                                                                'Change Address',
+                                                                                style: AppTextStyles.quoteMark,
+                                                                              ),
+                                                                            ),
+                                                                          ),
                                                                         ),
                                                                       ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                SizedBox(
-                                                                  height: 12,
-                                                                ),
-                                                                Expanded(
-                                                                  child:
-                                                                      InkWell(
-                                                                    onTap: () {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                    },
-                                                                    child:
-                                                                        Container(
-                                                                      decoration: BoxDecoration(
-                                                                          color: AppColors
-                                                                              .primary_color,
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(12)),
-                                                                      child:
-                                                                          Center(
+                                                                      const SizedBox(
+                                                                        height:
+                                                                            12,
+                                                                      ),
+                                                                      Expanded(
                                                                         child:
-                                                                            Text(
-                                                                          'Cancel',
-                                                                          style:
-                                                                              AppTextStyles.quoteMark,
+                                                                            InkWell(
+                                                                          onTap:
+                                                                              () {
+                                                                            Navigator.pop(context);
+                                                                          },
+                                                                          child:
+                                                                              Container(
+                                                                            decoration:
+                                                                                BoxDecoration(color: AppColors.primary_color, borderRadius: BorderRadius.circular(12)),
+                                                                            child:
+                                                                                Center(
+                                                                              child: Text(
+                                                                                'Cancel',
+                                                                                style: AppTextStyles.quoteMark,
+                                                                              ),
+                                                                            ),
+                                                                          ),
                                                                         ),
                                                                       ),
-                                                                    ),
+                                                                    ],
                                                                   ),
                                                                 ),
                                                               ],
                                                             ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    );
+                                                          );
+                                                        },
+                                                      );
+                                                    }
+                                                    ;
                                                   },
+                                                  isResend: currentList[index]
+                                                          .isCodeGenerated !=
+                                                      0,
                                                 );
-                                              };
-                                                },
-                                                isResend: currentList[index]
-                                                        .isCodeGenerated !=
-                                                    0,
-                                              );
-                                            });
-                                  
+                                              });
                                         },
                                         onReasonView: () {
                                           String rejectMsg =
-                                             currentList[index].rejectReason!;
-                                             String cancelMsg =
-                                            currentList[index].cancelReason ?? "";
+                                              currentList[index].rejectReason!;
+                                          String cancelMsg =
+                                              currentList[index].cancelReason ??
+                                                  "";
                                           showDialog(
                                             context: context,
                                             builder: (context) {
@@ -702,7 +691,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   ],
                                                 ),
                                                 content: Container(
-                                                  padding: EdgeInsets.symmetric(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
                                                       horizontal: 12,
                                                       vertical: 16),
                                                   decoration: BoxDecoration(
@@ -714,16 +704,18 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   ),
                                                   child: SingleChildScrollView(
                                                     child: Text(
-                                                    currentList[index].status == 5
-                                                        ? cancelMsg
-                                                        : rejectMsg,
-                                                    style: GoogleFonts.nunito(
-                                                      color: Colors.black,
-                                                      fontSize: 16,
-                                                      fontWeight:
-                                                          FontWeight.w600,
+                                                      currentList[index]
+                                                                  .status ==
+                                                              5
+                                                          ? cancelMsg
+                                                          : rejectMsg,
+                                                      style: GoogleFonts.nunito(
+                                                        color: Colors.black,
+                                                        fontSize: 16,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
                                                     ),
-                                                  ),
                                                   ),
                                                 ),
                                                 actions: <Widget>[
@@ -837,31 +829,35 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                           //       );
                                           //     });
                                           SnackBarUtils.showSuccessSnackBar(
-                                            context,
-                                            'Enrollment re-requested successfully!');
+                                              context,
+                                              'Enrollment re-requested successfully!');
                                         },
                                         isResubmit: currentList[index]
-                                            .rejectReason!.isNotEmpty,
+                                            .rejectReason!
+                                            .isNotEmpty,
                                         enrollmentData: currentList[index],
                                         userType: 0,
                                         filterType: currentindex == 1
                                             ? homeFilterIndex
                                             : commercialFilterIndex,
                                         isShowBottom:
-                                            currentList[index].initiate_role != 2,
+                                            currentList[index].initiate_role !=
+                                                2,
                                         isHome:
                                             currentindex == 1 ? true : false,
                                         onResubmitEnrollment: () {
                                           print(
                                               "printn outside ethew enrololmebnt condey");
                                           DateTime startdate = DateTime.parse(
-                                              currentList[index].startDate
+                                              currentList[index]
+                                                  .startDate
                                                   .toString());
                                           String formattedStartDate =
                                               DateFormat('dd | MM | yyyy')
                                                   .format(startdate);
                                           DateTime enddate = DateTime.parse(
-                                              currentList[index].endDate
+                                              currentList[index]
+                                                  .endDate
                                                   .toString());
                                           String formattedendDate =
                                               DateFormat('dd | MM | yyyy')
@@ -873,7 +869,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                 formattedStartDate;
                                             _endDate.text = formattedendDate;
                                             _selectedRoomCategoryType.text =
-                                                currentList[index].room_category! ??
+                                                currentList[index]
+                                                        .room_category! ??
                                                     "";
                                           });
                                           showModalBottomSheet(
@@ -926,34 +923,35 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                           .showErrorSnackBar(
                                                               context,
                                                               "Please select the end date");
-                                                    } else if (currentList[index]
+                                                    } else if (currentList[
+                                                                    index]
                                                                 .status ==
                                                             3 &&
                                                         _selectedRoomCategoryType
                                                                 .text ==
                                                             "" &&
-                                                       currentList[index].property!
+                                                        currentList[index]
+                                                                .property!
                                                                 .category ==
                                                             "PG") {
                                                       SnackBarUtils
                                                           .showErrorSnackBar(
                                                               context,
                                                               "Please choose the Room type");
-                                                    } 
-                                                    else if(_rejectReason.text.isEmpty){
+                                                    } else if (_rejectReason
+                                                        .text.isEmpty) {
                                                       SnackBarUtils
                                                           .showErrorSnackBar(
                                                               context,
                                                               "Enter the reason for Query");
-                                                    }
-                                                    else {
+                                                    } else {
                                                       postEnrollment(
                                                           context,
                                                           convertDateString(
                                                               _startDate.text),
                                                           convertDateString(
                                                               _endDate.text),
-                                                         currentList[index]
+                                                          currentList[index]
                                                               .verification!
                                                               .id!,
                                                           1,
@@ -965,27 +963,32 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                           _selectedRoomCategoryType
                                                               .text,
                                                           currentList[index]
-                                                              .resubmitcount ??
+                                                                  .resubmitcount ??
                                                               0);
                                                     }
                                                   },
                                                   isChecked: _isChecked,
-                                                  verificationId: currentList[index]
-                                                      .verification!.id!,
+                                                  verificationId:
+                                                      currentList[index]
+                                                          .verification!
+                                                          .id!,
                                                   profileImage: '',
                                                   profileName: '',
                                                   wowId: '',
                                                   ratings: 0.0,
                                                   userRated: '',
-                                                  roomCategory: currentList[index]
-                                                      .verification!
-                                                      .roomcategory!,
+                                                  roomCategory:
+                                                      currentList[index]
+                                                          .verification!
+                                                          .roomcategory!,
                                                   propertyCategory:
                                                       currentList[index]
-                                                          .property!.category,
-                                                  resubmitCount: currentList[index]
-                                                          .resubmitcount ??
-                                                      0,
+                                                          .property!
+                                                          .category,
+                                                  resubmitCount:
+                                                      currentList[index]
+                                                              .resubmitcount ??
+                                                          0,
                                                 );
                                               });
                                         },
@@ -993,8 +996,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                     );
                                   },
                                   child: EnrollmentContainer(
-                                     onSubmitAcceptancecode: () async {
-                                           showModalBottomSheet(
+                                      onSubmitAcceptancecode: () async {
+                                        showModalBottomSheet(
                                             // useRootNavigator: true,
                                             barrierColor:
                                                 Colors.black.withOpacity(0.8),
@@ -1008,182 +1011,190 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                             builder: (BuildContext context) {
                                               return RemoveVerificationModal(
                                                 onAccept: () async {
-                                                      final parentContext = Navigator.of(context, rootNavigator: true).context;
-                                          int statuscode = await WebService
-                                                  .submitAcceptanceCode(
-                                                      parentContext,
-                                                     currentList[index].id!,
-                                                      '');
-                                              print(
-                                                  "getting status code after getting the ====>$statuscode");
-                                              if (statuscode == 200) {
-                                               // Navigator.pop(context);
+                                                  final parentContext =
+                                                      Navigator.of(context,
+                                                              rootNavigator:
+                                                                  true)
+                                                          .context;
+                                                  int statuscode =
+                                                      await WebService
+                                                          .submitAcceptanceCode(
+                                                              parentContext,
+                                                              currentList[index]
+                                                                  .id!,
+                                                              '');
+                                                  print(
+                                                      "getting status code after getting the ====>$statuscode");
+                                                  if (statuscode == 200) {
+                                                    // Navigator.pop(context);
 
-                                                showModalBottomSheet(
-                                                    // useRootNavigator: true,
-                                                    barrierColor: Colors.black
-                                                        .withOpacity(
-                                                      0.8,
-                                                    ),
-                                                    context: parentContext,
-                                                    isScrollControlled: true,
-                                                    isDismissible: false,
-                                                    enableDrag: false,
-                                                    shape:
-                                                        const RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.vertical(
-                                                        top: Radius.circular(
-                                                          0.0,
+                                                    showModalBottomSheet(
+                                                        // useRootNavigator: true,
+                                                        barrierColor: Colors
+                                                            .black
+                                                            .withOpacity(
+                                                          0.8,
                                                         ),
-                                                      ), // Set border radius
-                                                    ),
-                                                    builder:
-                                                        (BuildContext context) {
-                                                      return EnrollSuccessPopUp(
-                                                        userType: 0,
-                                                      );
-                                                    });
-                                                _enrollmentFuture =
-                                                    getEnrollmentLists(
-                                                        1, currentindex);
-                                              } else if (statuscode == 201) {
-                                                print(
-                                                    "getting status code==>${"qwe"}");
-                                                showModalBottomSheet(
-                                                  isDismissible: false,
-                                                  context: parentContext,
-                                                  isScrollControlled: true,
-                                                  backgroundColor:
-                                                      Colors.transparent,
-                                                  builder: (context) {
-                                                    return Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                        vertical: 20,
-                                                        horizontal: 20,
-                                                      ),
-                                                      width: double.infinity,
-                                                      height: 240,
-                                                      decoration: BoxDecoration(
-                                                        color: Colors.white,
-                                                      ),
-                                                      child: Column(
-                                                        children: [
-                                                          Text(
-                                                            "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
-                                                            style: AppTextStyles
-                                                                .heading16,
-                                                          ),
-                                                          SizedBox(
-                                                            height: 20,
-                                                          ),
-                                                          Container(
-                                                            height: 112,
-                                                            child: Column(
-                                                              children: [
-                                                                Expanded(
-                                                                  child:
-                                                                      InkWell(
-                                                                    onTap:
-                                                                        () async {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                      print(
-                                                                          "getting1234567890");
-                                                                      bool?
-                                                                          isAddressUpdated =
-                                                                          await Navigator
-                                                                              .push(
-                                                                        context,
-                                                                        MaterialPageRoute(
-                                                                          builder: (context) => Profile(
-                                                                              role: "Tenant",
-                                                                              tabValue: 2),
-                                                                        ),
-                                                                      );
-                                                                      if (isAddressUpdated!) {}
-                                                                    },
-                                                                    child:
-                                                                        Container(
-                                                                      decoration: BoxDecoration(
-                                                                          color: AppColors
-                                                                              .primary_color,
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(12)),
-                                                                      child:
-                                                                          Center(
-                                                                        child:
-                                                                            Text(
-                                                                          'Change Address',
-                                                                          style:
-                                                                              AppTextStyles.quoteMark,
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                SizedBox(
-                                                                  height: 12,
-                                                                ),
-                                                                Expanded(
-                                                                  child:
-                                                                      InkWell(
-                                                                    onTap: () {
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                    },
-                                                                    child:
-                                                                        Container(
-                                                                      decoration: BoxDecoration(
-                                                                          color: AppColors
-                                                                              .primary_color,
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(12)),
-                                                                      child:
-                                                                          Center(
-                                                                        child:
-                                                                            Text(
-                                                                          'Cancel',
-                                                                          style:
-                                                                              AppTextStyles.quoteMark,
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
+                                                        context: parentContext,
+                                                        isScrollControlled:
+                                                            true,
+                                                        isDismissible: false,
+                                                        enableDrag: false,
+                                                        shape:
+                                                            const RoundedRectangleBorder(
+                                                          borderRadius:
+                                                              BorderRadius
+                                                                  .vertical(
+                                                            top:
+                                                                Radius.circular(
+                                                              0.0,
                                                             ),
+                                                          ), // Set border radius
+                                                        ),
+                                                        builder: (BuildContext
+                                                            context) {
+                                                          return const EnrollSuccessPopUp(
+                                                            userType: 0,
+                                                          );
+                                                        });
+                                                    _enrollmentFuture =
+                                                        getEnrollmentLists(
+                                                            1, currentindex);
+                                                  } else if (statuscode ==
+                                                      201) {
+                                                    print(
+                                                        "getting status code==>${"qwe"}");
+                                                    showModalBottomSheet(
+                                                      isDismissible: false,
+                                                      context: parentContext,
+                                                      isScrollControlled: true,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      builder: (context) {
+                                                        return Container(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .symmetric(
+                                                            vertical: 20,
+                                                            horizontal: 20,
                                                           ),
-                                                        ],
-                                                      ),
+                                                          width:
+                                                              double.infinity,
+                                                          height: 240,
+                                                          decoration:
+                                                              const BoxDecoration(
+                                                            color: Colors.white,
+                                                          ),
+                                                          child: Column(
+                                                            children: [
+                                                              Text(
+                                                                "This address is already linked to an existing 'home' property. Please enter a different address to continue this enrollment.",
+                                                                style: AppTextStyles
+                                                                    .heading16,
+                                                              ),
+                                                              const SizedBox(
+                                                                height: 20,
+                                                              ),
+                                                              Container(
+                                                                height: 112,
+                                                                child: Column(
+                                                                  children: [
+                                                                    Expanded(
+                                                                      child:
+                                                                          InkWell(
+                                                                        onTap:
+                                                                            () async {
+                                                                          Navigator.pop(
+                                                                              context);
+                                                                          print(
+                                                                              "getting1234567890");
+                                                                          bool?
+                                                                              isAddressUpdated =
+                                                                              await Navigator.push(
+                                                                            context,
+                                                                            MaterialPageRoute(
+                                                                              builder: (context) => Profile(role: "Tenant", tabValue: 2),
+                                                                            ),
+                                                                          );
+                                                                          if (isAddressUpdated!) {}
+                                                                        },
+                                                                        child:
+                                                                            Container(
+                                                                          decoration: BoxDecoration(
+                                                                              color: AppColors.primary_color,
+                                                                              borderRadius: BorderRadius.circular(12)),
+                                                                          child:
+                                                                              Center(
+                                                                            child:
+                                                                                Text(
+                                                                              'Change Address',
+                                                                              style: AppTextStyles.quoteMark,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    const SizedBox(
+                                                                      height:
+                                                                          12,
+                                                                    ),
+                                                                    Expanded(
+                                                                      child:
+                                                                          InkWell(
+                                                                        onTap:
+                                                                            () {
+                                                                          Navigator.pop(
+                                                                              context);
+                                                                        },
+                                                                        child:
+                                                                            Container(
+                                                                          decoration: BoxDecoration(
+                                                                              color: AppColors.primary_color,
+                                                                              borderRadius: BorderRadius.circular(12)),
+                                                                          child:
+                                                                              Center(
+                                                                            child:
+                                                                                Text(
+                                                                              'Cancel',
+                                                                              style: AppTextStyles.quoteMark,
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        );
+                                                      },
                                                     );
-                                                  },
-                                                );
-                                              };
+                                                  }
+                                                  ;
                                                 },
                                                 isResend: currentList[index]
                                                         .isCodeGenerated !=
                                                     0,
                                               );
                                             });
-                                  
-                                     },
+                                      },
                                       onRejectPermanently: () async {
                                         String? reason =
                                             await _showRejectionReasonDialog(
-                                                context, 3, currentList[index].id!);
+                                                context,
+                                                3,
+                                                currentList[index].id!);
                                         //onRejection
                                         if (reason != null &&
                                             reason.isNotEmpty) {
-                                          onRejection(
-                                              2, currentList[index].id!, reason);
+                                          onRejection(2, currentList[index].id!,
+                                              reason);
                                         }
                                       },
                                       onCallUser: () {
-                                       _makePhoneCall(
-                                                          '${currentList[index]
-                                                              .mobileNumber}');
+                                        _makePhoneCall(
+                                            '${currentList[index].mobileNumber}');
                                         // showDialog(
                                         //       barrierDismissible: false,
                                         //       context: context,
@@ -1219,10 +1230,11 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         //       });
                                       },
                                       onChat: () => onChat(
-                                          ownerId:
-                                              currentList[index].ownerId
-                                                  .toString(),
-                                          tenantId: currentList[index].tenantId
+                                          ownerId: currentList[index]
+                                              .ownerId
+                                              .toString(),
+                                          tenantId: currentList[index]
+                                              .tenantId
                                               .toString()),
                                       enrollData: currentList[index],
                                       roleType: 0,
@@ -1235,35 +1247,30 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
 
                                         if (reason != null &&
                                             reason.isNotEmpty) {
-                                          onCancelEnrollment(currentList[index].id!,
-                                              reason, currentindex);
+                                          onCancelEnrollment(
+                                              currentList[index].id!,
+                                              reason,
+                                              currentindex);
                                         }
                                       },
                                       isResubmit: currentList[index]
-                                          .rejectReason!.isNotEmpty,
+                                          .rejectReason!
+                                          .isNotEmpty,
                                       onPostRating: () {
                                         Get.to(
                                           PostRatings(
                                             propertyImage: currentList[index]
-                                                .property!.media[0].filePath!,
-                                            propertyType: currentList[index]
-                                                .property!.propertyType!.type!,
-                                            shortName: currentList[index]
-                                                .property!.shortName!,
-                                            area: currentList[index]
-                                                .property!.location!.street!,
-                                            city: currentList[index]
-                                                .property!.location!.city!,
-                                            enrollmentId: currentList[index].id!,
+                                                .property!
+                                                .media[0]
+                                                .filePath!,
+                                            verificationId:
+                                                currentList[index].verification?.id ?? 0,
                                             userType: 0,
-                                            enrollData: currentList[index],
-                                            size:
-                                                currentList[index].property!.size ??
-                                                    "",
                                           ),
-                                          transition: Transition
-                                              .rightToLeft, // Choose from various transition options
-                                          duration: Duration(milliseconds: 500),
+                                          transition: Transition.rightToLeft,
+                                          // Choose from various transition options
+                                          duration:
+                                              const Duration(milliseconds: 500),
                                         );
                                         // Navigator.push(
                                         //     context,
@@ -1308,7 +1315,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     Navigator.of(context).pop();
                                                     // completer.complete(controller.text);
                                                   },
-                                                  child: Text('Ok'),
+                                                  child: const Text('Ok'),
                                                 ),
                                               ],
                                             );
@@ -1362,9 +1369,11 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       },
                                       onReasonView: () {
                                         String rejectMsg =
-                                            currentList[index].rejectReason ?? "";
+                                            currentList[index].rejectReason ??
+                                                "";
                                         String cancelMsg =
-                                            currentList[index].cancelReason ?? "";
+                                            currentList[index].cancelReason ??
+                                                "";
                                         showDialog(
                                           context: context,
                                           builder: (context) {
@@ -1392,9 +1401,10 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                 ],
                                               ),
                                               content: Container(
-                                                padding: EdgeInsets.symmetric(
-                                                    horizontal: 12,
-                                                    vertical: 16),
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                        horizontal: 12,
+                                                        vertical: 16),
                                                 decoration: BoxDecoration(
                                                   borderRadius:
                                                       BorderRadius.circular(
@@ -1413,7 +1423,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                       // ),
                                                       // ),
                                                       Text(
-                                                    currentList[index].status == 5
+                                                    currentList[index].status ==
+                                                            5
                                                         ? cancelMsg
                                                         : rejectMsg,
                                                     style: GoogleFonts.nunito(
@@ -1448,12 +1459,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         var status;
                                         String? reason =
                                             await _showRejectionReasonDialog(
-                                                context, 1, currentList[index].id!);
+                                                context,
+                                                1,
+                                                currentList[index].id!);
                                         //onRejection
                                         if (reason != null &&
                                             reason.isNotEmpty) {
-                                          onRejection(
-                                              1, currentList[index].id!, reason);
+                                          onRejection(1, currentList[index].id!,
+                                              reason);
                                         }
                                         // showModalBottomSheet(
                                         //     // useRootNavigator: true,
@@ -1502,12 +1515,16 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                         print(
                                             "printn insid ethew enrololmebnt condey");
                                         DateTime startdate = DateTime.parse(
-                                            currentList[index].startDate.toString());
+                                            currentList[index]
+                                                .startDate
+                                                .toString());
                                         String formattedStartDate =
                                             DateFormat('dd | MM | yyyy')
                                                 .format(startdate);
                                         DateTime enddate = DateTime.parse(
-                                            currentList[index].endDate.toString());
+                                            currentList[index]
+                                                .endDate
+                                                .toString());
                                         String formattedendDate =
                                             DateFormat('dd | MM | yyyy')
                                                 .format(enddate);
@@ -1517,7 +1534,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                           _startDate.text = formattedStartDate;
                                           _endDate.text = formattedendDate;
                                           _selectedRoomCategoryType.text =
-                                              currentList[index].room_category ??
+                                              currentList[index]
+                                                      .room_category ??
                                                   "";
                                         });
                                         showModalBottomSheet(
@@ -1569,20 +1587,19 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                       _selectedRoomCategoryType
                                                               .text ==
                                                           "" &&
-                                                      currentList[index].property!
+                                                      currentList[index]
+                                                              .property!
                                                               .category ==
                                                           "PG") {
                                                     SnackBarUtils.showErrorSnackBar(
                                                         context,
                                                         "Please choose the Room type");
-                                                  } 
-                                                    else if(_rejectReason.text.isEmpty){
-                                                      SnackBarUtils
-                                                          .showErrorSnackBar(
-                                                              context,
-                                                              "Enter the reason for Query");
-                                                    }
-                                                  else {
+                                                  } else if (_rejectReason
+                                                      .text.isEmpty) {
+                                                    SnackBarUtils.showErrorSnackBar(
+                                                        context,
+                                                        "Enter the reason for Query");
+                                                  } else {
                                                     postEnrollment(
                                                         context,
                                                         convertDateString(
@@ -1590,12 +1607,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                         convertDateString(
                                                             _endDate.text),
                                                         currentList[index]
-                                                            .verification!.id!,
+                                                            .verification!
+                                                            .id!,
                                                         1,
                                                         _rejectReason.text,
                                                         true,
                                                         currentList[index]
-                                                            .property!.category!,
+                                                            .property!
+                                                            .category!,
                                                         _selectedRoomCategoryType
                                                             .text,
                                                         currentList[index]
@@ -1604,8 +1623,10 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                   }
                                                 },
                                                 isChecked: _isChecked,
-                                                verificationId: currentList[index]
-                                                    .verification!.id!,
+                                                verificationId:
+                                                    currentList[index]
+                                                        .verification!
+                                                        .id!,
                                                 profileImage: '',
                                                 profileName: '',
                                                 wowId: '',
@@ -1614,12 +1635,16 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                                     _selectedRoomCategoryType,
                                                 userRated: '',
                                                 roomCategory: currentList[index]
-                                                    .verification!.roomcategory!,
-                                                propertyCategory: currentList[index]
-                                                    .property!.category,
-                                                resubmitCount: currentList[index]
-                                                        .resubmitcount ??
-                                                    0,
+                                                    .verification!
+                                                    .roomcategory!,
+                                                propertyCategory:
+                                                    currentList[index]
+                                                        .property!
+                                                        .category,
+                                                resubmitCount:
+                                                    currentList[index]
+                                                            .resubmitcount ??
+                                                        0,
                                               );
                                             });
                                       },
@@ -1631,7 +1656,8 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                               'Are you sure you want to delete this item?',
                                           onDelete: () async {
                                             // Your delete logic here
-                                            deleteEnrollment(currentList[index].id!,
+                                            deleteEnrollment(
+                                                currentList[index].id!,
                                                 currentindex);
                                             // ScaffoldMessenger.of(context)
                                             //     .showSnackBar(
@@ -1643,11 +1669,11 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                                       },
                                       tenant: false,
                                       resubmitCount:
-                                        currentList[index].resubmitcount!),
+                                          currentList[index].resubmitcount!),
                                 );
                               },
                               separatorBuilder: (context, index) =>
-                                  SizedBox(height: 10),
+                                  const SizedBox(height: 10),
                               itemCount: currentList.length);
                         })
                   ],
@@ -1700,16 +1726,16 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
     bool isResubmit,
   ) async {
     await WebService.onGenerateCodeOwner(
-            context, enrollmentId, isResubmit, false,1)
+            context, enrollmentId, isResubmit, false, 1)
         .then((value) {
       if (value == 200) {
         _enrollmentFuture = getEnrollmentLists(0, currentIndex);
-      //  enrollmentItem!.initiate_role == 2 &&
-      //                           enrollmentItem!.status == 1 &&
-                                roleType == 0 && isResubmit?
-           SnackBarUtils.showSuccessSnackBar(
-            context, "Code resent successfully!")
-        : null;
+        //  enrollmentItem!.initiate_role == 2 &&
+        //                           enrollmentItem!.status == 1 &&
+        roleType == 0 && isResubmit
+            ? SnackBarUtils.showSuccessSnackBar(
+                context, "Code resent successfully!")
+            : null;
         if (!isResubmit)
           showModalBottomSheet(
               // useRootNavigator: true,
@@ -1721,7 +1747,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                     top: Radius.circular(0.0)), // Set border radius
               ),
               builder: (BuildContext context) {
-                return EnrollSuccessPopUp(
+                return const EnrollSuccessPopUp(
                   userType: 0,
                 );
               });
@@ -1762,7 +1788,7 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
                           ),
               ),
               IconButton(
-                icon: Icon(Icons.close),
+                icon: const Icon(Icons.close),
                 onPressed: () {
                   //   if(controller.text.isEmpty){
                   //   SnackBarUtils.showErrorSnackBar(context, "Please fill the reason");
@@ -1780,31 +1806,31 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
               //   controller: dialogController,
               //   decoration: InputDecoration(
               //       errorText: errorMessage,
-                    // hintText: type == 1
-                    //     ? "Ask your question here..."
-                    //     : "Enter your reason"),
+              // hintText: type == 1
+              //     ? "Ask your question here..."
+              //     : "Enter your reason"),
               // ),
-                              TextFormField(
-                                        controller: dialogController,
-                                        textInputAction: TextInputAction.done,
-                                        maxLines: 3,
-                                        inputFormatters: [
-                                           FilteringTextInputFormatter.allow(
-    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
-  ),
-                                        ],
-                                        decoration: InputDecoration(
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                            hintText: type == 1
-                        ? "Ask your question here..."
-                        : "Enter your reason",
-                                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                                        ),
-                                      ),
-              SizedBox(
+              TextFormField(
+                controller: dialogController,
+                textInputAction: TextInputAction.done,
+                maxLines: 3,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+                  ),
+                ],
+                decoration: InputDecoration(
+                  fillColor: Colors.white,
+                  filled: true,
+                  hintText: type == 1
+                      ? "Ask your question here..."
+                      : "Enter your reason",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                ),
+              ),
+              const SizedBox(
                 height: 10,
               ),
               if (type != 1 && type != 2)
@@ -1841,7 +1867,6 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
   }
 
   void onRejection(int type, int enrollmentId, rejectionMessage) async {
-  
     if (type == 1)
       await WebService.rejectEnrollmentOwner(
               context, enrollmentId, rejectionMessage)
@@ -1849,19 +1874,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
         if (value == 200) {
           _enrollmentFuture = getEnrollmentLists(2, currentindex);
 
-        showModalBottomSheet(
-                                                                    enableDrag:
-                                                                        false,
-                                                                    context:
-                                                                        context,
-                                                                    builder:
-                                                                        (context) =>
-                                                                            SubmittedModel(
-                                                                      type: 3,
-                                                                      tabIndex:
-                                                                          0,
-                                                                    ),
-                                                                  );
+          showModalBottomSheet(
+            enableDrag: false,
+            context: context,
+            builder: (context) => const SubmittedModel(
+              type: 3,
+              tabIndex: 0,
+            ),
+          );
         }
       });
     else
@@ -2105,12 +2125,12 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
 //     }
 
 //     // Add user with profile photo URL
-  // await FirebaseFirestore.instance.collection('appuser').doc(ownerId).set({
-  //   'wowId': ownerId,
-  //   'firstName': userDetails!.userDetails!.firstName,
-  //   'lastName': userDetails!.userDetails!.lastName,
-  //   'profilePhotoUrl': '',
-  // });
+// await FirebaseFirestore.instance.collection('appuser').doc(ownerId).set({
+//   'wowId': ownerId,
+//   'firstName': userDetails!.userDetails!.firstName,
+//   'lastName': userDetails!.userDetails!.lastName,
+//   'profilePhotoUrl': '',
+// });
 
 //     // Check if the other user exists
 //     DocumentSnapshot otherUser = await FirebaseFirestore.instance.collection('appuser').doc(tenantId).get();
@@ -2144,13 +2164,14 @@ class _OwnerMyEnrollmentsState extends State<OwnerMyEnrollments> {
 class RemoveVerificationModal extends StatelessWidget {
   final VoidCallback onAccept;
   final bool isResend;
+
   const RemoveVerificationModal(
       {super.key, required this.onAccept, required this.isResend});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       color: Colors.white,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -2163,7 +2184,7 @@ class RemoveVerificationModal extends StatelessWidget {
                 color: Colors.grey.shade400,
                 borderRadius: BorderRadius.circular(12)),
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Visibility(
@@ -2175,7 +2196,7 @@ class RemoveVerificationModal extends StatelessWidget {
           ),
           Visibility(
             visible: isResend,
-            child: SizedBox(
+            child: const SizedBox(
               height: 10,
             ),
           ),
@@ -2185,7 +2206,7 @@ class RemoveVerificationModal extends StatelessWidget {
                   : 'Note : If accepted, all other tenancy requests for this property will be rejected.',
               textAlign: TextAlign.center,
               style: AppTextStyles.noteGrey14),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Padding(
@@ -2200,7 +2221,8 @@ class RemoveVerificationModal extends StatelessWidget {
                   child: Container(
                     // height: 50,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.secondary_color)),
@@ -2223,7 +2245,8 @@ class RemoveVerificationModal extends StatelessWidget {
                   child: Container(
                     // height: 50,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         color: AppColors.secondary_color,
                         borderRadius: BorderRadius.circular(8),
@@ -2279,7 +2302,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 5.59,
             ),
             Container(
@@ -2287,10 +2310,10 @@ class _SubmittedModelState extends State<SubmittedModel> {
               height: 10,
               decoration: BoxDecoration(
                   color: AppColors.textfield_color,
-                  border: Border(),
+                  border: const Border(),
                   borderRadius: BorderRadius.circular(25)),
             ),
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
             Image.asset(
@@ -2298,17 +2321,17 @@ class _SubmittedModelState extends State<SubmittedModel> {
               height: 200,
               width: 200,
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Text(
                 widget.type == 0
                     ? 'Tenancy Request Accepted'
                     : widget.type == 1
-                    ?'Tenancy Request Rejected.'
-                    : 'Query Sent Successfully',
+                        ? 'Tenancy Request Rejected.'
+                        : 'Query Sent Successfully',
                 style: AppTextStyles.submissionMessage),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Row(
@@ -2325,14 +2348,14 @@ class _SubmittedModelState extends State<SubmittedModel> {
                       widget.type == 0
                           ? "You’ve successfully accepted the tenant’s request. Their phone number is now visible to you, and your contact details have been shared with them as well."
                           : widget.type == 1
-                          ?"Check 'My Verifications' to manage pending verifications."
-                          :"Your message has been shared with the other party. You’ll be notified when they respond.",
+                              ? "Check 'My Verifications' to manage pending verifications."
+                              : "Your message has been shared with the other party. You’ll be notified when they respond.",
                       textAlign: TextAlign.center,
                       style: AppTextStyles.paragraph14Black),
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             CustomButtons(
@@ -2343,7 +2366,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                   Navigator.pop(context);
                 },
                 buttonfullwidth: false),
-            SizedBox(
+            const SizedBox(
               height: 25,
             ),
           ],

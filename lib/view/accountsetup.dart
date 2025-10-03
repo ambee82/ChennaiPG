@@ -7,7 +7,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:google_places_flutter/google_places_flutter.dart';
@@ -30,7 +29,6 @@ import 'package:who_we/utils/keyboardActionUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/utils/validators.dart';
-import 'package:who_we/view/bottom_modals/register_modal.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/otpSubmit.dart';
 import 'package:who_we/viewmodal/addAddress_view_modal.dart';
@@ -96,7 +94,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
       );
       setState(() {
         marker = Marker(
-          markerId: MarkerId('current-location'),
+          markerId: const MarkerId('current-location'),
           position: LatLng(latitudeL, longitudeL),
           draggable: true,
           onDragEnd: _onMarkerDragEnd,
@@ -142,6 +140,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
         Placemark place = placemarks[0];
 
         setState(() {
+          latitudeL = lat;
+          longitudeL = lng;
           _controllerAddress1.text = place.subThoroughfare ?? "";
           _controllerAddress2.text =
               place.thoroughfare ?? "" + "" + place.subLocality! ?? "";
@@ -183,7 +183,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
     } else {
       _getPreference();
     }
-   
   }
 
   Future<void> _getPreference() async {
@@ -221,7 +220,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
 
       setState(() {
         marker = Marker(
-          markerId: MarkerId('current-location'),
+          markerId: const MarkerId('current-location'),
           position: LatLng(latitudeL, longitudeL),
           draggable: true,
           onDragEnd: _onMarkerDragEnd,
@@ -238,7 +237,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
     }
   }
 
-
   Future<Position> _determinePosition() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -250,7 +248,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
         throw 'Location services are disabled.';
       }
       // Wait for the user to enable location services
-      await Future.delayed(Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 1));
     }
 
     permission = await Geolocator.checkPermission();
@@ -268,7 +266,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
     return await Geolocator.getCurrentPosition();
   }
 
-  final CameraPosition _initialPosition = CameraPosition(
+  final CameraPosition _initialPosition = const CameraPosition(
     target: LatLng(0.0, 0.0),
     zoom: 14.0,
   );
@@ -295,7 +293,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
             backgroundColor: Colors.transparent,
             builder: (context) {
               return CustomDialogBox(
-                isRegister: false,
+                  isRegister: false,
                   title1: 'Confirm Exit',
                   title2: '\nDo you really want to leave this page?',
                   subtitle: 'subtitle',
@@ -303,7 +301,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                   btnName2: 'Exit',
                   onTap: () => Navigator.of(context).pop(false),
                   onTap2: () => Navigator.of(context).pop(true),
-                  icon: Icon(
+                  icon: const Icon(
                     Icons.close,
                     color: Colors.white,
                   ),
@@ -318,34 +316,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
     return WillPopScope(
       onWillPop: _onWillPop,
       child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.white,
-          surfaceTintColor: Colors.white,
-          automaticallyImplyLeading: false,
-          title: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                height: 40,
-               // width: 110,
-                padding: EdgeInsets.symmetric(horizontal: 5),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                       'assets/appBar_log.svg',
-                       height: 60,
-                      width: 97,
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
         body: GestureDetector(
           onVerticalDragUpdate: (details) {
             // Detect dragging on the map
@@ -364,15 +334,15 @@ class _AccountSetUpState extends State<AccountSetUp> {
           },
           child: SingleChildScrollView(
             physics: _isMapInteracting
-                ? NeverScrollableScrollPhysics()
-                : AlwaysScrollableScrollPhysics(),
+                ? const NeverScrollableScrollPhysics()
+                : const AlwaysScrollableScrollPhysics(),
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 60),
               child: Column(
-               // mainAxisAlignment: M.center,
+                // mainAxisAlignment: M.center,
                 children: [
                   Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 10),
                     child: TabBarUtils1(
                       onTabSelected: (int index) {
                         setState(() {
@@ -397,7 +367,6 @@ class _AccountSetUpState extends State<AccountSetUp> {
                           children: [
                             customSetUpField1(
                               "First name",
-                              
                               setUpField(
                                 'John',
                                 false,
@@ -412,11 +381,10 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 false,
                                 false,
                               ),
-                             
                             ),
-                             customSetUpField1(
-                            "Last name",
-                             setUpField(
+                            customSetUpField1(
+                              "Last name",
+                              setUpField(
                                 'Cena',
                                 false,
                                 MediaQuery.sizeOf(context).width,
@@ -430,27 +398,28 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 false,
                                 false,
                               ),
-                             ),
+                            ),
                             customSetUpField1(
                               'Email ID',
                               MyNewTextField(
-                                 forceLowerCase: true,
-                            isMobile: false,
-                            placeholder: "you@example.com",
-                            textEditingController: _emailcontroller,
-                            doNotAllowSpecialChars: false,
-                           //validator: Validators.emailValidator,
-                            texttype: TextInputType.emailAddress,
-                            showSurfix: false,
-                            logintype: TextInputType.number,
-                          ),
+                                forceLowerCase: true,
+                                isMobile: false,
+                                placeholder: "you@example.com",
+                                textEditingController: _emailcontroller,
+                                doNotAllowSpecialChars: false,
+                                //validator: Validators.emailValidator,
+                                texttype: TextInputType.emailAddress,
+                                showSurfix: false,
+                                logintype: TextInputType.number,
+                              ),
                             ),
                             SizedBox(
                               child: Column(
                                 children: [
                                   Container(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Row(
                                           crossAxisAlignment:
@@ -458,7 +427,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                           children: [
                                             Text(
                                               "Phone number",
-                                             style: AppTextStyles.inputForm,
+                                              style: AppTextStyles.inputForm,
                                             ),
                                             Text(
                                               "*",
@@ -473,58 +442,57 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                     ),
                                   ),
                                   Padding(
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 10),
+                                    padding: const EdgeInsets.symmetric(
+                                        vertical: 10),
                                     child: Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Stack(
                                           alignment: Alignment.center,
                                           children: [
                                             Container(
-                                              width:
-                                                  70, // Ensure the Container has a width
-                                              height:
-                                                  46, // Make the height same as the parent SizedBox
+                                              width: 70,
+                                              // Ensure the Container has a width
+                                              height: 46,
+                                              // Make the height same as the parent SizedBox
                                               decoration: BoxDecoration(
-                                                color:
-                                                    Colors.black.withOpacity(0.1),
+                                                color: Colors.black
+                                                    .withOpacity(0.1),
                                                 borderRadius:
                                                     BorderRadius.circular(8.0),
                                               ),
                                             ),
-                                            CountryCodePicker(
+                                            const CountryCodePicker(
                                               onChanged: print,
                                               countryList: country_codes,
-                                              initialSelection:
-                                                  'IN', // Changed to 'IN' for India
-                                              favorite: [
-                                                '+91'
-                                              ], // Added '+91' for India as favorite
+                                              initialSelection: 'IN',
+                                              // Changed to 'IN' for India
+                                              favorite: ['+91'],
+                                              // Added '+91' for India as favorite
                                               showCountryOnly: false,
                                               showOnlyCountryWhenClosed: false,
                                               alignLeft: false,
                                               showFlag: false,
-                                              padding: EdgeInsets.all(
-                                                  0), // Add padding if needed
+                                              padding: EdgeInsets.all(0),
+                                              // Add padding if needed
                                               textStyle: TextStyle(
                                                   color: Colors
                                                       .black), // Adjust text style if needed
                                             ),
                                           ],
                                         ),
-                                        SizedBox(
+                                        const SizedBox(
                                           width: 4,
                                         ),
                                         Expanded(
-                                      
-                        
                                           child: customSetUpField1(
                                             '',
                                             setUpField(
                                                 '000',
                                                 googlenumberLoader ?? false,
-                                                MediaQuery.sizeOf(context).width,
+                                                MediaQuery.sizeOf(context)
+                                                    .width,
                                                 "00000",
                                                 _phcontroller,
                                                 false,
@@ -536,7 +504,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                                 false,
                                                 verticalPadding: 0,
                                                 isGoogleSignin:
-                                                    widget.isGoogleLogin ?? false),
+                                                    widget.isGoogleLogin ??
+                                                        false),
                                           ),
                                         ),
                                       ],
@@ -545,10 +514,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 ],
                               ),
                             ),
-                      
-                        
                             const SizedBox(height: 18),
-                        
                             InkWell(
                               onTap: () {
                                 _validatePersonal(context);
@@ -558,99 +524,98 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 height: 60,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
-                                  color: AppColors.secondary_color,
+                                  color: AppColors.app_primary_color,
                                 ),
                                 child: Center(
-                                    child: Text(
-                                  'Next',
-                                  style:AppTextStyles.buttonWhite16Bold
-                                )),
+                                    child: Text('Next',
+                                        style:
+                                            AppTextStyles.buttonWhite16Bold)),
                               ),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 7,
                             ),
-                           
                           ],
                         ),
-                           Align(
-      alignment: Alignment.bottomCenter,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 4),
-        child: GestureDetector(
-          onTap: () {
-            if (widget.type == 1) {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => NewDashBoard(
-                    isRegistered: true,
-                    isTenant: true,
-                    isOwner: false,
-                  )));
-            } else {
-              Navigator.pushReplacement(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => NewDashBoard(
-                    isRegistered: true,
-                    isTenant: false,
-                    isOwner: true,
-                  )));
-            }
-          },
-          child: Container(
-            padding: EdgeInsets.all(10),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'Skip',
-                  style: GoogleFonts.nunito(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey,
-                  ),
-                ),
-                SizedBox(width: 4),
-                Icon(
-                  Icons.skip_next_outlined,
-                  color: Colors.grey,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    ),
-                           
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: GestureDetector(
+                              onTap: () {
+                                if (widget.type == 1) {
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              const NewDashBoard(
+                                                isRegistered: true,
+                                                isTenant: true,
+                                                isOwner: false,
+                                              )));
+                                } else {
+                                  Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                          builder: (context) =>
+                                              const NewDashBoard(
+                                                isRegistered: true,
+                                                isTenant: false,
+                                                isOwner: true,
+                                              )));
+                                }
+                              },
+                              child: Container(
+                                padding: const EdgeInsets.all(10),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Text(
+                                      'Skip',
+                                      style: GoogleFonts.nunito(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 4),
+                                    const Icon(
+                                      Icons.skip_next_outlined,
+                                      color: Colors.grey,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   if (currentIndex == 2)
                     Column(
                       children: [
-                          Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 7),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              _getLocation();
-                            },
-                            child: Text("Use my current location",
-                                style: GoogleFonts.nunito(
-                                    fontSize: 12,
-                                    decoration: TextDecoration.underline,
-                                    
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.secondary_color)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 7),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  _getLocation();
+                                },
+                                child: Text("Use my current location",
+                                    style: GoogleFonts.nunito(
+                                        fontSize: 16,
+                                        decoration: TextDecoration.underline,
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColors.secondary_color)),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
+                        ),
                         placesAutoCompleteTextField(),
-                        SizedBox(
+                        const SizedBox(
                           height: 10,
                         ),
                         Stack(
@@ -665,12 +630,12 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                       .withOpacity(0.3),
                                   width: 1,
                                 ),
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(8.0)),
+                                borderRadius: const BorderRadius.all(
+                                    Radius.circular(8.0)),
                               ),
                               child: ClipRRect(
-                                borderRadius:
-                                    BorderRadius.all(Radius.circular(8.0)),
+                                borderRadius: const BorderRadius.all(
+                                    Radius.circular(8.0)),
                                 child: GoogleMap(
                                   initialCameraPosition: _initialPosition,
                                   mapType: MapType.normal,
@@ -687,13 +652,14 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                       () => new EagerGestureRecognizer(),
                                     ),
                                   ].toSet(),
-                                  zoomControlsEnabled:
-                                      false, // Disable default zoom controls
+                                  zoomControlsEnabled: false,
+                                  // Disable default zoom controls
                                   markers: marker != null ? {marker!} : {},
                                   onTap: (LatLng position) {
                                     setState(() {
                                       marker = Marker(
-                                        markerId: MarkerId('selected-location'),
+                                        markerId:
+                                            const MarkerId('selected-location'),
                                         position: position,
                                         draggable: true,
                                         onDragEnd: _onMarkerDragEnd,
@@ -715,19 +681,19 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                     onPressed: () {
                                       _zoomIn();
                                     },
-                                    child: Icon(
+                                    child: const Icon(
                                       Icons.zoom_in,
                                       color: Colors.white,
                                     ),
                                     mini: true,
                                   ),
-                                  SizedBox(height: 10),
+                                  const SizedBox(height: 10),
                                   FloatingActionButton(
                                     backgroundColor: AppColors.secondary_color,
                                     onPressed: () {
                                       _zoomOut();
                                     },
-                                    child: Icon(
+                                    child: const Icon(
                                       Icons.zoom_out,
                                       color: Colors.white,
                                     ),
@@ -738,7 +704,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                             ),
                           ],
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 10,
                         ),
                         customSetUpField1(
@@ -806,8 +772,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 return null;
                               },
                               doNotAllowSpecialChars: true,
-                            )
-                            ),
+                            )),
                         customSetUpField1(
                             'Country',
                             CustomField(
@@ -823,8 +788,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 return null;
                               },
                               doNotAllowSpecialChars: true,
-                            )
-                            ),
+                            )),
                         customSetUpField1(
                             'Pincode',
                             CustomField(
@@ -840,38 +804,25 @@ class _AccountSetUpState extends State<AccountSetUp> {
                                 return null;
                               },
                               isMobile: true,
-                            )
-                            ),
-                      
-                        SizedBox(
+                            )),
+                        const SizedBox(
                           height: 10,
                         ),
                         CustomButtons(
                           title: 'Submit',
                           buttonTypeOutline: false,
                           borderPriColor: false,
+                          secondaryColor: true,
                           onPress: () {
                             _validate(context);
                           },
                           buttonfullwidth: true,
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        SizedBox(
-                          width: MediaQuery.sizeOf(context).width,
-                          child: Text(
-                            'Note: Please provide your address to receive exclusive offers, gifts, and services accurately',
-                            textAlign: TextAlign.left,
-                           style: AppTextStyles.notes,
-                          ),
-                        ),
-                        SizedBox(
+                        const SizedBox(
                           height: 10,
                         ),
                       ],
                     ),
-
                 ],
               ),
             ),
@@ -902,8 +853,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the first name");
     } else if (!lastNameIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the last name");
-    } 
-    else if (!mobileIsValid) {
+    } else if (!mobileIsValid) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the phone no");
     } else if (mobileIsValid && await checkPhone(_phcontroller.text)) {
       SnackBarUtils.showErrorSnackBar(
@@ -912,13 +862,10 @@ class _AccountSetUpState extends State<AccountSetUp> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the email ID");
     } else if (emailIsValid && await checkEmail(_emailcontroller.text)) {
       SnackBarUtils.showErrorSnackBar(context, "Please enter a valid email");
-    } 
-    else if (widget.isGoogleLogin! &&
-       !isnumberVerified) {
+    } else if (widget.isGoogleLogin! && !isnumberVerified) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please verify the phone number");
-    }
-    else {
+    } else {
       // setState(() {
       setState(() {
         currentIndex = currentIndex == 1 ? 2 : 1;
@@ -954,14 +901,12 @@ class _AccountSetUpState extends State<AccountSetUp> {
     } else if (_controllerPincode.text.length != 6) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please enter the valid pincode"); //phoneValidator
-    } 
-    else {
+    } else {
       _updateAddress(context);
     }
   }
 
   _updateAddress(BuildContext context) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
     await Provider.of<AddressViewModal>(context, listen: false)
         .addAddress(
             _controllerAddress1.text,
@@ -980,10 +925,11 @@ class _AccountSetUpState extends State<AccountSetUp> {
             _pincodecontroller.text,
             _selectedID,
             context,
+            latitudeL,
+            longitudeL,
             _controllerPincode.text)
         .then((value) {
       if (value.statusCode == 200) {
-       // SnackBarUtils.showSuccessSnackBar(context, "Added Successfully!");
         if (widget.type == 1) {
           showModalBottomSheet(
               backgroundColor: Colors.transparent,
@@ -992,7 +938,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               context: context,
               builder: (context) {
                 return CustomDialogBox(
-                   isRegister: false,
+                    isRegister: false,
                     title1: 'Your profile has been completed.',
                     title2: '',
                     subtitle: 'subtitle',
@@ -1002,14 +948,14 @@ class _AccountSetUpState extends State<AccountSetUp> {
                       Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => NewDashBoard(
+                              builder: (context) => const NewDashBoard(
                                     isRegistered: true,
                                     isTenant: true,
                                     isOwner: false,
                                   )));
                       // _switchTenantOrOwner(true);
                     },
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.check,
                       color: Colors.white,
                     ),
@@ -1024,7 +970,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               context: context,
               builder: (context) {
                 return CustomDialogBox(
-                   isRegister: false,
+                    isRegister: false,
                     title1: 'Your profile is',
                     title2: 'now complete',
                     subtitle: 'subtitle',
@@ -1034,13 +980,13 @@ class _AccountSetUpState extends State<AccountSetUp> {
                       Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => NewDashBoard(
+                              builder: (context) => const NewDashBoard(
                                     isRegistered: true,
                                     isTenant: false,
                                     isOwner: true,
                                   )));
                     },
-                    icon: Icon(
+                    icon: const Icon(
                       Icons.check,
                       color: Colors.white,
                     ),
@@ -1058,19 +1004,20 @@ class _AccountSetUpState extends State<AccountSetUp> {
     return Container(
       height: 60,
       width: MediaQuery.of(context).size.width,
-      padding: EdgeInsets.symmetric(horizontal: 1),
+      padding: const EdgeInsets.symmetric(horizontal: 1),
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: controller,
         googleAPIKey: AppConstants().googleMapApk,
         inputDecoration: InputDecoration(
           hintText: "Search your location",
           filled: true,
-          fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+          fillColor: const Color.fromRGBO(217, 217, 217, 0.2),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14.0),
-            borderSide: BorderSide(color: Color.fromRGBO(217, 217, 217, 0.2)),
+            borderSide:
+                const BorderSide(color: Color.fromRGBO(217, 217, 217, 0.2)),
           ),
-          suffixIcon: Icon(Icons.search),
+          suffixIcon: const Icon(Icons.search),
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
           contentPadding: EdgeInsets.symmetric(
@@ -1078,7 +1025,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               horizontal: MediaQuery.sizeOf(context).width * 0.03),
         ),
         debounceTime: 800,
-        countries: ["in", "QA"],
+        countries: const ["in", "QA"],
         isLatLngRequired: true,
         getPlaceDetailWithLatLng: (Prediction prediction) async {
           setState(() {
@@ -1089,7 +1036,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
               CameraUpdate.newLatLng(LatLng(latitudeL, longitudeL)));
           setState(() {
             marker = Marker(
-              markerId: MarkerId('selected-location'),
+              markerId: const MarkerId('selected-location'),
               position: LatLng(latitudeL, longitudeL),
               draggable: true,
               onDragEnd: _onMarkerDragEnd,
@@ -1111,11 +1058,11 @@ class _AccountSetUpState extends State<AccountSetUp> {
           // KeyboardUtil.hideKeyboard(context);
         },
         focusNode: _focusNode,
-         showError: true,
+        showError: true,
         containerHorizontalPadding: 0,
         itemBuilder: (context, index, Prediction prediction) {
           return Container(
-            padding: EdgeInsets.only(left: 10, top: 5, bottom: 5),
+            padding: const EdgeInsets.only(left: 10, top: 5, bottom: 5),
             color: Colors.white,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1136,21 +1083,21 @@ class _AccountSetUpState extends State<AccountSetUp> {
   }
 
   Widget setUpField(
-      String title,
-      bool readOnly,
-      double width,
-      String initialValue,
-      TextEditingController? _controller,
-      bool isSuffix,
-      TextInputType texttype,
-      int? maxLength,
-      String? Function(String?)? validator,
-      bool? doNotAllowSpecialChars,
-      bool? isMobile,
-      bool? isAddress,
-      {double? verticalPadding,
-      bool? isGoogleSignin = false,
-      }) {
+    String title,
+    bool readOnly,
+    double width,
+    String initialValue,
+    TextEditingController? _controller,
+    bool isSuffix,
+    TextInputType texttype,
+    int? maxLength,
+    String? Function(String?)? validator,
+    bool? doNotAllowSpecialChars,
+    bool? isMobile,
+    bool? isAddress, {
+    double? verticalPadding,
+    bool? isGoogleSignin = false,
+  }) {
     bool _isValid = true;
     return Container(
       padding: EdgeInsets.symmetric(vertical: verticalPadding ?? 10),
@@ -1167,24 +1114,21 @@ class _AccountSetUpState extends State<AccountSetUp> {
               type: MaskAutoCompletionType.eager,
               filter: {"#": RegExp(r'[0-9]')},
             ),
-       if (doNotAllowSpecialChars ?? false)
-            FilteringTextInputFormatter.allow(
-                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+          if (doNotAllowSpecialChars ?? false)
+            FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
           if (isMobile ?? false) FilteringTextInputFormatter.digitsOnly,
           if (isAddress ?? false)
             FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
-            if (doNotAllowSpecialChars ?? false)
-            FilteringTextInputFormatter.allow(
-                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+          if (doNotAllowSpecialChars ?? false)
+            FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
         ],
         readOnly: readOnly ? readOnly : false,
         onChanged: (value) {
           setState(() {
             _isValid = validator == null || validator(value) == null;
           });
-         // controller.text = value;
+          // controller.text = value;
         },
-        
         decoration: InputDecoration(
           // errorText: validator != null ? validator(controller.text) : null,
           errorText: _isValid
@@ -1250,7 +1194,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                               ),
                               transition: Transition
                                   .rightToLeft, // Choose from various transition options
-                              duration: Duration(milliseconds: 500),
+                              duration: const Duration(milliseconds: 500),
                             );
                           } else {
                             Logger().d("$result");
@@ -1272,8 +1216,8 @@ class _AccountSetUpState extends State<AccountSetUp> {
           hintStyle: GoogleFonts.nunito(color: Colors.black),
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
-              borderSide:
-                  BorderSide(color: AppColors.primary_color, width: 2.0)),
+              borderSide: const BorderSide(
+                  color: AppColors.app_primary_color, width: 2.0)),
           enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
               borderSide: BorderSide.none),
@@ -1291,13 +1235,13 @@ class _AccountSetUpState extends State<AccountSetUp> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           title == ""
-              ? SizedBox()
+              ? const SizedBox()
               : Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                     style: AppTextStyles.inputForm,
+                      style: AppTextStyles.inputForm,
                     ),
                     Text(
                       "*",
@@ -1335,7 +1279,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                     children: [
                       Text(
                         title,
-                       style: AppTextStyles.inputForm,
+                        style: AppTextStyles.inputForm,
                       ),
                       Text(
                         "*",
@@ -1357,7 +1301,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
                     children: [
                       Text(
                         title1,
-                       style: AppTextStyles.inputForm,
+                        style: AppTextStyles.inputForm,
                       ),
                       Text(
                         "*",
@@ -1437,7 +1381,7 @@ class _CustomFieldState extends State<CustomField> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 10),
       width: widget.width,
       child: KeyboardActions(
         disableScroll: true,
@@ -1506,7 +1450,7 @@ class _CustomFieldState extends State<CustomField> {
             hintStyle: GoogleFonts.nunito(color: Colors.black),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
-              borderSide: BorderSide(color: Colors.blue, width: 2.0),
+              borderSide: const BorderSide(color: Colors.blue, width: 2.0),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8.0),
@@ -1518,7 +1462,6 @@ class _CustomFieldState extends State<CustomField> {
     );
   }
 }
-
 
 class MyNewTextField extends StatefulWidget {
   final TextEditingController textEditingController;
@@ -1557,9 +1500,9 @@ class MyNewTextField extends StatefulWidget {
     this.focusNode,
     this.fillcolor,
     this.borderRadius,
-    this.logintype, 
+    this.logintype,
     this.maxlines,
-     this.forceLowerCase = false,
+    this.forceLowerCase = false,
   });
 
   @override
@@ -1602,7 +1545,8 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
           maxLines: widget.maxlines,
           textInputAction: TextInputAction.done,
           focusNode: _focusNode,
-          controller: widget.textEditingController, // Use the passed controller
+          controller: widget.textEditingController,
+          // Use the passed controller
           inputFormatters: [
             if (widget.isMobile) FilteringTextInputFormatter.digitsOnly,
             if (widget.showSurfix)
@@ -1615,7 +1559,7 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
               FilteringTextInputFormatter.allow(
                 RegExp(r"[a-zA-Z0-9\s@&_,-\.']"),
               ),
-               if (widget.forceLowerCase)
+            if (widget.forceLowerCase)
               TextInputFormatter.withFunction(
                 (oldValue, newValue) => TextEditingValue(
                   text: newValue.text.toLowerCase(),
@@ -1627,8 +1571,8 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
           keyboardType: widget.texttype,
           readOnly: widget.readOnly ?? false,
           decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(
-              vertical: 12, 
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 12,
               horizontal: 15,
             ),
             isCollapsed: false,
@@ -1671,8 +1615,8 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
               borderRadius: BorderRadius.circular(
                 widget.borderRadius ?? 8.0,
               ),
-              borderSide: BorderSide(
-                color: AppColors.primary_color, 
+              borderSide: const BorderSide(
+                color: AppColors.app_primary_color,
                 width: 2.0,
               ),
             ),

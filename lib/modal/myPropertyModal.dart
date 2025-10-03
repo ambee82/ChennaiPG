@@ -74,7 +74,7 @@ class Home {
   List<Amenities>? amenities;
   PropertyType? propertyTypes;
   List<ResubmitInfo>? resubmitInfoList;
-   String? reason;
+  String? reason;
   Home(
       {this.id,
       this.userId,
@@ -413,7 +413,7 @@ class Commercial {
   List<Amenities>? amenities;
   List<ResubmitInfo>? resubmitInfoList;
   PropertyType? propertyTypes;
- String? reason;
+  String? reason;
   Commercial(
       {this.id,
       this.userId,
@@ -583,36 +583,35 @@ class ResubmitInfo {
 }
 
 class PayingGest {
-  PayingGest({
-    required this.id,
-    required this.category,
-    required this.propertyName,
-    required this.shortName,
-    // required this.description,
-    // required this.age,
-    required this.community,
-    required this.status,
-    required this.draftstep,
-    // required this.idProof,
-    // required this.disabledPerson,
-    required this.preferredGender,
-    required this.roomCategory,
-    required this.pgRent,
-    required this.foodProvided,
-    required this.pgDeposit,
-    required this.foodCategory,
-    required this.overallRating,
-    required this.userCount,
-    required this.isEnrolled,
-    required this.location,
-    required this.media,
-    // required this.addpropertyimage,
-    required this.resubmitInfoList,
-    this.reason
-    ,required this.pgCount,
-    required this.pgTotalCount,
-    required this.isPGPaymentCheck
-  });
+  PayingGest(
+      {required this.id,
+      required this.category,
+      required this.propertyName,
+      required this.shortName,
+      // required this.description,
+      // required this.age,
+      required this.community,
+      required this.status,
+      required this.draftstep,
+      // required this.idProof,
+      // required this.disabledPerson,
+      required this.preferredGender,
+      required this.roomCategory,
+      required this.pgRent,
+      required this.foodProvided,
+      required this.pgDeposit,
+      required this.foodCategory,
+      required this.overallRating,
+      required this.userCount,
+      required this.isEnrolled,
+      required this.location,
+      required this.media,
+      // required this.addpropertyimage,
+      required this.resubmitInfoList,
+      this.reason,
+      required this.pgCount,
+      required this.pgTotalCount,
+      required this.isPGPaymentCheck});
 
   final int? id;
   final String? category;
@@ -639,54 +638,54 @@ class PayingGest {
   // final List<Addpropertyimage> addpropertyimage;
   List<ResubmitInfo>? resubmitInfoList;
   String? reason;
-  final int pgCount,pgTotalCount;
+  final int pgCount, pgTotalCount;
   final bool isPGPaymentCheck;
   factory PayingGest.fromJson(Map<String, dynamic> json) {
     return PayingGest(
-      id: json["id"],
-      category: json["category"],
-      propertyName: json["property_name"],
-      shortName: json["short_name"],
-      // description: json["description"],
-      // age: json["age"],
-      community: json["community"],
-      status: json["status"],
-      draftstep: json["draftstep"],
-      // idProof: json["id_proof"],
-      // disabledPerson: json["disabled_person"],
-      preferredGender: json["preferred_gender"],
-      roomCategory: json["room_category"] == null
-          ? []
-          : List<String>.from(json["room_category"]!.map((x) => x)),
-      pgRent: json["pg_rent"] == null
-          ? []
-          : List<String>.from(json["pg_rent"]!.map((x) => x)),
-      foodProvided: json["food_provided"] == null
-          ? []
-          : List<String>.from(json["food_provided"]!.map((x) => x)),
-      pgDeposit: json["pg_deposit"] == null
-          ? []
-          : List<String>.from(json["pg_deposit"]!.map((x) => x)),
-      foodCategory: json["food_category"],
-      overallRating: json["overall_rating"],
-      userCount: json["user_count"],
-      isEnrolled: json["isEnrolled"],
-      reason: json["reason"],
-      location: json["location"] == null
-          ? Location()
-          : Location.fromJson(json["location"]),
-      media: json["media"] == null
-          ? []
-          : List<Media>.from(json["media"]!.map((x) => Media.fromJson(x))),
-      // addpropertyimage: json["addpropertyimage"] == null ? [] : List<Addpropertyimage>.from(json["addpropertyimage"]!.map((x) => Addpropertyimage.fromJson(x))),
-      resubmitInfoList: json["adminquery"] == null
-          ? []
-          : List<ResubmitInfo>.from(
-              json["adminquery"]!.map((x) => ResubmitInfo.fromJson(x)),),
-      pgCount: json["pg_bed_count"] ?? 0,
-      pgTotalCount: json["pg_bed_rooms"] ?? 0,
-      isPGPaymentCheck: json["pg_payment_check"] ?? true
-    );
+        id: json["id"],
+        category: json["category"],
+        propertyName: json["property_name"],
+        shortName: json["short_name"],
+        // description: json["description"],
+        // age: json["age"],
+        community: json["community"],
+        status: json["status"],
+        draftstep: json["draftstep"],
+        // idProof: json["id_proof"],
+        // disabledPerson: json["disabled_person"],
+        preferredGender: json["preferred_gender"],
+        roomCategory: json["room_category"] == null
+            ? []
+            : List<String>.from(json["room_category"]!.map((x) => x)),
+        pgRent: json["pg_rent"] == null
+            ? []
+            : List<String>.from(json["pg_rent"]!.map((x) => x)),
+        foodProvided: json["food_provided"] == null
+            ? []
+            : List<String>.from(json["food_provided"]!.map((x) => x)),
+        pgDeposit: json["pg_deposit"] == null
+            ? []
+            : List<String>.from(json["pg_deposit"]!.map((x) => x)),
+        foodCategory: json["food_category"],
+        overallRating: json["overall_rating"],
+        userCount: json["user_count"],
+        isEnrolled: json["isEnrolled"],
+        reason: json["reason"],
+        location: json["location"] == null
+            ? Location()
+            : Location.fromJson(json["location"]),
+        media: json["media"] == null
+            ? []
+            : List<Media>.from(json["media"]!.map((x) => Media.fromJson(x))),
+        // addpropertyimage: json["addpropertyimage"] == null ? [] : List<Addpropertyimage>.from(json["addpropertyimage"]!.map((x) => Addpropertyimage.fromJson(x))),
+        resubmitInfoList: json["adminquery"] == null
+            ? []
+            : List<ResubmitInfo>.from(
+                json["adminquery"]!.map((x) => ResubmitInfo.fromJson(x)),
+              ),
+        pgCount: json["pg_bed_count"] ?? 0,
+        pgTotalCount: json["pg_bed_rooms"] ?? 0,
+        isPGPaymentCheck: json["pg_payment_check"] ?? true);
   }
 }
 

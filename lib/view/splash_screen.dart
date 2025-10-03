@@ -12,6 +12,7 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/view/authServiceScreen.dart';
 import 'package:who_we/view/onboarding_screen.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:who_we/widgets/customLoader.dart';
 import 'package:who_we/widgets/gifController.dart';
 
 class Spalsh extends StatefulWidget {
@@ -50,7 +51,7 @@ class _SpalshState extends State<Spalsh> {
     });
     startLoading();
     print('init ended');
-    Future.delayed(Duration(seconds: 3), () {
+    Future.delayed(const Duration(seconds: 3), () {
       setState(() {
         _showSecondImage = true;
       });
@@ -74,12 +75,13 @@ class _SpalshState extends State<Spalsh> {
       if (appConfigResponse.statusCode == 200) {
         // Map<String, String> cmsPages = appConfigResponse.data.cmsPages;
         CmsPages cmsPages = appConfigResponse.data.cmsPages!;
+        print(appConfigResponse.data.propertyAge);
         await prefs.setString(
             "TermsAndConditions", cmsPages.termsAndConditions!); //AboutUs
         await prefs.setString("AboutUs", cmsPages.aboutUs!);
         await prefs.setString("PrivacyPolicy", cmsPages.privacyPolicy!);
-          await prefs.setString("how-it-works", cmsPages.howitworks!);
-            await prefs.setString("help-and-support", cmsPages.helpAndSupport!);
+        await prefs.setString("how-it-works", cmsPages.howitworks!);
+        await prefs.setString("help-and-support", cmsPages.helpAndSupport!);
         List<Map<String, dynamic>> propertyTypeMaps = appConfigResponse
             .data.propertyType!.home
             .map((type) => type.toJson())
@@ -158,11 +160,13 @@ class _SpalshState extends State<Spalsh> {
         String jsonSubscription = jsonEncode(plansMap);
         List<Map<String, dynamic>> splashList =
             appConfigResponse.data.splash.map((type) => type.toJson()).toList();
-             print('spalsh=====123456=====>${splashList.length}');
+        print('spalsh=====123456=====>${splashList.length}');
         List<Map<String, dynamic>> testimonialList = appConfigResponse
             .data.testimonials
             .map((type) => type.toJson())
             .toList();
+        print(testimonialList.length);
+        print('Liiii');
         String jsonSplash = jsonEncode(splashList);
         String jsonTestimonials = jsonEncode(testimonialList);
         print('spalsh=====123456=====>${jsonSplash}');
@@ -200,21 +204,13 @@ class _SpalshState extends State<Spalsh> {
     setState(() {
       _isLoading = false; // Set loading state to false when loading ends
     });
-    bool? isLogin = prefs.getBool("isLoggedIn");
 
-      if (isLogin != null && isLogin) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => AuthServiceScreen()),
-          (route) => false,
-        ); //SampleAuthCheck
-      } else
-    Get.off(
-      OnBoarding(),
-      transition:
-          Transition.rightToLeft, // Choose from various transition options
-      duration: Duration(milliseconds: 500),
-    );
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (context) => AuthServiceScreen()),
+      (route) => false,
+    ); //SampleAuthCheck
+
     // Navigator.pushReplacement(
     //     context, MaterialPageRoute(builder: (context) => const OnBoarding()));
   }
@@ -223,76 +219,59 @@ class _SpalshState extends State<Spalsh> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: _showSecondImage == true?
-      Stack(
-        fit: StackFit.expand,
-        children: [
-          Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // ClipRRect(
-                  //   borderRadius: BorderRadius.circular(12.0),
-                  //   child: Image.asset(
-                  //     'assets/updatedIcons/Whowe_curvededge.png',
-                  //     height: 70,
-                  //   ),
-                  // ),
-                  //  LogoGif(),
-                  // SizedBox(
-                  //   width: 6,
-                  // ),
-                  if (_showSecondImage == true)
-                   LogoGif(),
-                  // if (_showSecondImage == true)
-                  //   Text(
-                  //     'Beta',
-                  //     style: GoogleFonts.nunito(
-                  //         fontSize: 18,
-                  //         fontWeight: FontWeight.w700,
-                  //         color: AppColors.secondary_color),
-                  //   )
-                ],
-              ),
-            ],
-          ),
-           if (_showSecondImage == true)
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 2.0.h),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    'Knowing me and you',
-                    style: GoogleFonts.poppins(
-                        fontSize: 0.3.dp,
-                        fontWeight: FontWeight.w200,
-                        fontStyle: FontStyle.italic,
-                        color: Colors.black),
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    width: 97,
-                    child: LinearProgressIndicator(
-                      minHeight: 5.0,
-                      backgroundColor: Colors.grey[200],
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                          AppColors.primary_color),
-                      value: _progressValue,
-                      borderRadius: BorderRadius.circular(20),
+      body: _showSecondImage == true
+          ? Stack(
+              fit: StackFit.expand,
+              children: [
+                Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (_showSecondImage == true) const CustomLoader(),
+                      ],
+                    ),
+                  ],
+                ),
+                if (_showSecondImage == true)
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: 2.0.h),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Knowing me and you',
+                            style: GoogleFonts.poppins(
+                                fontSize: 0.3.dp,
+                                fontWeight: FontWeight.w200,
+                                fontStyle: FontStyle.italic,
+                                color: Colors.black),
+                          ),
+                          const SizedBox(height: 16),
+                          SizedBox(
+                            width: 97,
+                            child: LinearProgressIndicator(
+                              minHeight: 5.0,
+                              backgroundColor: Colors.grey[200],
+                              valueColor: const AlwaysStoppedAnimation<Color>(
+                                  AppColors.app_primary_color),
+                              value: _progressValue,
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-        ],
-      )
-      :Center(child: CircularProgressIndicator(color: AppColors.secondary_color,)),
+              ],
+            )
+          : const Center(
+              child: CircularProgressIndicator(
+              color: AppColors.app_primary_color,
+            )),
     );
   }
 }

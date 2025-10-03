@@ -18,40 +18,40 @@ class SwitchRoleButton extends StatelessWidget {
       onTap: () => onTap(),
       child: Container(
         //width: 150,
-        padding: EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(8.0),
         decoration: BoxDecoration(
           // color: isTenant
           //     ? AppColors.secondary_color
           //     : AppColors.primary_color.withOpacity(.8),
           gradient:
-          //  isTenant
-          //     ? LinearGradient(
-          //         colors: [
-          //           Color.fromRGBO(68, 96, 197, 1),
-          //           Color.fromRGBO(161, 216, 255, 1),
-          //         ], // Define the colors for the gradient
-          //         begin: Alignment.topLeft, // Starting point of the gradient
-          //         end: Alignment.bottomRight, // Ending point of the gradient
-          //       )
-          //     : 
+              //  isTenant
+              //     ? LinearGradient(
+              //         colors: [
+              //           Color.fromRGBO(68, 96, 197, 1),
+              //           Color.fromRGBO(161, 216, 255, 1),
+              //         ], // Define the colors for the gradient
+              //         begin: Alignment.topLeft, // Starting point of the gradient
+              //         end: Alignment.bottomRight, // Ending point of the gradient
+              //       )
+              //     :
               LinearGradient(
-                  colors: [
-                    AppColors.primary_color,
-                    AppColors.primary_color.withOpacity(0.5),
-                  ], // Define the colors for the gradient
-                  begin: Alignment.topLeft, // Starting point of the gradient
-                  end: Alignment.bottomRight, // Ending point of the gradient
-                ),
+            colors: [
+              AppColors.primary_color,
+              AppColors.primary_color.withOpacity(0.5),
+            ], // Define the colors for the gradient
+            begin: Alignment.topLeft, // Starting point of the gradient
+            end: Alignment.bottomRight, // Ending point of the gradient
+          ),
           borderRadius: BorderRadius.circular(8.0),
           boxShadow: [
-            BoxShadow(
+            const BoxShadow(
               offset: Offset(2, 1),
               color: Colors.white,
               blurRadius: 10,
               spreadRadius: 1,
             ),
             BoxShadow(
-              offset: Offset(-2, -1),
+              offset: const Offset(-2, -1),
               color: Colors.grey.shade300,
               blurRadius: 10,
               spreadRadius: 1,
@@ -74,7 +74,7 @@ class SwitchRoleButton extends StatelessWidget {
                 color: Colors.white,
               ),
             ),
-            SizedBox(width: 8),
+            const SizedBox(width: 8),
             Image.asset(
               "assets/icons/droparrow.png",
               height: 25,

@@ -39,14 +39,14 @@ class _VerifyBottomState extends State<VerifyBottom> {
     return Container(
       width: MediaQuery.of(context).size.width,
       color: Colors.white,
-      padding: EdgeInsets.only(left: 15, right: 15),
+      padding: const EdgeInsets.only(left: 15, right: 15),
       child: Stack(
         alignment: Alignment.center,
         children: [
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 5.59,
               ),
               Container(
@@ -54,11 +54,11 @@ class _VerifyBottomState extends State<VerifyBottom> {
                 height: 10,
                 decoration: BoxDecoration(
                   color: AppColors.textfield_color,
-                  border: Border(),
+                  border: const Border(),
                   borderRadius: BorderRadius.circular(25),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 30,
               ),
               Image.asset(
@@ -66,7 +66,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
                 height: 150,
                 width: 150,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               Text(
@@ -76,16 +76,17 @@ class _VerifyBottomState extends State<VerifyBottom> {
                     fontSize: 20.px,
                     color: Colors.black),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
-              Text('To keep owner details and the full address secure, we ask tenants to share a few details about themselves first. Please complete the tenancy request to proceed.',
+              Text(
+                  'To keep owner details and the full address secure, we ask tenants to share a few details about themselves first. Please complete the tenancy request to proceed.',
                   textAlign: TextAlign.center,
                   style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w400,
                       fontSize: 14.px,
                       color: Colors.black)),
-              SizedBox(
+              const SizedBox(
                 height: 15,
               ),
               CustomButton(
@@ -127,7 +128,7 @@ class _VerifyBottomState extends State<VerifyBottom> {
                     //             )));
                   },
                   buttonfullwidth: false),
-              SizedBox(
+              const SizedBox(
                 height: 30,
               ),
             ],

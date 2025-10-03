@@ -1,5 +1,3 @@
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
@@ -84,15 +82,15 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
     // Logger().d(paymentDetail.id);
     // Logger().d(paymentDetail.method);
     return Scaffold(
-      backgroundColor: Color(0XFFF4F6FF),
-      appBar: CustomAppBarHeader(),
+      backgroundColor: const Color(0XFFF4F6FF),
+      appBar: const CustomAppBarHeader(),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(10.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 40,
               ),
               Align(
@@ -101,47 +99,47 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                     radius: 50,
                     backgroundColor: AppColors.secondary_color,
                     child: CircleAvatar(
-                      radius: 47,
-                      backgroundColor: Colors.white,
-                      child: 
-                      // CachedNetworkImage(
-                      //   imageUrl: "",
-                      //   fit: BoxFit.cover,
-                      //   placeholder: (context, url) =>
-                      //       CircularProgressIndicator(),
-                      //   errorWidget: (context, url, error) => Icon(
-                      //     Icons.shopping_bag_outlined,
-                      //   ),
-                      // ),
-                       paymentDetail.name != null && paymentDetail.name!.isNotEmpty?
-                       SvgPicture.asset(
-                                              paymentDetail.name == 'Bronze' ?
-                                               'assets/bronze_plan.svg' 
-                                               :paymentDetail.name == 'Silver' ?
-                                              'assets/sliver_plan.svg'
-                                              :'assets/gold_plan.svg',
-                                               height: 60,
-                                              //fit: BoxFit.contain,
-                                            )
-                                            :Icon(Icons.star_border_rounded,
-                                                  size: 80, color: Colors.amber)
-                    )),
+                        radius: 47,
+                        backgroundColor: Colors.white,
+                        child:
+                            // CachedNetworkImage(
+                            //   imageUrl: "",
+                            //   fit: BoxFit.cover,
+                            //   placeholder: (context, url) =>
+                            //       CircularProgressIndicator(),
+                            //   errorWidget: (context, url, error) => Icon(
+                            //     Icons.shopping_bag_outlined,
+                            //   ),
+                            // ),
+                            paymentDetail.name.isNotEmpty
+                                ? SvgPicture.asset(
+                                    paymentDetail.name == 'Bronze'
+                                        ? 'assets/bronze_plan.svg'
+                                        : paymentDetail.name == 'Silver'
+                                            ? 'assets/sliver_plan.svg'
+                                            : 'assets/gold_plan.svg',
+                                    height: 60,
+                                    //fit: BoxFit.contain,
+                                  )
+                                : const Icon(Icons.star_border_rounded,
+                                    size: 80, color: Colors.amber))),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
-              paymentDetail.postName != null && paymentDetail.postName!.isNotEmpty && paymentDetail.verificationName != null && paymentDetail.verificationName!.isNotEmpty? 
-              SizedBox.shrink()
-             :paymentDetail.name != null && paymentDetail.name!.isNotEmpty?
-              Text(
-                "Plan name : ${paymentDetail.name}",
-                style: GoogleFonts.nunito(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.black),
-              ):
-              SizedBox.shrink(),
-              SizedBox(
+              paymentDetail.postName.isNotEmpty &&
+                      paymentDetail.verificationName.isNotEmpty
+                  ? const SizedBox.shrink()
+                  : paymentDetail.name.isNotEmpty
+                      ? Text(
+                          "Plan name : ${paymentDetail.name}",
+                          style: GoogleFonts.nunito(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.black),
+                        )
+                      : const SizedBox.shrink(),
+              const SizedBox(
                 height: 20,
               ),
               Text(
@@ -151,23 +149,23 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                     fontWeight: FontWeight.w700,
                     color: Colors.black),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (paymentDetail.status == "Paid")
-                    Icon(
+                    const Icon(
                       Icons.check_circle_outline,
                       color: Colors.green,
                     )
                   else
-                    Icon(
+                    const Icon(
                       Icons.cancel_presentation_outlined,
                       color: Colors.red,
                     ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Text(
@@ -179,18 +177,18 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                   ),
                 ],
               ),
-              Divider(
+              const Divider(
                 color: Colors.black,
                 indent: 80,
                 endIndent: 80,
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               if (paymentDetail.status == "Paid")
                 Text(DateFormat("d MMM yyyy")
                     .format(DateTime.parse(paymentDetail.purchaseDate!))),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               Container(
@@ -199,7 +197,7 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
                         color: AppColors.secondary_color, width: 1.0)),
-                padding: EdgeInsets.all(10),
+                padding: const EdgeInsets.all(10),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   child: Column(
@@ -208,7 +206,7 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.assignment),
+                          const Icon(Icons.assignment),
                           Text(
                             paymentDetail.invoice,
                             style: GoogleFonts.nunito(
@@ -218,61 +216,80 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
                           )
                         ],
                       ),
-                      if (paymentDetail.status == "Paid") Divider(),
+                      if (paymentDetail.status == "Paid") const Divider(),
                       if (paymentDetail.status == "Paid")
-                      paymentDetail.expiryDate != null && paymentDetail.expiryDate!.isNotEmpty?
-                       _buildDetail(
-  "Expiry date",
-  (paymentDetail.expiryDate != null && paymentDetail.expiryDate!.isNotEmpty)
-      ? DateFormat("d MMM yyyy").format(DateTime.parse(paymentDetail.expiryDate!))
-      : 'N/A',
-):SizedBox.shrink(),
- paymentDetail.verificationName != '' && paymentDetail.verificationName.isNotEmpty ?
-                        _buildDetail1("Add-on", paymentDetail.postName,paymentDetail.verificationName):SizedBox.shrink(),
-                        SizedBox(height: 3,),
+                        paymentDetail.expiryDate != null &&
+                                paymentDetail.expiryDate!.isNotEmpty
+                            ? _buildDetail(
+                                "Expiry date",
+                                (paymentDetail.expiryDate != null &&
+                                        paymentDetail.expiryDate!.isNotEmpty)
+                                    ? DateFormat("d MMM yyyy").format(
+                                        DateTime.parse(
+                                            paymentDetail.expiryDate!))
+                                    : 'N/A',
+                              )
+                            : const SizedBox.shrink(),
+                      paymentDetail.verificationName != '' &&
+                              paymentDetail.verificationName.isNotEmpty
+                          ? _buildDetail1("Add-on", paymentDetail.postName,
+                              paymentDetail.verificationName)
+                          : const SizedBox.shrink(),
+                      const SizedBox(
+                        height: 3,
+                      ),
                       if (paymentDetail.status == "Paid")
-                      paymentDetail.method!=null && paymentDetail.method.isNotEmpty ?
-                        _buildDetail("Method", paymentDetail.method!=null && paymentDetail.method.isNotEmpty ? paymentDetail.method :  "N/A"):SizedBox.shrink(),
-                          paymentDetail.propertyName.isNotEmpty?
-                          _buildDetail(
-                          "Property name",
-                          paymentDetail.propertyName.isNotEmpty
-                              ? paymentDetail.propertyName
-                              : ""):SizedBox.shrink(),
-                               SizedBox(height: 3,),
+                        paymentDetail.method.isNotEmpty
+                            ? _buildDetail(
+                                "Method",
+                                paymentDetail.method.isNotEmpty
+                                    ? paymentDetail.method
+                                    : "N/A")
+                            : const SizedBox.shrink(),
+                      paymentDetail.propertyName.isNotEmpty
+                          ? _buildDetail(
+                              "Property name",
+                              paymentDetail.propertyName.isNotEmpty
+                                  ? paymentDetail.propertyName
+                                  : "")
+                          : const SizedBox.shrink(),
+                      const SizedBox(
+                        height: 3,
+                      ),
                       _buildDetail(
                           "Plan status",
                           paymentDetail.status.isNotEmpty
                               ? paymentDetail.status
                               : "Failed"),
-                     paymentDetail.durationType != null && paymentDetail.durationType.isNotEmpty? _buildDetail("Package", paymentDetail.durationType):SizedBox.shrink(),
+                      paymentDetail.durationType.isNotEmpty
+                          ? _buildDetail("Package", paymentDetail.durationType)
+                          : const SizedBox.shrink(),
                     ],
                   ),
                 ),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
               if (paymentDetail.status == "Paid")
                 isDownloading
-                    ? Center(child: CircularProgressIndicator())
-                    : 
-                    CustomButtons(
+                    ? const Center(child: CircularProgressIndicator())
+                    : CustomButtons(
                         title: "Download & View",
                         buttonTypeOutline: false,
                         borderPriColor: false,
                         onPress: () async {
-                           Get.to(
-                                PDFScreen(
-                                  path: paymentDetail.invoiceUrl,
-                                ),
-                                transition: Transition.rightToLeft,
-                                duration: Duration(milliseconds: 500),
-                              );
+                          Get.to(
+                            PDFScreen(
+                              path: paymentDetail.invoiceUrl,
+                            ),
+                            transition: Transition.rightToLeft,
+                            duration: const Duration(milliseconds: 500),
+                          );
                           // setState(() {
                           //   isDownloading = true;
                           // });
-                     
+
                           //   try {
                           //     Directory? directory;
                           //     if (Platform.isAndroid) {
@@ -344,7 +361,7 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
     );
   }
 
-  Widget _buildDetail1(String title, String value,value1) {
+  Widget _buildDetail1(String title, String value, value1) {
     return Column(
       children: [
         Text(
@@ -378,7 +395,7 @@ class _MyPaymentDetailScreenState extends State<MyPaymentDetailScreen> {
           path: payload,
         ),
         transition: Transition.rightToLeft,
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
       );
     }
   }

@@ -1,6 +1,5 @@
 import 'dart:convert' show jsonDecode;
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -19,7 +18,6 @@ import 'package:who_we/utils/dialogUtils.dart' show modals;
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
-import 'package:who_we/view/subscription/mypaymentsList.dart';
 import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
@@ -229,7 +227,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
     _scrollController.animateTo(
       _scrollController.offset -
           MediaQuery.of(context).size.width * 0.9, // Adjust the scroll distance
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
   }
@@ -238,7 +236,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
     _scrollController.animateTo(
       _scrollController.offset +
           MediaQuery.of(context).size.width * 0.9, // Adjust the scroll distance
-      duration: Duration(milliseconds: 300),
+      duration: const Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
   }
@@ -253,9 +251,9 @@ class _AddOnScreenState extends State<AddOnScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: CustomAppBarHeader(),
+        appBar: const CustomAppBarHeader(),
         body: _isLoading
-            ? Center(
+            ? const Center(
                 child: CustomLoader(),
               )
             : SingleChildScrollView(
@@ -289,16 +287,17 @@ class _AddOnScreenState extends State<AddOnScreen> {
                         Image.asset("assets/addon_profile.png")
                       ],
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     Text("Your Current Plan",
                         style: GoogleFonts.nunito(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
                             color: Colors.black)),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     Container(
-                      color:
-                          isViewAddon ? Color(0xFFEDF1FF) : Colors.transparent,
+                      color: isViewAddon
+                          ? const Color(0xFFEDF1FF)
+                          : Colors.transparent,
                       height: isViewAddon
                           ? widget.propertyId == 0
                               ? isOwner
@@ -330,7 +329,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                 padding:
                                     const EdgeInsets.fromLTRB(12, 20, 12, 10),
                                 width: MediaQuery.of(context).size.width,
-                                decoration: BoxDecoration(
+                                decoration: const BoxDecoration(
                                   // color: Colors.white,
                                   borderRadius: BorderRadius.only(
                                       bottomLeft: Radius.circular(10),
@@ -350,7 +349,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                       fontWeight:
                                                           FontWeight.w600,
                                                       color: AppColors
-                                                          .secondary_color)),
+                                                          .app_primary_color)),
                                               Column(
                                                 children: selectedRoomCategories
                                                     .map((category) {
@@ -374,7 +373,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   FontWeight
                                                                       .w600,
                                                               color: AppColors
-                                                                  .secondary_color,
+                                                                  .app_primary_color,
                                                             ),
                                                           ),
                                                         ),
@@ -399,16 +398,16 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                 });
                                                               },
                                                               child:
-                                                                  CircleAvatar(
+                                                                  const CircleAvatar(
                                                                 radius: 14,
                                                                 backgroundColor:
-                                                                    const Color(
+                                                                    Color(
                                                                         0xFFDBE3FF),
                                                                 child: Icon(
                                                                     Icons
                                                                         .remove,
                                                                     color: AppColors
-                                                                        .secondary_color),
+                                                                        .app_primary_color),
                                                               ),
                                                             ),
                                                             const SizedBox(
@@ -440,15 +439,15 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                 });
                                                               },
                                                               child:
-                                                                  CircleAvatar(
+                                                                  const CircleAvatar(
                                                                 radius: 14,
                                                                 backgroundColor:
-                                                                    const Color(
+                                                                    Color(
                                                                         0xFFDBE3FF),
                                                                 child: Icon(
                                                                     Icons.add,
                                                                     color: AppColors
-                                                                        .secondary_color),
+                                                                        .app_primary_color),
                                                               ),
                                                             ),
                                                           ],
@@ -490,12 +489,12 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                             FontWeight
                                                                                 .w600,
                                                                         color: AppColors
-                                                                            .secondary_color)),
-                                                                Icon(
+                                                                            .app_primary_color)),
+                                                                const Icon(
                                                                   Icons
                                                                       .info_outline_rounded,
                                                                   color: AppColors
-                                                                      .secondary_color,
+                                                                      .app_primary_color,
                                                                   size: 18,
                                                                 )
                                                               ],
@@ -507,7 +506,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                     fontWeight:
                                                                         FontWeight
                                                                             .w500,
-                                                                    color: Color(
+                                                                    color: const Color(
                                                                         0xFF333333))),
                                                           ],
                                                         ),
@@ -534,7 +533,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   });
                                                                 },
                                                                 child:
-                                                                    CircleAvatar(
+                                                                    const CircleAvatar(
                                                                   radius: 14,
                                                                   backgroundColor:
                                                                       Color(
@@ -543,11 +542,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                     Icons
                                                                         .remove,
                                                                     color: AppColors
-                                                                        .secondary_color,
+                                                                        .app_primary_color,
                                                                   ),
                                                                 ),
                                                               ),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   width: 3),
                                                               Text(
                                                                   "$_addPropertyLimit",
@@ -559,7 +558,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                               .w600,
                                                                       color: Colors
                                                                           .black)),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   width: 3),
                                                               InkWell(
                                                                 onTap: () {
@@ -568,7 +567,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   });
                                                                 },
                                                                 child:
-                                                                    CircleAvatar(
+                                                                    const CircleAvatar(
                                                                   radius: 14,
                                                                   backgroundColor:
                                                                       Color(
@@ -576,7 +575,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   child: Icon(
                                                                     Icons.add,
                                                                     color: AppColors
-                                                                        .secondary_color,
+                                                                        .app_primary_color,
                                                                   ),
                                                                 ),
                                                               ),
@@ -596,7 +595,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                           FontWeight
                                                                               .w600,
                                                                       color: AppColors
-                                                                          .secondary_color)),
+                                                                          .app_primary_color)),
                                                               Text(
                                                                   "₹ ${addOnBox!.add_on_post_price!} / Slot",
                                                                   style: GoogleFonts.nunito(
@@ -605,7 +604,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500,
-                                                                      color: Color(
+                                                                      color: const Color(
                                                                           0xFF717171))),
                                                             ],
                                                           )
@@ -638,12 +637,12 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                           FontWeight
                                                                               .w600,
                                                                       color: AppColors
-                                                                          .secondary_color)),
-                                                              Icon(
+                                                                          .app_primary_color)),
+                                                              const Icon(
                                                                 Icons
                                                                     .info_outline_rounded,
                                                                 color: AppColors
-                                                                    .secondary_color,
+                                                                    .app_primary_color,
                                                                 size: 18,
                                                               )
                                                             ],
@@ -655,7 +654,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   fontWeight:
                                                                       FontWeight
                                                                           .w500,
-                                                                  color: Color(
+                                                                  color: const Color(
                                                                       0xFF333333))),
                                                         ],
                                                       ),
@@ -678,7 +677,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   });
                                                                 },
                                                                 child:
-                                                                    CircleAvatar(
+                                                                    const CircleAvatar(
                                                                   radius: 14,
                                                                   backgroundColor:
                                                                       Color(
@@ -687,11 +686,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                     Icons
                                                                         .remove,
                                                                     color: AppColors
-                                                                        .secondary_color,
+                                                                        .app_primary_color,
                                                                   ),
                                                                 ),
                                                               ),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   width: 5),
                                                               Text(
                                                                   "$_verificationOwnerLimit",
@@ -703,7 +702,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                               .w600,
                                                                       color: Colors
                                                                           .black)),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   width: 5),
                                                               InkWell(
                                                                 onTap: () {
@@ -712,7 +711,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   });
                                                                 },
                                                                 child:
-                                                                    CircleAvatar(
+                                                                    const CircleAvatar(
                                                                   radius: 14,
                                                                   backgroundColor:
                                                                       Color(
@@ -720,7 +719,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   child: Icon(
                                                                     Icons.add,
                                                                     color: AppColors
-                                                                        .secondary_color,
+                                                                        .app_primary_color,
                                                                   ),
                                                                 ),
                                                               ),
@@ -740,7 +739,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                           FontWeight
                                                                               .w600,
                                                                       color: AppColors
-                                                                          .secondary_color)),
+                                                                          .app_primary_color)),
                                                               Text(
                                                                   "₹ ${addOnBox!.add_on_owner_verification_limit_price!} / Slot",
                                                                   style: GoogleFonts.nunito(
@@ -749,7 +748,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500,
-                                                                      color: Color(
+                                                                      color: const Color(
                                                                           0xFF717171))),
                                                             ],
                                                           )
@@ -787,12 +786,12 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                             FontWeight
                                                                                 .w600,
                                                                         color: AppColors
-                                                                            .secondary_color)),
-                                                                Icon(
+                                                                            .app_primary_color)),
+                                                                const Icon(
                                                                   Icons
                                                                       .info_outline_rounded,
                                                                   color: AppColors
-                                                                      .secondary_color,
+                                                                      .app_primary_color,
                                                                   size: 18,
                                                                 )
                                                               ],
@@ -804,7 +803,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                     fontWeight:
                                                                         FontWeight
                                                                             .w500,
-                                                                    color: Color(
+                                                                    color: const Color(
                                                                         0xFF333333))),
                                                           ],
                                                         ),
@@ -827,7 +826,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   });
                                                                 },
                                                                 child:
-                                                                    CircleAvatar(
+                                                                    const CircleAvatar(
                                                                   radius: 14,
                                                                   backgroundColor:
                                                                       Color(
@@ -836,11 +835,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                     Icons
                                                                         .remove,
                                                                     color: AppColors
-                                                                        .secondary_color,
+                                                                        .app_primary_color,
                                                                   ),
                                                                 ),
                                                               ),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   width: 5),
                                                               Text(
                                                                   "$_verificationLimit",
@@ -852,7 +851,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                               .w600,
                                                                       color: Colors
                                                                           .black)),
-                                                              SizedBox(
+                                                              const SizedBox(
                                                                   width: 5),
                                                               InkWell(
                                                                 onTap: () {
@@ -861,7 +860,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   });
                                                                 },
                                                                 child:
-                                                                    CircleAvatar(
+                                                                    const CircleAvatar(
                                                                   radius: 14,
                                                                   backgroundColor:
                                                                       Color(
@@ -869,7 +868,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   child: Icon(
                                                                     Icons.add,
                                                                     color: AppColors
-                                                                        .secondary_color,
+                                                                        .app_primary_color,
                                                                   ),
                                                                 ),
                                                               ),
@@ -889,7 +888,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                           FontWeight
                                                                               .w600,
                                                                       color: AppColors
-                                                                          .secondary_color)),
+                                                                          .app_primary_color)),
                                                               Text(
                                                                   "₹ ${addOnBox!.addOnVerificationLimitPrice!} / Slot",
                                                                   style: GoogleFonts.nunito(
@@ -899,7 +898,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                           FontWeight
                                                                               .w600,
                                                                       color: AppColors
-                                                                          .secondary_color)),
+                                                                          .app_primary_color)),
                                                             ],
                                                           )
                                                         ],
@@ -908,7 +907,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                   )
                                                 ],
                                               ),
-                                    Divider(
+                                    const Divider(
                                       color: Color(0xFFA3B4EF),
                                       // endIndent: 10,
                                       indent: 180,
@@ -922,7 +921,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                           style: GoogleFonts.nunito(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w600,
-                                            color: Color(0xFF333333),
+                                            color: const Color(0xFF333333),
                                           ),
                                           children: [
                                             TextSpan(
@@ -932,14 +931,14 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                 fontSize: 14,
                                                 fontWeight: FontWeight.w600,
                                                 color:
-                                                    AppColors.secondary_color,
+                                                    AppColors.app_primary_color,
                                               ),
                                             )
                                           ],
                                         )),
                                       ],
                                     ),
-                                    SizedBox(height: 10),
+                                    const SizedBox(height: 10),
                                     Row(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
@@ -959,13 +958,13 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                             });
                                           },
                                           child: Container(
-                                            padding: EdgeInsets.all(8),
+                                            padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
                                               color: Colors.white,
                                               borderRadius:
                                                   BorderRadius.circular(4),
                                               border: Border.all(
-                                                color: Color(0xFF070059),
+                                                color: const Color(0xFF070059),
                                                 width: 1.0,
                                               ),
                                             ),
@@ -973,10 +972,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                 style: GoogleFonts.nunito(
                                                     fontSize: 12,
                                                     fontWeight: FontWeight.w600,
-                                                    color: Color(0xFF070059))),
+                                                    color: const Color(
+                                                        0xFF070059))),
                                           ),
                                         ),
-                                        SizedBox(width: 10),
+                                        const SizedBox(width: 10),
                                         InkWell(
                                           onTap: () {
                                             print("getting printed");
@@ -1020,13 +1020,13 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                             }
                                           },
                                           child: Container(
-                                            padding: EdgeInsets.all(8),
+                                            padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              color: AppColors.secondary_color,
+                                              color: AppColors.app_primary_color,
                                               borderRadius:
                                                   BorderRadius.circular(4),
                                               border: Border.all(
-                                                color: Color(0xFF070059),
+                                                color: const Color(0xFF070059),
                                                 width: 1.0,
                                               ),
                                             ),
@@ -1057,9 +1057,9 @@ class _AddOnScreenState extends State<AddOnScreen> {
                               child: ClipRRect(
                                 borderRadius: BorderRadius.circular(10),
                                 child: Container(
-                                    padding: EdgeInsets.all(12),
+                                    padding: const EdgeInsets.all(12),
                                     width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
+                                    decoration: const BoxDecoration(
                                       color: Colors.white,
                                       // borderRadius: BorderRadius.circular(10),
                                       border: Border(
@@ -1114,8 +1114,8 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                             fontWeight:
                                                                 FontWeight.w600,
                                                             color: AppColors
-                                                                .secondary_color)),
-                                                    SizedBox(width: 10),
+                                                                .app_primary_color)),
+                                                    const SizedBox(width: 10),
                                                     SvgPicture.network(
                                                       userCurrentActivePlan!
                                                           .image!,
@@ -1137,27 +1137,29 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                   children: [
                                                     Container(
                                                       padding:
-                                                          EdgeInsets.all(8),
+                                                          const EdgeInsets.all(
+                                                              8),
                                                       decoration: BoxDecoration(
-                                                        // color: AppColors.secondary_color,
+                                                        // color: AppColors.app_primary_color,
                                                         borderRadius:
                                                             BorderRadius
                                                                 .circular(5),
                                                         color: Colors.white,
                                                         border: Border.all(
                                                           color: AppColors
-                                                              .secondary_color,
+                                                              .app_primary_color,
                                                           width: 1.0,
                                                         ),
                                                       ),
                                                       child: Row(
                                                         children: [
-                                                          CircleAvatar(
+                                                          const CircleAvatar(
                                                             radius: 5,
                                                             backgroundColor:
                                                                 Colors.green,
                                                           ),
-                                                          SizedBox(width: 5),
+                                                          const SizedBox(
+                                                              width: 5),
                                                           Text(
                                                             'Active',
                                                             style: GoogleFonts
@@ -1178,7 +1180,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                 )
                                               ],
                                             ),
-                                            SizedBox(height: 10),
+                                            const SizedBox(height: 10),
                                             Row(
                                               crossAxisAlignment:
                                                   CrossAxisAlignment.start,
@@ -1187,74 +1189,10 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                       .spaceBetween,
                                               children: [
                                                 Container(
-                                                  padding: EdgeInsets.all(8),
-                                                  decoration: BoxDecoration(
-                                                    color: Colors.white,
-                                                    border: Border(
-                                                        top: BorderSide(
-                                                            color: Color(
-                                                                0xFFD2D1D1),
-                                                            width: 1),
-                                                        right: BorderSide(
-                                                            color: Color(
-                                                                0xFFD2D1D1),
-                                                            width: 1),
-                                                        left: BorderSide(
-                                                            color: Color(
-                                                                0xFFD2D1D1),
-                                                            width: 1),
-                                                        bottom: BorderSide(
-                                                            color: Color(
-                                                                0xFF5B5B5B),
-                                                            width: 1)),
-                                                  ),
-                                                  child: Column(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
-                                                            .start,
-                                                    children: [
-                                                      Text(
-                                                        'Price',
-                                                        style:
-                                                            GoogleFonts.nunito(
-                                                          fontSize: 12,
-                                                          fontWeight:
-                                                              FontWeight.w600,
-                                                          color:
-                                                              Color(0xFF333333),
-                                                        ),
-                                                      ),
-                                                      // SizedBox(height: 5),
-                                                      RichText(
-                                                          text: TextSpan(
-                                                        text:
-                                                            '₹${userCurrentActivePlan!.planPrice}',
-                                                        children: [
-                                                          TextSpan(
-                                                            text: '/Month',
-                                                            style: GoogleFonts.nunito(
-                                                                fontSize: 13,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                                color: AppColors
-                                                                    .secondary_color),
-                                                          )
-                                                        ],
-                                                        style: GoogleFonts.nunito(
-                                                            fontSize: 13,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            color: AppColors
-                                                                .secondary_color),
-                                                      )),
-                                                    ],
-                                                  ),
-                                                ),
-                                                Container(
-                                                  height: 53,
-                                                  padding: EdgeInsets.all(8),
-                                                  decoration: BoxDecoration(
+                                                  padding:
+                                                      const EdgeInsets.all(8),
+                                                  decoration:
+                                                      const BoxDecoration(
                                                     color: Colors.white,
                                                     border: Border(
                                                         top: BorderSide(
@@ -1275,60 +1213,129 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                             width: 1)),
                                                   ),
                                                   child: Row(
-                                                    crossAxisAlignment:
-                                                        CrossAxisAlignment
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
                                                             .start,
                                                     children: [
-                                                      SvgPicture.asset(
-                                                          'assets/verification_addon.svg'),
-                                                      SizedBox(width: 5),
                                                       Text(
-                                                        'Verification\nLimit : ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
+                                                        'Price',
                                                         style:
                                                             GoogleFonts.nunito(
                                                           fontSize: 12,
                                                           fontWeight:
                                                               FontWeight.w600,
-                                                          color:
-                                                              Color(0xFF333333),
+                                                          color: const Color(
+                                                              0xFF333333),
                                                         ),
                                                       ),
-                                                      // RichText(
-                                                      //     text: TextSpan(
-                                                      //   text:
-                                                      //       'Verification\nLimit',
-                                                      //   style:
-                                                      //       GoogleFonts.nunito(
-                                                      //           fontSize: 12,
-                                                      //           fontWeight:
-                                                      //               FontWeight
-                                                      //                   .w500,
-                                                      //           color: Color(
-                                                      //               0xFF333333)),
-                                                      //   children: [
-                                                      //     TextSpan(
-                                                      //       text:
-                                                      //           ' ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
-                                                      //       style: GoogleFonts.nunito(
-                                                      //           fontSize: 12,
-                                                      //           fontWeight:
-                                                      //               FontWeight
-                                                      //                   .w500,
-                                                      //           color: AppColors
-                                                      //               .secondary_color),
-                                                      //     )
-                                                      //   ],
-                                                      // )),
+                                                      // SizedBox(height: 5),
+                                                      RichText(
+                                                          text: TextSpan(
+                                                        text:
+                                                            '₹${userCurrentActivePlan!.planPrice}',
+                                                        children: [
+                                                          TextSpan(
+                                                            text: '/Month',
+                                                            style: GoogleFonts.nunito(
+                                                                fontSize: 13,
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w500,
+                                                                color: AppColors
+                                                                    .app_primary_color),
+                                                          )
+                                                        ],
+                                                        style: GoogleFonts.nunito(
+                                                            fontSize: 13,
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            color: AppColors
+                                                                .app_primary_color),
+                                                      )),
                                                     ],
                                                   ),
                                                 ),
+                                                // Container(
+                                                //   height: 53,
+                                                //   padding:
+                                                //       const EdgeInsets.all(8),
+                                                //   decoration:
+                                                //       const BoxDecoration(
+                                                //     color: Colors.white,
+                                                //     border: Border(
+                                                //         top: BorderSide(
+                                                //             color: Color(
+                                                //                 0xFFD2D1D1),
+                                                //             width: 1),
+                                                //         right: BorderSide(
+                                                //             color: Color(
+                                                //                 0xFFD2D1D1),
+                                                //             width: 1),
+                                                //         left: BorderSide(
+                                                //             color: Color(
+                                                //                 0xFFD2D1D1),
+                                                //             width: 1),
+                                                //         bottom: BorderSide(
+                                                //             color: Color(
+                                                //                 0xFF5B5B5B),
+                                                //             width: 1)),
+                                                //   ),
+                                                //   child: Row(
+                                                //     crossAxisAlignment:
+                                                //         CrossAxisAlignment
+                                                //             .start,
+                                                //     children: [
+                                                //       SvgPicture.asset(
+                                                //           'assets/verification_addon.svg'),
+                                                //       const SizedBox(width: 5),
+                                                //       Text(
+                                                //         'Verification\nLimit : ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
+                                                //         style:
+                                                //             GoogleFonts.nunito(
+                                                //           fontSize: 12,
+                                                //           fontWeight:
+                                                //               FontWeight.w600,
+                                                //           color: const Color(
+                                                //               0xFF333333),
+                                                //         ),
+                                                //       ),
+                                                //       // RichText(
+                                                //       //     text: TextSpan(
+                                                //       //   text:
+                                                //       //       'Verification\nLimit',
+                                                //       //   style:
+                                                //       //       GoogleFonts.nunito(
+                                                //       //           fontSize: 12,
+                                                //       //           fontWeight:
+                                                //       //               FontWeight
+                                                //       //                   .w500,
+                                                //       //           color: Color(
+                                                //       //               0xFF333333)),
+                                                //       //   children: [
+                                                //       //     TextSpan(
+                                                //       //       text:
+                                                //       //           ' ${isOwner ? userCurrentActivePlan!.limits!.verification!.remaining! : userCurrentActivePlan!.limits!.verification!.remaining}/${isOwner ? userCurrentActivePlan!.limits!.verification!.totalAllowed : userCurrentActivePlan!.limits!.verification!.totalAllowed}',
+                                                //       //       style: GoogleFonts.nunito(
+                                                //       //           fontSize: 12,
+                                                //       //           fontWeight:
+                                                //       //               FontWeight
+                                                //       //                   .w500,
+                                                //       //           color: AppColors
+                                                //       //               .app_primary_color),
+                                                //       //     )
+                                                //       //   ],
+                                                //       // )),
+                                                //     ],
+                                                //   ),
+                                                // ),
                                                 if (isOwner)
                                                   Expanded(
                                                     child: Container(
-                                                      height: 53,
                                                       padding:
-                                                          EdgeInsets.all(8),
-                                                      decoration: BoxDecoration(
+                                                          const EdgeInsets.all(
+                                                              8),
+                                                      decoration:
+                                                          const BoxDecoration(
                                                         color: Colors.white,
                                                         border: Border(
                                                             top: BorderSide(
@@ -1355,17 +1362,18 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                         children: [
                                                           SvgPicture.asset(
                                                               'assets/addProperty_addon.svg'),
-                                                          SizedBox(width: 5),
+                                                          const SizedBox(
+                                                              width: 5),
                                                           RichText(
                                                               text: TextSpan(
                                                             text:
-                                                                'Post\nProperty',
+                                                                'Post Property',
                                                             style: GoogleFonts.nunito(
                                                                 fontSize: 12,
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500,
-                                                                color: Color(
+                                                                color: const Color(
                                                                     0xFF333333)),
                                                             children: [
                                                               TextSpan(
@@ -1378,7 +1386,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                         FontWeight
                                                                             .w500,
                                                                     color: AppColors
-                                                                        .secondary_color),
+                                                                        .app_primary_color),
                                                               )
                                                             ],
                                                           )),
@@ -1388,14 +1396,14 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                   )
                                               ],
                                             ),
-                                            SizedBox(
+                                            const SizedBox(
                                               height: 17,
                                             ),
                                             Container(
                                               width: MediaQuery.of(context)
                                                   .size
                                                   .width,
-                                              padding: EdgeInsets.all(5),
+                                              padding: const EdgeInsets.all(5),
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
                                                 borderRadius:
@@ -1413,7 +1421,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                           fontSize: 12,
                                                           fontWeight:
                                                               FontWeight.w500,
-                                                          color: Color(
+                                                          color: const Color(
                                                               0xFF333333)),
                                                       children: [
                                                         TextSpan(
@@ -1425,7 +1433,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                                   FontWeight
                                                                       .w500,
                                                               color: AppColors
-                                                                  .secondary_color),
+                                                                  .app_primary_color),
                                                         )
                                                       ],
                                                     ),
@@ -1433,13 +1441,15 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                   InkWell(
                                                     onTap: () {
                                                       Get.to(
-                                                        PaymentList(
+                                                        const PaymentList(
                                                           isBottomMenu: false,
                                                         ),
                                                         transition: Transition
                                                             .rightToLeft,
-                                                        duration: Duration(
-                                                            milliseconds: 500),
+                                                        duration:
+                                                            const Duration(
+                                                                milliseconds:
+                                                                    500),
                                                       );
                                                     },
                                                     child: Text("Manage plan",
@@ -1448,7 +1458,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                             fontWeight:
                                                                 FontWeight.w500,
                                                             color: AppColors
-                                                                .secondary_color,
+                                                                .app_primary_color,
                                                             decoration:
                                                                 TextDecoration
                                                                     .underline)),
@@ -1456,7 +1466,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                 ],
                                               ),
                                             ),
-                                            SizedBox(height: 20),
+                                            const SizedBox(height: 20),
                                             Row(
                                               mainAxisAlignment:
                                                   MainAxisAlignment.end,
@@ -1476,15 +1486,16 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                     // );
                                                   },
                                                   child: Container(
-                                                    padding: EdgeInsets.all(8),
+                                                    padding:
+                                                        const EdgeInsets.all(9),
                                                     decoration: BoxDecoration(
                                                       color: Colors.white,
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               4),
                                                       border: Border.all(
-                                                        color:
-                                                            Color(0xFF070059),
+                                                        color: const Color(
+                                                            0xFF070059),
                                                         width: 1.0,
                                                       ),
                                                     ),
@@ -1493,11 +1504,11 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                             fontSize: 12,
                                                             fontWeight:
                                                                 FontWeight.w600,
-                                                            color: Color(
+                                                            color: const Color(
                                                                 0xFF070059))),
                                                   ),
                                                 ),
-                                                SizedBox(width: 10),
+                                                const SizedBox(width: 10),
                                                 InkWell(
                                                   onTap: () {
                                                     setState(() {
@@ -1506,16 +1517,17 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                     });
                                                   },
                                                   child: Container(
-                                                    padding: EdgeInsets.all(8),
+                                                    padding:
+                                                        const EdgeInsets.all(8),
                                                     decoration: BoxDecoration(
                                                       color: AppColors
-                                                          .secondary_color,
+                                                          .app_primary_color,
                                                       borderRadius:
                                                           BorderRadius.circular(
                                                               4),
                                                       border: Border.all(
-                                                        color:
-                                                            Color(0xFF070059),
+                                                        color: const Color(
+                                                            0xFF070059),
                                                         width: 1.0,
                                                       ),
                                                     ),
@@ -1537,6 +1549,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                                               : Icons
                                                                   .keyboard_arrow_up_sharp,
                                                           color: Colors.white,
+                                                          size: 18,
                                                         )
                                                       ],
                                                     ),
@@ -1554,7 +1567,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                         ],
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     Visibility(
@@ -1576,27 +1589,27 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                     onTap: () {
                                       _scrollLeft(context);
                                     },
-                                    child: CircleAvatar(
+                                    child: const CircleAvatar(
                                       radius: 15,
                                       backgroundColor:
-                                          AppColors.secondary_color,
+                                          AppColors.app_primary_color,
                                       child: Icon(
                                         Icons.arrow_left,
                                         color: Colors.white,
                                       ),
                                     ),
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 20,
                                   ),
                                   InkWell(
                                     onTap: () {
                                       _scrollRight(context);
                                     },
-                                    child: CircleAvatar(
+                                    child: const CircleAvatar(
                                       radius: 15,
                                       backgroundColor:
-                                          AppColors.secondary_color,
+                                          AppColors.app_primary_color,
                                       child: Icon(
                                         Icons.arrow_right,
                                         color: Colors.white,
@@ -1607,7 +1620,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                               ),
                           ]),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                     if (addOnHistory.isEmpty)
@@ -1656,10 +1669,10 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                   horizontal: 12,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Color(0xFFEDF1FF),
+                                  color: const Color(0xFFEDF1FF),
                                   borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
-                                      color: AppColors.secondary_color,
+                                      color: AppColors.app_primary_color,
                                       width: 1.5),
                                   boxShadow: [
                                     BoxShadow(
@@ -1689,7 +1702,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                                       _infoItem('Verification limit	',
                                           "${addOnHistory[index].property_owner_verification_limit!}")
                                     else
-                                      SizedBox.shrink(),
+                                      const SizedBox.shrink(),
                                     _infoItem('Price',
                                         "₹ ${addOnHistory[index].addOnPrice!}"),
                                     _infoItem('Purchase date',
@@ -1703,21 +1716,21 @@ class _AddOnScreenState extends State<AddOnScreen> {
                             itemCount: addOnHistory.length,
                             separatorBuilder:
                                 (BuildContext context, int index) {
-                              return SizedBox(
+                              return const SizedBox(
                                 width: 10,
                               );
                             },
                           ),
                         ),
                       ),
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     Container(
                       width: MediaQuery.of(context).size.width,
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                      color: Color(0xFFD9E1FF),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 10),
+                      color: const Color(0xFFD9E1FF),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -1749,12 +1762,12 @@ class _AddOnScreenState extends State<AddOnScreen> {
                               );
                             },
                             child: Container(
-                              padding: EdgeInsets.all(8),
+                              padding: const EdgeInsets.all(8),
                               decoration: BoxDecoration(
-                                color: AppColors.secondary_color,
+                                color: AppColors.app_primary_color,
                                 borderRadius: BorderRadius.circular(4),
                                 border: Border.all(
-                                  color: Color(0xFF070059),
+                                  color: const Color(0xFF070059),
                                   width: 1.0,
                                 ),
                               ),
@@ -1828,7 +1841,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                     isOwner: role == 1 ? true : false)),
               ),
               transition: Transition.rightToLeft,
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
           },
         );
@@ -1873,7 +1886,7 @@ class _AddOnScreenState extends State<AddOnScreen> {
                     isOwner: role == 1 ? true : false)),
               ),
               transition: Transition.rightToLeft,
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
           },
         );
@@ -1957,13 +1970,13 @@ class _AddOnScreenState extends State<AddOnScreen> {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: Row(
         children: [
-          Icon(Icons.circle, size: 8, color: Colors.green), // Green dot
-          SizedBox(width: 10), // Spacing
+          const Icon(Icons.circle, size: 8, color: Colors.green), // Green dot
+          const SizedBox(width: 10), // Spacing
           Expanded(
             child: Text(
               title,
               style: GoogleFonts.nunito(
-                  color: Color(0xFF0F2A8B), fontWeight: FontWeight.w500),
+                  color: const Color(0xFF0F2A8B), fontWeight: FontWeight.w500),
             ),
           ),
           Text(

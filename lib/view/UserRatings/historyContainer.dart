@@ -42,13 +42,13 @@ class _HistoryContainerState extends State<HistoryContainer>
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 2),
         child: ratingCount == 0
-            ? Center(
+            ? const Center(
                 child: Text("Ratings will be updated on a three-month cycle."),
               )
             : SingleChildScrollView(
                 child: Column(
                   children: [
-                    SizedBox(
+                    const SizedBox(
                       height: 10,
                     ),
                     Row(
@@ -69,7 +69,7 @@ class _HistoryContainerState extends State<HistoryContainer>
                             ),
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           width: 12,
                         ),
                         // Container(
@@ -92,7 +92,7 @@ class _HistoryContainerState extends State<HistoryContainer>
                         // ),
                       ],
                     ),
-                    SizedBox(height: 12),
+                    const SizedBox(height: 12),
                     //       Container(
                     //   padding: EdgeInsets.all(10),
                     //   decoration: BoxDecoration(
@@ -142,10 +142,10 @@ class _HistoryContainerState extends State<HistoryContainer>
 
                             /// Ratings list inside a container
                             Container(
-                              padding: EdgeInsets.only(
+                              padding: const EdgeInsets.only(
                                   left: 10, top: 10, bottom: 10),
                               decoration: BoxDecoration(
-                                color: Color(0XFFF4F6FF),
+                                color: const Color(0XFFF4F6FF),
                                 borderRadius: BorderRadius.circular(8),
                               ),
                               child: Column(
@@ -166,10 +166,10 @@ class _HistoryContainerState extends State<HistoryContainer>
                                               vertical: 5),
                                           child: SvgPicture.asset(
                                             'assets/comments.svg',
-                                            color: Color(0XFFD9D9D9),
+                                            color: const Color(0XFFD9D9D9),
                                           ),
                                         ),
-                                        SizedBox(width: 8),
+                                        const SizedBox(width: 8),
                                         SizedBox(
                                           width: widthPadding * 0.78,
                                           child: Text(
@@ -178,7 +178,7 @@ class _HistoryContainerState extends State<HistoryContainer>
                                             maxLines: 2,
                                             style: GoogleFonts.nunito(
                                               fontWeight: FontWeight.w500,
-                                              color: Color(0XFF2E2E2E),
+                                              color: const Color(0XFF2E2E2E),
                                             ),
                                           ),
                                         ),
@@ -188,7 +188,7 @@ class _HistoryContainerState extends State<HistoryContainer>
                                 }),
                               ),
                             ),
-                            SizedBox(height: 12),
+                            const SizedBox(height: 12),
                           ],
                         ),
                       ),
@@ -302,8 +302,8 @@ class _HistoryContainerState extends State<HistoryContainer>
   //   } else if (qtr == 1) {
   //     for (int i = 0; i < widget.reviews2.length; i++)
   //       for (var entry in widget.reviews2[i].entries)
-  //         return entry.key == 'quarter_2' ? 
-  //         entry.value['review'] 
+  //         return entry.key == 'quarter_2' ?
+  //         entry.value['review']
   //         : "";
   //   } else if (qtr == 2) {
   //     for (int i = 0; i < widget.reviews2.length; i++)
@@ -317,44 +317,43 @@ class _HistoryContainerState extends State<HistoryContainer>
   // }
 
   String? getSingleReview(int qtr) {
-  String quarterKey = '';
+    String quarterKey = '';
 
-  switch (qtr) {
-    case 0:
-      quarterKey = 'quarter_1';
-      break;
-    case 1:
-      quarterKey = 'quarter_2';
-      break;
-    case 2:
-      quarterKey = 'quarter_3';
-      break;
-    case 3:
-      quarterKey = 'quarter_4';
-      break;
-    default:
-      return null;
-  }
+    switch (qtr) {
+      case 0:
+        quarterKey = 'quarter_1';
+        break;
+      case 1:
+        quarterKey = 'quarter_2';
+        break;
+      case 2:
+        quarterKey = 'quarter_3';
+        break;
+      case 3:
+        quarterKey = 'quarter_4';
+        break;
+      default:
+        return null;
+    }
 
-  for (var reviewMap in widget.reviews2) {
-    for (var entry in reviewMap.entries) {
-      if (entry.key == quarterKey) {
-        return entry.value['review']; // return only when matched
+    for (var reviewMap in widget.reviews2) {
+      for (var entry in reviewMap.entries) {
+        if (entry.key == quarterKey) {
+          return entry.value['review']; // return only when matched
+        }
       }
     }
+
+    return null; // if not found
   }
-
-  return null; // if not found
-}
-
 
   @override
   Widget build(BuildContext context) {
     double widthPadding = MediaQuery.of(context).size.width;
     double heightPadding = MediaQuery.of(context).size.height;
-     String? reviewText = getReviewText();
+    String? reviewText = getReviewText();
 
-    Future.delayed(Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 2), () {
       print('reviewText $reviewText');
     });
 
@@ -416,7 +415,7 @@ class _HistoryContainerState extends State<HistoryContainer>
                                   : null, // Disable tap if quarter is 'R'
                             ),
                             if (index != _tabController.length - 1)
-                              SizedBox(width: 4),
+                              const SizedBox(width: 4),
                           ],
                         );
                       }),
@@ -446,8 +445,8 @@ class _HistoryContainerState extends State<HistoryContainer>
                             height: 36,
                             width: 36,
                             placeholder: (context, url) =>
-                                CircularProgressIndicator(),
-                            errorWidget: (context, url, error) => Icon(
+                                const CircularProgressIndicator(),
+                            errorWidget: (context, url, error) => const Icon(
                               Icons.person,
                               color: Colors.white,
                             ),
@@ -488,7 +487,7 @@ class _HistoryContainerState extends State<HistoryContainer>
               ],
             ),
           ),
-          Divider(
+          const Divider(
             thickness: 1.0,
           ),
           // Container(
@@ -784,7 +783,7 @@ class _HistoryContainerState extends State<HistoryContainer>
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? Color(0xff0024A5) : Colors.grey[300],
+          color: isSelected ? const Color(0xff0024A5) : Colors.grey[300],
           borderRadius: BorderRadius.circular(6),
         ),
         child: Text(

@@ -11,7 +11,6 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/constants/imageconstants.dart';
 import 'package:who_we/controllers/propertyMaps.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/modal/nearByfacilityModal.dart';
@@ -22,12 +21,12 @@ import 'package:who_we/utils/chipsUtils.dart';
 import 'package:who_we/utils/keyboardUtils.dart';
 import 'package:who_we/utils/newListPropContainer.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
-import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/filter_screen.dart';
 import 'package:who_we/view/listPropertyMapScreen.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
+import 'package:who_we/view/pg/pg_details_view_screen.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:who_we/viewmodal/searchFilter_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
@@ -41,6 +40,7 @@ class PropertyListing extends StatefulWidget {
   dynamic propertyFurnishing;
   dynamic propertyTenantType;
   dynamic selectedAvailability;
+
   // int selectedTab;
   // final List<String>? selectedLocalities;
   String? minPrice;
@@ -51,9 +51,11 @@ class PropertyListing extends StatefulWidget {
   dynamic disabledPerson;
   int? rating;
   final int? selectedtab;
+
   // dynamic? propertyAge;
   // String? community;
   bool? isFilter;
+
   PropertyListing({
     Key? key,
     this.propertyType,
@@ -94,6 +96,7 @@ class _PropertyListingState extends State<PropertyListing>
   String min_rent = "", max_rent = "";
   int furnishing = 0;
   int availability = 0;
+
   // int? _selectedTab = widget.selectedTab;
   List<PropertyListView> homeList = [];
   List<PropertyListView> commercialList = [];
@@ -101,6 +104,7 @@ class _PropertyListingState extends State<PropertyListing>
   Set<PropertyListView> selectedList = {};
   Future<List<PropertyListView>>? propertyListData;
   late TextEditingController controller;
+
   //TextEditingController controller = TextEditingController();
   TextEditingController controllerPropertyName = TextEditingController();
   int? userId;
@@ -118,7 +122,7 @@ class _PropertyListingState extends State<PropertyListing>
   String? nearByPlaceName;
 
   String? _lastLocationKey = '';
-  final _locationCacheDuration = Duration(minutes: 5);
+  final _locationCacheDuration = const Duration(minutes: 5);
   DateTime? _lastLocationUpdate;
   Map<String, List<String>> _locationCache = {};
   String? matchingBhk;
@@ -141,7 +145,7 @@ class _PropertyListingState extends State<PropertyListing>
     return value;
   }
 
-  int _selectedTab = 1;
+  int _selectedTab = 3;
 
   bool intToBool(int value) {
     return value == 1;
@@ -185,10 +189,12 @@ class _PropertyListingState extends State<PropertyListing>
     var community = await prefs.getString("selectedCommunity");
     List<String>? selectedRoomcategoriesTypes =
         await prefs.getStringList("selectedRoomcategoriesTypes");
-        var homeMinPrice = await prefs.getString("selectedHomeMinPrice");
+    var homeMinPrice = await prefs.getString("selectedHomeMinPrice");
     var homeMaxPrice = await prefs.getString("selectedHomeMaxPrice");
-    var commercialMinPrice = await prefs.getString("selectedCommercialMinPrice");
-    var commercialMaxPrice = await prefs.getString("selectedCommercialMaxPrice");
+    var commercialMinPrice =
+        await prefs.getString("selectedCommercialMinPrice");
+    var commercialMaxPrice =
+        await prefs.getString("selectedCommercialMaxPrice");
     var pgMaxPrice = await prefs.getString("selectedPGMiaxPrice");
     var pgMinPrice = await prefs.getString("selectedPGMinPrice");
     var selectedGender = await prefs.getString("selectedGender");
@@ -207,28 +213,7 @@ class _PropertyListingState extends State<PropertyListing>
     //    selectedPopularAreas = [controller.text];
     // });
 
-    //  Logger().d("selectedPopularAreas==>${selectedPopularAreas}");
     var data = await json.encode({
-      // "locality": selectedPopularAreas,
-      // "property_type":
-      //     widget.propertyType == -1 ? "" : widget.propertyType ?? "",
-      // "bedrooms": widget.bhkType == -1 ? "" : widget.bhkType ?? "",
-      // "tenants_type": widget.propertyTenantType == -1
-      //     ? ""
-      //     : widget.propertyTenantType ?? "",
-      // "min_rent": widget.minPrice ?? "",
-      // "max_rent": widget.maxPrice ?? "",
-      // "furnishing": widget.propertyFurnishing == -1
-      //     ? ""
-      //     : widget.propertyFurnishing ?? "",
-      // "availability": widget.selectedAvailability == -1
-      //     ? ""
-      //     : widget.selectedAvailability ?? "",
-      // "category": widget.category ?? "",
-      // "displed_person":
-      //     "${widget.disabledPerson == "Yes" ? "true" : widget.disabledPerson == "No" ? "false" : ""}",
-      // "rating": widget.rating == 0 ? "" : "${widget.rating}",
-
       "locality": selectedPopularAreas,
       "property_type":
           widget.propertyType == -1 ? "" : widget.propertyType ?? "",
@@ -238,8 +223,10 @@ class _PropertyListingState extends State<PropertyListing>
           : widget.propertyTenantType ?? "",
       // "min_rent": int.parse(widget.minPrice!) != 0 ? widget.minPrice : "",
       // "max_rent": int.parse(widget.maxPrice!) != 1000000 ? widget.maxPrice : "",
-      "min_rent": widget.category == "Home" ? homeMinPrice : commercialMinPrice ?? "",
-      "max_rent": widget.category == "Home" ? homeMaxPrice : commercialMaxPrice ?? "",
+      "min_rent":
+          widget.category == "Home" ? homeMinPrice : commercialMinPrice ?? "",
+      "max_rent":
+          widget.category == "Home" ? homeMaxPrice : commercialMaxPrice ?? "",
       "furnishing": widget.propertyFurnishing == -1
           ? ""
           : widget.propertyFurnishing ?? "",
@@ -315,7 +302,7 @@ class _PropertyListingState extends State<PropertyListing>
         ? ""
         : await prefs.getInt('selectedMinPrice').toString();
     widget.category = await prefs.getString('selectedCategory');
-     widget.category == 'Home'
+    widget.category == 'Home'
         ? widget.maxPrice = await prefs.getInt('selectedMaxPrice') == null
             ? ""
             : await prefs.getInt('selectedMaxPrice').toString()
@@ -325,7 +312,6 @@ class _PropertyListingState extends State<PropertyListing>
     //selectedRange = prefs.getString('selectedRange') ?? "";
     widget.rating = await prefs.getInt('selectedRating') ?? 0;
     widget.disabledPerson = await prefs.getString('selectedDisabled') ?? "";
-    //premium filter
     var minArea = await prefs.getString("selectedMinArea");
     var maxArea = await prefs.getString("selectedMaxArea");
     var facing = await prefs.getString("selectedFacing");
@@ -334,44 +320,33 @@ class _PropertyListingState extends State<PropertyListing>
     var community = await prefs.getString("selectedCommunity");
     List<String>? selectedRoomcategoriesTypes =
         await prefs.getStringList("selectedRoomcategoriesTypes");
-        var homeMinPrice = await prefs.getString("selectedHomeMinPrice");
+    var homeMinPrice = await prefs.getString("selectedHomeMinPrice");
     var homeMaxPrice = await prefs.getString("selectedHomeMaxPrice");
-    var commercialMinPrice = await prefs.getString("selectedCommercialMinPrice");
-    var commercialMaxPrice = await prefs.getString("selectedCommercialMaxPrice");
+    var commercialMinPrice =
+        await prefs.getString("selectedCommercialMinPrice");
+    var commercialMaxPrice =
+        await prefs.getString("selectedCommercialMaxPrice");
     var pgMaxPrice = await prefs.getString("selectedPGMiaxPrice");
     var pgMinPrice = await prefs.getString("selectedPGMinPrice");
     var selectedGender = await prefs.getString("selectedGender");
     var selectedFoodProvider = await prefs.getString("selectedFoodProvider");
-    // if (widget.isFilter == true) {
-    //   selectedPopularAreas =
-    //       await prefs.getStringList('selectedPopularAreas') ?? [];
-    // }
-    print("selectedPopularArea===>${selectedPopularAreas}");
     var headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${await prefs.getString('user_token')}'
     };
-    print("getting values of==>${widget.minPrice!}");
 
     var data = await json.encode({
       "locality": selectedPopularAreas,
-      //"locality": ["Chennai"],
       "property_type":
           widget.propertyType == -1 ? "" : widget.propertyType ?? "",
       "bedrooms": widget.bhkType == -1 ? "" : widget.bhkType ?? "",
       "tenants_type": widget.propertyTenantType == -1
           ? ""
           : widget.propertyTenantType ?? "",
-      // "min_rent": int.tryParse(widget.minPrice!) != 0 &&
-      //         int.tryParse(widget.minPrice!) != null
-      //     ? widget.minPrice
-      //     : "",
-      // "max_rent": int.tryParse(widget.maxPrice!) != 1000000 &&
-      //         int.tryParse(widget.maxPrice!) != null
-      //     ? widget.maxPrice
-      //     : "",
-      "min_rent": widget.category == "Home" ? homeMinPrice : commercialMinPrice ?? "",
-      "max_rent": widget.category == "Home" ? homeMaxPrice : commercialMaxPrice ?? "",
+      "min_rent":
+          widget.category == "Home" ? homeMinPrice : commercialMinPrice ?? "",
+      "max_rent":
+          widget.category == "Home" ? homeMaxPrice : commercialMaxPrice ?? "",
       "furnishing": widget.propertyFurnishing == -1
           ? ""
           : widget.propertyFurnishing ?? "",
@@ -399,6 +374,7 @@ class _PropertyListingState extends State<PropertyListing>
       "max_pg_rent": pgMaxPrice ?? "",
       "property_name": controllerPropertyName.text
     });
+    print('payload data=====>');
     Logger().d(data);
 
     try {
@@ -622,60 +598,53 @@ class _PropertyListingState extends State<PropertyListing>
   ];
 
   @override
-  Widget build(BuildContext context) {
-    // final PropertyMapController lcontroller =
-    //     Get.put(PropertyMapController(propertyLocations));
-    final List<Map<String, dynamic>> properties = [
-      {"id": 1, "name": "Property 1", "lat": 37.7749, "long": -122.4194},
-      {"id": 2, "name": "Property 2", "lat": 40.7128, "long": -74.0060},
-      {"id": 3, "name": "Property 3", "lat": 34.0522, "long": -118.2437},
-    ];
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
 
-    @override
-    void dispose() {
-      controller.dispose();
-      super.dispose();
-    }
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
 
     final filterProvider = Provider.of<FilterProvider>(context);
     return WillPopScope(
-onWillPop: () async {
-    Navigator.pushReplacement(
-      context,
-      MaterialPageRoute(
-        builder: (context) => NewDashBoard(
-          isOwner: false,
-          isRegistered: true,
-          isTenant: true,
-        ),
-      ),
-    );
-    return false; // Prevent default pop (since we're using pushReplacement)
-  },
+      onWillPop: () async {
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => const NewDashBoard(
+              isOwner: false,
+              isRegistered: true,
+              isTenant: true,
+            ),
+          ),
+        );
+        return false;
+      },
       child: Scaffold(
         resizeToAvoidBottomInset: false,
         appBar: CustomAppBarHeader(
           isBottomMenu: true,
-          onDashBoardBack: () =>  Navigator.pushReplacement(
-                                                    context,
-                                                    MaterialPageRoute(
-                                                        builder: (context) =>
-                                                            NewDashBoard(
-                                                              isOwner: false,
-                                                              isRegistered: true,
-                                                              isTenant: true,
-                                                            ))),
+          onDashBoardBack: () => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const NewDashBoard(
+                        isOwner: false,
+                        isRegistered: true,
+                        isTenant: true,
+                      ))),
           showLocation: true,
           onLocation: () async {
             KeyboardUtil.hideKeyboard(context);
             await filterProvider.clearAllFilter();
             similarLocalities.clear();
             selectedPopularAreas.clear();
-      
+
             // Reset location cache
             _lastLocationKey = null;
             _lastLocationUpdate = null;
-      
+
             setState(() {
               controller.clear();
               propertyListData = widget.userType == 1
@@ -694,7 +663,7 @@ onWillPop: () async {
               const SizedBox(height: 5),
               Row(
                 children: [
-                  Text(
+                  const Text(
                     'Choose localities in ',
                     style: TextStyle(fontSize: 12, color: Colors.black87),
                   ),
@@ -705,7 +674,7 @@ onWillPop: () async {
                     child: DropdownSearch<String>(
                       popupProps: PopupProps.menu(
                         showSearchBox: true,
-                        menuProps: MenuProps(
+                        menuProps: const MenuProps(
                           backgroundColor:
                               Colors.white, // 👈 Set your desired color
                         ),
@@ -717,7 +686,8 @@ onWillPop: () async {
                               //color: Colors.amber,
                               height: 40,
                               alignment: Alignment.centerLeft,
-                              padding: EdgeInsets.symmetric(horizontal: 12),
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
                               child: Text(
                                 item,
                                 //textAlign: TextAlign.left,
@@ -739,8 +709,8 @@ onWillPop: () async {
                             ),
                           ],
                         ),
-                        constraints: BoxConstraints(
-                            maxHeight: 300), // Moved constraints here
+                        constraints: const BoxConstraints(maxHeight: 300),
+                        // Moved constraints here
                         searchFieldProps: TextFieldProps(
                           decoration: InputDecoration(
                             hintText: 'Search districts...',
@@ -749,15 +719,15 @@ onWillPop: () async {
                               color: Colors.grey,
                             ),
                             border: OutlineInputBorder(
-                                borderSide:
-                                    BorderSide(color: AppColors.secondary_color),
+                                borderSide: const BorderSide(
+                                    color: AppColors.secondary_color),
                                 borderRadius: BorderRadius.circular(7)),
                           ),
                         ),
                         fit: FlexFit.tight,
                         showSelectedItems: true,
                       ),
-                      decoratorProps: DropDownDecoratorProps(
+                      decoratorProps: const DropDownDecoratorProps(
                         decoration: InputDecoration(
                             border: InputBorder.none,
                             fillColor: Colors.white,
@@ -786,7 +756,7 @@ onWillPop: () async {
                         return Text(
                           selectedItem ?? 'Select a district',
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontSize: 12,
                             color: AppColors.secondary_color,
                             fontWeight: FontWeight.bold,
@@ -795,26 +765,7 @@ onWillPop: () async {
                       },
                     ),
                   ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  TabBarUtils(
-                    onTabSelected: (int index) {
-                      setState(() {
-                        _selectedTab = index;
-                        print("getting value for selected tab==>${index}");
-                        filterProvider.setSelectedTab(index);
-                      });
-                    },
-                    title_01: "Home",
-                    title_02: "Commercial",
-                    title_03: "PG",
-                    currentIndex: _selectedTab,
-                    isFilter: filterProvider.isFilter,
-                  ),
+                  const Spacer(),
                   InkWell(
                     onTap: () {
                       if (propertyLocations.isNotEmpty) {
@@ -828,9 +779,10 @@ onWillPop: () async {
                       }
                     },
                     child: Container(
-                        height: 42,
+                        height: 45,
                         width: 48,
-                        padding: EdgeInsets.all(4),
+                        padding: const EdgeInsets.all(4),
+                        margin: const EdgeInsets.only(right: 10),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(4),
@@ -840,13 +792,15 @@ onWillPop: () async {
                           ),
                         ),
                         child: Column(children: [
-                          SvgPicture.asset(
-                            "assets/propertyLocation.svg",
-                            height: 20,
+                          const Icon(
+                            Icons.location_on_rounded,
+                            color: AppColors.secondary_color,
+                            size: 25,
                           ),
                           Text("Map view",
                               style: GoogleFonts.nunito(
-                                  fontSize: 7, color: AppColors.secondary_color)),
+                                  fontSize: 7,
+                                  color: AppColors.secondary_color)),
                         ])),
                   ),
                 ],
@@ -869,7 +823,7 @@ onWillPop: () async {
                     child: PopupMenuButton<String>(
                       icon: SvgPicture.asset('assets/filter_location.svg'),
                       position: PopupMenuPosition.under,
-                      padding: EdgeInsets.all(0),
+                      padding: const EdgeInsets.all(0),
                       surfaceTintColor: Colors.white,
                       color: Colors.white,
                       onSelected: (value) async {
@@ -886,16 +840,16 @@ onWillPop: () async {
                             value: 'Location',
                             height: 30,
                             child: Container(
-                              padding: EdgeInsets.only(left: 8),
+                              padding: const EdgeInsets.only(left: 8),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(
+                                  const Icon(
                                     Icons.remove_red_eye,
                                     color: AppColors.secondary_color,
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 5,
                                   ),
                                   if (isLocation)
@@ -917,7 +871,7 @@ onWillPop: () async {
                                 ],
                               ),
                             ),
-                            padding: EdgeInsets.all(0),
+                            padding: const EdgeInsets.all(0),
                           ),
                         ];
                       },
@@ -938,8 +892,10 @@ onWillPop: () async {
                   else
                     Container(
                       width: MediaQuery.of(context).size.width * 0.69,
-                      height: ScreenUtils.calculateHeightPercentage(context, 380),
-                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 0),
+                      height:
+                          ScreenUtils.calculateHeightPercentage(context, 380),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 0),
                       child: TextFormField(
                         controller: controllerPropertyName,
                         textInputAction: TextInputAction.done,
@@ -951,7 +907,7 @@ onWillPop: () async {
                               fontWeight: FontWeight.w400),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(10.0),
-                            borderSide: BorderSide(color: Colors.amber),
+                            borderSide: const BorderSide(color: Colors.amber),
                           ),
                           suffixIcon: controllerPropertyName.text.isNotEmpty
                               ? IconButton(
@@ -1011,15 +967,16 @@ onWillPop: () async {
                           currentLocation: widget.currentlocation,
                           selectedTab: _selectedTab,
                         ),
-                        transition: Transition
-                            .rightToLeft, // Choose from various transition options
-                        duration: Duration(milliseconds: 500),
+                        transition: Transition.rightToLeft,
+                        // Choose from various transition options
+                        duration: const Duration(milliseconds: 500),
                       );
                     },
                     child: Container(
-                      padding: EdgeInsets.all(5),
+                      padding: const EdgeInsets.all(5),
                       width: 48,
-                      height: ScreenUtils.calculateHeightPercentage(context, 355),
+                      height:
+                          ScreenUtils.calculateHeightPercentage(context, 355),
                       decoration: BoxDecoration(
                         //color:  AppColors.secondary_color,
                         borderRadius: BorderRadius.circular(10),
@@ -1050,7 +1007,7 @@ onWillPop: () async {
                         (area) {
                           int index = selectedPopularAreas.indexOf(area);
                           return Container(
-                            padding: EdgeInsets.all(8),
+                            padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(
                               color: AppColors.secondary_color.withOpacity(0.3),
                               borderRadius: BorderRadius.circular(15),
@@ -1059,7 +1016,7 @@ onWillPop: () async {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text("$area"),
-                                SizedBox(
+                                const SizedBox(
                                   width: 5,
                                 ),
                                 InkWell(
@@ -1068,19 +1025,19 @@ onWillPop: () async {
                                     setState(() {
                                       selectedPopularAreas.removeAt(
                                           index); // ✅ Remove only the selected index
-      
+
                                       // Optionally clear similarLocalities only if first item is removed
                                       if (index == 0) {
                                         similarLocalities.clear();
                                       }
-      
+
                                       // Refresh property list data based on user type
                                       propertyListData =
                                           widget.userType == 1 && isLogggedin
                                               ? getSearchedProperty()
                                               : getSearchedPropertyGuest();
                                     });
-      
+
                                     // Optionally update SharedPreferences
                                     SharedPreferences prefs =
                                         await SharedPreferences.getInstance();
@@ -1088,7 +1045,7 @@ onWillPop: () async {
                                         "selectedPopularAreas",
                                         selectedPopularAreas);
                                   },
-                                  child: Icon(
+                                  child: const Icon(
                                     Icons.close,
                                     size: 18,
                                   ),
@@ -1102,7 +1059,8 @@ onWillPop: () async {
                   ),
                 ),
               const SizedBox(height: 12),
-              if (similarLocalities.isNotEmpty && selectedPopularAreas.isNotEmpty)
+              if (similarLocalities.isNotEmpty &&
+                  selectedPopularAreas.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
                   child: Text(
@@ -1113,7 +1071,8 @@ onWillPop: () async {
                         fontSize: 14),
                   ),
                 ),
-              if (similarLocalities.isNotEmpty && selectedPopularAreas.isNotEmpty)
+              if (similarLocalities.isNotEmpty &&
+                  selectedPopularAreas.isNotEmpty)
                 Wrap(
                   spacing: 2,
                   runSpacing: 2,
@@ -1136,11 +1095,11 @@ onWillPop: () async {
                   future: propertyListData,
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
-                      return CustomLoader();
+                      return const CustomLoader();
                     } else if (snapshot.hasError) {
                       print('Error: ${snapshot.error}');
-      
-                      return Center(
+
+                      return const Center(
                         child: Text('Something went wrong'),
                       );
                     } else if (snapshot.hasData) {
@@ -1177,40 +1136,42 @@ onWillPop: () async {
                                   : {};
                       propertyLocations.clear();
                       for (var property in selectedList) {
-                        storePropertyLocation(property);
+                        if (property.category == 'PG')
+                          storePropertyLocation(property);
                       }
-      
+
                       List<PropertyListView> mainList = selectedList.toList();
-      
+
                       return mainList.isEmpty
                           ? Center(
                               child: Column(
                                 children: [
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 30,
                                   ),
                                   Image.asset(
                                     'assets/logo/No_Property_Found_Image_1x.png',
                                     height: 200,
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     height: 30,
                                   ),
                                   Center(
-                                    child: widget.isFilter == true?
-                                    Text(
-                                      "Oops, nothing found. Try adjusting your filters!",
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.black,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600),
-                                    ):Text(
-                                      "Oops, nothing found!",
-                                      style: GoogleFonts.nunito(
-                                          color: Colors.black,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600),
-                                    ),
+                                    child: widget.isFilter == true
+                                        ? Text(
+                                            "Oops, nothing found. Try adjusting your filters!",
+                                            style: GoogleFonts.nunito(
+                                                color: Colors.black,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600),
+                                          )
+                                        : Text(
+                                            "Oops, nothing found!",
+                                            style: GoogleFonts.nunito(
+                                                color: Colors.black,
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600),
+                                          ),
                                   ),
                                 ],
                               ),
@@ -1222,7 +1183,8 @@ onWillPop: () async {
                                     mainList.isNotEmpty &&
                                     _selectedTab == 1)
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "No matching properties found",
@@ -1231,7 +1193,7 @@ onWillPop: () async {
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500),
                                       ),
-                                      SizedBox(height: 10),
+                                      const SizedBox(height: 10),
                                       Text(
                                         "Suggestion based on search",
                                         style: GoogleFonts.nunito(
@@ -1239,14 +1201,15 @@ onWillPop: () async {
                                             fontSize: 16,
                                             fontWeight: FontWeight.w600),
                                       ),
-                                      SizedBox(height: 15),
+                                      const SizedBox(height: 15),
                                     ],
                                   )
                                 else if (isSuggestionCommercial &&
                                     mainList.isNotEmpty &&
                                     _selectedTab == 2)
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "No matching properties found",
@@ -1255,7 +1218,7 @@ onWillPop: () async {
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500),
                                       ),
-                                      SizedBox(height: 10),
+                                      const SizedBox(height: 10),
                                       Text(
                                         "Suggestion based on search",
                                         style: GoogleFonts.nunito(
@@ -1263,14 +1226,15 @@ onWillPop: () async {
                                             fontSize: 16,
                                             fontWeight: FontWeight.w600),
                                       ),
-                                      SizedBox(height: 15),
+                                      const SizedBox(height: 15),
                                     ],
                                   )
                                 else if (isSuggestionPG &&
                                     mainList.isNotEmpty &&
                                     _selectedTab == 3)
                                   Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         "No matching properties found",
@@ -1279,7 +1243,7 @@ onWillPop: () async {
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500),
                                       ),
-                                      SizedBox(height: 10),
+                                      const SizedBox(height: 10),
                                       Text(
                                         "Suggestion based on search",
                                         style: GoogleFonts.nunito(
@@ -1287,14 +1251,14 @@ onWillPop: () async {
                                             fontSize: 16,
                                             fontWeight: FontWeight.w600),
                                       ),
-                                      SizedBox(height: 15),
+                                      const SizedBox(height: 15),
                                     ],
                                   ),
                                 Expanded(
                                   child: ListView.separated(
                                     controller: _scrollController,
                                     separatorBuilder: (context, int index) {
-                                      return SizedBox(height: 15);
+                                      return const SizedBox(height: 15);
                                     },
                                     shrinkWrap: true,
                                     itemCount: mainList.length,
@@ -1315,7 +1279,7 @@ onWillPop: () async {
                                           1) {
                                         buttonValue = "Verified";
                                       }
-      
+
                                       return InkWell(
                                         onTap: () async {
                                           SharedPreferences prefs =
@@ -1324,36 +1288,38 @@ onWillPop: () async {
                                           isLogggedin =
                                               prefs.getBool('isLoggedIn') ??
                                                   false;
-      
+
                                           if (isLogggedin) {
                                             Navigator.push(
                                               context,
                                               MaterialPageRoute(
-                                                builder: (context) => PropertyDetails(
-                                                    propertyId: property.id!,
-                                                    userType: 1,
-                                                    verificationId: property
-                                                            .propertyVerifications
-                                                            .isNotEmpty
-                                                        ? property
-                                                            .propertyVerifications
-                                                            .first
-                                                            .id
-                                                        : 0,
-                                                    rating:
-                                                        property.overallrating!, isLogggedin: isLogggedin,),
+                                                builder: (context) =>
+                                                    PgDetailsViewScreen(
+                                                  propertyId: property.id!,
+                                                  userType: widget.userType,
+                                                  verificationId: property
+                                                          .propertyVerifications
+                                                          .isNotEmpty
+                                                      ? property
+                                                          .propertyVerifications
+                                                          .first
+                                                          .id
+                                                      : null,
+                                                  isLoggedIn: isLogggedin,
+                                                ),
                                               ),
                                             );
                                           } else {
                                             Get.to(
-                                              LoginSignup(),
-                                              transition: Transition
-                                                  .rightToLeft, // Choose from various transition options
-                                              duration:
-                                                  Duration(milliseconds: 500),
+                                              const LoginSignup(),
+                                              transition:
+                                                  Transition.rightToLeft,
+                                              // Choose from various transition options
+                                              duration: const Duration(
+                                                  milliseconds: 500),
                                             );
                                           }
-      
+
                                           // }
                                         },
                                         child: NewListPropContainer(
@@ -1379,26 +1345,30 @@ onWillPop: () async {
                                                 mainList[index].isFavorite = 0;
                                               else
                                                 mainList[index].isFavorite = 1;
-      
+
                                               final value = await fetchPostFav(
                                                   property.id!);
-      
+
                                               if (value != 200) {
-                                                if (mainList[index].isFavorite ==
+                                                if (mainList[index]
+                                                        .isFavorite ==
                                                     1)
-                                                  mainList[index].isFavorite = 0;
+                                                  mainList[index].isFavorite =
+                                                      0;
                                                 else
-                                                  mainList[index].isFavorite = 1;
+                                                  mainList[index].isFavorite =
+                                                      1;
                                               }
-      
+
                                               setState(() {});
                                             } else {
                                               Get.to(
-                                                LoginSignup(),
-                                                transition: Transition
-                                                    .rightToLeft, // Choose from various transition options
-                                                duration:
-                                                    Duration(milliseconds: 500),
+                                                const LoginSignup(),
+                                                transition:
+                                                    Transition.rightToLeft,
+                                                // Choose from various transition options
+                                                duration: const Duration(
+                                                    milliseconds: 500),
                                               );
                                               // Navigator.push(
                                               //     context,
@@ -1415,11 +1385,13 @@ onWillPop: () async {
                                           fullAddress:
                                               //"${property.location!.street},
                                               "${property.location!.area}, ${property.location!.city}",
-                                          propertyImage: property.media.isNotEmpty
-                                              ? property.media[0].filePath!
-                                              : "",
+                                          propertyImage:
+                                              property.media.isNotEmpty
+                                                  ? property.media[0].filePath!
+                                                  : "",
                                           propertySize: _selectedTab == 3
-                                              ? property.roomCategory!.join(', ')
+                                              ? property.roomCategory!
+                                                  .join(', ')
                                               : property.size!,
                                           buttonValue: buttonValue!,
                                           verificationStatus: property
@@ -1434,12 +1406,15 @@ onWillPop: () async {
                                           userrCount: property.userCount ?? 0,
                                           selectedTab: _selectedTab,
                                           propertyName: name ?? '',
-                                          bedrooms: property.bedrooms!.toString(),
+                                          bedrooms:
+                                              property.bedrooms!.toString(),
                                           bathrooms: property.bathrooms ?? '0',
                                           rating:
                                               property.overallrating.toString(),
                                           furinishing: property.furnishing ?? 0,
-                                          category: '${property.category}', isLogggedin: isLogggedin, shareLink: property.shareLink!,
+                                          category: '${property.category}',
+                                          isLogggedin: isLogggedin,
+                                          shareLink: property.shareLink!,
                                         ),
                                       );
                                     },
@@ -1448,7 +1423,7 @@ onWillPop: () async {
                               ],
                             );
                     } else {
-                      return Center(
+                      return const Center(
                         child: Text('Oops, nothing found'),
                       );
                     }

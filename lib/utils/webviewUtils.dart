@@ -95,7 +95,7 @@
 //       AndroidWebViewController.enableDebugging(true);
 //       (controller.platform as AndroidWebViewController)
 //           .setMediaPlaybackRequiresUserGesture(false);
-          
+
 //     }
 //     // #enddocregion platform_features
 
@@ -177,17 +177,12 @@
 //   }
 // }
 
-
 // // import 'package:flutter/foundation.dart';
 // // import 'package:flutter/material.dart';
 // // import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 // // import 'package:logger/logger.dart';
 // // import 'package:permission_handler/permission_handler.dart';
 // // import 'package:who_we/utils/appbarUtils.dart';
-
-
-
-
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -221,8 +216,8 @@ class _WebViewLoaderState extends State<WebViewLoader> {
     Logger().i(widget.loadUrl);
     super.initState();
     if (widget.isBottomMenu) {
-    requestPermissions(); // 👈 Only call when isBottomMenu is true
-  }
+      requestPermissions(); // 👈 Only call when isBottomMenu is true
+    }
     _initPullToRefresh();
   }
 
@@ -255,9 +250,9 @@ class _WebViewLoaderState extends State<WebViewLoader> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(
-        // isBottomMenu: widget.isBottomMenu,
-      ),
+      appBar: const CustomAppBarHeader(
+          // isBottomMenu: widget.isBottomMenu,
+          ),
       body: Stack(
         children: [
           InAppWebView(
@@ -282,7 +277,9 @@ class _WebViewLoaderState extends State<WebViewLoader> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        args.isNotEmpty ? args[0].toString() : 'Message received',
+                        args.isNotEmpty
+                            ? args[0].toString()
+                            : 'Message received',
                       ),
                     ),
                   );
@@ -319,7 +316,7 @@ class _WebViewLoaderState extends State<WebViewLoader> {
             },
             shouldOverrideUrlLoading: (controller, navigationAction) async {
               var uri = navigationAction.request.url!;
-              
+
               if (!["http", "https", "file", "about"].contains(uri.scheme)) {
                 // Handle other schemes if needed
                 return NavigationActionPolicy.CANCEL;
@@ -333,8 +330,7 @@ class _WebViewLoaderState extends State<WebViewLoader> {
               );
             },
           ),
-          if (_isLoading)
-            const Center(child: CircularProgressIndicator()),
+          if (_isLoading) const Center(child: CircularProgressIndicator()),
         ],
       ),
       // floatingActionButton: Column(

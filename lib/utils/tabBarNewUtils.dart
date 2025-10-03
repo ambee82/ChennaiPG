@@ -1,4 +1,3 @@
-
 import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -32,9 +31,6 @@ import 'package:who_we/constants/colorconstants.dart';
 //   @override
 //   State<TabBarUtils> createState() => _TabBarUtilsState();
 // }
-
-
-
 
 // class _TabBarUtilsState extends State<TabBarUtils> {
 //   @override
@@ -119,10 +115,6 @@ import 'package:who_we/constants/colorconstants.dart';
 //     );
 //   }
 // }
-import 'package:custom_sliding_segmented_control/custom_sliding_segmented_control.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:who_we/constants/colorconstants.dart';
 
 class TabBarUtils extends StatefulWidget {
   final Function(int) onTabSelected;
@@ -160,7 +152,7 @@ class _TabBarUtilsState extends State<TabBarUtils> {
       child: CustomSlidingSegmentedControl<int>(
         initialValue: widget.currentIndex,
         padding: 4,
-        innerPadding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+        innerPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 2),
         fromMax: false,
         children: {
           1: _buildTabItem(
@@ -187,7 +179,7 @@ class _TabBarUtilsState extends State<TabBarUtils> {
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
-        thumbDecoration: BoxDecoration(
+        thumbDecoration: const BoxDecoration(
           color: Colors.transparent,
         ),
         onValueChanged: (int value) {
@@ -238,14 +230,18 @@ class _TabBarUtilsState extends State<TabBarUtils> {
                       height: 24,
                       color: isSelected
                           ? Colors.white
-                          : (isDisabled ? Colors.grey : AppColors.secondary_color),
+                          : (isDisabled
+                              ? Colors.grey
+                              : AppColors.secondary_color),
                     )
                   : Icon(
                       Icons.home,
                       size: 24,
                       color: isSelected
                           ? Colors.white
-                          : (isDisabled ? Colors.grey : AppColors.secondary_color),
+                          : (isDisabled
+                              ? Colors.grey
+                              : AppColors.secondary_color),
                     ),
               const SizedBox(width: 6),
               Text(
@@ -264,6 +260,7 @@ class _TabBarUtilsState extends State<TabBarUtils> {
     );
   }
 }
+
 class TabBarUtils1 extends StatefulWidget {
   final Function(int) onTabSelected;
   final String title_01;
@@ -291,7 +288,6 @@ class TabBarUtils1 extends StatefulWidget {
   State<TabBarUtils1> createState() => _TabBarUtilsState1();
 }
 
-
 class _TabBarUtilsState1 extends State<TabBarUtils1> {
   @override
   Widget build(BuildContext context) {
@@ -299,7 +295,7 @@ class _TabBarUtilsState1 extends State<TabBarUtils1> {
       child: CustomSlidingSegmentedControl<int>(
         initialValue: widget.currentIndex,
         padding: 4,
-        innerPadding: EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+        innerPadding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
         fromMax: false,
         children: {
           1: _buildTabItem(
@@ -315,7 +311,8 @@ class _TabBarUtilsState1 extends State<TabBarUtils1> {
           if (widget.title_03 != null)
             3: _buildTabItem(
               title: widget.title_03!,
-              iconPath: 'assets/PG_Icon_before_selection.svg', // or you can add icon_03 separately if needed
+              iconPath:
+                  'assets/PG_Icon_before_selection.svg', // or you can add icon_03 separately if needed
               isSelected: widget.currentIndex == 3,
             ),
         },
@@ -323,7 +320,7 @@ class _TabBarUtilsState1 extends State<TabBarUtils1> {
           color: Colors.transparent,
           borderRadius: BorderRadius.circular(12),
         ),
-        thumbDecoration: BoxDecoration(
+        thumbDecoration: const BoxDecoration(
           color: Colors.transparent,
         ),
         onValueChanged: (int value) {
@@ -341,32 +338,35 @@ class _TabBarUtilsState1 extends State<TabBarUtils1> {
     );
   }
 
-  Widget _buildTabItem({required String title, String? iconPath, required bool isSelected}) {
+  Widget _buildTabItem(
+      {required String title, String? iconPath, required bool isSelected}) {
     return Container(
       height: 40,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-       color: isSelected ? AppColors.secondary_color : Colors.transparent,
+        color: isSelected ? AppColors.app_primary_color : Colors.transparent,
         borderRadius: BorderRadius.circular(10),
-             border: Border.all(
-        color: AppColors.secondary_color,
-        width: 1.5,
-      ),
+        border: Border.all(
+          color: AppColors.app_primary_color,
+          width: 1.5,
+        ),
       ),
       child: Row(
         children: [
-               iconPath != null
-            ? SvgPicture.asset(
-                iconPath,
-                height: 24,
-                color: isSelected ? Colors.white : AppColors.secondary_color,
-              )
-            : Icon(Icons.home, size: 24, color: isSelected ? Colors.white : AppColors.secondary_color),
+          iconPath != null
+              ? SvgPicture.asset(
+                  iconPath,
+                  height: 24,
+                  color: isSelected ? Colors.white : AppColors.app_primary_color,
+                )
+              : Icon(Icons.home,
+                  size: 24,
+                  color: isSelected ? Colors.white : AppColors.app_primary_color),
           const SizedBox(width: 6),
           Text(
             title,
             style: TextStyle(
-              color: isSelected ? Colors.white : AppColors.secondary_color,
+              color: isSelected ? Colors.white : AppColors.app_primary_color,
               fontWeight: FontWeight.w600,
             ),
           ),

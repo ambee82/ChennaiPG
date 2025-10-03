@@ -1,11 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:who_we/constants/colorconstants.dart';
-
-import 'package:who_we/constants/imageconstants.dart';
-import 'package:who_we/utils/app_theme.dart';
 
 class RatingProfile extends StatefulWidget {
   final String profileImage;
@@ -34,50 +29,50 @@ class _RatingProfileState extends State<RatingProfile> {
   //     padding: EdgeInsets.symmetric(vertical: heightPadding * .02),
   //     child: Column(
   //       children: [
-          // CircleAvatar(
-          //   backgroundColor: Colors.grey.withOpacity(0.75),
-          //    radius: 40,
-          //   child: CircleAvatar(
-       
-          //     backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-          //     child: widget.profileImage.isEmpty
-          //         ? Center(
-          //             child: Icon(Icons.person, color: Colors.white),
-          //           )
-          //         : null,
-          //     backgroundImage: widget.profileImage.isNotEmpty
-          //         ? CachedNetworkImageProvider("${widget.profileImage}")
-          //         : null,
-          //     radius: 35,
-          //   ),
-          // ),
+  // CircleAvatar(
+  //   backgroundColor: Colors.grey.withOpacity(0.75),
+  //    radius: 40,
+  //   child: CircleAvatar(
+
+  //     backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+  //     child: widget.profileImage.isEmpty
+  //         ? Center(
+  //             child: Icon(Icons.person, color: Colors.white),
+  //           )
+  //         : null,
+  //     backgroundImage: widget.profileImage.isNotEmpty
+  //         ? CachedNetworkImageProvider("${widget.profileImage}")
+  //         : null,
+  //     radius: 35,
+  //   ),
+  // ),
   //         SizedBox(
   //           height: heightPadding * .010,
   //         ),
-          // Text(
-          //   "${widget.name}",
-          //   textScaleFactor: 1.6,
-          //   style: GoogleFonts.nunito(
-          //       fontWeight: FontWeight.w600, color: Colors.black),
-          // ),
+  // Text(
+  //   "${widget.name}",
+  //   textScaleFactor: 1.6,
+  //   style: GoogleFonts.nunito(
+  //       fontWeight: FontWeight.w600, color: Colors.black),
+  // ),
   //         SizedBox(
   //           height: heightPadding * .010,
   //         ),
 
-          //  RichText(
-          //                 text: TextSpan(
-          //                   children: [
-          //                     TextSpan(
-          //                       text: "ID : ",
-          //                       style: AppTextStyles.wowId()
-          //                     ),
-          //                     TextSpan(
-          //                       text: "${widget.wowId}",
-          //                       style:AppTextStyles.wowId()
-          //                     ),
-          //                   ],
-          //                 ),
-          //               ),
+  //  RichText(
+  //                 text: TextSpan(
+  //                   children: [
+  //                     TextSpan(
+  //                       text: "ID : ",
+  //                       style: AppTextStyles.wowId()
+  //                     ),
+  //                     TextSpan(
+  //                       text: "${widget.wowId}",
+  //                       style:AppTextStyles.wowId()
+  //                     ),
+  //                   ],
+  //                 ),
+  //               ),
   //         SizedBox(height: heightPadding * .010),
   //         Container(
   //           padding: EdgeInsets.symmetric(
@@ -136,7 +131,7 @@ class _RatingProfileState extends State<RatingProfile> {
 
   int currentQuarter = 1; // Q1 by default
 
- Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
     return Padding(
       padding: const EdgeInsets.all(16),
@@ -147,33 +142,32 @@ class _RatingProfileState extends State<RatingProfile> {
           Row(
             children: [
               // Profile Image
-          //               CircleAvatar(
-          //   backgroundColor: Colors.grey.withOpacity(0.75),
-          //    radius: 40,
-          //   child: CircleAvatar(
-       
-          //     backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-          //     child: widget.profileImage.isEmpty
-          //         ? Center(
-          //             child: Icon(Icons.person, color: Colors.white),
-          //           )
-          //         : null,
-          //     backgroundImage: widget.profileImage.isNotEmpty
-          //         ? CachedNetworkImageProvider("${widget.profileImage}")
-          //         : null,
-          //     radius: 40,
-          //   ),
-          // ),
-          CircleAvatar(
-                                radius: 38,
-                                backgroundColor: Colors.grey.shade200,
-                                backgroundImage: widget.profileImage != ""
-                                    ? CachedNetworkImageProvider(
-                                        widget.profileImage)
-                                    : AssetImage('assets/guest_profile.png') as ImageProvider,
-                               
-                              ),
-              SizedBox(width: 12),
+              //               CircleAvatar(
+              //   backgroundColor: Colors.grey.withOpacity(0.75),
+              //    radius: 40,
+              //   child: CircleAvatar(
+
+              //     backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+              //     child: widget.profileImage.isEmpty
+              //         ? Center(
+              //             child: Icon(Icons.person, color: Colors.white),
+              //           )
+              //         : null,
+              //     backgroundImage: widget.profileImage.isNotEmpty
+              //         ? CachedNetworkImageProvider("${widget.profileImage}")
+              //         : null,
+              //     radius: 40,
+              //   ),
+              // ),
+              CircleAvatar(
+                radius: 38,
+                backgroundColor: Colors.grey.shade200,
+                backgroundImage: widget.profileImage != ""
+                    ? CachedNetworkImageProvider(widget.profileImage)
+                    : const AssetImage('assets/no_profile.jpg')
+                        as ImageProvider,
+              ),
+              const SizedBox(width: 12),
 
               // Name & ID & Ratings
               Expanded(
@@ -182,36 +176,33 @@ class _RatingProfileState extends State<RatingProfile> {
                   children: [
                     Text("${widget.name}",
                         style: GoogleFonts.nunito(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w500,
-                          color: Colors.black
-                        )),
-                          RichText(
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "ID : ",
-                                style:GoogleFonts.nunito(
-        fontWeight: FontWeight.w400,
-        fontSize: 16,
-        color: Colors.black,
-      )
-                              ),
-                              TextSpan(
-                                text: "${widget.wowId}",
-                                    style: GoogleFonts.nunito(
-                          fontSize: 16,
-                          color: Colors.grey[600],
-                        )
-                              ),
-                            ],
-                          ),
-                        ),
+                            fontSize: 18,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black)),
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                              text: "ID : ",
+                              style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 16,
+                                color: Colors.black,
+                              )),
+                          TextSpan(
+                              text: "${widget.wowId}",
+                              style: GoogleFonts.nunito(
+                                fontSize: 16,
+                                color: Colors.grey[600],
+                              )),
+                        ],
+                      ),
+                    ),
                     // Text("${widget.wowId}",
-                        // style: GoogleFonts.nunito(
-                        //   fontSize: 13,
-                        //   color: Colors.grey[600],
-                        // )),
+                    // style: GoogleFonts.nunito(
+                    //   fontSize: 13,
+                    //   color: Colors.grey[600],
+                    // )),
                   ],
                 ),
               ),
@@ -220,7 +211,8 @@ class _RatingProfileState extends State<RatingProfile> {
               Column(
                 children: [
                   Container(
-                    padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
                       color: Colors.green,
                       borderRadius: BorderRadius.circular(6),
@@ -228,27 +220,27 @@ class _RatingProfileState extends State<RatingProfile> {
                     child: Row(
                       children: [
                         Text("${widget.starRating}",
-                            style: TextStyle(color: Colors.white, fontSize: 14)),
-                        SizedBox(width: 4),
-                        Icon(Icons.star, color: Colors.white, size: 16),
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 14)),
+                        const SizedBox(width: 4),
+                        const Icon(Icons.star, color: Colors.white, size: 16),
                       ],
                     ),
                   ),
-                   SizedBox(height: 8),
-              Text('${widget.ratedUser} Ratings',
-                  style: GoogleFonts.nunito(
-                    fontSize: 14,
-                    color: Colors.grey[600],
-                  )),
+                  const SizedBox(height: 8),
+                  Text('${widget.ratedUser} Ratings',
+                      style: GoogleFonts.nunito(
+                        fontSize: 14,
+                        color: Colors.grey[600],
+                      )),
                 ],
               ),
-             
             ],
           ),
 
-          SizedBox(height: 12),
+          const SizedBox(height: 12),
 
-         // Description
+          // Description
           // Align(
           //   alignment: Alignment.centerLeft,
           //   child: Text(
@@ -352,8 +344,8 @@ class _RatingProfileState extends State<RatingProfile> {
           //     ),
           //   ],
           // ),
-      SizedBox(height: 8),
-          ],
+          const SizedBox(height: 8),
+        ],
       ),
     );
   }

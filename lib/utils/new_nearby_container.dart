@@ -22,6 +22,7 @@ class NewNearbyContainer extends StatefulWidget {
   final String propertyType, category;
   final int index;
   final num overallRating;
+
   NewNearbyContainer({
     super.key,
     required this.isEnroll,
@@ -54,8 +55,8 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
     isLoggedIn = prefs.getBool('isLoggedIn');
 
     if (isLoggedIn == false || isLoggedIn == null) {
-      Navigator.push(
-          context, MaterialPageRoute(builder: (context) => LoginSignup()));
+      Navigator.push(context,
+          MaterialPageRoute(builder: (context) => const LoginSignup()));
     } else {
       if (widget.verification != null &&
           (widget.verificationStatus == 0 || widget.verificationStatus == 2)) {
@@ -72,11 +73,9 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
     return Padding(
       padding: const EdgeInsets.all(6.0),
       child: Container(
-         decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(12),
-     
-    
-         ),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+        ),
         child: Card(
           elevation: 0,
           surfaceTintColor: Colors.white,
@@ -88,17 +87,17 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
             width: MediaQuery.of(context).size.width * 0.75,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-               boxShadow: [
-      BoxShadow(
-        color:  widget.index % 2 == 0
-                      ?
-        const Color(0xFFEADAC7) :const Color(0xFFEADAC7),
-        offset: const Offset(2,2),     // x: 2px, y: 2px
-        blurRadius: 4,                // blur: 4px
-        spreadRadius: 0,                // spread: 0px
-      ),
-    ],
-              border: Border(
+              boxShadow: [
+                BoxShadow(
+                  color: widget.index % 2 == 0
+                      ? const Color(0xFFEADAC7)
+                      : const Color(0xFFEADAC7),
+                  offset: const Offset(2, 2), // x: 2px, y: 2px
+                  blurRadius: 4, // blur: 4px
+                  spreadRadius: 0, // spread: 0px
+                ),
+              ],
+              border: const Border(
                 top: BorderSide(
                   color: AppColors.primary_color,
                   // widget.index % 2 == 0
@@ -114,7 +113,7 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                   width: 1.0,
                 ),
                 right: BorderSide(
-                  color:AppColors.primary_color,
+                  color: AppColors.primary_color,
                   //  widget.index % 2 == 0
                   //     ? AppColors.primary_color
                   //     : AppColors.secondary_color,
@@ -122,26 +121,25 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                 ),
                 bottom: BorderSide.none, // No bottom border
               ),
-             gradient:  LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      
-      colors: [
-          Color(0xFFFFFFFF), // white
-          Color(0xFFFFF1E3)
-        ]
-      // widget.index % 2 == 0
-      // ? [
-      //     Color(0xFFFFFFFF), // white
-      //     Color(0xFFFFF1E3)
-      //   ]
-      // : [
-      //    Color(0xFFFFFFFF), // white
-      //     Color(0xFFF2F4FF),
-      //   ],
-    ),
+              gradient: const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFFFFFFFF), // white
+                    Color(0xFFFFF1E3)
+                  ]
+                  // widget.index % 2 == 0
+                  // ? [
+                  //     Color(0xFFFFFFFF), // white
+                  //     Color(0xFFFFF1E3)
+                  //   ]
+                  // : [
+                  //    Color(0xFFFFFFFF), // white
+                  //     Color(0xFFF2F4FF),
+                  //   ],
+                  ),
             ),
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -154,9 +152,15 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                         width: double.infinity,
                         imageUrl: widget.propertyImage,
                         fit: BoxFit.cover,
-                        placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
+                        placeholder: (context, url) => const Center(
+                          child: SizedBox(
+                            width: 24,
+                            height: 24,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                        ),
+                        errorWidget: (context, url, error) =>
+                            const Center(child: Icon(Icons.error)),
                       ),
                     ),
                   ),
@@ -164,39 +168,40 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                       bottom: 10,
                       left: 10,
                       child: Container(
-                        padding: EdgeInsets.all(5),
+                        padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            gradient:  LinearGradient(
-      begin: Alignment.topCenter,
-      end: Alignment.bottomCenter,
-      
-      colors:[
-          Color(0xFFFFFFFF), // white
-          Color(0xFFFFF1E3)
-        ]
-      //  widget.index % 2 == 0
-      // ? [
-      //     Color(0xFFFFFFFF), // white
-      //     Color(0xFFFFF1E3)
-      //   ]
-      // : [
-      //    Color(0xFFFFFFFF), // white
-      //     Color(0xFFF2F4FF),
-      //   ],
-    ),),
+                          borderRadius: BorderRadius.circular(8),
+                          gradient: const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xFFFFFFFF), // white
+                                Color(0xFFFFF1E3)
+                              ]
+                              //  widget.index % 2 == 0
+                              // ? [
+                              //     Color(0xFFFFFFFF), // white
+                              //     Color(0xFFFFF1E3)
+                              //   ]
+                              // : [
+                              //    Color(0xFFFFFFFF), // white
+                              //     Color(0xFFF2F4FF),
+                              //   ],
+                              ),
+                        ),
                         child: Row(
                           children: [
                             SvgPicture.asset(
-                              widget.propertyType == 'Home'?
-                             'assets/Home_Icon_before_selection.svg'  
-                    :widget.propertyType == 'PG'?
-                    'assets/PG_Icon_before_selection.svg'
-                   : 'assets/Commercial_Icon_before_selection.svg', // <-- your house image asset
-                    width: 20,
-                    height: 20,
-                  ),
-                  SizedBox(width: 5),
+                              widget.propertyType == 'Home'
+                                  ? 'assets/Home_Icon_before_selection.svg'
+                                  : widget.propertyType == 'PG'
+                                      ? 'assets/PG_Icon_before_selection.svg'
+                                      : 'assets/Commercial_Icon_before_selection.svg',
+                              // <-- your house image asset
+                              width: 20,
+                              height: 20,
+                            ),
+                            const SizedBox(width: 5),
                             Text("${widget.propertyType}",
                                 style: GoogleFonts.nunito(
                                   color: AppColors.primary_color,
@@ -213,32 +218,32 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                     top: 10,
                     right: 10,
                     child: Container(
-                      padding: EdgeInsets.all(5),
+                      padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(15),
-                          color: Color(0XFFFFF2E5)
+                          color: const Color(0XFFFFF2E5)
                           // widget.index % 2 == 0
                           //     ? Color(0XFFFFF2E5)
                           //     : Color(0XFFEFF4FF)
-                              ),
+                          ),
                       child: InkWell(
                         onTap: () {
                           widget.tapToFav!();
                         },
                         child: Icon(
-                          widget.isFavourite ?? false
-                              ? Icons.favorite
-                              : Icons.favorite_outline,
-                          color: AppColors.primary_color
-                          // widget.index % 2 == 0
-                          //     ? AppColors.primary_color
-                          //     : AppColors.secondary_color,
-                        ),
+                            widget.isFavourite ?? false
+                                ? Icons.favorite
+                                : Icons.favorite_outline,
+                            color: AppColors.primary_color
+                            // widget.index % 2 == 0
+                            //     ? AppColors.primary_color
+                            //     : AppColors.secondary_color,
+                            ),
                       ),
                     ),
                   )
                 ]),
-                SizedBox(height: 8),
+                const SizedBox(height: 8),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -285,23 +290,24 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                               ],
                             ),
                           )
-                        : SizedBox.shrink(),
+                        : const SizedBox.shrink(),
                   ],
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Icon(Icons.location_on_outlined,
+                        const Icon(Icons.location_on_outlined,
                             size: 14, color: Colors.grey),
-                        SizedBox(width: 2),
+                        const SizedBox(width: 2),
                         Container(
                           width: MediaQuery.of(context).size.width * 0.28,
                           child: Text(
-                            '${widget.area}, ${widget.city}'.replaceAll('.', ''),
+                            '${widget.area}, ${widget.city}'
+                                .replaceAll('.', ''),
                             style: AppTextStyles.propertyAddress,
                             overflow: TextOverflow.ellipsis,
                             maxLines: 2,
@@ -315,22 +321,22 @@ class _NewNearbyContainerState extends State<NewNearbyContainer> {
                           if (widget.propertyType != "PG")
                             TextSpan(
                                 text: "₹${widget.rent}",
-                                style:GoogleFonts.nunito(
-    fontSize: 14,
-    fontWeight: FontWeight.bold,
-    color: AppColors.primary_color
-    // widget.index % 2 == 0
-    //                                     ? AppColors.primary_color
-    //                                     : AppColors.secondary_color,
-  ))
+                                style: GoogleFonts.nunito(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.primary_color
+                                    // widget.index % 2 == 0
+                                    //                                     ? AppColors.primary_color
+                                    //                                     : AppColors.secondary_color,
+                                    ))
                           else
                             TextSpan(
                                 text: "₹${widget.rent}",
                                 style: GoogleFonts.nunito(
-    fontSize: 14,
-    fontWeight: FontWeight.w500,
-    color: AppColors.primary_color,
-  )),
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.primary_color,
+                                )),
                           TextSpan(text: '/ M', style: AppTextStyles.perMonth),
                         ],
                       ),

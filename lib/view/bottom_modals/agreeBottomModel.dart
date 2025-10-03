@@ -7,7 +7,8 @@ import 'package:who_we/view/bottom_modals/submittedModel.dart';
 class AgreeBottomModel extends StatefulWidget {
   VoidCallback postVerification;
   bool isResubmit;
-  AgreeBottomModel({super.key, required this.postVerification,required this.isResubmit});
+  AgreeBottomModel(
+      {super.key, required this.postVerification, required this.isResubmit});
 
   @override
   State<AgreeBottomModel> createState() => _AgreeBottomModelState();
@@ -49,7 +50,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
           Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
+              const SizedBox(
                 height: 5.59,
               ),
 
@@ -58,17 +59,18 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                 height: 10,
                 decoration: BoxDecoration(
                     color: AppColors.textfield_color,
-                    border: Border(),
+                    border: const Border(),
                     borderRadius: BorderRadius.circular(25)),
               ),
 
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
 
               Padding(
-                padding: const EdgeInsets.only(left: 25,right: 25),
-                child: Text('Do you want to share these details with the property owner?',
+                padding: const EdgeInsets.only(left: 25, right: 25),
+                child: Text(
+                    'Do you want to share these details with the property owner?',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.nunito(
                         fontWeight: FontWeight.w500,
@@ -79,19 +81,19 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
               //   height: 5,
               // ),
 
-              SizedBox(
+              const SizedBox(
                 height: 15,
               ),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                   InkWell(
+                  InkWell(
                     onTap: () {
                       Navigator.pop(context);
                     },
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
                       decoration: BoxDecoration(
                           color: Colors.white,
                           border: Border.all(color: AppColors.secondary_color),
@@ -107,22 +109,18 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 30,
                   ),
-               
-
-
-
-                       InkWell(
+                  InkWell(
                     onTap: () {
                       widget.postVerification();
                       Navigator.pop(context);
                       // _submittedBottomModel(context);
                     },
                     child: Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 8),
                       decoration: BoxDecoration(
                           color: AppColors.secondary_color,
                           borderRadius: BorderRadius.circular(12.0)),
@@ -139,7 +137,7 @@ class _AgreeBottomModelState extends State<AgreeBottomModel> {
                   ),
                 ],
               ),
-              SizedBox(
+              const SizedBox(
                 height: 20,
               ),
             ],

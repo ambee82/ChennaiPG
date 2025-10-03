@@ -17,8 +17,6 @@ import 'package:who_we/view/newLoginSignup/registerForm.dart';
 import 'package:who_we/viewmodal/login_view_modal.dart';
 import 'package:who_we/viewmodal/register_view_modal.dart';
 
-import '../../utils/validators.dart';
-
 class LoginSignup extends StatefulWidget {
   const LoginSignup({super.key, this.onBackPressed});
 
@@ -42,6 +40,7 @@ class _LoginSignupState extends State<LoginSignup> {
   String _termsURL = "";
   bool isSwitched = false;
   bool isUpdated = false;
+
   @override
   void initState() {
     super.initState();
@@ -62,11 +61,8 @@ class _LoginSignupState extends State<LoginSignup> {
     var width = MediaQuery.of(context).size.width;
     var loginModal = Provider.of<LoginViewModel>(context, listen: false);
     var registerModal = Provider.of<RegisterViewModel>(context, listen: false);
-    // return Consumer<LoginViewModel>(builder: (context, viewModal, child) {
     return WillPopScope(
       onWillPop: () async {
-        // Perform any action before popping the screen
-        // Return true to allow the pop, false to prevent it
         if (widget.onBackPressed != null) await widget.onBackPressed!();
         return true;
       },
@@ -74,121 +70,20 @@ class _LoginSignupState extends State<LoginSignup> {
         resizeToAvoidBottomInset: true,
         body: Stack(
           children: [
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                Stack(
-                  children: [
-                    Container(
-                      // height: height * 0.38,
-                      height: height * 0.5,
-                                         width: width,
-                      decoration: BoxDecoration(
-                          image: DecorationImage(
-                            
-                              fit: BoxFit.fill,
-                              image: AssetImage(
-                               // 'assets/decorationImage/Login background.png',
-                               'assets/signUp_bg1.png'
-                              ))),
-                    ),
-                    Positioned(
-                      left: 0,
-                      child: Container(
-                        // height: height * 0.38,
-                        height: height * 0.38,
-                       width: MediaQuery.of(context).size.width * 0.85,
-                       //color: Color(0XFFD9E4FF),
-                        decoration: BoxDecoration(
-                            image: DecorationImage(
-                              
-                              fit: BoxFit.fill,
-                                image: AssetImage(
-                                 // 'assets/decorationImage/Login background.png',
-                                 'assets/signUp_bg.png'
-                                ))),
-                      ),
-                    ),
-                  ],
-                )
-              ],
-            ),
-            if (buttonStatus)
-              //  top: height * 0.35,
-              //   left: width * 0.05,
-              //   right: width * 0.05,
-              Padding(
-                padding: EdgeInsets.only(top: height * 0.05),
-                child: Center(
-                  child: LoginForm(
-                    textEditingController: _pHcontroller,
-                    onRegisterTab: () {
-                      setState(() {
-                        buttonStatus = false;
-                      });
-                    },
-                    onLogin: () {
-                      _onLoginValidate(context, loginModal);
-                    },
-                    termsUrl: _termsURL,
-                    isSwitched: isSwitched,
-                  ),
+            Padding(
+              padding: EdgeInsets.only(top: height * 0.05),
+              child: Center(
+                child: LoginForm(
+                  textEditingController: _pHcontroller,
+                  onRegisterTab: () {},
+                  onLogin: () {
+                    _onLoginValidate(context, loginModal);
+                  },
+                  termsUrl: _termsURL,
+                  isSwitched: isSwitched,
                 ),
-              )
-            else
-              // Positioned(
-              //   top: height * 0.08,
-              //   left: width * 0.35,
-              //   child: Text(
-              //     'Register',
-              //     style: GoogleFonts.nunito(
-              //         fontSize: 24,
-              //         fontWeight: FontWeight.w600,
-              //         color: Colors.white),
-              //   ),
-              // ),
-
-              // top: height * 0.15,
-              // left: width * 0.05,
-              // right: width * 0.05,
-              Padding(
-                padding: EdgeInsets.only(top: height * 0.15),
-                child: Center(
-                  child: RegisterForm(
-                    onLoginTab: () {
-                      setState(() {
-                        buttonStatus = true;
-                      });
-                    },
-                    nameController: _controllerFirstName,
-                    secNameController: _controllerLastName,
-                    dobController: _controllerDOB,
-                    emailController: _controllerEmail,
-                    pincodeController: _controllerPincode,
-                    phController: _controllerMobile,
-                    onRegister: () {
-                      _onRegisterValidate(context, registerModal);
-                    },
-                    onchanged: (bool value) {
-                      setState(() {
-                        _agreeNote = value;
-                      });
-                    },
-                    selectedID: (int value) {
-                      setState(() {
-                        _selectedId = value;
-                      });
-                    },
-                    termsUrl: _termsURL,
-                    isSwitched: isUpdated,
-                    onChanged: (bool value) {
-                      setState(() {
-                        isUpdated = value;
-                      });
-                    },
-                  ),
-                ),
-              )
+              ),
+            )
           ],
         ),
       ),
@@ -227,32 +122,28 @@ class _LoginSignupState extends State<LoginSignup> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the last name.");
 
       return;
-    } 
+    }
     // else if (!dobIsValid) {
     //   SnackBarUtils.showErrorSnackBar(context, "Please select the DOB.");
     //   return;
-    // } 
+    // }
     // else if (Validators.birthDateValidatorSignup(_controllerDOB.text) !=
     //     null) {
     //   SnackBarUtils.showErrorSnackBar(context,
     //       "${Validators.birthDateValidatorSignup(_controllerDOB.text)}");
     //   return;
-   // }
-     else if (!mobileIsValid) {
+    // }
+    else if (!mobileIsValid) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please enter the mobile number.");
 
       return;
-    } 
-
-        
-   else if (cleanedNumber.length != 10) {
+    } else if (cleanedNumber.length != 10) {
       SnackBarUtils.showErrorSnackBar(
           context, "Please enter a valid 10-digit mobile number");
-      return ;
+      return;
     }
 
-    
     // else if (!emailIsValid) {
     //   SnackBarUtils.showErrorSnackBar(context, "Please enter the email.");
     //   return;
@@ -263,11 +154,11 @@ class _LoginSignupState extends State<LoginSignup> {
     //   SnackBarUtils.showErrorSnackBar(
     //       context, "Please accept the checkbox to proceed");
     //   return;
-    // } 
+    // }
     // else if (_selectedId == 0) {
     //   SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
     //   return;
-    // } 
+    // }
     else {
       await viewModal
           .register(
@@ -289,10 +180,11 @@ class _LoginSignupState extends State<LoginSignup> {
         // }
         if (viewModal.registerResponse != null &&
             viewModal.registerResponse?.statuscode == 200) {
-                UserController userController = Get.find<UserController>();
-      userController.setUserOtp(viewModal.registerResponse!.data!.otp!.toString());
-                //   Provider.of<UserProvider>(context, listen: false)
-                // .setUserOtp(viewModal.registerResponse!.data!.otp!.toString());
+          UserController userController = Get.find<UserController>();
+          userController
+              .setUserOtp(viewModal.registerResponse!.data!.otp!.toString());
+          //   Provider.of<UserProvider>(context, listen: false)
+          // .setUserOtp(viewModal.registerResponse!.data!.otp!.toString());
           Get.to(
             OtpInputScreen(
               userId: viewModal.registerResponse!.data!.userId!,
@@ -301,7 +193,7 @@ class _LoginSignupState extends State<LoginSignup> {
             ),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
-            duration: Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 500),
           );
           // Navigator.push(
           //     context,
@@ -311,12 +203,10 @@ class _LoginSignupState extends State<LoginSignup> {
           //               otp: viewModal.registerResponse!.data!.otp!.toString(),
           //               isLogin: false,
           //             )));
-        } 
-        else if( viewModal.registerResponse?.statuscode==204){
-          SnackBarUtils.showErrorSnackBar(context,
-              viewModal.registerResponse!.message.toString());
-      }
-        else {
+        } else if (viewModal.registerResponse?.statuscode == 204) {
+          SnackBarUtils.showErrorSnackBar(
+              context, viewModal.registerResponse!.message.toString());
+        } else {
           SnackBarUtils.showErrorSnackBar(
               context, "Email or phone number may already exists.");
         }
@@ -336,18 +226,15 @@ class _LoginSignupState extends State<LoginSignup> {
 
   _onLoginValidate(BuildContext context, LoginViewModel viewModal) async {
     if (_pHcontroller.text.isEmpty) {
-      SnackBarUtils.showErrorSnackBar(
-          context, "Please enter the phone no / email ID");
+      SnackBarUtils.showErrorSnackBar(context, "Please enter the phone no");
     } else {
       try {
         await viewModal.login(_pHcontroller.text, context);
         if (viewModal.loginResponse != null) {
           final response = viewModal.loginResponse!;
           if (response.statusCode == 200) {
-              UserController userController = Get.find<UserController>();
-      userController.setUserOtp(response.data.otp.toString());
-            // Provider.of<UserProvider>(context, listen: false)
-            //     .setUserOtp(response.data.otp.toString());
+            UserController userController = Get.find<UserController>();
+            userController.setUserOtp(response.data.otp.toString());
             Get.to(
               OtpInputScreen(
                 userId: response.data.userId,
@@ -356,16 +243,8 @@ class _LoginSignupState extends State<LoginSignup> {
               ),
               transition: Transition
                   .rightToLeft, // Choose from various transition options
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
-            // Navigator.push(
-            //     context,
-            //     MaterialPageRoute(
-            //         builder: (context) => OtpInputScreen(
-            //               userId: response.data.userId,
-            //               otp: response.data.otp.toString(),
-            //               isLogin: true,
-            //             )));
           }
         }
       } catch (e) {
@@ -393,7 +272,8 @@ class MyNewTextField extends StatefulWidget {
   final Color? fillcolor;
   final double? borderRadius;
   final TextInputType? logintype;
-   final int? maxlines;
+  final int? maxlines;
+
   MyNewTextField({
     super.key,
     required this.isMobile,
@@ -411,7 +291,8 @@ class MyNewTextField extends StatefulWidget {
     this.focusNode,
     this.fillcolor,
     this.borderRadius,
-    this.logintype, this.maxlines,
+    this.logintype,
+    this.maxlines,
   });
 
   @override
@@ -433,17 +314,6 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
     if (widget.focusNode != null) {
       _focusNode = widget.focusNode!;
     }
-    // _inputFormatters = [];
-    // if (widget.isMobile) {
-    //   _inputFormatters.add();
-    //   // _inputFormatters.add(FilteringTextInputFormatter.digitsOnly);
-    // } else if (widget.showSurfix) {
-    //   _inputFormatters.add(
-    //       // DobInputFormatter()
-    //       );
-    // } else {
-    //   _inputFormatters = [];
-    // }
   }
 
   @override
@@ -453,12 +323,13 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
       config: KeyboardActionsUtils.getKeyboardActionsConfig(_focusNode,
           widget.logintype != null ? widget.logintype! : widget.texttype),
       child: TextFormField(
-         maxLines: widget.maxlines,
+        maxLines: widget.maxlines,
         textInputAction: TextInputAction.done,
         focusNode: _focusNode,
         controller: widget.textEditingController,
         inputFormatters: [
           if (widget.isMobile) FilteringTextInputFormatter.digitsOnly,
+          if (widget.isMobile) LengthLimitingTextInputFormatter(10),
           if (widget.showSurfix)
             MaskTextInputFormatter(
               mask: '## | ## | ####',
@@ -466,8 +337,7 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
               filter: {"#": RegExp(r'[0-9]')},
             ),
           if (widget.doNotAllowSpecialChars ?? false)
-            FilteringTextInputFormatter.allow(
-                RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+            FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
           // if (widget.allowSpace ?? true)
           //   FilteringTextInputFormatter.allow(RegExp(r'[\s]')),
         ],
@@ -475,17 +345,19 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
         keyboardType: widget.texttype,
         readOnly: widget.readOnly ?? false,
         decoration: InputDecoration(
-          contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 15),
+          contentPadding:
+              const EdgeInsets.symmetric(vertical: 12, horizontal: 15),
           isCollapsed: false,
           filled: true,
-          fillColor: widget.fillcolor != null
-              ? widget.fillcolor
-              : Colors.white,
+          fillColor: widget.fillcolor != null ? widget.fillcolor : Colors.white,
           hintText: widget.placeholder,
           errorText: _isValid ? null : _errorMessage,
           suffixIcon: widget.showSurfix
               ? IconButton(
-                  icon: const Icon(Icons.calendar_month_rounded,color: AppColors.secondary_color,),
+                  icon: const Icon(
+                    Icons.calendar_month_rounded,
+                    color: AppColors.app_primary_color,
+                  ),
                   onPressed: () async {
                     final pickedDate = await showDatePicker(
                       context: context,
@@ -503,8 +375,8 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
                       widget.toChanged!(widget.textEditingController.text);
                     }
                     if (widget.validator != null) {
-                      _errorMessage = widget
-                          .validator!(widget.textEditingController.text);
+                      _errorMessage =
+                          widget.validator!(widget.textEditingController.text);
                       _isValid = _errorMessage == null;
                     }
                   },
@@ -515,17 +387,17 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
               fontWeight: FontWeight.w600,
               color: Colors.black.withOpacity(0.6)),
           border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-  ),
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: AppColors.app_primary_color),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: AppColors.app_primary_color),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: AppColors.app_primary_color, width: 2),
+          ),
           counterText: '',
         ),
         onChanged: (value) {

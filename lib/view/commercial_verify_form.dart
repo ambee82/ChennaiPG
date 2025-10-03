@@ -2,7 +2,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/savedVerificationDetailsModal.dart';
@@ -125,8 +124,8 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
           width: MediaQuery.sizeOf(context).width * 0.90,
           margin:
               EdgeInsets.only(top: MediaQuery.sizeOf(context).height * 0.05),
-          padding: EdgeInsets.all(16),
-          decoration: BoxDecoration(
+          padding: const EdgeInsets.all(16),
+          decoration: const BoxDecoration(
             gradient: LinearGradient(
                 colors: [Colors.white, Color(0XFFE9EEFF)],
                 begin: Alignment.topLeft,
@@ -136,7 +135,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
             ),
           ),
           child: isLoading
-              ? Center(
+              ? const Center(
                   child: CustomLoader(),
                 )
               : Padding(
@@ -159,7 +158,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                             style: AppTextStyles.heading16,
                           ),
                         ),
-                        SizedBox(height: 12),
+                        const SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
                           title: 'Business Name',
@@ -168,7 +167,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                           keyPadType: TextInputType.name,
                           isMandatory: true,
                         ),
-                        SizedBox(height: 12),
+                        const SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
                           title: 'Business Type',
@@ -177,7 +176,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                           keyPadType: TextInputType.name,
                           isMandatory: true,
                         ),
-                        SizedBox(height: 12),
+                        const SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
                           title: 'Business Registration Number',
@@ -186,7 +185,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                           keyPadType: TextInputType.streetAddress,
                           isMandatory: false,
                         ),
-                        SizedBox(height: 12),
+                        const SizedBox(height: 12),
                         VerifyTextField(
                           isResubmit: widget.isResubmit,
                           title: 'Additional Information (if any)',
@@ -197,7 +196,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                           isMandatory: false,
                         ),
                         if (widget.isResubmit != null && widget.isResubmit!)
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)
@@ -207,12 +206,12 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                               children: [
                                 Text('Answer Query',
                                     style: AppTextStyles.stepTitle),
-                                    Text('*', style: AppTextStyles.isMandatory),
+                                Text('*', style: AppTextStyles.isMandatory),
                               ],
                             ),
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
                         if (widget.isResubmit != null && widget.isResubmit!)
@@ -231,12 +230,13 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                                   },
                                   inputFormatters: [
                                     FilteringTextInputFormatter.allow(
-    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
-  ),
+                                      RegExp(
+                                          r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+                                    ),
                                   ],
                                   decoration: InputDecoration(
-                                    fillColor:
-                                        Color.fromRGBO(217, 217, 217, 0.2),
+                                    fillColor: const Color.fromRGBO(
+                                        217, 217, 217, 0.2),
                                     filled: true,
                                     hintText: "Enter here...",
                                     border: OutlineInputBorder(
@@ -259,21 +259,23 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                               ),
                             ],
                           ),
-                        widget.isResubmit != null && widget.isResubmit!?
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Text(
-                              "${_getResubmitMessage(widget.resubmitCount)}",
-                              style: AppTextStyles.stepTitle,
-                            ),
-                          )
-                          : Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Text(
-                              "Note : Your business’s legal registration ID (e.g., GSTIN, CIN, or local registration number).",
-                              style: AppTextStyles.stepTitle,
-                            ),
-                          ),
+                        widget.isResubmit != null && widget.isResubmit!
+                            ? Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                child: Text(
+                                  "${_getResubmitMessage(widget.resubmitCount)}",
+                                  style: AppTextStyles.stepTitle,
+                                ),
+                              )
+                            : Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 10),
+                                child: Text(
+                                  "Note : Your business’s legal registration ID (e.g., GSTIN, CIN, or local registration number).",
+                                  style: AppTextStyles.stepTitle,
+                                ),
+                              ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10.0),
                           child: SingleButton(
@@ -300,10 +302,10 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(45),
                 child: isLoading
-                    ? Center(
+                    ? const Center(
                         child: SizedBox.shrink(),
                       )
-                    : 
+                    :
                     // CachedNetworkImage(
                     //     imageUrl:
                     //         "${viewProf!.data!.userdetails!.profileImages!}",
@@ -314,18 +316,19 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
                     //     ),
                     //   ),
                     CachedNetworkImage(
-          fit: BoxFit.cover,
-          width: 73,
-          height: 73,
-          imageUrl:
-              "${viewProf!.data!.userdetails!.profileImages!}?v=${DateTime.now().millisecondsSinceEpoch}",
-          errorWidget: (context, url, error) =>     CircleAvatar(
+                        fit: BoxFit.cover,
+                        width: 73,
+                        height: 73,
+                        imageUrl:
+                            "${viewProf!.data!.userdetails!.profileImages!}?v=${DateTime.now().millisecondsSinceEpoch}",
+                        errorWidget: (context, url, error) =>
+                            const CircleAvatar(
                                 radius: 58,
                                 //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
-        ),
-                    
+                                backgroundImage:
+                                    AssetImage('assets/no_profile.jpg')
+                                        as ImageProvider),
+                      ),
               ),
             ),
           ),
@@ -416,7 +419,7 @@ class _CommercialVerifyFormState extends State<CommercialVerifyForm> {
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-                builder: (context) => NewDashBoard(
+                builder: (context) => const NewDashBoard(
                     isRegistered: true, isTenant: true, isOwner: false)));
       }
     });
@@ -477,7 +480,8 @@ class _VerifyTextFieldState extends State<VerifyTextField> {
             ),
           ],
           decoration: InputDecoration(
-            contentPadding: EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+            contentPadding:
+                const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
             hintText: widget.hintText,
             hintStyle: GoogleFonts.nunito(
               fontWeight: FontWeight.w500,

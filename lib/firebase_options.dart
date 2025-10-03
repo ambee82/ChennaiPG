@@ -41,53 +41,52 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyBK9eA1pVFsMa-F7zU5KpEpZOZCXRcK4nc',
-    appId: '1:370743326679:web:4563d31cd151f7ecfc7d92',
-    messagingSenderId: '370743326679',
-    projectId: 'hoveerent-1ad82',
-    authDomain: 'hoveerent-1ad82.firebaseapp.com',
-    storageBucket: 'hoveerent-1ad82.firebasestorage.app',
+    apiKey: 'AIzaSyCpvlZFnt2UGWeo857vLtLuY1uYxYw4LqY',
+    appId: '1:32834730082:web:89a6963e51d31dcd67393b',
+    messagingSenderId: '32834730082',
+    projectId: 'chennaipg-86ac3',
+    authDomain: 'chennaipg-86ac3.firebaseapp.com',
+    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCW1PT4p2DYv2KSOputrUA6hpLFc1h14o4',
-    appId: '1:370743326679:android:80bd9ed30662b403fc7d92',
-    messagingSenderId: '370743326679',
-    projectId: 'hoveerent-1ad82',
-    databaseURL: 'https://hoveerent-1ad82-default-rtdb.firebaseio.com',
-    storageBucket: 'hoveerent-1ad82.firebasestorage.app',
+    apiKey: 'AIzaSyCElgRq8zDKq_eqajnt7xpShEPNqKEVH94',
+    appId: '1:32834730082:android:d337cbb9bb6ef44967393b',
+    messagingSenderId: '32834730082',
+    projectId: 'chennaipg-86ac3',
+    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCkJsa0pwNwhrfLS0SSOHZFymmjKziimm8',
-    appId: '1:370743326679:ios:0d663d5b55e2ee80fc7d92',
-    messagingSenderId: '370743326679',
-    projectId: 'hoveerent-1ad82',
-    databaseURL: 'https://hoveerent-1ad82-default-rtdb.firebaseio.com',
-    storageBucket: 'hoveerent-1ad82.firebasestorage.app',
-    androidClientId: '370743326679-a0qmrp0f6ruipcol04vo194d11po0tmj.apps.googleusercontent.com',
-    iosClientId: '370743326679-qq201g5uu3a93r978rp17s16q1qnjg9k.apps.googleusercontent.com',
+    apiKey: 'AIzaSyCx9kmDLaEQvbvjjrWAY65IbGVSbdnrz8c',
+    appId: '1:32834730082:ios:e4eca2b64146a73167393b',
+    messagingSenderId: '32834730082',
+    projectId: 'chennaipg-86ac3',
+    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
     iosBundleId: 'com.shersi.hoveerentios',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCkJsa0pwNwhrfLS0SSOHZFymmjKziimm8',
-    appId: '1:370743326679:ios:e384752500195402fc7d92',
-    messagingSenderId: '370743326679',
-    projectId: 'hoveerent-1ad82',
-    storageBucket: 'hoveerent-1ad82.firebasestorage.app',
-    androidClientId: '370743326679-0i8t7v9trofsvd7vji44lpl04frcg35r.apps.googleusercontent.com',
-    iosClientId: '370743326679-2aoel2muel4h8v3cmtq1fcmssa7vkl26.apps.googleusercontent.com',
+    apiKey: 'AIzaSyCx9kmDLaEQvbvjjrWAY65IbGVSbdnrz8c',
+    appId: '1:32834730082:ios:b9a77c6775c87df567393b',
+    messagingSenderId: '32834730082',
+    projectId: 'chennaipg-86ac3',
+    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
     iosBundleId: 'com.example.whoWe',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyBK9eA1pVFsMa-F7zU5KpEpZOZCXRcK4nc',
-    appId: '1:370743326679:web:0dae5df94a37d414fc7d92',
-    messagingSenderId: '370743326679',
-    projectId: 'hoveerent-1ad82',
-    authDomain: 'hoveerent-1ad82.firebaseapp.com',
-    storageBucket: 'hoveerent-1ad82.firebasestorage.app',
+    apiKey: 'AIzaSyCpvlZFnt2UGWeo857vLtLuY1uYxYw4LqY',
+    appId: '1:32834730082:web:6abef4b08dccdcb067393b',
+    messagingSenderId: '32834730082',
+    projectId: 'chennaipg-86ac3',
+    authDomain: 'chennaipg-86ac3.firebaseapp.com',
+    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
   );
 
 }

@@ -181,10 +181,11 @@ class _PropertyContainerState extends State<PropertyContainer> {
                         imageUrl: "${widget.propertyImage}",
                         fit: BoxFit.fitWidth,
                         placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
+                            const CircularProgressIndicator(),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
                       ),
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                           borderRadius: BorderRadius.only(
                               bottomLeft: Radius.circular(8),
                               bottomRight: Radius.circular(8))),
@@ -299,11 +300,11 @@ class _PropertyContainerState extends State<PropertyContainer> {
                             child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
+                            const Icon(
                               Icons.sports_baseball,
                               color: Colors.green,
                             ),
-                            SizedBox(
+                            const SizedBox(
                               width: 8,
                             ),
                             Text('Active',
@@ -324,7 +325,7 @@ class _PropertyContainerState extends State<PropertyContainer> {
                                 onPressed: () {
                                   widget.tapToFav!();
                                 },
-                                icon: Icon(
+                                icon: const Icon(
                                   Icons.favorite,
                                   color: AppColors.primary_color,
                                 ))
@@ -332,7 +333,7 @@ class _PropertyContainerState extends State<PropertyContainer> {
                                 onPressed: () {
                                   widget.tapToFav!();
                                 },
-                                icon: Icon(Icons.favorite_border)),
+                                icon: const Icon(Icons.favorite_border)),
                       ))
           ],
         ),

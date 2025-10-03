@@ -9,13 +9,15 @@ import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:widget_to_marker/widget_to_marker.dart';
 
+import '../view/pg/pg_details_view_screen.dart';
+
 class PropertyMapController extends GetxController {
   late GoogleMapController mapController;
   final RxSet<Marker> markers = <Marker>{}.obs;
   final Rx<Map<String, dynamic>?> selectedProperty =
       Rx<Map<String, dynamic>?>(null);
 
-      var isPropertyList = false.obs;
+  var isPropertyList = false.obs;
 
   final List<Map<String, dynamic>> properties;
 
@@ -66,18 +68,16 @@ class PropertyMapController extends GetxController {
     Logger().i("Selected Property: ${property['name']}");
   }
 
-  void getNavigation(int propertyId, int verificationId) async {
+  void getNavigation(
+      int propertyId, int verificationId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     isLogggedin = prefs.getBool('isLoggedIn') ?? false;
-    if (isLogggedin) {
-      Get.to(() => PropertyDetails(
-            propertyId: propertyId,
-            userType: 1,
-            verificationId: verificationId, rating: 0.toString(), isLogggedin: isLogggedin,
-          ));
-    } else {
-      Get.to(() => LoginSignup());
-    }
+    Get.to(() => PgDetailsViewScreen(
+          propertyId: propertyId,
+          userType: isLogggedin ? 1 : 0,
+          verificationId: verificationId,
+          isLoggedIn: isLogggedin,
+        ));
   }
 
   @override

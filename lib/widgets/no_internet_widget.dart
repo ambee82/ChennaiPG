@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:who_we/constants/colorconstants.dart' show AppColors;
@@ -11,7 +9,8 @@ class NoInternetConnection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Access the InternetController
-    final InternetController internetController = Get.find<InternetController>();
+    final InternetController internetController =
+        Get.find<InternetController>();
 
     return Stack(
       children: [
@@ -33,7 +32,7 @@ class NoInternetConnection extends StatelessWidget {
         ClipPath(
           clipper: CustomClip(),
           child: Container(
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.secondary_color,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(20),
@@ -98,7 +97,8 @@ class NoInternetConnection extends StatelessWidget {
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.secondary_color,
-                padding: EdgeInsets.symmetric(horizontal: 40, vertical: 15),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30),
                 ),

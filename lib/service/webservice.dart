@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import 'package:intl/intl.dart';
 import 'package:logger/logger.dart';
 import 'package:who_we/config/appConfig.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -73,10 +72,7 @@ class WebService {
 
   static Future<ValidationResult> validateToken() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    var headers = {
-      // 'Content-Type': 'application/json',
-      'Authorization': 'Bearer ${prefs.getString('user_token')}'
-    };
+    var headers = {'Authorization': 'Bearer ${prefs.getString('user_token')}'};
 
     try {
       final response = await http.get(
@@ -143,17 +139,12 @@ class WebService {
         return LoginResponse.fromJson(responseData);
       } else if (response.statusCode == 400) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        //SnackBarUtils.showErrorSnackBar(context, 'Your account is currently locked.\n Reason: ${responseData['reason']} ');
         SnackBarUtils.showErrorSnackBar(context, responseData['message']);
         return LoginResponse.fromJson(responseData);
       } else {
-        // ToastUtil.show(response.body.['message'], 0);
         final Map<String, dynamic> responseData = json.decode(response.body);
-        // final modal = ErrorModal.fromJson(responseData);
-        // ToastUtil.show(responseData['message'], 0);
         SnackBarUtils.showErrorSnackBar(context,
             'Your account is currently locked.\n Reason: ${responseData['reason']} ');
-        //SnackBarUtils.showErrorSnackBar(context, responseData['message']);
 
         throw Exception('Failed to login: ${response.body}');
       }
@@ -191,8 +182,7 @@ class WebService {
     }
   }
 
-  static Future<OtpResponse> otp(
-      String otp, int user_id, BuildContext context) async {
+  static Future<OtpResponse> otp(String otp, int user_id) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var fcmToken = await prefs.getString("FCM_TOKEN");
     Logger().i(fcmToken);
@@ -264,11 +254,10 @@ class WebService {
       String email,
       String pincode,
       int governmentproof,
+      double lat,
+      double long,
       BuildContext context,
       String pincodel) async {
-    // DateTime parsedDate = DateFormat('dd | MM | yyyy').parse(dob);
-
-    // String formattedDate = DateFormat('yyyy-MM-dd').format(parsedDate);
     SharedPreferences prefs = await SharedPreferences.getInstance();
     try {
       var headers = {
@@ -295,6 +284,8 @@ class WebService {
         "state": state,
         "country": country,
         "pincode_l": pincodel,
+        'latitude': lat,
+        'longitude': long,
       });
 
       final response = await http.post(Uri.parse('${baseUrl}addAddress'),
@@ -447,10 +438,6 @@ class WebService {
       'Authorization': 'Bearer ${prefs.getString('user_token')}'
     };
 
-    // Map<String, dynamic> req_body = {
-    //   "property_id": prop_id,
-    // };
-
     try {
       final response = await http.post(
         Uri.parse('${baseUrl}rememberProperty'),
@@ -580,14 +567,14 @@ class WebService {
         headers: headers,
       );
 
+      print('${baseUrl}viewProfile');
+
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        // Store 'subscribed_plans' in SharedPreferences
         if (responseData.containsKey('data') &&
             responseData['data'].containsKey('subscribed_plans')) {
           await prefs.setString('subscribed_plans',
               jsonEncode(responseData['data']['subscribed_plans']));
-          Logger().i("message${prefs.getString('subscribed_plans')}");
         }
         return ViewProfileResponse.fromJson(responseData);
       } else {
@@ -595,7 +582,7 @@ class WebService {
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-                builder: (context) => NewDashBoard(
+                builder: (context) => const NewDashBoard(
                     isRegistered: false, isTenant: false, isOwner: false)));
         throw Exception('Failed to otp: ${response.body}');
       }
@@ -613,9 +600,12 @@ class WebService {
       String pincode,
       String address1,
       String address2,
+      String lat,
+      String long,
       String city,
       String state,
       String country,
+      String image,
       String profile_images,
       String government_proof_image,
       BuildContext context,
@@ -625,10 +615,14 @@ class WebService {
 
     try {
       SharedPreferences prefs = await SharedPreferences.getInstance();
-      File imageFile = File(government_proof_image);
       var headers = {
         'Authorization': 'Bearer ${prefs.getString('user_token')}'
       };
+
+      print('Laaa');
+      print(image);
+      print(profile_images);
+      print((image.isEmpty && profile_images.isEmpty) ? 'true' : 'false');
       var request =
           http.MultipartRequest('POST', Uri.parse('${baseUrl}editProfile'));
       request.fields.addAll({
@@ -639,19 +633,20 @@ class WebService {
         'pincode': pincode,
         'address1': address1,
         'address2': address2,
+        'latitude': lat,
+        'longitude': long,
         'city': city,
         'state': state,
         'country': country,
+        'is_remove':
+            (image.isEmpty && profile_images.isEmpty) ? 'true' : 'false',
         "enrollment_id": enrollmentId.toString(),
         "pincode_l": pincodeL
       });
-      String profileImageFilename = profile_images;
-      // .split('/').last;
       String governmentProofFilename = government_proof_image;
-// .split('/').last;
-      if (profile_images != "")
-        request.files.add(await http.MultipartFile.fromPath(
-            'profile_images', profile_images));
+      if (image != "")
+        request.files
+            .add(await http.MultipartFile.fromPath('profile_images', image));
       governmentProofFilename != ""
           ? request.files.add(await http.MultipartFile.fromPath(
               'government_proof_image', governmentProofFilename))
@@ -659,16 +654,18 @@ class WebService {
 
       request.headers.addAll(headers);
 
+      print(request.fields);
+
       var response = await request.send();
 
       if (response.statusCode == 200) {
         statuscode = response.statusCode;
       } else {
         SnackBarUtils.showErrorSnackBar(context, '${response.reasonPhrase}');
-        // ToastUtil.show("${response.reasonPhrase}", 1);
       }
-    } catch (e) {}
-
+    } catch (e) {
+      print(e);
+    }
     return statuscode;
   }
 
@@ -689,37 +686,13 @@ class WebService {
     }
   }
 
-  // Future<File?> cropImage(String sourcePath) async {
-  //   try {
-  //     File? _croppedFile = await ImageCropper().cropImage(
-  //       sourcePath: sourcePath,
-  //       aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
-  //       androidUiSettings: AndroidUiSettings(
-  //         initAspectRatio: CropAspectRatioPreset.original,
-  //         backgroundColor: Colors.white,
-  //         toolbarColor: Colors.black,
-  //         dimmedLayerColor: Colors.white,
-  //         toolbarWidgetColor: Colors.white,
-  //         cropGridColor: Colors.white,
-  //         activeControlsWidgetColor: Color(0xFF46A9FC),
-  //         cropFrameColor: Color(0xFF46A9FC),
-  //         lockAspectRatio: true,
-  //       ),
-  //     );
-  //     if (_croppedFile != null) {
-  //       return _croppedFile;
-  //     }
-  //   } catch (e) {
-  //     // print("Exception - businessRule.dart - _cropImage():" + e.toString());
-  //   }
-  //   return null;
-  // }
-
   static Future<AppConfig> appconfig() async {
     try {
       final response = await http.get(
         Uri.parse('${baseUrl}appconfig'),
       );
+
+      print('${baseUrl}appconfig');
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
@@ -796,8 +769,10 @@ class WebService {
       'Authorization': 'Bearer ${await prefs.getString('user_token')}'
     };
 
+    print('Kiiiiii');
+    print(propertyPayload.toJson());
+
     var uri = Uri.parse('${baseUrl}properties');
-    // print("getting pauload==>${propertyPayload["other_property_commercial"]}");
 
     var request = http.MultipartRequest('POST', uri)..headers.addAll(headers);
 
@@ -939,12 +914,16 @@ class WebService {
     try {
       final response = await http.post(
         Uri.parse('${baseUrl}properties/addRentDetails'),
-        body: json.encode(payload), // Encode the whole data object
+        body: json.encode(payload),
         headers: headers,
       );
+      print('JIIIIIIIIII');
+      print('${baseUrl}properties/addRentDetails');
+      print(json.encode(payload));
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
+        print(responseData['data']);
         await prefs.setInt("property_id", responseData["data"]['property_id']);
         return responseData["statuscode"];
       } else {
@@ -958,15 +937,18 @@ class WebService {
     }
   }
 
-  static Future<int> addPropertyRent(
-      {required int property_id,
-      required int expected_rent,
-      required int expected_deposit,
-      int? maintenance, // Make maintenance optional
-      required int availability,
-      required Map<String, dynamic> amenities,
-      required BuildContext context,
-      required String community}) async {
+  static Future<int> addPropertyRent({
+    required int property_id,
+    required int expected_rent,
+    required int expected_deposit,
+    int? maintenance, // Make maintenance optional
+    required int availability,
+    required Map<String, dynamic> amenities,
+    required String community,
+    List<String> selectedBathroomTypes = const [],
+    List<String> selectedBills = const [],
+    bool guest_allowed = false,
+  }) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {
       'Content-Type': 'application/json',
@@ -980,7 +962,10 @@ class WebService {
       "expected_deposit": expected_deposit,
       "availability": availability,
       "amenities": amenities,
-      "community": community
+      "community": community,
+      'bathroom': selectedBathroomTypes.join(','),
+      'bills': selectedBills.join(','),
+      'guestAllowed': guest_allowed ? 1 : 0,
     };
 
     // Add maintenance if it's not null
@@ -1163,8 +1148,8 @@ class WebService {
     var headers = {'Authorization': 'Bearer ${prefs.getString('user_token')}'};
     try {
       final response = await http.get(
-        Uri.parse(
-            '$baseUrl/properties'), // Make sure to adjust the endpoint according to your API
+        Uri.parse('$baseUrl/properties'),
+        // Make sure to adjust the endpoint according to your API
         headers: headers,
       );
 
@@ -1179,7 +1164,28 @@ class WebService {
     }
   }
 
-  static Future<PropertyDetail> propertyDetail(int propertyId) async {
+  static Future<PropertyDetail> propertyDetailGuest(int propertyId) async {
+    try {
+      final response = await http.get(
+        Uri.parse('${baseUrl}show-properties/$propertyId'),
+      );
+
+      print('${baseUrl}show-properties/$propertyId');
+
+      if (response.statusCode == 200) {
+        Map<String, dynamic> jsonResponse = json.decode(response.body);
+        print(response.body);
+
+        return PropertyDetail.fromJson(jsonResponse['data']);
+      } else {
+        throw Exception('Failed to get properties: ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Failed to get properties: $e');
+    }
+  }
+
+  static Future<PropertyDetail> propertyDetailUser(int propertyId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {'Authorization': 'Bearer ${prefs.getString('user_token')}'};
 
@@ -1188,12 +1194,11 @@ class WebService {
         Uri.parse('${baseUrl}properties/$propertyId'),
         headers: headers,
       );
-      print(
-          "getting headers for property detail ===>${propertyId} === ${headers}");
+
+      print('${baseUrl}properties/$propertyId');
 
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonResponse = json.decode(response.body);
-        //print("\n\n111111111 propertydetail====>${jsonResponse['data']['image360']}");
         print(response.body);
 
         return PropertyDetail.fromJson(jsonResponse['data']);
@@ -1201,6 +1206,8 @@ class WebService {
         throw Exception('Failed to get properties: ${response.body}');
       }
     } catch (e) {
+      print(e);
+      print('Kiiii');
       throw Exception('Failed to get properties: $e');
     }
   }
@@ -1358,18 +1365,18 @@ class WebService {
       final response = await http.post(Uri.parse('${baseUrl}home'),
           body: data, headers: headers);
 
+      print('${baseUrl}home');
+      print(json.encode({"role": role, "latitude": lat, "longitude": long}));
+
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
 
         return TenantHome.fromJson(responseData);
       } else {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-
-        // SnackBarUtils.showErrorSnackBar(context, 'Session has expired');
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-                builder: (context) => NewDashBoard(
+                builder: (context) => const NewDashBoard(
                     isRegistered: false, isTenant: false, isOwner: false)));
 
         throw Exception('Failed to gettenanthome ${response.body}');
@@ -1461,6 +1468,7 @@ class WebService {
       throw Exception(e);
     }
   }
+
   //https://web.hoveerent.com/
 
   static Future<PropertyListModal> getMyFavourites() async {
@@ -1537,19 +1545,16 @@ class WebService {
       int user_id,
       int property_id,
       String job_status,
-      String occupant_type,
-      int no_of_occupants_adults,
-      int no_of_occupants_kids,
-      // bool has_disabled_person,
-      String dietary_preference,
-      List<String> types_of_vehicle,
       String additional_information,
       BuildContext context,
       String? rejectCommand,
+      String email,
+      String phoneNo,
+      String name,
       bool isPG,
       List<dynamic> roomCategory,
       String gender,
-      [bool? isresubmit = false]) async {
+      [bool isresubmit = false]) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
     var headers = {
@@ -1557,35 +1562,41 @@ class WebService {
       'Authorization': 'Bearer ${prefs.getString('user_token')}'
     };
 
-    var data = json.encode({
+    print(headers);
+    print(json.encode({
       "user_id": user_id,
+      "name": name,
+      "email": email,
+      "phoneNo": phoneNo,
       "property_id": property_id,
       "job_status": job_status,
-      if (!isPG) "occupant_type": occupant_type,
-      if (!isPG) "no_of_occupants_adults": no_of_occupants_adults,
-      if (!isPG) "no_of_occupants_kids": no_of_occupants_kids,
-      //    if(!isPG)
-      // "has_disabled_person": has_disabled_person,
-      if (!isPG) "dietary_preference": dietary_preference,
-      if (!isPG) "types_of_vehicle": types_of_vehicle,
-
       "additional_information": additional_information,
-
       "commands": rejectCommand ?? "",
       if (isPG) "room_category": roomCategory,
-      if (isPG) "gender": gender ?? "",
-      if (isresubmit!) "resubmit": "resubmitted"
+      if (isPG) "gender": gender,
+      if (isresubmit) "resubmit": "resubmitted",
+    }));
+    print('${baseUrl}verification');
+
+    var data = json.encode({
+      "user_id": user_id,
+      "user_name": name,
+      "mail": email,
+      "mobile_no": phoneNo,
+      "property_id": property_id,
+      "job_status": job_status,
+      "additional_information": additional_information,
+      "commands": rejectCommand ?? "",
+      if (isPG) "room_category": roomCategory,
+      if (isPG) "gender": gender,
+      if (isresubmit) "resubmit": "resubmitted",
     });
-    print("gettingt payloadf==>${data}");
 
     var response = await http.post(Uri.parse('${baseUrl}verification'),
         headers: headers, body: data);
-    print("gettingt payloadf==>${response.body}");
-
     if (response.statusCode == 200) {
       final Map<String, dynamic> responseData = json.decode(response.body);
 
-      // SnackBarUtils.showSuccessSnackBar(context, '${responseData["message"]}');
       return responseData['status_code'];
     } else {
       final Map<String, dynamic> responseData = json.decode(response.body);
@@ -1593,7 +1604,6 @@ class WebService {
       if (responseData["message"] != null && responseData["message"] != "")
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
       return responseData['status_code'];
-      // throw Exception("error");
     }
   }
 
@@ -1608,7 +1618,7 @@ class WebService {
       final response = await http
           .put(Uri.parse('${baseUrl}properties/$propertyId'), headers: headers);
       final Map<String, dynamic> responseData = json.decode(response.body);
-
+      print(responseData);
       if (response.statusCode == 200) {
         if (responseData['type'] == "razorpay") {
           return {
@@ -1630,16 +1640,13 @@ class WebService {
           'status': response.statusCode,
           'type': responseData['type'] ?? '',
         };
-      }
-      else if (response.statusCode == 202) {
+      } else if (response.statusCode == 202) {
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
         return {
           'status': 202,
           'type': responseData['type'] ?? '',
         };
-      }
-
-      else {
+      } else {
         SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
         return {
           'status': response.statusCode,
@@ -1647,6 +1654,8 @@ class WebService {
         };
       }
     } catch (e) {
+      print('Brooo');
+      print(e.toString());
       throw Exception(e);
     }
   }
@@ -1685,6 +1694,8 @@ class WebService {
           Uri.parse('${baseUrl}getTenantVerificationList'),
           headers: headers);
 
+      print('${baseUrl}getTenantVerificationList');
+
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
         print("getting values");
@@ -1711,10 +1722,9 @@ class WebService {
       final response = await http.get(
           Uri.parse('${baseUrl}getOwnerVerificationList'),
           headers: headers);
-
+      print('${baseUrl}getOwnerVerificationList');
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        Logger().d(responseData['verificationlist']);
         return Verificationlist.fromJson(responseData['verificationlist']);
       } else {
         throw Exception("error");
@@ -1768,11 +1778,8 @@ class WebService {
           headers: headers);
 
       if (response.statusCode == 200) {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-
         return response.statusCode;
       } else {
-        // SnackBarUtils.showErrorSnackBar(context, response.body["message"]);
         throw Exception("error");
       }
     } catch (e) {
@@ -1796,8 +1803,6 @@ class WebService {
           headers: headers,
           body: data);
       if (response.statusCode == 200) {
-        // final Map<String, dynamic> responseData = json.decode(response.body);
-
         return response.statusCode;
       } else {
         throw Exception("error");
@@ -1821,10 +1826,7 @@ class WebService {
           Uri.parse('${baseUrl}verification/${verificationId}/reject'),
           headers: headers,
           body: data);
-      print("response form query owner-==>${response.body}");
       if (response.statusCode == 200) {
-        // final Map<String, dynamic> responseData = json.decode(response.body);
-
         return response.statusCode;
       } else {
         throw Exception("error");
@@ -1857,6 +1859,7 @@ class WebService {
         throw Exception("error");
       }
     } catch (e) {
+      print(e);
       throw Exception("$e");
     }
   }
@@ -2803,6 +2806,7 @@ class WebService {
   }
 
   static final _cache = <String, List<Map<String, String>>>{};
+
   static Future<List<Map<String, String>>> fetchNearbySimilarPlaces(
       double lat, double lng) async {
     final cacheKey = '${lat.toStringAsFixed(6)}_${lng.toStringAsFixed(6)}';
@@ -3688,6 +3692,7 @@ class CommercialPropertyPayload {
   final File idProof;
   final String property_id;
   final String other_property_commercial;
+
   // final String idProof;
 
   CommercialPropertyPayload({

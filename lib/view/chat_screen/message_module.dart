@@ -26,7 +26,7 @@ class MessageScreenState extends State<MessagesScreen> {
     return ListView.builder(
       controller: widget.scrollController,
       itemCount: widget.messages.length,
-      padding: EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.only(bottom: 20),
       itemBuilder: (context, index) {
         bool isUserMessage = widget.messages[index]['isUserMessage'];
         String messageText = widget.messages[index]['message'].text.text[0];
@@ -148,7 +148,7 @@ class MessageScreenState extends State<MessagesScreen> {
                 ),
               ),
               if (entry.key != parameters.keys.last)
-                Divider(color: Colors.grey),
+                const Divider(color: Colors.grey),
             ],
           );
         }).toList(),

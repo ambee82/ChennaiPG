@@ -21,10 +21,13 @@ class SwipeIndicator extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         InkWell(
-          child: const Icon(Icons.arrow_back_ios,size: 20,),
+          child: const Icon(
+            Icons.arrow_back_ios,
+            size: 20,
+          ),
           onTap: currentPage > 1 ? onPrevious : null,
         ),
-        SizedBox(width: 4),
+        const SizedBox(width: 4),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           decoration: BoxDecoration(
@@ -36,8 +39,8 @@ class SwipeIndicator extends StatelessWidget {
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ),
-         SizedBox(width: 4),
-          if (currentPage < totalPages) // Only show when not on the last page
+        const SizedBox(width: 4),
+        if (currentPage < totalPages) // Only show when not on the last page
           InkWell(
             child: const Icon(Icons.arrow_forward_ios, size: 20),
             onTap: onNext,

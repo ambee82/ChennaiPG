@@ -2,9 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get_connect/http/src/utils/utils.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:icons_plus/icons_plus.dart';
 import 'package:logger/web.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/tenantMyEnrollmentsModal.dart';
@@ -31,8 +29,10 @@ class EnrollmentContainer extends StatefulWidget {
   final bool tenant;
   final int resubmitCount;
   final VoidCallback? onCallUser;
+
   // final int filterIndex;
   final VoidCallback? onRejectPermanently;
+
   EnrollmentContainer(
       {super.key,
       required this.enrollData,
@@ -56,6 +56,7 @@ class EnrollmentContainer extends StatefulWidget {
       this.onRejectPermanently
       // required this.filterIndex,
       });
+
   @override
   State<EnrollmentContainer> createState() => _EnrollmentContainerState();
 }
@@ -65,23 +66,23 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
   Widget build(BuildContext context) {
     Logger().i(widget.enrollData.status);
     return Container(
-      padding: EdgeInsets.only(bottom: 15, top: 8),
+      padding: const EdgeInsets.only(bottom: 15, top: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(15),
-        color: Color(0XFFF4F6FF),
+        color: const Color(0XFFF4F6FF),
       ),
       //color: Colors.amber,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Card(
-            color: Color(0XFFF4F6FF),
+            color: const Color(0XFFF4F6FF),
             margin: EdgeInsets.zero,
             elevation: 10,
             shadowColor: Colors.white,
             surfaceTintColor: Colors.transparent,
             child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
               width: MediaQuery.of(context).size.width,
               //height: 205,
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
@@ -96,7 +97,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         child: Container(
                           width: 100,
                           height: 110,
-                          decoration: BoxDecoration(
+                          decoration: const BoxDecoration(
                               //  border: Border(
                               //     top: BorderSide(color: AppColors.secondary_color,width: 1.5),
                               // left: BorderSide(color: AppColors.secondary_color,width: 1.5),
@@ -124,125 +125,136 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             // Title and status row
-                             Row(
-  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-  crossAxisAlignment: CrossAxisAlignment.center,
-  children: [
-    // Property name and icon - takes available space
-    SizedBox(
-      width: MediaQuery.of(context).size.width * 0.35,
-      child: Row(
-        children: [
-          Flexible(
-            child: Builder(
-              builder: (context) {
-                final property = widget.enrollData.property!;
-                final fullText = property.category == "Home"
-                    ? property.propertyName ?? ""
-                    : '${property.propertyName} ${property.propertyType?.type ?? ""}';
-                
-                return Text(
-                  fullText,
-                  style: GoogleFonts.nunito(
-                    fontSize: 14,
-                    color: Colors.black,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.fade, // Gentle fade instead of ellipsis
-                );
-              },
-            ),
-          ),
-          SizedBox(width: 4),
-          // Category icon
-          _buildCategoryIcon(widget.enrollData.property!.category),
-        ],
-      ),
-    ),
-    
-    // Status and menu button - fixed width content
-    Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // Status indicator
-        Container(
-          constraints: BoxConstraints(maxWidth: 120),
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(8),
-            border: Border.all(color: AppColors.secondary_color),
-            color: Colors.white,
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              CircleAvatar(
-                radius: 5,
-                backgroundColor: _getStatusColor(widget.enrollData.status!),
-              ),
-              SizedBox(width: 4),
-              Text(
-                _getStatusText(widget.enrollData.status!),
-                style: GoogleFonts.nunito(
-                  fontSize: 10,
-                  color: Color(0XFF333333),
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            ],
-          ),
-        ),
-        
-        SizedBox(width: 4),
-        
-        // Menu button
-        SizedBox(
-          width: 30,
-          child: PopupMenuButton<String>(
-            position: PopupMenuPosition.under,
-            padding: EdgeInsets.zero,
-            surfaceTintColor: Colors.white,
-            onSelected: (value) async {
-              if (value == "Delete") {
-                widget.onDelete!();
-              }
-            },
-            icon: Icon(
-              Icons.more_vert,
-              color: Color(0XFF9291A3),
-              size: 20,
-            ),
-            itemBuilder: (context) => [
-              PopupMenuItem<String>(
-                value: 'Delete',
-                child: Padding(
-                  padding: EdgeInsets.only(left: 8),
-                  child: Row(
-                    children: [
-                      Icon(Icons.delete, size: 18),
-                      SizedBox(width: 5),
-                      Text('Delete')
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
-    ),
-  ],
-),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                // Property name and icon - takes available space
+                                SizedBox(
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.35,
+                                  child: Row(
+                                    children: [
+                                      Flexible(
+                                        child: Builder(
+                                          builder: (context) {
+                                            final property =
+                                                widget.enrollData.property!;
+                                            final fullText = property
+                                                        .category ==
+                                                    "Home"
+                                                ? property.propertyName ?? ""
+                                                : '${property.propertyName} ${property.propertyType?.type ?? ""}';
+
+                                            return Text(
+                                              fullText,
+                                              style: GoogleFonts.nunito(
+                                                fontSize: 14,
+                                                color: Colors.black,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow
+                                                  .fade, // Gentle fade instead of ellipsis
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                      const SizedBox(width: 4),
+                                      // Category icon
+                                      _buildCategoryIcon(
+                                          widget.enrollData.property!.category),
+                                    ],
+                                  ),
+                                ),
+
+                                // Status and menu button - fixed width content
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    // Status indicator
+                                    Container(
+                                      constraints:
+                                          const BoxConstraints(maxWidth: 120),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 6),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(
+                                            color: AppColors.secondary_color),
+                                        color: Colors.white,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          CircleAvatar(
+                                            radius: 5,
+                                            backgroundColor: _getStatusColor(
+                                                widget.enrollData.status!),
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            _getStatusText(
+                                                widget.enrollData.status!),
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 10,
+                                              color: const Color(0XFF333333),
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+
+                                    const SizedBox(width: 4),
+
+                                    // Menu button
+                                    SizedBox(
+                                      width: 30,
+                                      child: PopupMenuButton<String>(
+                                        position: PopupMenuPosition.under,
+                                        padding: EdgeInsets.zero,
+                                        surfaceTintColor: Colors.white,
+                                        onSelected: (value) async {
+                                          if (value == "Delete") {
+                                            widget.onDelete!();
+                                          }
+                                        },
+                                        icon: const Icon(
+                                          Icons.more_vert,
+                                          color: Color(0XFF9291A3),
+                                          size: 20,
+                                        ),
+                                        itemBuilder: (context) => [
+                                          const PopupMenuItem<String>(
+                                            value: 'Delete',
+                                            child: Padding(
+                                              padding: EdgeInsets.only(left: 8),
+                                              child: Row(
+                                                children: [
+                                                  Icon(Icons.delete, size: 18),
+                                                  SizedBox(width: 5),
+                                                  Text('Delete')
+                                                ],
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
                             Text(
                               '${widget.enrollData.property!.location!.area}, ${widget.enrollData.property!.location!.city} ',
                               style: GoogleFonts.nunito(
                                 fontSize: 12,
-                                color: Color(0XFF333333),
+                                color: const Color(0XFF333333),
                                 fontWeight: FontWeight.w500,
                               ),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               height: 8,
                             ),
                             Row(
@@ -255,7 +267,9 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     RichText(
                                       text: TextSpan(
                                         style: GoogleFonts.nunito(
-                                            fontSize: 12, color: Colors.black,fontWeight: FontWeight.bold),
+                                            fontSize: 12,
+                                            color: Colors.black,
+                                            fontWeight: FontWeight.bold),
                                         children: [
                                           TextSpan(
                                               text: !widget.tenant
@@ -266,15 +280,14 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                 ? '${widget.enrollData.OwnerFirstName}'
                                                 : '${widget.enrollData.OwnerFirstName}',
                                             style: GoogleFonts.nunito(
-                                              color: Colors.orange,
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 12
-                                            ),
+                                                color: Colors.orange,
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 12),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 3,
                                     ),
                                     // const Text(
@@ -297,10 +310,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                         color: AppColors
                                             .secondary_color, // Deep blue
                                         borderRadius: BorderRadius.circular(8),
-                                        boxShadow: [
+                                        boxShadow: const [
                                           BoxShadow(
                                             color: AppColors.secondary_color,
-                                            offset: const Offset(0, 2),
+                                            offset: Offset(0, 2),
                                             blurRadius: 1,
                                           ),
                                         ],
@@ -308,15 +321,15 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                       padding: const EdgeInsets.all(8),
                                       child: Row(
                                         children: [
-                                          Icon(
+                                          const Icon(
                                             Icons.message_outlined,
                                             color: Colors.white,
                                             size: 14,
                                           ),
-                                          SizedBox(width: 4),
+                                          const SizedBox(width: 4),
                                           Text(
                                             !widget.tenant ? "Tenant" : "Owner",
-                                            style: TextStyle(
+                                            style: const TextStyle(
                                                 color: Colors.white,
                                                 fontSize: 12),
                                           ),
@@ -872,7 +885,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
               ),
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           if (widget.reSubmitInfo != null &&
               widget.reSubmitInfo!.isNotEmpty &&
               widget.enrollData.status != 2 &&
@@ -886,14 +899,14 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                 children: [
                   Container(
                     height: 40,
-                    padding: EdgeInsets.all(5),
+                    padding: const EdgeInsets.all(5),
                     decoration: BoxDecoration(
-                      color: Color(0XFFAD8C20), // Light red background
+                      color: const Color(0XFFAD8C20), // Light red background
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Center(
                       child: Text(
-                        'Query Limit: ${ 4 - widget.resubmitCount}',
+                        'Query Limit: ${4 - widget.resubmitCount}',
                         textAlign: TextAlign.center,
                         style: GoogleFonts.nunito(
                           fontSize: 10,
@@ -903,7 +916,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                       ),
                     ),
                   ),
-                  SizedBox(width: 5),
+                  const SizedBox(width: 5),
                   Flexible(
                     child: GestureDetector(
                       onTap: () => {
@@ -948,11 +961,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                     alignment:
                                                         Alignment.centerRight,
                                                     child: Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 12,
-                                                              vertical: 10),
-                                                      decoration: BoxDecoration(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 12,
+                                                          vertical: 10),
+                                                      decoration: const BoxDecoration(
                                                           color:
                                                               Color(0XFFF8F8F8),
                                                           borderRadius:
@@ -992,17 +1005,18 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                           style: AppTextStyles
                                                               .senderdateText)),
                                                   if (data.answer!.isNotEmpty)
-                                                    SizedBox(height: 10),
+                                                    const SizedBox(height: 10),
                                                   if (data.answer!.isNotEmpty)
                                                     Align(
                                                       alignment:
                                                           Alignment.centerLeft,
                                                       child: Container(
-                                                        padding: EdgeInsets
-                                                            .symmetric(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
                                                                 horizontal: 12,
                                                                 vertical: 10),
-                                                        decoration: BoxDecoration(
+                                                        decoration: const BoxDecoration(
                                                             color: Color(
                                                                 0XFFF4FAFF),
                                                             borderRadius: BorderRadius.only(
@@ -1055,9 +1069,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           )
                       },
                       child: Container(
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: Color(0XFFFFF6B1), // Light red background
+                          color:
+                              const Color(0XFFFFF6B1), // Light red background
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -1067,7 +1082,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                             Container(
                               width: 26,
                               height: 24,
-                              decoration: BoxDecoration(
+                              decoration: const BoxDecoration(
                                 color: Color(0XFFFFCF32), // Red background
                                 shape: BoxShape.circle,
                               ),
@@ -1079,24 +1094,24 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 ),
                               ),
                             ),
-                            SizedBox(width: 8),
+                            const SizedBox(width: 8),
 
                             // Main Text + Action Text
                             Flexible(
                               child: RichText(
                                 text: TextSpan(
                                   style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 10,
-                                          color: Colors.black,
-                                        ),
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 10,
+                                    color: Colors.black,
+                                  ),
                                   children: [
                                     //    TextSpan(text:
                                     //  'Query responded by ${!widget.tenant? 'Tenant' : 'Ownwer'}  '
                                     // ,),
                                     TextSpan(
                                         text: 'View query log',
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                           color: Color(0XFFAD8C20),
@@ -1164,10 +1179,11 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                                             Alignment.centerRight,
                                                                         child:
                                                                             Container(
-                                                                          padding: EdgeInsets.symmetric(
+                                                                          padding: const EdgeInsets
+                                                                              .symmetric(
                                                                               horizontal: 12,
                                                                               vertical: 10),
-                                                                          decoration: BoxDecoration(
+                                                                          decoration: const BoxDecoration(
                                                                               color: Color(0XFFF8F8F8),
                                                                               borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomLeft: Radius.circular(15), topRight: Radius.circular(15))),
                                                                           child:
@@ -1191,7 +1207,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                                       if (data
                                                                           .answer!
                                                                           .isNotEmpty)
-                                                                        SizedBox(
+                                                                        const SizedBox(
                                                                             height:
                                                                                 10),
                                                                       if (data
@@ -1203,9 +1219,9 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                                           child:
                                                                               Container(
                                                                             padding:
-                                                                                EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                                                                                const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                                                                             decoration:
-                                                                                BoxDecoration(color: Color(0XFFF4FAFF), borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomRight: Radius.circular(15), topRight: Radius.circular(15))),
+                                                                                const BoxDecoration(color: Color(0XFFF4FAFF), borderRadius: BorderRadius.only(topLeft: Radius.circular(15), bottomRight: Radius.circular(15), topRight: Radius.circular(15))),
                                                                             child:
                                                                                 RichText(
                                                                               text: TextSpan(
@@ -1217,8 +1233,9 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                                             ),
                                                                           ),
                                                                         ),
-                                                                         SizedBox(
-                                                                              height: 10),
+                                                                      const SizedBox(
+                                                                          height:
+                                                                              10),
                                                                       // if (data
                                                                       //     .answer!
                                                                       //     .isNotEmpty)
@@ -1253,7 +1270,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                 ],
               ),
             ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
@@ -1268,18 +1285,18 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Container(
-                            padding: EdgeInsets.all(5),
+                            padding: const EdgeInsets.all(5),
                             width: MediaQuery.of(context).size.width - 170,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
-                              color: Color(0XFFD9DADB),
+                              color: const Color(0XFFD9DADB),
                             ),
                             child: Row(
                               children: [
                                 Container(
                                   width: 26,
                                   height: 24,
-                                  decoration: BoxDecoration(
+                                  decoration: const BoxDecoration(
                                     color: Color(0XFF6F6F6F), // Red background
                                     shape: BoxShape.circle,
                                   ),
@@ -1291,23 +1308,23 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 4),
+                                const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
                                     maxLines: 2,
                                     'No response from tenant yet? You can re-request enrollment.',
                                     overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 10,
-                                          color: Colors.black,
-                                        ),
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 10,
+                                      color: Colors.black,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 15,
                           ),
                           _buildVisibility(
@@ -1338,15 +1355,16 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                                   2 &&
                                               widget.enrollData.status == 1 &&
                                               widget.roleType == 0,
-                                      onTap: widget.onSubmitAcceptancecode != null
-                                    ? widget.onSubmitAcceptancecode!
-                                    : () {},
+                                      onTap:
+                                          widget.onSubmitAcceptancecode != null
+                                              ? widget.onSubmitAcceptancecode!
+                                              : () {},
                                       width: 100,
                                       text: 'Accept',
                                       isPrimary: false,
                                     )
-                                  : SizedBox.shrink(),
-                              SizedBox(
+                                  : const SizedBox.shrink(),
+                              const SizedBox(
                                 width: 10,
                               ),
                               _buildVisibility(
@@ -1359,7 +1377,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 isPrimary: true,
                                 width: 100,
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 width: 10,
                               ),
                               _buildVisibility(
@@ -1374,7 +1392,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                               ),
                             ],
                           )
-                        : SizedBox.shrink(),
+                        : const SizedBox.shrink(),
 
                 widget.enrollData.status == 1 &&
                         widget.roleType == 1 &&
@@ -1419,20 +1437,20 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     text: 'Query',
                                     isPrimary: true,
                                   )
-                                : SizedBox.shrink(),
-                                 _buildVisibility(
-                                visible:   widget.enrollData.initiate_role == 1 &&
-                                            widget.enrollData.status == 1 &&
-                                            widget.roleType == 1,
-                                onTap: widget.onRejectPermanently!,
-                                text: 'Reject',
-                                isPrimary: true,
-                                width: 100,
-                              ),
+                                : const SizedBox.shrink(),
+                            _buildVisibility(
+                              visible: widget.enrollData.initiate_role == 1 &&
+                                  widget.enrollData.status == 1 &&
+                                  widget.roleType == 1,
+                              onTap: widget.onRejectPermanently!,
+                              text: 'Reject',
+                              isPrimary: true,
+                              width: 100,
+                            ),
                           ],
                         ),
                       )
-                    : SizedBox.shrink(),
+                    : const SizedBox.shrink(),
                 //SizedBox(width: 10,),
 
                 widget.enrollData.initiate_role == 2 &&
@@ -1442,18 +1460,18 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                     ? Row(
                         children: [
                           Container(
-                            padding: EdgeInsets.all(5),
+                            padding: const EdgeInsets.all(5),
                             width: MediaQuery.of(context).size.width - 170,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(5),
-                              color: Color(0XFFD9DADB),
+                              color: const Color(0XFFD9DADB),
                             ),
                             child: Row(
                               children: [
                                 Container(
                                   width: 26,
                                   height: 24,
-                                  decoration: BoxDecoration(
+                                  decoration: const BoxDecoration(
                                     color: Color.fromARGB(
                                         242, 111, 111, 111), // Red background
                                     shape: BoxShape.circle,
@@ -1466,23 +1484,23 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                     ),
                                   ),
                                 ),
-                                SizedBox(width: 4),
+                                const SizedBox(width: 4),
                                 Flexible(
                                   child: Text(
                                     maxLines: 2,
                                     'No response from owner yet? You can re-request enrollment.',
                                     overflow: TextOverflow.ellipsis,
                                     style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 10,
-                                          color: Colors.black,
-                                        ),
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 10,
+                                      color: Colors.black,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 15,
                           ),
                           _buildVisibility(
@@ -1508,7 +1526,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                             text: 'Re-request',
                             isPrimary: true,
                           )
-                        : SizedBox.shrink(),
+                        : const SizedBox.shrink(),
                 widget.enrollData.status == 2
                     ? _buildVisibility(
                         visible: widget.enrollData.status == 2,
@@ -1521,7 +1539,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         text: 'Give Rating',
                         isPrimary: false,
                       )
-                    : SizedBox.shrink(),
+                    : const SizedBox.shrink(),
                 // SizedBox(width: 10,),
                 widget.enrollData.status == 2
                     ? _buildVisibility(
@@ -1534,7 +1552,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         text: 'End Enrollment',
                         isPrimary: true,
                       )
-                    : SizedBox.shrink(),
+                    : const SizedBox.shrink(),
                 widget.enrollData.status == 3 &&
                         widget.enrollData.initiate_role == 2 &&
                         widget.roleType == 1
@@ -1544,7 +1562,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           Container(
                             width: 26,
                             height: 24,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: Color(0XFFFFCF32), // Red background
                               shape: BoxShape.circle,
                             ),
@@ -1556,7 +1574,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                               ),
                             ),
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Container(
                             //color: Colors.amber,
                             width: MediaQuery.of(context).size.width - 245,
@@ -1565,13 +1583,13 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                               'Respond to the query to continue enrollment',
                               overflow: TextOverflow.ellipsis,
                               style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 10,
-                                          color: Colors.black,
-                                        ),
+                                fontWeight: FontWeight.w500,
+                                fontSize: 10,
+                                color: Colors.black,
+                              ),
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 15,
                           ),
                           _buildVisibility(
@@ -1583,12 +1601,12 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                             text: 'Send response',
                             isPrimary: false,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 20,
                           ),
                         ],
                       )
-                    : SizedBox.shrink(),
+                    : const SizedBox.shrink(),
                 if (widget.enrollData.initiate_role == 1 &&
                     widget.enrollData.status == 1 &&
                     widget.roleType == 0)
@@ -1596,9 +1614,9 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
                       Container(
-                        padding: EdgeInsets.all(5),
+                        padding: const EdgeInsets.all(5),
                         decoration: BoxDecoration(
-                            color: Color(0XFFD9DADB),
+                            color: const Color(0XFFD9DADB),
                             borderRadius: BorderRadius.circular(7)),
                         width: MediaQuery.of(context).size.width - 160,
                         child: Row(
@@ -1606,7 +1624,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                             Container(
                               width: 26,
                               height: 24,
-                              decoration: BoxDecoration(
+                              decoration: const BoxDecoration(
                                 color: Color(0XFF6F6F6F), // Red background
                                 shape: BoxShape.circle,
                               ),
@@ -1618,23 +1636,23 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                 ),
                               ),
                             ),
-                            SizedBox(width: 4),
+                            const SizedBox(width: 4),
                             Flexible(
                               child: Text(
                                 maxLines: 2,
                                 'No response from tenant yet? You can re-request enrollment.',
                                 overflow: TextOverflow.ellipsis,
                                 style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 10,
-                                          color: Colors.black,
-                                        ),
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 10,
+                                  color: Colors.black,
+                                ),
                               ),
                             ),
                           ],
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 15,
                       ),
                       _buildVisibility(
@@ -1657,7 +1675,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                       Container(
                         width: 26,
                         height: 24,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Color(0XFFFFCF32), // Red background
                           shape: BoxShape.circle,
                         ),
@@ -1669,7 +1687,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       Container(
                         //color: Colors.amber,
                         width: MediaQuery.of(context).size.width - 220,
@@ -1678,13 +1696,13 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           'Respond to the query to get ${widget.tenant ? 'owner’s' : 'Tenant'} contact info.',
                           overflow: TextOverflow.ellipsis,
                           style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 10,
-                                          color: Colors.black,
-                                        ),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 10,
+                            color: Colors.black,
+                          ),
                         ),
                       ),
-                      SizedBox(
+                      const SizedBox(
                         width: 8,
                       ),
                       _buildVisibility(
@@ -1707,9 +1725,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                 widget.onReasonView!();
               },
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  color: Color(0XFFFFD7CC), // Light red background
+                  color: const Color(0XFFFFD7CC), // Light red background
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -1724,7 +1743,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           Container(
                             width: 26,
                             height: 26,
-                            decoration: BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: Color(0xFFCE4922), // Red background
                               shape: BoxShape.circle,
                             ),
@@ -1736,7 +1755,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                               ),
                             ),
                           ),
-                          SizedBox(width: 8),
+                          const SizedBox(width: 8),
                           Flexible(
                             child: Text(
                               widget.enrollData.initiate_role == 1 &&
@@ -1750,10 +1769,10 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                                           ? 'You rejected this enrollment'
                                           : 'Your enrollment was rejected',
                               style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 12,
-                                          color: Colors.black,
-                                        ),
+                                fontWeight: FontWeight.w500,
+                                fontSize: 12,
+                                color: Colors.black,
+                              ),
                             ),
                           ),
                         ],
@@ -1770,7 +1789,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                         "View rejection info",
                         style: GoogleFonts.nunito(
                           fontSize: 12.0,
-                          color: Color(0XFFB24224),
+                          color: const Color(0XFFB24224),
                           decoration: TextDecoration.underline,
                         ),
                       ),
@@ -1781,9 +1800,9 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
             ),
           if (widget.enrollData.status == 5)
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               decoration: BoxDecoration(
-                color: Color(0XFFFFD7CC), // Light red background
+                color: const Color(0XFFFFD7CC), // Light red background
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -1798,7 +1817,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                       Container(
                         width: 26,
                         height: 26,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Color(0xFFCE4922), // Red background
                           shape: BoxShape.circle,
                         ),
@@ -1810,21 +1829,21 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                           ),
                         ),
                       ),
-                      SizedBox(width: 8),
+                      const SizedBox(width: 8),
                       SizedBox(
                         width: MediaQuery.of(context).size.width - 200,
                         child: Text(
                           'Enrollment is closed',
                           style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 12,
-                                          color: Colors.black,
-                                        ),
+                            fontWeight: FontWeight.w500,
+                            fontSize: 12,
+                            color: Colors.black,
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
 
                   // Main Text + Action Text
 
@@ -1836,7 +1855,7 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
                       "View Closed info",
                       style: GoogleFonts.nunito(
                         fontSize: 12.0,
-                        color: Color(0XFFB24224),
+                        color: const Color(0XFFB24224),
                         decoration: TextDecoration.underline,
                       ),
                     ),
@@ -1850,38 +1869,44 @@ class _EnrollmentContainerState extends State<EnrollmentContainer> {
   }
 
   Widget _buildCategoryIcon(String? category) {
-  switch (category) {
-    case 'Home':
-      return SvgPicture.asset(
-        'assets/home.svg',
-        height: 20,
-        width: 20,
-      );
-    case 'Commercial':
-      return SvgPicture.asset(
-        'assets/Commercial_Icon_before_selection.svg',
-        height: 20,
-        width: 20,
-      );
-    default:
-      return SvgPicture.asset(
-        'assets/PG_Icon_before_selection.svg',
-        height: 20,
-        width: 20,
-      );
+    switch (category) {
+      case 'Home':
+        return SvgPicture.asset(
+          'assets/home.svg',
+          height: 20,
+          width: 20,
+        );
+      case 'Commercial':
+        return SvgPicture.asset(
+          'assets/Commercial_Icon_before_selection.svg',
+          height: 20,
+          width: 20,
+        );
+      default:
+        return SvgPicture.asset(
+          'assets/PG_Icon_before_selection.svg',
+          height: 20,
+          width: 20,
+        );
+    }
   }
-}
 
-Color _getStatusColor(int status) {
-  switch (status) {
-    case 1: return Colors.grey;
-    case 2: return Colors.green;
-    case 3: return const Color(0XFFFFD014);
-    case 4: return Colors.red;
-    case 5: return Colors.blue;
-    default: return Colors.grey;
+  Color _getStatusColor(int status) {
+    switch (status) {
+      case 1:
+        return Colors.grey;
+      case 2:
+        return Colors.green;
+      case 3:
+        return const Color(0XFFFFD014);
+      case 4:
+        return Colors.red;
+      case 5:
+        return Colors.blue;
+      default:
+        return Colors.grey;
+    }
   }
-}
 
   String getFormattedCategory(String category) {
     // Map the category from the API to the required format
@@ -1932,20 +1957,20 @@ Color _getStatusColor(int status) {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: 0,
             ),
             child: Container(
               height: 43,
               width: width,
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                   color: isPrimary ? Colors.white : const Color(0XFFFF9E14),
                   border: Border.all(
                       color: isPrimary
                           ? AppColors.secondary_color
-                          : Color(0XFFFF9E14),
+                          : const Color(0XFFFF9E14),
                       width: 2.0),
                   boxShadow: [
                     BoxShadow(
@@ -1981,20 +2006,20 @@ Color _getStatusColor(int status) {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               horizontal: 0,
             ),
             child: Container(
               //height: 40,
               width: width,
-              padding: EdgeInsets.symmetric(horizontal: 7, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 6),
               decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(8)),
                   color: isPrimary ? Colors.white : const Color(0XFFFF9E14),
                   border: Border.all(
                       color: isPrimary
                           ? AppColors.secondary_color
-                          : Color(0XFFFF9E14),
+                          : const Color(0XFFFF9E14),
                       width: 2.0),
                   boxShadow: [
                     BoxShadow(

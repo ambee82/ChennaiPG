@@ -16,7 +16,7 @@ class AppTextStyles {
     color: Colors.black,
   );
 
-   static TextStyle customerName = GoogleFonts.nunito(
+  static TextStyle customerName = GoogleFonts.nunito(
     fontSize: 16,
     fontWeight: FontWeight.w600,
     color: Colors.black,
@@ -34,7 +34,7 @@ class AppTextStyles {
     color: Colors.black,
   );
 
-   static TextStyle stepTitle = GoogleFonts.nunito(
+  static TextStyle stepTitle = GoogleFonts.nunito(
     fontSize: 16,
     fontWeight: FontWeight.w500,
     color: Colors.black,
@@ -88,17 +88,17 @@ class AppTextStyles {
     color: Colors.white,
   );
 
-  static TextStyle propertyCategory= GoogleFonts.nunito(
+  static TextStyle propertyCategory = GoogleFonts.nunito(
     color: Colors.white,
     fontSize: 12,
     fontWeight: FontWeight.w500,
   );
 
   static TextStyle optionLabel = GoogleFonts.nunito(
-  fontSize: 12,
-  fontWeight: FontWeight.w700,
-  color: Colors.black,
-);
+    fontSize: 12,
+    fontWeight: FontWeight.w700,
+    color: Colors.black,
+  );
 
   static TextStyle userName({Color color = Colors.black, double size = 18}) =>
       GoogleFonts.nunito(
@@ -128,7 +128,7 @@ class AppTextStyles {
         color: color,
       );
 
-       static TextStyle heading18BlackBold = GoogleFonts.nunito(
+  static TextStyle heading18BlackBold = GoogleFonts.nunito(
     fontSize: 18,
     color: Colors.black,
     fontWeight: FontWeight.w700,
@@ -154,7 +154,7 @@ class AppTextStyles {
 
   static TextStyle rentText = GoogleFonts.nunito(
     fontSize: 14,
-    color:AppColors.secondary_color, // replace with AppColors.secondary_color
+    color: AppColors.secondary_color, // replace with AppColors.secondary_color
     fontWeight: FontWeight.w700,
   );
 
@@ -170,31 +170,31 @@ class AppTextStyles {
     fontWeight: FontWeight.w400,
   );
 
- static TextStyle rentLabel = GoogleFonts.nunito(
-  fontSize: 15.0,
-  fontWeight: FontWeight.w600,
-  color: Colors.black,
-);
+  static TextStyle rentLabel = GoogleFonts.nunito(
+    fontSize: 15.0,
+    fontWeight: FontWeight.w600,
+    color: Colors.black,
+  );
 
-static TextStyle rentWhite = GoogleFonts.nunito(
-  fontSize: 12.0,
-  fontWeight: FontWeight.w600,
-  color: Colors.white,
-);
- 
- static TextStyle depositText = GoogleFonts.nunito(
-  fontSize: 14.0,
-  fontWeight: FontWeight.w600,
-  color: Colors.black,
-);
+  static TextStyle rentWhite = GoogleFonts.nunito(
+    fontSize: 12.0,
+    fontWeight: FontWeight.w600,
+    color: Colors.white,
+  );
 
-static TextStyle submissionMessage = GoogleFonts.nunito(
-  fontWeight: FontWeight.w500,
-  fontSize: 20.px, // use 20.px if you're using a custom extension
-  color: Colors.black,
-);
+  static TextStyle depositText = GoogleFonts.nunito(
+    fontSize: 14.0,
+    fontWeight: FontWeight.w600,
+    color: Colors.black,
+  );
 
-static TextStyle headingLarge = GoogleFonts.nunito(
+  static TextStyle submissionMessage = GoogleFonts.nunito(
+    fontWeight: FontWeight.w500,
+    fontSize: 20.px, // use 20.px if you're using a custom extension
+    color: Colors.black,
+  );
+
+  static TextStyle headingLarge = GoogleFonts.nunito(
     fontWeight: FontWeight.w500,
     fontSize: 24.0, // or 24.px if using extension
     color: Colors.black,
@@ -219,25 +219,24 @@ static TextStyle headingLarge = GoogleFonts.nunito(
   );
 
   static TextStyle white16Regular = GoogleFonts.nunito(
-  fontSize: 16.0,
-  color: Colors.white,
-  fontWeight: FontWeight.w400,
-);
+    fontSize: 16.0,
+    color: Colors.white,
+    fontWeight: FontWeight.w400,
+  );
 
-static TextStyle white16Bold = GoogleFonts.nunito(
-  fontSize: 16.0,
-  color: Colors.white,
-  fontWeight: FontWeight.w700,
-);
+  static TextStyle white16Bold = GoogleFonts.nunito(
+    fontSize: 16.0,
+    color: Colors.white,
+    fontWeight: FontWeight.w700,
+  );
 
-static TextStyle noteWhite14 = GoogleFonts.nunito(
+  static TextStyle noteWhite14 = GoogleFonts.nunito(
     fontWeight: FontWeight.w400,
     fontSize: 14.0,
     color: Colors.white,
   );
 
-
- static TextStyle loginTitle = GoogleFonts.nunito(
+  static TextStyle loginTitle = GoogleFonts.nunito(
     fontSize: 20,
     fontWeight: FontWeight.w400,
     color: Colors.white,
@@ -246,23 +245,23 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
   static TextStyle signTitle = GoogleFonts.nunito(
     fontSize: 20,
     fontWeight: FontWeight.w400,
-    color: Color(0xFF000000).withOpacity(0.3),
+    color: const Color(0xFF000000).withOpacity(0.3),
   );
 
-   static TextStyle inputForm = GoogleFonts.nunito(
+  static TextStyle inputForm = GoogleFonts.nunito(
     fontSize: 16.0,
     fontWeight: FontWeight.w600,
-    color: Color(0XFF333333),
+    color: const Color(0XFF333333),
   );
-   static TextStyle inputForm1 = GoogleFonts.nunito(
+  static TextStyle inputForm1 = GoogleFonts.nunito(
     fontSize: 18.0,
     fontWeight: FontWeight.w600,
-    color: Color(0XFF333333),
+    color: const Color(0XFF333333),
   );
 
   static TextStyle remberMeText = GoogleFonts.nunito(
     fontSize: 13.0,
-    color: Color(0XFF3659D7),
+    color: const Color(0XFF3659D7),
     decoration: TextDecoration.none,
   );
 
@@ -272,7 +271,7 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
     color: Colors.black.withOpacity(0.5),
   );
 
-   static TextStyle loginWith = GoogleFonts.nunito(
+  static TextStyle loginWith = GoogleFonts.nunito(
     fontSize: 12,
     fontWeight: FontWeight.w500,
     color: AppColors.secondary_color,
@@ -283,7 +282,7 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
     fontWeight: FontWeight.w600,
     color: Colors.grey,
     decoration: TextDecoration.underline,
-   // height: 1.7,
+    // height: 1.7,
   );
 
   static TextStyle selectRole = GoogleFonts.nunito(
@@ -298,19 +297,19 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
     color: AppColors.secondary_color,
   );
 
-    static TextStyle owner = GoogleFonts.nunito(
+  static TextStyle owner = GoogleFonts.nunito(
     fontWeight: FontWeight.w500,
     fontSize: 20.sp,
     color: AppColors.primary_color,
   );
 
-   static TextStyle notes = GoogleFonts.nunito(
+  static TextStyle notes = GoogleFonts.nunito(
     fontSize: 14,
     fontWeight: FontWeight.w500,
     color: Colors.black.withOpacity(0.5),
   );
 
-    static TextStyle locationHome = GoogleFonts.nunito(
+  static TextStyle locationHome = GoogleFonts.nunito(
     fontWeight: FontWeight.w600,
     fontSize: 16,
     color: AppColors.secondary_color,
@@ -323,21 +322,20 @@ static TextStyle noteWhite14 = GoogleFonts.nunito(
   );
 
   static TextStyle inputFormValue = GoogleFonts.nunito(
-  fontSize: 14.sp,
-  fontWeight: FontWeight.w500,
-  color: Color.fromRGBO(149, 152, 154, 1),
-);
-
-static TextStyle dropDownValue() {
-  return GoogleFonts.nunito(
-    fontSize: 16,
+    fontSize: 14.sp,
     fontWeight: FontWeight.w500,
-    color: Colors.black,
+    color: const Color.fromRGBO(149, 152, 154, 1),
   );
-}
 
+  static TextStyle dropDownValue() {
+    return GoogleFonts.nunito(
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      color: Colors.black,
+    );
+  }
 
-  static TextStyle propertyIndex= GoogleFonts.nunito(
+  static TextStyle propertyIndex = GoogleFonts.nunito(
     color: Colors.white,
     fontSize: 15,
     fontWeight: FontWeight.w500,
@@ -355,73 +353,62 @@ static TextStyle dropDownValue() {
     color: Colors.black,
   );
 
-
-static TextStyle subscriptionHeading = GoogleFonts.nunito(
+  static TextStyle subscriptionHeading = GoogleFonts.nunito(
     fontSize: 14.px,
     fontWeight: FontWeight.w500,
     color: Colors.black.withOpacity(.50),
   );
 
-  static TextStyle planName =GoogleFonts.nunito(
+  static TextStyle planName = GoogleFonts.nunito(
     fontSize: 20.px,
     fontWeight: FontWeight.w500,
-    color: Colors.black
-                                                      .withOpacity(0.5),
+    color: Colors.black.withOpacity(0.5),
   );
 
-  static TextStyle planPrice =GoogleFonts.nunito(
+  static TextStyle planPrice = GoogleFonts.nunito(
     fontSize: 20.px,
     fontWeight: FontWeight.w500,
-    color: Colors.black
-                                                    .withOpacity(0.8),
+    color: Colors.black.withOpacity(0.8),
   );
 
-    static TextStyle features = GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 15.px,
-    color: Colors.black
-                                                            .withOpacity(0.6)
-  );
+  static TextStyle features = GoogleFonts.nunito(
+      fontWeight: FontWeight.w600,
+      fontSize: 15.px,
+      color: Colors.black.withOpacity(0.6));
 
-  static TextStyle btnColor =GoogleFonts.nunito(
+  static TextStyle btnColor = GoogleFonts.nunito(
     fontSize: 20.px,
     fontWeight: FontWeight.w500,
-    color: Colors.white
-                        ,
+    color: Colors.white,
   );
 
   static TextStyle resubmitText = GoogleFonts.nunito(
-  fontSize: 14.0,
-  fontWeight: FontWeight.w600,
-  color: Colors.grey,
-);
+    fontSize: 14.0,
+    fontWeight: FontWeight.w600,
+    color: Colors.grey,
+  );
 
-
- static TextStyle queryText({Color color = Colors.black, double size = 20}) =>
+  static TextStyle queryText({Color color = Colors.black, double size = 20}) =>
       GoogleFonts.nunito(
         fontWeight: FontWeight.w800,
         fontSize: size,
         color: color,
       );
 
-      static TextStyle rejectReasonText = GoogleFonts.nunito(
+  static TextStyle rejectReasonText = GoogleFonts.nunito(
     fontWeight: FontWeight.w600,
     fontSize: 16,
-    color: Colors.black
-                                                              .withOpacity(
-                                                                  0.5),
+    color: Colors.black.withOpacity(0.5),
   );
 
-    static TextStyle senderdateText = GoogleFonts.nunito(
+  static TextStyle senderdateText = GoogleFonts.nunito(
     fontSize: 12,
     color: Colors.grey,
   );
 
-   static TextStyle userDetails = GoogleFonts.nunito(
+  static TextStyle userDetails = GoogleFonts.nunito(
     fontWeight: FontWeight.w800,
-    color: Colors.black
-                                                              .withOpacity(
-                                                                  0.5),
+    color: Colors.black.withOpacity(0.5),
   );
 
   static TextStyle tenate = GoogleFonts.nunito(
@@ -430,13 +417,12 @@ static TextStyle subscriptionHeading = GoogleFonts.nunito(
     color: Colors.white,
   );
 
-   static TextStyle dialogTitle = GoogleFonts.nunito(
-    fontSize: 20,
-    fontWeight: FontWeight.w400,
-    color: Color(0xFF000000)
-  );
+  static TextStyle dialogTitle = GoogleFonts.nunito(
+      fontSize: 20,
+      fontWeight: FontWeight.w400,
+      color: const Color(0xFF000000));
 
-   static TextStyle dialogBtnName = GoogleFonts.nunito(
+  static TextStyle dialogBtnName = GoogleFonts.nunito(
     fontWeight: FontWeight.w700,
     fontSize: 20,
     color: Colors.white,
@@ -448,7 +434,7 @@ static TextStyle subscriptionHeading = GoogleFonts.nunito(
     color: AppColors.secondary_color,
   );
 
-    static TextStyle isMandatory= GoogleFonts.nunito(
+  static TextStyle isMandatory = GoogleFonts.nunito(
     color: Colors.red,
     fontSize: 16,
     fontWeight: FontWeight.w500,

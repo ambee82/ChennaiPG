@@ -1,12 +1,17 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:who_we/config/app_config_state.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 
 import 'package:who_we/view/UserRatings/myRatingsOwner.dart';
 import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
+import 'package:who_we/view/UserRatings/pg_ratings_owner_list.dart';
+import 'package:who_we/view/UserRatings/pg_ratings_tenant_list.dart';
 import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
 import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
 import 'package:who_we/view/homeScreen/NewGuestHomeScreen.dart';
@@ -16,13 +21,42 @@ import 'package:who_we/view/homeScreen/new_tenant_home.dart';
 import 'package:who_we/view/owner_verification_list.dart';
 import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/view/tenantVerificationList.dart';
+import 'package:who_we/view/verification/owner_enquiries_list.dart';
+import 'package:who_we/view/verification/tenant_enquiries_list.dart';
 
-class NewDashBoard extends StatefulWidget {
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
+import 'package:who_we/config/app_config_state.dart';
+import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/utils/buttonUtils.dart';
+
+import 'package:who_we/view/UserRatings/myRatingsOwner.dart';
+import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
+import 'package:who_we/view/UserRatings/pg_ratings_owner_list.dart';
+import 'package:who_we/view/UserRatings/pg_ratings_tenant_list.dart';
+import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
+import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
+import 'package:who_we/view/homeScreen/NewGuestHomeScreen.dart';
+import 'package:who_we/view/homeScreen/new_owner_home.dart';
+import 'package:who_we/view/homeScreen/new_tenant_home.dart';
+
+import 'package:who_we/view/owner_verification_list.dart';
+import 'package:who_we/view/subscription/paymentList.dart';
+import 'package:who_we/view/tenantVerificationList.dart';
+import 'package:who_we/view/verification/owner_enquiries_list.dart';
+import 'package:who_we/view/verification/tenant_enquiries_list.dart';
+
+class NewDashBoard extends ConsumerStatefulWidget {
   final bool isRegistered;
   final bool isTenant;
   final bool isOwner;
   final int? bottomTab;
   final int? bottomSelectedIndex;
+
   const NewDashBoard(
       {super.key,
       required this.isRegistered,
@@ -32,43 +66,35 @@ class NewDashBoard extends StatefulWidget {
       this.bottomSelectedIndex});
 
   @override
-  State<NewDashBoard> createState() => _NewDashBoardState();
+  ConsumerState<NewDashBoard> createState() => _NewDashBoardState();
 }
 
-class _NewDashBoardState extends State<NewDashBoard> {
+class _NewDashBoardState extends ConsumerState<NewDashBoard> {
   late PageController _pageController;
   int _selectedIndex = 0;
   bool isRegistered = false;
   bool isTenant = false;
   bool isOwner = false;
   List<int> _navigationStack = [];
+  int _backButtonPressedCount = 0;
 
   @override
   void initState() {
     super.initState();
-    print("getting into dash board");
     _pageController = PageController(initialPage: 0);
+    loadData();
     setState(() {
       isRegistered = widget.isRegistered;
       isOwner = widget.isOwner;
       isTenant = widget.isTenant;
     });
 
-    int initialIndex = 0; // Default to Home tab
-    // if (isRegistered) {
-    //   if (isOwner && !isTenant) {
-    //     initialIndex = 0; // OwnerHome tab
-    //   } else if (isTenant && !isOwner) {
-    //     initialIndex = 0; // TenantHome tab
-    //   } else {
-    //     initialIndex = 0; // GuestHome tab
-    //   }
-    // }
+    int initialIndex = 0;
     if (widget.bottomSelectedIndex != null && widget.bottomSelectedIndex == 2) {
       initialIndex = 2;
     } else if (widget.bottomSelectedIndex != null &&
-        widget.bottomSelectedIndex == 3) {
-      initialIndex = 3;
+        widget.bottomSelectedIndex == 1) {
+      initialIndex = 1;
     } else {
       initialIndex = 0;
     }
@@ -76,7 +102,11 @@ class _NewDashBoardState extends State<NewDashBoard> {
     _selectedIndex = initialIndex;
     _navigationStack.clear();
     _navigationStack.add(_selectedIndex);
-    print("stack===>${_navigationStack.length}");
+  }
+
+  Future<void> loadData() async {
+    await Future.delayed(Duration.zero);
+    ref.read(appConfigProvider.notifier).fetchAmenities();
   }
 
   @override
@@ -84,8 +114,6 @@ class _NewDashBoardState extends State<NewDashBoard> {
     _pageController.dispose();
     super.dispose();
   }
-
-  int _backButtonPressedCount = 0;
 
   List<BottomNavigationBarItem> _navBarsItems() {
     return [
@@ -101,95 +129,48 @@ class _NewDashBoardState extends State<NewDashBoard> {
           children: [
             SvgPicture.asset(
               'assets/bottommenu/Home_Icon_after_Hover.svg',
-              color: AppColors.secondary_color,
+              color: AppColors.app_primary_color,
               height: 20,
               width: 20,
             ),
-            // DotIndicator(),
           ],
         ),
       ),
-   
       BottomNavigationBarItem(
         backgroundColor: Colors.white,
-        //
         icon: SvgPicture.asset(
           'assets/bottommenu/Verification_Icon_before_Hover.svg',
           height: 20,
           width: 20,
         ),
-        label: ('Verifications'), //Ratings
+        label: ('Enquiries'),
         activeIcon: Column(
           children: [
             SvgPicture.asset(
               'assets/bottommenu/Verification_Icon_after_Hover.svg',
-              color: AppColors.secondary_color,
+              color: AppColors.app_primary_color,
               height: 20,
               width: 20,
             ),
-            // DotIndicator(),
           ],
         ),
       ),
       BottomNavigationBarItem(
         backgroundColor: Colors.white,
-        icon: SvgPicture.asset(
-          'assets/bottommenu/Enrollment_Icon_after_Hover copy.svg',
-          height: 20,
-          width: 20,
-        ), //assets/bottommenu/bottomIcon3.png
-        label: "Enrollments",
-        activeIcon: Column(
-          children: [
-            SvgPicture.asset(
-              "assets/bottommenu/Enrollment_Icon_after_Hover.svg",
-              color: AppColors.secondary_color,
-              height: 20,
-              width: 20,
-            ),
-            // DotIndicator(),
-          ],
-        ),
-      ),
-         BottomNavigationBarItem(
-        backgroundColor: Colors.white,
-        //
         icon: SvgPicture.asset(
           'assets/bottommenu/Star_Icon_before_Hover.svg',
           height: 20,
           width: 20,
         ),
-        label: ('Ratings'), //Ra
-
+        label: ('Ratings'),
         activeIcon: Column(
           children: [
             SvgPicture.asset(
               'assets/bottommenu/Star_Icon_after_Hover.svg',
-              color: AppColors.secondary_color,
+              color: AppColors.app_primary_color,
               height: 20,
               width: 20,
             ),
-            // DotIndicator(),
-          ],
-        ),
-      ),
-      BottomNavigationBarItem(
-        backgroundColor: Colors.white,
-        icon: SvgPicture.asset(
-          'assets/bottommenu/Subscription_Icon_before_Hover.svg',
-          height: 25,
-          width: 25,
-        ),
-        label: "Plans",
-        activeIcon: Column(
-          children: [
-            SvgPicture.asset(
-              "assets/bottommenu/Subscription_icon_after_hover.svg",
-              color: AppColors.secondary_color,
-              height: 20,
-              width: 20,
-            ),
-            // DotIndicator(),
           ],
         ),
       ),
@@ -197,308 +178,125 @@ class _NewDashBoardState extends State<NewDashBoard> {
   }
 
   void navigateFunc() {
-    if (_navigationStack.length > 0) {
-      // Navigate to the previous bottom tab
+    if (_navigationStack.length > 1) {
       setState(() {
         _navigationStack.removeLast();
         _selectedIndex = _navigationStack.last;
-
-        // _selectedIndex -= 1;
       });
       _pageController.jumpToPage(_selectedIndex);
-      // Prevent default back behavior
     }
   }
 
   List<Widget> _buildScreens() {
     return [
       if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        NewOwnerHomeScreen()
+        const NewOwnerHomeScreen()
       else if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        NewTenantHomeScreen()
+        const NewTenantHomeScreen()
       else
-        NewGuestHomeScreen(),
-      
+        const NewGuestHomeScreen(),
       if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        VerificationTenantListScreen(
+        const TenantEnquiriesList(
           isBottomMenu: true,
-          homeFilterIndex: 4,
-          tabIndex: 1,
-          onDashBoardBack: () => navigateFunc(),
+          isLoggedIn: true,
         )
       else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        OwnerVerficationList(
-          homeFilterIndex: 4,
-          tabIndex: 1,
+        const OwnerEnquiriesList(
           isBottomMenu: true,
-          onDashBoardBack: () => navigateFunc(),
         )
       else
-        VerificationTenantListScreen(
+        const TenantEnquiriesList(
           isBottomMenu: true,
-          homeFilterIndex: 4,
-          tabIndex: 1,
-          onDashBoardBack: () => navigateFunc(),
+          isLoggedIn: false,
         ),
       if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        MyEnrollments(
-          currentindex: 1,
-          homeFilterIndex: 4,
+        const PgRatingsTenantList(
           isBottomMenu: true,
-          onDashBoardBack: () => navigateFunc(),
         )
       else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        OwnerMyEnrollments(
+        const PgRatingsOwnerList(
           isBottomMenu: true,
-          homeFilterIndex: 4,
-          onDashBoardBack: () => navigateFunc(),
-        )
-      else
-        MyEnrollments(
-          currentindex: 1,
-          homeFilterIndex: 4,
-          isBottomMenu: true,
-          onDashBoardBack: () => navigateFunc(),
-        ),
-        if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        MyRatingsTenant(
-          isBottomMenu: true,
-          onDashBoardBack: () {
-            navigateFunc();
-          },
-        )
-      else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        OwnerMyRatings(
-          isBottomMenu: true,
-          onDashBoardBack: () => navigateFunc(),
         )
       else
         MyRatingsTenant(
           isBottomMenu: true,
           onDashBoardBack: () => navigateFunc(),
         ),
-      PaymentList(
-        isBottomMenu: true,
-        onDashBoardBack: () => navigateFunc(),
-      )
     ];
   }
 
-  // void _onItemTapped(int index) {
-  //   if (_isDebouncing) return;
-  //   _isDebouncing = true;
-  //   setState(() {
-  //     _selectedIndex = index;
-  //     if (_navigationStack.isEmpty || _navigationStack.last != index) {
-  //       _navigationStack.add(index);
-  //     }
-  //     // _navigationStack.add(index);
-  //   });
-  //   _pageController.jumpToPage(index);
-  //   Future.delayed(Duration(milliseconds: 300), () {
-  //     _isDebouncing = false;
-  //   });
-  // }
-
   void _onItemTapped(int index) {
+    _navigationStack.removeWhere((element) => element == index);
+
     setState(() {
       _navigationStack.add(index);
       _selectedIndex = index;
     });
     _pageController.jumpToPage(_selectedIndex);
-    print("stack1===>${_navigationStack.length}");
-  }
-
-  Future<bool> _onWillPop() async {
-    if (_navigationStack.length > 1) {
-      print("stack === inner===>${_navigationStack.length}");
-      // Navigate to the previous tab in the stack
-      setState(() {
-        _navigationStack.removeLast(); // Remove the current tab
-        _selectedIndex = _navigationStack.last; // Go to the previous tab
-      });
-      _pageController.jumpToPage(_selectedIndex);
-      return false; // Prevent the app from closing
-    } else {
-      // If no more tabs in the stack, show confirmation dialog
-      print("stack === outer===>${_navigationStack.length}");
-      return await _showExitConfirmationDialog();
-    }
-  }
-
-  Future<bool> _showExitConfirmationDialog() async {
-    return await showDialog(
-          context: context,
-          builder: (BuildContext context) {
-            return AlertDialog(
-              title: const Text('Exit App'),
-              content: const Text('Are you sure you want to exit?'),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(false),
-                  child: const Text('Cancel'),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(true),
-                  child: const Text('Exit'),
-                ),
-              ],
-            );
-          },
-        ) ??
-        false;
   }
 
   @override
   Widget build(BuildContext context) {
-    // ignore: deprecated_member_use
-    return WillPopScope(
-      onWillPop: () async {
-        if (_navigationStack.length > 0) {
-          // Navigate to the previous bottom tab
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (didPop) async {
+        if (didPop) return;
+
+        if (_navigationStack.length > 1) {
           setState(() {
             _navigationStack.removeLast();
             _selectedIndex = _navigationStack.last;
-
-            // _selectedIndex -= 1;
           });
           _pageController.jumpToPage(_selectedIndex);
-          return false; // Prevent default back behavior
+          return;
+        }
+
+        if (_selectedIndex != 0) {
+          setState(() {
+            _navigationStack.clear();
+            _navigationStack.add(0);
+            _selectedIndex = 0;
+          });
+          _pageController.jumpToPage(0);
+          return;
+        }
+
+        if (_backButtonPressedCount == 1) {
+          exit(0);
         } else {
-          // Handle exit confirmation logic
-          if (_backButtonPressedCount == 1) {
-            // Exit confirmation dialog
-            showDialog(
-              context: context,
-              builder: (BuildContext context) {
-                return 
-                AlertDialog(
-                  surfaceTintColor: Colors.white,
-                  backgroundColor: Colors.white,
-                  title: Center(child: Text('Confirm Exit')),
-                  content: Text('Are you sure you want to exit the app?'),
-                  actions: <Widget>[
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        CustomButtons1(
-                            title: "Exit",
-                            buttonTypeOutline: true,
-                            borderPriColor: true,
-                            onPress: () {
-                              exit(0);
-                            },
-                            buttonfullwidth: false),
-                             SizedBox(height: 10),
-                    CustomButtons1(
-                        title: "Stay",
-                        buttonTypeOutline: false,
-                        borderPriColor: false,
-                        onPress: () {
-                         Navigator.of(context).pop(false);
-                        },
-                        buttonfullwidth: false)
-                      ],
-                    ),
-                   
-                  ],
-                );
-              },
-            );
-            return false;
-          } else {
-            // Show snack bar for back button press hint
-            _backButtonPressedCount++;
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Press back again to exit'),
-                duration: Duration(seconds: 1),
-              ),
-            );
-            Future.delayed(const Duration(seconds: 2), () {
-              _backButtonPressedCount = 0;
-            });
-            return false; // Prevent default back behavior
-          }
+          _backButtonPressedCount++;
+          showCustomToast(context, 'Press back again to exit');
+
+          Future.delayed(const Duration(seconds: 2), () {
+            _backButtonPressedCount = 0;
+          });
         }
       },
-      // onWillPop: () async {
-      //   // return true;
-      //   if (_backButtonPressedCount == 1) {
-      //     showDialog(
-      //       context: context,
-      //       builder: (BuildContext context) {
-      //         return AlertDialog(
-      //           surfaceTintColor: Colors.white,
-      //           backgroundColor: Colors.white,
-      //           title: Center(child: Text('Exit confirmation')),
-      //           content: Text('Are you sure you want to exit?'),
-      //           actions: <Widget>[
-      //             CustomButtons(
-      //                 title: "No",
-      //                 buttonTypeOutline: true,
-      //                 borderPriColor: true,
-      //                 onPress: () {
-      //                   Navigator.of(context).pop(false);
-      //                 },
-      //                 buttonfullwidth: false),
-      //             SizedBox(
-      //               height: 10,
-      //             ),
-      //             CustomButtons(
-      //                 title: "Yes",
-      //                 buttonTypeOutline: false,
-      //                 borderPriColor: false,
-      //                 onPress: () {
-      //                   exit(0);
-      //                 },
-      //                 buttonfullwidth: false)
-      //           ],
-      //         );
-      //       },
-      //     );
-      //     return false;
-      //   } else {
-      //     _backButtonPressedCount++;
-      //     ScaffoldMessenger.of(context).showSnackBar(
-      //       const SnackBar(
-      //         content: Text('Press back again to exit'),
-      //         duration: Duration(seconds: 1),
-      //       ),
-      //     );
-      //     Future.delayed(const Duration(seconds: 2), () {
-      //       _backButtonPressedCount = 0;
-      //     });
-      //     return false;
-      //   }
-      // },
       child: Scaffold(
         body: PageView(
           controller: _pageController,
           children: _buildScreens(),
           onPageChanged: (index) {
+            _navigationStack.removeWhere((element) => element == index);
             setState(() {
+              _navigationStack.add(index);
               _selectedIndex = index;
             });
           },
         ),
         bottomNavigationBar: BottomNavigationBar(
           backgroundColor: Colors.white,
-          selectedLabelStyle: TextStyle(
-            fontSize: 12, // Change the font size for the selected item
-            // fontWeight:
-            //     FontWeight.bold, // Change the font weight for the selected item
-            color: AppColors
-                .secondary_color, // Change the color for the selected item
+          selectedLabelStyle: const TextStyle(
+            fontSize: 12,
+            color: AppColors.app_primary_color,
           ),
-          unselectedLabelStyle: TextStyle(
-            fontSize: 12, // Change the font size for the unselected item
-            color: Colors.grey, // Change the color for the unselected item
+          unselectedLabelStyle: const TextStyle(
+            fontSize: 12,
+            color: Colors.grey,
           ),
-          // fixedColor: Colors.white,
           items: _navBarsItems(),
           currentIndex: _selectedIndex,
-          selectedItemColor: AppColors.secondary_color,
+          selectedItemColor: AppColors.app_primary_color,
           unselectedItemColor: Colors.grey,
           onTap: _onItemTapped,
           showSelectedLabels: true,
@@ -508,19 +306,122 @@ class _NewDashBoardState extends State<NewDashBoard> {
       ),
     );
   }
-}
 
-class DotIndicator extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 6,
-      height: 6,
-      decoration: BoxDecoration(
-        color: AppColors.secondary_color,
-        shape: BoxShape.circle,
+  void showCustomToast(BuildContext context, String message) {
+    final overlay = Overlay.of(context);
+    final overlayEntry = OverlayEntry(
+      builder: (context) => Positioned(
+        bottom: 40,
+        left: 0,
+        right: 0,
+        child: Align(
+          alignment: Alignment.center,
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              margin: const EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: Colors.black87,
+                borderRadius: BorderRadius.circular(25),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.asset('assets/chennai_pg.png',
+                          height: 20, width: 20)),
+                  const SizedBox(width: 8),
+                  Text(
+                    message,
+                    style: const TextStyle(color: Colors.white, fontSize: 16),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
-      margin: const EdgeInsets.only(top: 2),
     );
+
+    overlay.insert(overlayEntry);
+    Future.delayed(const Duration(seconds: 2), () {
+      overlayEntry.remove();
+    });
   }
 }
+
+/*
+      onWillPop: () async {
+        if (_selectedIndex != 0) {
+          setState(() {
+            _selectedIndex = 0;
+          });
+          _pageController.jumpToPage(0);
+          return false;
+        }
+
+        if (_backButtonPressedCount == 1) {
+          showDialog(
+            context: context,
+            barrierDismissible: true,
+            builder: (BuildContext context) {
+              return AlertDialog(
+                surfaceTintColor: Colors.white,
+                backgroundColor: Colors.white,
+                title: const Center(child: Text('Confirm Exit')),
+                content: const Text('Are you sure you want to exit the app?'),
+                actions: <Widget>[
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      CustomButtons1(
+                        title: "Stay",
+                        buttonTypeOutline: false,
+                        borderPriColor: false,
+                        onPress: () {
+                          _backButtonPressedCount = 0;
+                          Navigator.of(context).pop(false);
+                        },
+                        buttonfullwidth: false,
+                      ),
+                      CustomButtons1(
+                        title: "Exit",
+                        buttonTypeOutline: true,
+                        borderPriColor: true,
+                        onPress: () {
+                          exit(0);
+                        },
+                        buttonfullwidth: false,
+                      ),
+                    ],
+                  ),
+                ],
+              );
+            },
+          ).then((_) {
+            _backButtonPressedCount = 0;
+          });
+
+          return false;
+        } else {
+          _backButtonPressedCount++;
+          Fluttertoast.showToast(
+              msg: "Press back again to exit",
+              toastLength: Toast.LENGTH_SHORT,
+              gravity: ToastGravity.BOTTOM,
+              timeInSecForIosWeb: 1,
+              backgroundColor: Colors.black,
+              textColor: Colors.white,
+              fontSize: 16.0);
+
+          Future.delayed(const Duration(seconds: 2), () {
+            _backButtonPressedCount = 0;
+          });
+
+          return false;
+        }
+      },
+ */

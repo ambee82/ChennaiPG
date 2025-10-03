@@ -28,19 +28,14 @@ class AppImages {
   final String age = "assets/icons/age.png";
   final String anything = "assets/icons/Anything.png";
 
-
   //Payment CArd Icons
   final String rupee = "assets/icons/rupee.png";
   final String checked = "assets/icons/checked.png";
   final String coin = "assets/icons/coin.png";
 
-
-
 //decoration
   final String decoreright = "assets/decorationImage/bottom_left_decor.png";
   final String decoreleft = "assets/decorationImage/top_right_decor.png";
-
-
 
 //Property Details
   final String back = "assets/svg/back.svg";
@@ -62,9 +57,6 @@ class AppImages {
   final String waterdrop = 'assets/svg/water-drop.svg';
   final String supermarket = 'assets/svg/super-market.svg';
   final String years = 'assets/svg/years.svg';
-  final String dp = 'assets/svg/dp.svg';
   final String girl1 = 'assets/svg/imagegirl1.svg';
   final String girl2 = 'assets/svg/imagegirl2.svg';
-
-
 }

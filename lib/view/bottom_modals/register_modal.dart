@@ -19,6 +19,7 @@ import 'package:who_we/viewmodal/register_view_modal.dart';
 class RegisterBottomModal extends StatefulWidget {
   final VoidCallback onSubmitPressed;
   final RegisterViewModel viewModal;
+
   RegisterBottomModal(
       {super.key, required this.onSubmitPressed, required this.viewModal});
 
@@ -162,7 +163,7 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
                                     child: Image.asset(
                                         'assets/updatedIcons/Whowe_curvededge.png'),
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 6,
                                   ),
                                   Image.asset(
@@ -182,7 +183,7 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
                       child: Center(
                         child: Row(
                           children: [
-                            SizedBox(
+                            const SizedBox(
                               width: 80,
                             ),
                             Text(
@@ -191,7 +192,7 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
                                   fontSize: 22.0,
                                   color: AppColors.primary_color),
                             ),
-                            SizedBox(
+                            const SizedBox(
                               width: 2,
                             ),
                             DefaultTextStyle(
@@ -397,7 +398,7 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
 
                     const SizedBox(height: 18),
                     widget.viewModal.isLoading
-                        ? CircularProgressIndicator()
+                        ? const CircularProgressIndicator()
                         : CustomButtons(
                             title: 'REGISTER',
                             buttonTypeOutline: false,
@@ -470,11 +471,11 @@ class _RegisterBottomModalState extends State<RegisterBottomModal> {
     } else if (!_agreeNote) {
       SnackBarUtils.showErrorSnackBar(context, "Please accept the note");
       return;
-    } 
+    }
     // else if (_selectedID == 0) {
     //   SnackBarUtils.showErrorSnackBar(context, "Please select the Id proof");
     //   return;
-    // } 
+    // }
     else
       await widget.viewModal
           .register(
@@ -526,59 +527,68 @@ class _GovernmentIdDropdownState extends State<GovernmentIdDropdown> {
     _loadGovernmentProofs();
   }
 
- Future<void> _loadGovernmentProofs() async {
-  // Simulating API call to fetch government proofs
-  await Future.delayed(Duration(seconds: 1));
-  SharedPreferences prefs = await SharedPreferences.getInstance();
-  String? jsonString = await prefs.getString('govermentProofTypes');
-  if (jsonString != null) {
-    List<dynamic> governmentProofTypeMaps = jsonDecode(jsonString);
-    List<GovernmentProof> proofs = governmentProofTypeMaps
-        .map((item) => GovernmentProof.fromJson(item))
-        .toList();
+  Future<void> _loadGovernmentProofs() async {
+    // Simulating API call to fetch government proofs
+    await Future.delayed(const Duration(seconds: 1));
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    String? jsonString = await prefs.getString('govermentProofTypes');
+    if (jsonString != null) {
+      List<dynamic> governmentProofTypeMaps = jsonDecode(jsonString);
+      List<GovernmentProof> proofs = governmentProofTypeMaps
+          .map((item) => GovernmentProof.fromJson(item))
+          .toList();
 
-    // Remove the "Select ID proof" item (based on name or ID)
-    proofs.removeWhere((item) => item.name == 'Select ID Type');
+      // Remove the "Select ID proof" item (based on name or ID)
+      proofs.removeWhere((item) => item.name == 'Select ID Type');
 
-    setState(() {
-      _governmentProofs = proofs;
-      _selectedGovernmentProofId = widget.selectedId ?? 
-          (_governmentProofs!.isNotEmpty ? _governmentProofs!.first.id : null);
-    });
+      setState(() {
+        _governmentProofs = proofs;
+        _selectedGovernmentProofId = widget.selectedId ??
+            (_governmentProofs!.isNotEmpty
+                ? _governmentProofs!.first.id
+                : null);
+      });
+    }
   }
-}
-
 
   @override
   Widget build(BuildContext context) {
     return Container(
       child: _governmentProofs == null
-          ? CircularProgressIndicator() // Show loading indicator
+          ? const CircularProgressIndicator(
+              color: AppColors.app_primary_color,
+            ) // Show loading indicator
           : Theme(
               data: ThemeData(
-                  visualDensity: VisualDensity(vertical: -4, horizontal: -4)),
+                  visualDensity:
+                      const VisualDensity(vertical: -4, horizontal: -4)),
               child: DropdownButtonFormField<int>(
                 style: GoogleFonts.nunito(
                     fontSize: 15,
                     fontWeight: FontWeight.w500,
                     color: Colors.black),
                 decoration: InputDecoration(
-                    filled: true,
-                    fillColor: widget.fillcolor ??
-                        AppColors.textfield_color.withOpacity(0.2),
-                   border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  enabledBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF)),
-  ),
-  focusedBorder: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(5),
-    borderSide: const BorderSide(color: Color(0XFFC7D5FF), width: 2),
-  ),),
-                isExpanded: true, // Set to true for full width
+                  filled: true,
+                  fillColor: widget.fillcolor ??
+                      AppColors.textfield_color.withOpacity(0.2),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide:
+                        const BorderSide(color: AppColors.app_primary_color),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide:
+                        const BorderSide(color: AppColors.app_primary_color),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(5),
+                    borderSide: const BorderSide(
+                        color: AppColors.app_primary_color, width: 2),
+                  ),
+                ),
+                isExpanded: true,
+                // Set to true for full width
                 value: _selectedGovernmentProofId,
                 items: _governmentProofs!.map((governmentProof) {
                   governmentID = governmentProof.name;

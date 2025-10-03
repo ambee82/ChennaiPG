@@ -146,18 +146,17 @@ class Data {
 }
 
 class Category {
-  Category({
-    required this.id,
-    required this.starRating,
-    required this.category,
-    required this.subcategories,
-    required this.title
-  });
+  Category(
+      {required this.id,
+      required this.starRating,
+      required this.category,
+      required this.subcategories,
+      required this.title});
 
   final int? id;
   final int? starRating;
   final String? category;
-   final String? title;
+  final String? title;
   final List<Subcategory> subcategories;
 
   factory Category.fromJson(Map<String, dynamic> json) {
@@ -534,25 +533,23 @@ class Verification {
 }
 
 class Quater {
-    Quater({
-        required this.quarter,
+  Quater(
+      {required this.quarter,
       //  required this.rating,
-        required this.allowForRating,
-        required this.date
-    });
+      required this.allowForRating,
+      required this.date});
 
-    final int? quarter;
-    //final int? rating;
-    final bool? allowForRating;
-    final String date;
+  final int? quarter;
+  //final int? rating;
+  final bool? allowForRating;
+  final String date;
 
-    factory Quater.fromJson(Map<String, dynamic> json){ 
-        return Quater(
-            quarter: json["quarter"],
-          //  rating: json["rating"],
-            allowForRating: json["allow_for_rating"],
-            date: json["date"] ?? "",
-        );
-    }
-
+  factory Quater.fromJson(Map<String, dynamic> json) {
+    return Quater(
+      quarter: json["quarter"],
+      //  rating: json["rating"],
+      allowForRating: json["allow_for_rating"],
+      date: json["date"] ?? "",
+    );
+  }
 }

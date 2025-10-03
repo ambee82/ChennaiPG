@@ -23,15 +23,12 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/buttonUtils.dart';
-import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/newEnrollmentContainer.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
-import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/postRatings.dart';
-import 'package:who_we/view/acceptanceCode.dart';
 import 'package:who_we/view/bottom_modals/submittedModel.dart';
 import 'package:who_we/view/chat_screen/user_chat_conversation.dart'
     show ChatConversationScreen;
@@ -48,6 +45,7 @@ class MyEnrollments extends StatefulWidget {
   final int homeFilterIndex;
   final bool isBottomMenu;
   final VoidCallback? onDashBoardBack;
+
   const MyEnrollments(
       {super.key,
       required this.currentindex,
@@ -63,7 +61,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
     with TickerProviderStateMixin {
   bool? isLogggedin = false;
 
-  static int currentindex = 1;
+  static int currentindex = 3;
   late int homeFilterIndex;
   late int commercialFilterIndex;
   late int pgFilterIndex;
@@ -122,14 +120,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
       Get.to(
         LoginSignup(onBackPressed: () {
           Get.off(
-            NewDashBoard(
+            const NewDashBoard(
               isRegistered: false,
               isTenant: false,
               isOwner: false,
             ),
             transition: Transition
                 .rightToLeft, // Choose from various transition options
-            duration: Duration(milliseconds: 500),
+            duration: const Duration(milliseconds: 500),
           );
           // Navigator.pushReplacement(
           //   context,
@@ -144,7 +142,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
         }),
         transition:
             Transition.rightToLeft, // Choose from various transition options
-        duration: Duration(milliseconds: 500),
+        duration: const Duration(milliseconds: 500),
       );
       // Navigator.push(
       //     context,
@@ -292,12 +290,12 @@ class _MyEnrollmentsState extends State<MyEnrollments>
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
         children: [
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Image.asset(
             'assets/sampleUse/No_Enrollment_Found_Image_web.png',
             height: 200,
           ),
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Center(
             child: Text(
               "No properties enrolled yet.",
@@ -323,10 +321,11 @@ class _MyEnrollmentsState extends State<MyEnrollments>
         onDashBoardBack: widget.onDashBoardBack,
       ),
       body: _isLoading // Show loader if data is still being fetched
-          ? CustomLoader()
+          ? const CustomLoader()
           : SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -340,37 +339,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                               fontSize: 20.px,
                               color: Colors.black,
                             )),
-                        // GestureDetector(
-                        //   onTap: () {
-                        //     // Show dropdown menu for filter options
-                        //     // showFilterDropdown(context);
-                        //     filterDialog(context);
-                        //   },
-                        //   child: Icon(Icons.filter_list),
-                        // )
-                      ],
-                    ),
-                    SizedBox(height: 10),
-                    Row(
-                      children: [
-                        TabBarUtils(
-                          onTabSelected: (int index) {
-                            setState(() {
-                              currentindex = index;
-                            });
-                          },
-                          title_01: "Home",
-                          title_02: "Commercial",
-                          title_03: "PG",
-                          currentIndex: currentindex,
-                        ),
+
                         GestureDetector(
                           onTap: () {
                             // filterDialog(context);
                             showTopRightFilterDialog(context);
                           },
                           child: Container(
-                            padding: EdgeInsets.all(5),
+                            padding: const EdgeInsets.all(5),
                             //width: 50,
                             height: ScreenUtils.calculateHeightPercentage(
                                 context, 338),
@@ -392,21 +368,29 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                             ),
                           ),
                         ),
+                        // GestureDetector(
+                        //   onTap: () {
+                        //     // Show dropdown menu for filter options
+                        //     // showFilterDropdown(context);
+                        //     filterDialog(context);
+                        //   },
+                        //   child: Icon(Icons.filter_list),
+                        // )
                       ],
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     FutureBuilder(
                         future: enrollmentFuture,
                         builder: (context, snapshot) {
                           if (snapshot.connectionState ==
                               ConnectionState.waiting) {
                             return Container(
-                              margin: EdgeInsets.symmetric(vertical: 120),
+                              margin: const EdgeInsets.symmetric(vertical: 120),
                               child: Center(
                                 child: ClipRRect(
                                   borderRadius: BorderRadius.circular(12.0),
                                   child: Image.asset(
-                                    'assets/hovee app logo.png',
+                                    'assets/chennai_pg.png',
                                     height: 70,
                                   ),
                                 ),
@@ -421,7 +405,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                 child: Text('Error: ${snapshot.error}'));
                           } else if (!snapshot.hasData ||
                               snapshot.data == null) {
-                            return Center(child: Text(''));
+                            return const Center(child: Text(''));
                           }
                           print("ptinty errkmrg");
                           final homeVerificationList =
@@ -459,11 +443,11 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                           }
                           print("ptin123456ty 2md");
                           return ListView.separated(
-                            physics:
-                                NeverScrollableScrollPhysics(), // Prevent inner scrolling
+                            physics: const NeverScrollableScrollPhysics(),
+                            // Prevent inner scrolling
                             shrinkWrap: true,
                             separatorBuilder: (context, index) =>
-                                SizedBox(height: 10),
+                                const SizedBox(height: 10),
                             itemCount: currentList.length,
                             itemBuilder: (context, index) {
                               var enrollmentItem = currentList[index];
@@ -508,10 +492,10 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       ],
                                                     ),
                                                     content: Container(
-                                                      padding:
-                                                          EdgeInsets.symmetric(
-                                                              horizontal: 12,
-                                                              vertical: 16),
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: 12,
+                                                          vertical: 16),
                                                       decoration: BoxDecoration(
                                                         borderRadius:
                                                             BorderRadius
@@ -584,7 +568,8 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             },
                                             onSubmitAcceptancecode: () async {
                                               if (enrollmentItem
-                                                  .allowEnrollment == true) {
+                                                      .allowEnrollment ==
+                                                  true) {
                                                 final parentContext =
                                                     Navigator.of(context,
                                                             rootNavigator: true)
@@ -619,7 +604,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                       ),
                                                       builder: (BuildContext
                                                           context) {
-                                                        return EnrollSuccessPopUp(
+                                                        return const EnrollSuccessPopUp(
                                                           userType: 1,
                                                         );
                                                       });
@@ -637,15 +622,16 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                         Colors.transparent,
                                                     builder: (context) {
                                                       return Container(
-                                                        padding: EdgeInsets
-                                                            .symmetric(
+                                                        padding:
+                                                            const EdgeInsets
+                                                                .symmetric(
                                                           vertical: 20,
                                                           horizontal: 20,
                                                         ),
                                                         width: double.infinity,
                                                         height: 240,
                                                         decoration:
-                                                            BoxDecoration(
+                                                            const BoxDecoration(
                                                           color: Colors.white,
                                                         ),
                                                         child: Column(
@@ -656,7 +642,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                                   AppTextStyles
                                                                       .heading16,
                                                             ),
-                                                            SizedBox(
+                                                            const SizedBox(
                                                               height: 20,
                                                             ),
                                                             Container(
@@ -702,7 +688,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                                       ),
                                                                     ),
                                                                   ),
-                                                                  SizedBox(
+                                                                  const SizedBox(
                                                                     height: 12,
                                                                   ),
                                                                   Expanded(
@@ -744,7 +730,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                 showDeleteConfirmationDialog(
                                                   context: context,
                                                   title: 'Action Not Allowed',
-                                                  content: enrollmentItem!
+                                                  content: enrollmentItem
                                                       .allowEnrollmentReason!,
                                                   // onDelete: () async {
                                                   //    Navigator.of(context).pop();
@@ -921,64 +907,72 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                               //     });
                                             },
                                             onReject: () {
-                                              enrollmentItem
-                                                  .allowEnrollment == true?
-                                              showModalBottomSheet(
-                                                  // useRootNavigator: true,
-                                                  barrierColor: Colors.black
-                                                      .withOpacity(0.8),
-                                                  context: context,
-                                                  isScrollControlled: true,
-                                                  shape:
-                                                      const RoundedRectangleBorder(
-                                                    borderRadius:
-                                                        BorderRadius.vertical(
-                                                            top: Radius.circular(
-                                                                0.0)), // Set border radius
-                                                  ),
-                                                  builder:
-                                                      (BuildContext context) {
-                                                    return RejectConfirmationModal(
-                                                        onReject: () async {
-                                                      String? reason =
-                                                          await _showRejectionReasonDialog(
-                                                        context,
-                                                        1,
-                                                        enrollmentItem.id!,
-                                                      );
-
-                                                      if (reason != null &&
-                                                          reason.isNotEmpty) {
-                                                        onRejection(
+                                              enrollmentItem.allowEnrollment ==
+                                                      true
+                                                  ? showModalBottomSheet(
+                                                      // useRootNavigator: true,
+                                                      barrierColor: Colors.black
+                                                          .withOpacity(0.8),
+                                                      context: context,
+                                                      isScrollControlled: true,
+                                                      shape:
+                                                          const RoundedRectangleBorder(
+                                                        borderRadius:
+                                                            BorderRadius.vertical(
+                                                                top: Radius
+                                                                    .circular(
+                                                                        0.0)), // Set border radius
+                                                      ),
+                                                      builder: (BuildContext
+                                                          context) {
+                                                        return RejectConfirmationModal(
+                                                            onReject: () async {
+                                                          String? reason =
+                                                              await _showRejectionReasonDialog(
+                                                            context,
                                                             1,
                                                             enrollmentItem.id!,
-                                                            reason);
-                                                      }
-                                                    }, onRejectPermanently:
-                                                            () async {
-                                                      String? reason =
-                                                          await _showRejectionReasonDialog(
-                                                        context,
-                                                        3,
-                                                        enrollmentItem.id!,
-                                                      );
-                                                      if (reason != null &&
-                                                          reason.isNotEmpty) {
-                                                        onRejection(
-                                                            2,
+                                                          );
+
+                                                          if (reason != null &&
+                                                              reason
+                                                                  .isNotEmpty) {
+                                                            onRejection(
+                                                                1,
+                                                                enrollmentItem
+                                                                    .id!,
+                                                                reason);
+                                                          }
+                                                        }, onRejectPermanently:
+                                                                () async {
+                                                          String? reason =
+                                                              await _showRejectionReasonDialog(
+                                                            context,
+                                                            3,
                                                             enrollmentItem.id!,
-                                                            reason);
-                                                      }
-                                                    });
-                                                  }) :         showDeleteConfirmationDialog(
-                                                  context: context,
-                                                  title: 'Action Not Allowed',
-                                                  content: enrollmentItem!
-                                                      .allowEnrollmentReason!,
-                                                  // onDelete: () async {
-                                                  //    Navigator.of(context).pop();
-                                                  // },
-                                                );;
+                                                          );
+                                                          if (reason != null &&
+                                                              reason
+                                                                  .isNotEmpty) {
+                                                            onRejection(
+                                                                2,
+                                                                enrollmentItem
+                                                                    .id!,
+                                                                reason);
+                                                          }
+                                                        });
+                                                      })
+                                                  : showDeleteConfirmationDialog(
+                                                      context: context,
+                                                      title:
+                                                          'Action Not Allowed',
+                                                      content: enrollmentItem
+                                                          .allowEnrollmentReason!,
+                                                      // onDelete: () async {
+                                                      //    Navigator.of(context).pop();
+                                                      // },
+                                                    );
+                                              ;
                                             },
                                             onResubmitEnrollment: () {
                                               DateTime startdate =
@@ -1063,14 +1057,13 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                               .showErrorSnackBar(
                                                                   context,
                                                                   "Please select the ");
-                                                        } 
-                                                          else if(_rejectReason.text.isEmpty){
-                                                      SnackBarUtils
-                                                          .showErrorSnackBar(
-                                                              context,
-                                                              "Enter the reason for Query");
-                                                    }
-                                                        else {
+                                                        } else if (_rejectReason
+                                                            .text.isEmpty) {
+                                                          SnackBarUtils
+                                                              .showErrorSnackBar(
+                                                                  context,
+                                                                  "Enter the reason for Query");
+                                                        } else {
                                                           postEnrollment(
                                                               context,
                                                               _startDate.text,
@@ -1211,41 +1204,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                       PostRatings(
                                         propertyImage: enrollmentItem
                                             .property!.media[0].filePath!,
-                                        propertyType: enrollmentItem
-                                            .property!.propertyType!.type!,
-                                        shortName:
-                                            enrollmentItem.property!.shortName!,
-                                        area: enrollmentItem
-                                            .property!.location!.street!,
-                                        city: enrollmentItem
-                                            .property!.location!.city!,
-                                        enrollmentId: enrollmentItem.id!,
+                                        verificationId: enrollmentItem.verification?.id ?? 0,
                                         userType: 1,
-                                        enrollData: enrollmentItem,
-                                        size:
-                                            enrollmentItem.property!.size ?? "",
                                       ),
-                                      transition: Transition
-                                          .rightToLeft, // Choose from various transition options
-                                      duration: Duration(milliseconds: 500),
+                                      transition: Transition.rightToLeft,
+                                      // Choose from various transition options
+                                      duration:
+                                          const Duration(milliseconds: 500),
                                     );
-                                    // Navigator.push(
-                                    //     context,
-                                    //     MaterialPageRoute(
-                                    //         builder: (context) => PostRatings(
-                                    //               propertyImage: enrollmentItem
-                                    //                   .property!.media[0].filePath!,
-                                    //               propertyType: enrollmentItem
-                                    //                   .property!.propertyType!.type!,
-                                    //               shortName: enrollmentItem
-                                    //                   .property!.shortName!,
-                                    //               area: enrollmentItem
-                                    //                   .property!.location!.street!,
-                                    //               city: enrollmentItem
-                                    //                   .property!.location!.city!,
-                                    //               enrollmentId: enrollmentItem.id!,
-                                    //               userType: 1,
-                                    //             )));
                                   },
                                   onResendEnrollment: () async {
                                     await WebService.resendEnrollmentTenant(
@@ -1294,7 +1260,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                               ), // Set border radius
                                             ),
                                             builder: (BuildContext context) {
-                                              return EnrollSuccessPopUp(
+                                              return const EnrollSuccessPopUp(
                                                 userType: 1,
                                               );
                                             });
@@ -1309,13 +1275,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                           backgroundColor: Colors.transparent,
                                           builder: (context) {
                                             return Container(
-                                              padding: EdgeInsets.symmetric(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
                                                 vertical: 20,
                                                 horizontal: 20,
                                               ),
                                               width: double.infinity,
                                               height: 240,
-                                              decoration: BoxDecoration(
+                                              decoration: const BoxDecoration(
                                                 color: Colors.white,
                                               ),
                                               child: Column(
@@ -1325,7 +1292,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                     style:
                                                         AppTextStyles.heading16,
                                                   ),
-                                                  SizedBox(
+                                                  const SizedBox(
                                                     height: 20,
                                                   ),
                                                   Container(
@@ -1373,7 +1340,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                             ),
                                                           ),
                                                         ),
-                                                        SizedBox(
+                                                        const SizedBox(
                                                           height: 12,
                                                         ),
                                                         Expanded(
@@ -1619,7 +1586,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                             ],
                                           ),
                                           content: Container(
-                                            padding: EdgeInsets.symmetric(
+                                            padding: const EdgeInsets.symmetric(
                                                 horizontal: 12, vertical: 16),
                                             decoration: BoxDecoration(
                                               borderRadius:
@@ -1656,31 +1623,29 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                     );
                                   },
                                   onReject: () async {
-                                    if(enrollmentItem.allowEnrollment == true){
-                                      
-                                    
-                                    String? reason =
-                                        await _showRejectionReasonDialog(
-                                      context,
-                                      1,
-                                      enrollmentItem.id!,
-                                    );
-                                    print("reason==========>${reason}");
-                                    if (reason != null && reason.isNotEmpty) {
-                                      onRejection(
-                                          1, enrollmentItem.id!, reason);
-                                    }
-                                    }
-                                    else{
-                                               showDeleteConfirmationDialog(
-                                                  context: context,
-                                                  title: 'Action Not Allowed',
-                                                  content: enrollmentItem!
-                                                      .allowEnrollmentReason!,
-                                                  // onDelete: () async {
-                                                  //    Navigator.of(context).pop();
-                                                  // },
-                                                );
+                                    if (enrollmentItem.allowEnrollment ==
+                                        true) {
+                                      String? reason =
+                                          await _showRejectionReasonDialog(
+                                        context,
+                                        1,
+                                        enrollmentItem.id!,
+                                      );
+                                      print("reason==========>${reason}");
+                                      if (reason != null && reason.isNotEmpty) {
+                                        onRejection(
+                                            1, enrollmentItem.id!, reason);
+                                      }
+                                    } else {
+                                      showDeleteConfirmationDialog(
+                                        context: context,
+                                        title: 'Action Not Allowed',
+                                        content: enrollmentItem
+                                            .allowEnrollmentReason!,
+                                        // onDelete: () async {
+                                        //    Navigator.of(context).pop();
+                                        // },
+                                      );
                                     }
                                     // showModalBottomSheet(
                                     //     // useRootNavigator: true,
@@ -1789,14 +1754,12 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                                 SnackBarUtils.showErrorSnackBar(
                                                     context,
                                                     "Please choose the Room type");
-                                              } 
-                                                else if(_rejectReason.text.isEmpty){
-                                                      SnackBarUtils
-                                                          .showErrorSnackBar(
-                                                              context,
-                                                              "Enter the reason for Query");
-                                                    }
-                                              else {
+                                              } else if (_rejectReason
+                                                  .text.isEmpty) {
+                                                SnackBarUtils.showErrorSnackBar(
+                                                    context,
+                                                    "Enter the reason for Query");
+                                              } else {
                                                 await postEnrollment(
                                                     context,
                                                     _startDate.text,
@@ -2070,7 +2033,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                 width: MediaQuery.of(context).size.width * 0.53,
                 height: 270,
                 decoration: BoxDecoration(
-                  color: Color(0XFFEEF1FF),
+                  color: const Color(0XFFEEF1FF),
                   borderRadius: BorderRadius.circular(7),
                 ),
                 child: StatefulBuilder(
@@ -2098,7 +2061,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                                       width: 24,
                                     ),
                                   if (options[index]['icon'] != '')
-                                    SizedBox(width: 10),
+                                    const SizedBox(width: 10),
                                   Text(options[index]['title'],
                                       style: GoogleFonts.nunito(
                                         fontWeight: FontWeight.w500,
@@ -2362,8 +2325,8 @@ class _MyEnrollmentsState extends State<MyEnrollments>
 
   Widget _buildGridOptions() {
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 10),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 15,
         crossAxisSpacing: 10,
@@ -2377,7 +2340,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
             onFilterTapped(index);
           },
           child: Container(
-            padding: EdgeInsets.symmetric(
+            padding: const EdgeInsets.symmetric(
               vertical: 8,
             ),
             decoration: BoxDecoration(
@@ -2433,7 +2396,7 @@ class _MyEnrollmentsState extends State<MyEnrollments>
                           ),
               ),
               IconButton(
-                icon: Icon(Icons.close),
+                icon: const Icon(Icons.close),
                 onPressed: () {
                   //   if(controller.text.isEmpty){
                   //   SnackBarUtils.showErrorSnackBar(context, "Please fill the reason");
@@ -2454,27 +2417,27 @@ class _MyEnrollmentsState extends State<MyEnrollments>
               //           ? "Ask your question here..."
               //           : "Enter your reason"),
               // ),
-                                            TextFormField(
-                                        controller: dialogController,
-                                        textInputAction: TextInputAction.done,
-                                        maxLines: 3,
-                                        inputFormatters: [
-                                           FilteringTextInputFormatter.allow(
-    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
-  ),
-                                        ],
-                                        decoration: InputDecoration(
-                                          fillColor: Colors.white,
-                                          filled: true,
-                                            hintText: type == 1
-                        ? "Ask your question here..."
-                        : "Enter your reason",
-                                           border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(7),
-                          ),
-                                        ),
-                                      ),
-              SizedBox(
+              TextFormField(
+                controller: dialogController,
+                textInputAction: TextInputAction.done,
+                maxLines: 3,
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(
+                    RegExp(r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
+                  ),
+                ],
+                decoration: InputDecoration(
+                  fillColor: Colors.white,
+                  filled: true,
+                  hintText: type == 1
+                      ? "Ask your question here..."
+                      : "Enter your reason",
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                ),
+              ),
+              const SizedBox(
                 height: 10,
               ),
               if (type != 1 && type != 2)
@@ -2516,19 +2479,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
           .then((value) {
         if (value == 200) {
           enrollmentFuture = getEnrollmentLists(2, currentindex);
-           showModalBottomSheet(
-                                                                    enableDrag:
-                                                                        false,
-                                                                    context:
-                                                                        context,
-                                                                    builder:
-                                                                        (context) =>
-                                                                            SubmittedModel(
-                                                                      type: 3,
-                                                                      tabIndex:
-                                                                          0,
-                                                                    ),
-                                                                  );
+          showModalBottomSheet(
+            enableDrag: false,
+            context: context,
+            builder: (context) => const SubmittedModel(
+              type: 3,
+              tabIndex: 0,
+            ),
+          );
         }
       });
     else
@@ -2574,13 +2532,14 @@ class _MyEnrollmentsState extends State<MyEnrollments>
 class RejectConfirmationModal extends StatelessWidget {
   final VoidCallback onReject;
   final VoidCallback onRejectPermanently;
+
   const RejectConfirmationModal(
       {super.key, required this.onReject, required this.onRejectPermanently});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       color: Colors.white,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -2593,7 +2552,7 @@ class RejectConfirmationModal extends StatelessWidget {
                 color: Colors.grey.shade400,
                 borderRadius: BorderRadius.circular(12)),
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Text(
@@ -2601,7 +2560,7 @@ class RejectConfirmationModal extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTextStyles.heading18,
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Padding(
@@ -2616,7 +2575,8 @@ class RejectConfirmationModal extends StatelessWidget {
                   },
                   child: Container(
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         color: AppColors.secondary_color,
@@ -2642,7 +2602,8 @@ class RejectConfirmationModal extends StatelessWidget {
                   child: Container(
                     // height: 70,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(8),
@@ -2666,10 +2627,7 @@ class RejectConfirmationModal extends StatelessWidget {
       ),
     );
   }
-
-  
 }
-
 
 class SubmittedModel extends StatefulWidget {
   final int type;
@@ -2701,7 +2659,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 5.59,
             ),
             Container(
@@ -2709,10 +2667,10 @@ class _SubmittedModelState extends State<SubmittedModel> {
               height: 10,
               decoration: BoxDecoration(
                   color: AppColors.textfield_color,
-                  border: Border(),
+                  border: const Border(),
                   borderRadius: BorderRadius.circular(25)),
             ),
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
             Image.asset(
@@ -2720,17 +2678,17 @@ class _SubmittedModelState extends State<SubmittedModel> {
               height: 200,
               width: 200,
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Text(
                 widget.type == 0
                     ? 'Tenancy Request Accepted'
                     : widget.type == 1
-                    ?'Tenancy Request Rejected.'
-                    : 'Query Sent Successfully',
+                        ? 'Tenancy Request Rejected.'
+                        : 'Query Sent Successfully',
                 style: AppTextStyles.submissionMessage),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Row(
@@ -2747,14 +2705,14 @@ class _SubmittedModelState extends State<SubmittedModel> {
                       widget.type == 0
                           ? "You’ve successfully accepted the tenant’s request. Their phone number is now visible to you, and your contact details have been shared with them as well."
                           : widget.type == 1
-                          ?"Check 'My Verifications' to manage pending verifications."
-                          :"Your message has been shared with the other party. You’ll be notified when they respond.",
+                              ? "Check 'My Verifications' to manage pending verifications."
+                              : "Your message has been shared with the other party. You’ll be notified when they respond.",
                       textAlign: TextAlign.center,
                       style: AppTextStyles.paragraph14Black),
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             CustomButtons(
@@ -2765,7 +2723,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                   Navigator.pop(context);
                 },
                 buttonfullwidth: false),
-            SizedBox(
+            const SizedBox(
               height: 25,
             ),
           ],

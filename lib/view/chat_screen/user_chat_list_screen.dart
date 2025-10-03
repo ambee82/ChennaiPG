@@ -405,75 +405,76 @@ class _ChatListScreenState extends State<ChatListScreen> {
   // }
 
   Stream<List<Map<String, dynamic>>> _getChatsStream() {
-  return FirebaseFirestore.instance
-      .collection('userchats')
-      .where('ownerWowId', isEqualTo: widget.myWowId)
-      .snapshots()
-      .asyncMap((ownerSnapshot) async {
-    List<Map<String, dynamic>> chats = [];
-
-    // Fetch tenant chats
-    QuerySnapshot tenantSnapshot = await FirebaseFirestore.instance
+    return FirebaseFirestore.instance
         .collection('userchats')
-        .where('tenantWowId', isEqualTo: widget.myWowId)
-        .get();
+        .where('ownerWowId', isEqualTo: widget.myWowId)
+        .snapshots()
+        .asyncMap((ownerSnapshot) async {
+      List<Map<String, dynamic>> chats = [];
 
-    // Combine owner and tenant chats
-    Set<String> uniqueChatIds = {};
-    for (var doc in ownerSnapshot.docs) {
-      uniqueChatIds.add(doc.id);
-    }
-    for (var doc in tenantSnapshot.docs) {
-      uniqueChatIds.add(doc.id);
-    }
-
-    // Fetch chat data and unread counts
-    for (var chatId in uniqueChatIds) {
-      DocumentSnapshot chatDoc = await FirebaseFirestore.instance
+      // Fetch tenant chats
+      QuerySnapshot tenantSnapshot = await FirebaseFirestore.instance
           .collection('userchats')
-          .doc(chatId)
+          .where('tenantWowId', isEqualTo: widget.myWowId)
           .get();
-      if (chatDoc.exists) {
-        Map<String, dynamic> chatData = chatDoc.data() as Map<String, dynamic>;
 
-        // Fetch unread count with a stream to react to changes
-        QuerySnapshot unreadMessages = await FirebaseFirestore.instance
-            .collection('messages')
-            .where('chatId', isEqualTo: chatId)
-            .where('receiverWowId', isEqualTo: widget.myWowId)
-            .where('read', isEqualTo: false)
-            .get();
-        print('Unread count for chat $chatId: ${unreadMessages.docs.length}');
-        chatData['unreadCount'] = unreadMessages.docs.length;
-
-        // Fetch last message timestamp for sorting
-        QuerySnapshot lastMessage = await FirebaseFirestore.instance
-            .collection('messages')
-            .where('chatId', isEqualTo: chatId)
-            .orderBy('timestamp', descending: true)
-            .limit(1)
-            .get();
-        if (lastMessage.docs.isNotEmpty) {
-          chatData['lastMessageTimestamp'] =
-              lastMessage.docs.first['timestamp'];
-        }
-        chats.add(chatData);
+      // Combine owner and tenant chats
+      Set<String> uniqueChatIds = {};
+      for (var doc in ownerSnapshot.docs) {
+        uniqueChatIds.add(doc.id);
       }
-    }
+      for (var doc in tenantSnapshot.docs) {
+        uniqueChatIds.add(doc.id);
+      }
 
-    // Sort chats by last message timestamp (most recent first)
-    chats.sort((a, b) {
-      Timestamp? aTime = a['lastMessageTimestamp'];
-      Timestamp? bTime = b['lastMessageTimestamp'];
-      if (aTime == null && bTime == null) return 0;
-      if (aTime == null) return 1;
-      if (bTime == null) return -1;
-      return bTime.compareTo(aTime);
+      // Fetch chat data and unread counts
+      for (var chatId in uniqueChatIds) {
+        DocumentSnapshot chatDoc = await FirebaseFirestore.instance
+            .collection('userchats')
+            .doc(chatId)
+            .get();
+        if (chatDoc.exists) {
+          Map<String, dynamic> chatData =
+              chatDoc.data() as Map<String, dynamic>;
+
+          // Fetch unread count with a stream to react to changes
+          QuerySnapshot unreadMessages = await FirebaseFirestore.instance
+              .collection('messages')
+              .where('chatId', isEqualTo: chatId)
+              .where('receiverWowId', isEqualTo: widget.myWowId)
+              .where('read', isEqualTo: false)
+              .get();
+          print('Unread count for chat $chatId: ${unreadMessages.docs.length}');
+          chatData['unreadCount'] = unreadMessages.docs.length;
+
+          // Fetch last message timestamp for sorting
+          QuerySnapshot lastMessage = await FirebaseFirestore.instance
+              .collection('messages')
+              .where('chatId', isEqualTo: chatId)
+              .orderBy('timestamp', descending: true)
+              .limit(1)
+              .get();
+          if (lastMessage.docs.isNotEmpty) {
+            chatData['lastMessageTimestamp'] =
+                lastMessage.docs.first['timestamp'];
+          }
+          chats.add(chatData);
+        }
+      }
+
+      // Sort chats by last message timestamp (most recent first)
+      chats.sort((a, b) {
+        Timestamp? aTime = a['lastMessageTimestamp'];
+        Timestamp? bTime = b['lastMessageTimestamp'];
+        if (aTime == null && bTime == null) return 0;
+        if (aTime == null) return 1;
+        if (bTime == null) return -1;
+        return bTime.compareTo(aTime);
+      });
+
+      return chats;
     });
-
-    return chats;
-  });
-}
+  }
 
   Future<Map<String, dynamic>> _getLastMessage(String chatId) async {
     QuerySnapshot messages = await FirebaseFirestore.instance
@@ -517,7 +518,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
     } catch (e) {
       print('Error marking messages as read: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to mark messages as read')),
+        const SnackBar(content: Text('Failed to mark messages as read')),
       );
     }
   }
@@ -525,19 +526,19 @@ class _ChatListScreenState extends State<ChatListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(),
+      appBar: const CustomAppBarHeader(),
       body: StreamBuilder<List<Map<String, dynamic>>>(
         // CHANGE: Replaced FutureBuilder with StreamBuilder
         stream: _getChatsStream(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return Center(child: CustomLoader());
+            return const Center(child: CustomLoader());
           }
           if (snapshot.hasError) {
             return Center(child: Text('Error: ${snapshot.error}'));
           }
           if (!snapshot.hasData || snapshot.data!.isEmpty) {
-            return Center(child: Text('No chats found.'));
+            return const Center(child: Text('No chats found.'));
           }
 
           return Column(
@@ -551,7 +552,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                 ),
                 child: Text(
                   'My chats',
-                  textScaler: TextScaler.linear(1.4),
+                  textScaler: const TextScaler.linear(1.4),
                   style: GoogleFonts.nunito(
                       color: Colors.black, fontWeight: FontWeight.w700),
                 ),
@@ -594,7 +595,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                               backgroundColor: Colors.grey.shade300,
                               radius: 22,
                             ),
-                            title: Text('User not available'),
+                            title: const Text('User not available'),
                           );
                         }
 
@@ -623,7 +624,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                             }
                             if (messageSnapshot.hasError ||
                                 !messageSnapshot.hasData) {
-                              return ListTile(
+                              return const ListTile(
                                 title: Text('Error loading message'),
                               );
                             }
@@ -633,7 +634,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
                             if (lastMessage['messageType'] != null) {
                               if (lastMessage['messageType'] == "attachment") {
                                 lastMessageType = "attachment";
-                              } else if (lastMessage['messageType'] == "voice") {
+                              } else if (lastMessage['messageType'] ==
+                                  "voice") {
                                 lastMessageType = "audio";
                               } else if (lastMessage['messageType'] == "text") {
                                 lastMessageType =
@@ -655,17 +657,19 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                       backgroundColor: Colors.white,
                                       child: ClipOval(
                                         child: CachedNetworkImage(
-          fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
-          imageUrl:
-              user['profilePhotoUrl'] ?? "",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                                radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
-        ),
+                                          fit: BoxFit.cover,
+                                          // width: 73,
+                                          // height: 73,
+                                          imageUrl:
+                                              user['profilePhotoUrl'] ?? "",
+                                          errorWidget: (context, url, error) =>
+                                              const CircleAvatar(
+                                                  radius: 58,
+                                                  //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                                  backgroundImage: AssetImage(
+                                                          'assets/no_profile.jpg')
+                                                      as ImageProvider),
+                                        ),
                                         // CachedNetworkImage(
                                         //   imageUrl: user['profilePhotoUrl'],
                                         //   errorWidget: (context, url, error) =>
@@ -682,8 +686,8 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                     children: [
                                       if (unreadCount > 0)
                                         Container(
-                                          padding: EdgeInsets.all(6),
-                                          decoration: BoxDecoration(
+                                          padding: const EdgeInsets.all(6),
+                                          decoration: const BoxDecoration(
                                             color: AppColors.secondary_color,
                                             shape: BoxShape.circle,
                                           ),
@@ -696,7 +700,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                             ),
                                           ),
                                         ),
-                                      SizedBox(width: 8),
+                                      const SizedBox(width: 8),
                                       Text(
                                         lastMessage['timestamp'] != null
                                             ? DateFormat('hh:mm a').format(
@@ -721,7 +725,7 @@ class _ChatListScreenState extends State<ChatListScreen> {
                                     setState(() {});
                                   },
                                 ),
-                                 Divider(),
+                                const Divider(),
                               ],
                             );
                           },

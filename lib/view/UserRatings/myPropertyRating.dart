@@ -16,6 +16,7 @@ import 'package:who_we/widgets/customLoader.dart';
 
 class MyPropertyRatings extends StatefulWidget {
   final int tabs;
+
   const MyPropertyRatings({super.key, required this.tabs});
 
   @override
@@ -32,6 +33,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
   Widget? loadingWidget;
   List<Map<String, dynamic>> propertyTypes = [];
   List<Map<String, dynamic>> commercialpropertyTypes = [];
+
   @override
   void initState() {
     super.initState();
@@ -57,6 +59,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
   }
 
   List<int> activeLists = [];
+
   Future<List<Myproperty>> getProperty() async {
     setState(() {
       isLoading = true;
@@ -66,8 +69,8 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
 
     try {
       final response = await http.get(
-        Uri.parse(
-            '${WebService.baseUrl}properties'), // Make sure to adjust the endpoint according to your API
+        Uri.parse('${WebService.baseUrl}properties'),
+        // Make sure to adjust the endpoint according to your API
         headers: headers,
       );
 
@@ -115,101 +118,41 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(
+      appBar: const CustomAppBarHeader(
           // isBottomMenu: false,
           ),
       body: isLoading
-          ? CustomLoader()
+          ? const CustomLoader()
           : FutureBuilder<List<Myproperty>>(
               future: properties,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: CircularProgressIndicator());
+                  return const Center(child: CircularProgressIndicator());
                 } else if (snapshot.hasError) {
                   return Center(child: Text('Error: ${snapshot.error}'));
                 } else if (snapshot.hasData) {
-                  return DefaultTabController(
-                    length: 3,
-                    child: Column(
-                      children: [
-                        TabBar(
-                          tabs: [
-                            Tab(text: 'Home'),
-                            Tab(text: 'Commercial'),
-                            Tab(text: 'PG'),
-                          ],
-                        ),
-                        Expanded(
-                          child: TabBarView(
-                            children: [
-                              if (snapshot.data![0].home!.isNotEmpty)
-                                _buildHomeTab(
-                                  snapshot.data![0].home,
-                                )
-                              else
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 80),
-                                  child: Center(
-                                      child: Column(
-                                    children: [
-                                      Image.asset(
-                                        'assets/logo/No_Property_Found_Image_1x.png',
-                                        height: 200,
-                                      ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("No listing found")
-                                    ],
-                                  )),
+                  return Expanded(
+                    child: snapshot.data![0].payingGest!.isNotEmpty
+                        ? _buildPGTab(snapshot.data![0].payingGest)
+                        : Padding(
+                            padding: const EdgeInsets.only(top: 80),
+                            child: Center(
+                                child: Column(
+                              children: [
+                                Image.asset(
+                                  'assets/logo/No_Property_Found_Image_1x.png',
+                                  height: 200,
                                 ),
-                              if (snapshot.data![0].commercial!.isNotEmpty)
-                                _buildCommercialTab(
-                                    snapshot.data![0].commercial)
-                              else
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 80),
-                                  child: Center(
-                                      child: Column(
-                                    children: [
-                                      Image.asset(
-                                        'assets/logo/No_Property_Found_Image_1x.png',
-                                        height: 200,
-                                      ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("No listing found")
-                                    ],
-                                  )),
+                                const SizedBox(
+                                  height: 10,
                                 ),
-                              if (snapshot.data![0].payingGest!.isNotEmpty)
-                                _buildPGTab(snapshot.data![0].payingGest)
-                              else
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 80),
-                                  child: Center(
-                                      child: Column(
-                                    children: [
-                                      Image.asset(
-                                        'assets/logo/No_Property_Found_Image_1x.png',
-                                        height: 200,
-                                      ),
-                                      SizedBox(
-                                        height: 10,
-                                      ),
-                                      Text("No listing found")
-                                    ],
-                                  )),
-                                ),
-                            ],
+                                const Text("No listing found")
+                              ],
+                            )),
                           ),
-                        ),
-                      ],
-                    ),
                   );
                 } else {
-                  return Center(child: Text('No listing found'));
+                  return const Center(child: Text('No listing found'));
                 }
               },
             ),
@@ -220,7 +163,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
     List<Commercial>? commercials,
   ) {
     return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       itemBuilder: (context, index) {
         final home = commercials[index];
         String propertyType = home.propertyTypes!.type ?? "";
@@ -240,7 +183,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                       ),
                       transition: Transition
                           .rightToLeft, // Choose from various transition options
-                      duration: Duration(milliseconds: 500),
+                      duration: const Duration(milliseconds: 500),
                     );
                     // Navigator.push(
                     //     context,
@@ -275,7 +218,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
               );
       },
       separatorBuilder: (BuildContext context, int index) {
-        return SizedBox(
+        return const SizedBox(
           height: 10,
         );
       },
@@ -287,7 +230,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
     List<Home>? homes,
   ) {
     return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       itemBuilder: (context, index) {
         final home = homes[index];
         String propertyType = home.propertyTypes!.type ?? "";
@@ -307,7 +250,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                       ),
                       transition: Transition
                           .rightToLeft, // Choose from various transition options
-                      duration: Duration(milliseconds: 500),
+                      duration: const Duration(milliseconds: 500),
                     );
                     // Navigator.push(
                     //     context,
@@ -341,7 +284,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
               );
       },
       separatorBuilder: (BuildContext context, int index) {
-        return SizedBox(
+        return const SizedBox(
           height: 10,
         );
       },
@@ -353,7 +296,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
     List<PayingGest>? pg,
   ) {
     return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 15),
       itemBuilder: (context, index) {
         final pgItem = pg[index];
         String propertyType = '';
@@ -374,7 +317,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
                       ),
                       transition: Transition
                           .rightToLeft, // Choose from various transition options
-                      duration: Duration(milliseconds: 500),
+                      duration: const Duration(milliseconds: 500),
                     );
                     // Navigator.push(
                     //     context,
@@ -409,7 +352,7 @@ class _MyPropertyRatingsState extends State<MyPropertyRatings>
               );
       },
       separatorBuilder: (BuildContext context, int index) {
-        return SizedBox(
+        return const SizedBox(
           height: 10,
         );
       },

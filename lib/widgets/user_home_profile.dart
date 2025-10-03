@@ -10,6 +10,7 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:super_tooltip/super_tooltip.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/utils/app_theme.dart';
+import 'package:who_we/view/pg/submit_dialog_box.dart';
 import 'package:who_we/view/profile.dart';
 import 'package:who_we/view/subscription/paymentList.dart';
 import 'package:who_we/widgets/switchRole.dart';
@@ -372,7 +373,6 @@ import 'package:who_we/widgets/switchRole.dart';
 
 //
 
-
 class UserProfileCard extends StatefulWidget {
   final String name;
   final String wowId;
@@ -420,7 +420,7 @@ class UserProfileCard extends StatefulWidget {
 class _UserProfileCardState extends State<UserProfileCard> {
   late SuperTooltipController _controller;
 
-   bool _visible = true;
+  bool _visible = true;
   late Timer _timer;
 
   @override
@@ -454,7 +454,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
             role: widget.isTenant ? "Tenant" : "Owner",
           ),
           transition: Transition.rightToLeft,
-          duration: Duration(milliseconds: 500),
+          duration: const Duration(milliseconds: 500),
         );
       },
       child: Card(
@@ -463,21 +463,23 @@ class _UserProfileCardState extends State<UserProfileCard> {
         color: Colors.transparent,
         shadowColor: Colors.white,
         child: Container(
-          padding: EdgeInsets.all(5),
+          padding: const EdgeInsets.all(5),
           width: MediaQuery.of(context).size.width,
           decoration: BoxDecoration(
             gradient: widget.isTenant
-                ? LinearGradient(
+                ? const LinearGradient(
                     colors: [Color(0XFFFFFFFF), Color(0XFFD5DDFF)],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter)
-                : LinearGradient(
+                : const LinearGradient(
                     colors: [Color(0XFFFFFFFF), Color(0XFFFDE8CB)],
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-                color: widget.isTenant ? Color(0XFFC5D0FF) : Color(0XFFFFD8BD)),
+                color: widget.isTenant
+                    ? const Color(0XFFC5D0FF)
+                    : const Color(0XFFFFD8BD)),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -488,14 +490,15 @@ class _UserProfileCardState extends State<UserProfileCard> {
               Container(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    _buildProfileImage(),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Row(
                           children: [
-                            _buildProfileImage(),
-                            SizedBox(width: 7),
+                            const SizedBox(width: 7),
                             _buildUserInfoColumn(),
                           ],
                         ),
@@ -508,24 +511,25 @@ class _UserProfileCardState extends State<UserProfileCard> {
                                 isTenant: widget.isTenant,
                                 onTap: widget.onRoleChange,
                               ),
-                              SizedBox(width: 7),
+                              const SizedBox(width: 7),
                               GestureDetector(
                                 onTap: () {
                                   Navigator.push(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => PaymentList(
+                                          builder: (context) =>
+                                              const PaymentList(
                                                 isBottomMenu: false,
                                               )));
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: Color(0XFFC8D2FF),
+                                    color: const Color(0XFFC8D2FF),
                                     border: Border.all(
                                         color: AppColors.secondary_color),
                                     borderRadius: BorderRadius.circular(6),
                                   ),
-                                  padding: EdgeInsets.all(8),
+                                  padding: const EdgeInsets.all(8),
                                   child: Text("Manage Plan",
                                       style: GoogleFonts.nunito(
                                         fontWeight: FontWeight.w600,
@@ -542,7 +546,7 @@ class _UserProfileCardState extends State<UserProfileCard> {
                   ],
                 ),
               ),
-              _buildPlanInfoColumn(),
+              // _buildPlanInfoColumn(),
             ],
           ),
         ),
@@ -561,136 +565,137 @@ class _UserProfileCardState extends State<UserProfileCard> {
           overflow: TextOverflow.ellipsis,
           style: AppTextStyles.userName(),
         ),
-        SizedBox(height: 4),
-        widget.wowId == null || widget.wowId == ""
-          ? Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              AnimatedOpacity(
-                  opacity: _visible ? 1.0 : 0.0,
-                  duration: Duration(milliseconds: 500),
-                  child: Text(
-                    "HOV ID Pending",
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.secondary_color,
-                    ),
-                  ),
-                ),
-                SizedBox(width: 5),
-GestureDetector(
-  onTap: () {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
-          ),
-          backgroundColor: Colors.white,
-          child: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Container(
-                //   width: 54,
-                //   height: 10,
-                //   decoration: BoxDecoration(
-                //     color: AppColors.textfield_color,
-                //     borderRadius: BorderRadius.circular(25),
-                //   ),
-                // ),
-                // SizedBox(height: 20),
-                Text(
-                  'Please note',
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 20.px,
-                    color: Colors.black,
-                  ),
-                ),
-                SizedBox(height: 8),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 0),
-                  child: Text(
-                    "Complete your profile details to get your HOV ID.",
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.nunito(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 14.px,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-                SizedBox(height: 20),
-                InkWell(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                  },
-                  child: Container(
-                    width: 110,
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                    decoration: BoxDecoration(
-                      color: AppColors.secondary_color,
-                      borderRadius: BorderRadius.circular(12.0),
-                    ),
-                    child: Center(
-                      child: Text(
-                        'Got it',
-                        style: GoogleFonts.nunito(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 20.px,
-                          color: Colors.white,
-                        ),
+        const SizedBox(height: 4),
+        widget.wowId == ""
+            ? Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AnimatedOpacity(
+                    opacity: _visible ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 500),
+                    child: const Text(
+                      "HOV ID Pending",
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.secondary_color,
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  },
-  child: Icon(Icons.info, color: AppColors.secondary_color, size: 20),
-)
-
-            ],
-          )
-          :
-        RichText(
-          text: TextSpan(
-            children: [
-              TextSpan(
-                text: "ID : ",
-                style: GoogleFonts.nunito(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                  color: AppColors.primary_color,
+                  const SizedBox(width: 5),
+                  GestureDetector(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (BuildContext context) {
+                          return Dialog(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            backgroundColor: Colors.white,
+                            child: Padding(
+                              padding: const EdgeInsets.all(16.0),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  // Container(
+                                  //   width: 54,
+                                  //   height: 10,
+                                  //   decoration: BoxDecoration(
+                                  //     color: AppColors.textfield_color,
+                                  //     borderRadius: BorderRadius.circular(25),
+                                  //   ),
+                                  // ),
+                                  // SizedBox(height: 20),
+                                  Text(
+                                    'Please note',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 20.px,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 0),
+                                    child: Text(
+                                      "Complete your profile details to get your HOV ID.",
+                                      textAlign: TextAlign.center,
+                                      style: GoogleFonts.nunito(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 14.px,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  InkWell(
+                                    onTap: () {
+                                      Navigator.of(context).pop();
+                                    },
+                                    child: Container(
+                                      width: 110,
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 20, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.secondary_color,
+                                        borderRadius:
+                                            BorderRadius.circular(12.0),
+                                      ),
+                                      child: Center(
+                                        child: Text(
+                                          'Got it',
+                                          style: GoogleFonts.nunito(
+                                            fontWeight: FontWeight.w500,
+                                            fontSize: 20.px,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: const Icon(Icons.info,
+                        color: AppColors.secondary_color, size: 20),
+                  )
+                ],
+              )
+            : RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: "ID : ",
+                      style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                        color: AppColors.primary_color,
+                      ),
+                    ),
+                    TextSpan(
+                      text: "${widget.wowId}",
+                      style: GoogleFonts.nunito(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                        color: AppColors.primary_color,
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              TextSpan(
-                text: "${widget.wowId}",
-                style: GoogleFonts.nunito(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 12,
-                  color: AppColors.primary_color,
-                ),
-              ),
-            ],
-          ),
-        ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Row(
           children: [
             RatingBarIndicator(
               rating: widget.roundedValue,
-              itemBuilder: (context, index) => Icon(
+              itemBuilder: (context, index) => const Icon(
                 Icons.star,
                 color: Colors.amber,
               ),
@@ -700,7 +705,7 @@ GestureDetector(
             ),
           ],
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
       ],
     );
   }
@@ -710,10 +715,12 @@ GestureDetector(
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          padding: EdgeInsets.all(8),
+          padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(10),
-              color: widget.isTenant ? Color(0XFFC5D0FF) : Color(0XFFFFD8A6)),
+              color: widget.isTenant
+                  ? const Color(0XFFC5D0FF)
+                  : const Color(0XFFFFD8A6)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -722,35 +729,45 @@ GestureDetector(
                 height: 30,
                 fit: BoxFit.cover,
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Container(
                 width: 95,
-                padding: EdgeInsets.all(5),
+                padding: const EdgeInsets.all(5),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(6),
                   color: Colors.white,
-                  border: Border.all(color: widget.subname == 'Basic' ? Color(0XFFFCD7F32) :  widget.subname == 'Plus' ? Color(0XFF484848) : Color(0XFFA27105),),
+                  border: Border.all(
+                    color: widget.subname == 'Basic'
+                        ? const Color(0XFFFCD7F32)
+                        : widget.subname == 'Plus'
+                            ? const Color(0XFF484848)
+                            : const Color(0XFFA27105),
+                  ),
                 ),
                 child: Text(
                   widget.subname,
                   style: GoogleFonts.nunito(
-        fontWeight: FontWeight.w700,
-        fontSize: 14,
-        color:  widget.subname == 'Basic' ? Color(0XFFFCD7F32) :  widget.subname == 'Plus' ? Color(0XFF484848) : Color(0XFFA27105),
-      ),
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                    color: widget.subname == 'Basic'
+                        ? const Color(0XFFFCD7F32)
+                        : widget.subname == 'Plus'
+                            ? const Color(0XFF484848)
+                            : const Color(0XFFA27105),
+                  ),
                   textAlign: TextAlign.center,
                 ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               if (widget.verificationCount != null)
                 Container(
                   width: 95,
                   padding:
-                      EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
                     color: Colors.white,
-                    border: Border.all(color: Color(0XFF4C2C17)),
+                    border: Border.all(color: const Color(0XFF4C2C17)),
                   ),
                   child: Column(
                     children: [
@@ -760,16 +777,20 @@ GestureDetector(
                             'assets/Verification_icon_before_hover_V2.svg',
                             height: 20,
                             fit: BoxFit.cover,
-                            color: widget.subname == 'Basic' ? Color(0XFFFCD7F32) :  widget.subname == 'Plus' ? Color(0XFF484848) : Color(0XFFA27105),
+                            color: widget.subname == 'Basic'
+                                ? const Color(0XFFFCD7F32)
+                                : widget.subname == 'Plus'
+                                    ? const Color(0XFF484848)
+                                    : const Color(0XFFA27105),
                           ),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 4),
                           Text(
                             "${widget.verificationCount!['verificationRemainingCount']} / ${widget.verificationCount!['verificationTotalCount']}",
                           )
                         ],
                       ),
-                      SizedBox(height: 4),
-                      Text(
+                      const SizedBox(height: 4),
+                      const Text(
                         "Verification",
                         style: TextStyle(
                             color: Color(0XFF4C2C17),
@@ -779,16 +800,16 @@ GestureDetector(
                     ],
                   ),
                 ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               if (widget.postPropertyCount != null)
                 Container(
                   width: 95,
                   padding:
-                      EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(6),
                     color: Colors.white,
-                    border: Border.all(color: Color(0XFF4C2C17)),
+                    border: Border.all(color: const Color(0XFF4C2C17)),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -800,14 +821,14 @@ GestureDetector(
                             height: 20,
                             fit: BoxFit.cover,
                           ),
-                          SizedBox(width: 4),
+                          const SizedBox(width: 2),
                           Text(
                             "${widget.postPropertyCount!['postPropertyRemainingCount']} / ${widget.postPropertyCount!['postPropertyTotalCount']}",
                           )
                         ],
                       ),
-                      SizedBox(height: 4),
-                      Text(
+                      const SizedBox(height: 4),
+                      const Text(
                         "Post property",
                         style: TextStyle(
                             color: Color(0XFF4C2C17),
@@ -820,27 +841,29 @@ GestureDetector(
             ],
           ),
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
       ],
     );
   }
 
   Widget _buildProfileImage() {
-    return CircleAvatar(
-      radius: 38,
-    //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-      child: ClipOval(
-        child: CachedNetworkImage(
-          fit: BoxFit.cover,
-          width: 70,
-          height: 70,
-          imageUrl:
-              "${widget.profileImage}?v=${DateTime.now().millisecondsSinceEpoch}",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                                radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
+    return Padding(
+      padding: const EdgeInsets.only(left: 8, top: 8),
+      child: CircleAvatar(
+        radius: 45,
+        //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+        child: ClipOval(
+          child: CachedNetworkImage(
+            fit: BoxFit.cover,
+            width: 90,
+            height: 90,
+            imageUrl: "${widget.profileImage}",
+            errorWidget: (context, url, error) => const CircleAvatar(
+                radius: 58,
+                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                backgroundImage:
+                    AssetImage('assets/no_profile.jpg') as ImageProvider),
+          ),
         ),
       ),
     );

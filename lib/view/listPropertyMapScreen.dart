@@ -11,6 +11,7 @@ import 'package:who_we/utils/appbarUtils.dart';
 
 class PropertyMapScreen extends StatelessWidget {
   final List<Map<String, dynamic>> properties;
+
   // final int propertyId;
   // final int? verificationId;
 
@@ -25,7 +26,7 @@ class PropertyMapScreen extends StatelessWidget {
         Get.put(PropertyMapController(properties));
 
     return Scaffold(
-      appBar: CustomAppBarHeader(),
+      appBar: const CustomAppBarHeader(),
       body: Stack(
         children: [
           GestureDetector(
@@ -67,7 +68,7 @@ class PropertyMapScreen extends StatelessWidget {
           Obx(
             () {
               if (controller.selectedProperty.value == null) {
-                return SizedBox.shrink();
+                return const SizedBox.shrink();
               }
               final property = controller.selectedProperty.value!;
               return Align(
@@ -85,7 +86,7 @@ class PropertyMapScreen extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
+                      boxShadow: const [
                         BoxShadow(
                           color: Colors.black26,
                           blurRadius: 5,
@@ -103,8 +104,6 @@ class PropertyMapScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                             child: CachedNetworkImage(
                               imageUrl: property["img"] ?? "",
-                              // width: 80,
-                              // height: 80,
                               fit: BoxFit.cover,
                               errorWidget: (context, url, error) =>
                                   const Icon(Icons.no_photography),
@@ -117,43 +116,24 @@ class PropertyMapScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                property["name"],
-                                style: AppTextStyles.heading18BlackBold
-                              ),
-                              property["type"] == "Home"?
-                               Text(
-                                property["bhkType"],
-                                style: AppTextStyles.wowId()
-                              )
-                              : property["type"] == "Commercial"?
-                              Text(
-                                property["propertyType"],
-                                style: AppTextStyles.wowId()
-                              ):SizedBox.shrink(),
-                              Text(
-                                property["sqft"],
-                               style: AppTextStyles.wowId()
-                              ),
-                              // Text(
-                              //   "₹ ${property["rent"]}/month",
-                              //   style: GoogleFonts.nunito(
-                              //     color: Colors.black,
-                              //     fontSize: 14,
-                              //     fontWeight: FontWeight.w500,
-                              //   ),
-                              // ),
+                              Text(property["name"],
+                                  style: AppTextStyles.heading18BlackBold),
+                              Text('${property["area"]}, ${property["city"]}',
+                                  style: AppTextStyles.wowId()),
+                              Text(property["sqft"],
+                                  style: AppTextStyles.wowId()),
                               RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                                text:"₹ ${property["rent"]}",
-                                style: AppTextStyles.rentAmount),
-                            TextSpan(
-                                text: '/ Month', style: AppTextStyles.perMonth),
-                          ],
-                        ),
-                      ),
+                                text: TextSpan(
+                                  children: [
+                                    TextSpan(
+                                        text: "₹ ${property["rent"]}",
+                                        style: AppTextStyles.rentAmount),
+                                    TextSpan(
+                                        text: '/ Month',
+                                        style: AppTextStyles.perMonth),
+                                  ],
+                                ),
+                              ),
                             ],
                           ),
                         ),

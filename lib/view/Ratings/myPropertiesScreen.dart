@@ -41,7 +41,7 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
     double widthPadding = MediaQuery.of(context).size.width;
     double heightPadding = MediaQuery.of(context).size.height;
     return Scaffold(
-      appBar: CustomAppBarHeader(
+      appBar: const CustomAppBarHeader(
           // isBottomMenu: false,
           ),
       body: DefaultTabController(
@@ -55,12 +55,12 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text('My Rated Properties',
-                  textScaler: TextScaler.linear(1.40),
+                  textScaler: const TextScaler.linear(1.40),
                   style: GoogleFonts.nunito(
                       fontWeight: FontWeight.w700, color: Colors.black)),
               Padding(
                 padding: EdgeInsets.symmetric(vertical: heightPadding * 0.02),
-                child: TabBar(
+                child: const TabBar(
                   indicatorColor: Colors.blue,
                   tabs: [
                     Tab(text: 'Current'),
@@ -94,17 +94,17 @@ class _MyPropertiesScreenState extends State<MyPropertiesScreen> {
             'assets/logo/No_Property_Found_Image_1x.png',
             height: 200,
           ),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
-          Text("No listing found")
+          const Text("No listing found")
         ],
       ));
     } else
       return ListView.builder(
         shrinkWrap: true,
         physics:
-            NeverScrollableScrollPhysics(), // Disable scrolling in TabBarView
+            const NeverScrollableScrollPhysics(), // Disable scrolling in TabBarView
         itemCount: properties.length ?? 0,
         itemBuilder: (context, index) {
           var property = properties[index];

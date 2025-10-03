@@ -1,4 +1,4 @@
-package com.shersi.hoveerent
+package com.shersi.chennai_pg
 
 import io.flutter.embedding.android.FlutterActivity
 

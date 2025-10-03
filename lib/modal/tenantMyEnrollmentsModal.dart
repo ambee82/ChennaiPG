@@ -117,7 +117,7 @@ class Enrolling {
       required this.verificationId,
       required this.status,
       required this.rejectReason,
-       required this.cancelReason,
+      required this.cancelReason,
       // required this.updatedAt,
 
       required this.property,
@@ -128,7 +128,8 @@ class Enrolling {
       required this.resubmitInfoList,
       this.room_category,
       required this.resubmitcount,
-      this.OwnerFirstName, this.OwnerLastrName, 
+      this.OwnerFirstName,
+      this.OwnerLastrName,
       this.mobileNumber,
       this.allowEnrollment,
       this.allowEnrollmentReason});
@@ -152,47 +153,46 @@ class Enrolling {
   final Tenant? tenant;
   final List<ResubmitInfo> resubmitInfoList;
   final int? resubmitcount;
-   final String? cancelReason;
+  final String? cancelReason;
   final String? OwnerFirstName;
-    final String? OwnerLastrName;
-     final String? mobileNumber;
-      bool? allowEnrollment;
+  final String? OwnerLastrName;
+  final String? mobileNumber;
+  bool? allowEnrollment;
   final String? allowEnrollmentReason;
   factory Enrolling.fromJson(Map<String, dynamic> json) {
     return Enrolling(
-        OwnerFirstName: json["first_name"],
-        OwnerLastrName: json["last_name"],
-        id: json["id"],
-        startDate: json["start_date"],
-        endDate: json["end_date"],
-        ownerId: json["owner_id"],
-        tenantId: json["tenant_id"],
-        propertyId: json["property_id"],
-        verificationId: json["verification_id"],
-        status: json["status"],
-        rejectReason: json["reject_reason"] ?? "",
-        // createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-        // updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
-        property: json["property"] == null
-            ? null
-            : Property.fromJson(json["property"]),
-        verification: json["verification"] == null
-            ? null
-            : Verification.fromJson(json["verification"]),
-        tenant: json["tenant"] == null ? null : Tenant.fromJson(json["tenant"]),
-        initiate_role: json["initiate_role"],
-        isCodeGenerated: json["isCodeGenerated"],
-        resubmitInfoList: json["resubmitinfo"] == null
-            ? []
-            : List<ResubmitInfo>.from(
-                json["resubmitinfo"]!.map((x) => ResubmitInfo.fromJson(x))),
-        room_category: json["room_category"] ?? "",
-        resubmitcount: json["resubmit_count"],
-        cancelReason: json["cancel_reason"],
-        mobileNumber: json["mobile_no"],
-        allowEnrollment: json["allow_enrollment"] ?? true,
-        allowEnrollmentReason: json["allow_enrollment_message"] ?? "",
-        );
+      OwnerFirstName: json["first_name"],
+      OwnerLastrName: json["last_name"],
+      id: json["id"],
+      startDate: json["start_date"],
+      endDate: json["end_date"],
+      ownerId: json["owner_id"],
+      tenantId: json["tenant_id"],
+      propertyId: json["property_id"],
+      verificationId: json["verification_id"],
+      status: json["status"],
+      rejectReason: json["reject_reason"] ?? "",
+      // createdAt: DateTime.tryParse(json["created_at"] ?? ""),
+      // updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
+      property:
+          json["property"] == null ? null : Property.fromJson(json["property"]),
+      verification: json["verification"] == null
+          ? null
+          : Verification.fromJson(json["verification"]),
+      tenant: json["tenant"] == null ? null : Tenant.fromJson(json["tenant"]),
+      initiate_role: json["initiate_role"],
+      isCodeGenerated: json["isCodeGenerated"],
+      resubmitInfoList: json["resubmitinfo"] == null
+          ? []
+          : List<ResubmitInfo>.from(
+              json["resubmitinfo"]!.map((x) => ResubmitInfo.fromJson(x))),
+      room_category: json["room_category"] ?? "",
+      resubmitcount: json["resubmit_count"],
+      cancelReason: json["cancel_reason"],
+      mobileNumber: json["mobile_no"],
+      allowEnrollment: json["allow_enrollment"] ?? true,
+      allowEnrollmentReason: json["allow_enrollment_message"] ?? "",
+    );
   }
 
   Map<String, dynamic> toJson() => {
@@ -208,8 +208,8 @@ class Enrolling {
         // "created_at": createdAt?.toIso8601String(),
         // "updated_at": updatedAt?.toIso8601String(),
         "property": property?.toJson(),
-        "cancel_reason":cancelReason,
-        "mobile_no" : mobileNumber,
+        "cancel_reason": cancelReason,
+        "mobile_no": mobileNumber,
         "allow_enrollment": allowEnrollment,
         "allow_enrollment_message": allowEnrollmentReason
       };
@@ -329,14 +329,13 @@ class Location {
 
   factory Location.fromJson(Map<String, dynamic> json) {
     return Location(
-      propertyId: json["property_id"],
-      street: json["street"],
-      city: json["city"],
-      state: json["state"],
-      country: json["country"],
-      pincode: json["pincode"],
-      area: json["area"]
-    );
+        propertyId: json["property_id"],
+        street: json["street"],
+        city: json["city"],
+        state: json["state"],
+        country: json["country"],
+        pincode: json["pincode"],
+        area: json["area"]);
   }
 
   Map<String, dynamic> toJson() => {

@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:who_we/widgets/no_internet_widget.dart'; // Replace with your actual widget path
+// Replace with your actual widget path
 
 class InternetController extends GetxController {
   final Connectivity _connectivity = Connectivity();
@@ -46,13 +46,7 @@ class InternetController extends GetxController {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           print("Post frame callback - showing snackbar");
           Get.rawSnackbar(
-            titleText: SizedBox(
-              width: double.infinity,
-              height: Get.size.height / 1.1,
-              child: Align(
-                alignment: Alignment.bottomCenter,
-                child: NoInternetConnection(),
-              )),
+            title: '',
             messageText: Container(),
             backgroundColor: Colors.transparent,
             isDismissible: false,

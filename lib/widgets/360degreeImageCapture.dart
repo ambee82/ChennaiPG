@@ -20,10 +20,14 @@ class _Image360ViewState extends State<Image360View> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: const Text(
           '360 Image Preview',
           style: TextStyle(fontSize: 17),
         ),
+        leading: IconButton(
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.arrow_back_ios)),
       ),
       //body: CameraPage(),
       body: Center(

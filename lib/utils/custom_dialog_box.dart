@@ -19,6 +19,7 @@ class CustomDialogBox extends StatefulWidget {
       this.isprimaryColor,
       this.isRegister,
       this.isLogin});
+
   final String title1;
   final String title2;
   final String subtitle;
@@ -32,6 +33,7 @@ class CustomDialogBox extends StatefulWidget {
   final bool? isprimaryColor;
   final bool? isRegister;
   final bool? isLogin;
+
   @override
   State<CustomDialogBox> createState() => _CustomDialogBoxState();
 }
@@ -66,7 +68,6 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                     const SizedBox(
                       height: 30,
                     ),
-
                     RichText(
                       textAlign: TextAlign.start,
                       text: TextSpan(
@@ -105,32 +106,6 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                           ? MainAxisAlignment.spaceBetween
                           : MainAxisAlignment.center,
                       children: [
-  //                       widget.isLogin!?
-  //                                               InkWell(
-  //                         onTap: widget.onTap,
-  //                         child: Container(
-  //                           width: widget.singleBtn
-  //                               ? MediaQuery.sizeOf(context).width * 0.35
-  //                               : MediaQuery.sizeOf(context).width * 0.30,
-  //                           padding: const EdgeInsets.symmetric(vertical: 7),
-  //                           decoration: BoxDecoration(
-  //                              color:  AppColors.secondary_color ,
-  //                               borderRadius: BorderRadius.circular(8),
-  //                              // border: Border.all(color:  AppColors.secondary_color,width: 1.5),
-  //                           ),
-  //                           child: Center(
-  //                             child: Text(
-  //                               widget.btnName,
-  //                               style: 
-  //                               GoogleFonts.nunito(
-  //   fontWeight: FontWeight.w700,
-  //   fontSize: 20,
-  //   color: Colors.white,
-  // )
-  //                             ),
-  //                           ),
-  //                         ),
-  //                       ):
                         InkWell(
                           onTap: widget.onTap,
                           child: Container(
@@ -139,19 +114,18 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                 : MediaQuery.sizeOf(context).width * 0.30,
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                               // color:  AppColors.secondary_color ,
+                                // color:  AppColors.secondary_color ,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color:  AppColors.secondary_color,width: 1.5)),
+                                border: Border.all(
+                                    color: AppColors.app_primary_color,
+                                    width: 1.5)),
                             child: Center(
-                              child: Text(
-                                widget.btnName,
-                                style: 
-                                GoogleFonts.nunito(
-    fontWeight: FontWeight.w700,
-    fontSize: 20,
-    color: AppColors.secondary_color,
-  )
-                              ),
+                              child: Text(widget.btnName,
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 20,
+                                    color: AppColors.app_primary_color,
+                                  )),
                             ),
                           ),
                         ),
@@ -163,12 +137,12 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 7),
                                   decoration: BoxDecoration(
-                                      color: AppColors.secondary_color,
+                                      color: AppColors.app_primary_color,
                                       borderRadius: BorderRadius.circular(8)),
                                   child: Center(
                                     child: Text(
                                       widget.btnName2!,
-                                      style:  AppTextStyles.dialogBtnName,
+                                      style: AppTextStyles.dialogBtnName,
                                     ),
                                   ),
                                 ),
@@ -188,7 +162,7 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
                     Navigator.pop(context);
                   },
                   child: Card(
-                    shape: StadiumBorder(),
+                    shape: const StadiumBorder(),
                     elevation: 10.0,
                     child: InkWell(
                       onTap: () {
@@ -225,7 +199,6 @@ class _CustomDialogBoxState extends State<CustomDialogBox> {
   }
 }
 
-
 class CustomDialogBoxExit extends StatefulWidget {
   const CustomDialogBoxExit(
       {super.key,
@@ -242,6 +215,7 @@ class CustomDialogBoxExit extends StatefulWidget {
       this.isprimaryColor,
       this.isRegister,
       this.isLogin});
+
   final String title1;
   final String title2;
   final String subtitle;
@@ -255,6 +229,7 @@ class CustomDialogBoxExit extends StatefulWidget {
   final bool? isprimaryColor;
   final bool? isRegister;
   final bool? isLogin;
+
   @override
   State<CustomDialogBoxExit> createState() => _CustomDialogBoxExitState();
 }
@@ -289,7 +264,6 @@ class _CustomDialogBoxExitState extends State<CustomDialogBoxExit> {
                     const SizedBox(
                       height: 30,
                     ),
-
                     RichText(
                       textAlign: TextAlign.start,
                       text: TextSpan(
@@ -311,17 +285,16 @@ class _CustomDialogBoxExitState extends State<CustomDialogBoxExit> {
                         ],
                       ),
                     ),
-                    if(widget.isRegister!)
-                    const SizedBox(height: 10),
-                     if(widget.isRegister!)
-                    Text(
-                      widget.subtitle,
-                      textAlign: TextAlign.center,
-                      style: GoogleFonts.nunito(
-                          color: Colors.grey.shade600,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400),
-                    ),
+                    if (widget.isRegister!) const SizedBox(height: 10),
+                    if (widget.isRegister!)
+                      Text(
+                        widget.subtitle,
+                        textAlign: TextAlign.center,
+                        style: GoogleFonts.nunito(
+                            color: Colors.grey.shade600,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w400),
+                      ),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: !widget.singleBtn
@@ -336,19 +309,17 @@ class _CustomDialogBoxExitState extends State<CustomDialogBoxExit> {
                                 : MediaQuery.sizeOf(context).width * 0.30,
                             padding: const EdgeInsets.symmetric(vertical: 7),
                             decoration: BoxDecoration(
-                                color:  Colors.white ,
+                                color: Colors.white,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color:  AppColors.secondary_color)),
+                                border: Border.all(
+                                    color: AppColors.app_primary_color)),
                             child: Center(
-                              child: Text(
-                                widget.btnName,
-                                style: 
-                                GoogleFonts.nunito(
-    fontWeight: FontWeight.w700,
-    fontSize: 20,
-    color: AppColors.secondary_color,
-  )
-                              ),
+                              child: Text(widget.btnName,
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 20,
+                                    color: AppColors.app_primary_color,
+                                  )),
                             ),
                           ),
                         ),
@@ -360,12 +331,12 @@ class _CustomDialogBoxExitState extends State<CustomDialogBoxExit> {
                                   padding:
                                       const EdgeInsets.symmetric(vertical: 7),
                                   decoration: BoxDecoration(
-                                      color: AppColors.secondary_color,
+                                      color: AppColors.app_primary_color,
                                       borderRadius: BorderRadius.circular(8)),
                                   child: Center(
                                     child: Text(
                                       widget.btnName2!,
-                                      style:  AppTextStyles.dialogBtnName,
+                                      style: AppTextStyles.dialogBtnName,
                                     ),
                                   ),
                                 ),
@@ -385,7 +356,7 @@ class _CustomDialogBoxExitState extends State<CustomDialogBoxExit> {
                     Navigator.pop(context);
                   },
                   child: Card(
-                    shape: StadiumBorder(),
+                    shape: const StadiumBorder(),
                     elevation: 10.0,
                     child: InkWell(
                       onTap: () {

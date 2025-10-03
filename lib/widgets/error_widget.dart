@@ -10,7 +10,8 @@ class CustomFlutterErrorWidget extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Image(
-            image: AssetImage("assets/logo/No_Verification_Found_Image_app.png"),
+            image:
+                AssetImage("assets/logo/No_Verification_Found_Image_app.png"),
             height: 100.0,
           ),
           SizedBox(height: 20.0),

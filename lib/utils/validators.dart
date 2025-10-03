@@ -94,12 +94,11 @@ class Validators {
   }
 
   static String? emailValidator(String? value) {
+    final regex = RegExp(r'^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.com$');
 
-final regex = RegExp(r'^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.com$');
-
-  if (!regex.hasMatch(value!)) {
-    return 'Invalid email format';
-  }
+    if (!regex.hasMatch(value!)) {
+      return 'Invalid email format';
+    }
     return null;
   }
 

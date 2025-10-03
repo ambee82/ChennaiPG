@@ -12,18 +12,18 @@ class PreviewDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(
+      appBar: const CustomAppBarHeader(
           // isBottomMenu: false,
           ),
       body: Container(
-        padding: EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(8.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
               child: Image.asset(AppImages().p_image),
             ),
-             Text('Tenancy request form',
+            Text('Enquiry form',
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w700,
                     fontSize: 18.px,
@@ -33,7 +33,7 @@ class PreviewDetails extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 18.px,
                     color: AppColors.secondary_color)),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Padding(
@@ -95,7 +95,7 @@ class PreviewDetails extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 18.px,
                     color: AppColors.secondary_color)),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Padding(
@@ -193,7 +193,7 @@ class PreviewDetails extends StatelessWidget {
                     fontWeight: FontWeight.w700,
                     fontSize: 18.px,
                     color: AppColors.secondary_color)),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Padding(
@@ -232,7 +232,7 @@ class PreviewDetails extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 40,
             ),
             CustomButtons(

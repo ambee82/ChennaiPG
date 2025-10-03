@@ -75,7 +75,7 @@ class _LoginModalState extends State<LoginModal> {
                         Container(
                           height: 50,
                           // width: 110,
-                          padding: EdgeInsets.symmetric(horizontal: 5),
+                          padding: const EdgeInsets.symmetric(horizontal: 5),
                           decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(8)),
@@ -86,7 +86,7 @@ class _LoginModalState extends State<LoginModal> {
                                 child: Image.asset(
                                     'assets/updatedIcons/Whowe_curvededge.png'),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 width: 6,
                               ),
                               Image.asset(
@@ -105,7 +105,7 @@ class _LoginModalState extends State<LoginModal> {
                       height: 50,
                       child: Row(
                         children: [
-                          SizedBox(
+                          const SizedBox(
                             width: 80,
                           ),
                           Text(
@@ -113,7 +113,7 @@ class _LoginModalState extends State<LoginModal> {
                             style: GoogleFonts.nunito(
                                 fontSize: 22.0, color: AppColors.primary_color),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 2,
                           ),
                           DefaultTextStyle(
@@ -158,7 +158,7 @@ class _LoginModalState extends State<LoginModal> {
                     const SizedBox(height: 18),
                     // const SizedBox(height: 8),
                     widget.viewModel.isLoading
-                        ? CircularProgressIndicator()
+                        ? const CircularProgressIndicator()
                         : CustomButtons(
                             title: 'SEND OTP',
                             buttonTypeOutline: false,
@@ -208,7 +208,7 @@ class _LoginModalState extends State<LoginModal> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(
+                        const Text(
                           'Don\'t have an account?',
                           // textScaler: TextScaler.linear(1.2),
                         ),
@@ -219,7 +219,7 @@ class _LoginModalState extends State<LoginModal> {
                             },
                             child: Text(
                               'Register!',
-                              textScaler: TextScaler.linear(1.2),
+                              textScaler: const TextScaler.linear(1.2),
                               style: GoogleFonts.nunito(
                                   color: AppColors.secondary_color,
                                   fontWeight: FontWeight.w600),

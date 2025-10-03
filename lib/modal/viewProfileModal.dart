@@ -36,7 +36,8 @@ class Data {
       {this.userdetails,
       this.roledetails,
       this.locationdetails,
-      this.subscribedPlans,this.limits});
+      this.subscribedPlans,
+      this.limits});
 
   Data.fromJson(Map<String, dynamic> json) {
     userdetails = json['userdetails'] != null
@@ -48,11 +49,12 @@ class Data {
     locationdetails = json['locationdetails'] != null
         ? new Locationdetails.fromJson(json['locationdetails'])
         : null;
-        limits = json['Limits'] != null
-        ? new Limits.fromJson(json['Limits']) : null;
+    limits =
+        json['Limits'] != null ? new Limits.fromJson(json['Limits']) : null;
     if (json['subscribed_plans'] != null) {
-  subscribedPlans = SubscribedPlans.fromJson(json['subscribed_plans']); // No list conversion needed
-}
+      subscribedPlans = SubscribedPlans.fromJson(
+          json['subscribed_plans']); // No list conversion needed
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -67,64 +69,64 @@ class Data {
       data['locationdetails'] = this.locationdetails!.toJson();
     }
     if (this.subscribedPlans != null) {
-      data['subscribed_plans'] =
-          this.subscribedPlans!.toJson();
+      data['subscribed_plans'] = this.subscribedPlans!.toJson();
     }
     return data;
   }
 }
 
 class Limits {
-    Limits({
-        required this.post,
-        required this.verification,
-        required this.roomCount,
-    });
+  Limits({
+    required this.post,
+    required this.verification,
+    required this.roomCount,
+  });
 
-    final Post? post;
-    final Post? verification;
-    final Post? roomCount;
+  final Post? post;
+  final Post? verification;
+  final Post? roomCount;
 
-    factory Limits.fromJson(Map<String, dynamic> json){ 
-        return Limits(
-            post: json["post"] == null ? null : Post.fromJson(json["post"]),
-            verification: json["verification"] == null ? null : Post.fromJson(json["verification"]),
-            roomCount: json["room_count"] == null ? null : Post.fromJson(json["room_count"]),
-        );
-    }
+  factory Limits.fromJson(Map<String, dynamic> json) {
+    return Limits(
+      post: json["post"] == null ? null : Post.fromJson(json["post"]),
+      verification: json["verification"] == null
+          ? null
+          : Post.fromJson(json["verification"]),
+      roomCount:
+          json["room_count"] == null ? null : Post.fromJson(json["room_count"]),
+    );
+  }
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "post": post?.toJson(),
         "verification": verification?.toJson(),
-    };
-
+      };
 }
 
 class Post {
-    Post({
-        required this.used,
-        required this.totalAllowed,
-        required this.remaining,
-    });
+  Post({
+    required this.used,
+    required this.totalAllowed,
+    required this.remaining,
+  });
 
-    final int? used;
-    final int? totalAllowed;
-    final int? remaining;
+  final int? used;
+  final int? totalAllowed;
+  final int? remaining;
 
-    factory Post.fromJson(Map<String, dynamic> json){ 
-        return Post(
-            used: json["used"] ?? 0,
-            totalAllowed: json["total_allowed"] ?? 0,
-            remaining: json["remaining"] ?? 0,
-        );
-    }
+  factory Post.fromJson(Map<String, dynamic> json) {
+    return Post(
+      used: json["used"] ?? 0,
+      totalAllowed: json["total_allowed"] ?? 0,
+      remaining: json["remaining"] ?? 0,
+    );
+  }
 
-    Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {
         "used": used,
         "total_allowed": totalAllowed,
         "remaining": remaining,
-    };
-
+      };
 }
 
 class Userdetails {
@@ -269,6 +271,8 @@ class Locationdetails {
   String? country;
   String? pincode;
   String? pincodeL;
+  String? latitude;
+  String? longitude;
 
   Locationdetails(
       {this.address1,
@@ -277,7 +281,9 @@ class Locationdetails {
       this.state,
       this.country,
       this.pincode,
-      this.pincodeL});
+      this.pincodeL,
+      this.latitude,
+      this.longitude});
 
   Locationdetails.fromJson(Map<String, dynamic> json) {
     address1 = json['address1'];
@@ -287,6 +293,15 @@ class Locationdetails {
     country = json['country'];
     pincode = json['pincode'];
     pincodeL = json['pincode_l'];
+    latitude = _toString(json['latitude']);
+    longitude = _toString(json['longitude']);
+  }
+
+  String _toString(dynamic value) {
+    if (value == null) return "";
+    if (value is String) return value;
+    if (value is double || value is int) return value.toString();
+    return value.toString();
   }
 
   Map<String, dynamic> toJson() {
@@ -298,6 +313,8 @@ class Locationdetails {
     data['country'] = this.country;
     data['pincode'] = this.pincode;
     data['pincode_l'] = this.pincodeL;
+    data['latitude'] = this.latitude;
+    data['longitude'] = this.longitude;
     return data;
   }
 }

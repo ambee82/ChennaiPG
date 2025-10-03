@@ -3,11 +3,10 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:provider/provider.dart' as provider;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/myPropertyModal.dart';
@@ -18,30 +17,34 @@ import 'package:http/http.dart' as http;
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/newOgMyPropertyConatiner.dart';
-import 'package:who_we/utils/responsiveUtils.dart';
-import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/accountsetup.dart';
 
 import 'package:who_we/view/newAddProp/addPropHome.dart';
+import 'package:who_we/view/pg/pg_details_view_screen.dart';
+import 'package:who_we/view/pg/state_management/pg_list_state.dart';
 import 'package:who_we/view/propertydetails.dart';
 import 'package:collection/collection.dart';
 import 'package:who_we/view/subscription/addon_screen.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
-// import 'package:who_we/modal/appconfigModal.dart' ;
-
-class MyProperties extends StatefulWidget {
+class MyProperties extends ConsumerStatefulWidget {
   int tabs;
   final String email;
-  MyProperties({super.key, required this.tabs, required this.email});
+  final bool isBottomMenu;
+
+  MyProperties(
+      {super.key,
+      required this.tabs,
+      required this.email,
+      required this.isBottomMenu});
 
   @override
-  State<MyProperties> createState() => _MyPropertiesState();
+  ConsumerState<MyProperties> createState() => _MyPropertiesState();
 }
 
-class _MyPropertiesState extends State<MyProperties>
+class _MyPropertiesState extends ConsumerState<MyProperties>
     with TickerProviderStateMixin {
   int currentindex = 1;
   late Future<List<Myproperty>> properties;
@@ -51,11 +54,12 @@ class _MyPropertiesState extends State<MyProperties>
   Widget? loadingWidget;
   List<Map<String, dynamic>> propertyTypes = [];
   List<Map<String, dynamic>> commercialpropertyTypes = [];
-  int selectedIndex = 0;
+  int selectedIndex = 2;
   bool isLogggedin = false;
   Map<String, dynamic> pGRoomCount = {};
-   int totalDepositCount = 0;
-   int pgCount = 0;
+  int totalDepositCount = 0;
+  int pgCount = 0;
+
   @override
   void initState() {
     super.initState();
@@ -90,18 +94,17 @@ class _MyPropertiesState extends State<MyProperties>
   }
 
   List<int> activeLists = [];
+
   Future<List<Myproperty>> getProperty() async {
     setState(() {
       isLoading = true;
     });
     SharedPreferences prefs = await SharedPreferences.getInstance();
     var headers = {'Authorization': 'Bearer ${prefs.getString('user_token')}'};
-    debugPrint("my properties====>${headers}");
 
     try {
       final response = await http.get(
-        Uri.parse(
-            '${WebService.baseUrl}properties'), // Make sure to adjust the endpoint according to your API
+        Uri.parse('${WebService.baseUrl}properties'),
         headers: headers,
       );
 
@@ -117,12 +120,12 @@ class _MyPropertiesState extends State<MyProperties>
         List<PayingGest> pgList = (jsonResponse['PG'] as List)
             .map((data) => PayingGest.fromJson(data))
             .toList();
-             // ✅ Extract first PG's pg_bed_count
-      if (jsonResponse['PG'] is List && jsonResponse['PG'].isNotEmpty) {
-        pgCount = jsonResponse['PG'][0]['pg_bed_count'] ?? 0;
-      }
+        // ✅ Extract first PG's pg_bed_count
+        if (jsonResponse['PG'] is List && jsonResponse['PG'].isNotEmpty) {
+          pgCount = jsonResponse['PG'][0]['pg_bed_count'] ?? 0;
+        }
 
-      debugPrint("PG Bed Count: $pgCount");
+        debugPrint("PG Bed Count: $pgCount");
         setState(() {
           isLoading = false;
         });
@@ -156,6 +159,9 @@ class _MyPropertiesState extends State<MyProperties>
   }
 
   @override
+  void didPopNext() {}
+
+  @override
   void dispose() {
     verifyController!.dispose();
     super.dispose();
@@ -164,16 +170,27 @@ class _MyPropertiesState extends State<MyProperties>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(
-          // isBottomMenu: false,
+      appBar: AppBar(
+          backgroundColor: Colors.white,
+          title: const Text(
+            'My Properties',
+            style: TextStyle(fontSize: 20),
           ),
+          automaticallyImplyLeading: false,
+          leading: widget.isBottomMenu
+              ? null
+              : IconButton(
+                  icon: const Icon(Icons.arrow_back_ios),
+                  onPressed: () {
+                    Navigator.pop(context);
+                  })),
       body: isLoading
-          ? CustomLoader()
+          ? const CustomLoader()
           : FutureBuilder<List<Myproperty>>(
               future: properties,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: CircularProgressIndicator());
+                  return const Center(child: CircularProgressIndicator());
                 } else if (snapshot.hasError) {
                   return Center(
                     child: Text('Error: ${snapshot.error}'),
@@ -181,244 +198,55 @@ class _MyPropertiesState extends State<MyProperties>
                 } else if (snapshot.hasData) {
                   return Column(
                     children: [
-                      // TabBar(
-                      //   onTap: (v) {
-                      //     print("vvvvvvvvvvvvvv $v");
-                      //   },
-                      //   tabs: [
-                      //     Tab(text: 'Home'),
-                      //     Tab(text: 'Commercial'),
-                      //   ],
-                      // ),
-                      // TabBarUtils(onTabSelected: (value){
-                      //   setState(() {
-                      //     selectedIndex = value;
-                      //   });
-                      // }, title_01: 'Home', title_02:  'Commercial', currentIndex: selectedIndex),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 10,
-                          horizontal: 20,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              'My Properties',
-                              textScaler: TextScaler.linear(1.4),
-                              style: AppTextStyles.propertySize,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding:
-                            EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            TabBarUtils(
-                              onTabSelected: (int index) {
-                                //print("wwwwwwwwwwwwww $index");
-                                setState(() {
-                                  selectedIndex = index - 1;
-                                  //print("rrrrrrrrrrrrrrrr $selectedIndex");
-                                });
-                              },
-                              title_01: 'Home',
-                              title_02: 'Commercial',
-                              title_03: "PG",
-                              // icon_01: 'assets/icons/hovee_rent_profile_info.svg',
-                              // icon_02: 'assets/icons/hovee_rent_address.svg',
-                              currentIndex: selectedIndex + 1,
-                            ),
-                            //     GestureDetector(
-                            //   onTap: () {
-                            //     //filterDialog(context);
-                            //   },
-                            //   child: Container(
-                            //     padding: EdgeInsets.all(5),
-                            //     //width: 50,
-                            //     height: ScreenUtils.calculateHeightPercentage(
-                            //         context, 338),
-                            //     decoration: BoxDecoration(
-                            //       //color:  AppColors.secondary_color,
-                            //       borderRadius: BorderRadius.circular(10),
-                            //       border: Border.all(
-                            //         color:
-                            //             AppColors.secondary_color.withOpacity(.5),
-                            //         width: 1,
-                            //       ),
-                            //     ),
-                            //     child:
-                            //         //Icon(Icons.tune, color: AppColors.secondary_color,size: 30,),
-                            //         SvgPicture.asset(
-                            //       'assets/filter.svg',
-                            //       // height: 30,
-                            //       width: 30,
-                            //     ),
-                            //   ),
-                            // ),
-                          ],
-                        ),
-                      ),
                       Expanded(
-                          child: selectedIndex == 0
-                              ? snapshot.data![0].home!.isNotEmpty
-                                  ? _buildHomeTab(snapshot.data![0].home)
-                                  : _buildEmptyPropertyState(
-                                      context,
-                                      "assets/decorationImage/mypropertyempty.jpg",
-                                      "No listing found",
-                                      () {
-                                        widget.email != null &&
-                                                widget.email != ""
-                                            ? Get.to(
-                                                AddPropHome(
-                                                  draftStep: 1,
-                                                  propertyCategory: 0,
-                                                ),
-                                                transition: Transition
-                                                    .rightToLeft, // Choose from various transition options
-                                                duration:
-                                                    Duration(milliseconds: 500),
-                                              )
-                                            : showAccountConfirmationDialog(
-                                                context: context,
-                                                title:
-                                                    'Profile Setup Incomplete',
-                                                content:
-                                                    'Please complete your profile to continue',
-                                                onAccountSetup: () async {
-                                                  Navigator.pushReplacement(
-                                                      context,
-                                                      MaterialPageRoute(
-                                                          builder: (context) =>
-                                                              AccountSetUp(
-                                                                otpViewModal:
-                                                                    Provider.of<
-                                                                            OtpViewModal>(
-                                                                        context,
-                                                                        listen:
-                                                                            false),
-                                                                type: 0,
-                                                                isGoogleLogin:
-                                                                    false,
-                                                                userData: {},
-                                                              )));
-                                                },
-                                              );
-                                        // Navigator.pushReplacement(
-                                        //   context,
-                                        //   MaterialPageRoute(
-                                        //     builder: (context) => AddPropHome(
-                                        //       draftStep: 1,
-                                        //       propertyCategory: 0,
-                                        //     ),
-                                        //   ),
-                                        // );
-                                      },
-                                    )
-                              : selectedIndex == 1
-                                  ? snapshot.data![0].commercial!.isNotEmpty
-                                      ? _buildCommercialTab(
-                                          snapshot.data![0].commercial)
-                                      : _buildEmptyPropertyState(
-                                          context,
-                                          "assets/decorationImage/mypropertyempty.jpg",
-                                          "No listing found",
-                                          () {
-                                            widget.email != null &&
-                                                    widget.email != ""
-                                                ? Get.to(
-                                                    AddPropHome(
-                                                      draftStep: 1,
-                                                      propertyCategory: 1,
-                                                    ),
-                                                    transition: Transition
-                                                        .rightToLeft, // Choose from various transition options
-                                                    duration: Duration(
-                                                        milliseconds: 500),
-                                                  )
-                                                : showAccountConfirmationDialog(
-                                                    context: context,
-                                                    title:
-                                                        'Profile Setup Incomplete',
-                                                    content:
-                                                        'Please complete your profile to continue',
-                                                    onAccountSetup: () async {
-                                                      Navigator.pushReplacement(
-                                                          context,
-                                                          MaterialPageRoute(
-                                                              builder:
-                                                                  (context) =>
-                                                                      AccountSetUp(
-                                                                        otpViewModal: Provider.of<OtpViewModal>(
-                                                                            context,
-                                                                            listen:
-                                                                                false),
-                                                                        type: 0,
-                                                                        isGoogleLogin:
-                                                                            false,
-                                                                        userData: {},
-                                                                      )));
-                                                    },
-                                                  );
-                                          },
+                        child: snapshot.data![0].payingGest!.isNotEmpty
+                            ? _buildPGTab(snapshot.data![0].payingGest)
+                            : _buildEmptyPropertyState(
+                                context,
+                                "assets/decorationImage/mypropertyempty.jpg",
+                                "No properties added yet.",
+                                () {
+                                  widget.email != ""
+                                      ? Get.to(
+                                          AddPropHome(
+                                            draftStep: 1,
+                                            propertyCategory: 2,
+                                          ),
+                                          transition: Transition.rightToLeft,
+                                          // Choose from various transition options
+                                          duration:
+                                              const Duration(milliseconds: 500),
                                         )
-                                  : selectedIndex == 2
-                                      ? snapshot.data![0].payingGest!.isNotEmpty
-                                          ? _buildPGTab(
-                                              snapshot.data![0].payingGest)
-                                          : _buildEmptyPropertyState(
-                                              context,
-                                              "assets/decorationImage/mypropertyempty.jpg",
-                                              "No listing found",
-                                              () {
-                                                widget.email != null &&
-                                                        widget.email != ""
-                                                    ? Get.to(
-                                                        AddPropHome(
-                                                          draftStep: 1,
-                                                          propertyCategory: 2,
-                                                        ),
-                                                        transition: Transition
-                                                            .rightToLeft, // Choose from various transition options
-                                                        duration: Duration(
-                                                            milliseconds: 500),
-                                                      )
-                                                    : showAccountConfirmationDialog(
-                                                        context: context,
-                                                        title:
-                                                            'Profile Setup Incomplete',
-                                                        content:
-                                                            'Please complete your profile to continue',
-                                                        onAccountSetup:
-                                                            () async {
-                                                          Navigator
-                                                              .pushReplacement(
+                                      : showAccountConfirmationDialog(
+                                          context: context,
+                                          title: 'Profile Setup Incomplete',
+                                          content:
+                                              'Please complete your profile to continue',
+                                          onAccountSetup: () async {
+                                            Navigator.pushReplacement(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        AccountSetUp(
+                                                          otpViewModal: provider
+                                                                  .Provider
+                                                              .of<OtpViewModal>(
                                                                   context,
-                                                                  MaterialPageRoute(
-                                                                      builder: (context) =>
-                                                                          AccountSetUp(
-                                                                            otpViewModal:
-                                                                                Provider.of<OtpViewModal>(context, listen: false),
-                                                                            type:
-                                                                                0,
-                                                                            isGoogleLogin:
-                                                                                false,
-                                                                            userData: {},
-                                                                          )));
-                                                        },
-                                                      );
-                                              },
-                                            )
-                                      : SizedBox()),
+                                                                  listen:
+                                                                      false),
+                                                          type: 0,
+                                                          isGoogleLogin: false,
+                                                          userData: const {},
+                                                        )));
+                                          },
+                                        );
+                                },
+                              ),
+                      ),
                     ],
                   );
                 } else {
-                  return Center(
+                  return const Center(
                     child: Text('No listing found'),
                   );
                 }
@@ -427,76 +255,62 @@ class _MyPropertiesState extends State<MyProperties>
     );
   }
 
-  Widget _buildHomeTab(
-    List<Home>? homes,
+  void SavedPrefrerredType(PayingGest payingGuest) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('prefferedgender', payingGuest.preferredGender!);
+  }
+
+  Widget _buildPGTab(
+    List<PayingGest>? pg,
   ) {
-    List<Home> groupedHomes = [];
-    final groupedMap = groupBy(homes!, (Home home) => home.status);
+    // pg!.sort((a, b) => a.status!.compareTo(b.status!));
+    List<PayingGest> groupedHomes = [];
+    final groupedMap = groupBy(pg!, (PayingGest home) => home.status);
     final sortedKeys = groupedMap.keys.toList()..sort();
 
     for (var status in sortedKeys) {
       groupedHomes.addAll(groupedMap[status]!);
     }
     return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       itemBuilder: (context, index) {
-        // print("111111111111 index $index isActive ${homes[index].status}");
+        final payingGuest = groupedHomes[index];
 
-        // print("222222222222 index $index status ${homes[index]}");
-
-        final home = groupedHomes[index];
-        String propertyType = home.propertyTypes!.type ?? "";
-        // if (home.propertyType != null) {
-        //   propertyType = propertyTypes.firstWhere(
-        //       (element) => element['id'] == home.propertyType,
-        //       orElse: () => {'type': ''})['type'];
-        // }
-
-        // print("wwwwwwwwwwwwwwww inedx $index home.status!  ${home.status!}");
-
-        // print("wwwwwwwwwwwwwwww inedx $index home.draftstep  ${home.draftstep!}");
-
-        return homes.length != 0
+        return pg.length != 0
             ? InkWell(
                 onTap: () {
-                  print("open issue==>${home.draftstep!}");
-                  if (home.draftstep! >= 4)
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PropertyDetails(
-                                  propertyId: home.id!,
-                                  userType: 0,
-                                  rating: 0.toString(),
-                                  isLogggedin: isLogggedin,
-                                )));
+                  Get.to(() => PgDetailsViewScreen(
+                        propertyId: payingGuest.id!,
+                        userType: 2,
+                        isLoggedIn: isLogggedin,
+                      ));
                 },
                 child: NewMyPropConatiner(
-                  isPgPaymentCheck: true,
-                  totalPgCount: 0,
-                   pgCount: 0,
-                  onViewPropertyInfo: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => PropertyDetails(
-                                propertyId: home.id!,
-                                userType: 0,
-                                rating: 0.toString(),
-                                isLogggedin: isLogggedin,
-                              ))),
+                  isPgPaymentCheck: payingGuest.isPGPaymentCheck,
+                  totalPgCount: payingGuest.pgTotalCount,
+                  pgCount: payingGuest.pgCount,
+                  onViewPropertyInfo: () => Get.to(() => PgDetailsViewScreen(
+                        propertyId: payingGuest.id!,
+                        userType: 2,
+                        isLoggedIn: isLogggedin,
+                      )),
+                  rentAmount: '',
                   isHome: selectedIndex == 0 ? true : false,
-                  isEnrolled: home.isEnrolled!,
-                  propertyId: home.id!,
-                  propertyImage:
-                      home.media!.isNotEmpty ? home.media![0].filePath! : "",
-                  propertyName: home.propertyName!,
-                  area: home.location!.area ?? "",
-                  city: home.location!.city ?? "",
-                  sqft: home.size ?? "",
-                  propertyStatus: home.status!,
-                  draftstep: home.draftstep!,
-                  propertyType: propertyType,
-                  propertycategory: home.category,
+                  isEnrolled: payingGuest.isEnrolled!,
+                  propertyId: payingGuest.id!,
+                  propertycategory: payingGuest.category,
+                  propertyImage: payingGuest.media.isNotEmpty
+                      ? payingGuest.media[0].filePath!
+                      : "",
+                  propertyName: payingGuest.propertyName!,
+                  area: payingGuest.location!.area ?? "",
+                  city: payingGuest.location!.city ?? "",
+                  sqft: payingGuest.pgRent.isEmpty
+                      ? ""
+                      : "₹${payingGuest.pgRent.first..split('-')[0]} /Month",
+                  propertyStatus: payingGuest.status!,
+                  propertyType: payingGuest.roomCategory.join(',').toString(),
+                  draftstep: payingGuest.draftstep!,
                   onReasonView: () {
                     showDialog(
                       context: context,
@@ -522,656 +336,6 @@ class _MyPropertiesState extends State<MyProperties>
                           ),
                           content: Container(
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 16),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4.0),
-                              color: Colors.grey.withOpacity(0.2),
-                            ),
-                            child: SingleChildScrollView(
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding:
-                                          const EdgeInsets.only(bottom: 8.0),
-                                      child: Text(
-                                        home.reason!,
-                                        style: GoogleFonts.nunito(
-                                          color: Colors.black,
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w600,
-                                        ),
-                                      ),
-                                    )
-                                  ]
-                                  // home. resubmitInfoList != null && home.resubmitInfoList!.isNotEmpty
-                                  //     ? home.resubmitInfoList!.map((info) {
-                                  // return Padding(
-                                  //   padding: const EdgeInsets.only(bottom: 8.0),
-                                  //   child: Text(
-                                  //    home.reason!,
-                                  //     style: GoogleFonts.nunito(
-                                  //       color: Colors.black,
-                                  //       fontSize: 16,
-                                  //       fontWeight: FontWeight.w600,
-                                  //     ),
-                                  //   ),
-                                  // );
-                                  //       }).toList()
-                                  //     : [
-                                  //         Text(
-                                  //           "No rejection reason available.",
-                                  //           style: GoogleFonts.nunito(
-                                  //             color: Colors.black,
-                                  //             fontSize: 16,
-                                  //             fontWeight: FontWeight.w600,
-                                  //           ),
-                                  //         ),
-                                  //       ],
-                                  ),
-                            ),
-                          ),
-                          actions: <Widget>[
-                            Container(
-                              width: 120,
-                              height: 48,
-                              child: CustomButtons(
-                                title: "Close",
-                                buttonTypeOutline: false,
-                                borderPriColor: false,
-                                onPress: () {
-                                  Navigator.pop(context);
-                                },
-                                buttonfullwidth: true,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  reSubmitInfo: home.resubmitInfoList,
-                  onResubmit: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => AddPropHome(
-                                  draftStep: 1,
-                                  propertyCategory: 0,
-                                  isresubmit: true,
-                                  propertyId: home.id,
-                                )));
-                  },
-                  onDeactivatePropert: () async {
-                    // await WebService.deActivateProperty(home.id!).then((value) {
-                    //   if (value == 200) {
-                    //     Navigator.pushReplacement(
-                    //         context,
-                    //         MaterialPageRoute(
-                    //             builder: (context) => MyProperties(
-                    //                   tabs: 0,
-                    //                 )));
-                    //   }
-                    // });
-
-                    showModalBottomSheet(
-                        isDismissible: true,
-                        enableDrag: false,
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) {
-                          return CustomDialogBox(
-                            isRegister: false,
-                            title1: 'Do you want to remove',
-                            title2: 'this property from live listings?',
-                            subtitle: 'subtitle',
-                            btnName: 'No',
-                            // btnName2:'Yes' ,
-                            onTap: () async {
-                              Navigator.pop(context);
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "Yes",
-                            onTap2: () async {
-                              await WebService.deActivateProperty(home.id!)
-                                  .then((value) {
-                                if (value == 200) {
-                                  Navigator.pop(context);
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => MyProperties(
-                                                tabs: 0,
-                                                email: widget.email ?? "",
-                                              )));
-                                }
-                              });
-                            },
-                          );
-                        });
-                  },
-                  onActivateProperty: () async {
-                    // await WebService.activateProperty(home.id!).then((value) {
-                    //   if (value == 200) {
-                    //     Navigator.pushReplacement(
-                    //         context,
-                    //         MaterialPageRoute(
-                    //             builder: (context) => MyProperties(
-                    //                   tabs: 0,
-                    //                 )));
-                    //   }
-                    // });
-
-                    showModalBottomSheet(
-                        isDismissible: true,
-                        enableDrag: false,
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) {
-                          return CustomDialogBox(
-                            isRegister: false,
-                            title1: 'Would you like to list',
-                            title2: '\nthis property now?',
-                            subtitle: 'subtitle',
-                            btnName: 'No',
-                            // btnName2:'Yes' ,
-                            onTap: () async {
-                              // Navigator.of(context).pop();
-                              Navigator.pop(context);
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "Yes",
-                            onTap2: () async {
-                              final result = await WebService.activateProperty(
-                                  home.id!, context);
-                              Navigator.pop(context);
-                              if (result['status'] == 200) {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => MyProperties(
-                                      tabs: 0,
-                                      email: widget.email ?? "",
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                          );
-                        });
-                  },
-                  onDeleteProperty: () {
-                    showDialog(
-                        context: context,
-                        builder: (BuildContext context) =>
-                            DeleteConfirmationDialog(
-                              onDelete: () async {
-                                await WebService.deleteProperty(
-                                        home.id!, context)
-                                    .then((value) {
-                                  SnackBarUtils.showSuccessSnackBar(
-                                      context, "Property deleted successfully");
-                                  Navigator.pop(context);
-                                  if (value == 200) {
-                                    Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => MyProperties(
-                                                  tabs: selectedIndex,
-                                                  email: widget.email ?? "",
-                                                )));
-
-                                    //  setState(() {
-                                    //    properties = getProperty();
-                                    //  });
-                                  }
-                                });
-                              },
-                            ));
-                  },
-                  selectedTab: selectedIndex,
-                  rentAmount: home.expectedRent ?? '',
-                ),
-              )
-            : Center(
-                child: Text(
-                  "'No listing found'",
-                  style: GoogleFonts.nunito(color: Colors.black),
-                ),
-              );
-      },
-      separatorBuilder: (BuildContext context, int index) {
-        return SizedBox(
-          height: 10,
-        );
-      },
-      itemCount: homes.length,
-    );
-  }
-
-  Widget _buildCommercialTab(
-    List<Commercial>? commercials,
-  ) {
-    List<Commercial> groupedHomes = [];
-    final groupedMap = groupBy(commercials!, (Commercial home) => home.status);
-    final sortedKeys = groupedMap.keys.toList()..sort();
-
-    for (var status in sortedKeys) {
-      groupedHomes.addAll(groupedMap[status]!);
-    }
-    return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      itemBuilder: (context, index) {
-        final commercial = groupedHomes[index];
-        String propertyType = commercial.propertyTypes!.type ?? "";
-        // if (commercial.propertyType != null) {
-        //   propertyType = commercialpropertyTypes.firstWhere(
-        //       (element) => element['id'] == commercial.propertyType,
-        //       orElse: () => {'type': ''})['type'];
-        // }
-        // print(
-        //     "wwwwwwwwwwwwwwww inedx $index commercial.status!  ${commercial.status!}");
-        // print(
-        //     "wwwwwwwwwwwwwwww inedx $index commercial.draftstep  ${commercial.draftstep!}");
-        return commercials.length != 0
-            ? InkWell(
-                onTap: () {
-                  if (commercial.draftstep! >= 4)
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => PropertyDetails(
-                                  propertyId: commercial.id!,
-                                  userType: 0,
-                                  rating: 0.toString(),
-                                  isLogggedin: isLogggedin,
-                                )));
-                },
-                child: NewMyPropConatiner(
-                  isPgPaymentCheck: true,
-                   totalPgCount: 0,
-                   pgCount: 0,
-                  onViewPropertyInfo: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => PropertyDetails(
-                                propertyId: commercial.id!,
-                                userType: 0,
-                                rating: 0.toString(),
-                                isLogggedin: isLogggedin,
-                              ))),
-                  rentAmount: commercial.expectedRent ?? '',
-                  isHome: selectedIndex == 0 ? true : false,
-                  isEnrolled: commercial.isEnrolled!,
-                  propertyId: commercial.id!,
-                  propertycategory: commercial.category,
-                  propertyImage: commercial.media!.isNotEmpty
-                      ? commercial.media![0].filePath!
-                      : "",
-                  propertyName: commercial.propertyName!,
-                  area: commercial.location!.area ?? "",
-                  city: commercial.location!.city ?? "",
-                  sqft: commercial.size!,
-                  propertyStatus: commercial.status!,
-                  propertyType: propertyType,
-                  draftstep: commercial.draftstep!,
-                  onReasonView: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        // return AlertDialog(
-                        //   surfaceTintColor: Colors.white,
-                        //   backgroundColor: Colors.white,
-                        //   title: Center(
-                        //     child: Text("${title}"),
-                        //   ),
-                        //   actions: <Widget>[
-                        //     TextButton(
-                        //       onPressed: () {
-                        //         Navigator.of(context).pop();
-                        //         // completer.complete(controller.text);
-                        //       },
-                        //       child: Text('Ok'),
-                        //     ),
-                        //   ],
-                        // )
-                        // print(
-                        //     "${getHomeEnrollmentItem(index).status!}");
-                        return AlertDialog(
-                          surfaceTintColor: Colors.white,
-                          backgroundColor: Colors.white,
-                          actionsAlignment: MainAxisAlignment.center,
-                          title: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  "Rejected reason",
-                                  style: GoogleFonts.nunito(
-                                    color: Colors.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          content: Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 16),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(4.0),
-                              color: Colors.grey.withOpacity(0.2),
-                            ),
-                            child: SingleChildScrollView(
-                              child: Text(
-                                "${commercial.rejectReason}",
-                                style: GoogleFonts.nunito(
-                                  color: Colors.black,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ),
-                          actions: <Widget>[
-                            Container(
-                              width: 120,
-                              height: 48,
-                              child: CustomButtons(
-                                title: "Close",
-                                buttonTypeOutline: false,
-                                borderPriColor: false,
-                                onPress: () {
-                                  Navigator.pop(context);
-                                },
-                                buttonfullwidth: true,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                  reSubmitInfo: commercial.resubmitInfoList,
-                  onResubmit: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => AddPropHome(
-                                  draftStep: 1,
-                                  propertyCategory: 1,
-                                  isresubmit: true,
-                                  propertyId: commercial.id,
-                                )));
-                  },
-                  onDeactivatePropert: () async {
-                    showModalBottomSheet(
-                        isDismissible: true,
-                        enableDrag: false,
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) {
-                          return CustomDialogBox(
-                            isRegister: false,
-                            title1: 'Do you want to remove',
-                            title2: 'this property from live listings?',
-                            subtitle: 'subtitle',
-                            btnName: 'No',
-                            // btnName2:'Yes' ,
-                            onTap: () async {
-                              Navigator.pop(context);
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "Yes",
-                            onTap2: () async {
-                              await WebService.deActivateProperty(
-                                      commercial.id!)
-                                  .then((value) {
-                                if (value == 200) {
-                                  Navigator.pop(context);
-                                  Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                          builder: (context) => MyProperties(
-                                                tabs: 1,
-                                                email: widget.email ?? "",
-                                              )));
-                                }
-                              });
-                            },
-                          );
-                        });
-                  },
-                  onActivateProperty: () async {
-                    showModalBottomSheet(
-                        isDismissible: true,
-                        enableDrag: false,
-                        context: context,
-                        backgroundColor: Colors.transparent,
-                        builder: (context) {
-                          return CustomDialogBox(
-                            isRegister: false,
-                            title1: 'Would you like to list',
-                            title2: '\nthis property now?',
-                            subtitle: 'subtitle',
-                            btnName: 'No',
-                            // btnName2:'Yes' ,
-                            onTap: () async {
-                              // Navigator.of(context).pop();
-                              Navigator.pop(context);
-                            },
-                            // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
-                              Icons.check,
-                              color: Colors.white,
-                            ),
-                            color: Colors.green,
-                            singleBtn: false,
-                            btnName2: "Yes",
-                            onTap2: () async {
-                              final result = await WebService.activateProperty(
-                                  commercial.id!, context);
-                              Navigator.pop(context);
-                              if (result['status'] == 200) {
-                                Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => MyProperties(
-                                      tabs: 1,
-                                      email: widget.email ?? "",
-                                    ),
-                                  ),
-                                );
-                              }
-                            },
-                          );
-                        });
-                  },
-                  onDeleteProperty: () {
-                    showDialog(
-                        context: context,
-                        builder: (BuildContext context) =>
-                            DeleteConfirmationDialog(
-                              onDelete: () async {
-                                await WebService.deleteProperty(
-                                        commercial.id!, context)
-                                    .then((value) {
-                                  SnackBarUtils.showSuccessSnackBar(
-                                      context, "Property deleted successfully");
-                                  Navigator.pop(context);
-                                  if (value == 200) {
-                                    Navigator.pushReplacement(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (context) => MyProperties(
-                                                  tabs: 1,
-                                                  email: widget.email ?? "",
-                                                )));
-                                    // setState(() {
-
-                                    // });
-                                  }
-                                });
-                              },
-                            ));
-                  },
-                  selectedTab: selectedIndex,
-                ),
-              )
-            : Center(
-                child: Text(
-                  "'No listing found'",
-                  style: GoogleFonts.nunito(color: Colors.black),
-                ),
-              );
-      },
-      separatorBuilder: (BuildContext context, int index) {
-        return SizedBox(
-          height: 10,
-        );
-      },
-      itemCount: commercials.length,
-    );
-  }
-
-  void SavedPrefrerredType(PayingGest payingGuest) async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    await prefs.setString('prefferedgender', payingGuest.preferredGender!);
-  }
-
-  Widget _buildPGTab(
-    List<PayingGest>? pg,
-  ) {
-    // pg!.sort((a, b) => a.status!.compareTo(b.status!));
-    List<PayingGest> groupedHomes = [];
-    final groupedMap = groupBy(pg!, (PayingGest home) => home.status);
-    final sortedKeys = groupedMap.keys.toList()..sort();
-
-    for (var status in sortedKeys) {
-      groupedHomes.addAll(groupedMap[status]!);
-    }
-    return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      itemBuilder: (context, index) {
-        final payingGuest = groupedHomes[index];
-        String propertyType = '';
-        // SavedPrefrerredType(payingGuest);
-        // if (commercial.propertyType != null) {
-        //   propertyType = commercialpropertyTypes.firstWhere(
-        //       (element) => element['id'] == commercial.propertyType,
-        //       orElse: () => {'type': ''})['type'];
-        // }
-        // print(
-        //     "wwwwwwwwwwwwwwww inedx $index commercial.status!  ${commercial.status!}");
-        // print(
-        //     "wwwwwwwwwwwwwwww inedx $index commercial.draftstep  ${commercial.draftstep!}");
-        return pg.length != 0
-            ? InkWell(
-                onTap: () {
-                  if (payingGuest.draftstep! >= 4)
-                    Get.to(() => PropertyDetails(
-                          propertyId: payingGuest.id!,
-                          userType: 0,
-                          rating: 0.toString(),
-                          isLogggedin: isLogggedin,
-                        ));
-                  // Navigator.push(
-                  //     context,
-                  //     MaterialPageRoute(
-                  // builder: (context) => PropertyDetails(
-                  //       propertyId: payingGuest.id!,
-                  //       userType: 0,
-                  //     )));
-                },
-                child: NewMyPropConatiner(
-                  isPgPaymentCheck: payingGuest.isPGPaymentCheck,
-                   totalPgCount: payingGuest.pgTotalCount,
-                  pgCount: payingGuest.pgCount,
-                  onViewPropertyInfo: () => Get.to(() => PropertyDetails(
-                        propertyId: payingGuest.id!,
-                        userType: 0,
-                        rating: 0.toString(),
-                        isLogggedin: isLogggedin,
-                      )),
-                  rentAmount: '',
-                  isHome: selectedIndex == 0 ? true : false,
-                  isEnrolled: payingGuest.isEnrolled!,
-                  propertyId: payingGuest.id!,
-                  propertycategory: payingGuest.category,
-                  propertyImage: payingGuest.media.isNotEmpty
-                      ? payingGuest.media[0].filePath!
-                      : "",
-                  propertyName: payingGuest.propertyName!,
-                  area: payingGuest.location!.area ?? "",
-                  city: payingGuest.location!.city ?? "",
-                  sqft: payingGuest.pgRent.isEmpty
-                      ? ""
-                      : "₹${payingGuest.pgRent.first..split('-')[0]} /Month",
-                  propertyStatus: payingGuest.status!,
-                  propertyType: payingGuest.roomCategory.join(',').toString(),
-                  draftstep: payingGuest.draftstep!,
-                  onReasonView: () {
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        // return AlertDialog(
-                        //   surfaceTintColor: Colors.white,
-                        //   backgroundColor: Colors.white,
-                        //   title: Center(
-                        //     child: Text("${title}"),
-                        //   ),
-                        //   actions: <Widget>[
-                        //     TextButton(
-                        //       onPressed: () {
-                        //         Navigator.of(context).pop();
-                        //         // completer.complete(controller.text);
-                        //       },
-                        //       child: Text('Ok'),
-                        //     ),
-                        //   ],
-                        // )
-                        // print(
-                        //     "${getHomeEnrollmentItem(index).status!}");
-                        return AlertDialog(
-                          surfaceTintColor: Colors.white,
-                          backgroundColor: Colors.white,
-                          actionsAlignment: MainAxisAlignment.center,
-                          title: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  "Rejected reason",
-                                  style: GoogleFonts.nunito(
-                                    color: Colors.black,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          content: Container(
-                            padding: EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 16),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(4.0),
@@ -1237,7 +401,7 @@ class _MyPropertiesState extends State<MyProperties>
                               Navigator.pop(context);
                             },
                             // onTap2: () => Navigator.of(context).pop(true),
-                            icon: Icon(
+                            icon: const Icon(
                               Icons.check,
                               color: Colors.white,
                             ),
@@ -1255,7 +419,9 @@ class _MyPropertiesState extends State<MyProperties>
                                       MaterialPageRoute(
                                           builder: (context) => MyProperties(
                                                 tabs: 2,
-                                                email: widget.email ?? "",
+                                                email: widget.email,
+                                                isBottomMenu:
+                                                    widget.isBottomMenu,
                                               )));
                                 }
                               });
@@ -1282,23 +448,21 @@ class _MyPropertiesState extends State<MyProperties>
                           onTap: () {
                             Navigator.pop(context);
                           },
-                          icon: Icon(Icons.check, color: Colors.white),
+                          icon: const Icon(Icons.check, color: Colors.white),
                           color: Colors.green,
                           singleBtn: false,
                           btnName2: "Yes",
                           onTap2: () async {
-                            Navigator.pop(context); // Close bottom sheet first
-
-                            // Delay added for safety to allow modal closing transition
-                            await Future.delayed(Duration(milliseconds: 300));
-
+                            Navigator.pop(context);
+                            await Future.delayed(
+                                const Duration(milliseconds: 300));
                             final result = await WebService.activateProperty(
                                 payingGuest.id!, parentContext);
 
                             if (result['status'] == 200) {
                               if (result['type'] == "razorpay") {
                                 showDeleteConfirmationDialog(
-                                  context: parentContext, // Use parent context
+                                  context: parentContext,
                                   title: 'Choose a plan',
                                   content: result['message'],
                                   onDelete: () {
@@ -1306,10 +470,13 @@ class _MyPropertiesState extends State<MyProperties>
                                       parentContext,
                                       MaterialPageRoute(
                                         builder: (context) => AddOnScreen(
-                                            propertyId: payingGuest.id!,
-                                            pgCount: payingGuest.pgCount,
-                                            pgTotalCount: payingGuest.pgTotalCount,
-                                            isPgPaymentCheck: payingGuest.isPGPaymentCheck,),
+                                          propertyId: payingGuest.id!,
+                                          pgCount: payingGuest.pgCount,
+                                          pgTotalCount:
+                                              payingGuest.pgTotalCount,
+                                          isPgPaymentCheck:
+                                              payingGuest.isPGPaymentCheck,
+                                        ),
                                       ),
                                     );
                                   },
@@ -1320,7 +487,8 @@ class _MyPropertiesState extends State<MyProperties>
                                   MaterialPageRoute(
                                     builder: (context) => MyProperties(
                                       tabs: 2,
-                                      email: widget.email ?? "",
+                                      email: widget.email,
+                                      isBottomMenu: widget.isBottomMenu,
                                     ),
                                   ),
                                 );
@@ -1344,12 +512,17 @@ class _MyPropertiesState extends State<MyProperties>
                                       context, "Property deleted successfully");
                                   Navigator.pop(context);
                                   if (value == 200) {
+                                    ref
+                                        .read(pgListProvider.notifier)
+                                        .removeProperty(payingGuest.id!);
                                     Navigator.pushReplacement(
                                         context,
                                         MaterialPageRoute(
                                             builder: (context) => MyProperties(
                                                   tabs: 2,
                                                   email: widget.email ?? "",
+                                                  isBottomMenu:
+                                                      widget.isBottomMenu,
                                                 )));
                                     // setState(() {
 
@@ -1370,7 +543,7 @@ class _MyPropertiesState extends State<MyProperties>
               );
       },
       separatorBuilder: (BuildContext context, int index) {
-        return SizedBox(
+        return const SizedBox(
           height: 10,
         );
       },
@@ -1380,32 +553,35 @@ class _MyPropertiesState extends State<MyProperties>
 
   Widget _buildEmptyPropertyState(BuildContext context, String imagePath,
       String message, VoidCallback onAddProperty) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(height: 50),
-        Image.asset(
-          imagePath,
-          height: 150,
-          width: 150,
-        ),
-        Text(
-          message,
-          style: GoogleFonts.nunito(color: Colors.black, fontSize: 20),
-        ),
-        SizedBox(height: 10),
-        InkWell(
-          onTap: onAddProperty,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 55, vertical: 10),
-            decoration: BoxDecoration(
-              color: AppColors.secondary_color,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text('Add Property', style: AppTextStyles.buttonWhite16Bold),
+    return Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.home,
+            size: 150,
+            color: Colors.grey,
           ),
-        ),
-      ],
+          Text(
+            message,
+            style: GoogleFonts.nunito(color: Colors.black, fontSize: 20),
+          ),
+          const SizedBox(height: 10),
+          InkWell(
+            onTap: onAddProperty,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 55, vertical: 10),
+              decoration: BoxDecoration(
+                color: AppColors.app_primary_color,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child:
+                  Text('Add Property', style: AppTextStyles.buttonWhite16Bold),
+            ),
+          ),
+          const SizedBox(height: 50),
+        ],
+      ),
     );
   }
 
@@ -1485,7 +661,8 @@ class _MyPropertiesState extends State<MyProperties>
                     child: Container(
                       height: 50,
                       decoration: BoxDecoration(
-                        color: AppColors.primary_color,
+                        color: Colors.transparent,
+                        border: Border.all(color: AppColors.app_primary_color),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Center(
@@ -1493,14 +670,14 @@ class _MyPropertiesState extends State<MyProperties>
                           'Later',
                           style: GoogleFonts.nunito(
                             fontWeight: FontWeight.w500,
-                            color: Colors.white,
+                            color: AppColors.app_primary_color,
                           ),
                         ),
                       ),
                     ),
                   ),
                 ),
-                SizedBox(width: 12),
+                const SizedBox(width: 12),
                 // "Upgrade Now" button
                 Expanded(
                   child: InkWell(
@@ -1511,7 +688,7 @@ class _MyPropertiesState extends State<MyProperties>
                     child: Container(
                       height: 50,
                       decoration: BoxDecoration(
-                        color: AppColors.secondary_color,
+                        color: AppColors.app_primary_color,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Center(
@@ -1546,8 +723,8 @@ class DeleteConfirmationDialog extends StatelessWidget {
     return AlertDialog(
       backgroundColor: Colors.white,
       surfaceTintColor: Colors.white,
-      title: Text('Delete Property'),
-      content: Text('Are you sure you want to delete this property?'),
+      title: const Text('Delete Property'),
+      content: const Text('Are you sure you want to delete this property?'),
       actions: [
         InkWell(
           onTap: () {
@@ -1558,14 +735,14 @@ class DeleteConfirmationDialog extends StatelessWidget {
             width: 70,
             decoration: BoxDecoration(
                 color: Colors.white,
-                border: Border.all(color: AppColors.secondary_color),
+                border: Border.all(color: AppColors.app_primary_color),
                 borderRadius: BorderRadius.circular(8)),
             child: Center(
               child: Text(
                 'No',
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w500,
-                    color: AppColors.secondary_color),
+                    color: AppColors.app_primary_color),
               ),
             ),
           ),
@@ -1576,7 +753,7 @@ class DeleteConfirmationDialog extends StatelessWidget {
             height: 50,
             width: 70,
             decoration: BoxDecoration(
-                color: AppColors.secondary_color,
+                color: AppColors.app_primary_color,
                 borderRadius: BorderRadius.circular(8)),
             child: Center(
               child: Text(

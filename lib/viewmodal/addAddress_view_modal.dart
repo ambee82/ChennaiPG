@@ -24,18 +24,13 @@ class AddressViewModal extends ChangeNotifier {
       String pincode,
       int governmentproof,
       BuildContext context,
+      double lat,
+      double long,
       String pincodel) async {
     _otpResponse = null;
     _isLoading = true;
     notifyListeners();
 
-    // bool isConnected = await NetworkUtil.checkNetworkConnectivity();
-    // if (!isConnected) {
-    //   _isLoading = false;
-    //   notifyListeners();
-
-    //   return _otpResponse!;
-    // }
 
     try {
       final OtpResponse response = await WebService.addAddress(
@@ -52,6 +47,8 @@ class AddressViewModal extends ChangeNotifier {
           email,
           pincode,
           governmentproof,
+          lat,
+          long,
           context,
           pincodel);
       _otpResponse = response;

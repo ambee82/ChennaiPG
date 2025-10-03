@@ -33,7 +33,7 @@ class _LogoGifSState extends State<LogoGifS> with TickerProviderStateMixin {
         // !gifCompleted
         //         ?
         Gif(
-      image: AssetImage('assets/logo/hovee_rent_ V2.gif'),
+      image: const AssetImage('assets/logo/hovee_rent_ V2.gif'),
       height: 60,
       width: 150,
 
@@ -52,7 +52,7 @@ class _LogoGifSState extends State<LogoGifS> with TickerProviderStateMixin {
         gif_controller.reset();
         gif_controller.forward();
 
-        Future.delayed(Duration(seconds: 4), () {
+        Future.delayed(const Duration(seconds: 4), () {
           // print("\n\n\nqqqqqqqqqq\n\n\n");
           gifCompleted = true;
           setState(() {
@@ -63,6 +63,5 @@ class _LogoGifSState extends State<LogoGifS> with TickerProviderStateMixin {
         //gif_controller.stop();
       },
     );
- 
   }
 }

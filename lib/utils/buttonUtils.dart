@@ -7,8 +7,10 @@ class CustomButtons extends StatefulWidget {
   String title;
   bool buttonTypeOutline;
   bool borderPriColor;
+  bool? secondaryColor;
   Function() onPress;
   bool buttonfullwidth;
+
   CustomButtons({
     super.key,
     required this.title,
@@ -16,6 +18,7 @@ class CustomButtons extends StatefulWidget {
     required this.borderPriColor,
     required this.onPress,
     required this.buttonfullwidth,
+    this.secondaryColor,
   });
 
   @override
@@ -30,14 +33,16 @@ class _CustomButtonsState extends State<CustomButtons> {
     return InkWell(
       onTap: () {
         if (_isButtonDisabled) return;
-        setState(() {
-          _isButtonDisabled = true;
-        });
-        widget.onPress();
-        Future.delayed(Duration(seconds: 2), () {
+        if (mounted)
           setState(() {
-            _isButtonDisabled = false;
+            _isButtonDisabled = true;
           });
+        widget.onPress();
+        Future.delayed(const Duration(seconds: 2), () {
+          if (mounted)
+            setState(() {
+              _isButtonDisabled = false;
+            });
         });
       },
       child: Container(
@@ -48,13 +53,17 @@ class _CustomButtonsState extends State<CustomButtons> {
                 ? Colors.grey
                 : widget.buttonTypeOutline
                     ? Colors.white
-                    : AppColors.primary_color,
+                    : widget.secondaryColor != null
+                        ? AppColors.app_primary_color
+                        : AppColors.primary_color,
             border: Border.all(
               color: widget.buttonTypeOutline && !widget.borderPriColor
                   ? AppColors.primary_color
                   : widget.buttonTypeOutline && widget.borderPriColor
                       ? AppColors.primary_color
-                      : Colors.white, // Border color
+                      : widget.secondaryColor != null
+                          ? AppColors.app_primary_color
+                          : Colors.white, // Border color
               // width: 2.0, // Border width
             ),
             borderRadius: BorderRadius.circular(8)),
@@ -157,19 +166,20 @@ class _SingleButtonState extends State<SingleButton> {
       child: InkWell(
         onTap: () {
           if (_isButtonDisabled) return;
-
-          setState(() {
-            _isButtonDisabled = true;
-          });
+          if (mounted)
+            setState(() {
+              _isButtonDisabled = true;
+            });
 
           // Trigger the actual button action
           widget.onPress();
 
           // Re-enable the button after a delay
-          Future.delayed(Duration(seconds: 1), () {
-            setState(() {
-              _isButtonDisabled = false;
-            });
+          Future.delayed(const Duration(seconds: 1), () {
+            if (mounted)
+              setState(() {
+                _isButtonDisabled = false;
+              });
           });
         },
         child: Container(
@@ -196,13 +206,13 @@ class _SingleButtonState extends State<SingleButton> {
   }
 }
 
-
 class CustomButtons1 extends StatefulWidget {
   String title;
   bool buttonTypeOutline;
   bool borderPriColor;
   Function() onPress;
   bool buttonfullwidth;
+
   CustomButtons1({
     super.key,
     required this.title,
@@ -224,14 +234,16 @@ class _CustomButtons1State extends State<CustomButtons1> {
     return InkWell(
       onTap: () {
         if (_isButtonDisabled) return;
-        setState(() {
-          _isButtonDisabled = true;
-        });
-        widget.onPress();
-        Future.delayed(Duration(seconds: 2), () {
+        if (mounted)
           setState(() {
-            _isButtonDisabled = false;
+            _isButtonDisabled = true;
           });
+        widget.onPress();
+        Future.delayed(const Duration(seconds: 2), () {
+          if (mounted)
+            setState(() {
+              _isButtonDisabled = false;
+            });
         });
       },
       child: Container(
@@ -242,12 +254,12 @@ class _CustomButtons1State extends State<CustomButtons1> {
                 ? Colors.grey
                 : widget.buttonTypeOutline
                     ? Colors.white
-                    : AppColors.secondary_color,
+                    : AppColors.app_primary_color,
             border: Border.all(
               color: widget.buttonTypeOutline && !widget.borderPriColor
-                  ? AppColors.secondary_color
+                  ? AppColors.app_primary_color
                   : widget.buttonTypeOutline && widget.borderPriColor
-                      ? AppColors.secondary_color
+                      ? AppColors.app_primary_color
                       : Colors.white, // Border color
               // width: 2.0, // Border width
             ),
@@ -261,7 +273,7 @@ class _CustomButtons1State extends State<CustomButtons1> {
                 color: widget.buttonTypeOutline && !widget.borderPriColor
                     ? AppColors.primary_color
                     : widget.buttonTypeOutline && widget.borderPriColor
-                        ? AppColors.secondary_color
+                        ? AppColors.app_primary_color
                         : Colors.white),
           ),
         ),
@@ -270,13 +282,13 @@ class _CustomButtons1State extends State<CustomButtons1> {
   }
 }
 
-
 class CustomButton extends StatefulWidget {
   String title;
   bool buttonTypeOutline;
   bool borderPriColor;
   Function() onPress;
   bool buttonfullwidth;
+
   CustomButton({
     super.key,
     required this.title,
@@ -298,14 +310,16 @@ class _CustomButtonState extends State<CustomButton> {
     return InkWell(
       onTap: () {
         if (_isButtonDisabled) return;
-        setState(() {
-          _isButtonDisabled = true;
-        });
-        widget.onPress();
-        Future.delayed(Duration(seconds: 2), () {
+        if (mounted)
           setState(() {
-            _isButtonDisabled = false;
+            _isButtonDisabled = true;
           });
+        widget.onPress();
+        Future.delayed(const Duration(seconds: 2), () {
+          if (mounted)
+            setState(() {
+              _isButtonDisabled = false;
+            });
         });
       },
       child: Container(

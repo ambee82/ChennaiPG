@@ -1,10 +1,13 @@
-enum Environments { DEVELOPMENT, UAT, PRO }
+enum Environments { DEVELOPMENT, UAT, PRO, DEV }
 
 class APIConfig {
   static Environments? environmentBuild;
 
   static String urlsConfig() {
     switch (environmentBuild) {
+      // https://insakal.com/hoveeRent/api/public/api
+      case Environments.DEV:
+        return "https://insakal.com/hoveeRent/api/public/api/";
       case Environments.DEVELOPMENT:
         return "https://hoveerent.com/dev/api/public/api/";
       case Environments.UAT:
@@ -18,6 +21,8 @@ class APIConfig {
 
   static String environmentConfig() {
     switch (environmentBuild) {
+      case Environments.DEV:
+        return "DEV";
       case Environments.DEVELOPMENT:
         return "DEVELOPMENT";
       case Environments.UAT:

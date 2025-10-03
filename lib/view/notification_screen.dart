@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -11,24 +12,31 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/timeUtils.dart';
+import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/myRatingsOwner.dart';
 import 'package:who_we/view/UserRatings/myRatingsTenant.dart';
+import 'package:who_we/view/UserRatings/pg_ratings_owner_list.dart';
+import 'package:who_we/view/UserRatings/pg_ratings_tenant_list.dart';
 
 import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
 import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
 import 'package:who_we/view/my_properties.dart';
 import 'package:who_we/view/owner_verification_list.dart';
+import 'package:who_we/view/pg/state_management/pg_list_state.dart';
 import 'package:who_we/view/tenantVerificationList.dart';
+import 'package:who_we/view/verification/owner_enquiries_list.dart';
+import 'package:who_we/view/verification/tenant_enquiries_list.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
-class NotificationScreeng extends StatefulWidget {
+class NotificationScreeng extends ConsumerStatefulWidget {
   const NotificationScreeng({super.key});
 
   @override
-  State<NotificationScreeng> createState() => _NotificationScreengState();
+  ConsumerState<NotificationScreeng> createState() =>
+      _NotificationScreengState();
 }
 
-class _NotificationScreengState extends State<NotificationScreeng>
+class _NotificationScreengState extends ConsumerState<NotificationScreeng>
     with SingleTickerProviderStateMixin {
   bool _isLoading = false;
   List<NotificationG> notificationList = [];
@@ -38,58 +46,56 @@ class _NotificationScreengState extends State<NotificationScreeng>
   void initState() {
     // TODO: implement initState
     super.initState();
-    _tabController = TabController(length: 4, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _tabController.addListener(() {
       setState(() {});
     });
-    getNotification();
+    getNotification(true);
   }
 
-  void getNotification() async {
-    setState(() {
-      _isLoading = true;
-    });
+  void getNotification(bool loadingTrue) async {
+    if (loadingTrue) {
+      setState(() {
+        _isLoading = true;
+      });
+    }
 
     WebService.getNotification().then((value) {
       if (value.statuscode == 200) {
-        // print("getting values===1234567890===>${value.notifications.length}");
+        final count = value.notifications.where((e) {
+          return e.read == 0;
+        }).length;
+        ref.read(pgListProvider.notifier).setNotificationCount(count);
         setState(() {
           notificationList = value.notifications.toList();
-          _isLoading = false;
+          if (loadingTrue) {
+            _isLoading = false;
+          }
         });
       } else {
+        if (loadingTrue) {
+          setState(() {
+            _isLoading = false;
+          });
+        }
+      }
+    }).catchError((error) {
+      if (loadingTrue) {
         setState(() {
           _isLoading = false;
         });
       }
-    }).catchError((error) {
-      setState(() {
-        _isLoading = false;
-      });
     });
   }
 
   void readAllNotification() async {
-    setState(() {
-      _isLoading = true;
-    });
     WebService.ReadAllNotification(context).then((value) {
       if (value == 200) {
-        setState(() {
-          getNotification();
-          _isLoading = false;
-        });
-      } else {
-        setState(() {
-          _isLoading = false;
-        });
+        getNotification(true);
       }
     }).catchError((error) {
-      setState(() {
-        _isLoading = false;
-      });
+      print(error);
     });
-    ;
   }
 
   Widget buildTab(String label, int index) {
@@ -98,10 +104,10 @@ class _NotificationScreengState extends State<NotificationScreeng>
       child: Container(
         height: 40,
         width: 120,
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.secondary_color
+              ? AppColors.app_primary_color
               : Colors.black.withOpacity(0.10),
           borderRadius: BorderRadius.circular(8.0),
         ),
@@ -122,11 +128,9 @@ class _NotificationScreengState extends State<NotificationScreeng>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBarHeader(
-          // isBottomMenu: false,
-          ),
+      appBar: const CustomAppBarHeader(),
       body: _isLoading
-          ? CustomLoader()
+          ? const CustomLoader()
           : notificationList.isEmpty
               ? Center(
                   child: Column(
@@ -136,8 +140,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
                         padding: const EdgeInsets.only(top: 50.0),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 50.0),
-                          child: Image.asset(
-                              "assets/sampleUse/noNotification.png"),
+                          child: Image.asset("assets/no_notification.webp"),
                         ),
                       ),
                       Text(
@@ -148,7 +151,7 @@ class _NotificationScreengState extends State<NotificationScreeng>
                   ),
                 )
               : Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,16 +159,19 @@ class _NotificationScreengState extends State<NotificationScreeng>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('    Notifications',
-                            style: AppTextStyles.heading18,),
+                          Text(
+                            '  Notifications',
+                            style: AppTextStyles.heading18,
+                          ),
                           TextButton(
                               onPressed: () {
                                 readAllNotification();
                               },
                               child: Text(
                                 'Mark all as read',
-                                textScaler: TextScaler.linear(1.1),
-                                style: AppTextStyles.rentAmount,
+                                textScaler: const TextScaler.linear(1.1),
+                                style: AppTextStyles.rentAmount.copyWith(
+                                    color: AppColors.app_primary_color),
                               ))
                         ],
                       ),
@@ -173,8 +179,10 @@ class _NotificationScreengState extends State<NotificationScreeng>
                         alignment: Alignment.centerLeft,
                         padding: EdgeInsets.zero,
                         child: TabBar(
+                          indicatorColor: AppColors.app_primary_color,
                           controller: _tabController,
-                          labelPadding: EdgeInsets.symmetric(horizontal: 5),
+                          labelPadding:
+                              const EdgeInsets.symmetric(horizontal: 5),
                           padding: EdgeInsets.zero,
                           indicatorPadding: EdgeInsets.zero,
                           isScrollable: true,
@@ -182,13 +190,12 @@ class _NotificationScreengState extends State<NotificationScreeng>
                           tabs: [
                             buildTab('All', 0),
                             buildTab('Verification', 1),
-                            buildTab('Enrollment', 2),
-                            buildTab('Ratings', 3),
+                            buildTab('Ratings', 2),
                           ],
                         ),
                       ),
                       _isLoading
-                          ? CircularProgressIndicator()
+                          ? const CircularProgressIndicator()
                           : Expanded(
                               child: TabBarView(
                                 controller: _tabController,
@@ -196,8 +203,6 @@ class _NotificationScreengState extends State<NotificationScreeng>
                                   buildNotificationList(notificationList),
                                   buildNotificationList(
                                       filterNotifications('Verification')),
-                                  buildNotificationList(
-                                      filterNotifications('Enrollment')),
                                   buildNotificationList(
                                       filterNotifications('Rating')),
                                 ],
@@ -222,11 +227,14 @@ class _NotificationScreengState extends State<NotificationScreeng>
     if (sendRole == 2) {
       switch (module) {
         case 'Verification':
-          targetScreen = OwnerVerficationList(
-            homeFilterIndex: 4,
-            tabIndex: type,
+          targetScreen = const OwnerEnquiriesList(
             isBottomMenu: false,
           );
+          //     OwnerVerficationList(
+          //   homeFilterIndex: 4,
+          //   tabIndex: type,
+          //   isBottomMenu: false,
+          // );
           break;
         case 'Enrollment':
           targetScreen = OwnerMyEnrollments(
@@ -236,13 +244,17 @@ class _NotificationScreengState extends State<NotificationScreeng>
           );
           break;
         case 'Rating':
-          targetScreen = OwnerMyRatings(isBottomMenu: false);
+          targetScreen = const PgRatingsOwnerList(isBottomMenu: false);
           break;
-          case 'MyProperty':
-          targetScreen = MyProperties(tabs: 0, email:  "",);
+        case 'MyProperty':
+          targetScreen = MyProperties(
+            tabs: 0,
+            email: "",
+            isBottomMenu: false,
+          );
           break;
         default:
-          targetScreen = NotificationScreeng();
+          targetScreen = const NotificationScreeng();
           break;
       }
 
@@ -255,11 +267,14 @@ class _NotificationScreengState extends State<NotificationScreeng>
     } else {
       switch (module) {
         case 'Verification':
-          targetScreen = VerificationTenantListScreen(
-            isBottomMenu: false,
-            homeFilterIndex: 4,
-            tabIndex: type,
+          targetScreen = const TenantEnquiriesList(
+            isBottomMenu: true,
           );
+          //     VerificationTenantListScreen(
+          //   isBottomMenu: false,
+          //   homeFilterIndex: 4,
+          //   tabIndex: type,
+          // );
           break;
         case 'Enrollment':
           targetScreen = MyEnrollments(
@@ -269,12 +284,12 @@ class _NotificationScreengState extends State<NotificationScreeng>
           );
           break;
         case 'Rating':
-          targetScreen = MyRatingsTenant(
+          targetScreen = const PgRatingsTenantList(
             isBottomMenu: false,
           );
-         
+
         default:
-          targetScreen = NotificationScreeng();
+          targetScreen = const NotificationScreeng();
           break;
       }
 
@@ -285,7 +300,6 @@ class _NotificationScreengState extends State<NotificationScreeng>
         ),
       );
     }
-    throw Exception("error");
   }
 
   Widget buildNotificationList(List<NotificationG> notifications) {
@@ -295,11 +309,14 @@ class _NotificationScreengState extends State<NotificationScreeng>
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 50.0),
+                  padding: const EdgeInsets.only(top: 100.0),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 50.0),
-                    child: Image.asset("assets/sampleUse/noNotification.png"),
+                    child: Image.asset("assets/no_notification.webp"),
                   ),
+                ),
+                const SizedBox(
+                  height: 10,
                 ),
                 Text(
                   "No notification yet!",
@@ -318,23 +335,24 @@ class _NotificationScreengState extends State<NotificationScreeng>
                 direction: DismissDirection.horizontal,
                 background: Container(
                   color: Colors.red,
-                  child: Icon(Icons.delete, color: Colors.white),
                   alignment: Alignment.centerLeft,
-                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: const Icon(Icons.delete, color: Colors.white),
+                ),
+                secondaryBackground: Container(
+                  color: Colors.red,
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: const Icon(Icons.delete, color: Colors.white),
                 ),
                 onDismissed: (direction) async {
                   await WebService.deleteNotification(notifications[index].id!)
                       .then(
                     (value) {
                       if (value == 200) {
-                        setState(() {
-                          getNotification();
-                        });
-                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                          content: Text(
-                            'Notification deleted',
-                          ),
-                        ));
+                        getNotification(false);
+                        SnackBarUtils.showSuccessSnackBar(
+                            context, 'Notification deleted successfully');
                       }
                     },
                   );
@@ -343,10 +361,6 @@ class _NotificationScreengState extends State<NotificationScreeng>
                   onTap: () async {
                     SharedPreferences prefs =
                         await SharedPreferences.getInstance();
-                    print(
-                        "acceptance code====>${notification.verification_status}");
-                    print(
-                        "acceptance code====>${notification.enrollment_status}");
                     await prefs.remove("acceptance_code");
                     await prefs.setString('acceptance_code',
                         jsonEncode(notification.acceptance_code));
@@ -354,11 +368,8 @@ class _NotificationScreengState extends State<NotificationScreeng>
                     int statuscode = await WebService.ReadNotification(
                         context, notification.id!);
                     if (statuscode == 200) {
-                      getNotification();
-                      print(
-                          "getting values from notification verification==>${notification.type}");
-                      print(
-                          "getting values from notification enrolment==>${notification.enrollment_status!}");
+                      getNotification(false);
+
                       _onNotificationTap(
                           context,
                           notification.module!,
@@ -386,63 +397,64 @@ class _NotificationScreengState extends State<NotificationScreeng>
                     child: ClipOval(
                       child: CachedNetworkImage(
                         fit: BoxFit.cover,
-                         width: 60,
-                                          height: 70,
+                        width: 60,
+                        height: 70,
                         imageUrl: notification.propertymedia != null
                             ? notification.propertymedia!.filePath!
                             : "",
                         errorWidget: (context, url, error) =>
-                            Icon(Icons.no_photography_rounded),
+                            const Icon(Icons.no_photography_rounded),
                       ),
                     ),
                   ),
-                  title: Text(notification.title ?? 'No Title',style: AppTextStyles.propertySize,),
+                  title: Text(
+                    notification.title ?? 'No Title',
+                    style: AppTextStyles.propertySize,
+                  ),
                   subtitle: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(notification.message ?? 'No Message',style: AppTextStyles.noteGrey14,),
+                      Text(
+                        notification.message ?? 'No Message',
+                        style: AppTextStyles.noteGrey14,
+                      ),
                       Row(
                         children: [
-                          Icon(Icons.timer_outlined,size: 16,color: Colors.grey,),
+                          const Icon(
+                            Icons.timer_outlined,
+                            size: 16,
+                            color: Colors.grey,
+                          ),
                           Text(
                             timeAgo(notification.createdAt!),
-                            // formatDateTime(notification.createdAt!),
                             style: GoogleFonts.nunito(
-                                fontSize: 12, color: Colors.grey,fontStyle: FontStyle.italic),
+                                fontSize: 12,
+                                color: Colors.grey,
+                                fontStyle: FontStyle.italic),
                           ),
                         ],
                       ),
                     ],
                   ),
                   trailing: notification.read == 1
-                      ? Icon(Icons.mark_email_read)
-                      : Icon(Icons.mark_email_unread),
+                      ? const Icon(
+                          Icons.mark_email_read,
+                          color: Colors.green,
+                        )
+                      : const Icon(
+                          Icons.circle,
+                          size: 15,
+                          color: Colors.red,
+                        ),
                 ),
               );
             },
             separatorBuilder: (BuildContext context, int index) {
-              return Divider();
+              return const Divider();
             },
           );
   }
 
-//   String formatDate(String? dateStr) {
-//     if (dateStr == null || dateStr.isEmpty) return 'No Date';
-//     final dateTime = DateTime.parse(dateStr);
-//     return DateFormat.yMMMd().add_jm().format(dateTime);
-//   }
-//   String formatDateTime(String dateTimeString) {
-//   // Parse the DateTime string
-//   DateTime dateTime = DateTime.parse(dateTimeString);
-
-//   // Define the desired output format
-//   DateFormat formatter = DateFormat('yyyy-MM-dd HH:mm:ss');
-
-//   // Format the DateTime object to a string
-//   String formatted = formatter.format(dateTime);
-
-//   return formatted;
-// }
   String formatDateTime(String dateTimeString) {
     // Define the input format
     DateFormat inputFormat = DateFormat('yyyy-MM-dd hh:mm a');

@@ -27,10 +27,6 @@ class AppConfigData {
   final List<Bannersp> splash;
   final CmsPages? cmsPages;
   final List<SubscriptionPlan> subscriptionPlan;
-  // final List<Faq> faq;
-  // final List<FaqCategory> faqCategories;
-  // final List<Blog> blog;
-  // final List<Bannersp> bannersp;
   final PropertyType? propertyType;
   final List<Amenity> amenities;
   final List<BHK> bhk;
@@ -40,7 +36,7 @@ class AppConfigData {
   final List<TenantType> tenantType;
   final List<Testimonials> testimonials;
   final List<TenantType> prefferedgender;
-  final List<TenantType> roomCategory; //foodProvided
+  final List<TenantType> roomCategory;
   final List<TenantType> foodProvided;
 
   AppConfigData(
@@ -49,10 +45,6 @@ class AppConfigData {
       required this.splash,
       required this.cmsPages,
       required this.subscriptionPlan,
-      // required this.faq,
-      // required this.faqCategories,
-      // required this.blog,
-      // required this.bannersp,
       required this.propertyType,
       required this.amenities,
       required this.bhk,
@@ -77,7 +69,6 @@ class AppConfigData {
           ? []
           : List<Bannersp>.from(
               json["splash"]!.map((x) => Bannersp.fromJson(x))),
-
       prefferedgender: (json['prefferedgender'] as List<dynamic>? ?? [])
           .map((e) => TenantType.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -87,29 +78,14 @@ class AppConfigData {
       foodProvided: (json['foodProvided'] as List<dynamic>? ?? [])
           .map((e) => TenantType.fromJson(e as Map<String, dynamic>))
           .toList(),
-
       cmsPages:
           json["cmsPages"] == null ? null : CmsPages.fromJson(json["cmsPages"]),
-
       subscriptionPlan: (json['subscriptionPlan'] as List<dynamic>? ?? [])
           .map((e) => SubscriptionPlan.fromJson(e as Map<String, dynamic>))
           .toList(),
-      // faq: (json['faqs'] as List<dynamic>? ?? [])
-      //     .map((e) => Faq.fromJson(e as Map<String, dynamic>))
-      //     .toList(),
-      // faqCategories: (json['faqCategoriesWithFaqs'] as List<dynamic>? ?? [])
-      //     .map((e) => FaqCategory.fromJson(e as Map<String, dynamic>))
-      //     .toList(),
-      // blog: (json['blog'] as List<dynamic>? ?? [])
-      //     .map((e) => Blog.fromJson(e as Map<String, dynamic>))
-      //     .toList(),
-      // bannersp: (json['bannersp'] as List<dynamic>? ?? [])
-      //     .map((e) => Bannersp.fromJson(e as Map<String, dynamic>))
-      //     .toList(),
       propertyType: json["propertyType"] == null
           ? null
           : PropertyType.fromJson(json["propertyType"]),
-
       amenities: (json['amenities'] as List<dynamic>? ?? [])
           .map((e) => Amenity.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -322,37 +298,36 @@ class Splash {
 
 // Define other model classes similarly for CmsPages, SubscriptionPlan, FaqCategoriesWithFaqs, Blog, Bannersp, PropertyType, Amenity, BHK, Furnishing, PropertyAge, Availability, and TenantType.
 class CmsPages {
-  CmsPages({
-    required this.aboutUs,
-    required this.privacyPolicy,
-    required this.termsAndConditions,
-    required this.faq,
-    required this.splash,
-    required this.splashtwo,
-    required this.splashthree,
-    required this.propertyInfo,
-    required this.verificationInfo,
-    required this.addAcceptanceCodeModalPopup,
-    required this.addaccountregisteredpopup,
-    required this.addaddressscreennote,
-    required this.addenrollmentinfo,
-    required this.addenrollmentownerinitiatepopup,
-    required this.addenrollmentremainderpopup,
-    required this.addEnrollmentSentPopup,
-    required this.addenrollnowmodalpopup,
-    required this.addloginoptioninfo,
-    required this.addpropertyeditpopup,
-    required this.addpropertypopup,
-    required this.addratingmodalpopup,
-    required this.addratingsinfo,
-    required this.addratingsuccesspopup,
-    required this.addregisteredaccountnote,
-    required this.addsubscriptioninfo,
-    required this.addVerificationAcceptedModalPopup,
-    required this.helpAndSupport,
-    required this.contactUs,
-    required this.howitworks
-  });
+  CmsPages(
+      {required this.aboutUs,
+      required this.privacyPolicy,
+      required this.termsAndConditions,
+      required this.faq,
+      required this.splash,
+      required this.splashtwo,
+      required this.splashthree,
+      required this.propertyInfo,
+      required this.verificationInfo,
+      required this.addAcceptanceCodeModalPopup,
+      required this.addaccountregisteredpopup,
+      required this.addaddressscreennote,
+      required this.addenrollmentinfo,
+      required this.addenrollmentownerinitiatepopup,
+      required this.addenrollmentremainderpopup,
+      required this.addEnrollmentSentPopup,
+      required this.addenrollnowmodalpopup,
+      required this.addloginoptioninfo,
+      required this.addpropertyeditpopup,
+      required this.addpropertypopup,
+      required this.addratingmodalpopup,
+      required this.addratingsinfo,
+      required this.addratingsuccesspopup,
+      required this.addregisteredaccountnote,
+      required this.addsubscriptioninfo,
+      required this.addVerificationAcceptedModalPopup,
+      required this.helpAndSupport,
+      required this.contactUs,
+      required this.howitworks});
 
   final String? aboutUs;
   final String? privacyPolicy;
@@ -386,37 +361,37 @@ class CmsPages {
 
   factory CmsPages.fromJson(Map<String, dynamic> json) {
     return CmsPages(
-      aboutUs: json["about-us"],
-      privacyPolicy: json["privacy-policy"],
-      termsAndConditions: json["terms-and-conditions"],
-      faq: json["faq"],
-      splash: json["splash"],
-      splashtwo: json["splashtwo"],
-      splashthree: json["Splashthree"],
-      propertyInfo: json["Property info"],
-      verificationInfo: json["Verification info"],
-      addAcceptanceCodeModalPopup: json["AddAcceptanceCodeModalPopup"],
-      addaccountregisteredpopup: json["Addaccountregisteredpopup"],
-      addaddressscreennote: json["Addaddressscreennote"],
-      addenrollmentinfo: json["Addenrollmentinfo"],
-      addenrollmentownerinitiatepopup: json["Addenrollmentownerinitiatepopup"],
-      addenrollmentremainderpopup: json["Addenrollmentremainderpopup"],
-      addEnrollmentSentPopup: json["AddEnrollmentSentPopup"],
-      addenrollnowmodalpopup: json["Addenrollnowmodalpopup"],
-      addloginoptioninfo: json["Addloginoptioninfo"],
-      addpropertyeditpopup: json["Addpropertyeditpopup"],
-      addpropertypopup: json["Addpropertypopup"],
-      addratingmodalpopup: json["Addratingmodalpopup"],
-      addratingsinfo: json["Addratingsinfo"],
-      addratingsuccesspopup: json["Addratingsuccesspopup"],
-      addregisteredaccountnote: json["Addregisteredaccountnote"],
-      addsubscriptioninfo: json["Addsubscriptioninfo"],
-      addVerificationAcceptedModalPopup:
-          json["AddVerificationAcceptedModalPopup"],
-      helpAndSupport: json["help-and-support"],
-      contactUs: json["contact-us"] ?? "",
-      howitworks:  json['how-it-works'] ?? ""
-    );
+        aboutUs: json["about-us"],
+        privacyPolicy: json["privacy-policy"],
+        termsAndConditions: json["terms-and-conditions"],
+        faq: json["faq"],
+        splash: json["splash"],
+        splashtwo: json["splashtwo"],
+        splashthree: json["Splashthree"],
+        propertyInfo: json["Property info"],
+        verificationInfo: json["Verification info"],
+        addAcceptanceCodeModalPopup: json["AddAcceptanceCodeModalPopup"],
+        addaccountregisteredpopup: json["Addaccountregisteredpopup"],
+        addaddressscreennote: json["Addaddressscreennote"],
+        addenrollmentinfo: json["Addenrollmentinfo"],
+        addenrollmentownerinitiatepopup:
+            json["Addenrollmentownerinitiatepopup"],
+        addenrollmentremainderpopup: json["Addenrollmentremainderpopup"],
+        addEnrollmentSentPopup: json["AddEnrollmentSentPopup"],
+        addenrollnowmodalpopup: json["Addenrollnowmodalpopup"],
+        addloginoptioninfo: json["Addloginoptioninfo"],
+        addpropertyeditpopup: json["Addpropertyeditpopup"],
+        addpropertypopup: json["Addpropertypopup"],
+        addratingmodalpopup: json["Addratingmodalpopup"],
+        addratingsinfo: json["Addratingsinfo"],
+        addratingsuccesspopup: json["Addratingsuccesspopup"],
+        addregisteredaccountnote: json["Addregisteredaccountnote"],
+        addsubscriptioninfo: json["Addsubscriptioninfo"],
+        addVerificationAcceptedModalPopup:
+            json["AddVerificationAcceptedModalPopup"],
+        helpAndSupport: json["help-and-support"],
+        contactUs: json["contact-us"] ?? "",
+        howitworks: json['how-it-works'] ?? "");
   }
 }
 
@@ -427,6 +402,7 @@ class SubscriptionPlan {
   final String price;
   final int duration;
   final List<String>? features;
+
   // final String createdAt;
   // final String updatedAt;
   final String durationType;
@@ -436,22 +412,21 @@ class SubscriptionPlan {
   final bool? disabled;
   List<FeaturesImage> featuresImage;
 
-  SubscriptionPlan({
-    required this.id,
-    required this.name,
-    required this.description,
-    required this.price,
-    required this.duration,
-    required this.features,
-    // required this.createdAt,
-    // required this.updatedAt,
-    required this.propertyLimit,
-    required this.isActive,
-    required this.durationType,
-   required this.image,
-    required this.disabled,
-    required this.featuresImage
-  });
+  SubscriptionPlan(
+      {required this.id,
+      required this.name,
+      required this.description,
+      required this.price,
+      required this.duration,
+      required this.features,
+      // required this.createdAt,
+      // required this.updatedAt,
+      required this.propertyLimit,
+      required this.isActive,
+      required this.durationType,
+      required this.image,
+      required this.disabled,
+      required this.featuresImage});
 
   factory SubscriptionPlan.fromJson(Map<String, dynamic> json) {
     return SubscriptionPlan(
@@ -468,8 +443,8 @@ class SubscriptionPlan {
       propertyLimit: json['property_limit'] ?? 0,
       isActive: json['is_active'] ?? 0,
       durationType: json['duration_type'] ?? '',
-       image: json['image'] ?? '',
-       disabled: false,
+      image: json['image'] ?? '',
+      disabled: false,
       featuresImage: json['features_image'] != null
           ? List<FeaturesImage>.from(
               json['features_image'].map((x) => FeaturesImage.fromJson(x)))
@@ -490,7 +465,7 @@ class SubscriptionPlan {
       'property_limit': propertyLimit,
       "duration_type": durationType,
       'is_active': isActive,
-       'image' :image,
+      'image': image,
       'disabled': disabled,
       'features_image': featuresImage
     };
@@ -580,6 +555,7 @@ class Blog {
   final String description;
   final String image;
   final String link;
+
   // final String createdAt;
   // final String updatedAt;
 
@@ -635,6 +611,7 @@ class Bannersp {
   final String? text;
   final String? subtext;
   final String? video;
+
   // final DateTime? createdAt;
   // final DateTime? updatedAt;
   // final int? isActive;
@@ -669,6 +646,7 @@ class Amenity {
   final String name;
   final String icon;
   final String category;
+
   // final String? createdAt;
   // final String? updatedAt;
 
@@ -706,6 +684,7 @@ class Amenity {
 class BHK {
   final int id;
   final String name;
+
   // final String? createdAt;
   // final String? updatedAt;
 
@@ -738,6 +717,7 @@ class BHK {
 class Furnishing {
   final int id;
   final String name;
+
   // final String? createdAt;
   // final String? updatedAt;
 
@@ -770,6 +750,7 @@ class Furnishing {
 class PropertyAge {
   final int id;
   final String name;
+
   // final String? createdAt;
   // final String? updatedAt;
 
@@ -802,6 +783,7 @@ class PropertyAge {
 class Availability {
   final int id;
   final String name;
+
   // final String? createdAt;
   // final String? updatedAt;
 
@@ -834,6 +816,7 @@ class Availability {
 class TenantType {
   final int id;
   final String name;
+
   // final String? createdAt;
   // final String? updatedAt;
 
@@ -880,5 +863,3 @@ class TenantType1 {
     };
   }
 }
-
-

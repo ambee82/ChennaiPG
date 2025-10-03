@@ -12,11 +12,10 @@ import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/keyboardUtils.dart';
 import 'package:who_we/utils/validators.dart';
 import 'package:who_we/utils/webviewUtils.dart';
-import 'package:who_we/view/bottom_modals/register_modal.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/viewmodal/register_view_modal.dart';
+import 'package:who_we/widgets/custom_image.dart';
 import 'package:who_we/widgets/gifController.dart';
-import 'package:who_we/widgets/loginGifController.dart';
 
 // ignore: must_be_immutable
 class RegisterForm extends StatefulWidget {
@@ -100,22 +99,23 @@ class _RegisterFormState extends State<RegisterForm>
             width: width * 0.9,
             height: height * 0.82,
             //height: 120,
-           // color: Colors.amber,
+            // color: Colors.amber,
             child: Stack(
               children: [
                 Card(
                   elevation: 10.0,
                   child: Container(
                     width: width * 0.9,
-                     height: height * 0.78,
+                    height: height * 0.78,
                     decoration: BoxDecoration(
                       //color: Color(0XFFE9EEFF),
-                      gradient: LinearGradient(
+                      gradient: const LinearGradient(
                           colors: [Colors.white, Color(0XFFE9EEFF)],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Color(0XFF91A9FF), width: 2),
+                      border:
+                          Border.all(color: const Color(0XFF91A9FF), width: 2),
                     ),
                     child: SingleChildScrollView(
                       child: Column(
@@ -123,16 +123,16 @@ class _RegisterFormState extends State<RegisterForm>
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
-                          Row(
+                          const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              LogoGif(),
+                              CustomImage(),
                             ],
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 20,
                           ),
                           Padding(
@@ -147,7 +147,8 @@ class _RegisterFormState extends State<RegisterForm>
                                   child: Container(
                                     // height: height  * 0.06,
                                     width: width * 0.3,
-                                    padding: EdgeInsets.symmetric(vertical: 6),
+                                    padding:
+                                        const EdgeInsets.symmetric(vertical: 6),
 
                                     decoration: BoxDecoration(
                                         color: Colors.white,
@@ -170,7 +171,8 @@ class _RegisterFormState extends State<RegisterForm>
                                 Container(
                                   // height: height  * 0.06,
                                   width: width * 0.3,
-                                  padding: EdgeInsets.symmetric(vertical: 6),
+                                  padding:
+                                      const EdgeInsets.symmetric(vertical: 6),
 
                                   decoration: BoxDecoration(
                                       color: AppColors
@@ -196,7 +198,7 @@ class _RegisterFormState extends State<RegisterForm>
                                   color: Colors.black54,
                                 )),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 20,
                           ),
                           Padding(
@@ -221,7 +223,7 @@ class _RegisterFormState extends State<RegisterForm>
                               ),
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Padding(
@@ -241,7 +243,7 @@ class _RegisterFormState extends State<RegisterForm>
                               showSurfix: false,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
                           Padding(
@@ -266,7 +268,7 @@ class _RegisterFormState extends State<RegisterForm>
                               ),
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
                           Padding(
@@ -326,7 +328,7 @@ class _RegisterFormState extends State<RegisterForm>
                           //     readOnly: true,
                           //   ),
                           // ),
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
                           Padding(
@@ -348,12 +350,13 @@ class _RegisterFormState extends State<RegisterForm>
                               ),
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 5,
                           ),
 
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 20, vertical: 5),
                             child: SizedBox(
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -376,11 +379,12 @@ class _RegisterFormState extends State<RegisterForm>
                                               borderRadius:
                                                   BorderRadius.circular(7),
                                               border: Border.all(
-                                                  color: Color(0xffC7D5FF),
+                                                  color:
+                                                      const Color(0xffC7D5FF),
                                                   width: 1.0),
                                             ),
                                           ),
-                                          Text(
+                                          const Text(
                                             '+91',
                                             style: TextStyle(
                                               color: Colors.black,
@@ -392,7 +396,7 @@ class _RegisterFormState extends State<RegisterForm>
                                       ),
                                     ],
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 4,
                                   ),
                                   Expanded(
@@ -405,7 +409,8 @@ class _RegisterFormState extends State<RegisterForm>
                                       validator: Validators.phoneValidator,
                                       maxLength: 10,
                                       texttype: Platform.isIOS
-                                          ? TextInputType.numberWithOptions(
+                                          ? const TextInputType
+                                              .numberWithOptions(
                                               signed: true,
                                             )
                                           : TextInputType.number,
@@ -501,7 +506,7 @@ class _RegisterFormState extends State<RegisterForm>
                           //     crossAxisAlignment: CrossAxisAlignment.center,
                           //     children: [
                           //       Container(
-                          //        // color: Colors.black, 
+                          //        // color: Colors.black,
                           //         width: 24,
                           //          height: 28,
                           //         child: Checkbox(
@@ -589,14 +594,14 @@ class _RegisterFormState extends State<RegisterForm>
                           //             horizontal: 22),
                           //         child: Visibility(
                           //           visible: agreeNote!,
-                                    // child: GovernmentIdDropdown(
-                                    //   onSelectionChanged: (int id) {
-                                    //     setState(() {
-                                    //       widget.selectedID(id);
-                                    //       _selectedID = id;
-                                    //     });
-                                    //   },
-                                    // ),
+                          // child: GovernmentIdDropdown(
+                          //   onSelectionChanged: (int id) {
+                          //     setState(() {
+                          //       widget.selectedID(id);
+                          //       _selectedID = id;
+                          //     });
+                          //   },
+                          // ),
                           //         ),
                           //       )
                           //     : SizedBox.shrink(),
@@ -618,7 +623,7 @@ class _RegisterFormState extends State<RegisterForm>
                                       (Set<WidgetState> states) {
                                         if (states
                                             .contains(WidgetState.selected)) {
-                                          return BorderSide(
+                                          return const BorderSide(
                                               color: AppColors.secondary_color);
                                         }
                                         return BorderSide(
@@ -633,7 +638,7 @@ class _RegisterFormState extends State<RegisterForm>
                                     },
                                   ),
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   width: 4,
                                 ),
                                 Text(
@@ -644,7 +649,7 @@ class _RegisterFormState extends State<RegisterForm>
                                     color: Colors.black,
                                   ),
                                 ),
-                                Icon(FontAwesomeIcons.whatsapp,
+                                const Icon(FontAwesomeIcons.whatsapp,
                                     color: Colors.green),
                                 Text(
                                   ' WhatsApp',
@@ -676,7 +681,7 @@ class _RegisterFormState extends State<RegisterForm>
                                       text: 'Terms and Conditions',
                                       style: GoogleFonts.nunito(
                                         fontSize: 13.0,
-                                        color: Color(0XFF3659D7),
+                                        color: const Color(0XFF3659D7),
                                         decoration: TextDecoration.underline,
                                       ),
                                       recognizer: TapGestureRecognizer()
@@ -688,8 +693,8 @@ class _RegisterFormState extends State<RegisterForm>
                                             ),
                                             transition: Transition
                                                 .rightToLeft, // Choose from various transition options
-                                            duration:
-                                                Duration(milliseconds: 500),
+                                            duration: const Duration(
+                                                milliseconds: 500),
                                           );
                                         },
                                     ),
@@ -705,8 +710,8 @@ class _RegisterFormState extends State<RegisterForm>
                           //       : MediaQuery.sizeOf(context).height * 0.09,
                           // ),
                           SvgPicture.asset('assets/login_bg1.svg'),
-                           //SizedBox(height: 10),
-                           SizedBox(
+                          //SizedBox(height: 10),
+                          SizedBox(
                             height: _isKeyboardOpen
                                 ? MediaQuery.sizeOf(context).height * 0.29
                                 : MediaQuery.sizeOf(context).height * 0.0,
@@ -738,14 +743,14 @@ class _RegisterFormState extends State<RegisterForm>
                       child: Container(
                         height: 53,
                         width: 130,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 0),
                         decoration: BoxDecoration(
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(8)),
                             color: const Color(0XFFFF9E14),
                             border: Border.all(
-                                color: Color(0XFFFF9E14), width: 2.0),
+                                color: const Color(0XFFFF9E14), width: 2.0),
                             boxShadow: [
                               BoxShadow(
                                   color: Colors.black.withOpacity(0.3),
@@ -786,9 +791,9 @@ class _GetUpdatesRowState extends State<GetUpdatesRow> {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: <Widget>[
-        Text('Get updates on '),
-        Icon(FontAwesomeIcons.whatsapp, color: Colors.green),
-        Text(' WhatsApp'),
+        const Text('Get updates on '),
+        const Icon(FontAwesomeIcons.whatsapp, color: Colors.green),
+        const Text(' WhatsApp'),
         // SizedBox(width: 5), // Add some spacing between text and switch
         Transform.scale(
           scale: 0.6,

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:who_we/constants/colorconstants.dart';
@@ -11,14 +9,17 @@ import 'package:who_we/view/enrollment/owner_myEnrollment.dart';
 import 'package:who_we/view/enrollment/tenant_myEnrollment.dart';
 
 import 'package:who_we/view/newDashBoard.dart';
+import 'package:who_we/view/new_pg_list_screen.dart';
 import 'package:who_we/view/property_listing.dart';
 import 'package:who_we/view/tenantVerificationList.dart';
+import 'package:who_we/view/verification/tenant_enquiries_list.dart';
 
 class SubmittedModel extends StatelessWidget {
   final int? userType;
   final bool isVerify;
-   final bool isResubmit;
+  final bool isResubmit;
   final VoidCallback? onRefrence;
+
   const SubmittedModel({
     super.key,
     this.userType,
@@ -37,7 +38,7 @@ class SubmittedModel extends StatelessWidget {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => NewDashBoard(
+                  builder: (context) => const NewDashBoard(
                         isOwner: true,
                         isRegistered: true,
                         isTenant: false,
@@ -46,7 +47,7 @@ class SubmittedModel extends StatelessWidget {
           Navigator.push(
               context,
               MaterialPageRoute(
-                  builder: (context) => NewDashBoard(
+                  builder: (context) => const NewDashBoard(
                         isOwner: false,
                         isRegistered: true,
                         isTenant: true,
@@ -60,24 +61,23 @@ class SubmittedModel extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Text(
-      //          isResubmit
-      // ? "Query responsed Successfully"
-      // : 
+              //          isResubmit
+              // ? "Query responsed Successfully"
+              // :
               !isVerify
-                  ?
-              "Enrollment Submitted!"
-              :'Request Submitted Successfully!',
+                  ? "Enrollment Submitted!"
+                  : 'Request Submitted Successfully!',
               style: GoogleFonts.nunito(
                 fontWeight: FontWeight.w600,
                 fontSize: 16.0, // or 24.px if using extension
                 color: AppColors.secondary_color,
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Image.asset(
@@ -122,14 +122,14 @@ class SubmittedModel extends StatelessWidget {
                   width: MediaQuery.of(context).size.width * .8,
                   child: Text(
                     //'Thank you for completing your profile.Your details have been shared with the property owner. They will review your information and get in touch if it’s a good match.',
-      //              isResubmit
-      // ? "Your message has been shared with the other party. You’ll be notified when they respond."
-      // : 
-                   !isVerify
-                  ?  userType == 1
-                        ? "We’ll notify you once the owner reviews your request."
-                        : "You'll be notified when the tenant accepts."
-                        :'We’ve shared your details with the property owner. They’ll reach out shortly with the next steps.',
+                    //              isResubmit
+                    // ? "Your message has been shared with the other party. You’ll be notified when they respond."
+                    // :
+                    !isVerify
+                        ? userType == 1
+                            ? "We’ll notify you once the owner reviews your request."
+                            : "You'll be notified when the tenant accepts."
+                        : 'We’ve shared your details with the property owner. They’ll reach out shortly with the next steps.',
                     textAlign: TextAlign.center,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 4,
@@ -142,7 +142,7 @@ class SubmittedModel extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             Padding(
@@ -161,7 +161,7 @@ class SubmittedModel extends StatelessWidget {
                                       isBottomMenu: true,
                                       homeFilterIndex: 4,
                                       onDashBoardBack: () => {
-                                        Get.offAll(() => NewDashBoard(
+                                        Get.offAll(() => const NewDashBoard(
                                               isRegistered: true,
                                               isTenant: false,
                                               isOwner: true,
@@ -182,7 +182,7 @@ class SubmittedModel extends StatelessWidget {
                                                   context,
                                                   MaterialPageRoute(
                                                       builder: (context) =>
-                                                          NewDashBoard(
+                                                          const NewDashBoard(
                                                             isOwner: false,
                                                             isRegistered: true,
                                                             isTenant: true,
@@ -195,24 +195,27 @@ class SubmittedModel extends StatelessWidget {
                           : Navigator.pushAndRemoveUntil(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    VerificationTenantListScreen(
-                                  isBottomMenu: true,
-                                  homeFilterIndex: 4,
-                                  tabIndex: 1,
-                                  onDashBoardBack: () {
-                                    Navigator.push(
-                                                  context,
-                                                  MaterialPageRoute(
-                                                      builder: (context) =>
-                                                          NewDashBoard(
-                                                            isOwner: false,
-                                                            isRegistered: true,
-                                                            isTenant: true,
-                                                          )));
-                                  },
-                                ),
-                              ),
+                                  builder: (context) =>
+                                      const TenantEnquiriesList(
+                                        isBottomMenu: true,
+                                      )
+                                  //     VerificationTenantListScreen(
+                                  //   isBottomMenu: true,
+                                  //   homeFilterIndex: 4,
+                                  //   tabIndex: 1,
+                                  //   onDashBoardBack: () {
+                                  //     Navigator.push(
+                                  //         context,
+                                  //         MaterialPageRoute(
+                                  //             builder: (context) =>
+                                  //                 const NewDashBoard(
+                                  //                   isOwner: false,
+                                  //                   isRegistered: true,
+                                  //                   isTenant: true,
+                                  //                 )));
+                                  //   },
+                                  // ),
+                                  ),
                               (route) => route
                                   .isFirst, // This ensures Home stays in the stack
                             );
@@ -241,8 +244,8 @@ class SubmittedModel extends StatelessWidget {
                       child: Container(
                         height: 53,
                         //width: 130,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 25, vertical: 0),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 25, vertical: 0),
                         decoration: BoxDecoration(
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(8)),
@@ -259,7 +262,7 @@ class SubmittedModel extends StatelessWidget {
                           child: Text('View My Submission',
                               style: GoogleFonts.nunito(
                                 fontSize: 14,
-                                color: Color(0XFF070059),
+                                color: const Color(0XFF070059),
                                 fontWeight: FontWeight.w600,
                               )),
                         ),
@@ -268,49 +271,49 @@ class SubmittedModel extends StatelessWidget {
                   ),
                   InkWell(
                     onTap: () async {
-                        if (!isVerify) {
-      if (userType == 0) {
-        onRefrence?.call();
-        
-        // Close BottomSheet 2 (NewEnrollmentPreview)
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop(); 
-        }
+                      if (!isVerify) {
+                        if (userType == 0) {
+                          onRefrence?.call();
 
-        // Close BottomSheet 1 (EnrollmentForm)
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
-      } else {
-        onRefrence?.call();
-        
-        // Close BottomSheet 3
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
+                          // Close BottomSheet 2 (NewEnrollmentPreview)
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
 
-        // Close BottomSheet 2
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
+                          // Close BottomSheet 1 (EnrollmentForm)
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
+                        } else {
+                          onRefrence?.call();
 
-        // Close BottomSheet 1
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
+                          // Close BottomSheet 3
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
 
-        // Pop PropertyDetails Page (if it exists)
-        if (Navigator.of(context).canPop()) {
-          Navigator.of(context).pop();
-        }
-      }
-    } else {
+                          // Close BottomSheet 2
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
+
+                          // Close BottomSheet 1
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
+
+                          // Pop PropertyDetails Page (if it exists)
+                          if (Navigator.of(context).canPop()) {
+                            Navigator.of(context).pop();
+                          }
+                        }
+                      } else {
                         Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => PropertyListing(
+                            builder: (context) => NewPgListScreen(
+                              currentLocation: '',
                               userType: 1,
-                              currentlocation: '',
                             ),
                           ),
                           (route) => route
@@ -327,14 +330,14 @@ class SubmittedModel extends StatelessWidget {
                       child: Container(
                         height: 53,
                         //width: 140,
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 25, vertical: 0),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 25, vertical: 0),
                         decoration: BoxDecoration(
                             borderRadius:
                                 const BorderRadius.all(Radius.circular(8)),
-                            color: Color(0XFF0024A5),
+                            color: const Color(0XFF0024A5),
                             border: Border.all(
-                                color: Color(0XFF0024A5), width: 2.0),
+                                color: const Color(0XFF0024A5), width: 2.0),
                             boxShadow: [
                               BoxShadow(
                                   color: Colors.black.withOpacity(0.3),
@@ -384,7 +387,7 @@ class SubmittedModel extends StatelessWidget {
             //               )));
             //     },
             //     buttonfullwidth: false),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
           ],
@@ -395,7 +398,7 @@ class SubmittedModel extends StatelessWidget {
 
   Future<void> _navigateAfterAnimation() async {
     // Simulate delay to wait for the animation to finish
-    await Future.delayed(Duration(
+    await Future.delayed(const Duration(
         seconds: 5)); // Adjust the duration according to your animation
     // Navigate to RegisteredHome
     // Navigator.pushReplacement(
@@ -426,7 +429,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox(
+            const SizedBox(
               height: 5.59,
             ),
             Container(
@@ -434,10 +437,10 @@ class EnrollSuccessPopUp extends StatelessWidget {
               height: 10,
               decoration: BoxDecoration(
                   color: AppColors.textfield_color,
-                  border: Border(),
+                  border: const Border(),
                   borderRadius: BorderRadius.circular(25)),
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             SizedBox(
@@ -446,13 +449,13 @@ class EnrollSuccessPopUp extends StatelessWidget {
               child: Lottie.network(
                   'https://lottie.host/92277dc8-2264-40cc-a4c3-3ebb5dab0aff/EHaXD5T2JY.json'),
             ),
-           // if (userType == 1)
-              Text(
-                'Congratulations!!!',
-                textAlign: TextAlign.center,
-                style: AppTextStyles.headingLarge,
-              ),
-            SizedBox(
+            // if (userType == 1)
+            Text(
+              'Congratulations!!!',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.headingLarge,
+            ),
+            const SizedBox(
               height: 10,
             ),
             Text(
@@ -463,7 +466,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
               style: AppTextStyles.headingMedium,
             ),
             if (userType == 0)
-              SizedBox(
+              const SizedBox(
                 height: 15,
               ),
             // if (userType == 0)
@@ -472,7 +475,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
             //     textAlign: TextAlign.center,
             //     style: AppTextStyles.noteGrey14,
             //   ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             CustomButtons(
@@ -484,7 +487,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
-                            builder: (context) => NewDashBoard(
+                            builder: (context) => const NewDashBoard(
                                   isRegistered: true,
                                   isTenant: true,
                                   isOwner: false,
@@ -493,7 +496,7 @@ class EnrollSuccessPopUp extends StatelessWidget {
                     Navigator.pop(context);
                 },
                 buttonfullwidth: false),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
           ],

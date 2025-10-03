@@ -14,20 +14,20 @@ import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/keyboardActionUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
 import 'package:who_we/utils/tabBarUtils.dart';
+import 'package:who_we/view/new_pg_list_screen.dart';
 import 'package:who_we/view/property_listing.dart';
-
-
 
 class NewSearch extends StatefulWidget {
   final int userType;
   final List<String> selectedAreas;
   final String currentLocation;
+
   NewSearch({
     Key? key,
     required this.userType,
     required this.selectedAreas,
     required this.currentLocation,
-  }): super(key: key);
+  }) : super(key: key);
 
   @override
   State<NewSearch> createState() => NewSearchState();
@@ -39,6 +39,7 @@ class NewSearchState extends State<NewSearch> {
   final List<String> units = ['sqft', 'sqm', 'acre', "cent", "ground"];
   String? selectedUnit = 'sqft';
   List<String> selectedRoomcategoriesTypes = [];
+
   // int _selectedIndex = 0;
 
   List<Commercial> propertyTypes = [];
@@ -62,6 +63,7 @@ class NewSearchState extends State<NewSearch> {
   int? propertTenantType;
   int? selectedAvailability;
   int? ageCurrentIndex;
+
   // int? minPrice;
   // int? maxPrice;
   String? category;
@@ -74,7 +76,7 @@ class NewSearchState extends State<NewSearch> {
   List<Amenity> amenitiesTypes = [];
   Map<int, bool> selectedAmenities = {};
 
-  RangeValues _currentRangeValues = RangeValues(0.0, 1000000.0);
+  RangeValues _currentRangeValues = const RangeValues(0.0, 1000000.0);
   int? _minPrice;
   int? _maxPrice;
 
@@ -485,11 +487,11 @@ class NewSearchState extends State<NewSearch> {
     await prefs.setStringList(
         "selectedRoomcategoriesTypes", selectedRoomcategoriesTypes ?? []);
 
-    await Future.delayed(Duration(milliseconds: 100));
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 
   void applyFilters() async {
-     Logger().d("saveFilters123 called==>$category");
+    Logger().d("saveFilters123 called==>$category");
 
     // Map<String, dynamic> amenitiesSection = constructAmenitiesSection();
     // String amenitiesJson = jsonEncode(amenitiesSection);
@@ -533,27 +535,9 @@ class NewSearchState extends State<NewSearch> {
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => PropertyListing(
-          selectedtab: _selectedTab,
-          // propertyType:
-          //     payload['property_type'] == -1 ? "" : payload['property_type'],
-          // bhkType: payload['bedrooms'] == -1 ? "" : payload['bedrooms'],
-          // propertyFurnishing:
-          //     payload['furnishing'] == -1 ? "" : payload['furnishing'],
-          // propertyTenantType:
-          //     payload['tenants_type'] == -1 ? "" : payload['tenants_type'],
-          // selectedAvailability:
-          //     payload['availability'] == -1 ? "" : payload['availability'],
-          // minPrice: payload['min_rent'] ?? "",
-          // maxPrice: payload['max_rent'] ?? "",
-          // category: payload["category"] ?? "",
-          // rating: payload["rating"] ?? 0,
-          // //disabledPerson: selectedDisables == null ? null : selectedDisables == "Yes" ? true : false,
-          // disabledPerson: payload["disables"] ?? "",
-
+        builder: (context) => NewPgListScreen(
+          currentLocation: widget.currentLocation,
           userType: widget.userType,
-          currentlocation:
-              widget.currentLocation, // Replace with your user type logic
         ),
       ),
     );
@@ -586,14 +570,15 @@ class NewSearchState extends State<NewSearch> {
   }
 
   int _selectedTab = 1;
+
   void _scrollToBottom() {
     // Use different scroll physics for iOS and Android
     final scrollDuration = Platform.isIOS
-        ? Duration(milliseconds: 300) // Slightly faster for iOS
-        : Duration(milliseconds: 500); // Standard for Android
+        ? const Duration(milliseconds: 300) // Slightly faster for iOS
+        : const Duration(milliseconds: 500); // Standard for Android
 
     // Add a delay to ensure the ExpansionTile has completed expanding
-    Future.delayed(Duration(milliseconds: 200), () {
+    Future.delayed(const Duration(milliseconds: 200), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent, // Scroll to the bottom
@@ -641,7 +626,7 @@ class NewSearchState extends State<NewSearch> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      appBar: CustomAppBarHeader(),
+      appBar: const CustomAppBarHeader(),
       bottomNavigationBar: Card(
         elevation: 15,
         shadowColor: Colors.grey,
@@ -687,7 +672,7 @@ class NewSearchState extends State<NewSearch> {
           children: [
             Container(
               height: 160,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                   image: DecorationImage(
                       fit: BoxFit.cover,
                       image: AssetImage(
@@ -696,7 +681,7 @@ class NewSearchState extends State<NewSearch> {
             )
           ],
         ),
-        SizedBox(
+        const SizedBox(
           height: 30,
         ),
         Align(
@@ -740,7 +725,7 @@ class NewSearchState extends State<NewSearch> {
                           currentIndex: _selectedTab,
                         ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 20,
                           ),
                         if (_selectedTab != 3)
@@ -751,7 +736,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab != 3)
@@ -800,7 +785,7 @@ class NewSearchState extends State<NewSearch> {
                                 },
                                 separatorBuilder:
                                     (BuildContext context, int index) {
-                                  return SizedBox(
+                                  return const SizedBox(
                                     width: 13,
                                   );
                                 },
@@ -845,14 +830,14 @@ class NewSearchState extends State<NewSearch> {
                                 },
                                 separatorBuilder:
                                     (BuildContext context, int index) {
-                                  return SizedBox(
+                                  return const SizedBox(
                                     width: 13,
                                   );
                                 },
                               ),
                             ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab == 1)
@@ -863,7 +848,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab == 1)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab == 1)
@@ -898,14 +883,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab == 1)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab != 3)
@@ -928,7 +913,7 @@ class NewSearchState extends State<NewSearch> {
                             ],
                           ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 10,
                           ),
                         if (_selectedTab != 3)
@@ -937,12 +922,12 @@ class NewSearchState extends State<NewSearch> {
                               trackHeight: 1,
                               thumbColor: Colors.white,
                               activeTrackColor: AppColors.secondary_color,
-                              inactiveTrackColor: Color(0xFFDADADA),
+                              inactiveTrackColor: const Color(0xFFDADADA),
                               overlayColor: Colors.blue.withOpacity(0.1),
-                              thumbShape:
-                                  RoundSliderThumbShape(enabledThumbRadius: 8),
-                              overlayShape:
-                                  RoundSliderOverlayShape(overlayRadius: 14),
+                              thumbShape: const RoundSliderThumbShape(
+                                  enabledThumbRadius: 8),
+                              overlayShape: const RoundSliderOverlayShape(
+                                  overlayRadius: 14),
                             ),
                             child: RangeSlider(
                               values: _currentRangeValues,
@@ -990,7 +975,7 @@ class NewSearchState extends State<NewSearch> {
                             ],
                           ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab != 3)
@@ -1006,7 +991,7 @@ class NewSearchState extends State<NewSearch> {
                             ),
                           ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab != 3)
@@ -1052,14 +1037,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab != 3)
@@ -1070,7 +1055,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab != 3)
@@ -1105,14 +1090,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab == 1)
@@ -1123,7 +1108,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab == 1)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab == 1)
@@ -1158,14 +1143,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab == 1)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab != 3)
@@ -1176,7 +1161,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab != 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab != 3)
@@ -1210,14 +1195,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab == 3)
@@ -1228,7 +1213,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab == 3)
@@ -1270,14 +1255,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab == 3)
@@ -1288,7 +1273,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab == 3)
@@ -1326,14 +1311,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab == 3)
@@ -1344,7 +1329,7 @@ class NewSearchState extends State<NewSearch> {
                                 color: Colors.black,
                               )),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab == 3)
@@ -1381,14 +1366,14 @@ class NewSearchState extends State<NewSearch> {
                               },
                               separatorBuilder:
                                   (BuildContext context, int index) {
-                                return SizedBox(
+                                return const SizedBox(
                                   width: 13,
                                 );
                               },
                             ),
                           ),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (_selectedTab == 3)
@@ -1404,7 +1389,7 @@ class NewSearchState extends State<NewSearch> {
                             ),
                           ),
                         if (_selectedTab == 3)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (_selectedTab == 3)
@@ -1432,7 +1417,7 @@ class NewSearchState extends State<NewSearch> {
                                       controller: _minPGPriceController,
 
                                       keyboardType:
-                                          TextInputType.numberWithOptions(
+                                          const TextInputType.numberWithOptions(
                                               decimal: false),
                                       onChanged: (value) {
                                         setState(() {
@@ -1440,20 +1425,21 @@ class NewSearchState extends State<NewSearch> {
                                         });
                                       },
                                       decoration: InputDecoration(
-                                          contentPadding: EdgeInsets.symmetric(
-                                              vertical: 5, horizontal: 5),
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                  vertical: 5, horizontal: 5),
                                           hintText: "Min price",
                                           prefixText: "₹",
                                           border: OutlineInputBorder(
                                               borderRadius:
                                                   BorderRadius.circular(12),
-                                              borderSide: BorderSide(
+                                              borderSide: const BorderSide(
                                                   color: Colors.grey))),
                                     ),
                                   ),
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 width: 10,
                               ),
                               Expanded(
@@ -1474,7 +1460,7 @@ class NewSearchState extends State<NewSearch> {
                                       controller: _maxPGPriceController,
                                       textInputAction: TextInputAction.done,
                                       keyboardType:
-                                          TextInputType.numberWithOptions(
+                                          const TextInputType.numberWithOptions(
                                               decimal: false),
                                       //  controller: TextEditingController(text: maxArea??""),
                                       onChanged: (value) {
@@ -1485,12 +1471,13 @@ class NewSearchState extends State<NewSearch> {
                                       decoration: InputDecoration(
                                           hintText: "Max Price",
                                           prefixText: "₹",
-                                          contentPadding: EdgeInsets.symmetric(
-                                              vertical: 5, horizontal: 5),
+                                          contentPadding:
+                                              const EdgeInsets.symmetric(
+                                                  vertical: 5, horizontal: 5),
                                           border: OutlineInputBorder(
                                               borderRadius:
                                                   BorderRadius.circular(12),
-                                              borderSide: BorderSide(
+                                              borderSide: const BorderSide(
                                                   color: Colors.grey))),
                                     ),
                                   ),
@@ -1498,7 +1485,7 @@ class NewSearchState extends State<NewSearch> {
                               ),
                             ],
                           ),
-                        SizedBox(
+                        const SizedBox(
                           height: 25,
                         ),
                         Text(
@@ -1509,7 +1496,7 @@ class NewSearchState extends State<NewSearch> {
                             color: Colors.black,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 6,
                         ),
                         SizedBox(
@@ -1538,14 +1525,14 @@ class NewSearchState extends State<NewSearch> {
                             },
                             separatorBuilder:
                                 (BuildContext context, int index) {
-                              return SizedBox(
+                              return const SizedBox(
                                 width: 13,
                               );
                             },
                           ),
                         ),
                         if (widget.userType == 1)
-                          SizedBox(
+                          const SizedBox(
                             height: 25,
                           ),
                         if (widget.userType == 1)
@@ -1558,7 +1545,7 @@ class NewSearchState extends State<NewSearch> {
                             ),
                           ),
                         if (widget.userType == 1)
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                         if (widget.userType == 1)
@@ -1576,9 +1563,9 @@ class NewSearchState extends State<NewSearch> {
                                     allowHalfRating: false,
                                     itemCount: 5,
                                     itemSize: 30,
-                                    itemPadding:
-                                        EdgeInsets.symmetric(horizontal: 4.0),
-                                    itemBuilder: (context, _) => Icon(
+                                    itemPadding: const EdgeInsets.symmetric(
+                                        horizontal: 4.0),
+                                    itemBuilder: (context, _) => const Icon(
                                       Icons.star,
                                       color: Colors.amber,
                                     ),
@@ -1609,12 +1596,13 @@ class NewSearchState extends State<NewSearch> {
                               ],
                             ),
                           ),
-                        SizedBox(
+                        const SizedBox(
                           height: 12,
                         ),
                         if (widget.userType == 1 && _selectedTab != 3)
                           ExpansionTile(
-                            tilePadding: EdgeInsets.symmetric(horizontal: 10),
+                            tilePadding:
+                                const EdgeInsets.symmetric(horizontal: 10),
                             backgroundColor: Colors.white,
                             collapsedBackgroundColor:
                                 AppColors.secondary_color.withOpacity(0.3),
@@ -1642,14 +1630,14 @@ class NewSearchState extends State<NewSearch> {
                                 }
                               });
                             },
-                            childrenPadding: EdgeInsets.symmetric(
+                            childrenPadding: const EdgeInsets.symmetric(
                                 horizontal: 10, vertical: 10),
                             children: <Widget>[
                               Container(
                                 color: Colors.white,
                                 child: Column(
                                   children: [
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 10,
                                     ),
 
@@ -1664,7 +1652,7 @@ class NewSearchState extends State<NewSearch> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 6,
                                     ),
                                     Row(
@@ -1681,9 +1669,9 @@ class NewSearchState extends State<NewSearch> {
                                             // initialValue: _minArea ?? "",
                                             // controller: TextEditingController(text: _minArea??""),
                                             controller: _minAreaController,
-                                            keyboardType:
-                                                TextInputType.numberWithOptions(
-                                                    decimal: true),
+                                            keyboardType: const TextInputType
+                                                .numberWithOptions(
+                                                decimal: true),
                                             onChanged: (value) {
                                               setState(() {
                                                 _minArea = value;
@@ -1691,7 +1679,7 @@ class NewSearchState extends State<NewSearch> {
                                             },
                                             decoration: InputDecoration(
                                                 contentPadding:
-                                                    EdgeInsets.symmetric(
+                                                    const EdgeInsets.symmetric(
                                                         vertical: 5,
                                                         horizontal: 5),
                                                 hintText: "Min Area",
@@ -1699,8 +1687,10 @@ class NewSearchState extends State<NewSearch> {
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             12),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey))),
+                                                    borderSide:
+                                                        const BorderSide(
+                                                            color:
+                                                                Colors.grey))),
                                           ),
                                         ),
                                         SizedBox(
@@ -1711,9 +1701,9 @@ class NewSearchState extends State<NewSearch> {
                                               0.25,
                                           child: TextFormField(
                                             controller: _maxAreaController,
-                                            keyboardType:
-                                                TextInputType.numberWithOptions(
-                                                    decimal: true),
+                                            keyboardType: const TextInputType
+                                                .numberWithOptions(
+                                                decimal: true),
                                             //  controller: TextEditingController(text: maxArea??""),
                                             onChanged: (value) {
                                               setState(() {
@@ -1723,20 +1713,22 @@ class NewSearchState extends State<NewSearch> {
                                             decoration: InputDecoration(
                                                 hintText: "Max Area",
                                                 contentPadding:
-                                                    EdgeInsets.symmetric(
+                                                    const EdgeInsets.symmetric(
                                                         vertical: 5,
                                                         horizontal: 5),
                                                 border: OutlineInputBorder(
                                                     borderRadius:
                                                         BorderRadius.circular(
                                                             12),
-                                                    borderSide: BorderSide(
-                                                        color: Colors.grey))),
+                                                    borderSide:
+                                                        const BorderSide(
+                                                            color:
+                                                                Colors.grey))),
                                           ),
                                         ),
                                         Container(
                                           height: 35,
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 5),
                                           decoration: BoxDecoration(
                                               borderRadius:
@@ -1766,7 +1758,7 @@ class NewSearchState extends State<NewSearch> {
                                         )
                                       ],
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 25,
                                     ),
                                     Align(
@@ -1780,7 +1772,7 @@ class NewSearchState extends State<NewSearch> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 6,
                                     ),
                                     SizedBox(
@@ -1810,7 +1802,7 @@ class NewSearchState extends State<NewSearch> {
                                         },
                                         separatorBuilder:
                                             (BuildContext context, int index) {
-                                          return SizedBox(
+                                          return const SizedBox(
                                             width: 13,
                                           );
                                         },
@@ -1834,7 +1826,7 @@ class NewSearchState extends State<NewSearch> {
                                     //     height: 6,
                                     //   ),
                                     //   buildCheckboxes(),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 25,
                                     ),
                                     Align(
@@ -1848,7 +1840,7 @@ class NewSearchState extends State<NewSearch> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 6,
                                     ),
                                     SizedBox(
@@ -1886,13 +1878,13 @@ class NewSearchState extends State<NewSearch> {
                                         },
                                         separatorBuilder:
                                             (BuildContext context, int index) {
-                                          return SizedBox(
+                                          return const SizedBox(
                                             width: 13,
                                           );
                                         },
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 25,
                                     ),
                                     Align(
@@ -1906,7 +1898,7 @@ class NewSearchState extends State<NewSearch> {
                                         ),
                                       ),
                                     ),
-                                    SizedBox(
+                                    const SizedBox(
                                       height: 6,
                                     ),
                                     SizedBox(
@@ -1935,7 +1927,7 @@ class NewSearchState extends State<NewSearch> {
                                         },
                                         separatorBuilder:
                                             (BuildContext context, int index) {
-                                          return SizedBox(
+                                          return const SizedBox(
                                             width: 13,
                                           );
                                         },

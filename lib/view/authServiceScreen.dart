@@ -81,7 +81,7 @@ class _AuthServiceScreenState extends State<AuthServiceScreen> {
         throw 'Location services are disabled.';
       }
       // Wait for the user to enable location services
-      await Future.delayed(Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 1));
       // throw 'Location services are disabled.';
     }
 
@@ -108,7 +108,7 @@ class _AuthServiceScreenState extends State<AuthServiceScreen> {
       Provider.of<UserProvider>(context, listen: false)
           .setLoggedIn(validationResult.isValid);
       await prefs.setBool("isLoggedIn", validationResult.isValid);
-       Logger().d("validateToken==>${true}");
+      Logger().d("validateToken==>${true}");
 
       setState(() {
         roleType = validationResult.role;
@@ -121,25 +121,25 @@ class _AuthServiceScreenState extends State<AuthServiceScreen> {
     // Assume you have a roleType in your UserProvider
 
     if (roleType == 1) {
-      return NewDashBoard(isRegistered: true, isTenant: false, isOwner: true);
+      return const NewDashBoard(
+          isRegistered: true, isTenant: false, isOwner: true);
     } else if (roleType == 2) {
-      return NewDashBoard(isRegistered: true, isTenant: true, isOwner: false);
+      return const NewDashBoard(
+          isRegistered: true, isTenant: true, isOwner: false);
     } else {
-      return NewDashBoard(isRegistered: false, isTenant: false, isOwner: false);
+      return const NewDashBoard(
+          isRegistered: false, isTenant: false, isOwner: false);
     }
   }
 
-  // const AuthServiceScreen({super.key});
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:
-       _isLoading
-          ? CustomLoader()
-          :
-           Provider.of<UserProvider>(context).isLoggedIn
+      body: _isLoading
+          ? const CustomLoader()
+          : Provider.of<UserProvider>(context).isLoggedIn
               ? _buildDashboardBasedOnRole()
-              : NewDashBoard(
+              : const NewDashBoard(
                   isRegistered: false, isTenant: false, isOwner: false),
     );
   }

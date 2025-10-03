@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/utils/app_theme.dart';
-import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/view/newAddProp/new_addDisabledPerson.dart';
 import 'package:who_we/view/newAddProp/new_addImage_details.dart';
 import 'package:who_we/view/newAddProp/new_addLocation_details.dart';
@@ -46,17 +43,16 @@ class _AddPropHomeState extends State<AddPropHome> {
   final List<Map<String, dynamic>> formData = List.generate(5, (index) => {});
 
   bool isLoading = false;
-  bool isLoading1 = false;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
 
-    if (widget.draftStep < 6 && widget.draftStep > 0) {
-      currentWidget = widget.draftStep - 1;
-      currentIndex = widget.draftStep - 1;
-    }
+    // if (widget.draftStep < 6 && widget.draftStep > 0) {
+    //   currentWidget = widget.draftStep - 1;
+    //   currentIndex = widget.draftStep - 1;
+    // }
 
     addImageKey = GlobalKey<NewAddImageDetailsState>();
     addPropDetailsKey = GlobalKey<NewAddPropDetailsState>();
@@ -76,17 +72,12 @@ class _AddPropHomeState extends State<AddPropHome> {
       NewLocationDetails(
         key: locationDetailsKeys,
         isresubmit: widget.isresubmit ?? false,
-        propertyId: widget.propertyId ?? null, currentWidget: 1,
-        showDialog:  true,
+        propertyId: widget.propertyId ?? null,
+        currentWidget: 1,
+        showDialog: true,
       ),
       NewAddRentDetails(
         key: rentDetailsKey,
-        isresubmit: widget.isresubmit ?? false,
-        propertyId: widget.propertyId ?? null,
-        //  propertycategory:selectedCategory ?? "" ,
-      ),
-      DisAbledPersonTab(
-        key: disAblesPersonKey,
         isresubmit: widget.isresubmit ?? false,
         propertyId: widget.propertyId ?? null,
       ),
@@ -96,18 +87,10 @@ class _AddPropHomeState extends State<AddPropHome> {
         propertyId: widget.propertyId ?? null,
       )
     ];
-   
   }
-  
-
-
-
-
-  
-
 
   String getButtonText() {
-    if (currentIndex == 4) {
+    if (currentIndex == 3) {
       return "Submit";
     } else {
       return "Next";
@@ -118,7 +101,6 @@ class _AddPropHomeState extends State<AddPropHome> {
   void dispose() {
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -161,14 +143,16 @@ class _AddPropHomeState extends State<AddPropHome> {
                           child: Container(
                             height: MediaQuery.of(context).size.height * 0.76,
                             decoration: BoxDecoration(
-                              //color: Color(0XFFE9EEFF),
-                              gradient: LinearGradient(
-                                  colors: [Colors.white, Color(0XFFE9EEFF)],
+                              gradient: const LinearGradient(
+                                  colors: [
+                                    Colors.white,
+                                    AppColors.app_primary_color
+                                  ],
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight),
                               borderRadius: BorderRadius.circular(7),
                               border: Border.all(
-                                  color: Color(0XFF91A9FF), width: 2),
+                                  color: AppColors.app_primary_color, width: 2),
                             ),
                             child: IndexedStack(
                               index: currentWidget,
@@ -178,13 +162,15 @@ class _AddPropHomeState extends State<AddPropHome> {
                         ),
                         Align(
                           alignment: Alignment.bottomCenter,
-                          // bottom: 0,
-                          // left: width * 0.31,
                           child: InkWell(
                             onTap: () async {
+                              if (isLoading) return;
+                              setState(() {
+                                isLoading = true;
+                              });
+                              await Future.delayed(const Duration(seconds: 1));
                               if (currentIndex == 0) {
                                 if (addPropDetailsKey.currentState != null) {
-                                   
                                   addPropDetailsKey.currentState!
                                       .validate()
                                       .then((value) {
@@ -193,14 +179,11 @@ class _AddPropHomeState extends State<AddPropHome> {
                                         currentWidget = 1;
                                         currentIndex = 1;
                                       });
-                                      //  locationDetailsKeys.currentState!
-                                      // .showResubmissionLimitDialog(context);
                                     }
                                   });
                                 }
                               } else if (currentIndex == 1) {
                                 if (locationDetailsKeys.currentState != null) {
-                                  
                                   locationDetailsKeys.currentState!
                                       .uploadLocation()
                                       .then((value) {
@@ -225,17 +208,6 @@ class _AddPropHomeState extends State<AddPropHome> {
                                   }
                                 });
                               } else if (currentIndex == 3) {
-                                disAblesPersonKey.currentState
-                                    ?.uploadImage()
-                                    .then((value) {
-                                  if (value == 200 || value == 1) {
-                                    setState(() {
-                                      currentWidget = 4;
-                                      currentIndex = 4;
-                                    });
-                                  }
-                                });
-                              } else if (currentIndex == 4) {
                                 addImageKey.currentState
                                     ?.uploadImage()
                                     .then((value) {
@@ -244,32 +216,41 @@ class _AddPropHomeState extends State<AddPropHome> {
                                   }
                                 });
                               }
+                              setState(() {
+                                isLoading = false;
+                              });
                             },
                             child: Card(
                               elevation: 10.0,
                               child: Container(
                                 height: 53,
                                 width: 150,
-                                padding: EdgeInsets.symmetric(
+                                padding: const EdgeInsets.symmetric(
                                     horizontal: 12, vertical: 0),
                                 decoration: BoxDecoration(
                                     borderRadius: const BorderRadius.all(
                                         Radius.circular(8)),
-                                    color: const Color(0XFFFF9E14),
+                                    color: AppColors.app_primary_color,
                                     border: Border.all(
-                                        color: Color(0XFFFF9E14), width: 2.0),
+                                        color: AppColors.app_primary_color,
+                                        width: 2.0),
                                     boxShadow: [
                                       BoxShadow(
                                           color: Colors.black.withOpacity(0.3),
                                           blurRadius: 1)
                                     ]),
                                 child: Center(
-                                  child: Text(getButtonText(),
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 18,
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w700,
-                                      )),
+                                  child: isLoading
+                                      ? const CircularProgressIndicator(
+                                          color: Colors.white,
+                                          strokeWidth: 3,
+                                        )
+                                      : Text(getButtonText(),
+                                          style: GoogleFonts.nunito(
+                                            fontSize: 18,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w700,
+                                          )),
                                 ),
                               ),
                             ),
@@ -289,16 +270,13 @@ class _AddPropHomeState extends State<AddPropHome> {
 
   Future<bool> _onWillPop() async {
     if (currentIndex == 0) {
-      return true; // If it's the first tab, navigate back
+      return true;
     } else {
-      if ((widget.draftStep - 1) < currentIndex) {
-        setState(() {
-          currentWidget--;
-          currentIndex--;
-        });
-        return false; // Stay in the current widget
-      } else
-        return true;
+      setState(() {
+        currentWidget--;
+        currentIndex--;
+      });
+      return false;
     }
   }
 
@@ -308,7 +286,7 @@ class _AddPropHomeState extends State<AddPropHome> {
         isDismissible: false,
         enableDrag: false,
         builder: (context) {
-          return SubmittedModel();
+          return const SubmittedModel();
         });
   }
 }
@@ -326,9 +304,9 @@ class SubmittedModel extends StatelessWidget {
       },
       child: SafeArea(
         child: Container(
-          height: MediaQuery.of(context).size.height * .65,
+          height: MediaQuery.of(context).size.height * 0.5,
           width: MediaQuery.of(context).size.width,
-          padding: EdgeInsets.only(bottom: 10),
+          padding: const EdgeInsets.only(bottom: 10),
           color: Colors.white,
           child: Stack(
             alignment: Alignment.center,
@@ -336,7 +314,7 @@ class SubmittedModel extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  SizedBox(
+                  const SizedBox(
                     height: 5.59,
                   ),
                   Image.asset(
@@ -344,7 +322,7 @@ class SubmittedModel extends StatelessWidget {
                     height: 200,
                     width: 200,
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 20,
                   ),
                   Text(
@@ -356,7 +334,7 @@ class SubmittedModel extends StatelessWidget {
                       color: Colors.black,
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 20,
                   ),
                   // Text(
@@ -386,13 +364,13 @@ class SubmittedModel extends StatelessWidget {
                       //         color: Colors.red)),
                       SizedBox(
                         //color: Colors.amber,
-                        width: MediaQuery.of(context).size.width* 0.9,
+                        width: MediaQuery.of(context).size.width * 0.9,
                         child: Text(
-                           // 'Your property has been submitted successfully! Our team will verify your property details within 4–5 working days. We’ll keep you posted.',
+                            // 'Your property has been submitted successfully! Our team will verify your property details within 4–5 working days. We’ll keep you posted.',
                             'Your property has been submitted successfully and is now active on the platform!',
                             textAlign: TextAlign.center,
                             overflow: TextOverflow.ellipsis,
-                                      maxLines: 4,
+                            maxLines: 4,
                             style: GoogleFonts.nunito(
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14.px,
@@ -400,61 +378,43 @@ class SubmittedModel extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 15,
                   ),
-                  // CustomButtons(
-                  //     title: "Finish",
-                  //     buttonTypeOutline: false,
-                  //     borderPriColor: false,
-                  //     onPress: () {
-                        // Get.to(
-                        //   NewDashBoard(
-                        //     isRegistered: true,
-                        //     isOwner: true,
-                        //     isTenant: false,
-                        //   ),
-                        //   transition: Transition
-                        //       .rightToLeft, // Choose from various transition options
-                        //   duration: Duration(milliseconds: 500),
-                        // );
-                  //     },
-                  //     buttonfullwidth: false),
-                   InkWell(
+                  InkWell(
                     onTap: () {
-                                  Get.to(
-                          NewDashBoard(
-                            isRegistered: true,
-                            isOwner: true,
-                            isTenant: false,
-                          ),
-                          transition: Transition
-                              .rightToLeft, // Choose from various transition options
-                          duration: Duration(milliseconds: 500),
-                        );
+                      Get.to(
+                        const NewDashBoard(
+                          isRegistered: true,
+                          isOwner: true,
+                          isTenant: false,
+                        ),
+                        transition: Transition.rightToLeft,
+                        // Choose from various transition options
+                        duration: const Duration(milliseconds: 500),
+                      );
                     },
                     child: Padding(
-                      padding:
-                          const EdgeInsets.symmetric(horizontal: 4),
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
                       child: Container(
                           height: 45,
                           width: 160,
-                          padding: EdgeInsets.symmetric(
+                          padding: const EdgeInsets.symmetric(
                               horizontal: 16, vertical: 5),
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
-                              color: AppColors.primary_color),
+                              color: AppColors.app_primary_color),
                           child: Center(
                             child: Text('Got it',
                                 style: GoogleFonts.nunito(
-    fontSize: 18,
-    color: Colors.white,
-    fontWeight: FontWeight.w700,
-  )),
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w700,
+                                )),
                           )),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     height: 10,
                   ),
                 ],
@@ -484,7 +444,9 @@ class FoodSelection with ChangeNotifier {
   bool? _isFoodProvided;
 
   List<String> get selectedMeals => _selectedMeals;
+
   String? get selectedFoodProvider => _selectedFoodProvider;
+
   bool? get isFoodProvided => _isFoodProvided;
 
   // Add selected meal

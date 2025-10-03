@@ -104,7 +104,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
             children: [
               Expanded(
                 child: type == 1
-                    ? Text("Enter query reason")
+                    ? const Text("Enter query reason")
                     : Text(
                         "Note: If you block, the tenant cannot resubmit their enrollments.",
                         style: AppTextStyles.heading16,
@@ -112,7 +112,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                       ),
               ),
               IconButton(
-                icon: Icon(Icons.close),
+                icon: const Icon(Icons.close),
                 onPressed: () {
                   if (controller.text.isEmpty) {
                     SnackBarUtils.showErrorSnackBar(
@@ -125,7 +125,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
           ),
           content: TextField(
             controller: controller,
-            decoration: InputDecoration(hintText: "Enter reason here"),
+            decoration: const InputDecoration(hintText: "Enter reason here"),
           ),
           actions: <Widget>[
             CustomButtons(
@@ -154,10 +154,10 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
             .then((value) {
           if (value == 200) {
             Get.off(
-              OwnerMyEnrollments(isBottomMenu: false, homeFilterIndex: 2),
+              const OwnerMyEnrollments(isBottomMenu: false, homeFilterIndex: 2),
               transition: Transition
                   .rightToLeft, // Choose from various transition options
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
             // Navigator.pushReplacement(
             //     context,
@@ -172,13 +172,13 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
             .then((value) {
           if (value == 200) {
             Get.off(
-              OwnerMyEnrollments(
+              const OwnerMyEnrollments(
                 isBottomMenu: false,
                 homeFilterIndex: 3,
               ),
               transition: Transition
                   .rightToLeft, // Choose from various transition options
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
             // Navigator.pushReplacement(
             //     context,
@@ -196,14 +196,14 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
             .then((value) {
           if (value == 200) {
             Get.off(
-              MyEnrollments(
+              const MyEnrollments(
                 currentindex: 1,
                 homeFilterIndex: 3,
                 isBottomMenu: false,
               ),
               transition: Transition
                   .rightToLeft, // Choose from various transition options
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
             // Navigator.pushReplacement(
             //     context,
@@ -221,14 +221,14 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
             .then((value) {
           if (value == 200) {
             Get.off(
-              MyEnrollments(
+              const MyEnrollments(
                 currentindex: 1,
                 homeFilterIndex: 3,
                 isBottomMenu: false,
               ),
               transition: Transition
                   .rightToLeft, // Choose from various transition options
-              duration: Duration(milliseconds: 500),
+              duration: const Duration(milliseconds: 500),
             );
             // Navigator.pushReplacement(
             //     context,
@@ -300,8 +300,8 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                 height: MediaQuery.sizeOf(context).height * 0.8,
                 margin: EdgeInsets.only(
                     top: MediaQuery.sizeOf(context).height * 0.05),
-                padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
+                padding: const EdgeInsets.all(16),
+                decoration: const BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.all(
                     Radius.circular(8),
@@ -323,32 +323,34 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         style: AppTextStyles.subscriptionTitle1,
                       ),
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Container(
                       // decoration: BoxDecoration( color: AppColors.primary_color.withOpacity(0.5),
 
                       // borderRadius: BorderRadius.circular(10)
                       //  ),
-                      padding: EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(8),
                       child: Row(children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(8),
                           child: Container(
                             width: 90,
                             height: 90,
-                            decoration: BoxDecoration(),
+                            decoration: const BoxDecoration(),
                             child: CachedNetworkImage(
-          fit: BoxFit.cover,
-          width: 75,
-          height: 73,
-          imageUrl:
-              "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                                radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
-        ),
+                              fit: BoxFit.cover,
+                              width: 75,
+                              height: 73,
+                              imageUrl:
+                                  "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
+                              errorWidget: (context, url, error) =>
+                                  const CircleAvatar(
+                                      radius: 58,
+                                      //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                      backgroundImage:
+                                          AssetImage('assets/no_profile.jpg')
+                                              as ImageProvider),
+                            ),
                             // CachedNetworkImage(
                             //   imageUrl:
                             //       "${widget.enrollmentData.property!.media[0].filePath ?? ""}",
@@ -376,37 +378,33 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                         //     ),
                         //   ),
                         // ),
-                        SizedBox(width: 10),
+                        const SizedBox(width: 10),
                         Expanded(
                             child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                               Column(
-  crossAxisAlignment: CrossAxisAlignment.start,
-  children: [
-    Text(
-      "${widget.enrollmentData.property?.propertyName ?? ""}",
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
-      style: GoogleFonts.nunito(
-        fontWeight: FontWeight.w600,
-        fontSize: 18.px,
-        color: Colors.black,
-      ),
-    ),
-    //SizedBox(height: 4),
-    Text(
-      "(${widget.enrollmentData.property?.category ?? ""})",
-      style: GoogleFonts.nunito(
-    fontWeight: FontWeight.w600,
-    fontSize: 15.px,
-    color: Colors.grey
-                                                            
-  )
-    ),
-  ],
-),
-
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    "${widget.enrollmentData.property?.propertyName ?? ""}",
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 18.px,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                  //SizedBox(height: 4),
+                                  Text(
+                                      "(${widget.enrollmentData.property?.category ?? ""})",
+                                      style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 15.px,
+                                          color: Colors.grey)),
+                                ],
+                              ),
 
                               // Text(
                               //   "${widget.enrollmentData.property!.size ?? ""}",
@@ -426,7 +424,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                             ]))
                       ]),
                     ),
-                    Divider(),
+                    const Divider(),
                     // Center(
                     // child: Text(
                     //   "Property name : ${widget.enrollmentData.property!.propertyName ?? ""}",
@@ -572,258 +570,258 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                       value:
                           "${DateFormat('dd-MM-yyyy').format(DateTime.parse(widget.enrollmentData.endDate!))}",
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 14,
                     ),
-                    
+
                     Container(
-  padding: EdgeInsets.zero,
-  height: 60,
-  decoration: BoxDecoration(
-    color: Colors.white,
-  ),
-  child: LayoutBuilder(
-    builder: (context, constraints) {
-      // Determine button layout based on screen width
-      final isSmallScreen = constraints.maxWidth < 400;
-      
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          // First Button Group
-          if (widget.enrollmentData.initiate_role == 2 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 0 &&
-              widget.enrollmentData.isCodeGenerated == 0)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Accept',
-              backgroundColor: AppColors.secondary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                widget.onSubmitAcceptancecode!();
-              },
-            ),
+                      padding: EdgeInsets.zero,
+                      height: 60,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                      ),
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          // Determine button layout based on screen width
+                          final isSmallScreen = constraints.maxWidth < 400;
 
-          if (widget.enrollmentData.initiate_role == 1 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 1 &&
-              widget.enrollmentData.isCodeGenerated == 1)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Accept',
-              backgroundColor: AppColors.secondary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                widget.onSubmitAcceptancecode!();
-              },
-            ),
+                          return Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              // First Button Group
+                              if (widget.enrollmentData.initiate_role == 2 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 0 &&
+                                  widget.enrollmentData.isCodeGenerated == 0)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Accept',
+                                  backgroundColor: AppColors.secondary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.onSubmitAcceptancecode!();
+                                  },
+                                ),
 
-          if (widget.enrollmentData.initiate_role == 2 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 1 &&
-              widget.enrollmentData.isCodeGenerated == 0)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Re-request',
-              backgroundColor: AppColors.secondary_color,
-              textStyle: GoogleFonts.nunito(
-                fontSize: isSmallScreen ? 16.px : 20.px,
-                fontWeight: FontWeight.w500,
-                color: Colors.white,
-              ),
-              onTap: () {
-                if (widget.onResendEnrollment != null) {
-                  widget.onResendEnrollment!();
-                }
-              },
-              flex: isSmallScreen ? 1 : 2,
-            ),
+                              if (widget.enrollmentData.initiate_role == 1 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 1 &&
+                                  widget.enrollmentData.isCodeGenerated == 1)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Accept',
+                                  backgroundColor: AppColors.secondary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.onSubmitAcceptancecode!();
+                                  },
+                                ),
 
-          // Divider
-          if (widget.enrollmentData.initiate_role == 2 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 1 &&
-              widget.enrollmentData.isCodeGenerated == 1)
-            Container(
-              color: Colors.white,
-              height: 50,
-              width: 1,
-            ),
+                              if (widget.enrollmentData.initiate_role == 2 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 1 &&
+                                  widget.enrollmentData.isCodeGenerated == 0)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Re-request',
+                                  backgroundColor: AppColors.secondary_color,
+                                  textStyle: GoogleFonts.nunito(
+                                    fontSize: isSmallScreen ? 16.px : 20.px,
+                                    fontWeight: FontWeight.w500,
+                                    color: Colors.white,
+                                  ),
+                                  onTap: () {
+                                    if (widget.onResendEnrollment != null) {
+                                      widget.onResendEnrollment!();
+                                    }
+                                  },
+                                  flex: isSmallScreen ? 1 : 2,
+                                ),
 
-          // Second Button Group
-          if (widget.enrollmentData.initiate_role == 2 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 0 &&
-              widget.enrollmentData.isCodeGenerated != 0)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Re-request',
-              backgroundColor: AppColors.primary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                if (widget.onGenarateCode != null) {
-                  widget.onGenarateCode!();
-                }
-              },
-            ),
+                              // Divider
+                              if (widget.enrollmentData.initiate_role == 2 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 1 &&
+                                  widget.enrollmentData.isCodeGenerated == 1)
+                                Container(
+                                  color: Colors.white,
+                                  height: 50,
+                                  width: 1,
+                                ),
 
-          if (widget.enrollmentData.initiate_role == 2 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 1 &&
-              widget.enrollmentData.isCodeGenerated == 1)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Accept',
-              backgroundColor: AppColors.secondary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                widget.onSubmitAcceptancecode!();
-              },
-            ),
+                              // Second Button Group
+                              if (widget.enrollmentData.initiate_role == 2 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 0 &&
+                                  widget.enrollmentData.isCodeGenerated != 0)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Re-request',
+                                  backgroundColor: AppColors.primary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onGenarateCode != null) {
+                                      widget.onGenarateCode!();
+                                    }
+                                  },
+                                ),
 
-          if (widget.enrollmentData.initiate_role == 1 &&
-              widget.enrollmentData.status == 1 &&
-              widget.userType == 0)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Re-request',
-              backgroundColor: AppColors.primary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                if (widget.onGenarateCode != null) {
-                  widget.onGenarateCode!();
-                }
-              },
-            ),
+                              if (widget.enrollmentData.initiate_role == 2 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 1 &&
+                                  widget.enrollmentData.isCodeGenerated == 1)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Accept',
+                                  backgroundColor: AppColors.secondary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.onSubmitAcceptancecode!();
+                                  },
+                                ),
 
-          // Query/Reject Buttons
-          if (widget.enrollmentData.initiate_role == 2 &&
-              widget.enrollmentData.status == 1 &&
-              widget.enrollmentData.isCodeGenerated == 0 &&
-              widget.userType == 0)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Query',
-              backgroundColor: Colors.white,
-              borderColor: AppColors.secondary_color,
-              textStyle: GoogleFonts.nunito(
-                fontSize: isSmallScreen ? 16.px : 20.px,
-                fontWeight: FontWeight.w500,
-                color: AppColors.secondary_color,
-              ),
-              onTap: () {
-                Navigator.pop(context);
-                widget.onReject!();
-              },
-            ),
+                              if (widget.enrollmentData.initiate_role == 1 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.userType == 0)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Re-request',
+                                  backgroundColor: AppColors.primary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onGenarateCode != null) {
+                                      widget.onGenarateCode!();
+                                    }
+                                  },
+                                ),
 
-          if (widget.enrollmentData.initiate_role == 1 &&
-              widget.enrollmentData.status == 1 &&
-              widget.enrollmentData.isCodeGenerated == 1 &&
-              widget.userType == 1)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Query',
-              backgroundColor: Colors.white,
-              borderColor: AppColors.secondary_color,
-              textStyle: GoogleFonts.nunito(
-                fontSize: isSmallScreen ? 16.px : 20.px,
-                fontWeight: FontWeight.w500,
-                color: AppColors.secondary_color,
-              ),
-              onTap: () {
-                Navigator.pop(context);
-                widget.onReject!();
-              },
-            ),
+                              // Query/Reject Buttons
+                              if (widget.enrollmentData.initiate_role == 2 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.enrollmentData.isCodeGenerated == 0 &&
+                                  widget.userType == 0)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Query',
+                                  backgroundColor: Colors.white,
+                                  borderColor: AppColors.secondary_color,
+                                  textStyle: GoogleFonts.nunito(
+                                    fontSize: isSmallScreen ? 16.px : 20.px,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.secondary_color,
+                                  ),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.onReject!();
+                                  },
+                                ),
 
-          // Other status buttons
-          if (widget.enrollmentData.status == 3 &&
-              widget.userType == 0 &&
-              widget.enrollmentData.initiate_role == 1)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Send response',
-              backgroundColor: AppColors.primary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                if (widget.onResubmitEnrollment != null) {
-                  widget.onResubmitEnrollment!();
-                }
-              },
-            ),
+                              if (widget.enrollmentData.initiate_role == 1 &&
+                                  widget.enrollmentData.status == 1 &&
+                                  widget.enrollmentData.isCodeGenerated == 1 &&
+                                  widget.userType == 1)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Query',
+                                  backgroundColor: Colors.white,
+                                  borderColor: AppColors.secondary_color,
+                                  textStyle: GoogleFonts.nunito(
+                                    fontSize: isSmallScreen ? 16.px : 20.px,
+                                    fontWeight: FontWeight.w500,
+                                    color: AppColors.secondary_color,
+                                  ),
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    widget.onReject!();
+                                  },
+                                ),
 
-          if (widget.enrollmentData.status == 3 &&
-              widget.userType == 1 &&
-              widget.enrollmentData.initiate_role == 2)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'Send response',
-              backgroundColor: AppColors.primary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                if (widget.onResubmitEnrollment != null) {
-                  widget.onResubmitEnrollment!();
-                }
-              },
-              flex: isSmallScreen ? 1 : 2,
-            ),
+                              // Other status buttons
+                              if (widget.enrollmentData.status == 3 &&
+                                  widget.userType == 0 &&
+                                  widget.enrollmentData.initiate_role == 1)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Send response',
+                                  backgroundColor: AppColors.primary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onResubmitEnrollment != null) {
+                                      widget.onResubmitEnrollment!();
+                                    }
+                                  },
+                                ),
 
-          if (widget.enrollmentData.status == 2)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: 'End Enrollment',
-              backgroundColor: AppColors.primary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                if (widget.onCancelEnrollment != null) {
-                  widget.onCancelEnrollment!();
-                }
-              },
-            ),
+                              if (widget.enrollmentData.status == 3 &&
+                                  widget.userType == 1 &&
+                                  widget.enrollmentData.initiate_role == 2)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'Send response',
+                                  backgroundColor: AppColors.primary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onResubmitEnrollment != null) {
+                                      widget.onResubmitEnrollment!();
+                                    }
+                                  },
+                                  flex: isSmallScreen ? 1 : 2,
+                                ),
 
-          if (widget.enrollmentData.status == 5)
-            _buildResponsiveButton(
-              context: context,
-              isSmallScreen: isSmallScreen,
-              text: widget.enrollmentData.status == 5 
-                  ? 'View closed info' 
-                  : 'Reason',
-              backgroundColor: AppColors.primary_color,
-              textStyle: AppTextStyles.btnColor,
-              onTap: () {
-                Navigator.pop(context);
-                if (widget.onReasonView != null) {
-                  widget.onReasonView!();
-                }
-              },
-            ),
-        ].where((widget) => widget != null).toList(),
-      );
-    },
-  ),
-),
-                
+                              if (widget.enrollmentData.status == 2)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: 'End Enrollment',
+                                  backgroundColor: AppColors.primary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onCancelEnrollment != null) {
+                                      widget.onCancelEnrollment!();
+                                    }
+                                  },
+                                ),
+
+                              if (widget.enrollmentData.status == 5)
+                                _buildResponsiveButton(
+                                  context: context,
+                                  isSmallScreen: isSmallScreen,
+                                  text: widget.enrollmentData.status == 5
+                                      ? 'View closed info'
+                                      : 'Reason',
+                                  backgroundColor: AppColors.primary_color,
+                                  textStyle: AppTextStyles.btnColor,
+                                  onTap: () {
+                                    Navigator.pop(context);
+                                    if (widget.onReasonView != null) {
+                                      widget.onReasonView!();
+                                    }
+                                  },
+                                ),
+                            ].where((widget) => widget != null).toList(),
+                          );
+                        },
+                      ),
+                    ),
+
 // Container(
 //                   padding: EdgeInsets.zero,
 //                   height: 60,
@@ -1207,11 +1205,10 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
 //                     ],
 //                   ),
 //                 ),
-             
                   ],
                 ),
               ),
-               ],
+            ],
           ),
         ),
       ],
@@ -1220,7 +1217,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
 
   void onGenerateCode() async {
     await WebService.onGenerateCodeOwner(
-            context, widget.enrollmentData.id!, false, false,1)
+            context, widget.enrollmentData.id!, false, false, 1)
         .then((value) {
       if (value == 200) {
         showModalBottomSheet(
@@ -1233,7 +1230,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
                   top: Radius.circular(0.0)), // Set border radius
             ),
             builder: (BuildContext context) {
-              return SubmittedModel(type: 0, tabIndex: 1);
+              return const SubmittedModel(type: 0, tabIndex: 1);
             });
       }
     });
@@ -1243,7 +1240,7 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
         // height: 75,
         color: color,
         child: Row(
@@ -1290,15 +1287,15 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: EdgeInsets.symmetric(
+          padding: const EdgeInsets.symmetric(
             horizontal: 4,
           ),
           child: Container(
             height: 36,
             width: width,
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(8)),
+              borderRadius: const BorderRadius.all(Radius.circular(8)),
               color: isPrimary
                   ? AppColors.secondary_color
                   : Colors.black.withOpacity(0.4),
@@ -1323,44 +1320,44 @@ class _EnrollmentPreviewState extends State<EnrollmentPreview> {
   }
 
   // Helper widget for responsive buttons
-Widget _buildResponsiveButton({
-  required BuildContext context,
-  required bool isSmallScreen,
-  required String text,
-  required Color backgroundColor,
-  required TextStyle textStyle,
-  required VoidCallback onTap,
-  Color borderColor = Colors.transparent,
-  int flex = 1,
-}) {
-  return Expanded(
-    flex: flex,
-    child: Padding(
-      padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 4 : 8),
-      child: InkWell(
-        onTap: onTap,
-        child: Container(
-          padding: EdgeInsets.all(isSmallScreen ? 8 : 10),
-          decoration: BoxDecoration(
-            color: backgroundColor,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: borderColor),
-          ),
-          child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                text,
-                style: textStyle,
-                textAlign: TextAlign.center,
+  Widget _buildResponsiveButton({
+    required BuildContext context,
+    required bool isSmallScreen,
+    required String text,
+    required Color backgroundColor,
+    required TextStyle textStyle,
+    required VoidCallback onTap,
+    Color borderColor = Colors.transparent,
+    int flex = 1,
+  }) {
+    return Expanded(
+      flex: flex,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: isSmallScreen ? 4 : 8),
+        child: InkWell(
+          onTap: onTap,
+          child: Container(
+            padding: EdgeInsets.all(isSmallScreen ? 8 : 10),
+            decoration: BoxDecoration(
+              color: backgroundColor,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: borderColor),
+            ),
+            child: Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  text,
+                  style: textStyle,
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }
 
 class RejectConfirmationModal extends StatelessWidget {
@@ -1372,7 +1369,7 @@ class RejectConfirmationModal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       color: Colors.white,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1385,14 +1382,14 @@ class RejectConfirmationModal extends StatelessWidget {
                 color: Colors.grey.shade400,
                 borderRadius: BorderRadius.circular(12)),
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Text(
             'Confirm Rejection',
             style: AppTextStyles.heading18,
           ),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           Text(
@@ -1400,7 +1397,7 @@ class RejectConfirmationModal extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTextStyles.heading16,
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Padding(
@@ -1416,7 +1413,8 @@ class RejectConfirmationModal extends StatelessWidget {
                   child: Container(
                     // height: 70,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.secondary_color)),
@@ -1438,7 +1436,8 @@ class RejectConfirmationModal extends StatelessWidget {
                   child: Container(
                     // height: 50,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         color: AppColors.secondary_color,
                         borderRadius: BorderRadius.circular(8),
@@ -1470,7 +1469,7 @@ class RemoveVerificationModal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
       color: Colors.white,
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -1483,7 +1482,7 @@ class RemoveVerificationModal extends StatelessWidget {
                 color: Colors.grey.shade400,
                 borderRadius: BorderRadius.circular(12)),
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Text(
@@ -1491,7 +1490,7 @@ class RemoveVerificationModal extends StatelessWidget {
             style: GoogleFonts.nunito(
                 fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
           ),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           Text(
@@ -1500,7 +1499,7 @@ class RemoveVerificationModal extends StatelessWidget {
             style: GoogleFonts.nunito(
                 fontSize: 16, fontWeight: FontWeight.w400, color: Colors.black),
           ),
-          SizedBox(
+          const SizedBox(
             height: 15,
           ),
           Padding(
@@ -1515,7 +1514,8 @@ class RemoveVerificationModal extends StatelessWidget {
                   child: Container(
                     // height: 70,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
                         border: Border.all(color: AppColors.secondary_color)),
@@ -1538,7 +1538,8 @@ class RemoveVerificationModal extends StatelessWidget {
                   child: Container(
                     // height: 70,
                     // width: ,
-                    padding: EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 35, vertical: 15),
                     decoration: BoxDecoration(
                         color: AppColors.secondary_color,
                         borderRadius: BorderRadius.circular(8),
@@ -1596,7 +1597,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 5.59,
             ),
             Container(
@@ -1604,10 +1605,10 @@ class _SubmittedModelState extends State<SubmittedModel> {
               height: 10,
               decoration: BoxDecoration(
                   color: AppColors.textfield_color,
-                  border: Border(),
+                  border: const Border(),
                   borderRadius: BorderRadius.circular(25)),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Image.asset(
@@ -1615,7 +1616,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
               height: 180,
               width: 180,
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             Text('Your action have been',
@@ -1628,7 +1629,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                     fontWeight: FontWeight.w500,
                     fontSize: 20.px,
                     color: Colors.black)),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Text('Thank You',
@@ -1657,7 +1658,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             CustomButtons(
@@ -1671,14 +1672,14 @@ class _SubmittedModelState extends State<SubmittedModel> {
                         ? Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => OwnerMyEnrollments(
+                                builder: (context) => const OwnerMyEnrollments(
                                       isBottomMenu: false,
                                       homeFilterIndex: 4,
                                     )))
                         : Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => MyEnrollments(
+                                builder: (context) => const MyEnrollments(
                                       currentindex: 1,
                                       homeFilterIndex: 3,
                                       isBottomMenu: false,
@@ -1687,7 +1688,7 @@ class _SubmittedModelState extends State<SubmittedModel> {
                   // Navigator.pop(context);
                 },
                 buttonfullwidth: false),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
           ],

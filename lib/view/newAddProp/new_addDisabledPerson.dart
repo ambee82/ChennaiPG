@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
-import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/service/webservice.dart';
@@ -112,7 +111,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
   }
 
   Future<void> _getResubmitProperty() async {
-    var value = await WebService.propertyDetail(widget.propertyId!);
+    var value = await WebService.propertyDetailUser(widget.propertyId!);
     //  await   Provider.of<PropertyProvider>(context, listen: false).fetchPropertyDetails(widget.propertyId!);
     // await Provider.of<PropertyProvider>(context, listen: false).fetchPropertyDetails(widget.propertyId!);
     // var value = Provider.of<PropertyProvider>(context, listen: false).property;
@@ -156,11 +155,14 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
   Widget build(BuildContext context) {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
     return Container(
-       decoration: const BoxDecoration(
-                      gradient: LinearGradient(colors: [Colors.white, Color(0XFFE9EEFF)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-                    ),
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+            colors: [Colors.white, Color(0XFFE9EEFF)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight),
+      ),
       child: Scaffold(
-         resizeToAvoidBottomInset: false,
+        resizeToAvoidBottomInset: false,
         body: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: SingleChildScrollView(
@@ -174,7 +176,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                       fontWeight: FontWeight.w600,
                       fontSize: 26),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 Row(
@@ -183,14 +185,13 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     SizedBox(
                         width: MediaQuery.of(context).size.width * 0.7,
                         child: Text(
-                          "Is your property accessible for tenants with mobility needs?",
-                          overflow: TextOverflow.clip,
-                         style: GoogleFonts.nunito(
-      fontSize: 16.0,
-      fontWeight: FontWeight.w600,
-      color: Color(0XFF333333),
-        )
-                        )),
+                            "Is your property accessible for tenants with mobility needs?",
+                            overflow: TextOverflow.clip,
+                            style: GoogleFonts.nunito(
+                              fontSize: 16.0,
+                              fontWeight: FontWeight.w600,
+                              color: const Color(0XFF333333),
+                            ))),
                     Transform.scale(
                       scale: 0.8,
                       child: ValueListenableBuilder(
@@ -208,7 +209,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 ValueListenableBuilder(
@@ -227,9 +228,8 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                           child: Container(
                             height: MediaQuery.sizeOf(context).height * 0.24,
                             width: MediaQuery.sizeOf(context).width,
-                            decoration: BoxDecoration(
-                              color: Color(0XFFDCE5FF)
-                            ),
+                            decoration:
+                                const BoxDecoration(color: Color(0XFFDCE5FF)),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -253,12 +253,12 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                                           fontWeight: FontWeight.w700,
                                         ),
                                       ),
-                                     
                                     ],
                                   ),
                                 ),
-                                Text(
-                                  '(Max 10 images: .JPEG, .JPG, .PNG - 5MB limit each)', style: TextStyle(fontSize: 12),
+                                const Text(
+                                  '(Max 10 images: .JPEG, .JPG, .PNG - 5MB limit each)',
+                                  style: TextStyle(fontSize: 12),
                                 )
                               ],
                             ),
@@ -274,7 +274,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
+                    const Icon(
                       Icons.info,
                       color: AppColors.secondary_color,
                     ),
@@ -302,7 +302,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                 //     const SizedBox(
                 //       width: 5,
                 //     ),
-      
+
                 //     SizedBox(
                 //       width: MediaQuery.of(context).size.width * 0.78,
                 //       child: Text(
@@ -315,7 +315,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                 //     ),
                 //   ],
                 // ),
-      
+
                 // Visibility(
                 //   visible: isSwitched,
                 //   child: DottedBorder(
@@ -375,9 +375,10 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                     return Visibility(
                       visible: value,
                       child: GridView.builder(
-                        physics: NeverScrollableScrollPhysics(),
+                        physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 3,
                           crossAxisSpacing: 8.0,
                           mainAxisSpacing: 8.0,
@@ -425,7 +426,7 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
                                     decoration: BoxDecoration(
                                       color: Colors.black.withOpacity(0.75),
                                     ),
-                                    child: Icon(
+                                    child: const Icon(
                                       Icons.close,
                                       color: Colors.white,
                                     ),
@@ -496,16 +497,16 @@ class DisAbledPersonTabState extends State<DisAbledPersonTab> {
           child: Wrap(
             children: <Widget>[
               ListTile(
-                leading: Icon(Icons.photo_library),
-                title: Text('Choose from Gallery'),
+                leading: const Icon(Icons.photo_library),
+                title: const Text('Choose from Gallery'),
                 onTap: () {
                   _getImage(ImageSource.gallery);
                   Navigator.pop(context);
                 },
               ),
               ListTile(
-                leading: Icon(Icons.camera_alt),
-                title: Text('Take a Photo'),
+                leading: const Icon(Icons.camera_alt),
+                title: const Text('Take a Photo'),
                 onTap: () {
                   _getImagesFromCamera();
                   // _getImage(ImageSource.camera);

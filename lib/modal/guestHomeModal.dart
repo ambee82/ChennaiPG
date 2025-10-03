@@ -23,6 +23,7 @@ class GuestHomeMOdal {
 
 class Data {
   final List<Step> steps;
+
   // final UserDetails? userDetails;
   final List<GuestBanners> banners;
   final HomepageImage homepageImage;
@@ -166,65 +167,64 @@ class GNearbyProperty {
   GNearbyProperty({
     required this.id,
     required this.propertyId,
-    // required this.buildingname,
     required this.address,
-    // required this.buildingName,
     required this.street,
     required this.area,
     required this.pincode,
     required this.city,
     required this.state,
     required this.country,
-    // required this.landmark,
-    // required this.icon,
-    // required this.createdAt,
-    // required this.updatedAt,
-    // required this.latitude,
-    // required this.longitude,
-    // required this.distance,
     required this.property,
   });
 
   final int? id;
   final int? propertyId;
-  // final String? buildingname;
   final String? address;
-  // final String? buildingName;
   final String? street;
   final String? area;
   final String? pincode;
   final String? city;
   final String? state;
   final String? country;
-  // final String? landmark;
-  // final dynamic icon;
-  // final DateTime? createdAt;
-  // final DateTime? updatedAt;
-  // final String? latitude;
-  // final String? longitude;
-  // final double? distance;
   final Property? property;
+
+  GNearbyProperty copyWith({
+    int? id,
+    int? propertyId,
+    String? address,
+    String? street,
+    String? area,
+    String? pincode,
+    String? city,
+    String? state,
+    String? country,
+    Property? property,
+  }) {
+    return GNearbyProperty(
+      id: id ?? this.id,
+      propertyId: propertyId ?? this.propertyId,
+      address: address ?? this.address,
+      street: street ?? this.street,
+      area: area ?? this.area,
+      pincode: pincode ?? this.pincode,
+      city: city ?? this.city,
+      state: state ?? this.state,
+      country: country ?? this.country,
+      property: property ?? this.property,
+    );
+  }
 
   factory GNearbyProperty.fromJson(Map<String, dynamic> json) {
     return GNearbyProperty(
       id: json["id"],
       propertyId: json["property_id"],
-      // buildingname: json["buildingname"],
       address: json["address"],
-      // buildingName: json["building_name"],
       street: json["street"],
       area: json["area"],
       pincode: json["pincode"],
       city: json["city"],
       state: json["state"],
       country: json["country"],
-      // landmark: json["landmark"],
-      // icon: json["icon"],
-      // createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-      // updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
-      // latitude: json["latitude"],
-      // longitude: json["longitude"],
-      // distance: json["distance"],
       property:
           json["property"] == null ? null : Property.fromJson(json["property"]),
     );
@@ -232,7 +232,7 @@ class GNearbyProperty {
 }
 
 class Property {
-  Property( {
+  Property({
     required this.id,
     required this.userId,
     required this.propertyType,
@@ -255,7 +255,7 @@ class Property {
     // required this.furnishing,
     // required this.tenantsType,
     required this.isActive,
-    // required this.isFavorite,
+    required this.isFavorite,
     // required this.createdAt,
     // required this.updatedAt,
     required this.media,
@@ -266,34 +266,21 @@ class Property {
     this.pgdeposit,
     this.pgbedrooms,
     this.foodcategory,
-   required this.overallRating,
+    required this.overallRating,
   });
 
   final int? id;
   final int? userId;
   final int? propertyType;
-  // final String? category;
   final String? category;
   final String? propertyName;
   final String? shortName;
   final int? bedrooms;
-  // final int? bathrooms;
   final String? size;
-  // final String? facing;
-  // final int? age;
-  // final int? totalFloors;
-  // final int? floor;
   final String? expectedRent;
-  // final String? expectedDeposit;
-  // final String? maintenance;
-  // final String? community;
-  // final int? availability;
-  // final int? furnishing;
-  // final int? tenantsType;
   final int? isActive;
-  // final dynamic isFavorite;
-  // final DateTime? createdAt;
-  // final DateTime? updatedAt;
+  final int isFavorite;
+
   final List<Media> media;
   final String? preferredgender;
   final String? pgrent;
@@ -304,11 +291,56 @@ class Property {
   final String? foodcategory;
   final num overallRating;
 
+  Property copyWith({
+    int? id,
+    int? userId,
+    int? propertyType,
+    String? category,
+    String? propertyName,
+    String? shortName,
+    int? bedrooms,
+    String? size,
+    String? expectedRent,
+    int? isActive,
+    int? isFavorite,
+    List<Media>? media,
+    String? preferredgender,
+    String? pgrent,
+    String? roomcategory,
+    String? foodprovided,
+    String? pgdeposit,
+    String? pgbedrooms,
+    String? foodcategory,
+    num? overallRating,
+  }) {
+    return Property(
+      id: id ?? this.id,
+      userId: userId ?? this.userId,
+      propertyType: propertyType ?? this.propertyType,
+      category: category ?? this.category,
+      propertyName: propertyName ?? this.propertyName,
+      shortName: shortName ?? this.shortName,
+      bedrooms: bedrooms ?? this.bedrooms,
+      size: size ?? this.size,
+      expectedRent: expectedRent ?? this.expectedRent,
+      isActive: isActive ?? this.isActive,
+      isFavorite: isFavorite ?? this.isFavorite,
+      media: media ?? this.media,
+      preferredgender: preferredgender ?? this.preferredgender,
+      pgrent: pgrent ?? this.pgrent,
+      roomcategory: roomcategory ?? this.roomcategory,
+      foodprovided: foodprovided ?? this.foodprovided,
+      pgdeposit: pgdeposit ?? this.pgdeposit,
+      pgbedrooms: pgbedrooms ?? this.pgbedrooms,
+      foodcategory: foodcategory ?? this.foodcategory,
+      overallRating: overallRating ?? this.overallRating,
+    );
+  }
 
   factory Property.fromJson(Map<String, dynamic> json) {
-     final rating = json["rating"];
+    final rating = json["rating"];
     return Property(
-  overallRating: (rating is num) ? rating.toDouble() : 0.0,
+      overallRating: (rating is num) ? rating.toDouble() : 0.0,
       id: json["id"],
       userId: json["user_id"],
       propertyType: json["property_type"],
@@ -323,6 +355,7 @@ class Property {
       // totalFloors: json["total_floors"],
       // floor: json["floor"],
       expectedRent: json["expected_rent"] ?? "",
+      isFavorite: 0,
       // expectedDeposit: json["expected_deposit"],
       // maintenance: json["maintenance"],
       // community: json["community"],
@@ -330,7 +363,6 @@ class Property {
       // furnishing: json["furnishing"],
       // tenantsType: json["tenants_type"],
       isActive: json["is_active"],
-      // isFavorite: json["is_favorite"],
       // createdAt: DateTime.tryParse(json["created_at"] ?? ""),
       // updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
       media: json["media"] == null
@@ -359,8 +391,10 @@ class Media {
 
   final int? id;
   final int? propertyId;
+
   // final dynamic fileName;
   final String? filePath;
+
   // final DateTime? createdAt;
   // final DateTime? updatedAt;
 

@@ -7,7 +7,6 @@ import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/view/UserRatings/historyContainer.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import '../service/webservice.dart';
-import '../utils/new_preview_field.dart';
 
 class TenantRatingsScreen extends StatefulWidget {
   const TenantRatingsScreen({
@@ -70,7 +69,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back),
           onPressed: () {
             Navigator.pop(context);
           },
@@ -85,7 +84,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
         ),
       ),
       body: isLoading
-          ? CustomLoader()
+          ? const CustomLoader()
           : Container(
               // height: MediaQuery.sizeOf(context).height * 0.8,
               // width: MediaQuery.sizeOf(context).width * 0.90,
@@ -101,69 +100,78 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
               // ),
               child: SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(
+                      const SizedBox(
                         height: 10,
                       ),
-                     Container(
-  width: double.infinity,
-  child: Center(
-    child: CircleAvatar(
-      radius: 40,
-      backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(50),
-        child: Builder(
-          builder: (context) {
-            final imageUrl = ratingDetailsResponse != null &&
-                    ratingDetailsResponse['user_details'][0]['tenant']
-                            ['profile_images'] !=
-                        null &&
-                    ratingDetailsResponse['user_details'][0]['tenant']
-                            ['profile_images'] !=
-                        ""
-                ? "${ratingDetailsResponse['user_details'][0]['tenant']['profile_images']}"
-                : null;
+                      Container(
+                        width: double.infinity,
+                        child: Center(
+                          child: CircleAvatar(
+                            radius: 40,
+                            backgroundColor:
+                                AppColors.secondary_color.withOpacity(0.8),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(50),
+                              child: Builder(
+                                builder: (context) {
+                                  final imageUrl = ratingDetailsResponse !=
+                                              null &&
+                                          ratingDetailsResponse['user_details']
+                                                      [0]['tenant']
+                                                  ['profile_images'] !=
+                                              null &&
+                                          ratingDetailsResponse['user_details']
+                                                      [0]['tenant']
+                                                  ['profile_images'] !=
+                                              ""
+                                      ? "${ratingDetailsResponse['user_details'][0]['tenant']['profile_images']}"
+                                      : null;
 
-            if (imageUrl == null || imageUrl.isEmpty) {
-              return Image(
-                  image: AssetImage('assets/guest_profile.png'),
-                  fit: BoxFit.cover,
-                );
-            } else {
-              return CachedNetworkImage(
-                imageUrl: imageUrl,
-                fit: BoxFit.cover,
-                width: 80,
-                height: 80,
-                placeholder: (context, url) => CircularProgressIndicator(),
-                errorWidget: (context, url, error) => Image(
-                  image: AssetImage('assets/guest_profile.png'),
-                  fit: BoxFit.cover,
-                ),
-              );
-            }
-          },
-        ),
-      ),
-    ),
-  ),
-),
-                      SizedBox(
+                                  if (imageUrl == null || imageUrl.isEmpty) {
+                                    return const Image(
+                                      image: AssetImage(
+                                          'assets/no_profile.jpg'),
+                                      fit: BoxFit.cover,
+                                    );
+                                  } else {
+                                    return CachedNetworkImage(
+                                      imageUrl: imageUrl,
+                                      fit: BoxFit.cover,
+                                      width: 80,
+                                      height: 80,
+                                      placeholder: (context, url) =>
+                                          const CircularProgressIndicator(),
+                                      errorWidget: (context, url, error) =>
+                                          const Image(
+                                        image: AssetImage(
+                                            'assets/no_profile.jpg'),
+                                        fit: BoxFit.cover,
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
                         height: 10,
                       ),
                       Container(
                         width: MediaQuery.of(context).size.width,
-                        padding: EdgeInsets.symmetric(horizontal: 8),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
                         decoration: BoxDecoration(
                           color: Colors.grey.withOpacity(0.25),
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        margin:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -483,7 +491,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                       //   ),
                       // ),
 
-                      SizedBox(
+                      const SizedBox(
                         height: 10,
                       ),
                     ],
@@ -499,11 +507,11 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
       padding: const EdgeInsets.symmetric(vertical: 8.0),
       child: RichText(
         text: TextSpan(
-          style: TextStyle(fontSize: 16, color: Colors.black),
+          style: const TextStyle(fontSize: 16, color: Colors.black),
           children: [
             TextSpan(
               text: "$label: ",
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             TextSpan(text: value),
           ],
@@ -514,7 +522,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
 
   Widget _historyReviewsLists() {
     if (ratingDetailsResponse['rating_details']['reviews'].isEmpty) {
-      return Center(
+      return const Center(
         child: Text("No history found"),
       );
     } else
@@ -535,7 +543,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 10, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),
         // height: 75,
         color: color,
         child: Row(
@@ -552,7 +560,7 @@ class _TenantRatingsScreenState extends State<TenantRatingsScreen> {
                     color: Colors.black),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               width: 18,
             ),
             Expanded(

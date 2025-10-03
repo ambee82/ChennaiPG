@@ -4,13 +4,12 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/constants/imageconstants.dart';
-import 'package:who_we/utils/app_theme.dart';
 
 class EnrolledPropertyCard extends StatefulWidget {
   final dynamic propertyRR;
   final int selectedTabIndex;
-  const EnrolledPropertyCard({super.key, required this.propertyRR, required this.selectedTabIndex});
+  const EnrolledPropertyCard(
+      {super.key, required this.propertyRR, required this.selectedTabIndex});
 
   @override
   State<EnrolledPropertyCard> createState() => _EnrolledPropertyCardState();
@@ -65,7 +64,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
       child: Column(
         mainAxisSize: MainAxisSize.max,
         children: [
-//                                        
+//
           Padding(
             padding: EdgeInsets.symmetric(
                 horizontal: MediaQuery.sizeOf(context).width * 0.04,
@@ -85,27 +84,28 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                             AppColors.secondary_color.withOpacity(0.8),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(20),
-                          child: 
-                          // CachedNetworkImage(
-                          //   imageUrl: tenantDetails?.profileImage ?? "",
-                          //   fit: BoxFit.cover,
-                          //   placeholder: (context, url) =>
-                          //       CircularProgressIndicator(),
-                          //   errorWidget: (context, url, error) =>
-                          //       Icon(Icons.person, color: Colors.white),
-                          // ),
-                          CachedNetworkImage(
-          fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
-          imageUrl:
-              "${tenantDetails?.profileImage ?? ""}",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                               // radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
-                              ),
-        ),
+                          child:
+                              // CachedNetworkImage(
+                              //   imageUrl: tenantDetails?.profileImage ?? "",
+                              //   fit: BoxFit.cover,
+                              //   placeholder: (context, url) =>
+                              //       CircularProgressIndicator(),
+                              //   errorWidget: (context, url, error) =>
+                              //       Icon(Icons.person, color: Colors.white),
+                              // ),
+                              CachedNetworkImage(
+                            fit: BoxFit.cover,
+                            // width: 73,
+                            // height: 73,
+                            imageUrl: "${tenantDetails?.profileImage ?? ""}",
+                            errorWidget: (context, url, error) =>
+                                const CircleAvatar(
+                                    // radius: 58,
+                                    //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                    backgroundImage:
+                                        AssetImage('assets/no_profile.jpg')
+                                            as ImageProvider),
+                          ),
                         ),
                       ),
                     ),
@@ -132,7 +132,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
               ],
             ),
           ),
-          Divider(thickness: 2.0),
+          const Divider(thickness: 2.0),
           //  TabBar(
           //         controller: _tabController,
           //         indicatorColor: Color(0xff0024A5),
@@ -140,8 +140,7 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
           //         indicatorWeight: 5.0,
           //         tabs: buildTabs(),
           //       ),
-               buildTabViewContent(widthPadding                  , heightPadding),
-     
+          buildTabViewContent(widthPadding, heightPadding),
         ],
       ),
     );
@@ -170,39 +169,39 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
           widthPadding: widthPadding,
           ratingCount: reviews?.quarter1.rating.toString() ?? "",
           ratings: reviews?.quarter1?.subcategory ?? [],
-           reviewText: reviews?.quarter1?.review,
+          reviewText: reviews?.quarter1?.review,
         );
-    
+
       case 1:
-       return _buildTabContainer(
+        return _buildTabContainer(
           heightPadding: heightPadding,
           text: reviews?.quarter2.category ?? "",
           widthPadding: widthPadding,
           ratingCount: reviews?.quarter2.rating.toString() ?? "",
           ratings: reviews?.quarter2?.subcategory ?? [],
-            reviewText: reviews?.quarter2?.review,
+          reviewText: reviews?.quarter2?.review,
         );
-     
+
       case 2:
-       return _buildTabContainer(
+        return _buildTabContainer(
           heightPadding: heightPadding,
           text: reviews?.quarter3.category ?? "",
           widthPadding: widthPadding,
           ratingCount: reviews?.quarter3.rating.toString() ?? "",
           ratings: reviews?.quarter3?.subcategory ?? [],
-            reviewText: reviews?.quarter3?.review,
+          reviewText: reviews?.quarter3?.review,
         );
-     
+
       case 3:
-       return _buildTabContainer(
+        return _buildTabContainer(
           heightPadding: heightPadding,
           text: reviews?.quarter4.category ?? "",
           widthPadding: widthPadding,
           ratingCount: reviews?.quarter4.rating.toString() ?? "",
           ratings: reviews?.quarter4?.subcategory ?? [],
-             reviewText: reviews?.quarter4?.review,
+          reviewText: reviews?.quarter4?.review,
         );
-     
+
       default:
         return Container();
     }
@@ -254,8 +253,6 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
         .toList();
   }
 
-
-
   Widget _buildTabContainer(
       {required double widthPadding,
       required double heightPadding,
@@ -266,17 +263,18 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
     EdgeInsetsGeometry padding = const EdgeInsets.only(left: 10, top: 10);
 
     return ratingCount.isEmpty
-        ? Center(child: Text("Ratings will be updated on a three-month cycle."))
+        ? const Center(
+            child: Text("Ratings will be updated on a three-month cycle."))
         : Padding(
             padding: const EdgeInsets.only(left: 10, top: 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                 Row(
+                Row(
                   children: [
                     RatingBarIndicator(
                       rating: double.tryParse(ratingCount) ?? 0.0,
-                      itemBuilder: (context, index) => Icon(
+                      itemBuilder: (context, index) => const Icon(
                         Icons.star,
                         color: Colors.amber,
                       ),
@@ -319,110 +317,114 @@ class _EnrolledPropertyCardState extends State<EnrolledPropertyCard>
                     // ),
                   ],
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
                 Container(
-                  padding: EdgeInsets.all(3),
+                  padding: const EdgeInsets.all(3),
                   decoration: BoxDecoration(
-                      border: Border.all(color: Color(0XFFADADAD)),
+                      border: Border.all(color: const Color(0XFFADADAD)),
                       borderRadius: BorderRadius.circular(8)),
                   child: Text('${text}',
-                      textScaler: TextScaler.linear(1.2),
+                      textScaler: const TextScaler.linear(1.2),
                       style: GoogleFonts.nunito(
                           fontWeight: FontWeight.w600,
                           fontSize: 14,
                           color: Colors.black)),
                 ),
-                
-               
-                SizedBox(
+                const SizedBox(
                   height: 10,
                 ),
- Container(
-        child: Align(
-          alignment: Alignment.centerLeft,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+                Container(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        /// Add spacing before comment list
+                        // SizedBox(height: 12),
 
-              /// Add spacing before comment list
-             // SizedBox(height: 12),
+                        /// Ratings list inside a container
+                        Container(
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: const Color(0XFFF4F6FF),
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: List.generate(ratings.length, (index) {
+                              return Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 5),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 5),
+                                      child: SvgPicture.asset(
+                                        'assets/comments.svg',
+                                        color: const Color(0XFFD9D9D9),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    SizedBox(
+                                      width: widthPadding * 0.8,
+                                      child: Text(
+                                        ratings[index],
+                                        textScaleFactor: 1.1,
+                                        style: GoogleFonts.nunito(
+                                          fontWeight: FontWeight.w500,
+                                          color: const Color(0XFF2E2E2E),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }),
+                          ),
+                        ),
+                        //             SizedBox(height: 12),
+                        //                         reviewText != ""
+                        //   ?
+                        //             Text('Comments',
+                        //                // textScaleFactor: 1.2,
+                        //                 style: GoogleFonts.nunito(
+                        //   fontSize: 18,
+                        //   color: Colors.black,
+                        //   fontWeight: FontWeight.w700,
+                        // )):SizedBox.shrink(),
+                        //             SizedBox(height: MediaQuery.sizeOf(context).height * 0.010),
 
-              /// Ratings list inside a container
-              Container(
-                padding: EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Color(0XFFF4F6FF),
-                  borderRadius: BorderRadius.circular(8),
+                        //             /// Review text container
+                        //            reviewText != ""
+                        //   ?
+                        //             Container(
+                        //               padding: EdgeInsets.symmetric(
+                        //                   horizontal: widthPadding * 0.04,
+                        //                   vertical: heightPadding * 0.02),
+                        //               width: MediaQuery.of(context).size.width,
+                        //               decoration: BoxDecoration(
+                        //                 color: Colors.grey.shade200,
+                        //                 borderRadius: BorderRadius.circular(12.0),
+                        //               ),
+                        //               child: Text(
+                        //                 reviewText!,
+                        //                 textScaleFactor: 1.2,
+                        //                 style: GoogleFonts.nunito(
+                        //                     fontWeight: FontWeight.w400, color: Colors.black),
+                        //               ),
+                        //             ):SizedBox.shrink(),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: List.generate(ratings.length, (index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5),
-                            child: SvgPicture.asset('assets/comments.svg',color: Color(0XFFD9D9D9),),
-                          ),
-                          SizedBox(width: 8),
-                          SizedBox(
-                            width: widthPadding * 0.8,
-                            child: Text(
-                              ratings[index],
-                              textScaleFactor: 1.1,
-                              style: GoogleFonts.nunito(
-                                fontWeight: FontWeight.w500,
-                                color: Color(0XFF2E2E2E),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }),
-                ),
-              ),
-  //             SizedBox(height: 12),
-  //                         reviewText != ""
-  //   ?
-  //             Text('Comments',
-  //                // textScaleFactor: 1.2,
-  //                 style: GoogleFonts.nunito(
-  //   fontSize: 18,
-  //   color: Colors.black,
-  //   fontWeight: FontWeight.w700,
-  // )):SizedBox.shrink(),
-  //             SizedBox(height: MediaQuery.sizeOf(context).height * 0.010),
-         
-  //             /// Review text container
-  //            reviewText != ""
-  //   ?
-  //             Container(
-  //               padding: EdgeInsets.symmetric(
-  //                   horizontal: widthPadding * 0.04,
-  //                   vertical: heightPadding * 0.02),
-  //               width: MediaQuery.of(context).size.width,
-  //               decoration: BoxDecoration(
-  //                 color: Colors.grey.shade200,
-  //                 borderRadius: BorderRadius.circular(12.0),
-  //               ),
-  //               child: Text(
-  //                 reviewText!,
-  //                 textScaleFactor: 1.2,
-  //                 style: GoogleFonts.nunito(
-  //                     fontWeight: FontWeight.w400, color: Colors.black),
-  //               ),
-  //             ):SizedBox.shrink(),
-            ],
-          ),
-        ),
-      ),
-                  SizedBox(height: 20,)
+                const SizedBox(
+                  height: 20,
+                )
               ],
             ),
           );

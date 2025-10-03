@@ -18,10 +18,13 @@ class SwitchTo extends StatefulWidget {
   final bool? isOwner;
   final bool? isGoogleSignin;
   final Map<String, dynamic>? userData;
+
   SwitchTo({
     super.key,
     required this.isRegister,
-    this.isOwner, this.isGoogleSignin, this.userData,
+    this.isOwner,
+    this.isGoogleSignin,
+    this.userData,
   });
 
   @override
@@ -31,6 +34,7 @@ class SwitchTo extends StatefulWidget {
 class _SwitchToState extends State<SwitchTo> {
   bool owner = false;
   bool tenant = false;
+
   @override
   void initState() {
     super.initState();
@@ -38,11 +42,11 @@ class _SwitchToState extends State<SwitchTo> {
   }
 
   Future<void> saveUserRole(bool isTenant) async {
-  final SharedPreferences prefs = await SharedPreferences.getInstance();
-  int roleValue = isTenant ? 2 : 1; // 2 for Tenant, 1 for Owner
-  await prefs.setInt('user_role', roleValue);
-  print("Saved role: $roleValue");
-}
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    int roleValue = isTenant ? 2 : 1; // 2 for Tenant, 1 for Owner
+    await prefs.setInt('user_role', roleValue);
+    print("Saved role: $roleValue");
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,19 +58,19 @@ class _SwitchToState extends State<SwitchTo> {
         // width: 324,
         child: Column(
           children: [
-            SvgPicture.asset(
-              widget.isOwner != null && widget.isOwner!
-                  ? 'assets/Switch_role.svg'
-                  : 'assets/Switch_role.svg',
+            Image.asset(
+              'assets/who_are.png',
               height: 120,
               width: 250,
             ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
-            Text('Let us know who you are',
-                style: AppTextStyles.selectRole,),
-            SizedBox(
+            Text(
+              'Let us know who you are',
+              style: AppTextStyles.selectRole,
+            ),
+            const SizedBox(
               height: 10,
             ),
             Row(
@@ -86,9 +90,9 @@ class _SwitchToState extends State<SwitchTo> {
                                         context,
                                         listen: false),
                                     type: 1,
-                                    isGoogleLogin: widget.isGoogleSignin ?? false,
+                                    isGoogleLogin:
+                                        widget.isGoogleSignin ?? false,
                                     userData: widget.userData ?? {},
-
                                   )));
                     } else {
                       print("getting tenat role==>");
@@ -103,7 +107,7 @@ class _SwitchToState extends State<SwitchTo> {
                           Navigator.pushAndRemoveUntil(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => NewDashBoard(
+                                builder: (context) => const NewDashBoard(
                                       isRegistered: true,
                                       isTenant: true,
                                       isOwner: false,
@@ -116,11 +120,11 @@ class _SwitchToState extends State<SwitchTo> {
                     }
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     height: 52,
                     // width: 130,
                     decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.secondary_color),
+                      border: Border.all(color: AppColors.app_primary_color),
                       // color: AppColors.primary_color,
                       borderRadius: BorderRadius.circular(12.0),
                     ),
@@ -132,18 +136,18 @@ class _SwitchToState extends State<SwitchTo> {
                             height: 25,
                             width: 25,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 5,
                           ),
-                          Text(
-                            'Tenant',
-                            style: AppTextStyles.tenant),
+                          Text('Tenant',
+                              style: AppTextStyles.tenant.copyWith(
+                                  color: AppColors.app_primary_color)),
                         ],
                       ),
                     ),
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   width: 10,
                 ),
                 InkWell(
@@ -155,12 +159,12 @@ class _SwitchToState extends State<SwitchTo> {
                           otpViewModal:
                               Provider.of<OtpViewModal>(context, listen: false),
                           type: 2,
-                                isGoogleLogin: widget.isGoogleSignin ?? false,
-                                    userData: widget.userData ?? {},
+                          isGoogleLogin: widget.isGoogleSignin ?? false,
+                          userData: widget.userData ?? {},
                         ),
-                        transition: Transition
-                            .rightToLeft, // Choose from various transition options
-                        duration: Duration(milliseconds: 500),
+                        transition: Transition.rightToLeft,
+                        // Choose from various transition options
+                        duration: const Duration(milliseconds: 500),
                       );
                       // Navigator.pushReplacement(
                       //     context,
@@ -175,15 +179,15 @@ class _SwitchToState extends State<SwitchTo> {
                       await WebService.changeRole(1).then((value) {
                         if (value == 200) {
                           Get.off(
-                            NewDashBoard(
+                            const NewDashBoard(
                               isRegistered: true,
                               isTenant: false,
                               isOwner: true,
                               bottomTab: 1,
                             ),
-                            transition: Transition
-                                .rightToLeft, // Choose from various transition options
-                            duration: Duration(milliseconds: 500),
+                            transition: Transition.rightToLeft,
+                            // Choose from various transition options
+                            duration: const Duration(milliseconds: 500),
                           );
                           // Navigator.pushReplacement(
                           //     context,
@@ -199,7 +203,7 @@ class _SwitchToState extends State<SwitchTo> {
                     }
                   },
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     height: 52,
                     // width: 130,
                     decoration: BoxDecoration(
@@ -214,13 +218,10 @@ class _SwitchToState extends State<SwitchTo> {
                             height: 25,
                             width: 25,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             width: 5,
                           ),
-                          Text(
-                            'Owner',
-                           style: AppTextStyles.owner
-                          ),
+                          Text('Owner', style: AppTextStyles.owner),
                         ],
                       ),
                     ),

@@ -26,7 +26,7 @@ class _CustomChipsState extends State<CustomChips> {
           color: Colors.black,
         ),
       ),
-      deleteIcon: Icon(
+      deleteIcon: const Icon(
         Icons.add,
         size: 14,
       ),

@@ -152,8 +152,8 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
       padding: const EdgeInsets.symmetric(horizontal: 8.0),
       child: Card(
         elevation: 5,
-        surfaceTintColor: Color(0XFFF4F6FF),
-        shadowColor: Color(0XFFF4F6FF),
+        surfaceTintColor: const Color(0XFFF4F6FF),
+        shadowColor: const Color(0XFFF4F6FF),
         child: Container(
           //height: MediaQuery.of(context).size.height * 0.18,
           decoration: BoxDecoration(
@@ -166,7 +166,7 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 5, vertical: 10),
                 decoration: BoxDecoration(
-                  color: Color(0XFFF4F6FF),
+                  color: const Color(0XFFF4F6FF),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Column(
@@ -192,9 +192,9 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                                           imageUrl: "${widget.propertyImage}",
                                           fit: BoxFit.cover,
                                           placeholder: (context, url) =>
-                                              CircularProgressIndicator(),
+                                              const CircularProgressIndicator(),
                                           errorWidget: (context, url, error) =>
-                                              Icon(Icons.error),
+                                              const Icon(Icons.error),
                                         ),
                                       ),
                                     ),
@@ -204,7 +204,7 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                                         left: 10,
                                         top: 10,
                                         child: Container(
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 12, vertical: 6),
                                           decoration: BoxDecoration(
                                             borderRadius:
@@ -214,11 +214,11 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                                           ),
                                           child: Row(
                                             children: [
-                                              CircleAvatar(
+                                              const CircleAvatar(
                                                 backgroundColor: Colors.green,
                                                 radius: 5,
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 5,
                                               ),
                                               Text(
@@ -241,7 +241,7 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                SizedBox(
+                                const SizedBox(
                                   height: 10,
                                 ),
                                 Text('${widget.propertyShortName}',
@@ -251,7 +251,7 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                                       fontSize: 16.px,
                                       color: Colors.black,
                                     )),
-                                SizedBox(height: 3),
+                                const SizedBox(height: 3),
                                 SizedBox(
                                   // color: Colors.amber,
                                   width: MediaQuery.of(context).size.width * .5,
@@ -266,7 +266,7 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                                         color: Colors.black.withOpacity(0.5),
                                       )),
                                 ),
-                                SizedBox(
+                                const SizedBox(
                                   height: 3,
                                 ),
                                 Row(
@@ -274,7 +274,8 @@ class _RatingPropertyState extends State<RatingPropertyConatiner> {
                                   children: [
                                     RatingBarIndicator(
                                       rating: roundedValue,
-                                      itemBuilder: (context, index) => Icon(
+                                      itemBuilder: (context, index) =>
+                                          const Icon(
                                         Icons.star,
                                         color: Colors.amber,
                                       ),

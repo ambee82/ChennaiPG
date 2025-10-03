@@ -9,20 +9,18 @@ import 'package:file_picker/file_picker.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/buttonUtils.dart';
 import 'package:who_we/view/bottom_modals/register_modal.dart';
-import 'package:who_we/view/profile.dart';
 
 class FileUpload extends StatefulWidget {
   final void Function(File?) onFilePicked;
   final String title;
   final bool? isProfile;
-   final void Function(int)? onIdSelected;
-  FileUpload({
-    super.key,
-    required this.onFilePicked,
-    required this.title,
-    this.isProfile,
-    this.onIdSelected
-  });
+  final void Function(int)? onIdSelected;
+  FileUpload(
+      {super.key,
+      required this.onFilePicked,
+      required this.title,
+      this.isProfile,
+      this.onIdSelected});
 
   @override
   State<FileUpload> createState() => _FileUploadState();
@@ -42,22 +40,26 @@ class _FileUploadState extends State<FileUpload> {
   }
 
   void _onIdChanged(int id) {
-  setState(() {
-    _selectedID = id;
-  });
-  if (widget.onIdSelected != null) {
-    widget.onIdSelected!(id); // Call the callback
+    setState(() {
+      _selectedID = id;
+    });
+    if (widget.onIdSelected != null) {
+      widget.onIdSelected!(id); // Call the callback
+    }
   }
-}
 
   void _pickFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
-
       type: FileType.custom,
-      allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf', ],
+      allowedExtensions: [
+        'jpg',
+        'jpeg',
+        'png',
+        'pdf',
+      ],
     );
 
-    if (result != null&& result.files.single.path != null) {
+    if (result != null && result.files.single.path != null) {
       setState(() {
         _pickedFile = File(result.files.single.path!);
       });
@@ -135,41 +137,43 @@ class _FileUploadState extends State<FileUpload> {
                     border: const Border(),
                     borderRadius: BorderRadius.circular(25)),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               Text(
                 '${widget.title}',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.nunito(
-                    fontSize: 18,fontWeight: FontWeight.w400),
+                    fontSize: 18, fontWeight: FontWeight.w400),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               //if (widget.isProfile != null && widget.isProfile!)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Text(
-                    "Note: Please upload valid documents like an Aadhar card, property tax receipt, or utility bill for verification.",
-                    style: GoogleFonts.nunito(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        color: Colors.black),
-                  ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Text(
+                  "Note: Please upload valid documents like an Aadhar card, property tax receipt, or utility bill for verification.",
+                  style: GoogleFonts.nunito(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
+                      color: Colors.black),
                 ),
-                SizedBox(height: 10,),
-                //  customSetUpField1(
-                //           'ID proof',
-                //           Container(
-                //             // height: 60,
-                //             padding: EdgeInsets.only(top: 10),
-                //             child: GovernmentIdDropdown(
-                //                        onSelectionChanged: _onIdChanged,
-                //                     ),
-                //           ),
-                //         ),
-                //                     SizedBox(height: 10,),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              //  customSetUpField1(
+              //           'ID proof',
+              //           Container(
+              //             // height: 60,
+              //             padding: EdgeInsets.only(top: 10),
+              //             child: GovernmentIdDropdown(
+              //                        onSelectionChanged: _onIdChanged,
+              //                     ),
+              //           ),
+              //         ),
+              //                     SizedBox(height: 10,),
               InkWell(
                 onTap: () {
                   showModalBottomSheet(
@@ -222,7 +226,7 @@ class _FileUploadState extends State<FileUpload> {
                               borderRadius: BorderRadius.circular(8),
                               color: Colors.white,
                             ),
-                            child: Center(
+                            child: const Center(
                               child: Icon(Icons.attach_file_outlined),
                             ),
                           ),
@@ -239,7 +243,7 @@ class _FileUploadState extends State<FileUpload> {
                   ),
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               if (_pickedFile != null)
                 Container(
                   width: MediaQuery.of(context).size.width,
@@ -260,18 +264,19 @@ class _FileUploadState extends State<FileUpload> {
                         ),
                       ),
                       IconButton(
-                        icon: Icon(Icons.close),
+                        icon: const Icon(Icons.close),
                         onPressed: _removeFile,
                       ),
                     ],
                   ),
                 ),
-              SizedBox(height: 30),
+              const SizedBox(height: 30),
               if (_pickedFile != null)
                 CustomButtons(
                     title: "Upload",
                     buttonTypeOutline: false,
                     borderPriColor: false,
+                    secondaryColor: true,
                     onPress: () {
                       widget.onFilePicked(_pickedFile);
                       Navigator.pop(context);
@@ -287,7 +292,7 @@ class _FileUploadState extends State<FileUpload> {
     );
   }
 
-   Widget customSetUpField1(
+  Widget customSetUpField1(
     String title,
     Widget widget1,
   ) {
@@ -296,13 +301,13 @@ class _FileUploadState extends State<FileUpload> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           title == ""
-              ? SizedBox()
+              ? const SizedBox()
               : Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                     style: AppTextStyles.inputForm,
+                      style: AppTextStyles.inputForm,
                     ),
                     Text(
                       "*",
@@ -320,21 +325,19 @@ class _FileUploadState extends State<FileUpload> {
   }
 }
 
-
 class FileUpload1 extends StatefulWidget {
   final void Function(File?) onFilePicked;
   final String title;
-   final String title1;
+  final String title1;
   final bool? isProfile;
-   final void Function(int)? onIdSelected;
-  FileUpload1({
-    super.key,
-    required this.onFilePicked,
-    required this.title,
-    required this.title1, 
-    this.isProfile,
-    this.onIdSelected
-  });
+  final void Function(int)? onIdSelected;
+  FileUpload1(
+      {super.key,
+      required this.onFilePicked,
+      required this.title,
+      required this.title1,
+      this.isProfile,
+      this.onIdSelected});
 
   @override
   State<FileUpload1> createState() => _FileUpload1State();
@@ -354,22 +357,26 @@ class _FileUpload1State extends State<FileUpload1> {
   }
 
   void _onIdChanged(int id) {
-  setState(() {
-    _selectedID = id;
-  });
-  if (widget.onIdSelected != null) {
-    widget.onIdSelected!(id); // Call the callback
+    setState(() {
+      _selectedID = id;
+    });
+    if (widget.onIdSelected != null) {
+      widget.onIdSelected!(id); // Call the callback
+    }
   }
-}
 
   void _pickFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
-
       type: FileType.custom,
-      allowedExtensions: ['jpg', 'jpeg', 'png', 'pdf', ],
+      allowedExtensions: [
+        'jpg',
+        'jpeg',
+        'png',
+        'pdf',
+      ],
     );
 
-    if (result != null&& result.files.single.path != null) {
+    if (result != null && result.files.single.path != null) {
       setState(() {
         _pickedFile = File(result.files.single.path!);
       });
@@ -447,16 +454,16 @@ class _FileUpload1State extends State<FileUpload1> {
                     border: const Border(),
                     borderRadius: BorderRadius.circular(25)),
               ),
-              SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               Text(
                 '${widget.title}',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.nunito(
-                    fontSize: 18,fontWeight: FontWeight.w400),
+                    fontSize: 18, fontWeight: FontWeight.w400),
               ),
-               SizedBox(
+              const SizedBox(
                 height: 10,
               ),
               // Text(
@@ -468,27 +475,31 @@ class _FileUpload1State extends State<FileUpload1> {
               // SizedBox(
               //   height: 10,
               // ),
-              if (widget.isProfile != null && widget.isProfile!)
-                Text(
-                  "Note: First and last name are not editable when editing the profile.",
-                  style: GoogleFonts.nunito(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                      color: Colors.black),
+              // if (widget.isProfile != null && widget.isProfile!)
+              //   Text(
+              //     "Note: First and last name are not editable when editing the profile.",
+              //     style: GoogleFonts.nunito(
+              //         fontSize: 14,
+              //         fontWeight: FontWeight.w400,
+              //         color: Colors.black),
+              //   ),
+              const SizedBox(
+                height: 10,
+              ),
+              customSetUpField1(
+                'ID Type',
+                Container(
+                  // height: 60,
+                  padding: const EdgeInsets.only(top: 10),
+                  child: GovernmentIdDropdown(
+                    onSelectionChanged: _onIdChanged,
+                    selectedId: 1,
+                  ),
                 ),
-                SizedBox(height: 10,),
-                 customSetUpField1(
-                          'ID Type',
-                          Container(
-                            // height: 60,
-                            padding: EdgeInsets.only(top: 10),
-                            child: GovernmentIdDropdown(
-                                       onSelectionChanged: _onIdChanged,
-                                       selectedId: 1,
-                                    ),
-                          ),
-                        ),
-                                    SizedBox(height: 10,),
+              ),
+              const SizedBox(
+                height: 10,
+              ),
               InkWell(
                 onTap: () {
                   showModalBottomSheet(
@@ -541,7 +552,7 @@ class _FileUpload1State extends State<FileUpload1> {
                               borderRadius: BorderRadius.circular(8),
                               color: Colors.white,
                             ),
-                            child: Center(
+                            child: const Center(
                               child: Icon(Icons.attach_file_outlined),
                             ),
                           ),
@@ -558,7 +569,7 @@ class _FileUpload1State extends State<FileUpload1> {
                   ),
                 ),
               ),
-              SizedBox(height: 10),
+              const SizedBox(height: 10),
               if (_pickedFile != null)
                 Container(
                   width: MediaQuery.of(context).size.width,
@@ -579,13 +590,13 @@ class _FileUpload1State extends State<FileUpload1> {
                         ),
                       ),
                       IconButton(
-                        icon: Icon(Icons.close),
+                        icon: const Icon(Icons.close),
                         onPressed: _removeFile,
                       ),
                     ],
                   ),
                 ),
-              SizedBox(height: 30),
+              const SizedBox(height: 30),
               if (_pickedFile != null)
                 CustomButtons(
                     title: "Upload",
@@ -606,7 +617,7 @@ class _FileUpload1State extends State<FileUpload1> {
     );
   }
 
-   Widget customSetUpField1(
+  Widget customSetUpField1(
     String title,
     Widget widget1,
   ) {
@@ -615,13 +626,13 @@ class _FileUpload1State extends State<FileUpload1> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           title == ""
-              ? SizedBox()
+              ? const SizedBox()
               : Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       title,
-                     style: AppTextStyles.inputForm,
+                      style: AppTextStyles.inputForm,
                     ),
                     Text(
                       "*",

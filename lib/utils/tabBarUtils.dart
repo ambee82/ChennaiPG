@@ -9,11 +9,11 @@ class UnfilledTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Color(0XFF6676B0)),
+        border: Border.all(color: const Color(0XFF6676B0)),
         // boxShadow: [
         //   BoxShadow(
         //     color: Colors.black.withOpacity(0.1),
@@ -28,7 +28,7 @@ class UnfilledTab extends StatelessWidget {
             style: GoogleFonts.nunito(
               fontSize: 12,
               fontWeight: FontWeight.w500,
-              color: Color(0XFF6676B0),
+              color: const Color(0XFF6676B0),
             )),
       ),
     );
@@ -42,7 +42,7 @@ class FilledTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: AppColors.secondary_color.withOpacity(0.1),
         border: Border.all(color: AppColors.secondary_color),

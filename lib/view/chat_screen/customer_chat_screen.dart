@@ -60,11 +60,11 @@ class _ChatScreenState extends State<ChatScreen> {
   }
 
   void _scrollToBottom() {
-    Future.delayed(Duration(milliseconds: 300), () {
+    Future.delayed(const Duration(milliseconds: 300), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent,
-          duration: Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
       }
@@ -95,7 +95,7 @@ class _ChatScreenState extends State<ChatScreen> {
     return await showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text(
+            title: const Text(
                 "Are you satisfied with the support? before closing the chat."),
             actions: [
               TextButton(
@@ -103,13 +103,13 @@ class _ChatScreenState extends State<ChatScreen> {
                   Navigator.of(context)
                       .pop(true); // Close dialog and exit screen
                 },
-                child: Text("Yes"),
+                child: const Text("Yes"),
               ),
               TextButton(
                 onPressed: () {
                   Navigator.of(context).pop(false); // Close dialog only
                 },
-                child: Text("No"),
+                child: const Text("No"),
               ),
             ],
           ),
@@ -123,9 +123,9 @@ class _ChatScreenState extends State<ChatScreen> {
     return WillPopScope(
       onWillPop: _onBackPressed,
       child: Scaffold(
-        appBar: CustomAppBarHeader(
-            isBottomMenu: true,
-            ),
+        appBar: const CustomAppBarHeader(
+          isBottomMenu: true,
+        ),
         body: Stack(
           children: [
             Column(
@@ -140,15 +140,16 @@ class _ChatScreenState extends State<ChatScreen> {
                         .snapshots(),
                     builder: (context, AsyncSnapshot<QuerySnapshot> snapshot) {
                       if (snapshot.connectionState == ConnectionState.waiting) {
-                        return Center(child: CircularProgressIndicator());
+                        return const Center(child: CircularProgressIndicator());
                       }
 
                       if (snapshot.hasError) {
-                        return Center(child: Text("Error loading messages"));
+                        return const Center(
+                            child: Text("Error loading messages"));
                       }
 
                       if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                        return Center(child: Text("No messages yet"));
+                        return const Center(child: Text("No messages yet"));
                       }
                       return ListView(
                         controller: _scrollController,
@@ -222,7 +223,8 @@ class _ChatScreenState extends State<ChatScreen> {
                           ),
                         ),
                         IconButton(
-                            icon: Icon(Icons.send), onPressed: sendMessage),
+                            icon: const Icon(Icons.send),
+                            onPressed: sendMessage),
                       ],
                     ),
                   ),
@@ -233,18 +235,18 @@ class _ChatScreenState extends State<ChatScreen> {
                 child: Container(
               width: double.infinity,
               height: 80,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 gradient: LinearGradient(colors: [
                   AppColors.primary_color,
                   AppColors.secondary_color
                 ], begin: Alignment.topLeft, end: Alignment.bottomRight),
               ),
-              padding: EdgeInsets.all(10),
+              padding: const EdgeInsets.all(10),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Stack(
+                  const Stack(
                     children: [
                       CircleAvatar(
                         radius: 30,
@@ -265,7 +267,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Column(
@@ -283,18 +285,17 @@ class _ChatScreenState extends State<ChatScreen> {
                       ),
                     ],
                   ),
-
                   Align(
                     alignment: Alignment.centerRight,
                     child: Padding(
                       padding: const EdgeInsets.only(left: 10.0),
                       child: IconButton(
-                        icon: Icon(
+                        icon: const Icon(
                           Icons.close,
                           color: Colors.white,
                         ),
                         onPressed: () {
-                        Get.back();
+                          Get.back();
                         },
                       ),
                     ),

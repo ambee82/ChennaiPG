@@ -9,7 +9,6 @@ import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/appbarUtils.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
 import 'package:who_we/utils/tabBarNewUtils.dart';
-import 'package:who_we/view/UserRatings/myReviews.dart';
 import 'package:who_we/utils/myRatingsModal.dart';
 import 'package:who_we/view/UserRatings/ratingPropertyContainer.dart';
 import 'package:who_we/view/UserRatings/enrolledPropertyCard.dart';
@@ -18,6 +17,7 @@ import 'package:who_we/widgets/customLoader.dart';
 class MyPropertyReviewScreen extends StatefulWidget {
   final int propertyId;
   final int userType;
+
   const MyPropertyReviewScreen({
     super.key,
     required this.propertyId,
@@ -39,6 +39,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
   int _selectedTabIndex = 0;
   String selectedQuarter = "Q1";
   List<String> availableQuarters = [];
+
   @override
   void initState() {
     super.initState();
@@ -102,22 +103,16 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
         if (value.statuscode == 200) {
           setState(() {
             myratings = value.data!;
-            _isLoading = false;
           });
         } else {
-          setState(() {
-            _isLoading = false;
-          });
           print("error while fetching get rating");
         }
-        setState(() {
-          _isLoading = false;
-        });
       } catch (e) {
+        print(e);
+      } finally {
         setState(() {
           _isLoading = false;
         });
-        print(e);
       }
     }).catchError((error) {
       setState(() {
@@ -136,7 +131,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
   Widget build(BuildContext context) {
     print("binding UI");
     return Scaffold(
-      appBar: CustomAppBarHeader(
+      appBar: const CustomAppBarHeader(
           // isBottomMenu: false,
           ),
       body: _isLoading
@@ -169,7 +164,8 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
                             ? propertyRR!.overallRating
                             // ? propertyRR!
                             //     .tenants!.current!.reviews?.quarter1?.rating
-                            : "0.0", //propertyRR!.overallRating!.toDouble()
+                            : "0.0",
+                        //propertyRR!.overallRating!.toDouble()
                         propertyCategory:
                             propertyRR!.propertyDetails!.category!,
                       ),
@@ -189,7 +185,8 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
                                         context, 60),
                                 dotWidth: ScreenUtils.calculateWidthPercentage(
                                     context, 40),
-                                dotColor: Color.fromRGBO(237, 181, 46, 0.4),
+                                dotColor:
+                                    const Color.fromRGBO(237, 181, 46, 0.4),
                                 activeDotColor: AppColors.secondary_color,
                                 radius: 0),
                           ),
@@ -221,7 +218,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
                                         : null, // Disable tap if quarter is 'R'
                                   ),
                                   if (index != _tabController.length - 1)
-                                    SizedBox(width: 4),
+                                    const SizedBox(width: 4),
                                 ],
                               );
                             }),
@@ -318,7 +315,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: isSelected ? AppColors.secondary_color : Colors.grey.shade300,
           borderRadius: BorderRadius.circular(6),
@@ -331,7 +328,7 @@ class _MyPropertyReviewScreenState extends State<MyPropertyReviewScreen>
                     fontWeight: FontWeight.w600,
                     fontSize: 12),
               )
-            : Icon(
+            : const Icon(
                 Icons.lock,
                 size: 16,
                 color: Colors.black54,

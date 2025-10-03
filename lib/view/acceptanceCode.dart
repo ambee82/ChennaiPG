@@ -37,16 +37,16 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
 
   @override
   Widget build(BuildContext context) {
-    Color focusedBorderColor = Color(0xffD9D9D9).withOpacity(0.3);
-    Color fillColor = Color(0xffD9D9D9).withOpacity(0.3);
-    Color borderColor = Color(0xffD9D9D9);
+    Color focusedBorderColor = const Color(0xffD9D9D9).withOpacity(0.3);
+    Color fillColor = const Color(0xffD9D9D9).withOpacity(0.3);
+    Color borderColor = const Color(0xffD9D9D9);
 
     final defaultPinTheme = PinTheme(
       width: 60,
       height: 54,
       textStyle: GoogleFonts.nunito(
         fontSize: 22,
-        color: Color.fromRGBO(30, 60, 87, 1),
+        color: const Color.fromRGBO(30, 60, 87, 1),
       ),
       decoration: BoxDecoration(
         color: AppColors.textfield_color,
@@ -58,7 +58,7 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
       padding:
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
         color: Colors.white,
         // height: 200,
         child: Column(
@@ -79,7 +79,7 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
             //   style: GoogleFonts.nunito(
             //       fontSize: 18, fontWeight: FontWeight.w600, color: Colors.black),
             // ),
-            SizedBox(
+            const SizedBox(
               height: 10,
             ),
             Text(
@@ -90,7 +90,7 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
                   fontWeight: FontWeight.w400,
                   color: Colors.black),
             ),
-            SizedBox(
+            const SizedBox(
               height: 15,
             ),
             // Text("sample data  : ${dummyCode ?? ""}"),
@@ -153,7 +153,7 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
                 texttype: TextInputType.streetAddress,
                 isMobile: false,
                 textEditingController: pinController),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             CustomButtons(
@@ -168,7 +168,7 @@ class _AcceptanceCodeState extends State<AcceptanceCode> {
                     widget.onSubmitCode(pinController.text);
                 },
                 buttonfullwidth: true),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
           ],

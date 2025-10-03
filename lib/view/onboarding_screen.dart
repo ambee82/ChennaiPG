@@ -75,9 +75,9 @@ class _OnBoardingState extends State<OnBoarding> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
-        appBar: CustomAppBarHeader(),
+        appBar: const CustomAppBarHeader(),
         body: splashList.isEmpty
-            ? Center(child: CircularProgressIndicator())
+            ? const Center(child: CircularProgressIndicator())
             : Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: MediaQuery.of(context).size.width * .060,
@@ -103,7 +103,7 @@ class _OnBoardingState extends State<OnBoarding> {
                             child: _controller != null &&
                                     _controller!.value.isInitialized
                                 ? VideoPlayer(_controller!)
-                                : Center(
+                                : const Center(
                                     child: CircularProgressIndicator(),
                                   ),
                           ),

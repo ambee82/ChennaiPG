@@ -5,7 +5,7 @@ class KeyboardActionsUtils {
   static KeyboardActionsConfig getKeyboardActionsConfig(
       FocusNode focusNode, TextInputType keyboardType) {
     if (keyboardType == TextInputType.number ||
-        keyboardType == TextInputType.numberWithOptions()) {
+        keyboardType == const TextInputType.numberWithOptions()) {
       return KeyboardActionsConfig(
         keyboardActionsPlatform: KeyboardActionsPlatform.ALL,
         keyboardBarColor: const Color(0xFFCAD1D9), // Apple keyboard color
@@ -33,7 +33,7 @@ class KeyboardActionsUtils {
         ],
       );
     } else {
-      return KeyboardActionsConfig(
+      return const KeyboardActionsConfig(
           actions: []); // No action for other keyboards
     }
   }

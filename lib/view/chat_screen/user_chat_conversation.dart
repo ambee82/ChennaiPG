@@ -1,7 +1,7 @@
-
 import 'dart:convert';
 import 'dart:io';
-import 'package:dio/dio.dart' show CancelToken, Dio, DioException, DioExceptionType;
+import 'package:dio/dio.dart'
+    show CancelToken, Dio, DioException, DioExceptionType;
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:path_provider/path_provider.dart';
@@ -22,7 +22,7 @@ import 'package:record/record.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:open_file/open_file.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:http/http.dart' as http ;
+import 'package:http/http.dart' as http;
 
 // void main() {
 //   WidgetsFlutterBinding.ensureInitialized();
@@ -67,18 +67,19 @@ class _ChatConversationScreenState extends State<ChatConversationScreen>
   File? _selectedFile;
   String? _selectedFileName;
   String? _selectedFileType;
-    bool _isSendingFile = false;
-    double _uploadProgress = 0.0;
-bool _showUploadProgress = false;
+  bool _isSendingFile = false;
+  double _uploadProgress = 0.0;
+  bool _showUploadProgress = false;
 
-ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _downloadProgressController;
-bool _isDownloading = false;
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>?
+      _downloadProgressController;
+  bool _isDownloading = false;
 
   late FocusNode _focusNode;
 
-   String? _otherWowId;
+  String? _otherWowId;
 
-    String? firstName, lastName;
+  String? firstName, lastName;
 
   @override
   void initState() {
@@ -90,7 +91,7 @@ bool _isDownloading = false;
     _scrollToBottom();
     _otherUserFuture = _getOtherUser();
     _initAudioPlayer();
-        _otherUserFuture!.then((user) {
+    _otherUserFuture!.then((user) {
       if (mounted) {
         setState(() {
           firstName = user['firstName'] ?? "";
@@ -145,16 +146,16 @@ bool _isDownloading = false;
           'read': false,
         });
         _messageController.clear();
-          // ✅ Send push notification after sending message
-          await _sendNotification(
-        userId: _otherWowId!, // receiver ID
-        title: "New Message Received",
-        body: message,
-      );
+        // ✅ Send push notification after sending message
+        await _sendNotification(
+          userId: _otherWowId!, // receiver ID
+          title: "New Message Received",
+          body: message,
+        );
       } catch (e) {
         print('Error sending message: $e');
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to send message')),
+          const SnackBar(content: Text('Failed to send message')),
         );
       }
     }
@@ -169,45 +170,44 @@ bool _isDownloading = false;
       });
     }
 
-    Future.delayed(Duration(milliseconds: 100), _scrollToBottom);
+    Future.delayed(const Duration(milliseconds: 100), _scrollToBottom);
   }
 
-  
-
   Future<void> _sendNotification({
-  required String userId,
-  required String title,
-  required String body,
-}) async {
-  final url = Uri.parse('https://hoveerent.com/api/public/api/send-notification');
+    required String userId,
+    required String title,
+    required String body,
+  }) async {
+    final url =
+        Uri.parse('https://hoveerent.com/api/public/api/send-notification');
 
-  final payload = {
-    'userId': userId,
-    'title': title,
-    'body': body,
-  };
-   SharedPreferences prefs = await SharedPreferences.getInstance();
-   var headers = {
+    final payload = {
+      'userId': userId,
+      'title': title,
+      'body': body,
+    };
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
       'Content-Type': 'application/json',
       'Authorization': 'Bearer ${prefs.getString('user_token')}'
     };
-  try {
-    final response = await http.post(
-      url,
-      headers: headers,
-      body: jsonEncode(payload),
-    );
+    try {
+      final response = await http.post(
+        url,
+        headers: headers,
+        body: jsonEncode(payload),
+      );
 
-    if (response.statusCode == 200) {
-      print('Notification sent successfully');
-    } else {
-      print('Failed to send notification: ${response.statusCode} ${response.body}');
+      if (response.statusCode == 200) {
+        print('Notification sent successfully');
+      } else {
+        print(
+            'Failed to send notification: ${response.statusCode} ${response.body}');
+      }
+    } catch (e) {
+      print('Notification error: $e');
     }
-  } catch (e) {
-    print('Notification error: $e');
   }
-
-}
 
   Future<void> _updateTypingStatus(bool isTyping) async {
     await FirebaseFirestore.instance
@@ -252,7 +252,7 @@ bool _isDownloading = false;
       // String otherWowId = chat['tenantWowId'] == widget.myWowId
       //     ? chat['ownerWowId']
       //     : chat['tenantWowId'];
-                _otherWowId = chat['tenantWowId'] == widget.myWowId
+      _otherWowId = chat['tenantWowId'] == widget.myWowId
           ? chat['ownerWowId']
           : chat['tenantWowId'];
 
@@ -288,7 +288,7 @@ bool _isDownloading = false;
     } catch (e) {
       print('Error marking messages as read: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to mark messages as read')),
+        const SnackBar(content: Text('Failed to mark messages as read')),
       );
     }
   }
@@ -298,7 +298,7 @@ bool _isDownloading = false;
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent + 1000,
-          duration: Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 300),
           curve: Curves.easeOut,
         );
       } else {
@@ -312,7 +312,7 @@ bool _isDownloading = false;
   @override
   void dispose() {
     _audioPlayer.dispose();
-     _downloadProgressController?.close();
+    _downloadProgressController?.close();
     _recorder.dispose();
     WidgetsBinding.instance.removeObserver(this);
     _focusNode.dispose();
@@ -323,20 +323,29 @@ bool _isDownloading = false;
   Future<void> _pickFile() async {
     FilePickerResult? result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: ['jpg', 'jpeg', 'png', 'gif', 'mp4', 'pdf', 'doc', 'docx'],
+      allowedExtensions: [
+        'jpg',
+        'jpeg',
+        'png',
+        'gif',
+        'mp4',
+        'pdf',
+        'doc',
+        'docx'
+      ],
     );
-    
+
     if (result != null) {
       setState(() {
         _selectedFile = File(result.files.single.path!);
         _selectedFileName = result.files.single.name;
         _selectedFileType = result.files.single.extension;
       });
-      
+
       // Show preview but don't upload yet
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('File selected. Tap send to share it.'),
+          content: const Text('File selected. Tap send to share it.'),
           action: SnackBarAction(
             label: 'Cancel',
             onPressed: () {
@@ -352,52 +361,52 @@ bool _isDownloading = false;
     }
   }
 
-
-
   Future<void> _uploadFile(File file, String fileName) async {
-      setState(() {
-    _isSendingFile = true;
-  });
+    setState(() {
+      _isSendingFile = true;
+    });
 
     try {
-      String uniqueFileName = '${DateTime.now().millisecondsSinceEpoch}_$fileName';
+      String uniqueFileName =
+          '${DateTime.now().millisecondsSinceEpoch}_$fileName';
       String fileType = fileName.split('.').last.toLowerCase();
       String messageType = 'Attachment';
-      
+
       // Determine storage path based on file type
       String storagePath = 'chat_attachments/${widget.chatId}/$uniqueFileName';
-      
+
       if (fileType == 'aac' || fileType == 'mp3' || fileType == 'wav') {
         storagePath = 'chat_voices/${widget.chatId}/$uniqueFileName';
         messageType = 'voice';
       }
 
       Reference ref = FirebaseStorage.instance.ref().child(storagePath);
-      
+
       UploadTask uploadTask = ref.putFile(file);
       uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
-  setState(() {
-    _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
-    _showUploadProgress = true;
-  });
-});
+        setState(() {
+          _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
+          _showUploadProgress = true;
+        });
+      });
       TaskSnapshot snapshot = await uploadTask;
       String downloadUrl = await snapshot.ref.getDownloadURL();
-      
+
       await _sendMessageWithAttachment(downloadUrl, messageType, fileName);
     } catch (e) {
       Logger().e("Error uploading file: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to upload file')),
+        const SnackBar(content: Text('Failed to upload file')),
       );
-    }finally {
-    setState(() {
-      _isSendingFile = false;
-    });
-  }
+    } finally {
+      setState(() {
+        _isSendingFile = false;
+      });
+    }
   }
 
-  Future<void> _sendMessageWithAttachment(String fileUrl, String messageType, String? fileName) async {
+  Future<void> _sendMessageWithAttachment(
+      String fileUrl, String messageType, String? fileName) async {
     try {
       await FirebaseFirestore.instance.collection('messages').add({
         'chatId': widget.chatId,
@@ -408,9 +417,9 @@ bool _isDownloading = false;
         'messageType': messageType,
         'timestamp': FieldValue.serverTimestamp(),
         'status': 'delivered',
-         'read': false,
+        'read': false,
       });
-       await _sendNotification(
+      await _sendNotification(
         userId: _otherWowId!, // receiver ID
         title: "New Message Received",
         body: messageType,
@@ -419,7 +428,7 @@ bool _isDownloading = false;
     } catch (e) {
       Logger().e("Error sending message with attachment: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to send attachment')),
+        const SnackBar(content: Text('Failed to send attachment')),
       );
     }
   }
@@ -428,22 +437,23 @@ bool _isDownloading = false;
     try {
       if (await _recorder.hasPermission()) {
         final tempDir = await getTemporaryDirectory();
-        _audioPath = '${tempDir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.aac';
+        _audioPath =
+            '${tempDir.path}/voice_${DateTime.now().millisecondsSinceEpoch}.aac';
         await _recorder.start(const RecordConfig(), path: _audioPath!);
         setState(() => _isRecording = true);
-        
+
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Recording started... Tap to stop')),
+          const SnackBar(content: Text('Recording started... Tap to stop')),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Microphone permission denied')),
+          const SnackBar(content: Text('Microphone permission denied')),
         );
       }
     } catch (e) {
       Logger().e("Error starting recording: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to start recording')),
+        const SnackBar(content: Text('Failed to start recording')),
       );
     }
   }
@@ -452,11 +462,11 @@ bool _isDownloading = false;
     try {
       String? recordedPath = await _recorder.stop();
       setState(() => _isRecording = false);
-      
+
       if (recordedPath != null && File(recordedPath).existsSync()) {
         // Show processing indicator
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Row(
               children: [
                 CircularProgressIndicator(),
@@ -467,48 +477,49 @@ bool _isDownloading = false;
             duration: Duration(seconds: 2),
           ),
         );
-        
+
         await _uploadVoice(File(recordedPath));
       }
     } catch (e) {
       Logger().e("Error stopping recording: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to save recording')),
+        const SnackBar(content: Text('Failed to save recording')),
       );
     }
   }
 
   Future<void> _uploadVoice(File audioFile) async {
-      setState(() {
-    _isSendingFile = true;
-  });
+    setState(() {
+      _isSendingFile = true;
+    });
     try {
-      String uniqueFileName = 'voice_${DateTime.now().millisecondsSinceEpoch}.aac';
+      String uniqueFileName =
+          'voice_${DateTime.now().millisecondsSinceEpoch}.aac';
       Reference ref = FirebaseStorage.instance
           .ref()
           .child('chat_voices/${widget.chatId}/$uniqueFileName');
-      
+
       UploadTask uploadTask = ref.putFile(audioFile);
       uploadTask.snapshotEvents.listen((TaskSnapshot snapshot) {
-  setState(() {
-    _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
-    _showUploadProgress = true;
-  });
-});
+        setState(() {
+          _uploadProgress = snapshot.bytesTransferred / snapshot.totalBytes;
+          _showUploadProgress = true;
+        });
+      });
       TaskSnapshot snapshot = await uploadTask;
       String audioUrl = await snapshot.ref.getDownloadURL();
-      
+
       await _sendMessageWithAttachment(audioUrl, 'voice', 'Voice message');
     } catch (e) {
       Logger().e("Error uploading voice message: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to upload voice message')),
+        const SnackBar(content: Text('Failed to upload voice message')),
       );
-    }finally {
-    setState(() {
-      _isSendingFile = false;
-    });
-  }
+    } finally {
+      setState(() {
+        _isSendingFile = false;
+      });
+    }
   }
 
   Future<void> _playAudio(String audioUrl) async {
@@ -529,7 +540,7 @@ bool _isDownloading = false;
     } catch (e) {
       Logger().e("Error playing audio: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to play audio')),
+        const SnackBar(content: Text('Failed to play audio')),
       );
     }
   }
@@ -547,10 +558,10 @@ bool _isDownloading = false;
 
   Widget _buildFileAttachment(String fileUrl, String? fileName, bool isMe) {
     final fileExtension = fileName?.split('.').last.toLowerCase() ?? 'file';
-    
+
     IconData fileIcon;
     Color iconColor;
-    
+
     switch (fileExtension) {
       case 'pdf':
         fileIcon = Icons.picture_as_pdf;
@@ -570,25 +581,25 @@ bool _isDownloading = false;
         fileIcon = Icons.insert_drive_file;
         iconColor = Colors.grey;
     }
-    
+
     return GestureDetector(
       onTap: () => _showAttachmentOptions(fileUrl, fileName),
       child: Container(
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(isMe ? 18 : 0),
             topRight: Radius.circular(isMe ? 0 : 18),
-            bottomLeft: Radius.circular(18),
-            bottomRight: Radius.circular(18),
+            bottomLeft: const Radius.circular(18),
+            bottomRight: const Radius.circular(18),
           ),
-           color: isMe ? Color(0XFFE8EDFF) : Color(0XFFD7DAE3),
+          color: isMe ? const Color(0XFFE8EDFF) : const Color(0XFFD7DAE3),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(fileIcon, color: Colors.white, size: 36),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -603,7 +614,7 @@ bool _isDownloading = false;
                     ),
                   ),
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 Text(
                   'Tap to view options',
                   style: GoogleFonts.nunito(
@@ -623,7 +634,7 @@ bool _isDownloading = false;
     return GestureDetector(
       onTap: () => _showImageOptions(fileUrl),
       child: Container(
-        constraints: BoxConstraints(maxWidth: 200),
+        constraints: const BoxConstraints(maxWidth: 200),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
           color: isMe ? AppColors.primary_color : AppColors.secondary_color,
@@ -636,9 +647,9 @@ bool _isDownloading = false;
               width: 200,
               height: 200,
               color: Colors.grey[300],
-              child: Center(child: CircularProgressIndicator()),
+              child: const Center(child: CircularProgressIndicator()),
             ),
-            errorWidget: (context, url, error) => Icon(Icons.error),
+            errorWidget: (context, url, error) => const Icon(Icons.error),
           ),
         ),
       ),
@@ -650,7 +661,7 @@ bool _isDownloading = false;
 
     return Container(
       width: MediaQuery.of(context).size.width * 0.7,
-      padding: EdgeInsets.all(8),
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
           bottomRight: isMe ? Radius.zero : const Radius.circular(20),
@@ -658,7 +669,7 @@ bool _isDownloading = false;
           bottomLeft: isMe ? const Radius.circular(20) : Radius.zero,
           topRight: const Radius.circular(10),
         ),
-        color: isMe ? Color(0XFFE8EDFF) : Color(0XFFD7DAE3),
+        color: isMe ? const Color(0XFFE8EDFF) : const Color(0XFFD7DAE3),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -683,9 +694,11 @@ bool _isDownloading = false;
                     inactiveTrackColor: AppColors.secondary_color,
                     trackHeight: 2,
                     thumbColor: AppColors.secondary_color,
-                    thumbShape: RoundSliderThumbShape(enabledThumbRadius: 6),
+                    thumbShape:
+                        const RoundSliderThumbShape(enabledThumbRadius: 6),
                     overlayColor: AppColors.secondary_color.withAlpha(32),
-                    overlayShape: RoundSliderOverlayShape(overlayRadius: 12),
+                    overlayShape:
+                        const RoundSliderOverlayShape(overlayRadius: 12),
                   ),
                   child: Slider(
                     min: 0,
@@ -718,9 +731,9 @@ bool _isDownloading = false;
     );
   }
 
-Widget _buildTextMessage(String text, bool isMe) {
+  Widget _buildTextMessage(String text, bool isMe) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.only(
           bottomRight: isMe ? Radius.zero : const Radius.circular(20),
@@ -728,7 +741,7 @@ Widget _buildTextMessage(String text, bool isMe) {
           bottomLeft: isMe ? const Radius.circular(20) : Radius.zero,
           topRight: const Radius.circular(10),
         ),
-        color: isMe ? Color(0XFFE8EDFF) : Color(0XFFD7DAE3),
+        color: isMe ? const Color(0XFFE8EDFF) : const Color(0XFFD7DAE3),
       ),
       constraints:
           BoxConstraints(maxWidth: MediaQuery.of(context).size.width * 0.7),
@@ -740,20 +753,18 @@ Widget _buildTextMessage(String text, bool isMe) {
     );
   }
 
-
   Widget _buildProfileIcon(String text) {
     return Padding(
       padding: const EdgeInsets.only(left: 8.0, right: 8.0),
       child: Text(
         text,
         style: GoogleFonts.nunito(
-            color: Color(0XFF6E6E6E),
+            color: const Color(0XFF6E6E6E),
             fontSize: 10,
             fontWeight: FontWeight.w500),
       ),
     );
   }
-
 
   void _showAttachmentOptions(String fileUrl, String? fileName) {
     showModalBottomSheet(
@@ -764,24 +775,24 @@ Widget _buildTextMessage(String text, bool isMe) {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading: Icon(Icons.download),
-                title: Text('Download'),
+                leading: const Icon(Icons.download),
+                title: const Text('Download'),
                 onTap: () {
                   Navigator.pop(context);
                   _downloadFile(fileUrl, fileName);
                 },
               ),
               ListTile(
-                leading: Icon(Icons.share),
-                title: Text('Share'),
+                leading: const Icon(Icons.share),
+                title: const Text('Share'),
                 onTap: () {
                   Navigator.pop(context);
                   _shareFile(fileUrl);
                 },
               ),
               ListTile(
-                leading: Icon(Icons.open_in_new),
-                title: Text('Open'),
+                leading: const Icon(Icons.open_in_new),
+                title: const Text('Open'),
                 onTap: () {
                   Navigator.pop(context);
                   _openFile(fileUrl);
@@ -803,24 +814,25 @@ Widget _buildTextMessage(String text, bool isMe) {
             mainAxisSize: MainAxisSize.min,
             children: [
               ListTile(
-                leading: Icon(Icons.zoom_in),
-                title: Text('View Full Screen'),
+                leading: const Icon(Icons.zoom_in),
+                title: const Text('View Full Screen'),
                 onTap: () {
                   Navigator.pop(context);
                   _showFullScreenImage(imageUrl);
                 },
               ),
               ListTile(
-                leading: Icon(Icons.download),
-                title: Text('Download'),
+                leading: const Icon(Icons.download),
+                title: const Text('Download'),
                 onTap: () {
                   Navigator.pop(context);
-                  _downloadFile(imageUrl, 'image_${DateTime.now().millisecondsSinceEpoch}.jpg');
+                  _downloadFile(imageUrl,
+                      'image_${DateTime.now().millisecondsSinceEpoch}.jpg');
                 },
               ),
               ListTile(
-                leading: Icon(Icons.share),
-                title: Text('Share'),
+                leading: const Icon(Icons.share),
+                title: const Text('Share'),
                 onTap: () {
                   Navigator.pop(context);
                   _shareFile(imageUrl);
@@ -842,8 +854,9 @@ Widget _buildTextMessage(String text, bool isMe) {
           child: InteractiveViewer(
             child: CachedNetworkImage(
               imageUrl: imageUrl,
-              placeholder: (context, url) => Center(child: CircularProgressIndicator()),
-              errorWidget: (context, url, error) => Icon(Icons.error),
+              placeholder: (context, url) =>
+                  const Center(child: CircularProgressIndicator()),
+              errorWidget: (context, url, error) => const Icon(Icons.error),
             ),
           ),
         ),
@@ -851,60 +864,62 @@ Widget _buildTextMessage(String text, bool isMe) {
     );
   }
 
-Future<void> _downloadFile(String url, String? fileName) async {
-  try {
-    // Check storage permission
-    //final status = await Permission.storage.request();
-    final manageStatus = await Permission.manageExternalStorage.request();
-    if (!manageStatus.isGranted) {
-      if (manageStatus.isPermanentlyDenied) {
-        await openAppSettings();
+  Future<void> _downloadFile(String url, String? fileName) async {
+    try {
+      // Check storage permission
+      //final status = await Permission.storage.request();
+      final manageStatus = await Permission.manageExternalStorage.request();
+      if (!manageStatus.isGranted) {
+        if (manageStatus.isPermanentlyDenied) {
+          await openAppSettings();
+        }
+        return;
       }
-      return;
-    }
 
-    // Get download directory
-    final downloadsDir = Platform.isAndroid
-        ? (await getExternalStorageDirectory()) ?? Directory('/storage/emulated/0/Download')
-        : await getApplicationDocumentsDirectory();
+      // Get download directory
+      final downloadsDir = Platform.isAndroid
+          ? (await getExternalStorageDirectory()) ??
+              Directory('/storage/emulated/0/Download')
+          : await getApplicationDocumentsDirectory();
 
-    if (!await downloadsDir.exists()) {
-      throw 'Could not access downloads directory';
-    }
+      if (!await downloadsDir.exists()) {
+        throw 'Could not access downloads directory';
+      }
 
-    // Create file path
-    final savePath = '${downloadsDir.path}/${fileName ?? 'download_${DateTime.now().millisecondsSinceEpoch}'}';
+      // Create file path
+      final savePath =
+          '${downloadsDir.path}/${fileName ?? 'download_${DateTime.now().millisecondsSinceEpoch}'}';
 
-    // Download in background
-    await Dio().download(url, savePath);
+      // Download in background
+      await Dio().download(url, savePath);
 
-    // Show completion notification
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Download complete: $savePath'),
-        duration: const Duration(seconds: 5),
-        action: SnackBarAction(
-          label: 'OPEN',
-          onPressed: () => OpenFile.open(savePath),
+      // Show completion notification
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Download complete: $savePath'),
+          duration: const Duration(seconds: 5),
+          action: SnackBarAction(
+            label: 'OPEN',
+            onPressed: () => OpenFile.open(savePath),
+          ),
         ),
-      ),
-    );
-
-  } catch (e) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Download failed: ${e.toString()}'),
-        duration: const Duration(seconds: 5),
-      ),
-    );
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Download failed: ${e.toString()}'),
+          duration: const Duration(seconds: 5),
+        ),
+      );
+    }
   }
-}
+
   Future<void> _shareFile(String url) async {
     try {
       await Share.share('Check out this file: $url');
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to share file')),
+        const SnackBar(content: Text('Failed to share file')),
       );
     }
   }
@@ -927,52 +942,52 @@ Future<void> _downloadFile(String url, String? fileName) async {
   //     );
   //   }
   // }
- Future<void> _openFile(String url) async {
-  try {
-    // First try to open in browser
-    if (await canLaunch(url)) {
-      bool launched = await launch(
-        url,
-        forceSafariVC: false,
-        forceWebView: false,
-      );
-      
-      if (!launched) {
-        throw 'Browser failed to open URL';
+  Future<void> _openFile(String url) async {
+    try {
+      // First try to open in browser
+      if (await canLaunch(url)) {
+        bool launched = await launch(
+          url,
+          forceSafariVC: false,
+          forceWebView: false,
+        );
+
+        if (!launched) {
+          throw 'Browser failed to open URL';
+        }
+      } else {
+        throw 'No browser available';
       }
-    } else {
-      throw 'No browser available';
+    } catch (e) {
+      // Fallback to download and open locally
+      Logger().e("Browser open failed, trying download: $e");
+      await _downloadAndOpenFile(url);
     }
-  } catch (e) {
-    // Fallback to download and open locally
-    Logger().e("Browser open failed, trying download: $e");
-    await _downloadAndOpenFile(url);
   }
-}
 
-Future<void> _downloadAndOpenFile(String url) async {
-  try {
-    final tempDir = await getTemporaryDirectory();
-    final fileName = url.split('/').last;
-    final filePath = '${tempDir.path}/$fileName';
-    final file = File(filePath);
+  Future<void> _downloadAndOpenFile(String url) async {
+    try {
+      final tempDir = await getTemporaryDirectory();
+      final fileName = url.split('/').last;
+      final filePath = '${tempDir.path}/$fileName';
+      final file = File(filePath);
 
-    if (!await file.exists()) {
-      await Dio().download(url, filePath);
+      if (!await file.exists()) {
+        await Dio().download(url, filePath);
+      }
+
+      final result = await OpenFile.open(filePath);
+
+      if (result.type != ResultType.done) {
+        throw 'Could not open downloaded file';
+      }
+    } catch (e) {
+      Logger().e("Error opening file: $e");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to open file: ${e.toString()}')),
+      );
     }
-
-    final result = await OpenFile.open(filePath);
-    
-    if (result.type != ResultType.done) {
-      throw 'Could not open downloaded file';
-    }
-  } catch (e) {
-    Logger().e("Error opening file: $e");
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Failed to open file: ${e.toString()}')),
-    );
   }
-}
 
   @override
   Widget build(BuildContext context) {
@@ -980,8 +995,8 @@ Future<void> _downloadAndOpenFile(String url) async {
     return GestureDetector(
       onTap: () => _focusNode.unfocus(),
       child: Scaffold(
-appBar: PreferredSize(
-          preferredSize: Size.fromHeight(135), // Custom height
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(135), // Custom height
           child: AppBar(
             automaticallyImplyLeading: true,
             backgroundColor: Colors.white,
@@ -994,7 +1009,7 @@ appBar: PreferredSize(
                   await _markMessagesAsRead();
                   Get.back();
                 },
-                icon: Icon(Icons.arrow_back, color: Colors.black)),
+                icon: const Icon(Icons.arrow_back, color: Colors.black)),
             title: SvgPicture.asset(
               height: 35,
               'assets/hovee Rent complete logo.svg',
@@ -1002,7 +1017,7 @@ appBar: PreferredSize(
             flexibleSpace: Column(
               children: [
                 // Top Section: Back + hovee + rent
-                Spacer(),
+                const Spacer(),
 
                 // Bottom Section: User Info
                 FutureBuilder<Map<String, dynamic>>(
@@ -1017,7 +1032,7 @@ appBar: PreferredSize(
                               backgroundColor: Colors.grey.shade300,
                               radius: 24,
                             ),
-                            SizedBox(width: 10),
+                            const SizedBox(width: 10),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -1026,7 +1041,7 @@ appBar: PreferredSize(
                                   height: 12,
                                   color: Colors.grey.shade300,
                                 ),
-                                SizedBox(height: 6),
+                                const SizedBox(height: 6),
                                 Container(
                                   width: 60,
                                   height: 10,
@@ -1040,7 +1055,7 @@ appBar: PreferredSize(
                     }
 
                     if (snapshot.hasError || !snapshot.hasData) {
-                      return SizedBox(height: 60);
+                      return const SizedBox(height: 60);
                     }
 
                     var user = snapshot.data!;
@@ -1050,8 +1065,8 @@ appBar: PreferredSize(
                     //   lastName = user['lastName'] ?? "";
                     return Container(
                       width: double.infinity,
-                      color: Color(0XFFB4C4FF), // Light blue background
-                      padding: EdgeInsets.all(12),
+                      color: const Color(0XFFB4C4FF), // Light blue background
+                      padding: const EdgeInsets.all(12),
                       child: Row(
                         children: [
                           CircleAvatar(
@@ -1059,17 +1074,18 @@ appBar: PreferredSize(
                             backgroundColor: Colors.white,
                             child: ClipOval(
                               child: CachedNetworkImage(
-          fit: BoxFit.cover,
-          // width: 73,
-          // height: 73,
-          imageUrl:
-              user['profilePhotoUrl'] ?? "",
-          errorWidget: (context, url, error) =>     CircleAvatar(
-                                radius: 58,
-                                //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
-                                backgroundImage:  AssetImage('assets/guest_profile.png') as ImageProvider
+                                fit: BoxFit.cover,
+                                // width: 73,
+                                // height: 73,
+                                imageUrl: user['profilePhotoUrl'] ?? "",
+                                errorWidget: (context, url, error) =>
+                                    const CircleAvatar(
+                                        radius: 58,
+                                        //backgroundColor: AppColors.secondary_color.withOpacity(0.8),
+                                        backgroundImage: AssetImage(
+                                                'assets/no_profile.jpg')
+                                            as ImageProvider),
                               ),
-        ),
                               // CachedNetworkImage(
                               //   imageUrl: user['profilePhotoUrl'] ?? "",
                               //   errorWidget: (context, url, error) =>
@@ -1077,7 +1093,7 @@ appBar: PreferredSize(
                               // ),
                             ),
                           ),
-                          SizedBox(width: 10),
+                          const SizedBox(width: 10),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1100,7 +1116,7 @@ appBar: PreferredSize(
                                     ? 'Online'
                                     : 'last seen ${lastSeen ?? "Unknown"}',
                                 style: GoogleFonts.nunito(
-                                  color: Color(0XFF686F8B),
+                                  color: const Color(0XFF686F8B),
                                   fontSize: 13,
                                 ),
                               ),
@@ -1117,7 +1133,7 @@ appBar: PreferredSize(
         ),
         body: Column(
           children: [
-                       Expanded(
+            Expanded(
               child: StreamBuilder<QuerySnapshot>(
                 stream: FirebaseFirestore.instance
                     .collection('messages')
@@ -1126,10 +1142,10 @@ appBar: PreferredSize(
                     .snapshots(),
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
-                    return Center(child: Text('Error loading messages'));
+                    return const Center(child: Text('Error loading messages'));
                   }
                   if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                    return Center(child: Text('No messages yet.'));
+                    return const Center(child: Text('No messages yet.'));
                   }
                   WidgetsBinding.instance
                       .addPostFrameCallback((_) => _scrollToBottom());
@@ -1186,7 +1202,7 @@ appBar: PreferredSize(
                                             else
                                               _buildTextMessage(
                                                   messageText ?? '', isMe),
-                                            SizedBox(height: 4),
+                                            const SizedBox(height: 4),
                                             Row(children: [
                                               // 👇 Profile icon below message
                                               // firstName != null &&
@@ -1230,7 +1246,7 @@ appBar: PreferredSize(
                                               _buildTextMessage(
                                                   messageText ?? '', isMe),
 
-                                            SizedBox(height: 4),
+                                            const SizedBox(height: 4),
 
                                             // 👇 Profile icon below message for sender (Me)
                                             Row(
@@ -1275,10 +1291,11 @@ appBar: PreferredSize(
                 },
               ),
             ),
-           if (_selectedFile != null)
+            if (_selectedFile != null)
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                margin: EdgeInsets.symmetric(horizontal: 16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                margin: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
                   color: Colors.grey[200],
                   borderRadius: BorderRadius.circular(12),
@@ -1286,7 +1303,7 @@ appBar: PreferredSize(
                 child: Row(
                   children: [
                     Icon(Icons.attach_file, color: Colors.grey[600]),
-                    SizedBox(width: 8),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         _selectedFileName ?? 'Attachment',
@@ -1313,7 +1330,7 @@ appBar: PreferredSize(
                 child: GestureDetector(
                   onTap: _stopRecording,
                   child: Container(
-                    padding: EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: Colors.red.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(16),
@@ -1321,8 +1338,8 @@ appBar: PreferredSize(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.mic, color: Colors.red),
-                        SizedBox(width: 8),
+                        const Icon(Icons.mic, color: Colors.red),
+                        const SizedBox(width: 8),
                         Text(
                           'Recording... Tap to stop',
                           style: GoogleFonts.nunito(
@@ -1335,44 +1352,47 @@ appBar: PreferredSize(
                   ),
                 ),
               ),
-  //               if (_isSendingFile)
-  // Container(
-  //   color: Colors.black.withOpacity(0.5),
-  //   child: Center(
-  //     child: Column(
-  //       mainAxisAlignment: MainAxisAlignment.center,
-  //       children: [
-  //         SizedBox(
-  //           width: 200,
-  //           child: LinearProgressIndicator(
-  //             value: _showUploadProgress ? _uploadProgress : null,
-  //             backgroundColor: Colors.white,
-  //             valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
-  //           ),
-  //         ),
-  //         SizedBox(height: 16),
-  //         Text(
-  //           _showUploadProgress 
-  //             ? 'Uploading: ${(_uploadProgress * 100).toStringAsFixed(0)}%'
-  //             : 'Sending file...',
-  //           style: TextStyle(color: Colors.white),
-  //         ),
-  //       ],
-  //     ),
-  //   ),
-  // ),
+              //               if (_isSendingFile)
+              // Container(
+              //   color: Colors.black.withOpacity(0.5),
+              //   child: Center(
+              //     child: Column(
+              //       mainAxisAlignment: MainAxisAlignment.center,
+              //       children: [
+              //         SizedBox(
+              //           width: 200,
+              //           child: LinearProgressIndicator(
+              //             value: _showUploadProgress ? _uploadProgress : null,
+              //             backgroundColor: Colors.white,
+              //             valueColor: AlwaysStoppedAnimation<Color>(Colors.blue),
+              //           ),
+              //         ),
+              //         SizedBox(height: 16),
+              //         Text(
+              //           _showUploadProgress
+              //             ? 'Uploading: ${(_uploadProgress * 100).toStringAsFixed(0)}%'
+              //             : 'Sending file...',
+              //           style: TextStyle(color: Colors.white),
+              //         ),
+              //       ],
+              //     ),
+              //   ),
+              // ),
             ],
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Row(
                 children: [
                   IconButton(
-                    icon: Icon(Icons.attach_file, color: AppColors.secondary_color),
+                    icon: const Icon(Icons.attach_file,
+                        color: AppColors.secondary_color),
                     onPressed: _pickFile,
                   ),
                   IconButton(
-                    icon: Icon(_isRecording ? Icons.stop : Icons.mic, 
-                      color: _isRecording ? Colors.red : AppColors.secondary_color),
+                    icon: Icon(_isRecording ? Icons.stop : Icons.mic,
+                        color: _isRecording
+                            ? Colors.red
+                            : AppColors.secondary_color),
                     onPressed: _isRecording ? _stopRecording : _recordVoice,
                   ),
                   Expanded(
@@ -1392,14 +1412,18 @@ appBar: PreferredSize(
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(24),
                           ),
-                          contentPadding: EdgeInsets.symmetric(horizontal: 16),
+                          contentPadding:
+                              const EdgeInsets.symmetric(horizontal: 16),
                         ),
                       ),
                     ),
                   ),
-                  SizedBox(width: 8),
+                  const SizedBox(width: 8),
                   IconButton(
-                    icon: Icon(Icons.send, color:_isSendingFile ? Colors.grey: AppColors.secondary_color),
+                    icon: Icon(Icons.send,
+                        color: _isSendingFile
+                            ? Colors.grey
+                            : AppColors.secondary_color),
                     onPressed: _sendMessage,
                   ),
                 ],
@@ -1421,23 +1445,25 @@ appBar: PreferredSize(
             children: [
               ListTile(
                 leading: CircleAvatar(
-                  backgroundImage: CachedNetworkImageProvider(user['profilePhotoUrl'] ?? ''),
+                  backgroundImage:
+                      CachedNetworkImageProvider(user['profilePhotoUrl'] ?? ''),
                 ),
-                title: Text('${user['firstName'] ?? ''} ${user['lastName'] ?? ''}'),
+                title: Text(
+                    '${user['firstName'] ?? ''} ${user['lastName'] ?? ''}'),
                 subtitle: Text(user['email'] ?? ''),
               ),
-              Divider(),
+              const Divider(),
               ListTile(
-                leading: Icon(Icons.person),
-                title: Text('View Profile'),
+                leading: const Icon(Icons.person),
+                title: const Text('View Profile'),
                 onTap: () {
                   Navigator.pop(context);
                   // Add your profile view navigation here
                 },
               ),
               ListTile(
-                leading: Icon(Icons.message),
-                title: Text('Message'),
+                leading: const Icon(Icons.message),
+                title: const Text('Message'),
                 onTap: () {
                   Navigator.pop(context);
                   // Already in chat, no action needed
@@ -1452,7 +1478,7 @@ appBar: PreferredSize(
 
   void _showMessageOptions(String messageId, Map<String, dynamic> message) {
     bool isMe = message['senderWowId'] == widget.myWowId;
-    
+
     showModalBottomSheet(
       context: context,
       builder: (context) {
@@ -1460,19 +1486,22 @@ appBar: PreferredSize(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (message['messageType'] == 'attachment' || message['messageType'] == 'voice')
+              if (message['messageType'] == 'attachment' ||
+                  message['messageType'] == 'voice')
                 ListTile(
-                  leading: Icon(Icons.download),
-                  title: Text('Download'),
+                  leading: const Icon(Icons.download),
+                  title: const Text('Download'),
                   onTap: () {
                     Navigator.pop(context);
-                    _downloadFile(message['fileUrl'] ?? message['voiceUrl'], message['fileName']);
+                    _downloadFile(message['fileUrl'] ?? message['voiceUrl'],
+                        message['fileName']);
                   },
                 ),
-              if (message['messageType'] == 'attachment' || message['messageType'] == 'voice')
+              if (message['messageType'] == 'attachment' ||
+                  message['messageType'] == 'voice')
                 ListTile(
-                  leading: Icon(Icons.share),
-                  title: Text('Share'),
+                  leading: const Icon(Icons.share),
+                  title: const Text('Share'),
                   onTap: () {
                     Navigator.pop(context);
                     _shareFile(message['fileUrl'] ?? message['voiceUrl']);
@@ -1480,22 +1509,23 @@ appBar: PreferredSize(
                 ),
               if (isMe)
                 ListTile(
-                  leading: Icon(Icons.delete, color: Colors.red),
-                  title: Text('Delete', style: TextStyle(color: Colors.red)),
+                  leading: const Icon(Icons.delete, color: Colors.red),
+                  title:
+                      const Text('Delete', style: TextStyle(color: Colors.red)),
                   onTap: () {
                     Navigator.pop(context);
                     _deleteMessage(messageId);
                   },
                 ),
               ListTile(
-                leading: Icon(Icons.copy),
-                title: Text('Copy'),
+                leading: const Icon(Icons.copy),
+                title: const Text('Copy'),
                 onTap: () {
                   Navigator.pop(context);
                   if (message['message'] != null) {
                     Clipboard.setData(ClipboardData(text: message['message']));
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('Message copied')),
+                      const SnackBar(content: Text('Message copied')),
                     );
                   }
                 },
@@ -1515,7 +1545,7 @@ appBar: PreferredSize(
           .delete();
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to delete message')),
+        const SnackBar(content: Text('Failed to delete message')),
       );
     }
   }

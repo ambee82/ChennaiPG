@@ -1,88 +1,65 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-class NotificationBellIcon extends StatefulWidget {
+import '../constants/colorconstants.dart';
+
+class NotificationBellIcon extends StatelessWidget {
   final int notificationCount;
   final bool isOwner;
   final VoidCallback onTap;
+  final double rightPadding;
+  final double topPadding;
+
   NotificationBellIcon({
     super.key,
     required this.notificationCount,
     required this.isOwner,
     required this.onTap,
+    this.rightPadding = 10,
+    this.topPadding = 5,
   });
-  @override
-  _NotificationBellIconState createState() => _NotificationBellIconState();
-}
-
-class _NotificationBellIconState extends State<NotificationBellIcon> {
-  int notificationCount = 0;
-
-  // Simulate an API call to fetch the notification count
-  void fetchNotificationCount() {
-    // Here you would normally make an API call and fetch the data
-    // For demonstration, we'll just increment the count
-    if (mounted) {
-      setState(() {
-        notificationCount =
-            widget.notificationCount; // Replace with the actual count from API
-      });
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    fetchNotificationCount();
-  }
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        IconButton(
-          // icon: Icon(
-          //   Icons.notifications_active_outlined,
-          //   size: 30,
-          //   color: widget.isOwner ? Colors.white : Colors.white,
-          // ),
-          icon: SvgPicture.asset(
-            'assets/icons/Notification icon.svg',
-            width: 30,
-            height: 30,
-            color:!widget.isOwner ?  Colors.white : Colors.white,
+    return GestureDetector(
+      onTap: onTap,
+      child: Stack(
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(right: 8, top: 2),
+            child: Icon(
+              Icons.notifications_active,
+              size: 38,
+              color: AppColors.app_primary_color,
+            ),
           ),
-          onPressed: () {
-            widget.onTap();
-            // Navigate to the notifications page or perform any action
-          },
-        ),
-        Positioned(
-          right: 11,
-          top: 11,
-          child: notificationCount > 0
-              ? Container(
-                  padding: EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: Colors.red,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  constraints: BoxConstraints(
-                    minWidth: 12,
-                    minHeight: 12,
-                  ),
-                  child: Text(
-                    '$notificationCount',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 8,
+          Positioned(
+            right: rightPadding,
+            top: topPadding,
+            child: notificationCount > 0
+                ? Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: const BoxDecoration(
+                      color: Colors.red,
+                      shape: BoxShape.circle,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                )
-              : SizedBox(),
-        ),
-      ],
+                    constraints: const BoxConstraints(
+                      minWidth: 18,
+                      minHeight: 18,
+                    ),
+                    child: Text(
+                      '$notificationCount',
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  )
+                : const SizedBox(),
+          ),
+        ],
+      ),
     );
   }
 }

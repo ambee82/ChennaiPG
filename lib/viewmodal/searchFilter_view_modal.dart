@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FilterProvider with ChangeNotifier {
-  int _selectedTab = 1;
+  int _selectedTab = 3;
   bool? _isFilter = false;
 
   int? _propertyType;
@@ -18,7 +18,7 @@ class FilterProvider with ChangeNotifier {
   String? _selectedDisables;
   int? _rating;
   int? _minPrice;
-  int? _maxPrice,_maxPrice1;
+  int? _maxPrice, _maxPrice1;
   String? _minArea;
   String? _maxArea;
   String? _selectedFaceType;
@@ -26,15 +26,15 @@ class FilterProvider with ChangeNotifier {
   String? _selectedCommunity;
   String? _selectedFoodProvider;
   String? _selectedGender;
-    String? _homeMinPrice;
+  String? _homeMinPrice;
   String? _homeMaxPrice;
-   String? _comMinPrice;
+  String? _comMinPrice;
   String? _comMaxPrice;
   String? _pgMinPrice;
   String? _pgMaxPrice;
   String? _selectedUnit = 'Sq.ft';
   List<String>? _selectedRoomcategoriesTypes;
-  RangeValues? _currentRangeValues,_currentRangeValues1;
+  RangeValues? _currentRangeValues, _currentRangeValues1;
   Map<int, bool> _selectedAmenities = {};
   Map<String, bool>? _rentRanges = {
     'Under 7k': false,
@@ -44,9 +44,9 @@ class FilterProvider with ChangeNotifier {
   final ScrollController _scrollController = ScrollController();
   TextEditingController minAreaController = TextEditingController();
   TextEditingController maxAreaController = TextEditingController();
-   TextEditingController minHomePriceController = TextEditingController();
+  TextEditingController minHomePriceController = TextEditingController();
   TextEditingController maxHomePriceController = TextEditingController();
-   TextEditingController minCommercialPriceController = TextEditingController();
+  TextEditingController minCommercialPriceController = TextEditingController();
   TextEditingController maxCommercialPriceController = TextEditingController();
   TextEditingController minPGPriceController = TextEditingController();
   TextEditingController maxPGPriceController = TextEditingController();
@@ -71,7 +71,7 @@ class FilterProvider with ChangeNotifier {
   int? get rating => _rating;
   int? get minPrice => _minPrice;
   int? get maxPrice => _maxPrice;
-   int? get maxPrice1 => _maxPrice1;
+  int? get maxPrice1 => _maxPrice1;
   String? get minArea => _minArea;
   String? get maxArea => _maxArea;
   String? get selectedFaceType => _selectedFaceType;
@@ -79,23 +79,23 @@ class FilterProvider with ChangeNotifier {
   String? get selectedCommunity => _selectedCommunity;
   String? get selectedFoodProvider => _selectedFoodProvider;
   String? get selectedGender => _selectedGender;
-    String? get homeMinPrice => _homeMinPrice;
+  String? get homeMinPrice => _homeMinPrice;
   String? get homeMaxPrice => _homeMaxPrice;
-    String? get comMinPrice => _comMinPrice;
+  String? get comMinPrice => _comMinPrice;
   String? get comMaxPrice => _comMaxPrice;
   String? get pgMinPrice => _pgMinPrice;
   String? get pgMaxPrice => _pgMaxPrice;
   String? get selectedUnit => _selectedUnit;
   List<String>? get selectedRoomcategoriesTypes => _selectedRoomcategoriesTypes;
   RangeValues? get currentRangeValues => _currentRangeValues;
-   RangeValues? get currentRangeValues1 => _currentRangeValues1;
+  RangeValues? get currentRangeValues1 => _currentRangeValues1;
   Map<String, bool>? get rentRanges => _rentRanges;
   bool get isExpanded => _isExpanded;
   ScrollController? get scrollController => _scrollController;
   Map<int, bool> get selectedAmenities => _selectedAmenities;
   List<String>? _selectedPopularAreas;
-List<String>? get selectedPopularAreas => _selectedPopularAreas;
-bool? get isFilter => _isFilter;
+  List<String>? get selectedPopularAreas => _selectedPopularAreas;
+  bool? get isFilter => _isFilter;
   Future<void> init() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     _propertyType = prefs.getInt('selectedPropertyType');
@@ -176,30 +176,32 @@ bool? get isFilter => _isFilter;
 
     _selectedRoomcategoriesTypes =
         prefs.getStringList("selectedRoomcategoriesTypes") ?? [];
-        _homeMinPrice = prefs.getString("selectedHomeMinPrice");
+    _homeMinPrice = prefs.getString("selectedHomeMinPrice");
     _homeMaxPrice = prefs.getString("selectedHomeMinPrice");
     _comMinPrice = prefs.getString("selectedCommercialMinPrice");
     _comMaxPrice = prefs.getString("selectedCommercialMaxPrice");
     _pgMaxPrice = prefs.getString("selectedPGMiaxPrice");
     _pgMinPrice = prefs.getString("selectedPGMinPrice");
-     minHomePriceController.text = prefs.getString("selectedHomeMinPrice") ?? "";
+    minHomePriceController.text = prefs.getString("selectedHomeMinPrice") ?? "";
     maxHomePriceController.text = prefs.getString("selectedHomeMaxPrice") ?? "";
-     minCommercialPriceController.text = prefs.getString("selectedCommercialMinPrice") ?? "";
-    maxCommercialPriceController.text = prefs.getString("selectedCommercialMaxPrice") ?? "";
+    minCommercialPriceController.text =
+        prefs.getString("selectedCommercialMinPrice") ?? "";
+    maxCommercialPriceController.text =
+        prefs.getString("selectedCommercialMaxPrice") ?? "";
     minPGPriceController.text = prefs.getString("selectedPGMinPrice") ?? "";
     maxPGPriceController.text = prefs.getString("selectedPGMiaxPrice") ?? "";
 
     _selectedGender = prefs.getString("selectedGender");
     _selectedFoodProvider = prefs.getString("selectedFoodProvider");
-    
+
     // _currentRangeValues = RangeValues(
     //   _minPrice?.toDouble() ?? 5000.0,
-    //  300000.0 
+    //  300000.0
     //   ,
     // );
     // _currentRangeValues1 =RangeValues(
     //   _minPrice?.toDouble() ?? 5000.0,
-    //  1000000.0 
+    //  1000000.0
     //   ,
     // );
     _currentRangeValues = RangeValues(
@@ -210,8 +212,7 @@ bool? get isFilter => _isFilter;
       (_minPrice?.toDouble() ?? 5000.0).clamp(5000, 1000000),
       (_maxPrice1?.toDouble() ?? 1000000.0).clamp(5000, 1000000),
     );
-    _selectedPopularAreas =
-        prefs.getStringList("selectedPopularAreas") ?? [];
+    _selectedPopularAreas = prefs.getStringList("selectedPopularAreas") ?? [];
   }
 
   void setSelectedTab(int tab) {
@@ -227,6 +228,7 @@ bool? get isFilter => _isFilter;
     // clearFilters(); // Clear filters when switching tabs
     notifyListeners();
   }
+
   void setIsFilter(bool? isFilter) {
     _isFilter = isFilter;
     notifyListeners();
@@ -241,6 +243,7 @@ bool? get isFilter => _isFilter;
     _bhkType = type;
     notifyListeners();
   }
+
   void setCurrentRangeValues(RangeValues values) {
     _currentRangeValues = RangeValues(
       values.start.clamp(5000, 300000),
@@ -319,6 +322,7 @@ bool? get isFilter => _isFilter;
     _selectedFoodProvider = name;
     notifyListeners();
   }
+
   void setHomeminPrice(String price) {
     _homeMinPrice = price;
     notifyListeners();
@@ -328,6 +332,7 @@ bool? get isFilter => _isFilter;
     _homeMaxPrice = price;
     notifyListeners();
   }
+
   void setCommercialminPrice(String price) {
     _comMinPrice = price;
     notifyListeners();
@@ -366,11 +371,11 @@ bool? get isFilter => _isFilter;
   void scrollToBottom() {
     // Use different scroll physics for iOS and Android
     final scrollDuration = Platform.isIOS
-        ? Duration(milliseconds: 300) // Slightly faster for iOS
-        : Duration(milliseconds: 500); // Standard for Android
+        ? const Duration(milliseconds: 300) // Slightly faster for iOS
+        : const Duration(milliseconds: 500); // Standard for Android
 
     // Add a delay to ensure the ExpansionTile has completed expanding
-    Future.delayed(Duration(milliseconds: 200), () {
+    Future.delayed(const Duration(milliseconds: 200), () {
       if (_scrollController.hasClients) {
         _scrollController.animateTo(
           _scrollController.position.maxScrollExtent, // Scroll to the bottom
@@ -426,9 +431,9 @@ bool? get isFilter => _isFilter;
   }
 
   Future<void> clearAllFilter() async {
-     SharedPreferences prefs = await SharedPreferences.getInstance();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     _propertyType = null;
- 
+
     _bhkType = null;
     _propertFurnishing = null;
     _propertTenantType = null;
@@ -439,7 +444,7 @@ bool? get isFilter => _isFilter;
     _rating = 0;
     _minPrice = 5000;
     _maxPrice = 300000;
-    _maxPrice1=1000000;
+    _maxPrice1 = 1000000;
     _minArea = "";
     _maxArea = "";
     maxAreaController.clear();
@@ -449,8 +454,9 @@ bool? get isFilter => _isFilter;
     _ageCurrentIndex = null;
     _selectedFoodProvider = "";
     _selectedGender = "";
-    _selectedRoomcategoriesTypes!=null?
-    _selectedRoomcategoriesTypes!.clear():'';
+    _selectedRoomcategoriesTypes != null
+        ? _selectedRoomcategoriesTypes!.clear()
+        : '';
     _homeMinPrice = "";
     _homeMaxPrice = "";
     _comMinPrice = "";
@@ -461,18 +467,16 @@ bool? get isFilter => _isFilter;
     maxHomePriceController.clear();
     minCommercialPriceController.clear();
     maxCommercialPriceController.clear();
-   maxPGPriceController.clear();
+    maxPGPriceController.clear();
     minPGPriceController.clear();
-    _selectedPopularAreas!=null?
-    _selectedPopularAreas!.clear() : '';
-    _currentRangeValues = RangeValues(5000, 300000);
-_currentRangeValues1 = RangeValues(5000, 1000000);
-notifyListeners();
+    _selectedPopularAreas != null ? _selectedPopularAreas!.clear() : '';
+    _currentRangeValues = const RangeValues(5000, 300000);
+    _currentRangeValues1 = const RangeValues(5000, 1000000);
+    notifyListeners();
 
     notifyListeners();
-   prefs.setStringList("selectedPopularAreas", []);
-   
-  
+    prefs.setStringList("selectedPopularAreas", []);
+
     await saveFilter();
   }
 
@@ -485,7 +489,7 @@ notifyListeners();
     await prefs.setInt('selectedFurnishing', _propertFurnishing ?? -1);
     await prefs.setInt('selectedTenantType', _propertTenantType ?? -1);
     await prefs.setInt('selectedAvailability', _selectedAvailability ?? -1);
-   await prefs.setInt('selectedMinPrice', _minPrice ?? 5000);
+    await prefs.setInt('selectedMinPrice', _minPrice ?? 5000);
     await prefs.setInt('selectedMaxPrice', _maxPrice ?? 300000);
     await prefs.setInt('selectedMaxPrice1', _maxPrice1 ?? 1000000);
     await prefs.setString('selectedCategory', _category ?? "");
@@ -519,11 +523,10 @@ notifyListeners();
     await prefs.setStringList(
         "selectedRoomcategoriesTypes", _selectedRoomcategoriesTypes ?? []);
     // await prefs.setStringList(
-    //     "selectedPopularAreas", _selectedPopularAreas ?? []);   
-    
+    //     "selectedPopularAreas", _selectedPopularAreas ?? []);
+
     // await Future.delayed(Duration(milliseconds: 100));
   }
-
 
   @override
   void dispose() {

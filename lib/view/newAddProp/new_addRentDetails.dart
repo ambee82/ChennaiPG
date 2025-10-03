@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
-import 'package:logger/logger.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/modal/RememberPropertyModel3.dart';
@@ -14,7 +13,9 @@ import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
 import 'package:who_we/service/webservice.dart';
+import 'package:who_we/view/multi_select_dropdown.dart';
 import 'package:who_we/view/newAddProp/addPropHome.dart';
+import 'package:who_we/view/newAddProp/meals_provided_widget.dart';
 import 'package:who_we/view/newAddProp/util_addProperty_form.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
@@ -49,8 +50,10 @@ class NewAddRentDetails extends StatefulWidget {
   final bool? isresubmit;
   final int? propertyId;
   final String? propertycategory;
+
   const NewAddRentDetails(
       {super.key, this.isresubmit, this.propertyId, this.propertycategory});
+
   @override
   State<NewAddRentDetails> createState() => NewAddRentDetailsState();
 }
@@ -70,6 +73,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
   String? selectedCategory;
   bool? isSelectedFoodProvider;
   String? selectedMeals;
+  bool guestAllowed = false;
 
   FocusNode _focusNode = FocusNode();
 
@@ -111,22 +115,28 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     },
   ];
 
+  List<String> bathroomTypes = ['Attached', 'Common'];
+
+  List<String> bills = ['Electricity', 'Water'];
+
+  List<String> selectedBathroomTypes = [];
+  List<String> selectedBills = [];
+
   RememberPropertyDetail3? rememberPropertyDetail;
 
-  // // Function to generate the payload
   Map<String, dynamic> generatePayload() {
-    FoodSelection foodSelection =
-        Provider.of<FoodSelection>(context, listen: false);
     List<String> roomCategory = selectedRoomCategories;
     List<String> pgExpectedDeposit = [];
     List<String> pgRent = [];
-   List<int>  counter =[];
+    List<int> counter = [];
     for (int i = 0; i < roomCategory.length; i++) {
       pgExpectedDeposit.add(
           '${depositControllers[i].text}-${roomCategory[i]}-${counters[i]}'); //-${roomCategory[i]
       pgRent.add('${rentControllers[i].text}-${roomCategory[i]}');
       counter.add(counters[i]);
     }
+
+    final myProvider = Provider.of<FoodSelection>(context, listen: false);
 
     return {
       //propertyId
@@ -136,9 +146,12 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       "pg_expected_deposit": pgExpectedDeposit,
       "pg_rent": pgRent,
       "amenities": constructAmenitiesSection(),
-      "food_provided": foodProvider,
-
-      "food_category": foodProvider.isNotEmpty ? selectedMeals : ""
+      "food_provided":
+          myProvider.selectedMeals.isNotEmpty ? myProvider.selectedMeals : [],
+      "food_category": myProvider.selectedFoodProvider,
+      'bathroom': selectedBathroomTypes.join(','),
+      'bills': selectedBills.join(','),
+      'guestAllowed': guestAllowed ? 1 : 0,
     };
   }
 
@@ -212,107 +225,56 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
   }
 
   Future<int> addPropertRent() {
-    FoodSelection foodSelection =
-        Provider.of<FoodSelection>(context, listen: false);
-
-    if (selectedCategory != "PG") {
-      if (rentController.text.isEmpty) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please enter the property rent.');
-        return Future.value(-1);
-      } else if (depositController.text.isEmpty) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please enter the deposit amount');
-        return Future.value(-1);
-      } else if (availablityController.text.isEmpty) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the availability.');
-        return Future.value(-1);
-      } else if (selectedCategory != "Commercial") {
-        if (categoryName!.isEmpty || categoryName == null) {
+    isOtherSelected = selectedRoomCategories.contains('Others');
+    if (selectedRoomCategories.isEmpty) {
+      SnackBarUtils.showErrorSnackBar(
+          context, 'Please select the room categories.');
+      return Future.value(-1);
+    } else if (isOtherSelected && rentController.text.isEmpty) {
+      SnackBarUtils.showErrorSnackBar(context, 'Please enter bed count.');
+      return Future.value(-1);
+    } else if (selectedRoomCategories.isNotEmpty) {
+      for (int i = 0; i < selectedRoomCategories.length; i++) {
+        if (rentControllers[i].text.isEmpty) {
+          SnackBarUtils.showErrorSnackBar(context, 'Please enter the PG rent.');
+          return Future.value(-1);
+        } else if (depositControllers[i].text.isEmpty) {
           SnackBarUtils.showErrorSnackBar(
-              context, 'Please select the community.');
+              context, 'Please enter the deposit amount.');
+          return Future.value(-1);
+        } else if (counters[i] == 0) {
+          SnackBarUtils.showErrorSnackBar(
+              context, 'Please add the room count.');
           return Future.value(-1);
         }
       }
-
-      // Parse maintenance if it's not empty
-      int? maintenance;
-      if (maintenanceController.text.isNotEmpty) {
-        maintenance = int.parse(maintenanceController.text);
-      }
-
-      return WebService.addPropertyRent(
-        property_id: propertyId!,
-        expected_rent: int.parse(rentController.text),
-        expected_deposit: int.parse(depositController.text),
-        maintenance: maintenance,
-        availability: int.parse(availablityController.text),
-        amenities: constructAmenitiesSection(),
-        context: context,
-        community: categoryName ?? "",
-      );
-    } else {
-      print("getting food provider==>${foodProvider.isEmpty}");
-      print("getting food1223 provider==>${isSelectedFoodProvider}");
-      isOtherSelected = selectedRoomCategories.contains('Others');
-      if (selectedRoomCategories.isEmpty) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the room categories.');
-        return Future.value(-1);
-      } else if (isOtherSelected && rentController.text.isEmpty) {
-        SnackBarUtils.showErrorSnackBar(context, 'Please enter bed count.');
-        return Future.value(-1);
-      } else if (selectedRoomCategories.isNotEmpty) {
-        for (int i = 0; i < selectedRoomCategories.length; i++) {
-          if (rentControllers[i].text.isEmpty) {
-            SnackBarUtils.showErrorSnackBar(
-                context, 'Please enter the PG rent.');
-            return Future.value(-1);
-          } else if (depositControllers[i].text.isEmpty) {
-            SnackBarUtils.showErrorSnackBar(
-                context, 'Please enter the deposit amount.');
-            return Future.value(-1);
-          } else if (counters[i] == 0) {
-            SnackBarUtils.showErrorSnackBar(
-                context, 'Please add the room count.');
-            return Future.value(-1);
-          }
-        }
-      }
-
-      if (isSelectedFoodProvider == true && (foodProvider.isEmpty)) {
-        print('gettin bvaluye rae ');
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the Food Type check box.');
-        return Future.value(-1);
-      } else if (isOtherSelected && rentController.text.isEmpty) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please enter the other categories bed count.');
-        return Future.value(-1);
-      } else if (isSelectedFoodProvider == true && selectedMeals == null) {
-        SnackBarUtils.showErrorSnackBar(
-            context, 'Please select the Food Type.');
-        return Future.value(-1);
-      }
-      // print("getting pauload for the opg moidule==>${generatePayload()}");
-      return WebService.addPGrent(generatePayload());
     }
+
+    final myProvider = Provider.of<FoodSelection>(context, listen: false);
+
+    if (isSelectedFoodProvider == true && (myProvider.selectedMeals.isEmpty)) {
+      SnackBarUtils.showErrorSnackBar(context, 'Please select the meals.');
+      return Future.value(-1);
+    } else if (isOtherSelected && rentController.text.isEmpty) {
+      SnackBarUtils.showErrorSnackBar(
+          context, 'Please enter the other categories bed count.');
+      return Future.value(-1);
+    } else if (isSelectedFoodProvider == true &&
+        myProvider.selectedFoodProvider == null) {
+      SnackBarUtils.showErrorSnackBar(context, 'Please select the Food Type.');
+      return Future.value(-1);
+    }
+    return WebService.addPGrent(generatePayload());
   }
 
   @override
   Widget build(BuildContext context) {
-    // print("getting the value of ${selectedCategory}");
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
-    foodProvider = context.watch<FoodSelection>().selectedMeals;
-    selectedMeals = context.watch<FoodSelection>().selectedFoodProvider;
-    isSelectedFoodProvider = context.watch<FoodSelection>().isFoodProvided;
 
-    //  FoodSelection foodSelection = Provider.of<FoodSelection>(context, listen: false);
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: isLoading
-          ? CustomLoader()
+          ? const CustomLoader()
           : SingleChildScrollView(
               child: Container(
                 decoration: const BoxDecoration(
@@ -323,26 +285,23 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                 ),
                 child: Column(
                   children: [
-                    SaveLaterContainer(
-                      onTapped: showRememberList,
+                    const SizedBox(
+                      height: 15,
                     ),
                     if (selectedCategory == "PG")
-                      PGPropertyForm<TenantType>(
-                        initialValues: roomCategoryTypes
+                      MultiSelectDropdown<TenantType>(
+                        title: "Room Types",
+                        values: roomCategoryTypes,
+                        padding: 15,
+                        initialSelected: roomCategoryTypes
                             .where((type) =>
                                 selectedRoomCategories.contains(type.name))
                             .toList(),
-                        title: 'Room Types',
-                        list: roomCategoryTypes,
-                        controller: roomCategoryController,
-                        nameController: nameController,
-                        displayValue: (TenantType propertyAge) =>
-                            propertyAge.name,
-                        getId: (TenantType furnish) => furnish.id,
-                        onValuesUpdated: (values) {
+                        onChanged: (values) {
                           setState(() {
                             selectedRoomCategories.clear();
-                            selectedRoomCategories.addAll(values);
+                            selectedRoomCategories
+                                .addAll(values.map((e) => e.name).toList());
                             isOtherSelected =
                                 selectedRoomCategories.contains('Others');
                             for (int i = 0;
@@ -354,11 +313,9 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                               depositeFocusNode.add(FocusNode());
                             }
                           });
-                          print(
-                              "geTTING ARRAU BVALUES==>${selectedRoomCategories.length}");
                         },
+                        itemLabel: (value) => value.name,
                       ),
-
                     if (isOtherSelected)
                       Padding(
                         padding: const EdgeInsets.symmetric(
@@ -397,154 +354,22 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           onlyNumbers: true,
                         ),
                       ),
-
                     Visibility(
                         visible: selectedCategory == "PG",
                         child: customTextField()),
-
                     Visibility(
                         visible: selectedCategory == "PG",
-                        child: FoodProvidedForm(
-                          // foodSelection: foodSelection,
+                        child: MealsProvidedWidget(
                           foodProviderdata: foodProvidedTypes,
                           foodChoic: (bool value) {
                             setState(() {
                               isSelectedFoodProvider = value;
                             });
                           },
-                        )
-
-
-),
-
-                    if (selectedCategory != "PG")
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 10),
-                        child: Row(
-                          children: [
-                            Text('Monthly Rent(₹)',
-                                style: AppTextStyles.inputForm),
-                            Text(
-                              '*',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.red,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    if (selectedCategory != "PG")
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: InputTextField(
-                          prefixtext: '₹',
-                          hintText: '',
-                          surfixText: "/Month",
-                          keyboardType: TextInputType.number,
-                          controller: rentController,
-                          prefix: true,
-                          onlyNumbers: true,
-                        ),
-                      ),
-                    if (selectedCategory != "PG")
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(
-                          children: [
-                            Text('Security Deposit(₹)',
-                                style: AppTextStyles.inputForm),
-                            Text(
-                              '*',
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w500,
-                                color: Colors.red,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    if (selectedCategory != "PG")
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                        child: InputTextField(
-                          prefixtext: '₹',
-                          hintText: '',
-                          keyboardType: TextInputType.number,
-                          controller: depositController,
-                          prefix: true,
-                          onlyNumbers: true,
-                          surfixText: "/-",
-                        ),
-                      ),
-
-                    if (selectedCategory != "PG")
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Row(
-                          children: [
-                            Text('Maintenance Charges(₹)',
-                                style: AppTextStyles.inputForm),
-                          ],
-                        ),
-                      ),
-                    if (selectedCategory != "PG")
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16.0,
-                        ),
-                        child: InputTextField(
-                          prefixtext: '₹',
-                          hintText: '',
-                          keyboardType: TextInputType.number,
-                          controller: maintenanceController,
-                          prefix: true,
-                          surfixText: "/Month",
-                          onlyNumbers: true,
-                        ),
-                      ),
-                    if (selectedCategory != "PG")
-                      PropertyForm<Availability>(
-                        title: 'Move-In Availability',
-                        list: availablilityTypes,
-                        controller: availablityController,
-                        initialValue: availablilityTypes.length > 0 &&
-                                availabilityIndex != -1
-                            ? availablilityTypes[availabilityIndex]
-                            : null,
-                        displayValue: (Availability propertyage) {
-                          print("property age====>${propertyage.name}");
-                          return (propertyage.name);
-                        },
-                        getId: (Availability furnish) => furnish.id,
-                      ),
-                    if (selectedCategory != "PG" &&
-                        selectedCategory != "Commercial")
-                      PropertyForm<PropertyCategory>(
-                        title: 'Community',
-                        list: propertyCategory,
-                        controller: TextEditingController(),
-                        initialValue:
-                            propertyCategory.length > 0 && communityIndex != -1
-                                ? propertyCategory[communityIndex]
-                                : null,
-                        nameController: propertyCategoryController,
-                        onvalueUpdate: (String value) {
-                          print("values===>${value}");
-                          setState(() {
-                            categoryName = value;
-                          });
-                        },
-                        displayValue: (PropertyCategory bhk) {
-                          propertyCategoryController.text = bhk.name;
-
-                          return bhk.name;
-                        },
-                        getId: (PropertyCategory furnish) => furnish.id,
-                      ),
+                          initialIsFoodProvided: isSelectedFoodProvider,
+                          initialMeals: foodProvider,
+                          initialFoodProvider: selectedMeals,
+                        )),
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Padding(
@@ -553,14 +378,76 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                             Text('Amenities', style: AppTextStyles.inputForm),
                       ),
                     ),
+                    const SizedBox(
+                      height: 10,
+                    ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       child: buildCheckboxes(),
                     ),
-                    SizedBox(
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Text('Bathroom Types',
+                            style: AppTextStyles.inputForm),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: buildBathroomTypes(),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                        child: Text('Bills', style: AppTextStyles.inputForm),
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: buildBills(),
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text('Guest Allowed', style: AppTextStyles.inputForm),
+                          Transform.scale(
+                            scale: 0.8,
+                            child: Switch(
+                              value: guestAllowed,
+                              activeColor: AppColors.app_primary_color,
+                              inactiveTrackColor: Colors.grey[300],
+                              onChanged: (value) {
+                                setState(() {
+                                  guestAllowed = value;
+                                });
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
                       height: 75,
                     )
-                    // SvgPicture.asset('assets/login_bg1.svg'),
                   ],
                 ),
               ),
@@ -580,13 +467,13 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
           child: Container(
             decoration: BoxDecoration(
               border: Border.all(
-                color: Color(0xFFD3DBF9),
+                color: const Color(0xFFD3DBF9),
                 width: 1.5,
               ),
               gradient: LinearGradient(
                 colors: [
                   Colors.white,
-                  Color(0xFFD3DBF9),
+                  AppColors.app_primary_color.withOpacity(0.5),
                 ],
                 begin: Alignment.centerLeft,
                 end: Alignment.centerRight,
@@ -604,15 +491,17 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                   side: WidgetStateBorderSide.resolveWith(
                     (Set<WidgetState> states) {
                       if (states.contains(WidgetState.selected)) {
-                        return BorderSide(color: AppColors.secondary_color);
+                        return const BorderSide(
+                            color: AppColors.secondary_color);
                       }
                       return BorderSide(
                           width: 1.5, color: Colors.grey.withOpacity(0.8));
                     },
                   ),
-                  activeColor:
-                      Colors.white, // Change the box color when checked
-                  checkColor: Color(0xFF444F74), // Change the check color
+                  activeColor: Colors.white,
+                  // Change the box color when checked
+                  checkColor:
+                      AppColors.app_primary_color, // Change the check color
                   // hoverColor: Colors.green, // Change the color when hovering
                 ),
                 SvgPicture.network(
@@ -629,15 +518,145 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     );
   }
 
+  Widget buildBathroomTypes() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: bathroomTypes.map((bathroom) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: const Color(0xFFD3DBF9),
+                width: 1.5,
+              ),
+              gradient: LinearGradient(
+                colors: [
+                  Colors.white,
+                  AppColors.app_primary_color.withOpacity(0.5),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+            ),
+            child: Row(
+              spacing: 10,
+              children: [
+                Checkbox(
+                  value: selectedBathroomTypes.contains(bathroom),
+                  onChanged: (bool? value) {
+                    if (value == true) {
+                      setState(() {
+                        selectedBathroomTypes.add(bathroom);
+                      });
+                    } else {
+                      setState(() {
+                        selectedBathroomTypes.remove(bathroom);
+                      });
+                    }
+                  },
+                  side: WidgetStateBorderSide.resolveWith(
+                    (Set<WidgetState> states) {
+                      if (states.contains(WidgetState.selected)) {
+                        return const BorderSide(
+                            color: AppColors.secondary_color);
+                      }
+                      return BorderSide(
+                          width: 1.5, color: Colors.grey.withOpacity(0.8));
+                    },
+                  ),
+                  activeColor: Colors.white,
+                  checkColor: AppColors.app_primary_color,
+                ),
+                Icon(
+                  bathroom == 'Attached'
+                      ? Icons.bathtub_outlined
+                      : Icons.bathroom,
+                  color: AppColors.app_primary_color,
+                ),
+                Text(bathroom, style: AppTextStyles.stepTitle),
+              ],
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
+  Widget buildBills() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: bills.map((bill) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 10),
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: const Color(0xFFD3DBF9),
+                width: 1.5,
+              ),
+              gradient: LinearGradient(
+                colors: [
+                  Colors.white,
+                  AppColors.app_primary_color.withOpacity(0.5),
+                ],
+                begin: Alignment.centerLeft,
+                end: Alignment.centerRight,
+              ),
+            ),
+            child: Row(
+              spacing: 10,
+              children: [
+                Checkbox(
+                  value: selectedBills.contains(bill),
+                  onChanged: (bool? value) {
+                    if (value == true) {
+                      setState(() {
+                        selectedBills.add(bill);
+                      });
+                    } else {
+                      setState(() {
+                        selectedBills.remove(bill);
+                      });
+                    }
+                  },
+                  side: WidgetStateBorderSide.resolveWith(
+                    (Set<WidgetState> states) {
+                      if (states.contains(WidgetState.selected)) {
+                        return const BorderSide(
+                            color: AppColors.secondary_color);
+                      }
+                      return BorderSide(
+                          width: 1.5, color: Colors.grey.withOpacity(0.8));
+                    },
+                  ),
+                  activeColor: Colors.white,
+                  checkColor: AppColors.app_primary_color,
+                ),
+                Icon(
+                  bill == 'Electricity'
+                      ? Icons.electric_bolt_outlined
+                      : Icons.water_drop_rounded,
+                  color: AppColors.app_primary_color,
+                ),
+                Text(bill, style: AppTextStyles.stepTitle),
+              ],
+            ),
+          ),
+        );
+      }).toList(),
+    );
+  }
+
   Widget customTextField() {
     if (selectedRoomCategories.isEmpty) {
-      return SizedBox
+      return const SizedBox
           .shrink(); // Return an empty widget if no categories are selected
     }
     return ListView.builder(
       itemCount: selectedRoomCategories.length,
       shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
         String category = selectedRoomCategories[index];
         if (counters.length < selectedRoomCategories.length) {
@@ -684,7 +703,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                   Row(
                     children: [
                       IconButton(
-                        icon: Icon(Icons.remove_circle_outline),
+                        icon: const Icon(Icons.remove_circle_outline),
                         onPressed: () {
                           setState(() {
                             if (counters[index] > 0) {
@@ -693,24 +712,25 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           });
                         },
                       ),
-                      SizedBox(width: 5),
+                      const SizedBox(width: 5),
                       Container(
                         decoration: BoxDecoration(
-                            color: AppColors.secondary_color,
+                            color: AppColors.app_primary_color,
                             borderRadius: BorderRadius.circular(8)),
-                        padding:
-                            EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 7, vertical: 3),
                         child: Center(
                           child: Text(
                             counters[index]
                                 .toString(), // Display the counter value
-                            style: TextStyle(fontSize: 16, color: Colors.white),
+                            style: const TextStyle(
+                                fontSize: 16, color: Colors.white),
                           ),
                         ),
                       ),
-                      SizedBox(width: 5),
+                      const SizedBox(width: 5),
                       IconButton(
-                        icon: Icon(Icons.add_circle_outline),
+                        icon: const Icon(Icons.add_circle_outline),
                         onPressed: () {
                           setState(() {
                             counters[index]++; // Increment the counter
@@ -744,7 +764,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                             filled: true,
                             prefixText: '₹',
                             suffixText: "/M",
-                            fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+                            fillColor: const Color.fromRGBO(217, 217, 217, 0.2),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14.0),
                               borderSide: BorderSide.none,
@@ -754,7 +774,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         ),
                       ),
                     ),
-                    SizedBox(width: 10),
+                    const SizedBox(width: 10),
                     // Expected Deposit TextField
                     Expanded(
                       child: KeyboardActions(
@@ -774,7 +794,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                             filled: true,
                             prefixText: '₹',
                             suffixText: "/-",
-                            fillColor: Color.fromRGBO(217, 217, 217, 0.2),
+                            fillColor: const Color.fromRGBO(217, 217, 217, 0.2),
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(14.0),
                               borderSide: BorderSide.none,
@@ -861,13 +881,13 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
         return StatefulBuilder(
           builder: (BuildContext context, StateSetter setState) {
             return Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 30),
               child: Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.topCenter,
                 children: [
                   Container(
-                    padding: EdgeInsets.only(top: 35),
+                    padding: const EdgeInsets.only(top: 35),
                     height: MediaQuery.of(context).size.height * 0.5,
                     child: Container(
                       decoration: BoxDecoration(
@@ -877,10 +897,10 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          SizedBox(
+                          const SizedBox(
                             height: 24,
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 6,
                           ),
                           list.length == 0
@@ -914,7 +934,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                                           getRememberProperty(list[index].id);
                                         },
                                         child: Container(
-                                          padding: EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 8),
                                           height: 98,
                                           decoration: BoxDecoration(
@@ -923,7 +943,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                                             borderRadius:
                                                 BorderRadius.circular(12),
                                           ),
-                                          margin: EdgeInsets.symmetric(
+                                          margin: const EdgeInsets.symmetric(
                                               horizontal: 16, vertical: 12),
                                           child: Row(
                                             children: [
@@ -953,7 +973,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                                                                       .w700),
                                                         ),
                                                       ),
-                                                      SizedBox(
+                                                      const SizedBox(
                                                         height: 4,
                                                       ),
                                                       Text(
@@ -988,7 +1008,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                                                   ),
                                                 ),
                                               ),
-                                              SizedBox(
+                                              const SizedBox(
                                                 width: 8,
                                               ),
                                               Container(
@@ -1050,7 +1070,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                       child: Material(
                         color: Colors.transparent,
                         child: Card(
-                          shape: StadiumBorder(),
+                          shape: const StadiumBorder(),
                           elevation: 10.0,
                           child: CircleAvatar(
                             radius: 30,
@@ -1059,7 +1079,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                               radius: 20,
                               backgroundColor:
                                   AppColors.secondary_color.withOpacity(0.5),
-                              child: Icon(
+                              child: const Icon(
                                 Icons.close,
                                 color: Colors.white,
                               ),
@@ -1076,75 +1096,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
         );
       },
     );
-    /*showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (BuildContext context) {
-        return Stack(
-          alignment: Alignment.bottomCenter,
-          children: [
-            
-            // Container(
-            //   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            //   color: Colors.white,
-            //   child: InkWell(
-            //     onTap: () {
-            //       // Navigator.push(
-            //       //   context,
-            //       //   MaterialPageRoute(
-            //       //     builder: (context) => AddPropHome(
-            //       //       draftStep: 1,
-            //       //     ),
-            //       //   ),
-            //       // );
-            //     },
-            //     child: Container(
-            //       padding: EdgeInsets.symmetric(
-            //         horizontal: 16,
-            //       ),
-            //       height: 60,
-            //       decoration: BoxDecoration(
-            //         borderRadius: BorderRadius.circular(4),
-            //         color: AppColors.secondary_color,
-            //       ),
-            //       child: Row(
-            //         children: [
-            //           Expanded(
-            //             child: Container(
-            //               child: Center(
-            //                 child: Text(
-            //                   'Proceed with new address',
-            //                   //'aaaaaaaaaaaaaa',
-            //                   style: GoogleFonts.nunito(
-            //                     fontSize: 17,
-            //                     color: Colors.white,
-            //                     fontWeight: FontWeight.w700,
-            //                   ),
-            //                 ),
-            //               ),
-            //             ),
-            //           ),
-            //           SizedBox(
-            //             width: 8,
-            //           ),
-            //           Container(
-            //             height: double.infinity,
-            //             child: Center(
-            //               child: Icon(
-            //                 Icons.arrow_forward_ios,
-            //                 color: Colors.white,
-            //               ),
-            //             ),
-            //           ),
-            //         ],
-            //       ),
-            //     ),
-            //   ),
-            // ),
-          ],
-        );
-      },
-    );*/
   }
 
   Future<void> getResubmitProperty(int propId) async {
@@ -1153,68 +1104,80 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
     });
 
     try {
-      await Provider.of<PropertyProvider>(context, listen: false)
-          .fetchPropertyDetails(widget.propertyId!);
-      var value =
-          Provider.of<PropertyProvider>(context, listen: false).property;
+      // Future.microtask(() async {
+        await Provider.of<PropertyProvider>(context, listen: false)
+            .fetchPropertyDetails(widget.propertyId!);
+        var value =
+            Provider.of<PropertyProvider>(context, listen: false).property;
 
-      selectedRoomCategories.clear();
-      selectedRoomCategories.addAll(value!.roomCategory!);
+        if (value == null) {
+          return;
+        }
+        selectedRoomCategories = [...?value.roomCategory];
 
-      // ✅ Set controller value so PGPropertyForm shows preselected text
-      roomCategoryController.text = selectedRoomCategories.join(", ");
+        roomCategoryController.text = selectedRoomCategories.join(", ");
+        print('Juiiii');
+        print(value.foodProvided);
+        print(value.foodCategory);
+        if (value.foodProvided != null && value.foodProvided!.isNotEmpty) {
+          setState(() {
+            isSelectedFoodProvider = true;
+            foodProvider = value.foodProvided!;
+            selectedMeals = (value.foodCategory != null &&
+                    value.foodCategory!.contains('Veg') &&
+                    value.foodCategory!.contains('Non-Veg'))
+                ? 'Both'
+                : value.foodCategory;
+          });
+        }
 
-       if (value.foodProvided != null && value.foodProvided!.isNotEmpty) {
-        isSelectedFoodProvider = true;
-        foodProvider = value.foodProvided!;
-        selectedMeals = value.foodCategory ?? '';
-      }
+        selectedBathroomTypes = value.bathroomTypes;
+        selectedBills = value.bills;
+        guestAllowed = value.guestAllowed == 1 ? true : false;
 
-      // Other fields
-      // Loop through each room category
-for (int i = 0; i < selectedRoomCategories.length; i++) {
-  String depositData = (value.pgDeposit != null && value.pgDeposit!.length > i)
-      ? value.pgDeposit![i]
-      : "0-${selectedRoomCategories[i]}"; // fallback value
+        for (int i = 0; i < selectedRoomCategories.length; i++) {
+          String depositData =
+              (value.pgDeposit != null && value.pgDeposit!.length > i)
+                  ? value.pgDeposit![i]
+                  : "0-${selectedRoomCategories[i]}"; // fallback value
 
-  String rentData = (value.pgRent != null && value.pgRent!.length > i)
-      ? value.pgRent![i]
-      : "0-${selectedRoomCategories[i]}"; // fallback value
+          String rentData = (value.pgRent != null && value.pgRent!.length > i)
+              ? value.pgRent![i]
+              : "0-${selectedRoomCategories[i]}"; // fallback value
 
-  String rentAmount = rentData.split('-').first;
-  String deposit = depositData.split('-').first;
-  final romCount = depositData.split('-').last;
+          String rentAmount = rentData.split('-').first;
+          String deposit = depositData.split('-').first;
+          final romCount = depositData.split('-').last;
 
-  // Ensure counters is long enough
-  if (counters.length <= i) {
-    counters.add(int.parse(romCount));
-  } else {
-    counters[i] = int.parse(romCount);
-  }
+          // Ensure counters is long enough
+          if (counters.length <= i) {
+            counters.add(int.parse(romCount));
+          } else {
+            counters[i] = int.parse(romCount);
+          }
 
-  rentControllers.add(TextEditingController(text: rentAmount));
-  depositControllers.add(TextEditingController(text: deposit));
+          rentControllers.add(TextEditingController(text: rentAmount));
+          depositControllers.add(TextEditingController(text: deposit));
 
-  rentFocusNode.add(FocusNode());
-  depositeFocusNode.add(FocusNode());
-}
+          rentFocusNode.add(FocusNode());
+          depositeFocusNode.add(FocusNode());
+        }
 
+        if (value.availability != null) {
+          availabilityIndex =
+              findObjectIndexById(value.availability!, availablilityTypes);
+          availablityController.text = value.availability!.toString();
+        }
 
-      if (value.availability != null) {
-        availabilityIndex =
-            findObjectIndexById(value.availability!, availablilityTypes);
-        availablityController.text = value.availability!.toString();
-      }
+        communityIndex =
+            findObjectIndexByName(value.community ?? "", propertyCategory);
+        categoryName = value.community ?? "";
 
-      communityIndex =
-          findObjectIndexByName(value.community ?? "", propertyCategory);
-      categoryName = value.community ?? "";
-
-      selectedAmenities.clear();
-      for (var entry in value.selectedamenities!) {
-        selectedAmenities[entry.amenityId!] = entry.isActive == 1;
-      }
-      
+        selectedAmenities.clear();
+        for (var entry in value.selectedamenities!) {
+          selectedAmenities[entry.amenityId!] = entry.isActive == 1;
+        }
+      // });
     } catch (e) {
       print("Error loading property: $e");
     } finally {
@@ -1225,32 +1188,17 @@ for (int i = 0; i < selectedRoomCategories.length; i++) {
   }
 
   Future<void> getRememberProperty(propId) async {
-    //showListOfTenantsBottomSheet([]);
-
     await WebService.getRememberProperty3(propId, 3).then((value) {
       RememberPropertyResponse3 rememberPropertyResponse = value;
 
       rememberPropertyDetail = rememberPropertyResponse.details;
-      //saveStateOfAddProp("");
-      print("qqqqqqqqqqqq value ${rememberPropertyDetail!.expectedRent}");
-
       rentController.text = removeCommas(rememberPropertyDetail!.expectedRent);
-
-      //  rememberPropertyDetail!.expectedRent;
 
       depositController.text =
           removeCommas(rememberPropertyDetail!.expectedDeposit);
 
       maintenanceController.text =
           removeCommas(rememberPropertyDetail!.maintenance);
-
-      //availablityController.text = rememberPropertyDetail!.availability;
-
-      //propertyCategoryController.text = rememberPropertyDetail!.category;
-
-      //categoryName = rememberPropertyDetail!.category;
-
-      //nameController.text = rememberPropertyDetail!.propertyName;
 
       availabilityIndex = findObjectIndexById(
           rememberPropertyDetail!.availability, availablilityTypes);
@@ -1308,187 +1256,3 @@ for (int i = 0; i < selectedRoomCategories.length; i++) {
     });
   }
 }
-
-class FoodProvidedForm extends StatefulWidget {
-  // final FoodSelection foodSelection;
-  final List<TenantType> foodProviderdata;
-  final Function(bool) foodChoic;
-
-  FoodProvidedForm({required this.foodProviderdata, required this.foodChoic});
-
-  @override
-  _FoodProvidedFormState createState() => _FoodProvidedFormState();
-}
-
-class _FoodProvidedFormState extends State<FoodProvidedForm> {
-  bool isFoodProvided = false;
-
-  Map<String, bool> meals = {
-    'Breakfast': false,
-    'Lunch': false,
-    'Dinner': false,
-  };
-
-  String? foodSelectionQ;
-
-  @override
-  Widget build(BuildContext context) {
-    FoodSelection foodSelection =
-        Provider.of<FoodSelection>(context, listen: false);
-    return Padding(
-      padding: const EdgeInsets.only(
-          left: 16.0, right: 10.0, top: 16.0, bottom: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Meals Provided',
-                style: GoogleFonts.nunito(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: Colors.black,
-                ),
-              ),
-              Transform.scale(
-                scale: 0.6,
-                child: Switch(
-                  value: isFoodProvided,
-                  activeColor: AppColors.secondary_color,
-                  onChanged: (value) {
-                    setState(() {
-                      isFoodProvided = value;
-
-                      widget.foodChoic(value);
-                      foodSelection.setisFoodProvided(value);
-                    });
-                  },
-                ),
-              ),
-            ],
-          ),
-          if (isFoodProvided)
-            Container(
-              // color: Colors.amber,
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    // Checkboxes list
-                    ...meals.keys.map(
-                      (meal) => SizedBox(
-                        height: 30,
-                        child: CheckboxListTile(
-                          checkColor: Colors.white,
-                          contentPadding: EdgeInsets.zero,
-                          activeColor: AppColors.secondary_color,
-                          side: WidgetStateBorderSide.resolveWith(
-                            (Set<WidgetState> states) {
-                              if (states.contains(WidgetState.selected)) {
-                                return BorderSide(
-                                    color: AppColors.secondary_color);
-                              }
-                              return BorderSide(
-                                width: 1.5,
-                                color: Colors.grey.withOpacity(0.8),
-                              );
-                            },
-                          ),
-                          title: Text(
-                            meal,
-                            style: GoogleFonts.nunito(fontSize: 16.0),
-                          ),
-                          value: meals[meal],
-                          onChanged: (bool? value) {
-                            setState(() {
-                              meals[meal] = value!;
-                              if (value) {
-                                foodSelection.addMeal(meal);
-                              } else {
-                                foodSelection.removeMeal(meal);
-                              }
-                            });
-                          },
-                        ),
-                      ),
-                    ),
-
-                    // Dropdown row
-                    Padding(
-                      padding: const EdgeInsets.only(top: 15),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            'Food Offered:',
-                            style: GoogleFonts.nunito(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
-                          ),
-                          //const SizedBox(width: 100),
-                          SizedBox(
-                            width: 99,
-                            height: 40,
-                            child: Align(
-                                alignment: Alignment.topRight,
-                                child: DropdownButtonFormField<String>(
-                                  isDense: true,
-                                  value: foodSelection.selectedFoodProvider,
-                                  decoration: InputDecoration(
-                                    isDense: true,
-                                    contentPadding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 8),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                    ),
-                                  ),
-                                  dropdownColor: Colors.white,
-                                  items:
-                                      widget.foodProviderdata.map((foodType) {
-                                    return DropdownMenuItem<String>(
-                                      value: foodType.name,
-                                      child: SizedBox(
-                                        height:
-                                            24, // 👈 Reduce to 24 or 28 if you want tighter spacing
-                                        child: Align(
-                                          alignment: Alignment.centerLeft,
-                                          child: Text(
-                                            foodType.name,
-                                            style: GoogleFonts.nunito(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w600,
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    );
-                                  }).toList(),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      foodSelectionQ = value!;
-                                      foodSelection.setFoodProvider(value);
-                                    });
-                                  },
-                                )),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-

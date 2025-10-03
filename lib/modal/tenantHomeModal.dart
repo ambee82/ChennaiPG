@@ -24,6 +24,7 @@ class TenantHome {
 class Data {
   final RoleDetails roleDetails;
   final List<Step> steps;
+
   // final List<dynamic> testimonial;
   // final UserDetails? userDetails;
   final List<Banners> banners;
@@ -47,13 +48,6 @@ class Data {
     return Data(
       roleDetails: RoleDetails.fromJson(json['roledetails']),
       steps: List<Step>.from(json['steps'].map((x) => Step.fromJson(x))),
-      // testimonial: List<dynamic>.from(json['testimonial'].map((x) => x)),
-      // userDetails:UserDetails.fromJson(json["userDetails"])
-      //  json["userDetails"] == null
-      //     ? null
-      //     : UserDetails.fromJson(json["userDetails"])
-      // List<UserDetails>.from(
-      //     json['userDetails'].map((x) => UserDetails.fromJson(x)))
 
       banners:
           List<Banners>.from(json['banners'].map((x) => Banners.fromJson(x))),
@@ -330,67 +324,68 @@ class NearbyProperty {
   NearbyProperty({
     required this.id,
     required this.propertyId,
-    // required this.buildingname,
     required this.address,
-    // required this.buildingName,
     required this.street,
     required this.area,
     required this.pincode,
     required this.city,
     required this.state,
     required this.country,
-    // required this.landmark,
-    // required this.icon,
-    // required this.createdAt,
-    // required this.updatedAt,
-    // required this.latitude,
-    // required this.longitude,
-    // required this.distance,
     required this.property,
   });
 
   final int? id;
   final int? propertyId;
-  // final String? buildingname;
   final String? address;
-  // final String? buildingName;
   final String? street;
   final String? area;
   final String? pincode;
   final String? city;
   final String? state;
   final String? country;
-  // final String? landmark;
-  // final dynamic icon;
-  // final DateTime? createdAt;
-  // final DateTime? updatedAt;
-  // final String? latitude;
-  // final String? longitude;
-  // final double? distance;
   final Property? property;
+
+  NearbyProperty copyWith({
+    int? id,
+    int? propertyId,
+    String? address,
+    String? street,
+    String? area,
+    String? pincode,
+    String? city,
+    String? state,
+    String? country,
+    Property? property,
+  }) {
+    return NearbyProperty(
+      id: id ?? this.id,
+      propertyId: propertyId ?? this.propertyId,
+      address: address ?? this.address,
+      street: street ?? this.street,
+      area: area ?? this.area,
+      pincode: pincode ?? this.pincode,
+      city: city ?? this.city,
+      state: state ?? this.state,
+      country: country ?? this.country,
+      property: property ?? this.property,
+    );
+  }
 
   factory NearbyProperty.fromJson(Map<String, dynamic> json) {
     return NearbyProperty(
       id: json["id"],
       propertyId: json["property_id"],
-      // buildingname: json["buildingname"],
       address: json["address"] ?? "",
-      // buildingName: json["building_name"],
       street: json["street"] ?? "",
       area: json["area"] ?? "",
       pincode: json["pincode"],
       city: json["city"] ?? "",
       state: json["state"] ?? "",
       country: json["country"] ?? "",
-      // landmark: json["landmark"],
-      // icon: json["icon"],
-      // createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-      // updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
-      // latitude: json["latitude"],
-      // longitude: json["longitude"],
-      // distance: json["distance"],
-      property:
-          json["property"] == null ? null : Property.fromJson(json["property"]),
+      property: json["property"] == null
+          ? null
+          : Property.fromJson(json["property"],
+              double.tryParse(json["overall_rating"].toString())),
     );
   }
 }
@@ -404,23 +399,10 @@ class Property {
     required this.propertyName,
     required this.shortName,
     required this.bedrooms,
-    // required this.bathrooms,
     required this.size,
-    // required this.facing,
-    // required this.age,
-    // required this.totalFloors,
-    // required this.floor,
     required this.expectedRent,
-    // required this.expectedDeposit,
-    // required this.maintenance,
-    // required this.community,
-    // required this.availability,
-    // required this.furnishing,
-    // required this.tenantsType,
     required this.isActive,
     required this.isFavorite,
-    // required this.createdAt,
-    // required this.updatedAt,
     required this.media,
     this.preferredgender,
     required this.verificationStatus,
@@ -441,19 +423,8 @@ class Property {
   final String? propertyName;
   final String? shortName;
   final int? bedrooms;
-  // final int? bathrooms;
   final String? size;
-  // final String? facing;
-  // final int? age;
-  // final int? totalFloors;
-  // final int? floor;
   final String? expectedRent;
-  // final String? expectedDeposit;
-  // final String? maintenance;
-  // final String? community;
-  // final int? availability;
-  // final int? furnishing;
-  // final int? tenantsType;
   final int? isActive;
   final int? verificationStatus;
   final String? preferredgender;
@@ -463,19 +434,64 @@ class Property {
   final String? pgdeposit;
   final String? pgbedrooms;
   final String? foodcategory;
-
   int isFavorite;
-  // final DateTime? createdAt;
-  // final DateTime? updatedAt;
   final List<Media> media;
   final List<PropertyVerification> propertyVerifications;
-  final num  overallRating;
+  final num overallRating;
 
-
-  factory Property.fromJson(Map<String, dynamic> json) {
-     final rating = json["rating"];
+  Property copyWith({
+    int? id,
+    int? userId,
+    int? propertyType,
+    String? category,
+    String? propertyName,
+    String? shortName,
+    int? bedrooms,
+    String? size,
+    String? expectedRent,
+    int? isActive,
+    int? verificationStatus,
+    String? preferredgender,
+    String? pgrent,
+    String? roomcategory,
+    String? foodprovided,
+    String? pgdeposit,
+    String? pgbedrooms,
+    String? foodcategory,
+    int? isFavorite,
+    List<Media>? media,
+    List<PropertyVerification>? propertyVerifications,
+    num? overallRating,
+  }) {
     return Property(
-      overallRating: (rating is num) ? rating.toDouble() : 0.0,
+        id: id ?? this.id,
+        userId: userId ?? this.userId,
+        propertyType: propertyType ?? this.propertyType,
+        category: category ?? this.category,
+        propertyName: propertyName ?? this.propertyName,
+        shortName: shortName ?? this.shortName,
+        bedrooms: bedrooms ?? this.bedrooms,
+        size: size ?? this.size,
+        expectedRent: expectedRent ?? this.expectedRent,
+        isActive: isActive ?? this.isActive,
+        verificationStatus: verificationStatus ?? this.verificationStatus,
+        preferredgender: preferredgender ?? this.preferredgender,
+        pgrent: pgrent ?? this.pgrent,
+        roomcategory: roomcategory ?? this.roomcategory,
+        foodprovided: foodprovided ?? this.foodprovided,
+        pgdeposit: pgdeposit ?? this.pgdeposit,
+        pgbedrooms: pgbedrooms ?? this.pgbedrooms,
+        foodcategory: foodcategory ?? this.foodcategory,
+        isFavorite: isFavorite ?? this.isFavorite,
+        media: media ?? this.media,
+        propertyVerifications:
+            propertyVerifications ?? this.propertyVerifications,
+        overallRating: overallRating ?? this.overallRating);
+  }
+
+  factory Property.fromJson(Map<String, dynamic> json, double? overallRating) {
+    return Property(
+      overallRating: overallRating ?? 0.0,
       id: json["id"],
       userId: json["user_id"],
       propertyType: json["property_type"],
@@ -483,23 +499,10 @@ class Property {
       propertyName: json["property_name"],
       shortName: json["short_name"] ?? "",
       bedrooms: json["bedrooms"] ?? 0,
-      // bathrooms: json["bathrooms"],
       size: json["size"] ?? "",
-      // facing: json["facing"],
-      // age: json["age"],
-      // totalFloors: json["total_floors"],
-      // floor: json["floor"],
       expectedRent: json["expected_rent"] ?? "",
-      // expectedDeposit: json["expected_deposit"],
-      // maintenance: json["maintenance"],
-      // community: json["community"],
-      // availability: json["availability"],
-      // furnishing: json["furnishing"],
-      // tenantsType: json["tenants_type"],
       isActive: json["is_active"],
       isFavorite: json["is_favorite"],
-      // createdAt: DateTime.tryParse(json["created_at"] ?? ""),
-      // updatedAt: DateTime.tryParse(json["updated_at"] ?? ""),
       media: json["media"] == null
           ? []
           : List<Media>.from(json["media"]!.map((x) => Media.fromJson(x))),
@@ -556,8 +559,10 @@ class Media {
 
   final int? id;
   final int? propertyId;
+
   // final dynamic fileName;
   final String? filePath;
+
   // final DateTime? createdAt;
   // final DateTime? updatedAt;
 

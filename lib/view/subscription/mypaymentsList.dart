@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -61,8 +59,7 @@ class _MyPaymentsState extends State<MyPayments>
         _getPaymentList(type: "rating");
       } else if (_tabController.index == 2) {
         _getPaymentList(type: "add-on");
-      }
-      else{
+      } else {
         _getPaymentList(type: "pg-payment");
       }
     }
@@ -99,67 +96,72 @@ class _MyPaymentsState extends State<MyPayments>
     });
   }
 
-
   void _showFilterMenu(BuildContext context) {
-  showDialog(
-    context: context,
-    barrierDismissible: true,
-    builder: (BuildContext context) {
-      return Align(
-        alignment: Alignment.topRight,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 100, right: 10), // Adjust as needed
-          child: Material(
-            borderRadius: BorderRadius.circular(7),
-            child: Container(
-              width: 140,
-              height: 150,
-              decoration: BoxDecoration(
-                color: Color(0XFFEEF1FF),
-                borderRadius: BorderRadius.circular(7),
-              ),
-              child: StatefulBuilder(
-                builder: (BuildContext context, StateSetter setModalState) {
-                  final List<String> filterOptions = ["All", "Paid", "Failed"];
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: filterOptions.map((status) {
-                      return Container(
-                        height: 50,
-                        child: CheckboxListTile(
-                          //checkboxScaleFactor: 0.15,
-                          activeColor: AppColors.secondary_color.withOpacity(0.5),
-                          title: Text(
-                            status,
-                            style: GoogleFonts.nunito(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 16,
-                              color: Colors.black,
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return Align(
+          alignment: Alignment.topRight,
+          child: Padding(
+            padding:
+                const EdgeInsets.only(top: 100, right: 10), // Adjust as needed
+            child: Material(
+              borderRadius: BorderRadius.circular(7),
+              child: Container(
+                width: 140,
+                height: 150,
+                decoration: BoxDecoration(
+                  color: const Color(0XFFEEF1FF),
+                  borderRadius: BorderRadius.circular(7),
+                ),
+                child: StatefulBuilder(
+                  builder: (BuildContext context, StateSetter setModalState) {
+                    final List<String> filterOptions = [
+                      "All",
+                      "Paid",
+                      "Failed"
+                    ];
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: filterOptions.map((status) {
+                        return Container(
+                          height: 50,
+                          child: CheckboxListTile(
+                            //checkboxScaleFactor: 0.15,
+                            activeColor:
+                                AppColors.secondary_color.withOpacity(0.5),
+                            title: Text(
+                              status,
+                              style: GoogleFonts.nunito(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 16,
+                                color: Colors.black,
+                              ),
                             ),
+                            value: selectedFilter == status,
+                            onChanged: (bool? selected) {
+                              Navigator.pop(context); // Close the dialog
+                              _filterPayments(status); // Apply filter
+                            },
+                            controlAffinity: ListTileControlAffinity.leading,
+                            contentPadding: const EdgeInsets.all(
+                                10), // Reduced horizontal padding
+                            dense: true, // Makes the tile vertically compact
+                            visualDensity: VisualDensity.compact,
                           ),
-                          value: selectedFilter == status,
-                          onChanged: (bool? selected) {
-                            Navigator.pop(context); // Close the dialog
-                            _filterPayments(status); // Apply filter
-                          },
-                          controlAffinity: ListTileControlAffinity.leading,
-                         contentPadding: EdgeInsets.all(10), // Reduced horizontal padding
-                          dense: true, // Makes the tile vertically compact
-                          visualDensity: VisualDensity.compact,
-                        ),
-                      );
-                    }).toList(),
-                  );
-                },
+                        );
+                      }).toList(),
+                    );
+                  },
+                ),
               ),
             ),
           ),
-        ),
-      );
-    },
-  );
-}
-
+        );
+      },
+    );
+  }
 
   @override
   void dispose() {
@@ -188,7 +190,7 @@ class _MyPaymentsState extends State<MyPayments>
                       fontSize: 20, fontWeight: FontWeight.w600),
                 ),
                 IconButton(
-                  icon: Icon(Icons.filter_list, color: Colors.black),
+                  icon: const Icon(Icons.filter_list, color: Colors.black),
                   onPressed: () => _showFilterMenu(context),
                 )
               ],
@@ -202,7 +204,7 @@ class _MyPaymentsState extends State<MyPayments>
               labelColor: Colors.black,
               unselectedLabelColor: Colors.grey,
               indicatorColor: Colors.blue,
-              tabs: [
+              tabs: const [
                 Tab(text: 'Subscription'),
                 Tab(text: 'Rating'),
                 Tab(text: 'Add-on'),
@@ -225,7 +227,7 @@ class _MyPaymentsState extends State<MyPayments>
                       _buildPaymentListContent(),
 
                       _buildPaymentListContent(),
-                       _buildPaymentListContent(),
+                      _buildPaymentListContent(),
                     ],
                   ),
           ),
@@ -239,12 +241,12 @@ class _MyPaymentsState extends State<MyPayments>
       padding: const EdgeInsets.symmetric(vertical: 20),
       child: Column(
         children: [
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Image.asset(
             'assets/logo/No_Verification_Found_Image_app.png',
             height: 200,
           ),
-          SizedBox(height: 30),
+          const SizedBox(height: 30),
           Center(
             child: Text(
               "No payments made yet.",
@@ -275,9 +277,9 @@ class _MyPaymentsState extends State<MyPayments>
             width: MediaQuery.of(context).size.width * 0.3,
             //color: Colors.amber,
             child: Text(value,
-            overflow: TextOverflow.ellipsis,
-            textAlign: TextAlign.right,
-            maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.right,
+                maxLines: 2,
                 style: GoogleFonts.nunito(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -332,7 +334,7 @@ class _MyPaymentsState extends State<MyPayments>
               : ListView.builder(
                   key: key,
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount: filteredList.length,
                   itemBuilder: (BuildContext context, int index) {
                     // ... keep your existing item builder code ...
@@ -354,14 +356,14 @@ class _MyPaymentsState extends State<MyPayments>
                               paymentDetail: filteredList[index],
                             ),
                             transition: Transition.rightToLeft,
-                            duration: Duration(milliseconds: 500),
+                            duration: const Duration(milliseconds: 500),
                           );
                         },
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Color(0XFFF4F6FF),
+                            color: const Color(0XFFF4F6FF),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -400,14 +402,14 @@ class _MyPaymentsState extends State<MyPayments>
                                                     .verificationName ??
                                                 '',
                                           )
-                                        : SizedBox.shrink(),
+                                        : const SizedBox.shrink(),
                                     filteredList[index]
                                                 .verificationName
                                                 .isNotEmpty &&
                                             filteredList[index]
                                                 .postName
                                                 .isNotEmpty
-                                        ? SizedBox.shrink()
+                                        ? const SizedBox.shrink()
                                         : _buildPaymentItem(
                                             "Plan", filteredList[index].name),
                                     _buildPaymentItem("Price",
@@ -430,7 +432,7 @@ class _MyPaymentsState extends State<MyPayments>
                           ),
                         ),
                       );
-                    } else  if (_currentTabIndex == 3 ) {
+                    } else if (_currentTabIndex == 3) {
                       return InkWell(
                         onTap: () {
                           Get.to(
@@ -438,43 +440,44 @@ class _MyPaymentsState extends State<MyPayments>
                               paymentDetail: filteredList[index],
                             ),
                             transition: Transition.rightToLeft,
-                            duration: Duration(milliseconds: 500),
+                            duration: const Duration(milliseconds: 500),
                           );
                         },
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Color(0XFFF4F6FF),
+                            color: const Color(0XFFF4F6FF),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
                             children: [
                               ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Container(
-                      width: 100,
-                      height: 110,
-                      decoration: BoxDecoration(),
-                      child: CachedNetworkImage(
-                        imageUrl: filteredList[index].propertyImage,
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) =>
-                            CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Image.asset(
-                          "assets/bottommenu/noproperty_image.png",
-                          fit: BoxFit.fill,
-                        ),
-                      ),
-                    ),
-                  ),
+                                borderRadius: BorderRadius.circular(8),
+                                child: Container(
+                                  width: 100,
+                                  height: 110,
+                                  decoration: const BoxDecoration(),
+                                  child: CachedNetworkImage(
+                                    imageUrl: filteredList[index].propertyImage,
+                                    fit: BoxFit.cover,
+                                    placeholder: (context, url) =>
+                                        const CircularProgressIndicator(),
+                                    errorWidget: (context, url, error) =>
+                                        Image.asset(
+                                      "assets/bottommenu/noproperty_image.png",
+                                      fit: BoxFit.fill,
+                                    ),
+                                  ),
+                                ),
+                              ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                 _buildPaymentItem(
-                                            "Property Name", filteredList[index].propertyName),
+                                    _buildPaymentItem("Property Name",
+                                        filteredList[index].propertyName),
                                     _buildPaymentItem("Price",
                                         "₹ ${filteredList[index].price}"),
                                     if (filteredList[index]
@@ -495,8 +498,7 @@ class _MyPaymentsState extends State<MyPayments>
                           ),
                         ),
                       );
-                    }
-                    else {
+                    } else {
                       return InkWell(
                         onTap: () {
                           Get.to(
@@ -504,14 +506,14 @@ class _MyPaymentsState extends State<MyPayments>
                               paymentDetail: filteredList[index],
                             ),
                             transition: Transition.rightToLeft,
-                            duration: Duration(milliseconds: 500),
+                            duration: const Duration(milliseconds: 500),
                           );
                         },
                         child: Container(
                           margin: const EdgeInsets.only(bottom: 10),
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: Color(0XFFF4F6FF),
+                            color: const Color(0XFFF4F6FF),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Row(
@@ -520,11 +522,10 @@ class _MyPaymentsState extends State<MyPayments>
                                 borderRadius: BorderRadius.circular(5),
                                 child: Container(
                                     color: Colors.grey,
-                                   width: 100,
-                      height: 110,
-                                    child: Icon(Icons.star_border_rounded,
-                                    size: 80,
-                                        color: Colors.amber)),
+                                    width: 100,
+                                    height: 110,
+                                    child: const Icon(Icons.star_border_rounded,
+                                        size: 80, color: Colors.amber)),
                               ),
                               const SizedBox(width: 10),
                               Expanded(

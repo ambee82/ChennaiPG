@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 // import 'package:google_sign_in/google_sign_in.dart';
 import 'package:logger/logger.dart';
+
 //
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,8 +21,8 @@ import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/viewmodal/login_view_modal.dart';
+import 'package:who_we/widgets/custom_image.dart';
 import 'package:who_we/widgets/gifController.dart';
-import 'package:who_we/widgets/loginGifController.dart';
 
 import '../../utils/updatedToastUtils.dart';
 import '../bottom_modals/switchTenantorOwner.dart';
@@ -55,7 +57,6 @@ class LoginForm extends StatefulWidget {
 class _LoginFormState extends State<LoginForm> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn(
-    // clientId: "370743326679-0i8t7v9trofsvd7vji44lpl04frcg35r.apps.googleusercontent.com",
     scopes: <String>[
       'email',
       'https://www.googleapis.com/auth/contacts.readonly',
@@ -63,7 +64,6 @@ class _LoginFormState extends State<LoginForm> {
   );
 
   String? validatePhoneNumber(String? value) {
-    // Define the regular expression for phone number validation
     final phoneRegExp = RegExp(r'^\+?1?\d{9,15}$');
     if (value == null || value.isEmpty) {
       return 'Please enter a phone number';
@@ -103,7 +103,7 @@ class _LoginFormState extends State<LoginForm> {
       final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
       if (googleUser == null) {
         setState(() => isGLoading = false);
-        return null; // User canceled the sign-in
+        return null;
       }
 
       final GoogleSignInAuthentication googleAuth =
@@ -134,88 +134,10 @@ class _LoginFormState extends State<LoginForm> {
     }
   }
 
-  // Future<User?> _signInWithGoogle() async {
-  //   setState(() {
-  //     isGLoading = true;
-  //   });
-  //   try {
-  //     final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
-  //     final GoogleSignInAuthentication googleAuth =
-  //         await googleUser!.authentication;
-
-  //     final AuthCredential credential = GoogleAuthProvider.credential(
-  //       accessToken: googleAuth.accessToken,
-  //       idToken: googleAuth.idToken,
-  //     );
-
-  //     final UserCredential userCredential =
-  //         await _auth.signInWithCredential(credential);
-  //     final User? user = userCredential.user;
-
-  //     if (user != null) {
-  //       print('Successfully signed in with Google: ${user.uid}');
-
-  //       String? token = await user.getIdToken();
-  //       print('Firebase User Token: $token');
-
-  //       SharedPreferences prefs = await SharedPreferences.getInstance();
-
-  //       // await prefs.setString('user_details', jsonEncode(user));
-
-  //       // await prefs.setBool('isLoggedIn', true);
-
-  //       await prefs.setBool('signedin_with_google', true);
-
-  //       // Save the token securely
-  //       await prefs.setString('user_token', token!);
-
-  //       print("google token $token");
-
-  //       // showModalBottomSheet(
-  //       //     isDismissible: false,
-  //       //     enableDrag: false,
-  //       //     context: context,
-  //       //     backgroundColor: Colors.transparent,
-  //       //     builder: (context) {
-  //       //       return CustomDialogBox(
-  //       //           title1: 'Logged in',
-  //       //           title2: 'successfully !',
-  //       //           subtitle: 'subtitle',
-  //       //           btnName: 'Ok',
-  //       //           onTap: () {
-  //       //             Navigator.pop(context);
-  //       //             _switchTenantOrOwner(false);
-  //       //           },
-  //       //           icon: Icon(
-  //       //             Icons.check,
-  //       //             color: Colors.white,
-  //       //           ),
-  //       //           color: Colors.green,
-  //       //           singleBtn: true);
-  //       //     });
-  //     }
-  //     return user;
-  //   } catch (e) {
-  //     print('Failed to sign in with Google: $e');
-
-  //     // Get.snackbar('Error', 'Failed to sign in with Google: $e');
-  //   }
-  //   return null;
-  // }
-
   void getData() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-
     widget.textEditingController.text =
         await prefs.getString("rememberUserNo") ?? "";
-    // setState(() {
-    //   if (widget.textEditingController.text.isNotEmpty) {
-    //     print("getting string===>${widget.textEditingController.text}");
-    //     isChecked = true;
-    //   } else {
-    //     isChecked = false;
-    //   }
-    // });
   }
 
   @override
@@ -239,107 +161,83 @@ class _LoginFormState extends State<LoginForm> {
                 width: width * 0.9,
                 height: height * 0.63,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
+                  gradient: const LinearGradient(
                       colors: [Colors.white, Color(0XFFE9EEFF)],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border(
-                    top: BorderSide(color: Color(0XFF91A9FF), width: 2),
-                    right: BorderSide(color: Color(0XFF91A9FF), width: 1.5),
-                    left: BorderSide(color: Color(0XFF91A9FF), width: 1.5),
+                  border: const Border(
+                    top: BorderSide(
+                        color: AppColors.app_primary_color, width: 2),
+                    right: BorderSide(
+                        color: AppColors.app_primary_color, width: 1.5),
+                    left: BorderSide(
+                        color: AppColors.app_primary_color, width: 1.5),
                   ),
                 ),
                 child: Stack(
                   children: [
-                      Positioned(
+                    Positioned(
                         bottom: 0,
                         child: SvgPicture.asset('assets/login_bg1.svg')),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        SizedBox(
+                        const SizedBox(
                           height: 10,
                         ),
-                        LogoGif(),
-                        SizedBox(
+                        const Center(child: CustomImage()),
+                        const SizedBox(
                           height: 20,
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 40),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 15),
                           child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              Container(
-                                // height: height  * 0.06,
-                                width: width * 0.3,
-                                padding: EdgeInsets.symmetric(vertical: 6),
-
-                                decoration: BoxDecoration(
-                                    color: AppColors.secondary_color,
-                                    borderRadius: BorderRadius.circular(4)),
-                                child: Center(
-                                  child: Text(
-                                    "Login",
-                                    style: AppTextStyles.loginTitle,
-                                  ),
-                                ),
+                              Text(
+                                "Welcome back!",
+                                style: TextStyle(
+                                    fontSize: 22,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppColors.app_primary_color),
                               ),
-                              InkWell(
-                                onTap: () {
-                                  widget.onRegisterTab();
-                                },
-                                child: Container(
-                                  // height: height  * 0.06,
-                                  width: width * 0.3,
-                                  padding: EdgeInsets.symmetric(vertical: 6),
-
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(4),
-                                      border: Border.all(
-                                        color: AppColors.secondary_color,
-                                      )),
-                                  child: Center(
-                                    child: Text("Sign up",
-                                        style: GoogleFonts.nunito(
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.w400,
-                                          color: AppColors.secondary_color,
-                                        )),
-                                  ),
-                                ),
-                              )
+                              SizedBox(width: 8),
+                              Text(
+                                "Login to continue",
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
+                                    fontWeight: FontWeight.w500),
+                              ),
                             ],
                           ),
                         ),
-                        SizedBox(
-                          height: 15,
+                        const SizedBox(
+                          height: 20,
                         ),
                         Padding(
                           padding: const EdgeInsets.only(left: 20),
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: Text(
-                              "Enter Phone Number / Email ID",
+                              "Phone Number",
                               style: AppTextStyles.inputForm,
                             ),
                           ),
                         ),
-                        SizedBox(
-                          height: 15,
+                        const SizedBox(
+                          height: 8,
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 20),
                           child: MyNewTextField(
-                            isMobile: false,
-                            placeholder: "Enter here...",
+                            isMobile: true,
+                            placeholder: "Enter phone number...",
                             textEditingController: widget.textEditingController,
                             doNotAllowSpecialChars: false,
-                            // validator: Validators.phoneValidator,
-                            // maxLength: 10,
-                            texttype: TextInputType.emailAddress,
+                            texttype: TextInputType.phone,
                             showSurfix: false,
                             logintype: TextInputType.number,
                           ),
@@ -352,12 +250,11 @@ class _LoginFormState extends State<LoginForm> {
                             children: [
                               Checkbox(
                                 value: isChecked,
-                                // checkColor: Colors.white,
-                                activeColor: AppColors.secondary_color,
+                                activeColor: AppColors.app_primary_color,
                                 side: WidgetStateBorderSide.resolveWith(
                                   (Set<WidgetState> states) {
                                     if (states.contains(WidgetState.selected)) {
-                                      return BorderSide(
+                                      return const BorderSide(
                                           color: AppColors.secondary_color);
                                     }
                                     return BorderSide(
@@ -376,101 +273,23 @@ class _LoginFormState extends State<LoginForm> {
                                   });
                                 },
                               ),
-                              SizedBox(width: 0),
+                              const SizedBox(width: 0),
                               Text(
                                 "Remember me",
-                                style: AppTextStyles.remberMeText,
+                                style: AppTextStyles.remberMeText.copyWith(
+                                    color: AppColors.app_primary_color),
                               ),
                             ],
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 2,
                         ),
-                        Padding(
+                        const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 20),
                           child: Divider(),
                         ),
-                        SizedBox(
-                          height: 10,
-                        ),
-
-                        // SizedBox(
-                        //   height: 15,
-                        // ),
-                        Text("Login with", style: AppTextStyles.loginWith),
-                        SizedBox(
-                          height: 10,
-                        ),
-                        GestureDetector(
-                          onTap: () async {
-                            var googleResponse = await _signInWithGoogle();
-                            var response = await WebService.googleSignin(
-                                displayName: googleResponse!.displayName!,
-                                email: googleResponse.email!,
-                                photoUrl: googleResponse.photoURL!);
-                            if (response != null) {
-                              setState(() {
-                                isGLoading = false;
-                              });
-                              showModalBottomSheet(
-                                  backgroundColor: Colors.transparent,
-                                  isDismissible: false,
-                                  enableDrag: false,
-                                  context: context,
-                                  builder: (context) {
-                                    return CustomDialogBox(
-                                       isRegister: false,
-                                        title1: response is GoogleUserModal
-                                            ? "Registered"
-                                            : 'Logged In',
-                                        title2: 'successfully !',
-                                        subtitle: 'subtitle',
-                                        btnName: 'Ok',
-                                        onTap: () {
-                                          // if(response.data.userdetails.)
-                                          Navigator.pop(context);
-                                          if (response is GoogleUserModal) {
-                                            _switchTenantOrOwner(true, true, {
-                                              "email": googleResponse.email!,
-                                              "first_name": response
-                                                  .data!.userdetails!.firstName,
-                                              "last_name": response
-                                                  .data!.userdetails!.firstName,
-                                              "photo_url": response.data!
-                                                  .userdetails!.profileImages,
-                                              "user_id": response
-                                                  .data!.userdetails!.userId
-                                            });
-                                          } else {
-                                            _switchTenantOrOwner(
-                                                false, false, {});
-                                          }
-                                        },
-                                        icon: Icon(
-                                          Icons.check,
-                                          color: Colors.white,
-                                        ),
-                                        color: Colors.green,
-                                        singleBtn: true);
-                                  });
-                            }
-                            setState(() {
-                              isGLoading = false;
-                            });
-                            Logger().d("googleResponse==>${response}");
-                          },
-                          child: const SizedBox(
-                            height: 36,
-                            child: Center(
-                              child: Image(
-                                image:
-                                    AssetImage("assets/icons/google_icon.png"),
-                              ),
-                            ),
-                          ),
-                        ),
-                        SizedBox(
+                        const SizedBox(
                           height: 10,
                         ),
                         Padding(
@@ -481,28 +300,29 @@ class _LoginFormState extends State<LoginForm> {
                               text: TextSpan(
                                 text: 'By continuing, you agree to our ',
                                 style: GoogleFonts.nunito(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: Colors.black,
-                                  ),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: Colors.black,
+                                ),
                                 children: [
                                   TextSpan(
                                     text: 'Terms and Conditions',
                                     style: GoogleFonts.nunito(
                                       fontSize: 13.0,
-                                      color: Color(0XFF3659D7),
+                                      color: AppColors.app_primary_color,
                                       decoration: TextDecoration.underline,
                                     ),
                                     recognizer: TapGestureRecognizer()
                                       ..onTap = () {
                                         Get.to(
-                                          WebViewLoader(
-                                            loadUrl: "${widget.termsUrl}",
+                                          const WebViewLoader(
+                                            loadUrl: "https://insakal.com/hoveeRent/api/public/api/terms",
                                             isBottomMenu: false,
                                           ),
-                                          transition: Transition
-                                              .rightToLeft, // Choose from various transition options
-                                          duration: Duration(milliseconds: 500),
+                                          transition: Transition.rightToLeft,
+                                          // Choose from various transition options
+                                          duration:
+                                              const Duration(milliseconds: 500),
                                         );
                                       },
                                   ),
@@ -511,19 +331,16 @@ class _LoginFormState extends State<LoginForm> {
                             ),
                           ),
                         ),
-
-                        SizedBox(
+                        const SizedBox(
                           height: 30,
                         )
                       ],
                     ),
-                  
                   ],
                 ),
               ),
             ),
             Positioned(
-              // bottom: 0,
               left: width * 0.26,
               bottom: 55,
               child: InkWell(
@@ -533,6 +350,7 @@ class _LoginFormState extends State<LoginForm> {
                     setState(() {
                       _isLoading = true;
                     });
+                    await Future.delayed(const Duration(seconds: 1));
                     await widget.onLogin();
                     setState(() {
                       _isLoading = false;
@@ -540,10 +358,10 @@ class _LoginFormState extends State<LoginForm> {
                   } else {
                     if (widget.textEditingController.text.isEmpty) {
                       SnackBarUtils.showErrorSnackBar(
-                          context, "Please enter the phone no / email ID");
+                          context, "Please enter the phone no");
                     } else {
                       SnackBarUtils.showErrorSnackBar(
-                          context, 'Invalid Phone number or Email ID');
+                          context, 'Invalid Phone number');
                     }
                   }
                 },
@@ -552,25 +370,31 @@ class _LoginFormState extends State<LoginForm> {
                   child: Container(
                     height: 53,
                     width: 130,
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
                     decoration: BoxDecoration(
                         borderRadius:
                             const BorderRadius.all(Radius.circular(8)),
-                        color: const Color(0XFFFF9E14),
-                        border:
-                            Border.all(color: Color(0XFFFF9E14), width: 2.0),
+                        color: AppColors.app_primary_color,
+                        border: Border.all(
+                            color: AppColors.app_primary_color, width: 2.0),
                         boxShadow: [
                           BoxShadow(
                               color: Colors.black.withOpacity(0.3),
                               blurRadius: 1)
                         ]),
                     child: Center(
-                      child: Text('Continue',
-                          style: GoogleFonts.nunito(
-                            fontSize: 18,
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                          )),
+                      child: _isLoading
+                          ? const CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            )
+                          : Text('Continue',
+                              style: GoogleFonts.nunito(
+                                fontSize: 18,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w700,
+                              )),
                     ),
                   ),
                 ),
@@ -582,14 +406,13 @@ class _LoginFormState extends State<LoginForm> {
               child: InkWell(
                 onTap: () {
                   Get.to(
-                    NewDashBoard(
+                    const NewDashBoard(
                       isOwner: false,
                       isTenant: false,
                       isRegistered: false,
                     ),
-                    transition: Transition
-                        .rightToLeft, // Choose from various transition options
-                    duration: Duration(milliseconds: 500),
+                    transition: Transition.rightToLeft,
+                    duration: const Duration(milliseconds: 500),
                   );
                 },
                 child: Align(
@@ -600,7 +423,7 @@ class _LoginFormState extends State<LoginForm> {
                         style: GoogleFonts.nunito(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
-                          color: Color(0XFFA9A9A9),
+                          color: const Color(0XFFA9A9A9),
                           decoration: TextDecoration.underline,
                           // height: 1.7,
                         )),
