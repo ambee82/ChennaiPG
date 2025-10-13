@@ -3,26 +3,29 @@ import 'dart:convert';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/appconfigModal.dart';
+import 'package:who_we/service/notificationservice.dart';
 import 'package:who_we/service/webservice.dart';
 import 'package:who_we/view/authServiceScreen.dart';
 import 'package:who_we/view/onboarding_screen.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
+import 'package:who_we/view/pg/state_management/pg_list_state.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import 'package:who_we/widgets/gifController.dart';
 
-class Spalsh extends StatefulWidget {
+class Spalsh extends ConsumerStatefulWidget {
   const Spalsh({Key? key}) : super(key: key);
 
   @override
-  State<Spalsh> createState() => _SpalshState();
+  ConsumerState<Spalsh> createState() => _SpalshState();
 }
 
-class _SpalshState extends State<Spalsh> {
+class _SpalshState extends ConsumerState<Spalsh> {
   bool _isLoading = true;
   double _progressValue = 0.0;
   final Duration _loadingDuration =
@@ -35,20 +38,20 @@ class _SpalshState extends State<Spalsh> {
   @override
   void initState() {
     super.initState();
-    FirebaseMessaging.instance.getToken().then((token) {
-      print("FCM Token: $token");
-      storeFcm(token.toString());
-    });
-
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print("Received a foreground message: ${message.data.toString()}");
-      // Handle the message and display a notification or update UI accordingly
-    });
-
-    FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
-      print("Message clicked!");
-      // Handle the message and navigate to specific screen if necessary
-    });
+    // FirebaseMessaging.instance.getToken().then((token) {
+    //   print("FCM Token: $token");
+    //   storeFcm(token.toString());
+    // });
+    //
+    // FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    //   print("Received a foreground message: ${message.data.toString()}");
+    //   fetchNotifications();
+    // });
+    //
+    // FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
+    //   print("Message clicked!");
+    //   fetchNotifications();
+    // });
     startLoading();
     print('init ended');
     Future.delayed(const Duration(seconds: 3), () {

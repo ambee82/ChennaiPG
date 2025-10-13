@@ -226,7 +226,7 @@ class PgDetailsContainerHome extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '/month',
+                          '/Month',
                           style: GoogleFonts.nunito(
                             fontSize: 14,
                             fontWeight: FontWeight.w300,

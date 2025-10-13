@@ -20,23 +20,22 @@ class FavouritesIcon extends ConsumerWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          IconButton(
-            iconSize: 30,
-            onPressed: () {
+          GestureDetector(
+            onTap: () {
               onTap();
             },
-            icon: Icon(
+            child: Icon(
               ref.watch(pgListProvider).favoriteProperties.isEmpty
                   ? Icons.favorite_outline_sharp
                   : Icons.favorite,
               color: AppColors.app_primary_color,
-              size: 35,
+              size: 30,
             ),
           ),
           if (ref.watch(pgListProvider).favoriteProperties.length > 0)
             Positioned(
-              right: 4,
-              top: 4,
+              right: 0,
+              top: -4,
               child: Container(
                 padding: const EdgeInsets.all(4),
                 decoration: const BoxDecoration(
@@ -44,8 +43,8 @@ class FavouritesIcon extends ConsumerWidget {
                   shape: BoxShape.circle,
                 ),
                 constraints: const BoxConstraints(
-                  minWidth: 18,
-                  minHeight: 18,
+                  minWidth: 15,
+                  minHeight: 15,
                 ),
                 child: Center(
                   child: Text(

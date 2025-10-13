@@ -34,7 +34,7 @@ class PropertyDetail {
   final String? isProof;
   final TenantType? tenantType;
   final Availability? availabilities;
-  final Location location;
+  final Location? location;
   final String disabled_person;
   final List<Media> media;
   final List<Image360> image360;
@@ -102,7 +102,7 @@ class PropertyDetail {
       // required this.furnish,
       this.tenantType,
       this.availabilities,
-      required this.location,
+      this.location,
       // required this.amenities,
       required this.media,
       required this.image360,
@@ -314,8 +314,6 @@ class PropertyDetail {
       facing: json['facing'] != null ? json['facing'] : '',
       age: json['age'] ?? 0,
       status: json['status'] ?? -1,
-      // totalFloors: json['total_floors'],
-      // floor: json['floor'],
       expectedRent: json['expected_rent'] != null ? json['expected_rent'] : '',
       expectedDeposit:
           json['expected_deposit'] != null ? json['expected_deposit'] : '',
@@ -325,7 +323,6 @@ class PropertyDetail {
       disabled_person: json['disabled_person'] == "true" ? "true" : "false",
       furnishing: json['furnishing'] != null ? json['furnishing'] : 0,
       tenantsType: json['tenants_type'] != null ? json['tenants_type'] : 0,
-      // isActive: json['is_active'] ?? 0,
       createdAt: json['created_at'] != null ? json['created_at'] : '',
       updatedAt: json['updated_at'] != null ? json['updated_at'] : '',
       isProof: json["id_proof"] ?? "",
@@ -351,8 +348,8 @@ class PropertyDetail {
       availabilities: json['availabilities'] != null
           ? Availability.fromJson(json['availabilities'])
           : null,
-      location: Location.fromJson(json['location']),
-      // amenities: List<Amenity>.from(json['amenities'].map((x) => Amenity.fromJson(x))),
+      location:
+          json['location'] != null ? Location.fromJson(json['location']) : null,
       media: List<Media>.from(json['media'].map((x) => Media.fromJson(x))),
       reviews:
           List<Review>.from(json['reviews'].map((x) => Review.fromJson(x))),

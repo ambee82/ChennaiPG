@@ -171,7 +171,7 @@ class _VerifyPersonalModalState extends State<VerifyPersonalModal> {
                     ),
                     Center(
                       child:
-                          Text("Enquiry form", style: AppTextStyles.inputForm1),
+                          Text("Enquiry Form", style: AppTextStyles.inputForm1),
                     ),
                     Flexible(
                       // flex: 1,

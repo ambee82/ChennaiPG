@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/utils/app_theme.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class NewPreviewField extends StatefulWidget {
   const NewPreviewField({super.key, required this.title, required this.value});
@@ -33,7 +35,9 @@ class _NewPreviewFieldState extends State<NewPreviewField> {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(7),
             color: Colors.white,
-            border: Border.all(color: const Color(0XFFC7D5FF), width: 1.5),
+            border: Border.all(
+                color: AppColors.app_primary_color.withOpacity(0.5),
+                width: 1.5),
           ),
           child: Text(
             widget.value,
@@ -95,7 +99,7 @@ class TenancyCustomTextField extends StatelessWidget {
           keyboardType: keyboardType,
           readOnly: readOnly,
           onTap: onTap,
-          inputFormatters: inputFormatters,
+          inputFormatters: [...?inputFormatters, NoLeadingSpaceFormatter()],
           decoration: InputDecoration(
             hintText: 'Enter your $label',
             contentPadding:

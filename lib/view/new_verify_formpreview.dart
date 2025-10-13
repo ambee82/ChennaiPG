@@ -18,6 +18,7 @@ import 'package:who_we/utils/enrollmentForm.dart';
 import 'package:who_we/utils/new_preview_field.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/new_enrollment_preview.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class PreViewSheet extends StatefulWidget {
   // final Pending pendingValue;
@@ -89,593 +90,238 @@ class _PreViewSheetState extends State<PreViewSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      alignment: Alignment.bottomCenter,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
-          child: Stack(
-            children: [
-              Container(
-                height: MediaQuery.sizeOf(context).height * 0.8,
-                margin: EdgeInsets.only(
-                    top: MediaQuery.sizeOf(context).height * 0.05),
-                padding: const EdgeInsets.all(16),
-                decoration: const BoxDecoration(
-                  gradient: LinearGradient(
-                      colors: [Colors.white, Color(0XFFE9EEFF)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight),
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(8),
-                  ),
-                ),
-                child: ListView(
-                  // controller: scrollController,
-                  children: [
-                    Align(
-                      alignment: Alignment.topRight,
-                      child: CloseButton(
-                        onPressed: () {
-                          Navigator.pop(context);
-                          widget.onRefrence();
-                        },
-                      ),
-                    ),
-                    Center(
-                      child: Text(
-                        "Enquiry Form",
-                        style: GoogleFonts.nunito(
-                            fontSize: 20.px,
-                            fontWeight: FontWeight.w600,
-                            color: const Color(0XFF070059)),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Container(
-                      // decoration: BoxDecoration( color: AppColors.primary_color.withOpacity(0.5),
+    final maxHeight = MediaQuery.of(context).size.height * 0.8;
 
-                      // borderRadius: BorderRadius.circular(10)
-                      //  ),
-                      padding: const EdgeInsets.all(8),
-                      child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(8),
-                              child: Container(
-                                width: 90,
-                                height: 90,
-                                decoration: const BoxDecoration(),
-                                child: CachedNetworkImage(
-                                  imageUrl:
-                                      "${widget.varification.verification!.property!.media[0].filePath ?? ""}",
-                                  fit: BoxFit.cover,
-                                  placeholder: (context, url) =>
-                                      const CircularProgressIndicator(),
-                                  errorWidget: (context, url, error) =>
-                                      const Icon(Icons.error),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20),
+      child: Container(
+        margin: EdgeInsets.only(top: MediaQuery.sizeOf(context).height * 0.05),
+        padding: const EdgeInsets.all(16),
+        decoration: const BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.all(
+            Radius.circular(8),
+          ),
+        ),
+        // 👇 Added ConstrainedBox here
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: maxHeight,
+            minHeight: 100, // optional, prevents collapsing
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const SizedBox(width: 10),
+                  Text(
+                    "Enquiry Form",
+                    style: GoogleFonts.nunito(
+                      fontSize: 20.px,
+                      fontWeight: FontWeight.w600,
+                      color: const Color(0XFF070059),
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                      widget.onRefrence();
+                    },
+                    child: const Icon(Icons.close),
+                  )
+                ],
+              ),
+              const SizedBox(height: 15),
+              Container(
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Container(
+                        width: 70,
+                        height: 70,
+                        decoration: const BoxDecoration(),
+                        child: CachedNetworkImage(
+                          imageUrl:
+                              "${widget.varification.verification!.property!.media[0].filePath ?? ""}",
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) =>
+                              const CircularProgressIndicator(),
+                          errorWidget: (context, url, error) =>
+                              const Icon(Icons.error),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  "${widget.varification.verification!.property!.propertyName ?? ""}",
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: GoogleFonts.nunito(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 18.px,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            width: MediaQuery.of(context).size.width * 0.6,
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                "${widget.varification.verification!.property!.location!.city ?? ""}, ${widget.varification.verification!.property!.location!.state ?? ""}",
+                                style: GoogleFonts.nunito(
+                                  fontSize: 14.px,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black.withOpacity(0.5),
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 10),
-                            Expanded(
-                                child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      Text(
-                                        "${widget.varification.verification!.property!.propertyName ?? ""}",
-                                        maxLines: 2,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: GoogleFonts.nunito(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 18.px,
-                                          color: Colors.black,
-                                        ),
-                                      ),
-                                      //SizedBox(height: 4),
-                                      //   Text(
-                                      //    "(${widget.varification.verification!.property!.category ?? ""})",
-                                      //     style: GoogleFonts.nunito(
-                                      //   fontWeight: FontWeight.w600,
-                                      //   fontSize: 15.px,
-                                      //   color: Colors.grey
-
-                                      // )
-                                      //   ),
-                                    ],
-                                  ),
-
-                                  // Text(
-                                  //   widget.varification.verification!.property!.category == "PG" ? "${widget.varification.verification!.property!.roomCategory ?? ""}":
-                                  //   "${widget.varification.verification!.property!.size ?? ""}",
-                                  //   style: GoogleFonts.nunito(
-                                  //       fontSize: 14.px,
-                                  //       fontWeight: FontWeight.w600,
-                                  //       color: Colors.black.withOpacity(0.5)),
-                                  // ),
-                                  const SizedBox(height: 6),
-                                  Container(
-                                    width:
-                                        MediaQuery.of(context).size.width * 0.6,
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        // "${widget.varification.verification!.property!.location!.street ?? ""},${widget.varification.verification!.property!.location!.city ?? ""},${widget.varification.verification!.property!.location!.state ?? ""}",
-                                        "${widget.varification.verification!.property!.location!.city ?? ""}, ${widget.varification.verification!.property!.location!.state ?? ""}",
-                                        style: GoogleFonts.nunito(
-                                            fontSize: 14.px,
-                                            fontWeight: FontWeight.w600,
-                                            color:
-                                                Colors.black.withOpacity(0.5)),
-                                      ),
-                                    ),
-                                  ),
-                                ]))
-                          ]),
-                    ),
-                    const Divider(),
-                    NewPreviewField(
-                      title: 'Name',
-                      value: widget.varification.verification?.userName ?? '',
-                    ),
-                    NewPreviewField(
-                      title: 'Email ID',
-                      value: widget.varification.verification?.email ?? '',
-                    ),
-                    NewPreviewField(
-                      title: 'Phone Number',
-                      value: widget.varification.verification?.mobileNo ?? '',
-                    ),
-                    if (widget.tabIndex == 1)
-                      NewPreviewField(
-                        title: 'Occupant Type',
-                        value: widget.varification.verification!.occupantType!,
-                      ),
-                    if (widget.tabIndex == 3)
-                      NewPreviewField(
-                        title: 'Room Type',
-                        value: widget.varification.verification!.roomcategory!
-                            .join(", "),
-                      ),
-                    if (widget.tabIndex == 3)
-                      NewPreviewField(
-                        title: 'Gender',
-                        value: widget.varification.verification!.gender!,
-                      ),
-                    if (widget.tabIndex == 1)
-                      NewPreviewField(
-                        title: 'No Of Adults',
-                        value: widget
-                            .varification.verification!.noOfOccupantsAdults!
-                            .toString(),
-                      ),
-                    if (widget.tabIndex == 1 &&
-                        widget.varification.verification!.noOfOccupantsKids!
-                            .toString()
-                            .isNotEmpty &&
-                        widget.varification.verification!.noOfOccupantsKids !=
-                            null &&
-                        widget.varification.verification!.noOfOccupantsKids! >
-                            0)
-                      NewPreviewField(
-                        title: 'No.of Children',
-                        value: widget
-                            .varification.verification!.noOfOccupantsKids!
-                            .toString(),
-                      ),
-                    // if (widget.tabIndex == 1)
-                    //   NewPreviewField(
-                    //     title: 'Are there any individuals with disabilities?',
-                    //     value: widget.varification.verification!
-                    //                 .hasDisabledPerson! ==
-                    //             1
-                    //         ? " Yes"
-                    //         : "No",
-                    //   ),
-                    if (widget.tabIndex == 1)
-                      NewPreviewField(
-                        title: 'Food Preference',
-                        value: widget
-                            .varification.verification!.dietaryPreference!,
-                      ),
-                    if (widget.tabIndex == 1 &&
-                        widget.varification.verification!.typesOfVehicle
-                            .join(', ')
-                            .isNotEmpty)
-                      NewPreviewField(
-                        title: 'Vehicles Owned',
-                        value: widget.varification.verification!.typesOfVehicle
-                            .join(', '),
-                      ),
-                    if (widget.tabIndex == 2)
-                      NewPreviewField(
-                        title: 'Business Name',
-                        value:
-                            "${widget.varification.verification!.companyName}",
-                      ),
-                    if (widget.tabIndex == 2)
-                      NewPreviewField(
-                        title: 'Business Type',
-                        value:
-                            "${widget.varification.verification!.companyType}",
-                      ),
-                    if (widget.tabIndex == 2 &&
-                        widget.varification.verification!
-                            .officeRegistrationNumber.isNotEmpty)
-                      NewPreviewField(
-                        title: "Business Registration Number",
-                        value:
-                            "${widget.varification.verification!.officeRegistrationNumber}",
-                      ),
-                    NewPreviewField(
-                      title: 'Address',
-                      value: widget.varification.verification!.status == 1
-                          ? "${widget.varification.verification!.user!.address1 ?? ""}, ${widget.varification.verification!.user!.address2 ?? ""}, ${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}"
-                          : "${widget.varification.verification!.user!.address2 ?? ""},${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}",
-                    ),
-                    if (widget.varification.verification!.additionalInformation!
-                            .isNotEmpty &&
-                        widget.varification.verification!
-                                .additionalInformation !=
-                            null)
-                      NewPreviewField(
-                        title: 'Additional Info',
-                        value: widget
-                            .varification.verification!.additionalInformation!,
-                      ),
-                    const SizedBox(height: 5),
-                    // SvgPicture.asset('assets/login_bg1.svg'),
-                    // SizedBox(height: 10),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 1, vertical: 10),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (widget.varification.verification!.status == 0)
-                            Container(
-                              height: 60,
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () {
-                                        Navigator.pop(context);
-                                        widget.onAccept();
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal:
-                                                MediaQuery.sizeOf(context)
-                                                        .width *
-                                                    0.12,
-                                            vertical: 10),
-                                        decoration: BoxDecoration(
-                                          borderRadius: const BorderRadius.all(
-                                              Radius.circular(12)),
-                                          color: AppColors.app_primary_color,
-                                          border: Border.all(
-                                              color:
-                                                  AppColors.app_primary_color,
-                                              width: 1.5),
-                                        ),
-                                        child: Text(
-                                          'Accept',
-                                          style: GoogleFonts.nunito(
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 18.px,
-                                              color: Colors.white),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: InkWell(
-                                      onTap: () async {
-                                        Navigator.pop(context);
-
-                                        widget.onReject();
-                                      },
-                                      child: Container(
-                                        padding: EdgeInsets.symmetric(
-                                            horizontal:
-                                                MediaQuery.sizeOf(context)
-                                                        .width *
-                                                    0.12,
-                                            vertical: 10),
-                                        decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                const BorderRadius.all(
-                                                    Radius.circular(12)),
-                                            border: Border.all(
-                                                color: AppColors
-                                                    .app_primary_color)),
-                                        child: Text(
-                                          'Query',
-                                          style: GoogleFonts.nunito(
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 18.px,
-                                              color:
-                                                  AppColors.app_primary_color),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          // else if (!checkEnrolled(
-                          //         widget.varification.verification!
-                          //             .enrollmentList,
-                          //         widget.varification.verification!.id) &&
-                          //     widget.varification.verification!.status! == 1)
-                          //   InkWell(
-                          //     onTap: () async {
-                          //       _planType.clear();
-                          //       _startDate.clear();
-                          //       _endDate.clear();
-                          //       if (widget.next != null && widget.next!) {
-                          //         showModalBottomSheet(
-                          //             barrierColor:
-                          //                 Colors.black.withOpacity(0.8),
-                          //             // useRootNavigator: true,
-                          //             isDismissible: false,
-                          //             context: context,
-                          //             isScrollControlled: true,
-                          //             backgroundColor: Colors.transparent,
-                          //             shape: const RoundedRectangleBorder(
-                          //               borderRadius: BorderRadius.vertical(
-                          //                 top: Radius.circular(
-                          //                   0.0,
-                          //                 ),
-                          //               ), // Set border radius
-                          //             ),
-                          //             builder: (BuildContext context) {
-                          //               return EnrollmentForm(
-                          //                 next: widget.next,
-                          //                 startDateController: _startDate,
-                          //                 endDateController: _endDate,
-                          //                 planTypeController: _planType,
-                          //                 dateFormatter: _dateFormatter,
-                          //                 dateValidator: birthDateValidator,
-                          //                 onCheckboxChanged:
-                          //                     _handleCheckboxChanged,
-                          //                 onSubmit: () {
-                          //                   print(
-                          //                       "Status: ${widget.varification.verification!.status}");
-                          //                   print(
-                          //                       "Selected Room Category: ${widget.varification.verification!.property!.category}");
-                          //                   if (_startDate.text == "" ||
-                          //                       _endDate.text == "") {
-                          //                     SnackBarUtils.showErrorSnackBar(
-                          //                         context,
-                          //                         "Please fill the required fields");
-                          //                   } else if (widget.varification
-                          //                               .verification!.status ==
-                          //                           1 &&
-                          //                       _selectedRoomCategoryType
-                          //                           .text.isEmpty &&
-                          //                       widget
-                          //                               .varification
-                          //                               .verification!
-                          //                               .property!
-                          //                               .category ==
-                          //                           "PG") {
-                          //                     print(
-                          //                         "Showing SnackBar for empty room category");
-                          //                     SnackBarUtils.showErrorSnackBar(
-                          //                         context,
-                          //                         "Please choose the Room type");
-                          //                   } else {
-                          //                     postEnrollment(
-                          //                         context,
-                          //                         _startDate.text,
-                          //                         _endDate.text,
-                          //                         widget.varification
-                          //                             .verification!.id!,
-                          //                         1,
-                          //                         _selectedRoomCategoryType
-                          //                             .text,
-                          //                         widget
-                          //                             .varification
-                          //                             .verification!
-                          //                             .property!
-                          //                             .category!);
-                          //                   }
-                          //                 },
-                          //                 isChecked: _isChecked,
-                          //                 verificationId: widget
-                          //                     .varification.verificationId!,
-                          //                 profileImage: '',
-                          //                 profileName: '',
-                          //                 wowId: '',
-                          //                 ratings: 0.0,
-                          //                 userRated: '',
-                          //                 roomCategory: widget.varification
-                          //                         .verification!.roomcategory
-                          //                         ?.cast<String>() ??
-                          //                     [],
-                          //                 selectedRoomCategory:
-                          //                     _selectedRoomCategoryType,
-                          //                 propertyCategory: widget.varification
-                          //                     .verification!.property!.category,
-                          //                 resubmitCount: 0,
-                          //               );
-                          //             });
-                          //       } else {
-                          //         final parentContext =
-                          //             Navigator.of(context, rootNavigator: true)
-                          //                 .context;
-                          //         showAccountConfirmationDialog(
-                          //             context: parentContext,
-                          //             title: 'Choose Enrollment Method',
-                          //             content: "",
-                          //             onQrCodeSetup: () async {
-                          //               // Navigator.pop(context);
-                          //               _showQrCodeBottomSheet(
-                          //                 parentContext,
-                          //                 widget.propertyDetail!.qrImageList
-                          //                         .isNotEmpty
-                          //                     ? "${widget.propertyDetail!.qrImageList.first.qrImage}"
-                          //                     : "",
-                          //                 widget.propertyDetail!.propertyName,
-                          //               );
-                          //             },
-                          //             onAccountSetup: () async {
-                          //               showModalBottomSheet(
-                          //                   barrierColor:
-                          //                       Colors.black.withOpacity(0.8),
-                          //                   // useRootNavigator: true,
-                          //                   isDismissible: false,
-                          //                   context: context,
-                          //                   isScrollControlled: true,
-                          //                   backgroundColor: Colors.transparent,
-                          //                   shape: const RoundedRectangleBorder(
-                          //                     borderRadius:
-                          //                         BorderRadius.vertical(
-                          //                       top: Radius.circular(
-                          //                         0.0,
-                          //                       ),
-                          //                     ), // Set border radius
-                          //                   ),
-                          //                   builder: (BuildContext context) {
-                          //                     return EnrollmentForm(
-                          //                       next: widget.next,
-                          //                       startDateController: _startDate,
-                          //                       endDateController: _endDate,
-                          //                       planTypeController: _planType,
-                          //                       dateFormatter: _dateFormatter,
-                          //                       dateValidator:
-                          //                           birthDateValidator,
-                          //                       onCheckboxChanged:
-                          //                           _handleCheckboxChanged,
-                          //                       onSubmit: () {
-                          //                         print(
-                          //                             "Status: ${widget.varification.verification!.status}");
-                          //                         print(
-                          //                             "Selected Room Category: ${widget.varification.verification!.property!.category}");
-                          //                         if (_startDate.text == "" ||
-                          //                             _endDate.text == "") {
-                          //                           SnackBarUtils.showErrorSnackBar(
-                          //                               context,
-                          //                               "Please fill the required fields");
-                          //                         } else if (widget
-                          //                                     .varification
-                          //                                     .verification!
-                          //                                     .status ==
-                          //                                 1 &&
-                          //                             _selectedRoomCategoryType
-                          //                                 .text.isEmpty &&
-                          //                             widget
-                          //                                     .varification
-                          //                                     .verification!
-                          //                                     .property!
-                          //                                     .category ==
-                          //                                 "PG") {
-                          //                           print(
-                          //                               "Showing SnackBar for empty room category");
-                          //                           SnackBarUtils.showErrorSnackBar(
-                          //                               context,
-                          //                               "Please choose the Room type");
-                          //                         } else {
-                          //                           postEnrollment(
-                          //                               context,
-                          //                               _startDate.text,
-                          //                               _endDate.text,
-                          //                               widget.varification
-                          //                                   .verification!.id!,
-                          //                               1,
-                          //                               _selectedRoomCategoryType
-                          //                                   .text,
-                          //                               widget
-                          //                                   .varification
-                          //                                   .verification!
-                          //                                   .property!
-                          //                                   .category!);
-                          //                         }
-                          //                       },
-                          //                       isChecked: _isChecked,
-                          //                       verificationId: widget
-                          //                           .varification
-                          //                           .verificationId!,
-                          //                       profileImage: '',
-                          //                       profileName: '',
-                          //                       wowId: '',
-                          //                       ratings: 0.0,
-                          //                       userRated: '',
-                          //                       roomCategory: widget
-                          //                               .varification
-                          //                               .verification!
-                          //                               .roomcategory
-                          //                               ?.cast<String>() ??
-                          //                           [],
-                          //                       selectedRoomCategory:
-                          //                           _selectedRoomCategoryType,
-                          //                       propertyCategory: widget
-                          //                           .varification
-                          //                           .verification!
-                          //                           .property!
-                          //                           .category,
-                          //                       resubmitCount: 0,
-                          //                     );
-                          //                   });
-                          //             });
-                          //       }
-                          //     },
-                          //     child: Card(
-                          //       shadowColor: Colors.transparent,
-                          //       elevation: 10.0,
-                          //       child: Container(
-                          //         height: 53,
-                          //         width:
-                          //             MediaQuery.of(context).size.width * 0.5,
-                          //         padding: const EdgeInsets.all(10),
-                          //         decoration: BoxDecoration(
-                          //           borderRadius: const BorderRadius.all(
-                          //               Radius.circular(8)),
-                          //           color: const Color(0XFFFF9E14),
-                          //           border: Border.all(
-                          //               color: const Color(0XFFFF9E14),
-                          //               width: 2.0),
-                          //           //  boxShadow:  [
-                          //           // BoxShadow(
-                          //           //     color: Colors.black.withOpacity(0.3), blurRadius: 1)
-                          //           //  ]
-                          //         ),
-                          //         child: Center(
-                          //           child: Text(
-                          //               widget.next != null && widget.next!
-                          //                   ? "Next"
-                          //                   : "Enroll Now",
-                          //               style: GoogleFonts.nunito(
-                          //                 fontSize: 18,
-                          //                 color: Colors.white,
-                          //                 fontWeight: FontWeight.w700,
-                          //               )),
-                          //         ),
-                          //       ),
-                          //     ),
-                          //   ),
+                          ),
                         ],
                       ),
                     )
                   ],
                 ),
               ),
+              const Divider(),
+              NewPreviewField(
+                title: 'Name',
+                value: widget.varification.verification?.userName ?? '',
+              ),
+              NewPreviewField(
+                title: 'Email ID',
+                value: widget.varification.verification?.email ?? '',
+              ),
+              NewPreviewField(
+                title: 'Phone Number',
+                value: widget.varification.verification?.mobileNo ?? '',
+              ),
+              if (widget.tabIndex == 3)
+                NewPreviewField(
+                  title: 'Room Type',
+                  value: widget.varification.verification!.roomcategory!
+                      .join(", "),
+                ),
+              NewPreviewField(
+                title: 'Address',
+                value: widget.varification.verification!.status == 1
+                    ? "${widget.varification.verification!.user!.address1 ?? ""}, ${widget.varification.verification!.user!.address2 ?? ""}, ${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}"
+                    : "${widget.varification.verification!.user!.address2 ?? ""},${widget.varification.verification!.user!.city ?? ""}, ${widget.varification.verification!.user!.state ?? ""}",
+              ),
+              if (widget.varification.verification!.additionalInformation !=
+                      null &&
+                  widget.varification.verification!.additionalInformation!
+                      .isNotEmpty)
+                NewPreviewField(
+                  title: 'Additional Info',
+                  value:
+                      widget.varification.verification!.additionalInformation!,
+                ),
+              const SizedBox(height: 5),
+              Padding(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 1, vertical: 10),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.varification.verification!.status == 0)
+                      SizedBox(
+                        height: 60,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: () {
+                                  Navigator.pop(context);
+                                  widget.onAccept();
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal:
+                                        MediaQuery.sizeOf(context).width * 0.12,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(12)),
+                                    color: AppColors.app_primary_color,
+                                    border: Border.all(
+                                      color: AppColors.app_primary_color,
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'Accept',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 18.px,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: InkWell(
+                                onTap: () async {
+                                  Navigator.pop(context);
+                                  widget.onReject();
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal:
+                                        MediaQuery.sizeOf(context).width * 0.12,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: const BorderRadius.all(
+                                        Radius.circular(12)),
+                                    border: Border.all(
+                                        color: AppColors.app_primary_color),
+                                  ),
+                                  child: Text(
+                                    'Query',
+                                    textAlign: TextAlign.center,
+                                    style: GoogleFonts.nunito(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 18.px,
+                                      color: AppColors.app_primary_color,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
+                  ],
+                ),
+              )
             ],
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -785,6 +431,7 @@ class _PreViewSheetState extends State<PreViewSheet> {
           title: const Text("Enter query reason"),
           content: TextField(
             controller: controller,
+            inputFormatters: [NoLeadingSpaceFormatter()],
             decoration: const InputDecoration(hintText: "Enter reason here"),
           ),
           actions: <Widget>[

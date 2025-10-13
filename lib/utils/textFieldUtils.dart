@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:intl/intl.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 // ignore: must_be_immutable
 class CustomTextField extends StatefulWidget {
@@ -20,6 +21,7 @@ class CustomTextField extends StatefulWidget {
   final bool? isFull;
   final String? initialValue;
   final bool? isEdit;
+  final List<TextInputFormatter>? inputFormatters;
 
   CustomTextField({
     Key? key,
@@ -36,6 +38,7 @@ class CustomTextField extends StatefulWidget {
     this.isFull,
     this.initialValue,
     this.isEdit,
+    this.inputFormatters,
   }) : super(key: key);
 
   @override
@@ -128,7 +131,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
             keyboardType: widget.texttype,
             textInputAction: TextInputAction.done,
             // autofocus: true,
-            inputFormatters: _inputFormatters,
+            inputFormatters: [
+              ..._inputFormatters,
+              ...widget.inputFormatters ?? [],
+              NoLeadingSpaceFormatter()
+            ],
             decoration: InputDecoration(
               isCollapsed: false,
               filled: true,

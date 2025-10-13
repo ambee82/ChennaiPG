@@ -174,7 +174,13 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                                                   .propertyVerifications
                                                   .first
                                                   .status ==
-                                              3) &&
+                                              3 ||
+                                          state
+                                                  .propertyDetail!
+                                                  .propertyVerifications
+                                                  .first
+                                                  .status ==
+                                              2) &&
                                       widget.userType == 1)
                                     const SizedBox(height: 50),
                                 ],
@@ -194,7 +200,10 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                                   0 ||
                               state.propertyDetail!.propertyVerifications.first
                                       .status ==
-                                  3) &&
+                                  3 ||
+                              state.propertyDetail!.propertyVerifications.first
+                                      .status ==
+                                  2) &&
                           widget.userType == 1) ...[
                         _buildMessageRequest(state.propertyDetail!
                             .propertyVerifications.first.status),
@@ -285,13 +294,13 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                   onTap: () {
                     sharePgDetails(
                         state.propertyDetail?.propertyName ?? '',
-                        state.propertyDetail?.location.area ?? '',
-                        state.propertyDetail?.location.city ?? '',
+                        state.propertyDetail?.location?.area ?? '',
+                        state.propertyDetail?.location?.city ?? '',
                         state.propertyDetail?.roomCategory ?? [],
                         state.propertyDetail?.foodProvided ?? [],
                         state.propertyDetail?.foodCategory ?? '',
-                        state.propertyDetail?.location.latitude ?? '',
-                        state.propertyDetail?.location.longitude ?? '',
+                        state.propertyDetail?.location?.latitude ?? '',
+                        state.propertyDetail?.location?.longitude ?? '',
                         state.propertyDetail?.shareLink ?? '',
                         state.propertyDetail?.media.firstOrNull?.filePath ?? '',
                         state.propertyDetail?.overallRating ?? '0.0');
@@ -322,7 +331,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                               widget.propertyId,
                               state.propertyDetail?.propertyName ?? '',
                               state.propertyDetail?.shareLink ?? '',
-                              state.propertyDetail?.location.area ?? '',
+                              state.propertyDetail?.location?.area ?? '',
                               state.propertyDetail?.media.firstOrNull
                                       ?.filePath ??
                                   '',
@@ -479,7 +488,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                '${state.propertyDetail?.location.area ?? ''}, ${state.propertyDetail?.location.city ?? ''}',
+                '${state.propertyDetail?.location?.area ?? ''}, ${state.propertyDetail?.location?.city ?? ''}',
                 overflow: TextOverflow.ellipsis,
                 maxLines: 1,
                 style: TextStyle(
@@ -625,7 +634,8 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        if (amenities.isEmpty)
+        if (amenities.isEmpty) ...[
+          const SizedBox(height: 5),
           const Center(
             child: Text(
               'No amenities available',
@@ -634,8 +644,9 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                 color: Colors.grey,
               ),
             ),
-          )
-        else
+          ),
+          const SizedBox(height: 10),
+        ] else
           Column(
             children: amenities.expand((element) => element).map((amenity) {
               final name = amenity.name ?? '';
@@ -823,7 +834,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                                 : Icons.groups,
                         title: category,
                         price: price,
-                        period: "/month",
+                        period: "/Month",
                         deposit: deposit),
                   ),
                 );
@@ -846,10 +857,6 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
         .map((e) => e.trim())
         .where((e) => e.isNotEmpty)).toSet();
 
-    if (categories.isEmpty && foodProvided.isEmpty) {
-      return const SizedBox.shrink();
-    }
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -862,31 +869,44 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
           ),
         ),
         const SizedBox(height: 16),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: [
-              if (categories.contains('veg')) _buildChip('🥗 Veg'),
-              if (categories.contains('non-veg')) _buildChip('🍗 Non-Veg'),
-              if ((categories.contains('veg') ||
-                      categories.contains('non-veg')) &&
-                  foodProvided.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(right: 4),
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 8),
-                    height: 24,
-                    child: const VerticalDivider(
-                      color: Colors.grey,
-                      thickness: 1.5,
-                      width: 1,
+        if (categories.isEmpty && foodProvided.isEmpty) ...[
+          const SizedBox(height: 5),
+          const Center(
+            child: Text(
+              'No food options available',
+              style: TextStyle(
+                fontSize: 16,
+                color: Colors.grey,
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+        ] else
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                if (categories.contains('veg')) _buildChip('🥗 Veg'),
+                if (categories.contains('non-veg')) _buildChip('🍗 Non-Veg'),
+                if ((categories.contains('veg') ||
+                        categories.contains('non-veg')) &&
+                    foodProvided.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 4),
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 8),
+                      height: 24,
+                      child: const VerticalDivider(
+                        color: Colors.grey,
+                        thickness: 1.5,
+                        width: 1,
+                      ),
                     ),
                   ),
-                ),
-              ...foodProvided.map((food) => _buildChip(food)).toList(),
-            ],
+                ...foodProvided.map((food) => _buildChip(food)).toList(),
+              ],
+            ),
           ),
-        ),
         _buildDivider(),
       ],
     );
@@ -976,12 +996,13 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
       margin: const EdgeInsets.only(right: 8),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: AppColors.app_primary_color,
+        border: Border.all(color: AppColors.app_primary_color),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
         label,
-        style: const TextStyle(color: Colors.white, fontSize: 14),
+        style:
+            const TextStyle(color: AppColors.app_primary_color, fontSize: 14),
       ),
     );
   }
@@ -1016,7 +1037,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
           ))
         else
           SizedBox(
-            height: 80,
+            height: 90,
             child: ListView.builder(
               scrollDirection: Axis.horizontal,
               itemCount: reviews.length > 5 ? 6 : reviews.length,
@@ -1072,7 +1093,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                                                       ?.propertyName ??
                                                   "",
                                               pgAddress:
-                                                  '${state.propertyDetail?.location.area}, ${state.propertyDetail?.location.city}',
+                                                  '${state.propertyDetail?.location?.area}, ${state.propertyDetail?.location?.city}',
                                               pgImage: state
                                                       .propertyDetail
                                                       ?.media
@@ -1104,25 +1125,50 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                                           '${tenant.firstName} ${tenant.lastName}',
                                           style: AppTextStyles.rentLabel,
                                         ),
-                                        subtitle: Row(
-                                          children: List.generate(5, (i) {
-                                            if (i < review.rating.floor()) {
-                                              return const Icon(Icons.star,
-                                                  color: Colors.amber,
-                                                  size: 20);
-                                            } else if (i ==
-                                                    review.rating.floor() &&
-                                                review.rating % 1 >= 0.5) {
-                                              return const Icon(Icons.star_half,
-                                                  color: Colors.amber,
-                                                  size: 20);
-                                            } else {
-                                              return const Icon(
-                                                  Icons.star_border,
-                                                  color: Colors.amber,
-                                                  size: 20);
-                                            }
-                                          }),
+                                        subtitle: Column(
+                                          children: [
+                                            Row(
+                                              children: [
+                                                ...List.generate(5, (i) {
+                                                  if (i <
+                                                      review.rating.floor()) {
+                                                    return const Icon(
+                                                        Icons.star,
+                                                        color: Colors.amber,
+                                                        size: 20);
+                                                  } else if (i ==
+                                                          review.rating
+                                                              .floor() &&
+                                                      review.rating % 1 >=
+                                                          0.5) {
+                                                    return const Icon(
+                                                        Icons.star_half,
+                                                        color: Colors.amber,
+                                                        size: 20);
+                                                  } else {
+                                                    return const Icon(
+                                                        Icons.star_border,
+                                                        color: Colors.amber,
+                                                        size: 20);
+                                                  }
+                                                }),
+                                                const SizedBox(width: 8),
+                                                if (review.reviews.isNotEmpty)
+                                                  Expanded(
+                                                    child: Text(
+                                                      '| ${review.reviews}',
+                                                      maxLines: 1,
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                      style: TextStyle(
+                                                        fontSize: 14,
+                                                        color: Colors.grey[600],
+                                                      ),
+                                                    ),
+                                                  ),
+                                              ],
+                                            )
+                                          ],
                                         ),
                                       );
                                     },
@@ -1157,7 +1203,10 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
 
                 final review = reviews[index];
                 final tenant = review.tenant;
-
+                final fullName = '${tenant.firstName} ${tenant.lastName}';
+                final displayName = fullName.length > 14
+                    ? '${fullName.substring(0, 14)}...'
+                    : fullName;
                 return GestureDetector(
                   onTap: () {
                     Navigator.push(context,
@@ -1165,7 +1214,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                       return RatingsViewPage(
                         pgName: state.propertyDetail?.propertyName ?? "",
                         pgAddress:
-                            '${state.propertyDetail?.location.area}, ${state.propertyDetail?.location.city}',
+                            '${state.propertyDetail?.location?.area}, ${state.propertyDetail?.location?.city}',
                         pgImage:
                             state.propertyDetail?.media.firstOrNull?.filePath ??
                                 "",
@@ -1178,8 +1227,8 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                   },
                   child: Container(
                     margin: const EdgeInsets.only(right: 12),
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 12, horizontal: 16),
+                    padding: const EdgeInsets.only(
+                        top: 12, bottom: 12, right: 16, left: 6),
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey[300]!),
                       borderRadius: BorderRadius.circular(8),
@@ -1189,7 +1238,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(30),
+                          borderRadius: BorderRadius.circular(33),
                           child: CachedNetworkImage(
                             fit: BoxFit.cover,
                             imageUrl: "${tenant.profile_images}",
@@ -1197,7 +1246,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                             height: 60,
                             errorWidget: (context, url, error) =>
                                 const CircleAvatar(
-                              radius: 30,
+                              radius: 33,
                               backgroundImage:
                                   AssetImage('assets/no_profile.jpg'),
                             ),
@@ -1207,10 +1256,12 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              '${tenant.firstName} ${tenant.lastName}',
+                              displayName,
                               overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
                               style: AppTextStyles.rentLabel,
                             ),
                             const SizedBox(height: 4),
@@ -1230,6 +1281,20 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                                 }
                               }),
                             ),
+                            if (review.reviews.isNotEmpty) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                review.reviews.length > 20
+                                    ? '${review.reviews.substring(0, 20)}...'
+                                    : review.reviews,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.grey[600],
+                                ),
+                              ),
+                            ],
                           ],
                         ),
                       ],
@@ -1369,12 +1434,11 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
               return GestureDetector(
                 onTap: () {
                   ref.read(pgDetailProvider.notifier).fetchNearbyPgPlaces(
-                        double.tryParse(
-                                state.propertyDetail!.location.latitude) ??
-                            13.0466764,
-                        double.tryParse(
-                                state.propertyDetail!.location.longitude) ??
-                            80.2134936,
+                        double.parse(state.propertyDetail!.location?.latitude ??
+                            "13.0466764"),
+                        double.parse(
+                            state.propertyDetail!.location?.longitude ??
+                                '80.2134936'),
                         _categories[index],
                         index,
                       );
@@ -1383,9 +1447,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                   padding:
                       const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
                   decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.app_primary_color
-                        : Colors.grey[200],
+                    color: isSelected ? Colors.orange : Colors.grey[200],
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -1496,7 +1558,7 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                     ),
                   ),
                   Text(
-                    '₹${lowestPrice}/month',
+                    '₹${lowestPrice}/Month',
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -1656,11 +1718,17 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
                 child: Text(
                   status == 0
                       ? 'Your enquiry has been sent to the owner. The owner is reviewing it.'
-                      : 'Your enquiry has been rejected by the owner.',
+                      : status == 2
+                          ? 'You have received a query from the owner.'
+                          : 'Your enquiry has been rejected by the owner.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
-                    color: status == 3 ? Colors.red : Colors.black,
+                    color: status == 3
+                        ? Colors.red
+                        : status == 2
+                            ? Colors.orange
+                            : Colors.black,
                   ),
                 ),
               ),
@@ -1672,7 +1740,10 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
   }
 
   void _showAllNearbyPlaces(
-      BuildContext context, PgDetailState state, String title) {
+    BuildContext context,
+    PgDetailState state,
+    String title,
+  ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.white,
@@ -1682,79 +1753,86 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
       ),
       builder: (_) {
         final list = state.nearByPlace;
-        final height = MediaQuery.of(context).size.height * 0.7;
-        return SizedBox(
-          height: height,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  children: [
-                    Text(
-                      "Nearby $title",
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.app_primary_color,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton(
-                      onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.close),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(
-                height: height - 60,
-                child: ListView.builder(
-                  itemCount: list.length,
-                  itemBuilder: (context, index) {
-                    final place = list[index];
-                    return ListTile(
-                      title: Text(
-                        place.name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+        final maxHeight = MediaQuery.of(context).size.height * 0.7;
+
+        final estimatedHeight = (list.length * 70.0) + 60;
+        final sheetHeight =
+            estimatedHeight > maxHeight ? maxHeight : estimatedHeight;
+
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: maxHeight,
+            minHeight: 100,
+          ),
+          child: SizedBox(
+            height: sheetHeight,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Row(
+                    children: [
+                      Text(
+                        "Nearby $title",
                         style: const TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.app_primary_color,
                         ),
                       ),
-                      trailing: IconButton(
+                      const Spacer(),
+                      IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: const Icon(Icons.close),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    padding: EdgeInsets.zero,
+                    itemCount: list.length,
+                    itemBuilder: (context, index) {
+                      final place = list[index];
+                      return ListTile(
+                        leading: const Icon(Icons.location_on_rounded),
+                        title: Text(
+                          place.name,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        subtitle: Text(
+                          "${place.distance.toStringAsFixed(1)} km • ${place.duration.toStringAsFixed(0)} min",
+                        ),
+                        trailing: IconButton(
                           onPressed: () async {
                             final url =
-                                "https://www.google.com/maps/dir/?api=1&origin=${double.tryParse(state.propertyDetail!.location.latitude) ?? 13.0466764},${double.tryParse(state.propertyDetail!.location.longitude) ?? 80.2134936}&destination=${place.lat},${place.lng}&travelmode=driving";
+                                "https://www.google.com/maps/dir/?api=1&origin=${double.parse(state.propertyDetail!.location?.latitude ?? '13.0466764')},${double.parse(state.propertyDetail!.location?.longitude ?? '80.2134936')}&destination=${place.lat},${place.lng}&travelmode=driving";
                             if (await canLaunchUrl(Uri.parse(url))) {
-                              await launchUrl(Uri.parse(url),
-                                  mode: LaunchMode.externalApplication);
+                              await launchUrl(
+                                Uri.parse(url),
+                                mode: LaunchMode.externalApplication,
+                              );
                             }
                           },
                           icon: const Icon(
                             Icons.directions,
                             color: AppColors.app_primary_color,
-                          )),
-                      contentPadding:
-                          const EdgeInsets.symmetric(horizontal: 15),
-                      subtitle: Text(
-                        "${place.distance.toStringAsFixed(1)} km • ${place.duration.toStringAsFixed(0)} min",
-                      ),
-                      leading: const Icon(Icons.location_on_rounded),
-                      // onTap: () async {
-                      //   final url =
-                      //       "https://www.google.com/maps/dir/?api=1&origin=${widget.lat ?? 13.0466764},${widget.lng ?? 80.2134936}&destination=${place.lat},${place.lng}&travelmode=driving";
-                      //   if (await canLaunchUrl(Uri.parse(url))) {
-                      //     await launchUrl(Uri.parse(url),
-                      //         mode: LaunchMode.externalApplication);
-                      //   }
-                      // },
-                    );
-                  },
+                          ),
+                        ),
+                        contentPadding:
+                            const EdgeInsets.symmetric(horizontal: 15),
+                      );
+                    },
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -1947,6 +2025,8 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
               Expanded(
                 child: Text(
                   title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -2101,15 +2181,15 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
 
       final foods = (foodProvided).join(', ');
 
-      final foodCategory = (foodCate ?? '').toLowerCase();
+      final foodCategory = (foodCate).toLowerCase();
       final foodType =
           foodCategory.contains('veg') && foodCategory.contains('non-veg')
-              ? 'Veg/Non-Veg'
+              ? '(Veg/Non-Veg)'
               : foodCategory.contains('veg')
-                  ? 'Veg'
+                  ? '(Veg)'
                   : foodCategory.contains('non-veg')
-                      ? 'Non-Veg'
-                      : 'N/A';
+                      ? '(Non-Veg)'
+                      : '';
 
       final lat = double.tryParse(lati) ?? 13.0827;
       final lng = double.tryParse(lang) ?? 80.2707;
@@ -2124,12 +2204,9 @@ class _PgDetailsViewScreenState extends ConsumerState<PgDetailsViewScreen> {
 PG Name: $pgName
 Location: $location
 Available Room Types: $roomTypes
-Foods Provided: $foods ($foodType)
+Foods Provided: $foods $foodType ${foods.isEmpty && foodType.isEmpty ? 'N/A' : ''}
 Map Location: $mapsLink
 Ratings: $ratings ⭐
-
-Check out more details here:
-$pgLink
 """;
       final imageUrl = image;
 

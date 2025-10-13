@@ -35,7 +35,9 @@ class _AuthServiceScreenState extends State<AuthServiceScreen> {
     var status = await Permission.notification.status;
     if (status.isDenied) {
       // Request the permission
-      if (await Permission.notification.request().isGranted) {
+      if (await Permission.notification
+          .request()
+          .isGranted) {
         print('Notification permission granted');
       } else {
         print('Notification permission denied');
@@ -118,8 +120,6 @@ class _AuthServiceScreenState extends State<AuthServiceScreen> {
   }
 
   Widget _buildDashboardBasedOnRole() {
-    // Assume you have a roleType in your UserProvider
-
     if (roleType == 1) {
       return const NewDashBoard(
           isRegistered: true, isTenant: false, isOwner: true);
@@ -137,10 +137,12 @@ class _AuthServiceScreenState extends State<AuthServiceScreen> {
     return Scaffold(
       body: _isLoading
           ? const CustomLoader()
-          : Provider.of<UserProvider>(context).isLoggedIn
-              ? _buildDashboardBasedOnRole()
-              : const NewDashBoard(
-                  isRegistered: false, isTenant: false, isOwner: false),
+          : Provider
+          .of<UserProvider>(context)
+          .isLoggedIn
+          ? _buildDashboardBasedOnRole()
+          : const NewDashBoard(
+          isRegistered: false, isTenant: false, isOwner: false),
     );
   }
 }

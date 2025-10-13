@@ -13,11 +13,12 @@ import 'package:who_we/view/accountsetup.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 
-class SwitchTo extends StatefulWidget {
+class SwitchTo extends StatelessWidget {
   final bool isRegister;
   final bool? isOwner;
   final bool? isGoogleSignin;
   final Map<String, dynamic>? userData;
+  final bool isOpenApp;
 
   SwitchTo({
     super.key,
@@ -25,21 +26,8 @@ class SwitchTo extends StatefulWidget {
     this.isOwner,
     this.isGoogleSignin,
     this.userData,
+    this.isOpenApp = true,
   });
-
-  @override
-  State<SwitchTo> createState() => _SwitchToState();
-}
-
-class _SwitchToState extends State<SwitchTo> {
-  bool owner = false;
-  bool tenant = false;
-
-  @override
-  void initState() {
-    super.initState();
-    print("gettigv isregister==?${widget.isRegister}");
-  }
 
   Future<void> saveUserRole(bool isTenant) async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -50,186 +38,164 @@ class _SwitchToState extends State<SwitchTo> {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      content: Container(
-        height: 235,
-        // width: 324,
-        child: Column(
-          children: [
-            Image.asset(
-              'assets/who_are.png',
-              height: 120,
-              width: 250,
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            Text(
-              'Let us know who you are',
-              style: AppTextStyles.selectRole,
-            ),
-            const SizedBox(
-              height: 10,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: () async {
-                    print("gegtteygsabsajh isregister==>?${widget.isRegister}");
-                    await saveUserRole(true);
-                    if (widget.isRegister) {
-                      Navigator.pop(context);
-                      Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => AccountSetUp(
-                                    otpViewModal: Provider.of<OtpViewModal>(
-                                        context,
-                                        listen: false),
-                                    type: 1,
-                                    isGoogleLogin:
-                                        widget.isGoogleSignin ?? false,
-                                    userData: widget.userData ?? {},
-                                  )));
-                    } else {
-                      print("getting tenat role==>");
-                      await WebService.changeRole(2).then((value) {
-                        if (value == 200) {
-                          // Get.offUntil(NewDashBoard(
-                          //               isRegistered: true,
-                          //               isTenant: true,
-                          //               isOwner: false,
-                          //               bottomTab: 0,
-                          //             ), (route) => false,);
-                          Navigator.pushAndRemoveUntil(
+    return WillPopScope(
+      onWillPop: () {
+        return Future.value(isOpenApp ? false : true);
+      },
+      child: AlertDialog(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.white,
+        content: Container(
+          height: 235,
+          // width: 324,
+          child: Column(
+            children: [
+              Image.asset(
+                'assets/who_are.png',
+                height: 120,
+                width: 250,
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Text(
+                isOpenApp ? 'Let us know who you are' : 'Switch to role',
+                style: AppTextStyles.selectRole,
+              ),
+              const SizedBox(
+                height: 10,
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  InkWell(
+                    onTap: () async {
+                      await saveUserRole(true);
+                      if (isRegister) {
+                        Navigator.pop(context);
+                        Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
-                                builder: (context) => const NewDashBoard(
-                                      isRegistered: true,
-                                      isTenant: true,
-                                      isOwner: false,
-                                      bottomTab: 0,
-                                    )),
-                            (route) => false,
-                          );
-                        }
-                      });
-                    }
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    height: 52,
-                    // width: 130,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.app_primary_color),
-                      // color: AppColors.primary_color,
-                      borderRadius: BorderRadius.circular(12.0),
-                    ),
-                    child: Center(
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            AppImages().owner,
-                            height: 25,
-                            width: 25,
-                          ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          Text('Tenant',
-                              style: AppTextStyles.tenant.copyWith(
-                                  color: AppColors.app_primary_color)),
-                        ],
+                                builder: (context) => AccountSetUp(
+                                      otpViewModal: Provider.of<OtpViewModal>(
+                                          context,
+                                          listen: false),
+                                      type: 1,
+                                      isGoogleLogin: isGoogleSignin ?? false,
+                                      userData: userData ?? {},
+                                    )));
+                      } else {
+                        await WebService.changeRole(2).then((value) {
+                          if (value == 200) {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => const NewDashBoard(
+                                        isRegistered: true,
+                                        isTenant: true,
+                                        isOwner: false,
+                                        bottomTab: 0,
+                                      )),
+                              (route) => false,
+                            );
+                          }
+                        });
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      height: 52,
+                      // width: 130,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: AppColors.app_primary_color),
+                        // color: AppColors.primary_color,
+                        borderRadius: BorderRadius.circular(12.0),
                       ),
-                    ),
-                  ),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                InkWell(
-                  onTap: () async {
-                    await saveUserRole(false);
-                    if (widget.isRegister) {
-                      Get.off(
-                        AccountSetUp(
-                          otpViewModal:
-                              Provider.of<OtpViewModal>(context, listen: false),
-                          type: 2,
-                          isGoogleLogin: widget.isGoogleSignin ?? false,
-                          userData: widget.userData ?? {},
-                        ),
-                        transition: Transition.rightToLeft,
-                        // Choose from various transition options
-                        duration: const Duration(milliseconds: 500),
-                      );
-                      // Navigator.pushReplacement(
-                      //     context,
-                      //     MaterialPageRoute(
-                      //         builder: (context) => AccountSetUp(
-                      //               otpViewModal: Provider.of<OtpViewModal>(
-                      //                   context,
-                      //                   listen: false),
-                      //               type: 2,
-                      //             )));
-                    } else {
-                      await WebService.changeRole(1).then((value) {
-                        if (value == 200) {
-                          Get.off(
-                            const NewDashBoard(
-                              isRegistered: true,
-                              isTenant: false,
-                              isOwner: true,
-                              bottomTab: 1,
+                      child: Center(
+                        child: Row(
+                          children: [
+                            Image.asset(
+                              AppImages().owner,
+                              height: 25,
+                              width: 25,
                             ),
-                            transition: Transition.rightToLeft,
-                            // Choose from various transition options
-                            duration: const Duration(milliseconds: 500),
-                          );
-                          // Navigator.pushReplacement(
-                          //     context,
-                          //     MaterialPageRoute(
-                          //         builder: (context) => NewDashBoard(
-                          //               isRegistered: true,
-                          //               isTenant: false,
-                          //               isOwner: true,
-                          //               bottomTab: 1,
-                          //             )));
-                        }
-                      });
-                    }
-                  },
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    height: 52,
-                    // width: 130,
-                    decoration: BoxDecoration(
-                        border: Border.all(color: AppColors.primary_color),
-                        // color: AppColors.secondary_color,
-                        borderRadius: BorderRadius.circular(12.0)),
-                    child: Center(
-                      child: Row(
-                        children: [
-                          Image.asset(
-                            AppImages().tenant,
-                            height: 25,
-                            width: 25,
-                          ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          Text('Owner', style: AppTextStyles.owner),
-                        ],
+                            const SizedBox(
+                              width: 5,
+                            ),
+                            Text('Tenant',
+                                style: AppTextStyles.tenant.copyWith(
+                                    color: AppColors.app_primary_color)),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  const SizedBox(
+                    width: 10,
+                  ),
+                  InkWell(
+                    onTap: () async {
+                      await saveUserRole(false);
+                      if (isRegister) {
+                        Get.off(
+                          AccountSetUp(
+                            otpViewModal: Provider.of<OtpViewModal>(context,
+                                listen: false),
+                            type: 2,
+                            isGoogleLogin: isGoogleSignin ?? false,
+                            userData: userData ?? {},
+                          ),
+                          transition: Transition.rightToLeft,
+                          // Choose from various transition options
+                          duration: const Duration(milliseconds: 500),
+                        );
+                      } else {
+                        await WebService.changeRole(1).then((value) {
+                          if (value == 200) {
+                            Get.off(
+                              const NewDashBoard(
+                                isRegistered: true,
+                                isTenant: false,
+                                isOwner: true,
+                                bottomTab: 1,
+                              ),
+                              transition: Transition.rightToLeft,
+                              // Choose from various transition options
+                              duration: const Duration(milliseconds: 500),
+                            );
+                          }
+                        });
+                      }
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      height: 52,
+                      // width: 130,
+                      decoration: BoxDecoration(
+                          border: Border.all(color: AppColors.primary_color),
+                          // color: AppColors.secondary_color,
+                          borderRadius: BorderRadius.circular(12.0)),
+                      child: Center(
+                        child: Row(
+                          children: [
+                            Image.asset(
+                              AppImages().tenant,
+                              height: 25,
+                              width: 25,
+                            ),
+                            const SizedBox(
+                              width: 5,
+                            ),
+                            Text('Owner', style: AppTextStyles.owner),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

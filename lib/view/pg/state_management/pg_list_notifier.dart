@@ -238,7 +238,9 @@ class PGListNotifier extends StateNotifier<PgListState> {
 
       for (final amenity in amenitiesList) {
         if (state.filterModel.selectedAmenities.contains(amenity.name)) {
-          amenities[amenity.id.toString()] = true;
+          if (amenity.category == 'PG') {
+            amenities[amenity.id.toString()] = true;
+          }
         }
       }
 
@@ -308,7 +310,9 @@ class PGListNotifier extends StateNotifier<PgListState> {
 
       for (final amenity in amenitiesList) {
         if (state.filterModel.selectedAmenities.contains(amenity.name)) {
-          amenities[amenity.id.toString()] = true;
+          if (amenity.category == 'PG') {
+            amenities[amenity.id.toString()] = true;
+          }
         }
       }
       var data = await json.encode({
@@ -370,7 +374,9 @@ class PGListNotifier extends StateNotifier<PgListState> {
           pgRequestState.amenities.map(removeEmojis).toList();
       for (final amenity in amenitiesList) {
         if (cleanedAmenities.contains(amenity.name)) {
-          amenities[amenity.id.toString()] = true;
+          if (amenity.category == 'PG') {
+            amenities[amenity.id.toString()] = true;
+          }
         }
       }
       var data = await json.encode({
@@ -462,7 +468,9 @@ class PGListNotifier extends StateNotifier<PgListState> {
           pgRequestState.amenities.map(removeEmojis).toList();
       for (final amenity in amenitiesList) {
         if (cleanedAmenities.contains(amenity.name)) {
-          amenities[amenity.id.toString()] = true;
+          if (amenity.category == 'PG') {
+            amenities[amenity.id.toString()] = true;
+          }
         }
       }
       var data = await json.encode({
@@ -638,10 +646,10 @@ class PGListNotifier extends StateNotifier<PgListState> {
     );
   }
 
-  Future<void> fetchFavorites() async {
+  Future<void> fetchFavorites({bool isLoading = true}) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     final isLoggedIn = prefs.getBool('isLoggedIn') ?? false;
-    state = state.copyWith(isFavoriteLoading: true);
+    state = state.copyWith(isFavoriteLoading: isLoading);
     try {
       if (!isLoggedIn) {
         var box = Hive.box<FavoriteModelHive>('favorites');
@@ -728,7 +736,7 @@ class PGListNotifier extends StateNotifier<PgListState> {
                     averageRating: model.rating,
                     userCount: 0)))
             .toList();
-        state = state.copyWith(favoriteProperties: pgList);
+        state = state.copyWith(favoriteProperties: pgList.reversed.toList());
         return;
       }
 
@@ -747,7 +755,7 @@ class PGListNotifier extends StateNotifier<PgListState> {
             (responseData["PG"] as List)
                 .map((data) => favourites.MyFavouriteProperty.fromJson(data))
                 .toList();
-        state = state.copyWith(favoriteProperties: pgList);
+        state = state.copyWith(favoriteProperties: pgList.reversed.toList());
       } else {
         state = state.copyWith(favoriteProperties: []);
       }
@@ -823,7 +831,7 @@ class PGListNotifier extends StateNotifier<PgListState> {
           return property;
         }).toList(),
       );
-      fetchFavorites();
+      fetchFavorites(isLoading: false);
     }
   }
 
@@ -909,7 +917,7 @@ class PGListNotifier extends StateNotifier<PgListState> {
         return property;
       }).toList(),
     );
-    fetchFavorites();
+    fetchFavorites(isLoading: false);
   }
 
   void setMin(String min) {
@@ -990,9 +998,9 @@ class PGListNotifier extends StateNotifier<PgListState> {
     state = state.copyWith(filterModel: const FilterModel());
   }
 
-  Future<void> loadMyProperties() async {
+  Future<void> loadMyProperties({bool isLoading = true}) async {
     try {
-      state = state.copyWith(isPropertyLoading: true);
+      state = state.copyWith(isPropertyLoading: isLoading);
       SharedPreferences prefs = await SharedPreferences.getInstance();
       var headers = {
         'Authorization': 'Bearer ${prefs.getString('user_token')}'
@@ -1017,7 +1025,6 @@ class PGListNotifier extends StateNotifier<PgListState> {
   }
 
   String? findObjectNameById(int id, List<Commercial> list) {
-    print('Searching for ID: $id in List: ${list.map((e) => e.id).toList()}');
 
     var foundItem = list.cast<Commercial?>().firstWhere(
           (item) => item?.id == id,

@@ -32,6 +32,7 @@ import 'package:who_we/view/new_pg_list_screen.dart';
 import 'package:who_we/view/pg/submit_dialog_box.dart';
 import 'package:who_we/view/verification/state_management/tenant_enquiries_state.dart';
 import 'package:who_we/widgets/customLoader.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class VerifyPreview extends ConsumerStatefulWidget {
   int propertyId;
@@ -297,22 +298,6 @@ class _VerifyPreviewState extends ConsumerState<VerifyPreview>
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) {
-        Future.delayed(const Duration(seconds: 2), () {
-          if (mounted && Navigator.of(context).canPop()) {
-            if (widget.isResubmit == true) {
-              Navigator.pop(context);
-              Navigator.pop(context);
-              ref
-                  .read(tenantEnquiriesProvider.notifier)
-                  .fetchVerificationList();
-            } else {
-              Navigator.pop(context);
-              Navigator.pop(context);
-              Navigator.pop(context);
-            }
-          }
-        });
-
         return SubmitDialogBox(
           title1:
               '${widget.isResubmit ?? false ? 'Query' : 'Enquiry'} submitted successfully',
@@ -367,7 +352,7 @@ class _VerifyPreviewState extends ConsumerState<VerifyPreview>
                     const SizedBox(height: 50),
                     Center(
                       child:
-                          Text("Enquiry form", style: AppTextStyles.inputForm1),
+                          Text("Enquiry Form", style: AppTextStyles.inputForm1),
                     ),
                     const SizedBox(height: 10),
                     Expanded(
@@ -410,26 +395,21 @@ class _VerifyPreviewState extends ConsumerState<VerifyPreview>
                                   },
                                   itemLabel: (value) => value,
                                 ),
-                              CustomDropdownField(
-                                title: 'Gender',
-                                isMandatory: true,
-                                selectedValue: gender,
-                                controller: genderController,
-                                onChanged: (value) {
-                                  setState(() {
-                                    gender = value;
-                                  });
-                                },
-                                items: genderList,
-                                itemLabel: (String value) {
-                                  return value;
-                                },
-                              ),
-                              if (widget.isResubmit != null &&
-                                  widget.isResubmit!)
-                                const SizedBox(
-                                  height: 10,
-                                ),
+                              // CustomDropdownField(
+                              //   title: 'Gender',
+                              //   isMandatory: true,
+                              //   selectedValue: gender,
+                              //   controller: genderController,
+                              //   onChanged: (value) {
+                              //     setState(() {
+                              //       gender = value;
+                              //     });
+                              //   },
+                              //   items: genderList,
+                              //   itemLabel: (String value) {
+                              //     return value;
+                              //   },
+                              // ),
                               if (widget.isResubmit != null &&
                                   widget.isResubmit!)
                                 Row(
@@ -470,6 +450,7 @@ class _VerifyPreviewState extends ConsumerState<VerifyPreview>
                                             RegExp(
                                                 r"[a-zA-Z0-9\s@&_.,'!?():;\/\-+*=<>#%^$|\\[\]{}]"),
                                           ),
+                                          NoLeadingSpaceFormatter()
                                         ],
                                         decoration: InputDecoration(
                                           fillColor: Colors.white,
@@ -527,6 +508,7 @@ class _VerifyPreviewState extends ConsumerState<VerifyPreview>
                                     inputFormatters: [
                                       FilteringTextInputFormatter.allow(
                                           RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                                      NoLeadingSpaceFormatter()
                                     ],
                                     decoration: InputDecoration(
                                       fillColor: Colors.white,
@@ -632,10 +614,10 @@ class _VerifyPreviewState extends ConsumerState<VerifyPreview>
                                 SnackBarUtils.showErrorSnackBar(
                                     context, "Please select the room type");
                                 return;
-                              } else if (_isPG && gender == "") {
-                                SnackBarUtils.showErrorSnackBar(
-                                    context, "Please select the gender");
-                                return;
+                                // } else if (_isPG && gender == "") {
+                                //   SnackBarUtils.showErrorSnackBar(
+                                //       context, "Please select the gender");
+                                //   return;
                               } else if (widget.isResubmit! &&
                                   rejectReason == "") {
                                 SnackBarUtils.showErrorSnackBar(

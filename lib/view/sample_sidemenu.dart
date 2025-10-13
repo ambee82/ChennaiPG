@@ -29,6 +29,8 @@ import 'package:who_we/view/verification/tenant_enquiries_list.dart';
 import 'package:who_we/view/wishList.dart' show MyWishlists;
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 
+import 'bottom_modals/switchTenantorOwner.dart';
+
 class SideMenu extends StatefulWidget {
   final VoidCallback openLoginModal;
   final bool isTenant;
@@ -168,33 +170,69 @@ class _SideMenuState extends State<SideMenu>
 
   _logout(BuildContext context) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    await WebService.logout().then((value) async {
-      LogoutResponse result = value;
-      if (result.statusCode == 200) {
-        prefs.setBool("isLoggedIn", false);
-        prefs.remove("user_token");
-        prefs.remove("user_role");
-        prefs.remove("user_details");
-        await GoogleSignIn().signOut();
+    try {
+      await WebService.logout().then((value) async {
+        LogoutResponse result = value;
+        if (result.statusCode == 200) {
+          prefs.setBool("isLoggedIn", false);
+          prefs.remove("user_token");
+          prefs.remove("user_role");
+          prefs.remove("user_details");
+          await GoogleSignIn().signOut();
 
-        Navigator.pop(context);
+          Navigator.pop(context);
 
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const NewDashBoard(
-              isRegistered: false,
-              isTenant: false,
-              isOwner: false,
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const NewDashBoard(
+                isRegistered: false,
+                isTenant: false,
+                isOwner: false,
+              ),
             ),
+          );
+        } else {
+          prefs.setBool("isLoggedIn", false);
+          prefs.remove("user_token");
+          prefs.remove("user_role");
+          prefs.remove("user_details");
+          await GoogleSignIn().signOut();
+
+          Navigator.pop(context);
+
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const NewDashBoard(
+                isRegistered: false,
+                isTenant: false,
+                isOwner: false,
+              ),
+            ),
+          );
+        }
+      });
+    } catch (e) {
+      prefs.setBool("isLoggedIn", false);
+      prefs.remove("user_token");
+      prefs.remove("user_role");
+      prefs.remove("user_details");
+      await GoogleSignIn().signOut();
+
+      Navigator.pop(context);
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (context) => const NewDashBoard(
+            isRegistered: false,
+            isTenant: false,
+            isOwner: false,
           ),
-        );
-      } else {
-        Navigator.pop(context);
-        SnackBarUtils.showErrorSnackBar(context, "${result.message}");
-        // ToastUtil.show(result.message, 0);
-      }
-    });
+        ),
+      );
+    }
   }
 
   @override
@@ -210,7 +248,9 @@ class _SideMenuState extends State<SideMenu>
       {
         'name': "Notifications",
         'icon': 'assets/sidemenu/icons8-notification.svg',
-        'onTap': () => Get.to(const NotificationScreeng()),
+        'onTap': () => Get.to(NotificationScreeng(
+              isTenant: widget.isTenant,
+            )),
         'visible': widget.isOwner || widget.isTenant,
       },
       {
@@ -310,9 +350,28 @@ class _SideMenuState extends State<SideMenu>
           CircleAvatar(
             radius: 38,
             backgroundColor: Colors.grey.shade200,
-            backgroundImage: widget.profileImage.isNotEmpty
-                ? CachedNetworkImageProvider(widget.profileImage)
-                : const AssetImage('assets/no_profile.jpg') as ImageProvider,
+            child: ClipOval(
+              child: CachedNetworkImage(
+                imageUrl: widget.profileImage.isNotEmpty &&
+                        widget.profileImage != 'null'
+                    ? widget.profileImage
+                    : '',
+                fit: BoxFit.cover,
+                width: 76,
+                height: 76,
+                placeholder: (context, url) => Container(
+                  color: Colors.grey.shade200,
+                  width: 76,
+                  height: 76,
+                ),
+                errorWidget: (context, url, error) => Image.asset(
+                  'assets/no_profile.jpg',
+                  fit: BoxFit.cover,
+                  width: 76,
+                  height: 76,
+                ),
+              ),
+            ),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -331,10 +390,53 @@ class _SideMenuState extends State<SideMenu>
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  widget.isTenant ? 'Tenant' : 'Owner',
-                  style: const TextStyle(
-                      color: AppColors.app_primary_color, fontSize: 14),
+                Row(
+                  children: [
+                    Text(
+                      widget.isTenant ? 'Tenant' : 'Owner',
+                      style: const TextStyle(
+                          color: AppColors.app_primary_color, fontSize: 14),
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        showDialog(
+                            context: context,
+                            barrierDismissible: true,
+                            builder: (BuildContext context) {
+                              return SwitchTo(
+                                isRegister: false,
+                                isOpenApp: false,
+                              );
+                            });
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 5),
+                        decoration: BoxDecoration(
+                            color: AppColors.app_primary_color,
+                            borderRadius: BorderRadius.circular(10)),
+                        child: const Row(
+                          children: [
+                            Icon(
+                              Icons.autorenew_outlined,
+                              color: Colors.white,
+                              size: 18,
+                            ),
+                            SizedBox(
+                              width: 5,
+                            ),
+                            Text(
+                              'Switch',
+                              style: TextStyle(color: Colors.white),
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
                 ),
               ],
             ),

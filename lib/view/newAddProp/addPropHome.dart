@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -11,8 +12,9 @@ import 'package:who_we/view/newAddProp/new_addProp_deatils.dart';
 import 'package:who_we/view/newAddProp/new_addRentDetails.dart';
 import 'package:who_we/view/newAddProp/util_addProperty_form.dart';
 import 'package:who_we/view/newDashBoard.dart';
+import 'package:who_we/view/pg/state_management/pg_list_state.dart';
 
-class AddPropHome extends StatefulWidget {
+class AddPropHome extends ConsumerStatefulWidget {
   AddPropHome(
       {super.key,
       required this.draftStep,
@@ -26,10 +28,10 @@ class AddPropHome extends StatefulWidget {
   final int? propertyId;
 
   @override
-  State<AddPropHome> createState() => _AddPropHomeState();
+  ConsumerState<AddPropHome> createState() => _AddPropHomeState();
 }
 
-class _AddPropHomeState extends State<AddPropHome> {
+class _AddPropHomeState extends ConsumerState<AddPropHome> {
   int currentWidget = 0;
   int currentIndex = 0;
   String? selectedCategory;
@@ -270,6 +272,7 @@ class _AddPropHomeState extends State<AddPropHome> {
 
   Future<bool> _onWillPop() async {
     if (currentIndex == 0) {
+      ref.read(pgListProvider.notifier).loadMyProperties(isLoading: false);
       return true;
     } else {
       setState(() {
@@ -304,7 +307,7 @@ class SubmittedModel extends StatelessWidget {
       },
       child: SafeArea(
         child: Container(
-          height: MediaQuery.of(context).size.height * 0.5,
+          height: 400,
           width: MediaQuery.of(context).size.width,
           padding: const EdgeInsets.only(bottom: 10),
           color: Colors.white,
@@ -318,12 +321,9 @@ class SubmittedModel extends StatelessWidget {
                     height: 5.59,
                   ),
                   Image.asset(
-                    'assets/sampleUse/submit.png',
+                    'assets/pg_success.webp',
                     height: 200,
                     width: 200,
-                  ),
-                  const SizedBox(
-                    height: 20,
                   ),
                   Text(
                     'Thanks for submitting!',
@@ -337,23 +337,6 @@ class SubmittedModel extends StatelessWidget {
                   const SizedBox(
                     height: 20,
                   ),
-                  // Text(
-                  //   'Your Property Is Live for Review!',
-                  //   textAlign: TextAlign.center,
-                  //   style: GoogleFonts.nunito(
-                  //     fontWeight: FontWeight.w500,
-                  //     fontSize: 20.px,
-                  //     color: Colors.black,
-                  //   ),
-                  // ),
-                  // SizedBox(
-                  //   height: 10,
-                  // ),
-                  // Text('Thank You',
-                  //     style: GoogleFonts.nunito(
-                  //         fontWeight: FontWeight.w500,
-                  //         fontSize: 20.px,
-                  //         color: Colors.black)),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -471,6 +454,13 @@ class FoodSelection with ChangeNotifier {
 
   void setisFoodProvided(bool value) {
     _isFoodProvided = value;
+    notifyListeners();
+  }
+
+  void initState() {
+    _selectedFoodProvider = null;
+    _selectedMeals = [];
+    _isFoodProvided = null;
     notifyListeners();
   }
 }

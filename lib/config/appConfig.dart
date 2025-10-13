@@ -7,7 +7,7 @@ class APIConfig {
     switch (environmentBuild) {
       // https://insakal.com/hoveeRent/api/public/api
       case Environments.DEV:
-        return "https://insakal.com/hoveeRent/api/public/api/";
+        return "https://insakal.com/chennaiPG/api/public/api/";
       case Environments.DEVELOPMENT:
         return "https://hoveerent.com/dev/api/public/api/";
       case Environments.UAT:

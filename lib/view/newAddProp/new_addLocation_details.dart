@@ -15,6 +15,7 @@ import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_constance.dart';
 import 'package:who_we/utils/app_theme.dart';
 import 'package:who_we/utils/new_textfield.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:who_we/view/newAddProp/addPropHome.dart';
@@ -104,29 +105,28 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
         print("getting location value==>?${value!.category}");
         // var value = await WebService.propertyDetail(widget.propertyId!) ;
         mapController?.animateCamera(CameraUpdate.newLatLng(LatLng(
-            double.parse(value.location.latitude),
-            double.parse(value.location.longitude))));
+            double.parse(value.location?.latitude ?? '0.0'),
+            double.parse(value.location?.longitude ?? '0.0'))));
 
         marker = await Marker(
           markerId: const MarkerId('current-location'),
-          position: LatLng(double.parse(value.location.latitude),
-              double.parse(value.location.longitude)),
+          position: LatLng(double.parse(value.location?.latitude ?? '0.0'),
+              double.parse(value.location?.longitude ?? '0.0')),
           draggable: true,
           onDragEnd: _onMarkerDragEnd,
         );
 
-        print("is the property detail getting===>${value.location.latitude}");
         setState(() {
-          doorNoController.text = value.location.address ?? "";
-          streetController.text = value.location.street ?? "";
-          areaController.text = value.location.area ?? "";
-          cityController.text = value.location.city ?? "";
-          stateController.text = value.location.state ?? "";
-          countryController.text = value.location.country ?? "";
-          pincodeController.text = value.location.pincode ?? "";
-          landmarkController.text = value.location.landmark ?? "";
-          latitudeL = double.parse(value.location.latitude);
-          longitudeL = double.parse(value.location.longitude);
+          doorNoController.text = value.location?.address ?? "";
+          streetController.text = value.location?.street ?? "";
+          areaController.text = value.location?.area ?? "";
+          cityController.text = value.location?.city ?? "";
+          stateController.text = value.location?.state ?? "";
+          countryController.text = value.location?.country ?? "";
+          pincodeController.text = value.location?.pincode ?? "";
+          landmarkController.text = value.location?.landmark ?? "";
+          latitudeL = double.parse(value.location?.latitude ?? '0.0');
+          longitudeL = double.parse(value.location?.longitude ?? '0.0');
           _isLoading = false;
         });
       });
@@ -148,11 +148,11 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
       double latitude = position.latitude;
       double longitude = position.longitude;
 
-      mapController?.animateCamera(
-          CameraUpdate.newLatLng(LatLng(latitudeL, longitudeL)));
+      mapController
+          ?.animateCamera(CameraUpdate.newLatLng(LatLng(latitude, longitude)));
       marker = Marker(
         markerId: const MarkerId('current-location'),
-        position: LatLng(latitudeL, longitudeL),
+        position: LatLng(latitude, longitude),
         draggable: true,
         onDragEnd: _onMarkerDragEnd,
       );
@@ -248,22 +248,22 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
   }
 
   Future<int> uploadLocation() async {
-    if (doorNoController.text.isEmpty) {
+    if (doorNoController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, 'Please enter the door no.');
       return -1;
-    } else if (streetController.text.isEmpty) {
+    } else if (streetController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, 'Please enter the street name.');
       return -1;
-    } else if (areaController.text.isEmpty) {
+    } else if (areaController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, 'Please enter the area name.');
       return -1;
-    } else if (cityController.text.isEmpty) {
+    } else if (cityController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, 'Please enter the city name.');
       return -1;
-    } else if (stateController.text.isEmpty) {
+    } else if (stateController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, 'Please enter the state name.');
       return -1;
-    } else if (countryController.text.isEmpty) {
+    } else if (countryController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(
           context, 'Please enter the country name.');
       return -1;
@@ -852,6 +852,9 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: searchController,
         googleAPIKey: AppConstants().googleMapApk,
+        inputFormatters: [
+          NoLeadingSpaceFormatter(),
+        ],
         inputDecoration: InputDecoration(
           hintText: "Search your location",
           filled: true,

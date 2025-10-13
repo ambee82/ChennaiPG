@@ -262,7 +262,7 @@ class PgDetailsContainer extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    '/month',
+                                    '/Month',
                                     style: GoogleFonts.nunito(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w300,
@@ -320,15 +320,15 @@ class PgDetailsContainer extends StatelessWidget {
 
       final foods = (foodProvided).join(', ');
 
-      final foodCategory = (foodCate ?? '').toLowerCase();
+      final foodCategory = (foodCate).toLowerCase();
       final foodType =
           foodCategory.contains('veg') && foodCategory.contains('non-veg')
-              ? 'Veg/Non-Veg'
+              ? '(Veg/Non-Veg)'
               : foodCategory.contains('veg')
-                  ? 'Veg'
+                  ? '(Veg)'
                   : foodCategory.contains('non-veg')
-                      ? 'Non-Veg'
-                      : 'N/A';
+                      ? '(Non-Veg)'
+                      : '';
 
       final lat = double.tryParse(lati) ?? 13.0827;
       final lng = double.tryParse(lang) ?? 80.2707;
@@ -343,12 +343,9 @@ class PgDetailsContainer extends StatelessWidget {
 PG Name: $pgName
 Location: $location
 Available Room Types: $roomTypes
-Foods Provided: $foods ($foodType)
+Foods Provided: $foods $foodType ${foods.isEmpty && foodType.isEmpty ? 'N/A' : ''}
 Map Location: $mapsLink
 Ratings: $ratings ⭐
-
-Check out more details here:
-$pgLink
 """;
       final imageUrl = image;
 

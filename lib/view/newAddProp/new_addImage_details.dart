@@ -16,6 +16,7 @@ import 'package:who_we/view/newAddProp/addPropHome.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
 
 import '../../constants/colorconstants.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class NewAddImageDetails extends StatefulWidget {
   final bool? isresubmit;
@@ -76,7 +77,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                 mediaItem.filePath; // Adjust this according to your Media class
             File? imageFile = await WebService.downloadImageAsFile(imageUrl);
 
-            if (imageFile != null) {
+            if (imageFile != null && mounted) {
               setState(() {
                 images.add(imageFile);
               });
@@ -142,22 +143,22 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
 
       // If all checks pass, add the image
       if (isPanorama) {
-        if (panorama_images.length < 10) {
+        // if (panorama_images.length < 10) {
           setState(() {
             panorama_images.add(file);
           });
-        } else {
-          SnackBarUtils.showErrorSnackBar(
-              context, "Maximum 10 panorama images allowed");
-        }
+        // } else {
+        //   SnackBarUtils.showErrorSnackBar(
+        //       context, "Maximum 10 panorama images allowed");
+        // }
       } else {
-        if (images.length < 10) {
+        // if (images.length < 10) {
           setState(() {
             images.add(file);
           });
-        } else {
-          SnackBarUtils.showErrorSnackBar(context, "Maximum 10 images allowed");
-        }
+        // } else {
+        //   SnackBarUtils.showErrorSnackBar(context, "Maximum 10 images allowed");
+        // }
       }
     } catch (e) {
       SnackBarUtils.showErrorSnackBar(
@@ -372,53 +373,6 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
     selectedCategory = context.watch<CategoryProvider>().selectedCategory;
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 244, 246, 255),
-      bottomNavigationBar: selectedCategory != "PG"
-          ? SizedBox(
-              height: 100,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Checkbox(
-                        value: isChecked,
-                        checkColor: Colors.white,
-                        activeColor: AppColors.secondary_color,
-                        visualDensity: VisualDensity.compact,
-                        onChanged: (bool? value) {
-                          setState(() {
-                            isChecked = value!;
-                            if (isChecked) {
-                              //_saveForLaterUse();
-                            } else {
-                              print("getting true");
-                              //_removeLaterUse();
-                            }
-                          });
-                        },
-                      ),
-                      Flexible(
-                        child: Text(
-                          "Save as Draft",
-                          style: AppTextStyles.properptyType,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 5.0),
-                    child: Text(
-                      "Note: By selecting Save for Later, your property details will be saved and can be reused for future listings.",
-                      style: AppTextStyles.properptyType,
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : null,
       body: SingleChildScrollView(
         child: Container(
           decoration: const BoxDecoration(
@@ -651,7 +605,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                   ),
                 if (widget.isresubmit!)
                   Padding(
-                    padding: const EdgeInsets.only(top: 10),
+                    padding: const EdgeInsets.only(top: 10,bottom: 30),
                     child: TextFormField(
                       focusNode: _resubmitFocusNode,
                       // enabled: widget.isFreeze,
@@ -671,6 +625,7 @@ class NewAddImageDetailsState extends State<NewAddImageDetails> {
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(
                             RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+                        NoLeadingSpaceFormatter()
                       ],
                       decoration: InputDecoration(
                         fillColor: const Color.fromRGBO(217, 217, 217, 0.2),

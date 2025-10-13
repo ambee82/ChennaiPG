@@ -1,74 +1,39 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/modal/appconfigModal.dart';
-import 'package:who_we/view/newAddProp/addPropHome.dart';
+import '../../modal/appconfigModal.dart';
+import 'food_selection_state.dart';
 
-class MealsProvidedWidget extends StatefulWidget {
+class MealsProvidedWidget extends ConsumerStatefulWidget {
   final List<TenantType> foodProviderdata;
-  final Function(bool) foodChoic;
-
-  final bool? initialIsFoodProvided;
-  final List<String>? initialMeals;
-  final String? initialFoodProvider;
 
   const MealsProvidedWidget({
     super.key,
     required this.foodProviderdata,
-    required this.foodChoic,
-    this.initialIsFoodProvided,
-    this.initialMeals,
-    this.initialFoodProvider,
   });
 
   @override
-  State createState() => _MealsProvidedWidgetState();
+  ConsumerState<MealsProvidedWidget> createState() =>
+      _MealsProvidedWidgetState();
 }
 
-class _MealsProvidedWidgetState extends State<MealsProvidedWidget> {
-  late bool isFoodProvided;
-  late Map<String, bool> meals;
-  String? foodSelectionQ;
+class _MealsProvidedWidgetState extends ConsumerState<MealsProvidedWidget> {
+  final meals = {
+    'Breakfast': false,
+    'Lunch': false,
+    'Dinner': false,
+  };
 
   @override
   void initState() {
     super.initState();
-    print('Jara');
-    print(widget.initialIsFoodProvided);
-    print(widget.initialMeals);
-    print(widget.initialFoodProvider);
-    isFoodProvided = widget.initialIsFoodProvided ?? false;
-
-    meals = {
-      'Breakfast': widget.initialMeals?.contains('Breakfast') ?? false,
-      'Lunch': widget.initialMeals?.contains('Lunch') ?? false,
-      'Dinner': widget.initialMeals?.contains('Dinner') ?? false,
-    };
-
-    foodSelectionQ = widget.initialFoodProvider ??
-        (widget.foodProviderdata.isNotEmpty
-            ? widget.foodProviderdata[0].name
-            : null);
-    Future.microtask(() {
-      final foodSelection = Provider.of<FoodSelection>(context, listen: false);
-      foodSelection.setisFoodProvided(isFoodProvided);
-
-      if (isFoodProvided) {
-        meals.forEach((meal, selected) {
-          if (selected) foodSelection.addMeal(meal);
-        });
-        if (foodSelectionQ != null) {
-          foodSelection.setFoodProvider(foodSelectionQ!);
-        }
-      }
-    });
   }
 
   @override
   Widget build(BuildContext context) {
-    FoodSelection foodSelection =
-        Provider.of<FoodSelection>(context, listen: false);
+    final foodSelection = ref.watch(foodSelectionProvider);
 
     return Padding(
       padding: const EdgeInsets.only(
@@ -76,7 +41,6 @@ class _MealsProvidedWidgetState extends State<MealsProvidedWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header Row
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -91,22 +55,18 @@ class _MealsProvidedWidgetState extends State<MealsProvidedWidget> {
               Transform.scale(
                 scale: 0.6,
                 child: Switch(
-                  value: isFoodProvided,
+                  value: foodSelection.isFoodProvided,
                   activeColor: AppColors.app_primary_color,
                   onChanged: (value) {
-                    setState(() {
-                      isFoodProvided = value;
-                      widget.foodChoic(value);
-                      foodSelection.setisFoodProvided(value);
-                    });
+                    ref
+                        .read(foodSelectionProvider.notifier)
+                        .setIsFoodProvided(value);
                   },
                 ),
               ),
             ],
           ),
-
-          // Show meals & dropdown only if switch is ON
-          if (isFoodProvided)
+          if (foodSelection.isFoodProvided)
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -129,26 +89,20 @@ class _MealsProvidedWidgetState extends State<MealsProvidedWidget> {
                           );
                         },
                       ),
-                      title: Text(
-                        meal,
-                        style: GoogleFonts.nunito(fontSize: 16.0),
-                      ),
-                      value: meals[meal],
+                      title: Text(meal),
+                      value: foodSelection.selectedMeals.contains(meal),
                       onChanged: (bool? value) {
-                        setState(() {
-                          meals[meal] = value ?? false;
-                          if (value == true) {
-                            foodSelection.addMeal(meal);
-                          } else {
-                            foodSelection.removeMeal(meal);
-                          }
-                        });
+                        final notifier =
+                            ref.read(foodSelectionProvider.notifier);
+                        if (value == true) {
+                          notifier.addMeal(meal);
+                        } else {
+                          notifier.removeMeal(meal);
+                        }
                       },
                     ),
                   ),
                 ),
-
-                // Dropdown row
                 Padding(
                   padding: const EdgeInsets.only(top: 15, right: 8),
                   child: Row(
@@ -164,61 +118,70 @@ class _MealsProvidedWidgetState extends State<MealsProvidedWidget> {
                       const Spacer(),
                       Expanded(
                         child: Align(
-                          alignment: Alignment.topRight,
-                          child: DropdownButtonFormField<String>(
-                            isDense: true,
-                            value: foodSelectionQ,
-                            decoration: InputDecoration(
-                              isDense: true,
-                              contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 8),
-                              constraints: const BoxConstraints(maxWidth: 140),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                    color: AppColors.app_primary_color),
+                            alignment: Alignment.topRight,
+                            child: DropdownButtonFormField2<String>(
+                              isExpanded: true,
+                              value: (foodSelection.foodType != null &&
+                                      foodSelection.foodType!.isNotEmpty)
+                                  ? foodSelection.foodType
+                                  : null,
+                              hint: const Text(
+                                "Select",
+                                style:
+                                    TextStyle(color: Colors.grey, fontSize: 13),
                               ),
-                              enabledBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                    color: AppColors.app_primary_color),
-                              ),
-                              focusedBorder: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(
-                                    color: AppColors.app_primary_color),
-                              ),
-                            ),
-                            dropdownColor: Colors.white,
-                            items: widget.foodProviderdata.map((foodType) {
-                              return DropdownMenuItem<String>(
-                                value: foodType.name,
-                                child: SizedBox(
-                                  height: 24,
-                                  child: Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: Text(
-                                      foodType.name,
-                                      style: GoogleFonts.nunito(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w600,
-                                        color: Colors.black,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                            onChanged: (value) {
-                              setState(() {
-                                foodSelectionQ = value;
+                              decoration: InputDecoration(
+                                  contentPadding: EdgeInsets.zero,
+                                  constraints:
+                                      const BoxConstraints(maxHeight: 35),
+                                  border: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(3),
+                                      borderSide: const BorderSide(
+                                          color: AppColors.app_primary_color)),
+                                  focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(3),
+                                      borderSide: const BorderSide(
+                                          color: AppColors.app_primary_color)),
+                                  enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(3),
+                                      borderSide: const BorderSide(
+                                          color: AppColors.app_primary_color)),
+                                  disabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(3),
+                                      borderSide: const BorderSide(
+                                          color: AppColors.app_primary_color))),
+                              items: widget.foodProviderdata.map((foodType) {
+                                return DropdownMenuItem<String>(
+                                  value: foodType.name,
+                                  child: Text(foodType.name,
+                                      overflow: TextOverflow.ellipsis),
+                                );
+                              }).toList(),
+                              onChanged: (value) {
                                 if (value != null) {
-                                  foodSelection.setFoodProvider(value);
+                                  ref
+                                      .read(foodSelectionProvider.notifier)
+                                      .setFoodProvider(value);
                                 }
-                              });
-                            },
-                          ),
-                        ),
+                              },
+                              dropdownStyleData: DropdownStyleData(
+                                maxHeight: 200,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(4),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.1),
+                                      blurRadius: 6,
+                                      offset: const Offset(0, 3),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              menuItemStyleData: const MenuItemStyleData(
+                                height: 30,
+                              ),
+                            )),
                       ),
                     ],
                   ),

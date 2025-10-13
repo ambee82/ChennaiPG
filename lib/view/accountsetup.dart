@@ -34,7 +34,7 @@ import 'package:who_we/view/newLoginSignup/otpSubmit.dart';
 import 'package:who_we/viewmodal/addAddress_view_modal.dart';
 import 'package:who_we/viewmodal/otp_view_modal.dart';
 
-import '../utils/custom_country_codes.dart';
+import '../utils/custom_country_codes.dart';import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class AccountSetUp extends StatefulWidget {
   OtpViewModal otpViewModal;
@@ -1008,6 +1008,9 @@ class _AccountSetUpState extends State<AccountSetUp> {
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: controller,
         googleAPIKey: AppConstants().googleMapApk,
+        inputFormatters: [
+          NoLeadingSpaceFormatter(),
+        ],
         inputDecoration: InputDecoration(
           hintText: "Search your location",
           filled: true,
@@ -1121,6 +1124,7 @@ class _AccountSetUpState extends State<AccountSetUp> {
             FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
           if (doNotAllowSpecialChars ?? false)
             FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+          NoLeadingSpaceFormatter()
         ],
         readOnly: readOnly ? readOnly : false,
         onChanged: (value) {
@@ -1403,6 +1407,7 @@ class _CustomFieldState extends State<CustomField> {
                   RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
             if (widget.isMobile ?? false)
               FilteringTextInputFormatter.digitsOnly,
+            NoLeadingSpaceFormatter()
           ],
           readOnly: widget.readOnly,
           onChanged: (value) {
@@ -1566,6 +1571,7 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
                   selection: newValue.selection,
                 ),
               ),
+            NoLeadingSpaceFormatter()
           ],
           maxLength: widget.maxLength,
           keyboardType: widget.texttype,

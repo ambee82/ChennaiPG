@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:who_we/utils/keyboardActionUtils.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class InputTextField extends StatefulWidget {
   final String hintText;
@@ -79,6 +80,7 @@ class _InputTextFieldState extends State<InputTextField> {
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9]')),
               if (widget.numberWithFullStop ?? false)
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9.]')),
+              NoLeadingSpaceFormatter()
             ],
             style: GoogleFonts.nunito(
                 color: Colors.black, fontSize: 16, fontWeight: FontWeight.w500),

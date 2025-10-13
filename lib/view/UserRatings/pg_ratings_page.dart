@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:get/get.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/model/pg_ratings_model.dart';
-import 'package:who_we/view/UserRatings/state_management/pg_rating_state.dart';
+import 'package:who_we/view/UserRatings/state_management/pg_rating_state.dart';import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class PgRatingsPage extends ConsumerStatefulWidget {
   final String pgName;
@@ -124,7 +125,6 @@ class _PgRatingsPageState extends ConsumerState<PgRatingsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// PG Info card
               Card(
                 margin: EdgeInsets.zero,
                 color: Colors.white,
@@ -139,12 +139,12 @@ class _PgRatingsPageState extends ConsumerState<PgRatingsPage> {
                         borderRadius: BorderRadius.circular(12),
                         child: CachedNetworkImage(
                           imageUrl: widget.pgImage,
-                          width: 90,
-                          height: 90,
+                          width: 70,
+                          height: 70,
                           fit: BoxFit.cover,
                           placeholder: (context, url) => Container(
-                            width: 90,
-                            height: 90,
+                            width: 70,
+                            height: 70,
                             color: Colors.grey[200],
                           ),
                           errorWidget: (context, url, error) => const Icon(
@@ -159,6 +159,8 @@ class _PgRatingsPageState extends ConsumerState<PgRatingsPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(widget.pgName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                     fontSize: 18, fontWeight: FontWeight.bold)),
                             const SizedBox(height: 6),
@@ -169,6 +171,8 @@ class _PgRatingsPageState extends ConsumerState<PgRatingsPage> {
                                 const SizedBox(width: 4),
                                 Expanded(
                                   child: Text(widget.pgAddress,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                       style:
                                           TextStyle(color: Colors.grey[700])),
                                 ),
@@ -203,6 +207,10 @@ class _PgRatingsPageState extends ConsumerState<PgRatingsPage> {
               TextField(
                 controller: _reviewController,
                 maxLines: 4,
+                inputFormatters: [
+                  MaxLinesInputFormatter(4),
+                  NoLeadingSpaceFormatter()
+                ],
                 onChanged: (value) =>
                     ref.read(pgRatingProvider.notifier).updateReview(value),
                 decoration: InputDecoration(
@@ -338,14 +346,17 @@ class StarRatingRow extends ConsumerWidget {
           Row(
             children: List.generate(5, (index) {
               final filled = index < value;
-              return IconButton(
-                icon: Icon(filled ? Icons.star : Icons.star_border,
-                    color: AppColors.app_primary_color, size: 30),
-                onPressed: () {
+              return GestureDetector(
+                onTap: () {
                   ref
                       .read(pgRatingProvider.notifier)
                       .updateRating(category, index + 1.0);
                 },
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Icon(filled ? Icons.star : Icons.star_border,
+                      color: AppColors.app_primary_color, size: 28),
+                ),
               );
             }),
           )
@@ -354,3 +365,129 @@ class StarRatingRow extends ConsumerWidget {
     );
   }
 }
+
+class MaxLinesInputFormatter extends TextInputFormatter {
+  final int maxLines;
+
+  MaxLinesInputFormatter(this.maxLines);
+
+  @override
+  TextEditingValue formatEditUpdate(
+      TextEditingValue oldValue, TextEditingValue newValue) {
+    final newText = newValue.text;
+    final lines = '\n'.allMatches(newText).length + 1;
+
+    if (lines > maxLines) {
+      return oldValue;
+    }
+    return newValue;
+  }
+}
+
+// class MaxLinesInputFormatter extends TextInputFormatter {
+//   final int maxLines;
+//   final double? maxWidth;
+//   final TextStyle? textStyle;
+//
+//   MaxLinesInputFormatter(
+//       this.maxLines, {
+//         this.maxWidth,
+//         this.textStyle,
+//       });
+//
+//   @override
+//   TextEditingValue formatEditUpdate(
+//       TextEditingValue oldValue,
+//       TextEditingValue newValue,
+//       ) {
+//     // Count explicit newline characters
+//     final newLineCount = '\n'.allMatches(newValue.text).length + 1;
+//
+//     // If explicit newlines exceed max, reject
+//     if (newLineCount > maxLines) {
+//       return oldValue;
+//     }
+//
+//     // If we have width and text style, calculate wrapped lines
+//     if (maxWidth != null && textStyle != null) {
+//       final textPainter = TextPainter(
+//         text: TextSpan(
+//           text: newValue.text,
+//           style: textStyle,
+//         ),
+//         textDirection: TextDirection.ltr,
+//         maxLines: maxLines + 1, // Check one more than allowed
+//       );
+//
+//       textPainter.layout(maxWidth: maxWidth!);
+//
+//       // If text wraps beyond maxLines, reject the change
+//       if (textPainter.didExceedMaxLines) {
+//         return oldValue;
+//       }
+//     }
+//
+//     return newValue;
+//   }
+// }
+
+//
+// class AdvancedReviewTextField extends ConsumerStatefulWidget {
+//   const AdvancedReviewTextField({Key? key}) : super(key: key);
+//
+//   @override
+//   ConsumerState<AdvancedReviewTextField> createState() => _AdvancedReviewTextFieldState();
+// }
+//
+// class _AdvancedReviewTextFieldState extends ConsumerState<AdvancedReviewTextField> {
+//   final TextEditingController _reviewController = TextEditingController();
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return LayoutBuilder(
+//       builder: (context, constraints) {
+//         // Calculate available width (subtract padding)
+//         final horizontalPadding = 32.0; // 16 left + 16 right from contentPadding
+//         final borderWidth = 2.0; // Border thickness
+//         final maxWidth = constraints.maxWidth - horizontalPadding - borderWidth;
+//
+//         return TextField(
+//           controller: _reviewController,
+//           maxLines: 4,
+//           style: const TextStyle(fontSize: 16), // Must match formatter style
+//           inputFormatters: [
+//             MaxLinesInputFormatter(
+//               4,
+//               maxWidth: maxWidth,
+//               textStyle: const TextStyle(fontSize: 16),
+//             ),
+//           ],
+//           onChanged: (value) {
+//             // Your provider update
+//             // ref.read(pgRatingProvider.notifier).updateReview(value);
+//           },
+//           decoration: InputDecoration(
+//             hintText: "Share your experience...",
+//             filled: true,
+//             fillColor: Colors.grey[100],
+//             contentPadding: const EdgeInsets.all(16),
+//             border: OutlineInputBorder(
+//               borderRadius: BorderRadius.circular(12),
+//               borderSide: const BorderSide(color: Color(0xFF6200EA)),
+//             ),
+//             focusedBorder: OutlineInputBorder(
+//               borderRadius: BorderRadius.circular(12),
+//               borderSide: const BorderSide(color: Color(0xFF6200EA), width: 2),
+//             ),
+//           ),
+//         );
+//       },
+//     );
+//   }
+//
+//   @override
+//   void dispose() {
+//     _reviewController.dispose();
+//     super.dispose();
+//   }
+// }

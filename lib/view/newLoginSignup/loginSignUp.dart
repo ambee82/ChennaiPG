@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
-import 'package:provider/provider.dart';
+import 'package:provider/provider.dart' as provider;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/config/app_config_state.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/controllers/UserController.dart';
 import 'package:who_we/utils/keyboardActionUtils.dart';
@@ -15,18 +17,18 @@ import 'package:who_we/view/newLoginSignup/loginForm.dart';
 import 'package:who_we/view/newLoginSignup/otpSubmit.dart';
 import 'package:who_we/view/newLoginSignup/registerForm.dart';
 import 'package:who_we/viewmodal/login_view_modal.dart';
-import 'package:who_we/viewmodal/register_view_modal.dart';
+import 'package:who_we/viewmodal/register_view_modal.dart';import 'package:who_we/utils/no_leading_space_formatter.dart';
 
-class LoginSignup extends StatefulWidget {
+class LoginSignup extends ConsumerStatefulWidget {
   const LoginSignup({super.key, this.onBackPressed});
 
   final Function? onBackPressed;
 
   @override
-  State<LoginSignup> createState() => _LoginSignupState();
+  ConsumerState<LoginSignup> createState() => _LoginSignupState();
 }
 
-class _LoginSignupState extends State<LoginSignup> {
+class _LoginSignupState extends ConsumerState<LoginSignup> {
   bool buttonStatus = true;
   TextEditingController _pHcontroller = TextEditingController();
   TextEditingController _controllerFirstName = TextEditingController();
@@ -59,8 +61,8 @@ class _LoginSignupState extends State<LoginSignup> {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-    var loginModal = Provider.of<LoginViewModel>(context, listen: false);
-    var registerModal = Provider.of<RegisterViewModel>(context, listen: false);
+    var loginModal = provider.Provider.of<LoginViewModel>(context, listen: false);
+    var registerModal = provider.Provider.of<RegisterViewModel>(context, listen: false);
     return WillPopScope(
       onWillPop: () async {
         if (widget.onBackPressed != null) await widget.onBackPressed!();
@@ -229,6 +231,7 @@ class _LoginSignupState extends State<LoginSignup> {
       SnackBarUtils.showErrorSnackBar(context, "Please enter the phone no");
     } else {
       try {
+        ref.read(appConfigProvider.notifier).setLoginLoading(true);
         await viewModal.login(_pHcontroller.text, context);
         if (viewModal.loginResponse != null) {
           final response = viewModal.loginResponse!;
@@ -241,14 +244,15 @@ class _LoginSignupState extends State<LoginSignup> {
                 otp: response.data.otp.toString(),
                 isLogin: true,
               ),
-              transition: Transition
-                  .rightToLeft, // Choose from various transition options
-              duration: const Duration(milliseconds: 500),
+              transition: Transition.rightToLeft,
+              duration: const Duration(milliseconds: 300),
             );
           }
         }
       } catch (e) {
         print(e);
+      }finally{
+        ref.read(appConfigProvider.notifier).setLoginLoading(false);
       }
     }
   }
@@ -338,6 +342,7 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
             ),
           if (widget.doNotAllowSpecialChars ?? false)
             FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9\s@&_,-\.']")),
+          NoLeadingSpaceFormatter()
           // if (widget.allowSpace ?? true)
           //   FilteringTextInputFormatter.allow(RegExp(r'[\s]')),
         ],
@@ -396,7 +401,8 @@ class _MyNewTextFieldState extends State<MyNewTextField> {
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(5),
-            borderSide: const BorderSide(color: AppColors.app_primary_color, width: 2),
+            borderSide:
+                const BorderSide(color: AppColors.app_primary_color, width: 2),
           ),
           counterText: '',
         ),

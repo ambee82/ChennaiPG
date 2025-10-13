@@ -223,7 +223,8 @@ class _NewOwnerHomeScreenState
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks.first;
         setState(() {
-          cityName = place.locality;
+          // cityName = place.locality;
+          cityName = "Chennai";
         });
         print('City: $cityName');
       }
@@ -583,7 +584,9 @@ class _NewOwnerHomeScreenState
                   },
                   notifyOnTap: () {
                     Get.to(
-                      const NotificationScreeng(),
+                      const NotificationScreeng(
+                        isTenant: false,
+                      ),
                       transition: Transition.rightToLeft,
                       duration: const Duration(milliseconds: 500),
                     );

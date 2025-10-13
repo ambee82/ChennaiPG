@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:keyboard_actions/keyboard_actions.dart';
-import 'package:provider/provider.dart';
+import 'package:provider/provider.dart' as provider;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/modal/RememberPropertyModel3.dart';
 import 'package:who_we/utils/app_theme.dart';
@@ -20,6 +22,7 @@ import 'package:who_we/view/newAddProp/util_addProperty_form.dart';
 import 'package:who_we/viewmodal/property_view_modal.dart';
 import 'package:who_we/widgets/customLoader.dart';
 import '../../modal/remeberListModel.dart';
+import 'food_selection_state.dart';
 import 'new_addProp_deatils.dart';
 
 class PropertyCategory {
@@ -46,7 +49,7 @@ class PropertyCategory {
   }
 }
 
-class NewAddRentDetails extends StatefulWidget {
+class NewAddRentDetails extends ConsumerStatefulWidget {
   final bool? isresubmit;
   final int? propertyId;
   final String? propertycategory;
@@ -55,10 +58,10 @@ class NewAddRentDetails extends StatefulWidget {
       {super.key, this.isresubmit, this.propertyId, this.propertycategory});
 
   @override
-  State<NewAddRentDetails> createState() => NewAddRentDetailsState();
+  ConsumerState<NewAddRentDetails> createState() => NewAddRentDetailsState();
 }
 
-class NewAddRentDetailsState extends State<NewAddRentDetails> {
+class NewAddRentDetailsState extends ConsumerState<NewAddRentDetails> {
   final TextEditingController roomCategoryController = TextEditingController();
   final TextEditingController nameController = TextEditingController();
   List<String> selectedRoomCategories = [];
@@ -71,8 +74,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
 
   //pg modulue
   String? selectedCategory;
-  bool? isSelectedFoodProvider;
-  String? selectedMeals;
   bool guestAllowed = false;
 
   FocusNode _focusNode = FocusNode();
@@ -101,8 +102,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
   int availabilityIndex = -1;
   int communityIndex = -1;
   bool isLoading = false;
-
-  List<String> foodProvider = [];
 
   List<Map<String, dynamic>> propertyCommunity = [
     {
@@ -136,8 +135,27 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       counter.add(counters[i]);
     }
 
-    final myProvider = Provider.of<FoodSelection>(context, listen: false);
-
+    final foodProvider = ref.watch(foodSelectionProvider);
+    print('kiiiiiiii');
+    print({
+      "food_provided": foodProvider.selectedMeals,
+      "food_category": foodProvider.foodType,
+      "food_provideds":
+          foodProvider.isFoodProvided && foodProvider.selectedMeals.isNotEmpty
+              ? foodProvider.selectedMeals
+              : [],
+      "food_categorys":
+          foodProvider.isFoodProvided ? foodProvider.foodType : null,
+      "property_id": propertyId,
+      "pg_beds": counter,
+      "room_category": roomCategory,
+      "pg_expected_deposit": pgExpectedDeposit,
+      "pg_rent": pgRent,
+      "amenities": constructAmenitiesSection(),
+      'bathroom': selectedBathroomTypes.join(','),
+      'bills': selectedBills.join(','),
+      'guestAllowed': guestAllowed ? 1 : 0,
+    });
     return {
       //propertyId
       "property_id": propertyId,
@@ -147,8 +165,11 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       "pg_rent": pgRent,
       "amenities": constructAmenitiesSection(),
       "food_provided":
-          myProvider.selectedMeals.isNotEmpty ? myProvider.selectedMeals : [],
-      "food_category": myProvider.selectedFoodProvider,
+          foodProvider.isFoodProvided && foodProvider.selectedMeals.isNotEmpty
+              ? foodProvider.selectedMeals
+              : [],
+      "food_category":
+          foodProvider.isFoodProvided ? foodProvider.foodType : null,
       'bathroom': selectedBathroomTypes.join(','),
       'bills': selectedBills.join(','),
       'guestAllowed': guestAllowed ? 1 : 0,
@@ -206,7 +227,13 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
           value: (amenity) => false,
         );
       });
-      if (widget.isresubmit!) await getResubmitProperty(widget.propertyId!);
+      if (widget.isresubmit!) {
+        await getResubmitProperty(widget.propertyId!);
+      } else {
+        await Future.delayed(Duration.zero);
+        ref.read(foodSelectionProvider.notifier).reset();
+      }
+      ;
     }
   }
 
@@ -250,18 +277,14 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
       }
     }
 
-    final myProvider = Provider.of<FoodSelection>(context, listen: false);
+    final foodNotifier = ref.watch(foodSelectionProvider);
 
-    if (isSelectedFoodProvider == true && (myProvider.selectedMeals.isEmpty)) {
+    if (foodNotifier.isFoodProvided && (foodNotifier.selectedMeals.isEmpty)) {
       SnackBarUtils.showErrorSnackBar(context, 'Please select the meals.');
       return Future.value(-1);
     } else if (isOtherSelected && rentController.text.isEmpty) {
       SnackBarUtils.showErrorSnackBar(
           context, 'Please enter the other categories bed count.');
-      return Future.value(-1);
-    } else if (isSelectedFoodProvider == true &&
-        myProvider.selectedFoodProvider == null) {
-      SnackBarUtils.showErrorSnackBar(context, 'Please select the Food Type.');
       return Future.value(-1);
     }
     return WebService.addPGrent(generatePayload());
@@ -361,14 +384,6 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                         visible: selectedCategory == "PG",
                         child: MealsProvidedWidget(
                           foodProviderdata: foodProvidedTypes,
-                          foodChoic: (bool value) {
-                            setState(() {
-                              isSelectedFoodProvider = value;
-                            });
-                          },
-                          initialIsFoodProvided: isSelectedFoodProvider,
-                          initialMeals: foodProvider,
-                          initialFoodProvider: selectedMeals,
                         )),
                     Align(
                       alignment: Alignment.centerLeft,
@@ -446,7 +461,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                       ),
                     ),
                     const SizedBox(
-                      height: 75,
+                      height: 50,
                     )
                   ],
                 ),
@@ -755,6 +770,10 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           controller: rentControllers[index],
                           textInputAction: TextInputAction.done,
                           focusNode: rentFocusNode[index],
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(6)
+                          ],
                           decoration: InputDecoration(
                             labelText: '$rentLabel',
                             labelStyle: GoogleFonts.nunito(
@@ -785,6 +804,10 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
                           focusNode: depositeFocusNode[index],
                           textInputAction: TextInputAction.done,
                           controller: depositControllers[index],
+                          inputFormatters: [
+                            FilteringTextInputFormatter.digitsOnly,
+                            LengthLimitingTextInputFormatter(6)
+                          ],
                           decoration: InputDecoration(
                             labelText: 'Deposit',
                             labelStyle: GoogleFonts.nunito(
@@ -846,7 +869,7 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
   }
 
   int findObjectIndexById(int id, List<dynamic> list) {
-    print('Searching for ID: $id in List: ${list.map((e) => e.id).toList()}');
+
     return list.indexWhere((item) => item.id == id);
   }
 
@@ -1105,78 +1128,81 @@ class NewAddRentDetailsState extends State<NewAddRentDetails> {
 
     try {
       // Future.microtask(() async {
-        await Provider.of<PropertyProvider>(context, listen: false)
-            .fetchPropertyDetails(widget.propertyId!);
-        var value =
-            Provider.of<PropertyProvider>(context, listen: false).property;
+      await provider.Provider.of<PropertyProvider>(context, listen: false)
+          .fetchPropertyDetails(widget.propertyId!);
+      var value = provider.Provider.of<PropertyProvider>(context, listen: false)
+          .property;
 
-        if (value == null) {
-          return;
-        }
-        selectedRoomCategories = [...?value.roomCategory];
+      if (value == null) {
+        return;
+      }
+      selectedRoomCategories = [...?value.roomCategory];
 
-        roomCategoryController.text = selectedRoomCategories.join(", ");
-        print('Juiiii');
-        print(value.foodProvided);
-        print(value.foodCategory);
-        if (value.foodProvided != null && value.foodProvided!.isNotEmpty) {
-          setState(() {
-            isSelectedFoodProvider = true;
-            foodProvider = value.foodProvided!;
-            selectedMeals = (value.foodCategory != null &&
+      roomCategoryController.text = selectedRoomCategories.join(", ");
+      print('Juiiii');
+      print(value.foodProvided);
+      print(value.foodCategory);
+      if (value.foodProvided != null && value.foodProvided!.isNotEmpty) {
+        await Future.delayed(Duration.zero);
+        ref.read(foodSelectionProvider.notifier).initState(
+            isFoodProvided: true,
+            foodType: (value.foodCategory != null &&
                     value.foodCategory!.contains('Veg') &&
                     value.foodCategory!.contains('Non-Veg'))
                 ? 'Both'
-                : value.foodCategory;
-          });
+                : value.foodCategory,
+            selectedMeals: value.foodProvided ?? []);
+      } else {
+        await Future.delayed(Duration.zero);
+        ref.read(foodSelectionProvider.notifier).reset();
+      }
+
+      selectedBathroomTypes = value.bathroomTypes;
+      selectedBills = value.bills;
+      guestAllowed = value.guestAllowed == 1 ? true : false;
+
+      for (int i = 0; i < selectedRoomCategories.length; i++) {
+        String depositData =
+            (value.pgDeposit != null && value.pgDeposit!.length > i)
+                ? value.pgDeposit![i]
+                : "0-${selectedRoomCategories[i]}"; // fallback value
+
+        String rentData = (value.pgRent != null && value.pgRent!.length > i)
+            ? value.pgRent![i]
+            : "0-${selectedRoomCategories[i]}"; // fallback value
+
+        String rentAmount = rentData.split('-').first;
+        String deposit = depositData.split('-').first;
+        final romCount = depositData.split('-').last;
+
+        // Ensure counters is long enough
+        if (counters.length <= i) {
+          counters.add(int.parse(romCount));
+        } else {
+          counters[i] = int.parse(romCount);
         }
 
-        selectedBathroomTypes = value.bathroomTypes;
-        selectedBills = value.bills;
-        guestAllowed = value.guestAllowed == 1 ? true : false;
+        rentControllers.add(TextEditingController(text: rentAmount));
+        depositControllers.add(TextEditingController(text: deposit));
 
-        for (int i = 0; i < selectedRoomCategories.length; i++) {
-          String depositData =
-              (value.pgDeposit != null && value.pgDeposit!.length > i)
-                  ? value.pgDeposit![i]
-                  : "0-${selectedRoomCategories[i]}"; // fallback value
+        rentFocusNode.add(FocusNode());
+        depositeFocusNode.add(FocusNode());
+      }
 
-          String rentData = (value.pgRent != null && value.pgRent!.length > i)
-              ? value.pgRent![i]
-              : "0-${selectedRoomCategories[i]}"; // fallback value
+      if (value.availability != null) {
+        availabilityIndex =
+            findObjectIndexById(value.availability!, availablilityTypes);
+        availablityController.text = value.availability!.toString();
+      }
 
-          String rentAmount = rentData.split('-').first;
-          String deposit = depositData.split('-').first;
-          final romCount = depositData.split('-').last;
+      communityIndex =
+          findObjectIndexByName(value.community ?? "", propertyCategory);
+      categoryName = value.community ?? "";
 
-          // Ensure counters is long enough
-          if (counters.length <= i) {
-            counters.add(int.parse(romCount));
-          } else {
-            counters[i] = int.parse(romCount);
-          }
-
-          rentControllers.add(TextEditingController(text: rentAmount));
-          depositControllers.add(TextEditingController(text: deposit));
-
-          rentFocusNode.add(FocusNode());
-          depositeFocusNode.add(FocusNode());
-        }
-
-        if (value.availability != null) {
-          availabilityIndex =
-              findObjectIndexById(value.availability!, availablilityTypes);
-          availablityController.text = value.availability!.toString();
-        }
-
-        communityIndex =
-            findObjectIndexByName(value.community ?? "", propertyCategory);
-        categoryName = value.community ?? "";
-
-        selectedAmenities.clear();
-        for (var entry in value.selectedamenities!) {
-          selectedAmenities[entry.amenityId!] = entry.isActive == 1;
-        }
+      selectedAmenities.clear();
+      for (var entry in value.selectedamenities!) {
+        selectedAmenities[entry.amenityId!] = entry.isActive == 1;
+      }
       // });
     } catch (e) {
       print("Error loading property: $e");

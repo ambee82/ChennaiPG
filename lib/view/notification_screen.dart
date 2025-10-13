@@ -29,7 +29,9 @@ import 'package:who_we/view/verification/tenant_enquiries_list.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 class NotificationScreeng extends ConsumerStatefulWidget {
-  const NotificationScreeng({super.key});
+  final bool isTenant;
+
+  const NotificationScreeng({super.key, required this.isTenant});
 
   @override
   ConsumerState<NotificationScreeng> createState() =>
@@ -165,49 +167,61 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
                           ),
                           TextButton(
                               onPressed: () {
-                                readAllNotification();
+                                if (ref.read(pgListProvider).notificationCount >
+                                    0) readAllNotification();
                               },
                               child: Text(
                                 'Mark all as read',
                                 textScaler: const TextScaler.linear(1.1),
                                 style: AppTextStyles.rentAmount.copyWith(
-                                    color: AppColors.app_primary_color),
+                                    color: ref
+                                                .read(pgListProvider)
+                                                .notificationCount >
+                                            0
+                                        ? AppColors.app_primary_color
+                                        : Colors.grey),
                               ))
                         ],
                       ),
-                      Container(
-                        alignment: Alignment.centerLeft,
-                        padding: EdgeInsets.zero,
-                        child: TabBar(
-                          indicatorColor: AppColors.app_primary_color,
-                          controller: _tabController,
-                          labelPadding:
-                              const EdgeInsets.symmetric(horizontal: 5),
+                      if (!widget.isTenant)
+                        Container(
+                          alignment: Alignment.centerLeft,
                           padding: EdgeInsets.zero,
-                          indicatorPadding: EdgeInsets.zero,
-                          isScrollable: true,
-                          tabAlignment: TabAlignment.start,
-                          tabs: [
-                            buildTab('All', 0),
-                            buildTab('Verification', 1),
-                            buildTab('Ratings', 2),
-                          ],
+                          child: TabBar(
+                            indicatorColor: AppColors.app_primary_color,
+                            controller: _tabController,
+                            labelPadding:
+                                const EdgeInsets.symmetric(horizontal: 5),
+                            padding: EdgeInsets.zero,
+                            indicatorPadding: EdgeInsets.zero,
+                            isScrollable: true,
+                            tabAlignment: TabAlignment.start,
+                            tabs: [
+                              buildTab('All', 0),
+                              buildTab('Verification', 1),
+                              buildTab('Ratings', 2),
+                            ],
+                          ),
                         ),
-                      ),
                       _isLoading
                           ? const CircularProgressIndicator()
-                          : Expanded(
-                              child: TabBarView(
-                                controller: _tabController,
-                                children: [
-                                  buildNotificationList(notificationList),
-                                  buildNotificationList(
-                                      filterNotifications('Verification')),
-                                  buildNotificationList(
-                                      filterNotifications('Rating')),
-                                ],
-                              ),
-                            ),
+                          : widget.isTenant
+                              ? Expanded(
+                                  child:
+                                      buildNotificationList(notificationList),
+                                )
+                              : Expanded(
+                                  child: TabBarView(
+                                    controller: _tabController,
+                                    children: [
+                                      buildNotificationList(notificationList),
+                                      buildNotificationList(
+                                          filterNotifications('Verification')),
+                                      buildNotificationList(
+                                          filterNotifications('Rating')),
+                                    ],
+                                  ),
+                                ),
                     ],
                   ),
                 ),
@@ -254,7 +268,7 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
           );
           break;
         default:
-          targetScreen = const NotificationScreeng();
+          targetScreen = NotificationScreeng(isTenant: widget.isTenant);
           break;
       }
 
@@ -268,7 +282,7 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
       switch (module) {
         case 'Verification':
           targetScreen = const TenantEnquiriesList(
-            isBottomMenu: true,
+            isBottomMenu: false,
           );
           //     VerificationTenantListScreen(
           //   isBottomMenu: false,
@@ -289,7 +303,7 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
           );
 
         default:
-          targetScreen = const NotificationScreeng();
+          targetScreen = NotificationScreeng(isTenant: widget.isTenant);
           break;
       }
 
@@ -331,7 +345,7 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
               final notification = notifications[index];
 
               return Dismissible(
-                key: Key(notifications[index].id!.toString()),
+                key: Key(notification.id!.toString()),
                 direction: DismissDirection.horizontal,
                 background: Container(
                   color: Colors.red,
@@ -346,16 +360,25 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
                   child: const Icon(Icons.delete, color: Colors.white),
                 ),
                 onDismissed: (direction) async {
-                  await WebService.deleteNotification(notifications[index].id!)
-                      .then(
-                    (value) {
-                      if (value == 200) {
-                        getNotification(false);
-                        SnackBarUtils.showSuccessSnackBar(
-                            context, 'Notification deleted successfully');
-                      }
-                    },
-                  );
+                  setState(() {
+                    notifications.removeAt(index);
+                  });
+
+                  final statusCode =
+                      await WebService.deleteNotification(notification.id!);
+                  if (statusCode == 200) {
+                    getNotification(false);
+                    SnackBarUtils.showSuccessSnackBar(
+                        context, 'Notification deleted successfully');
+                  } else {
+                    setState(() {
+                      notifications.insert(index, notification);
+                    });
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                          content: Text('Failed to delete notification')),
+                    );
+                  }
                 },
                 child: ListTile(
                   onTap: () async {
@@ -393,7 +416,7 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
                   },
                   leading: CircleAvatar(
                     radius: 35,
-                    backgroundColor: AppColors.secondary_color.withOpacity(0.3),
+                    backgroundColor: AppColors.secondary_color.withOpacity(0.1),
                     child: ClipOval(
                       child: CachedNetworkImage(
                         fit: BoxFit.cover,
@@ -403,7 +426,7 @@ class _NotificationScreengState extends ConsumerState<NotificationScreeng>
                             ? notification.propertymedia!.filePath!
                             : "",
                         errorWidget: (context, url, error) =>
-                            const Icon(Icons.no_photography_rounded),
+                            const Icon(Icons.house_rounded),
                       ),
                     ),
                   ),

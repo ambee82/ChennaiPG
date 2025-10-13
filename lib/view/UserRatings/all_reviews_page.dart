@@ -96,12 +96,19 @@ class AllReviewsPage extends StatelessWidget {
                 title: Text(r.username.toString()),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(HeaderConstant.formatDate(r.createdAt),
                         style:
                             const TextStyle(fontSize: 11, color: Colors.grey)),
-                    const SizedBox(height: 4),
-                    Text(r.review ?? 'No review available.'),
+                    if (r.review != null && r.review!.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        r.review ?? '',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ]
                   ],
                 ),
                 trailing: Row(

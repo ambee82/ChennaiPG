@@ -91,7 +91,8 @@ class _VerifyContainerState extends ConsumerState<VerifyContainer> {
     PGRatingModel? rating;
     try {
       rating = tenantRatings.firstWhere(
-        (element) => element.verificationId == verificationId,
+        (element) =>
+            element.propertyId == widget.verification.verification?.propertyId,
       );
     } catch (e) {
       rating = null;
@@ -177,57 +178,67 @@ class _VerifyContainerState extends ConsumerState<VerifyContainer> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Row(
-                                children: [
-                                  Text(
-                                    '${widget.verification.verification!.property!.propertyName}',
-                                    style: GoogleFonts.nunito(
-                                      fontSize: 14,
-                                      color: Colors.black,
-                                      fontWeight: FontWeight.w600,
-                                    ), // Prevent wrapping
-                                  ),
-                                  const SizedBox(width: 10),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 6, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(8),
-                                      border: Border.all(
-                                          color: AppColors.app_primary_color),
-                                      color: Colors.white,
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: [
-                                        CircleAvatar(
-                                          radius: 5,
-                                          backgroundColor: getStatusColor(widget
-                                              .verification
-                                              .verification!
-                                              .status!),
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        '${widget.verification.verification!.property!.propertyName}',
+                                        style: GoogleFonts.nunito(
+                                          fontSize: 14,
+                                          color: Colors.black,
+                                          fontWeight: FontWeight.w600,
                                         ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          '${getStatus(widget.verification.verification!.status!)}',
-                                          style: GoogleFonts.nunito(
-                                            fontSize: 12,
-                                            color: const Color(0XFF333333),
-                                            fontWeight: FontWeight.w500,
+                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 1,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6, vertical: 4),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(
+                                            color: AppColors.app_primary_color),
+                                        color: Colors.white,
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          CircleAvatar(
+                                            radius: 5,
+                                            backgroundColor: getStatusColor(
+                                              widget.verification.verification!
+                                                  .status!,
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            '${getStatus(widget.verification.verification!.status!)}',
+                                            style: GoogleFonts.nunito(
+                                              fontSize: 12,
+                                              color: const Color(0XFF333333),
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                               PopupMenuButton<String>(
                                 position: PopupMenuPosition.under,
                                 padding: EdgeInsets.zero,
+                                color: Colors.white,
                                 surfaceTintColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
                                 onSelected: (value) async {
                                   if (value == "Delete") {
-                                    widget.onDelete!();
+                                    widget.onDelete?.call();
                                   }
                                 },
                                 icon: const Icon(
@@ -236,19 +247,22 @@ class _VerifyContainerState extends ConsumerState<VerifyContainer> {
                                   size: 20,
                                 ),
                                 itemBuilder: (context) => [
-                                  PopupMenuItem<String>(
+                                  const PopupMenuItem<String>(
                                     value: 'Delete',
-                                    child: Container(
-                                      padding: const EdgeInsets.only(left: 8),
-                                      child: const Row(
-                                        children: [
-                                          Icon(Icons.delete, size: 18),
-                                          SizedBox(width: 5),
-                                          Text('Delete')
-                                        ],
-                                      ),
+                                    height: 32,
+                                    child: Row(
+                                      children: [
+                                        Icon(Icons.delete,
+                                            size: 16, color: Colors.black),
+                                        SizedBox(width: 6),
+                                        Text(
+                                          'Delete',
+                                          style: TextStyle(
+                                              fontSize: 13,
+                                              color: Colors.black),
+                                        ),
+                                      ],
                                     ),
-                                    padding: const EdgeInsets.all(0),
                                   ),
                                 ],
                               ),

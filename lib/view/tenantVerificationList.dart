@@ -102,7 +102,6 @@ class _VerificationTenantListScreenState
   );
 
   static String? birthDateValidator(String? value) {
-    print("value getting====>${value}");
     if (value == null || value.isEmpty) {
       return 'Date is required';
     }
@@ -601,7 +600,6 @@ class _VerificationTenantListScreenState
       setState(() {
         isLoading = false;
       });
-      print("rrrrrrrrrrrrrrrr value $value");
       if (value == 200) {
         SnackBarUtils.showSuccessSnackBar(
             context, 'Verification re-requested successfully');

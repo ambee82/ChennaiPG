@@ -9,6 +9,7 @@ import 'package:who_we/service/webservice.dart';
 
 import 'package:who_we/utils/app_constance.dart';
 import 'package:who_we/utils/keyboardUtils.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 import 'package:who_we/utils/responsiveUtils.dart';
 
 class SearchContainer extends StatefulWidget {
@@ -50,6 +51,7 @@ class SearchContainerState extends State<SearchContainer> {
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: widget.controller,
         googleAPIKey: AppConstants().googleMapApk,
+        inputFormatters: [NoLeadingSpaceFormatter()],
         inputDecoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 10, vertical: 10),

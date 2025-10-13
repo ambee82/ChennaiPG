@@ -19,6 +19,7 @@ import 'package:who_we/view/propertydetails.dart';
 import 'filter_screen.dart';
 import 'listPropertyMapScreen.dart';
 import 'newLoginSignup/loginSignUp.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class NewPgListScreen extends ConsumerStatefulWidget {
   final String currentLocation;
@@ -89,6 +90,7 @@ class _NewPgListScreenState extends ConsumerState<NewPgListScreen>
                       ),
                       child: TextField(
                         controller: searchController,
+                        inputFormatters: [NoLeadingSpaceFormatter()],
                         decoration: InputDecoration(
                           hintText: 'Search by city or area',
                           hintStyle: GoogleFonts.poppins(

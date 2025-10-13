@@ -186,7 +186,8 @@ class _CustomizePgRequestPageState
                               controller: minController,
                               keyboardType: TextInputType.number,
                               inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(6),
                               ],
                             ),
                           ),
@@ -202,7 +203,8 @@ class _CustomizePgRequestPageState
                               controller: maxController,
                               keyboardType: TextInputType.number,
                               inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(6),
                               ],
                             ),
                           ),
@@ -225,7 +227,8 @@ class _CustomizePgRequestPageState
                               controller: depositMinController,
                               keyboardType: TextInputType.number,
                               inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(6),
                               ],
                             ),
                           ),
@@ -242,7 +245,8 @@ class _CustomizePgRequestPageState
                               controller: depositMaxController,
                               keyboardType: TextInputType.number,
                               inputFormatters: [
-                                FilteringTextInputFormatter.digitsOnly
+                                FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(6),
                               ],
                             ),
                           ),

@@ -78,18 +78,18 @@ class PgDetailNotifier extends StateNotifier<PgDetailState> {
         }
 
         final property = await WebService.propertyDetailGuest(propertyId);
-        lat = double.tryParse(property.location.latitude) ?? 13.0466764;
-        lng = double.tryParse(property.location.longitude) ?? 80.2134936;
+        lat = double.tryParse(property.location?.latitude ?? "13.0466764") ??
+            13.0466764;
+        lng = double.tryParse(property.location?.longitude ?? '80.2134936') ??
+            80.2134936;
         state = state.copyWith(
             propertyDetail: property.copyWith(isFavorite: isFavorite ? 1 : 0));
 
         state = state.copyWith(
             initialPosition: CameraPosition(
           target: LatLng(
-            double.tryParse(property.location.latitude) ??
-                double.parse("13.0466764"),
-            double.tryParse(property.location.longitude) ??
-                double.parse("80.2134936"),
+            double.parse(property.location?.latitude ?? "13.0466764"),
+            double.parse(property.location?.longitude ?? '80.2134936'),
           ),
           zoom: 14.0,
         ));
@@ -97,25 +97,21 @@ class PgDetailNotifier extends StateNotifier<PgDetailState> {
             marker: Marker(
           markerId: const MarkerId('current-location'),
           position: LatLng(
-            double.tryParse(property.location.latitude) ??
-                double.parse("13.0466764"),
-            double.tryParse(property.location.longitude) ??
-                double.parse("80.2134936"),
+            double.parse(property.location?.latitude ?? "13.0466764"),
+            double.parse(property.location?.longitude ?? '80.2134936'),
           ),
           draggable: true,
         ));
       } else {
         final value = await WebService.propertyDetailUser(propertyId);
-        lat = double.tryParse(value.location.latitude) ?? 13.0466764;
-        lng = double.tryParse(value.location.longitude) ?? 80.2134936;
+        lat = double.parse(value.location?.latitude ?? '13.0466764');
+        lng = double.parse(value.location?.longitude ?? '80.2134936');
         state = state.copyWith(propertyDetail: value);
         state = state.copyWith(
             initialPosition: CameraPosition(
           target: LatLng(
-            double.parse(
-                "${value.location.latitude.isNotEmpty ? value.location.latitude : 13.0466764}"),
-            double.parse(
-                "${value.location.longitude.isNotEmpty ? value.location.longitude : 80.2134936}"),
+            double.parse("${value.location?.latitude ?? '13.0466764'}"),
+            double.parse("${value.location?.longitude ?? '80.2134936'}"),
           ),
           zoom: 14.0,
         ));
@@ -123,10 +119,8 @@ class PgDetailNotifier extends StateNotifier<PgDetailState> {
             marker: Marker(
           markerId: const MarkerId('current-location'),
           position: LatLng(
-            double.parse(
-                "${value.location.latitude.isNotEmpty ? value.location.latitude : 13.0466764}"),
-            double.parse(
-                "${value.location.longitude.isNotEmpty ? value.location.longitude : 80.2134936}"),
+            double.parse("${value.location?.latitude ?? '13.0466764'}"),
+            double.parse("${value.location?.longitude ?? '80.2134936'}"),
           ),
           draggable: true,
         ));
@@ -337,21 +331,23 @@ class PgDetailNotifier extends StateNotifier<PgDetailState> {
           'duration': durationText,
           'photoUrl': photoUrl,
         });
+        if (lat != placeLat && lng != placeLng) {
+          final marker = Marker(
+            markerId: MarkerId(placeId),
+            position: LatLng(placeLat, placeLng),
+            infoWindow: InfoWindow(
+              title: placeName,
+              snippet: "$distanceText • $durationText",
+            ),
+            icon:
+                BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+            onTap: () {
+              onPlaceTapped(placeId);
+            },
+          );
 
-        final marker = Marker(
-          markerId: MarkerId(placeId),
-          position: LatLng(placeLat, placeLng),
-          infoWindow: InfoWindow(
-            title: placeName,
-            snippet: "$distanceText • $durationText",
-          ),
-          icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
-          onTap: () {
-            onPlaceTapped(placeId);
-          },
-        );
-
-        newMarkers.add(marker);
+          newMarkers.add(marker);
+        }
       }
 
       state = state.copyWith(markers: newMarkers, loadingMapPlaces: false);

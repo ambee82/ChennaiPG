@@ -33,6 +33,7 @@ import 'package:who_we/widgets/customLoader.dart';
 import 'package:who_we/widgets/new_search_screen.dart';
 import 'package:who_we/widgets/placeSearchContainer.dart';
 import 'package:dropdown_search/dropdown_search.dart';
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class PropertyListing extends StatefulWidget {
   dynamic propertyType;
@@ -383,17 +384,11 @@ class _PropertyListingState extends State<PropertyListing>
         body: data,
         headers: headers,
       );
-      print('zzzzzzzzzzzzz123456=====>${data}');
-      print("headers==>${headers}");
       Logger().d(await prefs.getString('user_token'));
       Logger().d(response.body);
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        // print("zzzzzzzzzzzz3====>${responseData["data"][13]["is_favorite"]}");
-        // for(var res in responseData["data"]){
-        //   print("getting from api 1234567890=${res["is_favorite"]}==>${res["id"]}");
-        // }
         var data = PropertyListModal.fromJson(responseData);
         setState(() {
           isSuggestionHome = data.homesuggestion ?? false;
@@ -429,9 +424,7 @@ class _PropertyListingState extends State<PropertyListing>
       isLogggedin = prefs.getBool('isLoggedIn') ?? false;
     });
 
-    print("gettinglogin===>${isLogggedin}");
     String? jsonBhk = await prefs.getString('bhk');
-    // isLogggedin = prefs.getBool('isLoggedIn') ?? false;
 
     if (jsonBhk != null) {
       List<dynamic> bhkTypeMaps = jsonDecode(jsonBhk);
@@ -467,13 +460,9 @@ class _PropertyListingState extends State<PropertyListing>
     return null;
   }
 
-//   int findObjectIndexById(int id, List<dynamic> list) {
-//   print('Searching for ID: $id in List: ${list.map((e) => e.id).toList()}');
-//   return list.indexWhere((item) => item.id == id);
-// }
+
 
   String? findObjectNameById(int id, List<Commercial> list) {
-    print('Searching for ID: $id in List: ${list.map((e) => e.id).toList()}');
 
     var foundItem = list.cast<Commercial?>().firstWhere(
           (item) => item?.id == id,
@@ -899,6 +888,7 @@ class _PropertyListingState extends State<PropertyListing>
                       child: TextFormField(
                         controller: controllerPropertyName,
                         textInputAction: TextInputAction.done,
+                        inputFormatters: [NoLeadingSpaceFormatter()],
                         decoration: InputDecoration(
                           hintText: "Search by property name",
                           hintStyle: GoogleFonts.nunito(

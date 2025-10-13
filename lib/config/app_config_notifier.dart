@@ -13,6 +13,10 @@ class AppConfigNotifier extends StateNotifier<AppConfigState> {
     state = state.copyWith(isLoading: loading);
   }
 
+  void setLoginLoading(bool loading) {
+    state = state.copyWith(loginLoading: loading);
+  }
+
   void setAmenities(List<Amenity> list) {
     state = state.copyWith(amenities: list);
   }

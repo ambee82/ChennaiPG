@@ -225,8 +225,7 @@ class WebService {
           await prefs.setString(
               'subscribed_plans', jsonEncode(responseData['subscribed_plans']));
         }
-        bool test = prefs.getBool("isLoggedIn")!;
-        Logger().i(result.data);
+
         return result;
       } else {
         final Map<String, dynamic> responseData = json.decode(response.body);
@@ -619,10 +618,6 @@ class WebService {
         'Authorization': 'Bearer ${prefs.getString('user_token')}'
       };
 
-      print('Laaa');
-      print(image);
-      print(profile_images);
-      print((image.isEmpty && profile_images.isEmpty) ? 'true' : 'false');
       var request =
           http.MultipartRequest('POST', Uri.parse('${baseUrl}editProfile'));
       request.fields.addAll({
@@ -654,7 +649,12 @@ class WebService {
 
       request.headers.addAll(headers);
 
+      print('Laaa');
+      print(image);
+      print(profile_images);
+      print((image.isEmpty && profile_images.isEmpty) ? 'true' : 'false');
       print(request.fields);
+      print(request.files.firstOrNull?.filename);
 
       var response = await request.send();
 
@@ -1293,14 +1293,10 @@ class WebService {
 
         return responseData['statuscode'];
       } else {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-
-        // SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
-
-        throw Exception('Failed to sendOtp: ${response.body}');
+        return 400;
       }
     } catch (e) {
-      throw Exception('Failed to updatePh: $e');
+      return 500;
     }
   }
 
@@ -1348,6 +1344,35 @@ class WebService {
       }
     } catch (e) {
       throw Exception('Failed to sendOtp: ${e}');
+    }
+  }
+
+  static Future<TenantHome> getHomeNotification(
+      int role, String lat, String long) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    var headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ${prefs.getString('user_token')}'
+    };
+
+    var data = json.encode({"role": role, "latitude": lat, "longitude": long});
+
+    try {
+      final response = await http.post(Uri.parse('${baseUrl}home'),
+          body: data, headers: headers);
+
+      print('${baseUrl}home');
+      print(json.encode({"role": role, "latitude": lat, "longitude": long}));
+
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> responseData = json.decode(response.body);
+
+        return TenantHome.fromJson(responseData);
+      } else {
+        throw Exception('Failed to gettenanthome ${response.body}');
+      }
+    } catch (e) {
+      throw Exception('Failed to gettenanthome: ${e}');
     }
   }
 

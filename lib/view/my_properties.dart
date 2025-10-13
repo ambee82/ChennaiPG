@@ -47,10 +47,8 @@ class MyProperties extends ConsumerStatefulWidget {
 class _MyPropertiesState extends ConsumerState<MyProperties>
     with TickerProviderStateMixin {
   int currentindex = 1;
-  late Future<List<Myproperty>> properties;
 
   TabController? verifyController;
-  bool isLoading = false;
   Widget? loadingWidget;
   List<Map<String, dynamic>> propertyTypes = [];
   List<Map<String, dynamic>> commercialpropertyTypes = [];
@@ -66,7 +64,7 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
     selectedIndex = widget.tabs;
     verifyController =
         TabController(length: 3, vsync: this, initialIndex: widget.tabs);
-    properties = getProperty();
+    getProperty();
     _getProfileData();
     getSource();
   }
@@ -95,50 +93,9 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
 
   List<int> activeLists = [];
 
-  Future<List<Myproperty>> getProperty() async {
-    setState(() {
-      isLoading = true;
-    });
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    var headers = {'Authorization': 'Bearer ${prefs.getString('user_token')}'};
-
-    try {
-      final response = await http.get(
-        Uri.parse('${WebService.baseUrl}properties'),
-        headers: headers,
-      );
-
-      if (response.statusCode == 200) {
-        Map<String, dynamic> jsonResponse = json.decode(response.body);
-        List<Home> homeList = (jsonResponse['home'] as List)
-            .map((data) => Home.fromJson(data))
-            .toList();
-
-        List<Commercial> commercialList = (jsonResponse['commercial'] as List)
-            .map((data) => Commercial.fromJson(data))
-            .toList();
-        List<PayingGest> pgList = (jsonResponse['PG'] as List)
-            .map((data) => PayingGest.fromJson(data))
-            .toList();
-        // ✅ Extract first PG's pg_bed_count
-        if (jsonResponse['PG'] is List && jsonResponse['PG'].isNotEmpty) {
-          pgCount = jsonResponse['PG'][0]['pg_bed_count'] ?? 0;
-        }
-
-        debugPrint("PG Bed Count: $pgCount");
-        setState(() {
-          isLoading = false;
-        });
-        return [
-          Myproperty(
-              home: homeList, commercial: commercialList, payingGest: pgList)
-        ];
-      } else {
-        throw Exception('Failed to get properties: ${response.body}');
-      }
-    } catch (e) {
-      throw Exception('Failed to get properties: $e');
-    }
+  Future<void> getProperty() async {
+    await Future.delayed(Duration.zero);
+    ref.read(pgListProvider.notifier).loadMyProperties();
   }
 
   _getProfileData() async {
@@ -159,9 +116,6 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
   }
 
   @override
-  void didPopNext() {}
-
-  @override
   void dispose() {
     verifyController!.dispose();
     super.dispose();
@@ -169,6 +123,7 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
 
   @override
   Widget build(BuildContext context) {
+    final pgListState = ref.watch(pgListProvider);
     return Scaffold(
       appBar: AppBar(
           backgroundColor: Colors.white,
@@ -184,74 +139,96 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                   onPressed: () {
                     Navigator.pop(context);
                   })),
-      body: isLoading
+      body: pgListState.isPropertyLoading
           ? const CustomLoader()
-          : FutureBuilder<List<Myproperty>>(
-              future: properties,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
-                } else if (snapshot.hasError) {
-                  return Center(
-                    child: Text('Error: ${snapshot.error}'),
-                  );
-                } else if (snapshot.hasData) {
-                  return Column(
-                    children: [
-                      Expanded(
-                        child: snapshot.data![0].payingGest!.isNotEmpty
-                            ? _buildPGTab(snapshot.data![0].payingGest)
-                            : _buildEmptyPropertyState(
+          : pgListState.myProperties.isEmpty
+              ? _buildEmptyPropertyState(
+                  context,
+                  "assets/decorationImage/mypropertyempty.jpg",
+                  "No properties added yet.",
+                  () {
+                    widget.email != ""
+                        ? Get.to(
+                            AddPropHome(
+                              draftStep: 1,
+                              propertyCategory: 2,
+                            ),
+                            transition: Transition.rightToLeft,
+                            duration: const Duration(milliseconds: 500),
+                          )
+                        : showAccountConfirmationDialog(
+                            context: context,
+                            title: 'Profile Setup Incomplete',
+                            content: 'Please complete your profile to continue',
+                            onAccountSetup: () async {
+                              Navigator.pushReplacement(
                                 context,
-                                "assets/decorationImage/mypropertyempty.jpg",
-                                "No properties added yet.",
-                                () {
-                                  widget.email != ""
-                                      ? Get.to(
-                                          AddPropHome(
-                                            draftStep: 1,
-                                            propertyCategory: 2,
-                                          ),
-                                          transition: Transition.rightToLeft,
-                                          // Choose from various transition options
-                                          duration:
-                                              const Duration(milliseconds: 500),
-                                        )
-                                      : showAccountConfirmationDialog(
-                                          context: context,
-                                          title: 'Profile Setup Incomplete',
-                                          content:
-                                              'Please complete your profile to continue',
-                                          onAccountSetup: () async {
-                                            Navigator.pushReplacement(
-                                                context,
-                                                MaterialPageRoute(
-                                                    builder: (context) =>
-                                                        AccountSetUp(
-                                                          otpViewModal: provider
-                                                                  .Provider
-                                                              .of<OtpViewModal>(
-                                                                  context,
-                                                                  listen:
-                                                                      false),
-                                                          type: 0,
-                                                          isGoogleLogin: false,
-                                                          userData: const {},
-                                                        )));
-                                          },
-                                        );
-                                },
-                              ),
-                      ),
-                    ],
-                  );
-                } else {
-                  return const Center(
-                    child: Text('No listing found'),
-                  );
-                }
-              },
-            ),
+                                MaterialPageRoute(
+                                  builder: (context) => AccountSetUp(
+                                    otpViewModal:
+                                        provider.Provider.of<OtpViewModal>(
+                                      context,
+                                      listen: false,
+                                    ),
+                                    type: 0,
+                                    isGoogleLogin: false,
+                                    userData: const {},
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                  },
+                )
+              : Column(
+                  children: [
+                    Expanded(
+                      child: pgListState.myProperties.isNotEmpty
+                          ? _buildPGTab(pgListState.myProperties)
+                          : _buildEmptyPropertyState(
+                              context,
+                              "assets/decorationImage/mypropertyempty.jpg",
+                              "No PGs found for this property.",
+                              () {
+                                widget.email != ""
+                                    ? Get.to(
+                                        AddPropHome(
+                                          draftStep: 1,
+                                          propertyCategory: 2,
+                                        ),
+                                        transition: Transition.rightToLeft,
+                                        duration:
+                                            const Duration(milliseconds: 500),
+                                      )
+                                    : showAccountConfirmationDialog(
+                                        context: context,
+                                        title: 'Profile Setup Incomplete',
+                                        content:
+                                            'Please complete your profile to continue',
+                                        onAccountSetup: () async {
+                                          Navigator.pushReplacement(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  AccountSetUp(
+                                                otpViewModal: provider.Provider
+                                                    .of<OtpViewModal>(
+                                                  context,
+                                                  listen: false,
+                                                ),
+                                                type: 0,
+                                                isGoogleLogin: false,
+                                                userData: const {},
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      );
+                              },
+                            ),
+                    ),
+                  ],
+                ),
     );
   }
 
@@ -261,16 +238,15 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
   }
 
   Widget _buildPGTab(
-    List<PayingGest>? pg,
+    List<PayingGest> pg,
   ) {
-    // pg!.sort((a, b) => a.status!.compareTo(b.status!));
-    List<PayingGest> groupedHomes = [];
-    final groupedMap = groupBy(pg!, (PayingGest home) => home.status);
-    final sortedKeys = groupedMap.keys.toList()..sort();
-
-    for (var status in sortedKeys) {
-      groupedHomes.addAll(groupedMap[status]!);
-    }
+    List<PayingGest> groupedHomes = pg ?? [];
+    // final groupedMap = groupBy(pg!, (PayingGest home) => home.status);
+    // final sortedKeys = groupedMap.keys.toList()..sort();
+    //
+    // for (var status in sortedKeys) {
+    //   groupedHomes.addAll(groupedMap[status]!);
+    // }
     return ListView.separated(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       itemBuilder: (context, index) {
@@ -414,6 +390,8 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                                   .then((value) {
                                 if (value == 200) {
                                   Navigator.pop(context);
+                                  SnackBarUtils.showSuccessSnackBar(context,
+                                      "Property deactivated successfully");
                                   Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
@@ -423,6 +401,10 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                                                 isBottomMenu:
                                                     widget.isBottomMenu,
                                               )));
+                                } else {
+                                  Navigator.pop(context);
+                                  SnackBarUtils.showErrorSnackBar(
+                                      context, "Something went wrong");
                                 }
                               });
                             },
@@ -430,58 +412,52 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                         });
                   },
                   onActivateProperty: () async {
-                    final parentContext =
-                        context; // Save the stable context BEFORE any async call
-
-                    showModalBottomSheet(
-                      isDismissible: true,
-                      enableDrag: false,
-                      context: parentContext,
-                      backgroundColor: Colors.transparent,
-                      builder: (context) {
-                        return CustomDialogBox(
-                          isRegister: false,
-                          title1: 'Would you like to list',
-                          title2: '\nthis property now?',
-                          subtitle: 'subtitle',
-                          btnName: 'No',
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          icon: const Icon(Icons.check, color: Colors.white),
-                          color: Colors.green,
-                          singleBtn: false,
-                          btnName2: "Yes",
-                          onTap2: () async {
-                            Navigator.pop(context);
-                            await Future.delayed(
-                                const Duration(milliseconds: 300));
-                            final result = await WebService.activateProperty(
-                                payingGuest.id!, parentContext);
-
-                            if (result['status'] == 200) {
-                              if (result['type'] == "razorpay") {
-                                showDeleteConfirmationDialog(
-                                  context: parentContext,
-                                  title: 'Choose a plan',
-                                  content: result['message'],
-                                  onDelete: () {
-                                    Navigator.push(
-                                      parentContext,
+                    final parentContext = context;
+                    final image = payingGuest.media.isNotEmpty
+                        ? payingGuest.media[0].filePath!
+                        : "";
+                    if (image.isEmpty) {
+                      showDialog(
+                          context: context,
+                          builder: (BuildContext context) => CompleteProperty(
+                                onDelete: () {
+                                  Navigator.pop(context);
+                                  Navigator.push(
+                                      context,
                                       MaterialPageRoute(
-                                        builder: (context) => AddOnScreen(
-                                          propertyId: payingGuest.id!,
-                                          pgCount: payingGuest.pgCount,
-                                          pgTotalCount:
-                                              payingGuest.pgTotalCount,
-                                          isPgPaymentCheck:
-                                              payingGuest.isPGPaymentCheck,
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              } else {
+                                          builder: (context) => AddPropHome(
+                                                draftStep: 1,
+                                                propertyCategory: 1,
+                                                isresubmit: true,
+                                                propertyId: payingGuest.id,
+                                              )));
+                                },
+                              ));
+                    } else {
+                      showModalBottomSheet(
+                        isDismissible: true,
+                        enableDrag: false,
+                        context: parentContext,
+                        backgroundColor: Colors.transparent,
+                        builder: (context) {
+                          return CustomDialogBox(
+                            isRegister: false,
+                            title1: 'Would you like to list',
+                            title2: '\nthis property now?',
+                            subtitle: 'subtitle',
+                            btnName: 'No',
+                            onTap: () {
+                              Navigator.pop(context);
+                            },
+                            icon: const Icon(Icons.check, color: Colors.white),
+                            color: Colors.green,
+                            singleBtn: false,
+                            btnName2: "Yes",
+                            onTap2: () async {
+                              final result = await WebService.activateProperty(
+                                  payingGuest.id!, parentContext);
+                              if (result['status'] == 200) {
+                                Navigator.pop(context);
                                 Navigator.pushReplacement(
                                   parentContext,
                                   MaterialPageRoute(
@@ -492,12 +468,14 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                                     ),
                                   ),
                                 );
+                              } else {
+                                Navigator.pop(context);
                               }
-                            }
-                          },
-                        );
-                      },
-                    );
+                            },
+                          );
+                        },
+                      );
+                    }
                   },
                   onDeleteProperty: () {
                     showDialog(
@@ -508,10 +486,10 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                                 await WebService.deleteProperty(
                                         payingGuest.id!, context)
                                     .then((value) {
-                                  SnackBarUtils.showSuccessSnackBar(
-                                      context, "Property deleted successfully");
                                   Navigator.pop(context);
                                   if (value == 200) {
+                                    SnackBarUtils.showSuccessSnackBar(context,
+                                        "Property deleted successfully");
                                     ref
                                         .read(pgListProvider.notifier)
                                         .removeProperty(payingGuest.id!);
@@ -524,10 +502,7 @@ class _MyPropertiesState extends ConsumerState<MyProperties>
                                                   isBottomMenu:
                                                       widget.isBottomMenu,
                                                 )));
-                                    // setState(() {
-
-                                    // });
-                                  }
+                                  } else {}
                                 });
                               },
                             ));
@@ -722,49 +697,114 @@ class DeleteConfirmationDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: Colors.white,
-      surfaceTintColor: Colors.white,
-      title: const Text('Delete Property'),
-      content: const Text('Are you sure you want to delete this property?'),
-      actions: [
-        InkWell(
-          onTap: () {
-            Navigator.of(context).pop();
-          },
-          child: Container(
-            height: 50,
-            width: 70,
-            decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: AppColors.app_primary_color),
-                borderRadius: BorderRadius.circular(8)),
-            child: Center(
-              child: Text(
-                'No',
-                style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.app_primary_color),
+      title: const Text("Delete Property"),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text("Are you sure you want to delete this property?"),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      side:
+                          const BorderSide(color: AppColors.app_primary_color)),
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text(
+                    "No",
+                    style: TextStyle(color: AppColors.app_primary_color),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
-        InkWell(
-          onTap: onDelete,
-          child: Container(
-            height: 50,
-            width: 70,
-            decoration: BoxDecoration(
-                color: AppColors.app_primary_color,
-                borderRadius: BorderRadius.circular(8)),
-            child: Center(
-              child: Text(
-                'Yes',
-                style: GoogleFonts.nunito(
-                    fontWeight: FontWeight.w500, color: Colors.white),
+              const SizedBox(width: 16),
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.app_primary_color,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
+                  ),
+                  onPressed: onDelete,
+                  child: const Text(
+                    "Yes",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
-        ),
-      ],
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+}
+
+class CompleteProperty extends StatelessWidget {
+  final VoidCallback onDelete;
+
+  const CompleteProperty({Key? key, required this.onDelete}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      title: const Text("Move to Live"),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 0),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text(
+              "Please complete all property details before moving to live. Incomplete details can't be published."),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(8)),
+                      side:
+                          const BorderSide(color: AppColors.app_primary_color)),
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text(
+                    "Not now",
+                    style: TextStyle(color: AppColors.app_primary_color),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.app_primary_color,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8)),
+                  ),
+                  onPressed: onDelete,
+                  child: const Text(
+                    "Update",
+                    style: TextStyle(color: Colors.white),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+        ],
+      ),
     );
   }
 }

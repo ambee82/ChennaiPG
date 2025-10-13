@@ -4,17 +4,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/propertyDetailModal.dart';
 import 'package:who_we/utils/dialogUtils.dart';
 import 'package:who_we/utils/updatedToastUtils.dart';
 import 'package:who_we/view/UserRatings/pg_ratings_page.dart';
 import 'package:who_we/view/UserRatings/state_management/pg_rating_state.dart';
 import 'package:who_we/view/pg/pg_details_view_screen.dart';
+import 'package:who_we/view/pg/ratings_view_page.dart';
 import 'package:who_we/widgets/customLoader.dart';
 
 class PgRatingsTenantList extends ConsumerStatefulWidget {
   final bool isBottomMenu;
+  final Function()? onBack;
 
-  const PgRatingsTenantList({super.key, required this.isBottomMenu});
+  const PgRatingsTenantList(
+      {super.key, required this.isBottomMenu, this.onBack});
 
   @override
   ConsumerState<PgRatingsTenantList> createState() =>
@@ -69,15 +73,17 @@ class _PgRatingsTenantListState extends ConsumerState<PgRatingsTenantList> {
           ),
           automaticallyImplyLeading: false,
           backgroundColor: Colors.white,
-          leading: widget.isBottomMenu
-              ? null
-              : IconButton(
-                  icon: const Icon(Icons.arrow_back_ios,
-                      color: AppColors.app_primary_color),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios,
+                color: AppColors.app_primary_color),
+            onPressed: () {
+              if (widget.isBottomMenu) {
+                widget.onBack!();
+                return;
+              }
+              Navigator.pop(context);
+            },
+          )),
       body: isLoading
           ? const CustomLoader()
           : tenantRatings.isEmpty
@@ -105,11 +111,35 @@ class _PgRatingsTenantListState extends ConsumerState<PgRatingsTenantList> {
                     final pg = tenantRatings[index];
                     return GestureDetector(
                       onTap: () {
-                        Get.to(() => PgDetailsViewScreen(
-                              propertyId: pg.propertyId,
-                              userType: 1,
-                              isLoggedIn: true,
-                            ));
+                        Get.to(
+                          RatingsViewPage(
+                            pgName: pg.propertyName,
+                            pgAddress: '${pg.area}, ${pg.city}',
+                            pgImage: pg.filePath ?? '',
+                            rating: Ratings(
+                                id: pg.id,
+                                rating: pg.rating ?? 0,
+                                cleanliness: pg.cleanliness ?? 0,
+                                food: pg.food ?? 0,
+                                safety: pg.safety ?? 0,
+                                amenities: pg.amenities ?? 0,
+                                owners_behaviour: pg.ownersBehaviour ?? 0,
+                                reviews: pg.review ?? '',
+                                createdAt: pg.createdAt?.toIso8601String() ??
+                                    DateTime.now().toString(),
+                                updatedAt: pg.createdAt?.toIso8601String() ??
+                                    DateTime.now().toString(),
+                                tenant: Tenant(
+                                    id: 1,
+                                    firstName: '',
+                                    lastName: '',
+                                    profile_images: '')),
+                            tenantImage: pg.userImage ?? '',
+                            tenantName: pg.userName,
+                          ),
+                          transition: Transition.rightToLeft,
+                          duration: const Duration(milliseconds: 500),
+                        );
                       },
                       child: Card(
                         margin: const EdgeInsets.only(bottom: 14),
@@ -128,26 +158,36 @@ class _PgRatingsTenantListState extends ConsumerState<PgRatingsTenantList> {
                                 children: [
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(10),
-                                    child: CachedNetworkImage(
-                                      imageUrl: pg.filePath ?? '',
-                                      width: 70,
-                                      height: 70,
-                                      fit: BoxFit.cover,
-                                      placeholder: (context, url) => Container(
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        Get.to(() => PgDetailsViewScreen(
+                                              propertyId: pg.propertyId,
+                                              userType: 1,
+                                              isLoggedIn: true,
+                                            ));
+                                      },
+                                      child: CachedNetworkImage(
+                                        imageUrl: pg.filePath ?? '',
                                         width: 70,
                                         height: 70,
-                                        color: Colors.grey[200],
-                                        child: const Center(
-                                            child: CircularProgressIndicator(
-                                                strokeWidth: 2)),
-                                      ),
-                                      errorWidget: (context, url, error) =>
-                                          Container(
-                                        width: 70,
-                                        height: 70,
-                                        color: Colors.grey[300],
-                                        child: const Icon(Icons.broken_image,
-                                            size: 36, color: Colors.grey),
+                                        fit: BoxFit.cover,
+                                        placeholder: (context, url) =>
+                                            Container(
+                                          width: 70,
+                                          height: 70,
+                                          color: Colors.grey[200],
+                                          child: const Center(
+                                              child: CircularProgressIndicator(
+                                                  strokeWidth: 2)),
+                                        ),
+                                        errorWidget: (context, url, error) =>
+                                            Container(
+                                          width: 70,
+                                          height: 70,
+                                          color: Colors.grey[300],
+                                          child: const Icon(Icons.broken_image,
+                                              size: 36, color: Colors.grey),
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -158,6 +198,8 @@ class _PgRatingsTenantListState extends ConsumerState<PgRatingsTenantList> {
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(pg.propertyName,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
                                             style: const TextStyle(
                                                 fontSize: 16,
                                                 fontWeight: FontWeight.bold)),
@@ -170,6 +212,9 @@ class _PgRatingsTenantListState extends ConsumerState<PgRatingsTenantList> {
                                             Expanded(
                                               child: Text(
                                                   '${pg.area}, ${pg.city}',
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
                                                   style: TextStyle(
                                                       color: Colors.grey[700])),
                                             ),
@@ -180,64 +225,114 @@ class _PgRatingsTenantListState extends ConsumerState<PgRatingsTenantList> {
                                       ],
                                     ),
                                   ),
-                                  PopupMenuButton<String>(
-                                    onSelected: (value) {
-                                      if (value == "edit") {
-                                        Get.to(
-                                          PgRatingsPage(
-                                            pgName: pg.propertyName,
-                                            pgAddress: '${pg.area}, ${pg.city}',
-                                            pgImage: pg.filePath ?? '',
-                                            verificationId: pg.verificationId,
-                                            isEdit: true,
-                                            rating: pg,
-                                          ),
-                                          transition: Transition.rightToLeft,
-                                          duration:
-                                              const Duration(milliseconds: 500),
-                                        );
-                                      } else if (value == "delete") {
-                                        print(pg.id);
-                                        modals.showDeleteConfirmationDialog(
-                                          context: context,
-                                          title: 'Confirm Delete',
-                                          content:
-                                              'Are you sure you want to delete this rating?',
-                                          onDelete: () async {
-                                            final result = await ref
-                                                .read(pgRatingProvider.notifier)
-                                                .deleteRating(pg.id);
-                                            if (result == 'success') {
-                                              SnackBarUtils.showSuccessSnackBar(
-                                                  context,
-                                                  'Rating deleted successfully.');
-                                            } else {
-                                              SnackBarUtils.showErrorSnackBar(
-                                                  context,
-                                                  'Something went wrong.');
-                                            }
-                                          },
-                                        );
-                                      }
-                                    },
-                                    itemBuilder: (context) => const [
-                                      PopupMenuItem(
-                                          value: "edit", child: Text("Edit")),
-                                      PopupMenuItem(
-                                          value: "delete",
-                                          child: Text("Delete")),
-                                    ],
-                                  ),
+                                  // PopupMenuButton<String>(
+                                  //   position: PopupMenuPosition.under,
+                                  //   padding: EdgeInsets.zero,
+                                  //   color: Colors.white,
+                                  //   surfaceTintColor: Colors.white,
+                                  //   shape: RoundedRectangleBorder(
+                                  //     borderRadius: BorderRadius.circular(
+                                  //         8), // optional rounded look
+                                  //   ),
+                                  //   onSelected: (value) {
+                                  //     if (value == "edit") {
+                                  //       Get.to(
+                                  //         PgRatingsPage(
+                                  //           pgName: pg.propertyName,
+                                  //           pgAddress: '${pg.area}, ${pg.city}',
+                                  //           pgImage: pg.filePath ?? '',
+                                  //           verificationId: pg.verificationId,
+                                  //           isEdit: true,
+                                  //           rating: pg,
+                                  //         ),
+                                  //         transition: Transition.rightToLeft,
+                                  //         duration:
+                                  //             const Duration(milliseconds: 500),
+                                  //       );
+                                  //     } else if (value == "delete") {
+                                  //       print(pg.id);
+                                  //       modals.showDeleteConfirmationDialog(
+                                  //         context: context,
+                                  //         title: 'Confirm Delete',
+                                  //         content:
+                                  //             'Are you sure you want to delete this rating?',
+                                  //         onDelete: () async {
+                                  //           final result = await ref
+                                  //               .read(pgRatingProvider.notifier)
+                                  //               .deleteRating(pg.id);
+                                  //           if (result == 'success') {
+                                  //             SnackBarUtils.showSuccessSnackBar(
+                                  //                 context,
+                                  //                 'Rating deleted successfully.');
+                                  //           } else {
+                                  //             SnackBarUtils.showErrorSnackBar(
+                                  //                 context,
+                                  //                 'Something went wrong.');
+                                  //           }
+                                  //         },
+                                  //       );
+                                  //     }
+                                  //   },
+                                  //   itemBuilder: (context) => const [
+                                  //     // const PopupMenuItem<String>(
+                                  //     //   value: 'edit',
+                                  //     //   height: 40,
+                                  //     //   child: Padding(
+                                  //     //     padding: EdgeInsets.only(left: 8),
+                                  //     //     child: Row(
+                                  //     //       children: [
+                                  //     //         Icon(Icons.edit_document,
+                                  //     //             size: 18,
+                                  //     //             color: Colors.black),
+                                  //     //         SizedBox(width: 5),
+                                  //     //         Text(
+                                  //     //           'Edit',
+                                  //     //           style: TextStyle(
+                                  //     //               fontSize: 13,
+                                  //     //               color: Colors.black),
+                                  //     //         )
+                                  //     //       ],
+                                  //     //     ),
+                                  //     //   ),
+                                  //     //   padding: EdgeInsets.zero,
+                                  //     // ),
+                                  //     const PopupMenuItem<String>(
+                                  //       value: 'delete',
+                                  //       height: 40,
+                                  //       child: Padding(
+                                  //         padding: EdgeInsets.only(left: 8),
+                                  //         child: Row(
+                                  //           children: [
+                                  //             Icon(Icons.delete,
+                                  //                 size: 18,
+                                  //                 color: Colors.black),
+                                  //             SizedBox(width: 5),
+                                  //             Text(
+                                  //               'Delete',
+                                  //               style: TextStyle(
+                                  //                   fontSize: 13,
+                                  //                   color: Colors.black),
+                                  //             )
+                                  //           ],
+                                  //         ),
+                                  //       ),
+                                  //       padding: EdgeInsets.zero,
+                                  //     ),
+                                  //   ],
+                                  // ),
                                 ],
                               ),
-                              const SizedBox(height: 12),
-                              if (pg.review != null && pg.review!.isNotEmpty)
+                              if (pg.review != null &&
+                                  pg.review!.isNotEmpty) ...[
+                                const SizedBox(height: 12),
                                 Text(pg.review!,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                        fontSize: 14, height: 1.4))
-                              else
-                                Text("No comments given.",
-                                    style: TextStyle(color: Colors.grey[600])),
+                                      fontSize: 14,
+                                      height: 1.4,
+                                    ))
+                              ],
                             ],
                           ),
                         ),

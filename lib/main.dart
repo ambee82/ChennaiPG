@@ -11,6 +11,7 @@ import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/controllers/UserController.dart';
 import 'package:who_we/controllers/internet_controller.dart';
 import 'package:who_we/firebase_options.dart';
+import 'package:who_we/service/fcm_provider.dart';
 import 'package:who_we/service/notificationservice.dart';
 import 'package:who_we/view/homeScreen/new_owner_home.dart';
 import 'package:who_we/view/homeScreen/new_tenant_home.dart';
@@ -33,9 +34,15 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 }
 
+// List<CameraDescription> cameras = [];
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
+  // try {
+  //   cameras = await availableCameras();
+  // } catch (e) {
+  //   print('Error loading cameras: $e');
+  // }
   await Firebase.initializeApp(
     name: "chennaipg",
     options: DefaultFirebaseOptions.currentPlatform,
@@ -74,41 +81,40 @@ void main() async {
         provider.ChangeNotifierProvider(create: (_) => UserProvider()),
         provider.ChangeNotifierProvider(create: (_) => FilterProvider()),
       ],
-      child: const MyApp(),
+      child: const riverpod.ProviderScope(child: MyApp()),
     ),
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends riverpod.ConsumerWidget {
   const MyApp({Key? key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, riverpod.WidgetRef ref) {
+    ref.read(fcmServiceProvider);
     return ResponsiveSizer(
       builder: (BuildContext, Orientation, ScreenType) {
-        return riverpod.ProviderScope(
-          child: GetMaterialApp(
-            title: 'Chennai PG',
-            debugShowCheckedModeBanner: false,
-            navigatorKey: Get.key,
-            navigatorObservers: [routeTenantObserver, routeOwnerObserver],
-            scrollBehavior: MyBehavior(),
-            theme: ThemeData(
-              fontFamily: GoogleFonts.nunito().fontFamily,
-              scaffoldBackgroundColor: Colors.white,
-              textTheme: TextTheme(
-                titleLarge: GoogleFonts.nunito(
-                  color: Colors.white,
-                  fontSize: 48,
-                  fontWeight: FontWeight.w700,
-                ),
+        return GetMaterialApp(
+          title: 'Chennai PG',
+          debugShowCheckedModeBanner: false,
+          navigatorKey: Get.key,
+          navigatorObservers: [routeTenantObserver, routeOwnerObserver],
+          scrollBehavior: MyBehavior(),
+          theme: ThemeData(
+            fontFamily: GoogleFonts.nunito().fontFamily,
+            scaffoldBackgroundColor: Colors.white,
+            textTheme: TextTheme(
+              titleLarge: GoogleFonts.nunito(
+                color: Colors.white,
+                fontSize: 48,
+                fontWeight: FontWeight.w700,
               ),
-              primaryColor: AppColors.primary_color,
-              secondaryHeaderColor: AppColors.secondary_color,
-              useMaterial3: true,
             ),
-            home: const Spalsh(),
+            primaryColor: AppColors.primary_color,
+            secondaryHeaderColor: AppColors.secondary_color,
+            useMaterial3: true,
           ),
+          home: const Spalsh(),
         );
       },
     );

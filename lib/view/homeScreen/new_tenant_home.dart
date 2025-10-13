@@ -64,7 +64,9 @@ import '../pg/pg_details_view_screen.dart';
 final RouteObserver<PageRoute> routeOwnerObserver = RouteObserver<PageRoute>();
 
 class NewTenantHomeScreen extends riverpod.ConsumerStatefulWidget {
-  const NewTenantHomeScreen({super.key});
+  final bool isLoading;
+
+  const NewTenantHomeScreen({super.key, this.isLoading = true});
 
   @override
   riverpod.ConsumerState<NewTenantHomeScreen> createState() =>
@@ -78,7 +80,7 @@ class _NewTenantHomeScreenState
 
   double latitudeL = 0.0;
   double longitudeL = 0.0;
-  bool _isLoading = true;
+  bool _isLoading = false;
   String? backgroundImage = "";
   String? name = "";
   String email = '';
@@ -172,7 +174,7 @@ class _NewTenantHomeScreenState
   }
 
   Future<void> _initializeData() async {
-    if (mounted)
+    if (mounted && widget.isLoading)
       setState(() {
         _isLoading = true;
       });
@@ -180,7 +182,7 @@ class _NewTenantHomeScreenState
     try {
       await Future.delayed(Duration.zero);
       ref.read(pgListProvider.notifier).setPropertiesHome();
-      ref.read(pgListProvider.notifier).fetchFavorites();
+      ref.read(pgListProvider.notifier).fetchFavorites(isLoading: false);
       ref.read(pgRatingProvider.notifier).getTenantsRatings();
       await _getProfileData();
       await _getHomeData();
@@ -287,10 +289,8 @@ class _NewTenantHomeScreenState
           .read(pgListProvider.notifier)
           .setNotificationCount(value.data.notificationCount);
       setState(() {
-        _isLoading = true;
         backgroundImage = value.data.homepageImage.image;
         favouritesCount = value.data.favouritescount;
-        //
         if (jsonString != null && jsonBhk != null) {
           List<dynamic> propertyTypeMaps = jsonDecode(jsonString);
           List<dynamic> bhkTypeMaps = jsonDecode(jsonBhk);
@@ -300,8 +300,6 @@ class _NewTenantHomeScreenState
               .toList();
           bhkTypes = bhkTypeMaps.map((map) => BHK.fromJson(map)).toList();
         }
-
-        _isLoading = false;
       });
     });
   }
@@ -328,7 +326,7 @@ class _NewTenantHomeScreenState
         currentCity = "Chennai";
         _selectedDistrict = _tamilNaduDistricts.firstWhere(
           (district) => district.name == "Chennai",
-          orElse: () => _tamilNaduDistricts[0],
+          orElse: () => _tamilNaduDistricts[2],
         );
       });
     } finally {
@@ -343,16 +341,15 @@ class _NewTenantHomeScreenState
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks.first;
         setState(() {
-          currentCity = place.locality ??
-              place.subAdministrativeArea ??
-              place.administrativeArea;
-          Logger().e("currentCity====>${currentCity}");
-          // Try to match the city with our districts list
+          currentCity = "Chennai";
+          // place.locality ??
+          // place.subAdministrativeArea ??
+          // place.administrativeArea;
           _selectedDistrict = _tamilNaduDistricts.firstWhere(
             (district) => district.name == currentCity,
             orElse: () => _tamilNaduDistricts.firstWhere(
               (district) => district.name == "Chennai",
-              orElse: () => _tamilNaduDistricts[0],
+              orElse: () => _tamilNaduDistricts[2],
             ),
           );
         });
@@ -364,7 +361,7 @@ class _NewTenantHomeScreenState
         currentCity = "Chennai";
         _selectedDistrict = _tamilNaduDistricts.firstWhere(
           (district) => district.name == "Chennai",
-          orElse: () => _tamilNaduDistricts[0],
+          orElse: () => _tamilNaduDistricts[2],
         );
       });
     }
@@ -387,7 +384,6 @@ class _NewTenantHomeScreenState
 
   void _switchTenantOrOwner() {
     showDialog(
-        // useRootNavigator: true,
         context: context,
         barrierColor: Colors.black.withOpacity(0.9),
         barrierDismissible: true,
@@ -557,7 +553,7 @@ class _NewTenantHomeScreenState
                   },
                   currentCity: '',
                   tamilNaduDistricts: _tamilNaduDistricts,
-                  selectedDistrict: _selectedDistrict ?? _tamilNaduDistricts[0],
+                  selectedDistrict: _selectedDistrict ?? _tamilNaduDistricts[2],
                   currentLat: currentLat ?? 0.0,
                   currentLong: currentLong ?? 0.0,
                   Subname: Subname ?? '',
@@ -583,7 +579,9 @@ class _NewTenantHomeScreenState
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => const NotificationScreeng(),
+                        builder: (context) => const NotificationScreeng(
+                          isTenant: true,
+                        ),
                       ),
                     );
                   },
@@ -598,7 +596,7 @@ class _NewTenantHomeScreenState
                   userCount: userCount!,
                   firstName: firstName,
                   lastName: lastname,
-                  profileImage: profileImage != null ? profileImage : "",
+                  profileImage: profileImage,
                   onRoleChange: () {
                     _switchTenantOrOwner();
                   },
@@ -905,7 +903,7 @@ class SampleHeader extends riverpod.ConsumerWidget {
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Row(
                   mainAxisSize: MainAxisSize.min,
@@ -946,7 +944,7 @@ class SampleHeader extends riverpod.ConsumerWidget {
                       ),
                     ),
                     const SizedBox(
-                      width: 2,
+                      width: 8,
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
@@ -968,6 +966,7 @@ class SampleHeader extends riverpod.ConsumerWidget {
               padding: const EdgeInsets.only(top: 8, left: 8),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Expanded(
                     child: Column(
@@ -996,76 +995,6 @@ class SampleHeader extends riverpod.ConsumerWidget {
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Text(selectedDistrict.name),
-                                // isLoadingLocation
-                                //     ? const Padding(
-                                //         padding:
-                                //             EdgeInsets.symmetric(horizontal: 8),
-                                //         child: Text(
-                                //           "Detecting location...",
-                                //           style: TextStyle(fontSize: 12),
-                                //         ),
-                                //       )
-                                //     : DropdownButtonHideUnderline(
-                                //         child: DropdownButton2<District>(
-                                //           isExpanded: true,
-                                //           hint: const Text(
-                                //             'Select District',
-                                //             style: TextStyle(fontSize: 14),
-                                //           ),
-                                //           value: selectedDistrict,
-                                //           items: tamilNaduDistricts
-                                //               .map((District district) {
-                                //             return DropdownMenuItem<District>(
-                                //               value: district,
-                                //               child: Text(
-                                //                 district.name,
-                                //                 style: const TextStyle(
-                                //                   fontSize: 14,
-                                //                 ),
-                                //               ),
-                                //             );
-                                //           }).toList(),
-                                //           onChanged: (District? newValue) {
-                                //             if (newValue != null) {
-                                //               onDistrictChanged(newValue);
-                                //             }
-                                //           },
-                                //           buttonStyleData: ButtonStyleData(
-                                //             height: 40,
-                                //             padding: const EdgeInsets.all(4),
-                                //             decoration: BoxDecoration(
-                                //               borderRadius:
-                                //                   BorderRadius.circular(8),
-                                //               color: Colors.white,
-                                //             ),
-                                //           ),
-                                //           iconStyleData: const IconStyleData(
-                                //             icon: Icon(Icons.arrow_drop_down,
-                                //                 color: AppColors.secondary_color),
-                                //           ),
-                                //           dropdownStyleData: DropdownStyleData(
-                                //             maxHeight:
-                                //                 200, // 👈 Set your dropdown height here
-                                //             decoration: BoxDecoration(
-                                //               borderRadius:
-                                //                   BorderRadius.circular(8),
-                                //               color: Colors.white,
-                                //             ),
-                                //             scrollbarTheme: ScrollbarThemeData(
-                                //               radius: const Radius.circular(40),
-                                //               thickness:
-                                //                   WidgetStateProperty.all(6),
-                                //               thumbVisibility:
-                                //                   WidgetStateProperty.all(true),
-                                //             ),
-                                //           ),
-                                //           menuItemStyleData:
-                                //               const MenuItemStyleData(
-                                //             height: 40,
-                                //             padding: EdgeInsets.all(4),
-                                //           ),
-                                //         ),
-                                //       ),
                               ),
                             ),
                           ],

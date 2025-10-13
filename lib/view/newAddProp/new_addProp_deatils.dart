@@ -278,11 +278,11 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
   int communityIndex = -1;
 
   Future<int> validate() async {
-    if (nameController.text.isEmpty) {
+    if (nameController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(
           context, 'Please enter the property name.');
       return Future.value(-1);
-    } else if (shortNameController.text.isEmpty) {
+    } else if (shortNameController.text.trim().isEmpty) {
       SnackBarUtils.showErrorSnackBar(context, 'Please enter the short name.');
       return Future.value(-1);
     } else if (ageController.text.isEmpty) {
@@ -696,6 +696,10 @@ class NewAddPropDetailsState extends State<NewAddPropDetails> {
           .fetchPropertyDetails(propId);
       var value =
           Provider.of<PropertyProvider>(context, listen: false).property;
+      print('Loooooo');
+      print(value?.propertyName);
+      print(value?.id);
+      print(value?.preferredGender);
       if (value != null) {
         nameController.text = value.propertyName;
         shortNameController.text = value.shortName!;
@@ -814,7 +818,7 @@ int findObjectIndexByName(String name, List<dynamic> list) {
 }
 
 int findObjectIndexById(int id, List<dynamic> list) {
-  print('Searching for ID: $id in List: ${list.map((e) => e.id).toList()}');
+
   return list.indexWhere((item) => item.id == id);
 }
 

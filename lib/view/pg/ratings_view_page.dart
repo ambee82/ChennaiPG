@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:intl/intl.dart';
 import 'package:who_we/constants/colorconstants.dart';
 import 'package:who_we/modal/propertyDetailModal.dart';
 
@@ -85,8 +86,8 @@ class _RatingsViewPageState extends ConsumerState<RatingsViewPage> {
                       borderRadius: BorderRadius.circular(12),
                       child: CachedNetworkImage(
                         imageUrl: widget.pgImage,
-                        width: 90,
-                        height: 90,
+                        width: 60,
+                        height: 60,
                         fit: BoxFit.cover,
                         placeholder: (context, url) => Container(
                           width: 90,
@@ -104,9 +105,22 @@ class _RatingsViewPageState extends ConsumerState<RatingsViewPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.pgName,
-                              style: const TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.bold)),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(widget.pgName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold)),
+                              const SizedBox(width: 8),
+                              Text(
+                                formatDate(widget.rating.createdAt),
+                                style: const TextStyle(fontSize: 10),
+                              ),
+                            ],
+                          ),
                           const SizedBox(height: 6),
                           Row(
                             children: [
@@ -115,6 +129,8 @@ class _RatingsViewPageState extends ConsumerState<RatingsViewPage> {
                               const SizedBox(width: 4),
                               Expanded(
                                 child: Text(widget.pgAddress,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                     style: TextStyle(color: Colors.grey[700])),
                               ),
                             ],
@@ -156,40 +172,48 @@ class _RatingsViewPageState extends ConsumerState<RatingsViewPage> {
               category: "ownersBehaviour",
               value: widget.rating.owners_behaviour,
             ),
-            const Divider(height: 30),
-            const Text("Tenants review 📝",
-                style: TextStyle(fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            TextField(
-              maxLines: 4,
-              readOnly: true,
-              decoration: InputDecoration(
-                hintText: widget.rating.reviews.isEmpty
-                    ? "No reviews..."
-                    : widget.rating.reviews,
-                hintStyle: TextStyle(
-                    color: widget.rating.reviews.isEmpty
-                        ? Colors.grey
-                        : Colors.black),
-                filled: true,
-                fillColor: Colors.grey[100],
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide:
-                      const BorderSide(color: AppColors.app_primary_color),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(12),
-                  borderSide:
-                      const BorderSide(color: AppColors.app_primary_color),
+            if (widget.rating.reviews.isNotEmpty) ...[
+              const Divider(height: 30),
+              const Text("Tenants review 📝",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              TextField(
+                maxLines: 4,
+                readOnly: true,
+                decoration: InputDecoration(
+                  hintText: widget.rating.reviews.isEmpty
+                      ? "No reviews..."
+                      : widget.rating.reviews,
+                  hintStyle: TextStyle(
+                      color: widget.rating.reviews.isEmpty
+                          ? Colors.grey
+                          : Colors.black),
+                  filled: widget.rating.reviews.isEmpty ? true : false,
+                  fillColor: Colors.grey[100],
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide:
+                        const BorderSide(color: AppColors.app_primary_color),
+                  ),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    borderSide:
+                        const BorderSide(color: AppColors.app_primary_color),
+                  ),
                 ),
               ),
-            ),
+            ],
             const SizedBox(height: 20),
           ],
         ),
       ),
     );
+  }
+
+  String formatDate(String dateStr) {
+    if (dateStr.isEmpty) return '';
+    final date = DateTime.parse(dateStr);
+    return DateFormat("d MMM yyyy").format(date);
   }
 }
 
@@ -222,9 +246,9 @@ class StarRatingRow extends ConsumerWidget {
             children: List.generate(5, (index) {
               final filled = index < value;
               return Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(6.0),
                 child: Icon(filled ? Icons.star : Icons.star_border,
-                    color: AppColors.app_primary_color, size: 30),
+                    color: AppColors.app_primary_color, size: 25),
               );
             }),
           )

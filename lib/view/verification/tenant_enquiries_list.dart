@@ -1,3 +1,4 @@
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get.dart';
@@ -21,9 +22,13 @@ import 'package:who_we/widgets/customLoader.dart';
 class TenantEnquiriesList extends ConsumerStatefulWidget {
   final bool isBottomMenu;
   final bool isLoggedIn;
+  final VoidCallback? onBack;
 
   const TenantEnquiriesList(
-      {Key? key, required this.isBottomMenu, this.isLoggedIn = true})
+      {Key? key,
+      required this.isBottomMenu,
+      this.isLoggedIn = true,
+      this.onBack})
       : super(key: key);
 
   @override
@@ -94,12 +99,18 @@ class _TenantEnquiriesListState extends ConsumerState<TenantEnquiriesList> {
                 style: TextStyle(fontSize: 20),
               ),
               automaticallyImplyLeading: false,
-              leading: widget.isBottomMenu
-                  ? null
-                  : IconButton(
+              leading:
+                  // widget.isBottomMenu
+                  //     ? null
+                  //     :
+                  IconButton(
                       icon: const Icon(Icons.arrow_back_ios),
                       onPressed: () {
-                        Navigator.pop(context);
+                        if (widget.onBack != null) {
+                          widget.onBack!();
+                        } else {
+                          Navigator.pop(context);
+                        }
                       }),
               actions: [
                 Padding(
@@ -110,34 +121,40 @@ class _TenantEnquiriesListState extends ConsumerState<TenantEnquiriesList> {
                       border: Border.all(color: AppColors.app_primary_color),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    child: ButtonTheme(
-                      alignedDropdown: true,
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<String>(
-                          value: selectedValue,
-                          isDense: true,
-                          isExpanded: false,
-                          dropdownColor: Colors.white,
-                          style: const TextStyle(
-                              fontSize: 14, color: Colors.black),
-                          icon: const Icon(Icons.arrow_drop_down, size: 18),
-                          borderRadius: BorderRadius.circular(8),
-                          items: items.map((value) {
-                            return DropdownMenuItem<String>(
-                              value: value,
-                              child: Padding(
-                                padding: const EdgeInsets.only(right: 8),
-                                child: Text(value,
-                                    style: const TextStyle(fontSize: 14)),
-                              ),
-                            );
-                          }).toList(),
-                          onChanged: (newValue) {
-                            setState(() {
-                              selectedValue = newValue!;
-                            });
-                          },
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton2<String>(
+                        value: selectedValue,
+                        isExpanded: false,
+                        buttonStyleData: const ButtonStyleData(
+                          height: 20,
+                          width: 100,
+                          padding: EdgeInsets.symmetric(horizontal: 8),
                         ),
+                        dropdownStyleData: DropdownStyleData(
+                          maxHeight: 200,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: Colors.white,
+                          ),
+                        ),
+                        menuItemStyleData: const MenuItemStyleData(
+                          height: 30,
+                        ),
+                        style:
+                            const TextStyle(fontSize: 14, color: Colors.black),
+                        iconStyleData: const IconStyleData(
+                          icon: Icon(Icons.arrow_drop_down, size: 18),
+                        ),
+                        items: items.map((value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value,
+                                style: const TextStyle(fontSize: 14)),
+                          );
+                        }).toList(),
+                        onChanged: (newValue) {
+                          setState(() => selectedValue = newValue!);
+                        },
                       ),
                     ),
                   ),
@@ -207,6 +224,8 @@ class _TenantEnquiriesListState extends ConsumerState<TenantEnquiriesList> {
     } else if (selectedValue == "Rejected") {
       currentList = pgVerificationList.noaction;
     }
+    // currentList.sort((a, b) => (b.verification!.createdAt ?? DateTime.now())
+    //     .compareTo(a.verification!.createdAt ?? DateTime.now()));
 
     if (currentList.isEmpty) return _buildNoListingFoundView();
     return Column(
@@ -222,6 +241,7 @@ class _TenantEnquiriesListState extends ConsumerState<TenantEnquiriesList> {
             return _buildVerificationItem(verificationItem);
           },
         ),
+        const SizedBox(height: 10),
       ],
     );
   }

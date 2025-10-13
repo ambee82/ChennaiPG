@@ -1,28 +1,19 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
-
-// import 'package:google_sign_in/google_sign_in.dart';
-import 'package:logger/logger.dart';
-
-//
-import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:who_we/config/app_config_state.dart';
 import 'package:who_we/constants/colorconstants.dart';
-import 'package:who_we/modal/googleModal.dart';
-import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
-import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/keyboardUtils.dart';
 import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
-import 'package:who_we/viewmodal/login_view_modal.dart';
 import 'package:who_we/widgets/custom_image.dart';
-import 'package:who_we/widgets/gifController.dart';
 
 import '../../utils/updatedToastUtils.dart';
 import '../bottom_modals/switchTenantorOwner.dart';
@@ -34,7 +25,7 @@ const List<String> scopes = <String>[
 ];
 
 // ignore: must_be_immutable
-class LoginForm extends StatefulWidget {
+class LoginForm extends ConsumerStatefulWidget {
   TextEditingController textEditingController;
   final VoidCallback onRegisterTab;
   final onLogin;
@@ -51,10 +42,10 @@ class LoginForm extends StatefulWidget {
   });
 
   @override
-  State<LoginForm> createState() => _LoginFormState();
+  ConsumerState<LoginForm> createState() => _LoginFormState();
 }
 
-class _LoginFormState extends State<LoginForm> {
+class _LoginFormState extends ConsumerState<LoginForm> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   final GoogleSignIn _googleSignIn = GoogleSignIn(
     scopes: <String>[
@@ -74,7 +65,6 @@ class _LoginFormState extends State<LoginForm> {
   }
 
   bool isChecked = false;
-  bool _isLoading = false;
   bool isGLoading = false;
 
   Future<void> _saveForLaterUse() async {
@@ -144,7 +134,6 @@ class _LoginFormState extends State<LoginForm> {
   Widget build(BuildContext context) {
     var height = MediaQuery.of(context).size.height;
     var width = MediaQuery.of(context).size.width;
-    var loginModal = Provider.of<LoginViewModel>(context, listen: false);
     return SingleChildScrollView(
       padding:
           EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
@@ -316,7 +305,8 @@ class _LoginFormState extends State<LoginForm> {
                                       ..onTap = () {
                                         Get.to(
                                           const WebViewLoader(
-                                            loadUrl: "https://insakal.com/hoveeRent/api/public/api/terms",
+                                            loadUrl:
+                                                "https://insakal.com/chennaiPG/api/public/api/terms",
                                             isBottomMenu: false,
                                           ),
                                           transition: Transition.rightToLeft,
@@ -347,14 +337,7 @@ class _LoginFormState extends State<LoginForm> {
                 onTap: () async {
                   if (checkVaildLoginId(widget.textEditingController.text)) {
                     KeyboardUtil.hideKeyboard(context);
-                    setState(() {
-                      _isLoading = true;
-                    });
-                    await Future.delayed(const Duration(seconds: 1));
                     await widget.onLogin();
-                    setState(() {
-                      _isLoading = false;
-                    });
                   } else {
                     if (widget.textEditingController.text.isEmpty) {
                       SnackBarUtils.showErrorSnackBar(
@@ -384,7 +367,7 @@ class _LoginFormState extends State<LoginForm> {
                               blurRadius: 1)
                         ]),
                     child: Center(
-                      child: _isLoading
+                      child: ref.watch(appConfigProvider).loginLoading
                           ? const CircularProgressIndicator(
                               color: Colors.white,
                               strokeWidth: 2,

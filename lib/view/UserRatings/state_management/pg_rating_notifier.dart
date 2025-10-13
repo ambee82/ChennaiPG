@@ -189,7 +189,7 @@ class PgRatingNotifier extends StateNotifier<PgRatingState> {
         headers: headers,
       );
       print('${APIConfig.urlsConfig()}rating');
-      print(headers);
+      print(response.statusCode);
       print(response.body);
       if (response.statusCode == 200) {
         final data = json.decode(response.body);

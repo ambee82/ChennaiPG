@@ -82,7 +82,7 @@ class _NewGuestHomeScreenState extends ConsumerState<NewGuestHomeScreen> {
     try {
       await Future.delayed(Duration.zero);
       ref.read(pgListProvider.notifier).setPropertiesGuest();
-      ref.read(pgListProvider.notifier).fetchFavorites();
+      ref.read(pgListProvider.notifier).fetchFavorites(isLoading: false);
       await _getHomeData();
       await _getCityName(latitudeL, longitudeL);
     } catch (e) {
@@ -116,7 +116,7 @@ class _NewGuestHomeScreenState extends ConsumerState<NewGuestHomeScreen> {
     }
 
     await WebService.getGuestHome(
-            latitudeL.toString(), longitudeL.toString(), context)
+        latitudeL.toString(), longitudeL.toString(), context)
         .then((value) {
       ref.read(pgListProvider.notifier).setHomeProperties(value
           .data.nearbyProperties
@@ -132,11 +132,12 @@ class _NewGuestHomeScreenState extends ConsumerState<NewGuestHomeScreen> {
   Future<void> _getCityName(double latitude, double longitude) async {
     try {
       List<Placemark> placemarks =
-          await placemarkFromCoordinates(latitude, longitude);
+      await placemarkFromCoordinates(latitude, longitude);
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks.first;
         setState(() {
-          cityName = place.locality;
+          // cityName = place.locality;
+          cityName = "Chennai";
         });
         print('City: $cityName');
       }
@@ -229,263 +230,274 @@ class _NewGuestHomeScreenState extends ConsumerState<NewGuestHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final nearByProperties = ref.watch(pgListProvider).homePagePgList;
+    final nearByProperties = ref
+        .watch(pgListProvider)
+        .homePagePgList;
     return Scaffold(
       key: _scaffoldKey,
       drawer: const GuestSideMenu(),
       body: _isLoading
           ? const CustomLoader()
           : ListView(
-              children: [
-                SampleHeader(
-                  searchOnTap: () async {
-                    SharedPreferences prefs =
-                        await SharedPreferences.getInstance();
-                    await prefs.setInt('selectedPropertyType', -1);
-                    await prefs.setInt('selectedBhkType', -1);
-                    await prefs.setInt('selectedFurnishing', -1);
-                    await prefs.setInt('selectedTenantType', -1);
-                    await prefs.setInt('selectedAvailability', -1);
-                    await prefs.setInt('selectedMinPrice', 0);
-                    await prefs.setInt('selectedMaxPrice', 1000000);
-                    await prefs.setString('selectedCategory', "");
-                    await prefs.setString('selectedRange', "");
-                    await prefs.setString('selectedDisabled', "");
-                    await prefs.setInt('selectedRating', 0);
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => NewPgListScreen(
-                                  currentLocation: cityName!,
-                                  userType: 0,
-                                )));
-                  },
-                  notifyOnTap: () {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const NotificationScreeng()));
-                  },
-                  guest: true,
-                  sidemenuOnTap: () {
-                    _scaffoldKey.currentState?.openDrawer();
-                  },
-                  currentLocation: cityName!,
-                  selectedTab: selectedTab,
-                  onTabTap: _onTabTap,
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                if (nearByProperties.length != 0)
-                  Container(
-                    color: const Color(0xFFF7F7F7),
-                    child: Column(
+        children: [
+          SampleHeader(
+            searchOnTap: () async {
+              SharedPreferences prefs =
+              await SharedPreferences.getInstance();
+              await prefs.setInt('selectedPropertyType', -1);
+              await prefs.setInt('selectedBhkType', -1);
+              await prefs.setInt('selectedFurnishing', -1);
+              await prefs.setInt('selectedTenantType', -1);
+              await prefs.setInt('selectedAvailability', -1);
+              await prefs.setInt('selectedMinPrice', 0);
+              await prefs.setInt('selectedMaxPrice', 1000000);
+              await prefs.setString('selectedCategory', "");
+              await prefs.setString('selectedRange', "");
+              await prefs.setString('selectedDisabled', "");
+              await prefs.setInt('selectedRating', 0);
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          NewPgListScreen(
+                            currentLocation: cityName!,
+                            userType: 0,
+                          )));
+            },
+            notifyOnTap: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                      const NotificationScreeng(
+                        isTenant: false,
+                      )));
+            },
+            guest: true,
+            sidemenuOnTap: () {
+              _scaffoldKey.currentState?.openDrawer();
+            },
+            currentLocation: cityName!,
+            selectedTab: selectedTab,
+            onTabTap: _onTabTap,
+          ),
+          const SizedBox(
+            height: 10,
+          ),
+          if (nearByProperties.length != 0)
+            Container(
+              color: const Color(0xFFF7F7F7),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 15.0, vertical: 10),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 15.0, vertical: 10),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Text(
-                                'Explore PG\'s Nearby',
-                                style: AppTextStyles.heading18,
-                              ),
-                            ],
-                          ),
+                        Text(
+                          'Explore PG\'s Nearby',
+                          style: AppTextStyles.heading18,
                         ),
-                        if (nearByProperties.length != 0)
-                          Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: Container(
-                              height: 235,
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
-                                  itemBuilder: (context, index) {
-                                    final property = nearByProperties[index];
-                                    currentNearbyIndex = index;
-                                    return Container(
-                                      width: MediaQuery.sizeOf(context).width *
-                                          0.7,
-                                      child: PgDetailsContainerHome(
-                                          property: tenants.NearbyProperty(
-                                              id: property.property!.id,
-                                              propertyId: null,
-                                              property: tenants.Property(
-                                                  id: property.id,
-                                                  bedrooms: property
-                                                      .property?.bedrooms,
-                                                  category: property
-                                                      .property?.category,
-                                                  expectedRent: property
-                                                      .property?.expectedRent,
-                                                  isActive: property
-                                                      .property?.isActive,
-                                                  isFavorite: property.property
-                                                          ?.isFavorite ??
-                                                      0,
-                                                  media: [
-                                                    tenants.Media(
-                                                        id: property.property
-                                                            ?.media.first.id,
-                                                        propertyId: property
-                                                            .property
-                                                            ?.media
-                                                            .first
-                                                            .propertyId,
-                                                        filePath: property
-                                                            .property
-                                                            ?.media
-                                                            .first
-                                                            .filePath)
-                                                  ],
-                                                  overallRating: property
-                                                          .property
-                                                          ?.overallRating ??
-                                                      0.0,
-                                                  propertyName: property
-                                                      .property?.propertyName,
-                                                  propertyType: property
-                                                      .property?.propertyType,
-                                                  shortName: property
-                                                      .property?.shortName,
-                                                  size: property.property?.size,
-                                                  propertyVerifications: [],
-                                                  userId:
-                                                      property.property?.userId,
-                                                  verificationStatus: null,
-                                                  foodcategory: property
-                                                      .property?.foodcategory,
-                                                  foodprovided: property
-                                                      .property?.foodprovided,
-                                                  pgbedrooms: property
-                                                      .property?.pgbedrooms,
-                                                  pgdeposit: property
-                                                      .property?.pgdeposit,
-                                                  pgrent:
-                                                      property.property?.pgrent,
-                                                  preferredgender: property
-                                                      .property
-                                                      ?.preferredgender,
-                                                  roomcategory: property
-                                                      .property?.roomcategory),
-                                              area: property.area,
-                                              city: property.city,
-                                              country: property.country,
-                                              pincode: property.pincode,
-                                              state: property.state,
-                                              street: property.street,
-                                              address: property.address),
-                                          onTap: () async {
-                                            Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (context) =>
-                                                    PgDetailsViewScreen(
-                                                  propertyId:
-                                                      property.propertyId!,
-                                                  userType: 0,
-                                                  isLoggedIn: false,
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                          onFavoriteToggle: () {
-                                            ref
-                                                .read(pgListProvider.notifier)
-                                                .toggleFavoriteGuest(
-                                                    property.property?.id ?? 0,
-                                                    property.property
-                                                            ?.propertyName ??
-                                                        '',
-                                                    '',
-                                                    property.area ?? '',
-                                                    property.property?.media
-                                                            .first.filePath ??
-                                                        '',
-                                                    property.property
-                                                            ?.overallRating
-                                                            .toString() ??
-                                                        '',
-                                                    property.property?.pgrent
-                                                            ?.split('-')
-                                                            .firstOrNull ??
-                                                        '',
-                                                    [
-                                                  property.property
-                                                          ?.roomcategory ??
-                                                      ''
-                                                ]);
-                                          },
-                                          onShare: null),
-                                    );
-                                  },
-                                  itemCount: nearByProperties.length,
-                                ),
-                              ),
-                            ),
-                          )
-                        else
-                          Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(
-                                Icons.house_rounded,
-                                size: 150,
-                              ),
-                              Text(
-                                'No nearby PG\'s found',
-                                style: GoogleFonts.nunito(
-                                    color: Colors.black, fontSize: 20),
-                              ),
-                              const SizedBox(height: 20),
-                            ],
-                          )
                       ],
                     ),
                   ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                  if (nearByProperties.length != 0)
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 14.0, vertical: 8),
-                      child: Text('How Chennai PG works?',
+                      padding:
+                      const EdgeInsets.symmetric(horizontal: 8.0),
+                      child: Container(
+                        height: 235,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              final property = nearByProperties[index];
+                              currentNearbyIndex = index;
+                              return Container(
+                                width: MediaQuery
+                                    .sizeOf(context)
+                                    .width *
+                                    0.7,
+                                child: PgDetailsContainerHome(
+                                    property: tenants.NearbyProperty(
+                                        id: property.property!.id,
+                                        propertyId: null,
+                                        property: tenants.Property(
+                                            id: property.id,
+                                            bedrooms: property
+                                                .property?.bedrooms,
+                                            category: property
+                                                .property?.category,
+                                            expectedRent: property
+                                                .property?.expectedRent,
+                                            isActive: property
+                                                .property?.isActive,
+                                            isFavorite: property.property
+                                                ?.isFavorite ??
+                                                0,
+                                            media: [
+                                              tenants.Media(
+                                                  id: property.property
+                                                      ?.media.first.id,
+                                                  propertyId: property
+                                                      .property
+                                                      ?.media
+                                                      .first
+                                                      .propertyId,
+                                                  filePath: property
+                                                      .property
+                                                      ?.media
+                                                      .first
+                                                      .filePath)
+                                            ],
+                                            overallRating: property
+                                                .property
+                                                ?.overallRating ??
+                                                0.0,
+                                            propertyName: property
+                                                .property?.propertyName,
+                                            propertyType: property
+                                                .property?.propertyType,
+                                            shortName: property
+                                                .property?.shortName,
+                                            size: property.property?.size,
+                                            propertyVerifications: [],
+                                            userId:
+                                            property.property?.userId,
+                                            verificationStatus: null,
+                                            foodcategory: property
+                                                .property?.foodcategory,
+                                            foodprovided: property
+                                                .property?.foodprovided,
+                                            pgbedrooms: property
+                                                .property?.pgbedrooms,
+                                            pgdeposit: property
+                                                .property?.pgdeposit,
+                                            pgrent:
+                                            property.property?.pgrent,
+                                            preferredgender: property
+                                                .property
+                                                ?.preferredgender,
+                                            roomcategory: property
+                                                .property?.roomcategory),
+                                        area: property.area,
+                                        city: property.city,
+                                        country: property.country,
+                                        pincode: property.pincode,
+                                        state: property.state,
+                                        street: property.street,
+                                        address: property.address),
+                                    onTap: () async {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                              PgDetailsViewScreen(
+                                                propertyId:
+                                                property.propertyId!,
+                                                userType: 0,
+                                                isLoggedIn: false,
+                                              ),
+                                        ),
+                                      );
+                                    },
+                                    onFavoriteToggle: () {
+                                      ref
+                                          .read(pgListProvider.notifier)
+                                          .toggleFavoriteGuest(
+                                          property.property?.id ?? 0,
+                                          property.property
+                                              ?.propertyName ??
+                                              '',
+                                          '',
+                                          property.area ?? '',
+                                          property.property?.media
+                                              .first.filePath ??
+                                              '',
+                                          property.property
+                                              ?.overallRating
+                                              .toString() ??
+                                              '',
+                                          property.property?.pgrent
+                                              ?.split('-')
+                                              .firstOrNull ??
+                                              '',
+                                          [
+                                            property.property
+                                                ?.roomcategory ??
+                                                ''
+                                          ]);
+                                    },
+                                    onShare: null),
+                              );
+                            },
+                            itemCount: nearByProperties.length,
+                          ),
+                        ),
+                      ),
+                    )
+                  else
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.house_rounded,
+                          size: 150,
+                        ),
+                        Text(
+                          'No nearby PG\'s found',
                           style: GoogleFonts.nunito(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 18.px,
-                            color: Colors.black,
-                          )),
-                    ),
-                    HorizontalTimeline(
-                      user: 3,
-                    ),
-                  ],
-                ),
-                //zedBox(height: 5),
-                SizedBox(height: 5.px),
-                if (testimonials.isNotEmpty) ...[
-                  Padding(
-                    padding: const EdgeInsets.all(12.0),
-                    child: Text(
-                      'From Our Users',
-                      style: AppTextStyles.homeHeading,
-                    ),
-                  ),
-                  SizedBox(
-                      height: MediaQuery.of(context).size.height * 0.20,
-                      child: TestimonialsWideget(
-                        testimonialList: testimonials,
-                      )),
+                              color: Colors.black, fontSize: 20),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
+                    )
                 ],
-                const ShareContainer(),
-              ],
+              ),
             ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 14.0, vertical: 8),
+                child: Text('How Chennai PG works?',
+                    style: GoogleFonts.nunito(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 18.px,
+                      color: Colors.black,
+                    )),
+              ),
+              HorizontalTimeline(
+                user: 3,
+              ),
+            ],
+          ),
+          //zedBox(height: 5),
+          SizedBox(height: 5.px),
+          if (testimonials.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.all(12.0),
+              child: Text(
+                'From Our Users',
+                style: AppTextStyles.homeHeading,
+              ),
+            ),
+            SizedBox(
+                height: MediaQuery
+                    .of(context)
+                    .size
+                    .height * 0.20,
+                child: TestimonialsWideget(
+                  testimonialList: testimonials,
+                )),
+          ],
+          const ShareContainer(),
+        ],
+      ),
     );
   }
 
@@ -578,7 +590,8 @@ class SampleHeader extends ConsumerWidget {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const MyWishlists(
+                                  builder: (context) =>
+                                  const MyWishlists(
                                     isLoggedIn: false,
                                   ),
                                 ),
@@ -586,22 +599,22 @@ class SampleHeader extends ConsumerWidget {
                             },
                             icon: Icon(
                               ref
-                                      .watch(pgListProvider)
-                                      .favoriteProperties
-                                      .isEmpty
+                                  .watch(pgListProvider)
+                                  .favoriteProperties
+                                  .isEmpty
                                   ? Icons.favorite_outline_sharp
                                   : Icons.favorite,
                               color: AppColors.app_primary_color,
-                              size: 35,
+                              size: 30,
                             ),
                           ),
                           if (ref
-                                  .watch(pgListProvider)
-                                  .favoriteProperties
-                                  .length >
+                              .watch(pgListProvider)
+                              .favoriteProperties
+                              .length >
                               0)
                             Positioned(
-                              right: 4,
+                              right: 6,
                               top: 4,
                               child: Container(
                                 padding: const EdgeInsets.all(4),
@@ -610,8 +623,8 @@ class SampleHeader extends ConsumerWidget {
                                   shape: BoxShape.circle,
                                 ),
                                 constraints: const BoxConstraints(
-                                  minWidth: 18,
-                                  minHeight: 18,
+                                  minWidth: 15,
+                                  minHeight: 15,
                                 ),
                                 child: Center(
                                   child: Text(
@@ -640,14 +653,14 @@ class SampleHeader extends ConsumerWidget {
                               context,
                               MaterialPageRoute(
                                   builder: (context) =>
-                                      const CustomizePgRequestPage(
-                                        userType: 0,
-                                      )));
+                                  const CustomizePgRequestPage(
+                                    userType: 0,
+                                  )));
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: AppColors.app_primary_color,
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 12, vertical: 8),
+                              horizontal: 12, vertical: 4),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
@@ -721,7 +734,7 @@ class SampleHeader extends ConsumerWidget {
                 onTap: searchOnTap,
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                  const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     color: Colors.white,
@@ -789,18 +802,18 @@ class SampleHeader extends ConsumerWidget {
         decoration: BoxDecoration(
           color: selected
               ? label != 'PG'
-                  ? AppColors.secondary_color
-                  : const Color(0XFF3656C8)
+              ? AppColors.secondary_color
+              : const Color(0XFF3656C8)
               : Colors.white,
           borderRadius: BorderRadius.circular(10),
           border: selected
               ? Border.all(color: AppColors.secondary_color)
               : const Border(
-                  top: BorderSide(color: AppColors.secondary_color),
-                  left: BorderSide(color: AppColors.secondary_color),
-                  right: BorderSide(
-                      color: AppColors.secondary_color), // Top border only
-                ),
+            top: BorderSide(color: AppColors.secondary_color),
+            left: BorderSide(color: AppColors.secondary_color),
+            right: BorderSide(
+                color: AppColors.secondary_color), // Top border only
+          ),
         ),
         child: Row(
           children: [

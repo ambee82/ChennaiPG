@@ -319,35 +319,34 @@ class _PropertyDetailsState extends State<PropertyDetails>
           isFav = value.isFavorite == 1 ? true : false;
 
           //print("eeeeeeeeeeeee ${phisically_challenged__urlList[0]}");
-
-          _fetchNearbyPlaces(
-            double.parse(
-                "${propertyDetail!.location.latitude.isNotEmpty ? propertyDetail!.location.latitude : 13.0466764}"),
-            double.parse(
-                "${propertyDetail!.location.longitude.isNotEmpty ? propertyDetail!.location.longitude : 80.2134936}"),
-          );
-          print(
-              'propdetailsvalues===>${propertyDetail!.location.latitude.isEmpty}');
-          _isLoading = false;
-          _initialPosition = CameraPosition(
-            target: LatLng(
+          if (propertyDetail?.location != null) {
+            _fetchNearbyPlaces(
               double.parse(
-                  "${propertyDetail!.location.latitude.isNotEmpty ? propertyDetail!.location.latitude : 13.0466764}"),
+                  "${propertyDetail!.location!.latitude.isNotEmpty ? propertyDetail!.location!.latitude : 13.0466764}"),
               double.parse(
-                  "${propertyDetail!.location.longitude.isNotEmpty ? propertyDetail!.location.longitude : 80.2134936}"),
-            ),
-            zoom: 14.0,
-          );
-          marker = Marker(
-            markerId: const MarkerId('current-location'),
-            position: LatLng(
-              double.parse(
-                  "${propertyDetail!.location.latitude.isNotEmpty ? propertyDetail!.location.latitude : 13.0466764}"),
-              double.parse(
-                  "${propertyDetail!.location.longitude.isNotEmpty ? propertyDetail!.location.longitude : 80.2134936}"),
-            ),
-            draggable: true,
-          );
+                  "${propertyDetail!.location!.longitude.isNotEmpty ? propertyDetail!.location!.longitude : 80.2134936}"),
+            );
+            _isLoading = false;
+            _initialPosition = CameraPosition(
+              target: LatLng(
+                double.parse(
+                    "${propertyDetail!.location!.latitude.isNotEmpty ? propertyDetail!.location!.latitude : 13.0466764}"),
+                double.parse(
+                    "${propertyDetail!.location!.longitude.isNotEmpty ? propertyDetail!.location!.longitude : 80.2134936}"),
+              ),
+              zoom: 14.0,
+            );
+            marker = Marker(
+              markerId: const MarkerId('current-location'),
+              position: LatLng(
+                double.parse(
+                    "${propertyDetail!.location!.latitude.isNotEmpty ? propertyDetail!.location!.latitude : 13.0466764}"),
+                double.parse(
+                    "${propertyDetail!.location!.longitude.isNotEmpty ? propertyDetail!.location!.longitude : 80.2134936}"),
+              ),
+              draggable: true,
+            );
+          }
           if (mapController != null && _initialPosition != null) {
             mapController!.animateCamera(
               CameraUpdate.newCameraPosition(_initialPosition!),
@@ -377,35 +376,36 @@ class _PropertyDetailsState extends State<PropertyDetails>
           isFav = value.isFavorite == 1 ? true : false;
 
           //print("eeeeeeeeeeeee ${phisically_challenged__urlList[0]}");
-
-          _fetchNearbyPlaces(
-            double.parse(
-                "${propertyDetail!.location.latitude.isNotEmpty ? propertyDetail!.location.latitude : 13.0466764}"),
-            double.parse(
-                "${propertyDetail!.location.longitude.isNotEmpty ? propertyDetail!.location.longitude : 80.2134936}"),
-          );
-          print(
-              'propdetailsvalues===>${propertyDetail!.location.latitude.isEmpty}');
-          _isLoading = false;
-          _initialPosition = CameraPosition(
-            target: LatLng(
+          if (propertyDetail?.location != null) {
+            _fetchNearbyPlaces(
               double.parse(
-                  "${propertyDetail!.location.latitude.isNotEmpty ? propertyDetail!.location.latitude : 13.0466764}"),
+                  "${propertyDetail!.location!.latitude.isNotEmpty ? propertyDetail!.location!.latitude : 13.0466764}"),
               double.parse(
-                  "${propertyDetail!.location.longitude.isNotEmpty ? propertyDetail!.location.longitude : 80.2134936}"),
-            ),
-            zoom: 14.0,
-          );
-          marker = Marker(
-            markerId: const MarkerId('current-location'),
-            position: LatLng(
-              double.parse(
-                  "${propertyDetail!.location.latitude.isNotEmpty ? propertyDetail!.location.latitude : 13.0466764}"),
-              double.parse(
-                  "${propertyDetail!.location.longitude.isNotEmpty ? propertyDetail!.location.longitude : 80.2134936}"),
-            ),
-            draggable: true,
-          );
+                  "${propertyDetail!.location!.longitude.isNotEmpty ? propertyDetail!.location!.longitude : 80.2134936}"),
+            );
+            print(
+                'propdetailsvalues===>${propertyDetail!.location!.latitude.isEmpty}');
+            _isLoading = false;
+            _initialPosition = CameraPosition(
+              target: LatLng(
+                double.parse(
+                    "${propertyDetail!.location!.latitude.isNotEmpty ? propertyDetail!.location!.latitude : 13.0466764}"),
+                double.parse(
+                    "${propertyDetail!.location!.longitude.isNotEmpty ? propertyDetail!.location!.longitude : 80.2134936}"),
+              ),
+              zoom: 14.0,
+            );
+            marker = Marker(
+              markerId: const MarkerId('current-location'),
+              position: LatLng(
+                double.parse(
+                    "${propertyDetail!.location!.latitude.isNotEmpty ? propertyDetail!.location!.latitude : 13.0466764}"),
+                double.parse(
+                    "${propertyDetail!.location!.longitude.isNotEmpty ? propertyDetail!.location!.longitude : 80.2134936}"),
+              ),
+              draggable: true,
+            );
+          }
           if (mapController != null && _initialPosition != null) {
             mapController!.animateCamera(
               CameraUpdate.newCameraPosition(_initialPosition!),
@@ -2534,9 +2534,9 @@ class _PropertyDetailsState extends State<PropertyDetails>
 
                             child: Stack(
                               children: [
-                                propertyDetail!.location.landmark != null &&
+                                propertyDetail!.location?.landmark != null &&
                                         propertyDetail!
-                                            .location.landmark!.isNotEmpty
+                                            .location!.landmark!.isNotEmpty
                                     ? Align(
                                         alignment: Alignment.bottomCenter,
                                         child: Container(
@@ -2554,7 +2554,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                             padding:
                                                 const EdgeInsets.only(top: 10),
                                             child: Text(
-                                              "Landmark : ${propertyDetail!.location.landmark}",
+                                              "Landmark : ${propertyDetail!.location?.landmark}",
                                               style: GoogleFonts.nunito(
                                                   color: Colors.black87,
                                                   fontSize: 12),
@@ -2576,7 +2576,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       ],
                                       color: Colors.orange.shade50),
                                   child: Text(
-                                    "${propertyDetail!.location.address},${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
+                                    "${propertyDetail!.location?.address},${propertyDetail!.location?.street}, ${propertyDetail!.location?.area}, ${propertyDetail!.location?.city} - ${propertyDetail!.location?.pincode}",
                                     style: GoogleFonts.nunito(
                                         color: Colors.black, fontSize: 12),
                                   ),
@@ -2601,13 +2601,14 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
-                                      " ${propertyDetail!.location.street}, ${propertyDetail!.location.area}, ${propertyDetail!.location.city} - ${propertyDetail!.location.pincode}",
+                                      " ${propertyDetail!.location?.street}, ${propertyDetail!.location?.area}, ${propertyDetail!.location?.city} - ${propertyDetail!.location?.pincode}",
                                       style: GoogleFonts.nunito(
                                           color: Colors.black, fontSize: 12),
                                     )),
-                                if (propertyDetail!.location.landmark != null &&
+                                if (propertyDetail!.location?.landmark !=
+                                        null &&
                                     propertyDetail!
-                                        .location.landmark!.isNotEmpty)
+                                        .location!.landmark!.isNotEmpty)
                                   Container(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 6, vertical: 10),
@@ -2616,7 +2617,7 @@ class _PropertyDetailsState extends State<PropertyDetails>
                                       borderRadius: BorderRadius.circular(8),
                                     ),
                                     child: Text(
-                                      "Landmark : ${propertyDetail!.location.landmark}",
+                                      "Landmark : ${propertyDetail!.location?.landmark}",
                                       style: GoogleFonts.nunito(
                                           color: Colors.black87, fontSize: 12),
                                     ),

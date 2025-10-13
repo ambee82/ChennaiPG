@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
 import '../constants/colorconstants.dart';
 
 class NotificationBellIcon extends StatelessWidget {
@@ -16,7 +14,7 @@ class NotificationBellIcon extends StatelessWidget {
     required this.isOwner,
     required this.onTap,
     this.rightPadding = 10,
-    this.topPadding = 5,
+    this.topPadding = 3,
   });
 
   @override
@@ -29,7 +27,7 @@ class NotificationBellIcon extends StatelessWidget {
             padding: EdgeInsets.only(right: 8, top: 2),
             child: Icon(
               Icons.notifications_active,
-              size: 38,
+              size: 31,
               color: AppColors.app_primary_color,
             ),
           ),
@@ -44,11 +42,11 @@ class NotificationBellIcon extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                     constraints: const BoxConstraints(
-                      minWidth: 18,
-                      minHeight: 18,
+                      minWidth: 15,
+                      minHeight: 15,
                     ),
                     child: Text(
-                      '$notificationCount',
+                      notificationCount > 99 ? '99+' : '$notificationCount',
                       style: const TextStyle(
                         color: Colors.white,
                         fontSize: 11,

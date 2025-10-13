@@ -21,14 +21,15 @@ class MultiSelectDropdown<T> extends StatefulWidget {
   });
 
   @override
-  State<MultiSelectDropdown<T>> createState() => _MultiSelectDropdownState<T>();
+  State<MultiSelectDropdown<T>> createState() => MultiSelectDropdownState<T>();
 }
 
-class _MultiSelectDropdownState<T> extends State<MultiSelectDropdown<T>> {
+class MultiSelectDropdownState<T> extends State<MultiSelectDropdown<T>> {
   late List<T> selectedItems;
   final LayerLink _layerLink = LayerLink();
   OverlayEntry? _overlayEntry;
   bool isDropdownOpen = false;
+  ScrollPosition? _scrollPosition;
 
   @override
   void initState() {
@@ -36,76 +37,138 @@ class _MultiSelectDropdownState<T> extends State<MultiSelectDropdown<T>> {
     selectedItems = List.from(widget.initialSelected);
   }
 
-  void _toggleDropdown() {
+  @override
+  void dispose() {
+    closeDropdown(fromDispose: true);
+    super.dispose();
+  }
+
+  void _removeScrollListener() {
+    _scrollPosition?.removeListener(_onScroll);
+    _scrollPosition = null;
+  }
+
+  void _onScroll() {
     if (isDropdownOpen) {
-      _closeDropdown();
-    } else {
-      _openDropdown();
+      closeDropdown();
     }
   }
 
-  void _openDropdown() {
+  void _toggleDropdown() {
+    if (isDropdownOpen) {
+      closeDropdown();
+    } else {
+      openDropdown();
+    }
+  }
+
+  void openDropdown() {
     final overlay = Overlay.of(context);
     final renderBox = context.findRenderObject() as RenderBox;
     final size = renderBox.size;
 
-    _overlayEntry = OverlayEntry(builder: (context) {
-      return Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: () => _closeDropdown(),
+    _removeScrollListener();
+    try {
+      final scrollableState = Scrollable.maybeOf(context);
+      if (scrollableState != null) {
+        _scrollPosition = scrollableState.position;
+        _scrollPosition!.addListener(_onScroll);
+      }
+    } catch (e) {
+      debugPrint('Could not attach scroll listener: $e');
+    }
+
+    _overlayEntry = OverlayEntry(builder: (overlayContext) {
+      return NotificationListener<ScrollNotification>(
+        onNotification: (notification) {
+          if (notification is ScrollUpdateNotification ||
+              notification is ScrollStartNotification) {
+            closeDropdown();
+          }
+          return false;
+        },
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onTap: () => closeDropdown(),
+              ),
             ),
-          ),
-          CompositedTransformFollower(
-            link: _layerLink,
-            showWhenUnlinked: false,
-            offset: const Offset(0, 52),
-            child: SizedBox(
-              width: widget.padding != null ? size.width - 31 : size.width,
-              child: Material(
-                elevation: 4,
-                borderRadius: BorderRadius.circular(8),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 200),
-                  child: StatefulBuilder(
-                    builder: (context, setStateOverlay) {
-                      return ListView(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.symmetric(vertical: 4),
-                        children: widget.values.map((item) {
-                          final label = widget.itemLabel(item);
-                          return CheckboxListTile(
-                            tileColor: Colors.white,
-                            value: selectedItems.contains(item),
-                            onChanged: (checked) {
-                              setState(() {
-                                if (checked == true) {
-                                  selectedItems.add(item);
-                                } else {
-                                  selectedItems.remove(item);
-                                }
-                                widget.onChanged(selectedItems);
-                              });
-                              setStateOverlay(() {});
-                            },
-                            title: Text(
-                              label,
-                              style: GoogleFonts.nunito(fontSize: 16),
-                            ),
-                            activeColor: AppColors.app_primary_color,
-                            controlAffinity: ListTileControlAffinity.leading,
-                          );
-                        }).toList(),
-                      );
-                    },
+            CompositedTransformFollower(
+              link: _layerLink,
+              showWhenUnlinked: false,
+              offset: const Offset(0, 52),
+              child: SizedBox(
+                width: widget.padding != null ? size.width - 31 : size.width,
+                child: Material(
+                  elevation: 4,
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(8),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 200),
+                    child: StatefulBuilder(
+                      builder: (context, setStateOverlay) {
+                        return ListView(
+                          shrinkWrap: true,
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          children: widget.values.map((item) {
+                            return InkWell(
+                              onTap: () {
+                                final checked = !selectedItems.contains(item);
+                                setState(() {
+                                  if (checked) {
+                                    selectedItems.add(item);
+                                  } else {
+                                    selectedItems.remove(item);
+                                  }
+                                  widget.onChanged(selectedItems);
+                                });
+                                setStateOverlay(() {});
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 0),
+                                child: Row(
+                                  children: [
+                                    Checkbox(
+                                      value: selectedItems.contains(item),
+                                      onChanged: (checked) {
+                                        setState(() {
+                                          if (checked == true) {
+                                            selectedItems.add(item);
+                                          } else {
+                                            selectedItems.remove(item);
+                                          }
+                                          widget.onChanged(selectedItems);
+                                        });
+                                        setStateOverlay(() {});
+                                      },
+                                      activeColor: AppColors.app_primary_color,
+                                      materialTapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: Text(
+                                        widget.itemLabel(item),
+                                        style: GoogleFonts.nunito(fontSize: 14),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       );
     });
 
@@ -113,10 +176,15 @@ class _MultiSelectDropdownState<T> extends State<MultiSelectDropdown<T>> {
     setState(() => isDropdownOpen = true);
   }
 
-  void _closeDropdown() {
+  void closeDropdown({bool fromDispose = false}) {
+    _removeScrollListener();
     _overlayEntry?.remove();
     _overlayEntry = null;
-    setState(() => isDropdownOpen = false);
+    if (!fromDispose && mounted) {
+      setState(() => isDropdownOpen = false);
+    } else {
+      isDropdownOpen = false;
+    }
   }
 
   @override

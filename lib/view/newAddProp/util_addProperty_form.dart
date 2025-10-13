@@ -909,6 +909,7 @@ class _CustomDropdownFieldState<T> extends State<CustomDropdownField<T>> {
                         final label = widget.itemLabel(item);
                         return ListTile(
                           title: Text(label),
+                          minTileHeight: 40,
                           onTap: () {
                             widget.controller.text = label;
                             if (widget.onChanged != null) {

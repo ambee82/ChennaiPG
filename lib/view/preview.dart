@@ -23,7 +23,7 @@ class PreviewDetails extends StatelessWidget {
             SizedBox(
               child: Image.asset(AppImages().p_image),
             ),
-            Text('Enquiry form',
+            Text('Enquiry Form',
                 style: GoogleFonts.nunito(
                     fontWeight: FontWeight.w700,
                     fontSize: 18.px,

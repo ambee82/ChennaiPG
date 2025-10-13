@@ -69,7 +69,7 @@ class PropertyMapController extends GetxController {
   }
 
   void getNavigation(
-      int propertyId, int verificationId) async {
+      int propertyId, int? verificationId) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     isLogggedin = prefs.getBool('isLoggedIn') ?? false;
     Get.to(() => PgDetailsViewScreen(

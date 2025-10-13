@@ -14,8 +14,10 @@ import 'package:who_we/widgets/customLoader.dart';
 
 class PgRatingsOwnerList extends ConsumerStatefulWidget {
   final bool isBottomMenu;
+  final VoidCallback? onBack;
 
-  const PgRatingsOwnerList({super.key, required this.isBottomMenu});
+  const PgRatingsOwnerList(
+      {super.key, required this.isBottomMenu, this.onBack});
 
   @override
   ConsumerState<PgRatingsOwnerList> createState() => _PgRatingsOwnerListState();
@@ -47,15 +49,17 @@ class _PgRatingsOwnerListState extends ConsumerState<PgRatingsOwnerList> {
           ),
           backgroundColor: Colors.white,
           automaticallyImplyLeading: false,
-          leading: widget.isBottomMenu
-              ? null
-              : IconButton(
-                  icon: const Icon(Icons.arrow_back_ios,
-                      color: AppColors.app_primary_color),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                )),
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios,
+                color: AppColors.app_primary_color),
+            onPressed: () {
+              if (widget.isBottomMenu) {
+                widget.onBack!();
+                return;
+              }
+              Navigator.pop(context);
+            },
+          )),
       body: state.isLoading
           ? const CustomLoader()
           : state.ownerRatings.isEmpty
@@ -231,7 +235,9 @@ class _PgRatingsOwnerListState extends ConsumerState<PgRatingsOwnerList> {
         margin: const EdgeInsets.symmetric(vertical: 6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         child: Padding(
-          padding: const EdgeInsets.all(10),
+          padding: EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: r.review != null && r.review!.isNotEmpty ? 10 : 25),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -273,9 +279,13 @@ class _PgRatingsOwnerListState extends ConsumerState<PgRatingsOwnerList> {
                   buildStarRow(r.rating),
                 ],
               ),
-              const SizedBox(height: 8),
-              Text(r.review ?? 'No review available.',
-                  style: const TextStyle(fontSize: 13, height: 1.3)),
+              if (r.review != null && r.review!.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(r.review ?? '',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontSize: 13, height: 1.3)),
+              ]
             ],
           ),
         ),

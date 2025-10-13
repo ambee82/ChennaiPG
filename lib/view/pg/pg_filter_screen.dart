@@ -165,6 +165,7 @@ class _PgFilterScreenState extends ConsumerState<PgFilterScreen> {
                               keyboardType: TextInputType.number,
                               inputFormatters: [
                                 FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(6),
                               ],
                               controller: minController,
                             )),
@@ -196,6 +197,7 @@ class _PgFilterScreenState extends ConsumerState<PgFilterScreen> {
                               keyboardType: TextInputType.number,
                               inputFormatters: [
                                 FilteringTextInputFormatter.digitsOnly,
+                                LengthLimitingTextInputFormatter(6),
                               ],
                               controller: maxController,
                             )),

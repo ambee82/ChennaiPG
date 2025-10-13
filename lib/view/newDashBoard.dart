@@ -56,6 +56,7 @@ class NewDashBoard extends ConsumerStatefulWidget {
   final bool isOwner;
   final int? bottomTab;
   final int? bottomSelectedIndex;
+  final bool isLoading;
 
   const NewDashBoard(
       {super.key,
@@ -63,6 +64,7 @@ class NewDashBoard extends ConsumerStatefulWidget {
       required this.isTenant,
       required this.isOwner,
       this.bottomTab,
+      this.isLoading = true,
       this.bottomSelectedIndex});
 
   @override
@@ -192,17 +194,59 @@ class _NewDashBoardState extends ConsumerState<NewDashBoard> {
       if (widget.isRegistered && widget.isOwner && !widget.isTenant)
         const NewOwnerHomeScreen()
       else if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        const NewTenantHomeScreen()
+        NewTenantHomeScreen(
+          isLoading: widget.isLoading,
+        )
       else
         const NewGuestHomeScreen(),
       if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        const TenantEnquiriesList(
+        TenantEnquiriesList(
           isBottomMenu: true,
           isLoggedIn: true,
+          onBack: () {
+            if (_navigationStack.length > 1) {
+              setState(() {
+                _navigationStack.removeLast();
+                _selectedIndex = _navigationStack.last;
+              });
+              _pageController.jumpToPage(_selectedIndex);
+              return;
+            }
+
+            if (_selectedIndex != 0) {
+              setState(() {
+                _navigationStack.clear();
+                _navigationStack.add(0);
+                _selectedIndex = 0;
+              });
+              _pageController.jumpToPage(0);
+              return;
+            }
+          },
         )
       else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        const OwnerEnquiriesList(
+        OwnerEnquiriesList(
           isBottomMenu: true,
+          onBack: () {
+            if (_navigationStack.length > 1) {
+              setState(() {
+                _navigationStack.removeLast();
+                _selectedIndex = _navigationStack.last;
+              });
+              _pageController.jumpToPage(_selectedIndex);
+              return;
+            }
+
+            if (_selectedIndex != 0) {
+              setState(() {
+                _navigationStack.clear();
+                _navigationStack.add(0);
+                _selectedIndex = 0;
+              });
+              _pageController.jumpToPage(0);
+              return;
+            }
+          },
         )
       else
         const TenantEnquiriesList(
@@ -210,12 +254,52 @@ class _NewDashBoardState extends ConsumerState<NewDashBoard> {
           isLoggedIn: false,
         ),
       if (widget.isRegistered && widget.isTenant && !widget.isOwner)
-        const PgRatingsTenantList(
+        PgRatingsTenantList(
           isBottomMenu: true,
+          onBack: () {
+            if (_navigationStack.length > 1) {
+              setState(() {
+                _navigationStack.removeLast();
+                _selectedIndex = _navigationStack.last;
+              });
+              _pageController.jumpToPage(_selectedIndex);
+              return;
+            }
+
+            if (_selectedIndex != 0) {
+              setState(() {
+                _navigationStack.clear();
+                _navigationStack.add(0);
+                _selectedIndex = 0;
+              });
+              _pageController.jumpToPage(0);
+              return;
+            }
+          },
         )
       else if (widget.isRegistered && widget.isOwner && !widget.isTenant)
-        const PgRatingsOwnerList(
+        PgRatingsOwnerList(
           isBottomMenu: true,
+          onBack: () {
+            if (_navigationStack.length > 1) {
+              setState(() {
+                _navigationStack.removeLast();
+                _selectedIndex = _navigationStack.last;
+              });
+              _pageController.jumpToPage(_selectedIndex);
+              return;
+            }
+
+            if (_selectedIndex != 0) {
+              setState(() {
+                _navigationStack.clear();
+                _navigationStack.add(0);
+                _selectedIndex = 0;
+              });
+              _pageController.jumpToPage(0);
+              return;
+            }
+          },
         )
       else
         MyRatingsTenant(

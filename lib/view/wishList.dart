@@ -84,7 +84,7 @@ class _WishListState extends ConsumerState<MyWishlists> with RouteAware {
       appBar: AppBar(
         automaticallyImplyLeading: false,
         title: const Text(
-          'My favourites',
+          'My Favourites',
           style: TextStyle(fontSize: 20),
         ),
         leading: IconButton(
@@ -190,8 +190,7 @@ class _WishListState extends ConsumerState<MyWishlists> with RouteAware {
                         ? property.propertyVerifications.firstOrNull!.toJson()
                         : {})
               ],
-              overallrating:
-                  property.property?.averageRating.toString() ?? '0.0',
+              overallrating: property.property?.averageRating ?? '0.0',
               userCount: property.property!.userCount,
             ),
             onFavoriteToggle: () {

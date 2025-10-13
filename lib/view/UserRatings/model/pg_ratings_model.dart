@@ -59,7 +59,7 @@ class PGRatingModel {
           ? property['id']
           : int.tryParse(property['id']?.toString() ?? '0') ?? 0,
       city: location['city']?.toString() ?? '',
-      area: location['street']?.toString() ?? '',
+      area: location['area']?.toString() ?? location['street']?.toString() ?? '',
       verificationId: json['enrollment_id'] is int
           ? json['enrollment_id']
           : int.tryParse(json['enrollment_id']?.toString() ?? '0') ?? 0,

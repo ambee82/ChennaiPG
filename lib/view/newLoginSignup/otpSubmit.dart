@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -234,6 +235,10 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                         textDirection: TextDirection.ltr,
                                         child: Pinput(
                                           length: 6,
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter
+                                                .digitsOnly
+                                          ],
                                           controller: pinController,
                                           focusNode: focusNode,
                                           androidSmsAutofillMethod:
@@ -372,12 +377,6 @@ class _OtpInputScreenState extends State<OtpInputScreen> {
                                         widget.isPhUpdate!();
                                       } else {
                                         if (widget.isLogin) {
-                                          bool isOwner = viewModal.otpResponse!
-                                                  .data.roleDetails.role ==
-                                              1;
-                                          bool isTenant = viewModal.otpResponse!
-                                                  .data.roleDetails.role ==
-                                              2;
                                           showModalBottomSheet(
                                               isDismissible: false,
                                               enableDrag: false,

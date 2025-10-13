@@ -251,7 +251,12 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                             PopupMenuButton<String>(
                               position: PopupMenuPosition.under,
                               padding: EdgeInsets.zero,
-                              surfaceTintColor: Colors.transparent,
+                              color: Colors.white,
+                              surfaceTintColor: Colors.white,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                    8), // optional rounded look
+                              ),
                               onSelected: (value) async {
                                 if (value == 'delete') {
                                   widget.onDeleteProperty();
@@ -279,13 +284,20 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                 if (widget.propertyStatus != 5)
                                   const PopupMenuItem<String>(
                                     value: 'edit',
+                                    height: 40,
                                     child: Padding(
                                       padding: EdgeInsets.only(left: 8),
                                       child: Row(
                                         children: [
-                                          Icon(Icons.edit_document, size: 18),
+                                          Icon(Icons.edit_document,
+                                              size: 18, color: Colors.black),
                                           SizedBox(width: 5),
-                                          Text('Edit')
+                                          Text(
+                                            'Edit',
+                                            style: TextStyle(
+                                                fontSize: 13,
+                                                color: Colors.black),
+                                          )
                                         ],
                                       ),
                                     ),
@@ -293,13 +305,20 @@ class _NewMyPropConatinerState extends State<NewMyPropConatiner> {
                                   ),
                                 const PopupMenuItem<String>(
                                   value: 'delete',
+                                  height: 40,
                                   child: Padding(
                                     padding: EdgeInsets.only(left: 8),
                                     child: Row(
                                       children: [
-                                        Icon(Icons.delete, size: 18),
+                                        Icon(Icons.delete,
+                                            size: 18, color: Colors.black),
                                         SizedBox(width: 5),
-                                        Text('Delete')
+                                        Text(
+                                          'Delete',
+                                          style: TextStyle(
+                                              fontSize: 13,
+                                              color: Colors.black),
+                                        )
                                       ],
                                     ),
                                   ),

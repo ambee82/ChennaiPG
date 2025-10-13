@@ -4,10 +4,12 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart' show GoogleFonts;
 import 'package:who_we/constants/colorconstants.dart' show AppColors;
 import 'package:who_we/utils/appbarUtils.dart' show CustomAppBarHeader;
+import 'package:who_we/utils/no_leading_space_formatter.dart';
 
 class ChatScreen extends StatefulWidget {
   final String chatId;
   final String senderId;
+
   ChatScreen({required this.chatId, required this.senderId});
 
   @override
@@ -220,6 +222,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                 hintText: "Type a message",
                                 border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(20))),
+                            inputFormatters: [NoLeadingSpaceFormatter()],
                           ),
                         ),
                         IconButton(
