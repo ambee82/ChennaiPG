@@ -1326,9 +1326,9 @@ class _ProfileState extends ConsumerState<Profile>
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: controller,
         googleAPIKey: AppConstants().googleMapApk,
-        inputFormatters: [
-          NoLeadingSpaceFormatter(),
-        ],
+        // inputFormatters: [
+        //   NoLeadingSpaceFormatter(),
+        // ],
         inputDecoration: InputDecoration(
             hintText: "Search your location",
             filled: true,

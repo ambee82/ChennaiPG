@@ -2762,12 +2762,6 @@ class WebService {
       Logger().d("getting status vode==>${response.body}");
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
-        // SnackBarUtils.showSuccessSnackBar(
-        //     context, '${responseData["message"]}');
-        // await prefs.setBool('isLoggedIn', true);
-        // return result;
-
-        // SnackBarUtils.showSuccessSnackBar(context, "${result.message}");
 
         prefs.setString("user_token", responseData["data"]["token"]);
 
@@ -2777,9 +2771,6 @@ class WebService {
         prefs.setString("user_token", responseData["data"]["token"]);
         return GoogleUserLoggedModal.fromJson(responseData);
       } else {
-        final Map<String, dynamic> responseData = json.decode(response.body);
-        // SnackBarUtils.showErrorSnackBar(context, '${responseData["message"]}');
-
         return null;
       }
     } catch (e) {

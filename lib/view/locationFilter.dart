@@ -39,9 +39,9 @@ class _LocationFilterState extends State<LocationFilter> {
             ),
             GooglePlaceAutoCompleteTextField(
               textEditingController: _controller,
-              inputFormatters: [
-                NoLeadingSpaceFormatter(),
-              ],
+              // inputFormatters: [
+              //   NoLeadingSpaceFormatter(),
+              // ],
               googleAPIKey: AppConstants().googleMapApk,
               inputDecoration: InputDecoration(
                 hintText: "Search by City or location",

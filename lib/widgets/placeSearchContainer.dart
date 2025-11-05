@@ -51,7 +51,7 @@ class SearchContainerState extends State<SearchContainer> {
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: widget.controller,
         googleAPIKey: AppConstants().googleMapApk,
-        inputFormatters: [NoLeadingSpaceFormatter()],
+        //inputFormatters: [NoLeadingSpaceFormatter()],
         inputDecoration: InputDecoration(
           contentPadding:
               const EdgeInsets.symmetric(horizontal: 10, vertical: 10),

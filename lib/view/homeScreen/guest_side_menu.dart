@@ -4,6 +4,7 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newLoginSignup/loginSignUp.dart';
 import 'package:who_we/view/wishList.dart' show MyWishlists;
 
@@ -73,6 +74,36 @@ class _GuestSideMenuState extends State<GuestSideMenu>
         'onTap': () => Get.to(const MyWishlists(isLoggedIn: false)),
         'visible': true,
       },
+      {
+        'name': "Divider",
+        'visible': true,
+      },
+      {
+        'name': "Our services",
+        'icon': 'assets/sidemenu/User manual.svg',
+        'onTap': () => Get.to(
+              const WebViewLoader(
+                loadUrl: "https://insakal.com/chennaiPG/api/public/api/service",
+                isBottomMenu: false,
+              ),
+              transition: Transition.rightToLeft,
+              duration: const Duration(milliseconds: 500),
+            ),
+        'visible': true,
+      },
+      {
+        'name': "Privacy policy",
+        'icon': 'assets/sidemenu/Privacy.svg',
+        'onTap': () => Get.to(
+              const WebViewLoader(
+                loadUrl: "https://insakal.com/chennaiPG/api/public/api/policy",
+                isBottomMenu: false,
+              ),
+              transition: Transition.rightToLeft,
+              duration: const Duration(milliseconds: 500),
+            ),
+        'visible': true,
+      },
     ];
 
     return SlideTransition(
@@ -96,19 +127,28 @@ class _GuestSideMenuState extends State<GuestSideMenu>
                   padding: EdgeInsets.zero,
                   children: menuItems
                       .where((item) => item['visible'] == true)
-                      .map((item) => ListTile(
-                            leading: SvgPicture.asset(item['icon'],
-                                width: 22, height: 22),
-                            title: Text(
-                              item['name'],
-                              style: GoogleFonts.nunito(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.black87,
+                      .map((item) => item['name'] == 'Divider'
+                          ? Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 15),
+                              child: Divider(
+                                color: Colors.grey.shade400,
+                                thickness: 1,
                               ),
-                            ),
-                            onTap: item['onTap'],
-                          ))
+                            )
+                          : ListTile(
+                              leading: SvgPicture.asset(item['icon'],
+                                  width: 22, height: 22),
+                              title: Text(
+                                item['name'],
+                                style: GoogleFonts.nunito(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.black87,
+                                ),
+                              ),
+                              onTap: item['onTap'],
+                            ))
                       .toList(),
                 ),
               ),

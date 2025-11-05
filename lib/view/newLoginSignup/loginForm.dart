@@ -5,10 +5,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:logger/logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:who_we/config/app_config_state.dart';
 import 'package:who_we/constants/colorconstants.dart';
+import 'package:who_we/modal/googleModal.dart';
+import 'package:who_we/service/webservice.dart';
 import 'package:who_we/utils/app_theme.dart';
+import 'package:who_we/utils/custom_dialog_box.dart';
 import 'package:who_we/utils/keyboardUtils.dart';
 import 'package:who_we/utils/webviewUtils.dart';
 import 'package:who_we/view/newDashBoard.dart';
@@ -117,7 +121,6 @@ class _LoginFormState extends ConsumerState<LoginForm> {
     } catch (e) {
       setState(() => isGLoading = false);
       print('Google Sign-In Error: $e');
-      // Show user-friendly error message
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
           content: Text('Failed to sign in with Google: ${e.toString()}')));
       return null;
@@ -277,6 +280,91 @@ class _LoginFormState extends ConsumerState<LoginForm> {
                         const Padding(
                           padding: EdgeInsets.symmetric(horizontal: 20),
                           child: Divider(),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Center(
+                            child: Text("Login with",
+                                style: AppTextStyles.loginWith)),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        GestureDetector(
+                          onTap: () async {
+                            var googleResponse = await _signInWithGoogle();
+                            if (googleResponse == null) {
+                              setState(() {
+                                isGLoading = false;
+                              });
+                              return;
+                            }
+                            var response = await WebService.googleSignin(
+                                displayName: googleResponse.displayName ?? '',
+                                email: googleResponse.email ?? '',
+                                photoUrl: googleResponse.photoURL ?? '');
+                            if (response != null) {
+                              setState(() {
+                                isGLoading = false;
+                              });
+                              showModalBottomSheet(
+                                  backgroundColor: Colors.transparent,
+                                  isDismissible: false,
+                                  enableDrag: false,
+                                  context: context,
+                                  builder: (context) {
+                                    return CustomDialogBox(
+                                        isRegister: false,
+                                        title1: 'Logged In',
+                                        title2: 'successfully !',
+                                        subtitle: '',
+                                        btnName: 'Ok',
+                                        onTap: () async {
+                                          Navigator.pop(context);
+                                          SharedPreferences prefs =
+                                              await SharedPreferences
+                                                  .getInstance();
+                                          await prefs.setBool(
+                                              'isLoggedIn', true);
+                                          if (response is GoogleUserModal) {
+                                            _switchTenantOrOwner(true, true, {
+                                              "email": googleResponse.email!,
+                                              "first_name": response
+                                                  .data!.userdetails!.firstName,
+                                              "last_name": response
+                                                  .data!.userdetails!.firstName,
+                                              "photo_url": response.data!
+                                                  .userdetails!.profileImages,
+                                              "user_id": response
+                                                  .data!.userdetails!.userId
+                                            });
+                                          } else {
+                                            _switchTenantOrOwner(
+                                                false, false, {});
+                                          }
+                                        },
+                                        icon: const Icon(
+                                          Icons.check,
+                                          color: Colors.white,
+                                        ),
+                                        color: Colors.green,
+                                        singleBtn: true);
+                                  });
+                            }
+                            setState(() {
+                              isGLoading = false;
+                            });
+                            Logger().d("googleResponse==>${response}");
+                          },
+                          child: const SizedBox(
+                            height: 36,
+                            child: Center(
+                              child: Image(
+                                image:
+                                    AssetImage("assets/icons/google_icon.png"),
+                              ),
+                            ),
+                          ),
                         ),
                         const SizedBox(
                           height: 10,

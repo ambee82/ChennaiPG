@@ -41,52 +41,56 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyCpvlZFnt2UGWeo857vLtLuY1uYxYw4LqY',
-    appId: '1:32834730082:web:89a6963e51d31dcd67393b',
-    messagingSenderId: '32834730082',
-    projectId: 'chennaipg-86ac3',
-    authDomain: 'chennaipg-86ac3.firebaseapp.com',
-    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
-    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
+    apiKey: 'AIzaSyCJRfN5K5G3FsZvJ7OlBOVwbquc6fVJkHc',
+    appId: '1:1015277362167:web:b0d1005129740c9e4d6cf2',
+    messagingSenderId: '1015277362167',
+    projectId: 'chennaipg-bf298',
+    authDomain: 'chennaipg-bf298.firebaseapp.com',
+    databaseURL: 'https://chennaipg-bf298-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-bf298.firebasestorage.app',
+    measurementId: 'G-C0RENHHSVS',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyCElgRq8zDKq_eqajnt7xpShEPNqKEVH94',
-    appId: '1:32834730082:android:d337cbb9bb6ef44967393b',
-    messagingSenderId: '32834730082',
-    projectId: 'chennaipg-86ac3',
-    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
-    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
+    apiKey: 'AIzaSyBinwpQ8zBgrvJrQC74UGvLjr5vKa1kP_8',
+    appId: '1:1015277362167:android:6dd3bde81ceeca814d6cf2',
+    messagingSenderId: '1015277362167',
+    projectId: 'chennaipg-bf298',
+    databaseURL: 'https://chennaipg-bf298-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-bf298.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCx9kmDLaEQvbvjjrWAY65IbGVSbdnrz8c',
-    appId: '1:32834730082:ios:e4eca2b64146a73167393b',
-    messagingSenderId: '32834730082',
-    projectId: 'chennaipg-86ac3',
-    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
-    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
+    apiKey: 'AIzaSyCTnGd1gwoLjyy5IOLjKXDDA94LACRJZlE',
+    appId: '1:1015277362167:ios:632331b007c9ba934d6cf2',
+    messagingSenderId: '1015277362167',
+    projectId: 'chennaipg-bf298',
+    databaseURL: 'https://chennaipg-bf298-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-bf298.firebasestorage.app',
+    iosClientId: '1015277362167-b70sr4bllsbu4n1kmgsuaj9gcba8vp1g.apps.googleusercontent.com',
     iosBundleId: 'com.shersi.hoveerentios',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyCx9kmDLaEQvbvjjrWAY65IbGVSbdnrz8c',
-    appId: '1:32834730082:ios:b9a77c6775c87df567393b',
-    messagingSenderId: '32834730082',
-    projectId: 'chennaipg-86ac3',
-    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
-    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
+    apiKey: 'AIzaSyCTnGd1gwoLjyy5IOLjKXDDA94LACRJZlE',
+    appId: '1:1015277362167:ios:1193e99c002243094d6cf2',
+    messagingSenderId: '1015277362167',
+    projectId: 'chennaipg-bf298',
+    databaseURL: 'https://chennaipg-bf298-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-bf298.firebasestorage.app',
+    iosClientId: '1015277362167-gmajuclk1efoipus24iop2bdae9r6tuq.apps.googleusercontent.com',
     iosBundleId: 'com.example.whoWe',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyCpvlZFnt2UGWeo857vLtLuY1uYxYw4LqY',
-    appId: '1:32834730082:web:6abef4b08dccdcb067393b',
-    messagingSenderId: '32834730082',
-    projectId: 'chennaipg-86ac3',
-    authDomain: 'chennaipg-86ac3.firebaseapp.com',
-    databaseURL: 'https://chennaipg-86ac3-default-rtdb.firebaseio.com',
-    storageBucket: 'chennaipg-86ac3.firebasestorage.app',
+    apiKey: 'AIzaSyCJRfN5K5G3FsZvJ7OlBOVwbquc6fVJkHc',
+    appId: '1:1015277362167:web:048a8210ec47c4314d6cf2',
+    messagingSenderId: '1015277362167',
+    projectId: 'chennaipg-bf298',
+    authDomain: 'chennaipg-bf298.firebaseapp.com',
+    databaseURL: 'https://chennaipg-bf298-default-rtdb.firebaseio.com',
+    storageBucket: 'chennaipg-bf298.firebasestorage.app',
+    measurementId: 'G-HLHW238P7Z',
   );
 
 }

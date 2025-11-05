@@ -852,9 +852,9 @@ class NewLocationDetailsState extends State<NewLocationDetails> {
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: searchController,
         googleAPIKey: AppConstants().googleMapApk,
-        inputFormatters: [
-          NoLeadingSpaceFormatter(),
-        ],
+        // inputFormatters: [
+        //   NoLeadingSpaceFormatter(),
+        // ],
         inputDecoration: InputDecoration(
           hintText: "Search your location",
           filled: true,

@@ -1008,9 +1008,9 @@ class _AccountSetUpState extends State<AccountSetUp> {
       child: GooglePlaceAutoCompleteTextField(
         textEditingController: controller,
         googleAPIKey: AppConstants().googleMapApk,
-        inputFormatters: [
-          NoLeadingSpaceFormatter(),
-        ],
+        // inputFormatters: [
+        //   NoLeadingSpaceFormatter(),
+        // ],
         inputDecoration: InputDecoration(
           hintText: "Search your location",
           filled: true,

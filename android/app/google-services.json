@@ -1,46 +1,88 @@
 {
   "project_info": {
-    "project_number": "32834730082",
-    "firebase_url": "https://chennaipg-86ac3-default-rtdb.firebaseio.com",
-    "project_id": "chennaipg-86ac3",
-    "storage_bucket": "chennaipg-86ac3.firebasestorage.app"
+    "project_number": "1015277362167",
+    "firebase_url": "https://chennaipg-bf298-default-rtdb.firebaseio.com",
+    "project_id": "chennaipg-bf298",
+    "storage_bucket": "chennaipg-bf298.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:32834730082:android:13c7268f71c18f4267393b",
+        "mobilesdk_app_id": "1:1015277362167:android:d376e798e798559d4d6cf2",
         "android_client_info": {
           "package_name": "com.shersi.chennai_pg"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1015277362167-eafpo1549llp7bgfvkklglqj244qeep5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.shersi.chennai_pg",
+            "certificate_hash": "fce389eb10689ffa90a09f93cdefeff04e896dc2"
+          }
+        },
+        {
+          "client_id": "1015277362167-rvif9lhrn9thhi4dv6f1gfvnv3tasprm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCElgRq8zDKq_eqajnt7xpShEPNqKEVH94"
+          "current_key": "AIzaSyBinwpQ8zBgrvJrQC74UGvLjr5vKa1kP_8"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1015277362167-rvif9lhrn9thhi4dv6f1gfvnv3tasprm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1015277362167-b70sr4bllsbu4n1kmgsuaj9gcba8vp1g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shersi.hoveerentios"
+              }
+            }
+          ]
         }
       }
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:32834730082:android:d337cbb9bb6ef44967393b",
+        "mobilesdk_app_id": "1:1015277362167:android:6dd3bde81ceeca814d6cf2",
         "android_client_info": {
           "package_name": "com.shersi.who_we"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1015277362167-rvif9lhrn9thhi4dv6f1gfvnv3tasprm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "AIzaSyCElgRq8zDKq_eqajnt7xpShEPNqKEVH94"
+          "current_key": "AIzaSyBinwpQ8zBgrvJrQC74UGvLjr5vKa1kP_8"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1015277362167-rvif9lhrn9thhi4dv6f1gfvnv3tasprm.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1015277362167-b70sr4bllsbu4n1kmgsuaj9gcba8vp1g.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.shersi.hoveerentios"
+              }
+            }
+          ]
         }
       }
     }
