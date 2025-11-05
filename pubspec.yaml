@@ -118,5 +118,4 @@ flutter:
     - assets/updatedIcons/
     - assets/bottommenu/
     - assets/logo/
-    - assets/dialogFlowJson/dialog_flow_auth.json
     - assets/mapsSvgmarker/
